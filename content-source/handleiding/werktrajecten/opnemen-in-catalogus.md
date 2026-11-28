@@ -47,7 +47,7 @@ opnemen met `bieb accepteer`. Model: [Levenscyclus](../../start/levenscyclus/).
 notitie); na `bieb accepteer` bestaat de bladermap met shortcode `bieb`;
 `scripts\check.cmd --strict` is groen voor de bibliotheekstructuur.
 
-`bieb accepteer` maakt **geen** PDF of Coria-`.mxl`. PDF en Coria-`.mxl`
+`bieb accepteer` maakt **geen** SVG of Coria-`.mxl`. Coria-`.mxl` en SVG
 horen bij [Basispartituur](../basispartituur/) of [VSA](../vsa/).
 
 ## Wanneer wel / wanneer niet

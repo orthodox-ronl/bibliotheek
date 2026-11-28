@@ -1,13 +1,13 @@
 ---
-title: "Basispartituur → PDF en Coria"
+title: "Basispartituur → SVG en Coria"
 linkTitle: "Basispartituur"
 weight: 20
 ---
 
-# Basispartituur → PDF en Coria
+# Basispartituur → SVG en Coria
 
 Dit werktraject maakt uit een **basispartituur-`.mscz`** (MuseScore) de
-bestanden die koorleden downloaden en in Coria oefenen. Representatie-id:
+bestanden voor het scherm en om in Coria te oefenen. Representatie-id:
 `partituur`.
 
 {{< cue >}}
@@ -21,8 +21,8 @@ Daarna `scripts\check.cmd --strict`. Geen `*.print.mscz` in deze keten.
 ## Waartoe
 
 Een vierstemmig (of meer) blad in de catalogus moet op de site als
-A4-PDF leesbaar zijn en via **Oefenen** (tip-icoon **♪**) in Coria afspeelbaar. Dit
-traject houdt PDF en Coria-`.mxl` synchroon met de canonieke
+plaatje leesbaar zijn en via **Oefenen** (tip-icoon **♪**) in Coria afspeelbaar. Dit
+traject houdt scherm-SVG en Coria-`.mxl` synchroon met de canonieke
 basispartituur.
 
 ## Eindresultaat en criteria
@@ -30,11 +30,10 @@ basispartituur.
 | Bestand (in de bladermap) | Rol |
 | --- | --- |
 | `{stam}.mscz` | Canonieke basispartituur |
-| `{stam}.mscz.pdf` (doel) of legacy `{stam}.pdf` / `{stam}.partituur.pdf` | A4-afdruk |
+| `{stam}.mscz.svg` | Notatie op het scherm |
 | `{stam}.mscz.mxl` (doel) of legacy `{stam}.mxl` / `{stam}.partituur.mxl` | MusicXML voor Coria |
 
-**Klaar** als: de PDF/MXL de stamp `vsa-partituur-sha256` van de huidige
-`.mscz` dragen; de colofonregel **Bibliotheek-id:** klopt met het pad;
+**Klaar** als: MXL en SVG bij de huidige `.mscz` passen; de colofonregel **Bibliotheek-id:** klopt met het pad;
 `check_mscz_products` (onderdeel van `check --strict`) is groen.
 Meerdere producten van hetzelfde type in één map → expliciete
 doelvorm (zie [Publicatiecontrole](/handleiding/start/publicatiecontrole/)).
@@ -68,14 +67,14 @@ scripts\layout.cmd pad\naar\bestand.mscz
 scripts\ensure-bibliotheek-id.cmd
 ```
 
-6. PDF en Coria-`.mxl` exporteren:
+6. Coria-`.mxl` en scherm-SVG exporteren:
 
 ```cmd
 scripts\products.cmd --kinds mscz content-source\catalogus\trisagion\8a-nederlands\hemelum
 ```
 
    Of heel `content-source`. `--force` als producten ouder zijn dan de
-   `.mscz`. HOW: [PDF en Coria](../../partituur/5-pdf-en-coria/).
+   `.mscz`. HOW: [Coria en SVG](../../partituur/5-pdf-en-coria/).
 7. Site zichtbaar maken: [Site-build](../site-build/).
 
 Voorbeeldbladermap:
@@ -86,11 +85,11 @@ Voorbeeldbladermap:
 Op GitHub Actions (workflow `pages.yml`):
 
 - **Wel:** `check_mscz_products.py` en `ensure_bibliotheek_id.py --check-only`
-  controleren of PDF/MXL bij de `.mscz` passen en of het catalogus-id
+  controleren of MXL/SVG bij de `.mscz` passen en of het catalogus-id
   klopt.
 - **Niet:** MuseScore-export (`products --kinds mscz`). CI heeft geen MuseScore 4.
   Verouderde of ontbrekende producten laten de build **falen** — jij
-  vernieuwt ze lokaal met `products --kinds mscz` en commit PDF/MXL mee.
+  vernieuwt ze lokaal met `products --kinds mscz` en commit MXL/SVG mee.
 
 `check` schrijft die producten niet. Ontbrekende catalogus-ids zet je
 met `ensure-bibliotheek-id`; `check` meldt ze alleen.

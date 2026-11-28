@@ -31,8 +31,8 @@ tooling-contract **plus** deze publicatieregels).
 | Rol       | Patroon                                                                                                                      |
 | --------- | ---------------------------------------------------------------------------------------------------------------------------- |
 | Bron      | `{stam}.{ext}` met één echte extensie: `.vsa` / `.mscz` / `.mvsa`                                                            |
-| Afgeleide | `{stam}.{bron-ext}.{doel-ext}` — bijv. `.vsa.svg`, `.vsa.mvsa`, `.vsa.mvsa.mxl`, `.mscz.pdf`, `.mscz.mxl`, `.vsa.lyrics.txt` |
-| Tekstblad | uitzondering: `{stam}.tekstblad.md` → `{stam}.tekstblad.pdf`                                                                 |
+| Afgeleide | `{stam}.{bron-ext}.{doel-ext}` — bijv. `.vsa.svg`, `.vsa.mvsa`, `.vsa.mvsa.mxl`, `.mscz.svg`, `.mscz.mxl`, `.vsa.lyrics.txt` |
+| Tekstblad | uitzondering: `{stam}.tekstblad.md` → `{stam}.tekstblad.scherm.html`                                                                 |
 
 **Eén canonieke notatiebron per leaf:** niet tegelijk `.vsa` én `.mvsa`
 én/of basis-`.mscz` in dezelfde uitvoeringsvorm-map. Optioneel

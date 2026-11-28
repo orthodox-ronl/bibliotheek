@@ -7,7 +7,7 @@ weight: 30
 # Woorden en bestanden
 
 {{< cue >}}
-- **basispartituur** / basispartituur-`.mscz` = canonieke MuseScore-partituur (hier bewerk je; daarna normaliseren). Bronextensie `.mscz`; afgeleiden `{stam}.mscz.pdf` / `{stam}.mscz.mxl`
+- **basispartituur** / basispartituur-`.mscz` = canonieke MuseScore-partituur (hier bewerk je; daarna normaliseren). Bronextensie `.mscz`; afgeleiden `{stam}.mscz.mxl` / `{stam}.mscz.svg`
 - **handmatig MuseScore-blad** = gewone `{stam}.mscz` in een map met `manueel: true` (vervangt het oude `.print.mscz`)
 - **versheidscontrole** = sibling bestaat + herkomststempel past bij bron; meet/meldt alleen
 - **publicatiecontrole** = versheidscontrole op site-producten; zie [Publicatiecontrole](publicatiecontrole/)
@@ -15,12 +15,12 @@ weight: 30
 - **geldigheidscontrole** = `vsa validate` / `mvsa validate` / …
 - **manueel** / **manual** = frontmatter op catalogus-`index.md` (`manueel: true` of `manual: true`): PDF/MXL niet auto-bijwerken
 - **gebreken** = frontmatter op catalogus-leaf of variant-/zangstuk-`_index` (`gebreken: true` / `false`): ernstige inhoudsfouten met overerving naar leaves; vaste stempel op scherm, SVG en `index.md.pdf` — zie [Status en check](/handleiding/publiceren/2-status-en-check/)
-- `.mxl` / `.vsa.mxl` / `.mscz.mxl` = MusicXML voor Coria (**afgeleide**; niet terug importeren om te layouten)
-- `.pdf` / `.mscz.pdf` = A4-afgeleide om te lezen of te printen
+- `.mxl` / `.mvsa.mxl` / `.mscz.mxl` = MusicXML voor Coria (**afgeleide**; niet terug importeren om te layouten)
+- `index.md.pdf` = de blad-PDF achter het **download-icoon**; losse A4-PDF's per uitvoeringsvorm worden niet meer gemaakt
 - `.mp3` / `.mvsa.mp3` / `.mscz.mp3` / `.vsa.mp3` = preview-audio voor **Beluisteren** (zelfde bronnen als Coria-`.mxl`; zie [audio](/handleiding/werktrajecten/audio/))
 - `.vsa` / `.mvsa` = tekstbronnen (VSA / meerstemmig); overzicht: [Werktrajecten](/handleiding/werktrajecten/)
 - **werktraject** = vaste pijplijn (waartoe, eindresultaat, CI, handmatige `.cmd`); catalogus: [Werktrajecten](/handleiding/werktrajecten/)
-- **tekstblad** = bron `{stam}.tekstblad.md` → product `{stam}.tekstblad.pdf`; zie [Tekstblad](/handleiding/werktrajecten/tekstblad/)
+- **tekstblad** = bron `{stam}.tekstblad.md` → product `{stam}.tekstblad.scherm.html`; zie [Tekstblad](/handleiding/werktrajecten/tekstblad/)
 - **audio** = preview-`.mp3` naast `.mvsa` / `.mscz` / `.vsa`; zie [audio](/handleiding/werktrajecten/audio/)
 - **opkuisen** = inhoud opschonen (stemmen/balken, lettergreep↔noot); script of handmatig in MuseScore
 - **normaliseren** / **layouten** = basispartituur-standaard met `scripts\layout.cmd` (zelfde scriptstap; “layouten” is de gewone naam)
@@ -41,13 +41,13 @@ commando’s en mappen kloppen.
 
 | Extensie | In het kort | Wat jij ermee doet |
 | --- | --- | --- |
-| basispartituur-`.mscz` | MuseScore 4-bestand; bron voor PDF, Coria en scherm-SVG | Openen, nakijken, opslaan; daarna `scripts\layout.cmd`; afgeleiden `{stam}.mscz.pdf` / `{stam}.mscz.mxl` / `{stam}.mscz.svg` |
+| basispartituur-`.mscz` | MuseScore 4-bestand; bron voor Coria en scherm-SVG | Openen, nakijken, opslaan; daarna `scripts\layout.cmd`; afgeleiden `{stam}.mscz.mxl` / `{stam}.mscz.svg` |
 | handmatig `.mscz` | Zelfde soort MuseScore-bestand, map met `manueel: true` | Alleen in MuseScore bewerken; PDF handmatig; geen automatische publicatiecontrole — zie [Publicatiecontrole](publicatiecontrole/) |
-| `.mxl` / `.vsa.mxl` / `.mscz.mxl` | Samengeperste MusicXML (**afgeleide**) | Naar Coria; of (na opkuisen) als start voor een nieuwe basispartituur. Nooit roundtrip: `.mscz` → `.mxl` → weer `.mscz` gooit de layout weg. |
-| `.pdf` / `.mscz.pdf` | A4-product (nog in productketen; stap 3-afbouw) | Blad: **download-icoon** in de nav (`index.md.pdf`); niet meer via score-acties |
+| `.mxl` / `.mvsa.mxl` / `.mscz.mxl` | Samengeperste MusicXML (**afgeleide**) | Naar Coria; of (na opkuisen) als start voor een nieuwe basispartituur. Nooit roundtrip: `.mscz` → `.mxl` → weer `.mscz` gooit de layout weg. |
+| `index.md.pdf` | Blad-PDF | **Download-icoon** in de nav; zie [pdf](/handleiding/scripts/pdf/) |
 | `.mp3` / `.mvsa.mp3` e.d. | Preview-audio (afgeleide) | Beluisteren op de site; maken met `products --kinds audio` |
-| `.vsa` | VSA-notatie | Schrijven in een editor; `products --kinds vsa` maakt `.vsa.svg` (scherm), `.vsa.pdf` en `.vsa.mxl`; `check` controleert die siblings — zie [.vsa schrijven](/handleiding/vsa/1-vsa-schrijven/) |
-| `.mvsa` | Meerstemmige tekstbron | Schrijven/valideren met `mvsa`; producten via `products --kinds mvsa` (Coria-`.mxl`, A4-PDF, koormap-SVG, Score-IR + OSMD-MusicXML) — zie [mvsa](/handleiding/werktrajecten/mvsa/) |
+| `.vsa` | VSA-notatie | Schrijven in een editor; `products --kinds vsa` maakt `.vsa.svg` (scherm) en met zetting `.vsa.mvsa`; `check` controleert die — zie [.vsa schrijven](/handleiding/vsa/1-vsa-schrijven/) |
+| `.mvsa` | Meerstemmige tekstbron | Schrijven/valideren met `mvsa`; producten via `products --kinds mvsa` (Coria-`.mxl`, koormap-SVG, Score-IR + OSMD-MusicXML) — zie [mvsa](/handleiding/werktrajecten/mvsa/) |
 
 **Namen en publicatiecontrole:** [Publicatiecontrole](publicatiecontrole/) (bron vs afgeleide,
 sha-stamps, wat CI controleert). Repo-kort: `docs/publicatiecontrole.md`.
@@ -91,7 +91,7 @@ lettergrepen synchroon met noten. MusicXML: `scripts\opkuisen.cmd`. Bij een
 | **Coria** | Online oefenen; via tip-icoon **♪** → **Oefenen** bij shortcode `bieb`; heeft een schone `.mxl` nodig |
 | **Uitvoeringsvorm** | Een concrete manier om een zangstuk uit te voeren (schrijf het woord uit; gebruik niet de afkorting “uv”) |
 | **Werktraject** | Pijplijn van bron naar eindproduct (site of PDF); zie [Werktrajecten](/handleiding/werktrajecten/) |
-| **Tekstblad** | Catalogus-spoor: `{stam}.tekstblad.md` → `{stam}.tekstblad.pdf` (geen Hugo-pagina); [Tekstblad](/handleiding/werktrajecten/tekstblad/) |
+| **Tekstblad** | Catalogus-spoor: `{stam}.tekstblad.md` → `{stam}.tekstblad.scherm.html` (geen Hugo-pagina); [Tekstblad](/handleiding/werktrajecten/tekstblad/) |
 
 Org-brede termen: [glossary in bron](https://github.com/orthodox-ronl/bron/blob/main/docs/specs/terminologie.md).
 
@@ -104,10 +104,10 @@ Pijplijnen: [Werktrajecten](/handleiding/werktrajecten/).
 
 Je kunt een mail “hier is de Capella” vertalen naar: input in
 `input\capella\`, later een basispartituur-`.mscz` in de catalogus, plus
-`{stam}.mscz.pdf` en `{stam}.mscz.mxl` — slot-pagina met `bieb`. Voor een
+`{stam}.mscz.mxl` en `{stam}.mscz.svg` — slot-pagina met `bieb`. Voor een
 handmatig MuseScore-blad: `{stam}.mscz` + handmatige PDF (+
 `manueel: true`) in de catalogus, slot-pagina in de koormap.
-Voor een eenstemmige VSA: `.vsa` plus `.vsa.svg`, `.vsa.pdf` en `.vsa.mxl` via `products --kinds vsa` (daarna `check`).
+Voor een eenstemmige VSA: `.vsa` plus `.vsa.svg` (en met zetting `.vsa.mvsa`) via `products --kinds vsa` (daarna `check`).
 Namen en publicatiecontrole: [Publicatiecontrole](/handleiding/start/publicatiecontrole/). Model van
 secties en compositiebladen:
 [Catalogus en koormappen](/handleiding/start/catalogus-en-koormappen/).

@@ -1,10 +1,10 @@
 ---
-title: "PDF en Coria-.mxl maken"
-linkTitle: "PDF en Coria"
+title: "Coria-.mxl en SVG maken"
+linkTitle: "Coria en SVG"
 weight: 50
 ---
 
-# PDF en Coria-.mxl maken
+# Coria-.mxl en SVG maken
 
 **Werktraject** (waartoe, criteria, CI):
 [Basispartituur](/handleiding/werktrajecten/basispartituur/).
@@ -16,26 +16,25 @@ Basispartituur-`.mscz` staat in het **bibliotheek** (niet alleen in `_werk`). Da
 scripts\products.cmd --kinds mscz content-source\catalogus\trisagion\8a-nederlands\hemelum
 ```
 Of heel `content-source`. `--force` als producten ouder zijn dan de basispartituur of
-de bestandsdatum niet klopt. Lokale `check`/`build`/`serve` vernieuwen
-stale basispartituur-producten ook automatisch. Weigert / slaat `*.print.mscz` over.
+de bestandsdatum niet klopt. `check` maakt ze niet zelf. Weigert / slaat `*.print.mscz` over.
 {{< /cue >}}
 
 **Wat je nu doet:** uit de nagekeken, genormaliseerde **basispartituur-`.mscz`** twee
-sibling-bestanden maken:
+sibling-bestanden maken (de blad-PDF is iets anders: [pdf](../../scripts/pdf/)):
 
 | Bestand | Rol |
 | --- | --- |
-| `{stam}.pdf` | A4-afdruk om te lezen of te printen |
-| `{stam}.mxl` | MusicXML voor **Coria** (online oefenen) |
+| `{stam}.mscz.svg` | Notatie op het **scherm** |
+| `{stam}.mscz.mxl` | MusicXML voor **Coria** (online oefenen) |
 
-Beide krijgen een ingebedde `partituur-sha256` zodat `check` kan zien of PDF/MXL
+De herkomst staat in `*.products-meta.json`, zodat `check` kan zien of MXL/SVG
 nog bij de huidige basispartituur horen. Technische transforms staan in
 `scripts\mscz-product-transforms.md` in `bibliotheek`.
 
 Dit is het **partituur**-spoor (representatie-id `partituur`). Eenstemmige VSA gebruikt
-`{stam}.vsa.mxl` via [`.vsa schrijven`](../../vsa/1-vsa-schrijven/). Als in
-één map ooit twee Coria-bestanden nodig zijn, gebruik expliciete namen
-`{stam}.partituur.mxl` / `{stam}.vsa.mxl` — zie
+een `.vsa`, zie [`.vsa schrijven`](../../vsa/1-vsa-schrijven/). Als in
+één map twee Coria-bestanden liggen, houden de dubbele extensies ze uit
+elkaar — zie
 [Publicatiecontrole](/handleiding/start/publicatiecontrole/).
 
 **Wanneer:** ná [reviewen en opnieuw normaliseren](../4-reviewen/). Niet
@@ -84,11 +83,11 @@ scripts\products.cmd --kinds mscz content-source
 ```
 
 3. In die catalogus-map horen naast de `.mscz` ook
-   `trisagion-8a-nederlands-hemelum.pdf` en
-   `trisagion-8a-nederlands-hemelum.mxl` (zelfde stam).
+   `trisagion-8a-nederlands-hemelum.mscz.mxl` en
+   `trisagion-8a-nederlands-hemelum.mscz.svg` (zelfde stam).
 
-4. Open de PDF even in een PDF-viewer: pagina A4, titel, colofon, tekst
-   leesbaar.
+4. Open de SVG even (bijvoorbeeld in je browser): is de notatie
+   volledig en leesbaar?
 5. Coria test je ná `scripts\check.cmd --strict` op het **koormap-slot**
    (**Oefenen** via tip-icoon **♪** op die pagina — niet uit een `.mxl`
    onder `input\`).
@@ -97,7 +96,7 @@ scripts\products.cmd --kinds mscz content-source
 
 | Situatie | Actie |
 | --- | --- |
-| PDF/MXL ouder dan de basispartituur-`.mscz` | Gewoon opnieuw `products --kinds mscz` — of `check` lokaal (pipeline vernieuwt stale) |
+| MXL/SVG ouder dan de basispartituur-`.mscz` | Gewoon opnieuw `products --kinds mscz` |
 | Basispartituur inhoudelijk gewijzigd maar bestandsdatum klopt niet | Zet `--force` achter het commando |
 | Preview toont een banner dat basispartituur-afgeleiden niet kloppen | Zie [Afgeleiden](../6-afgeleiden/); opnieuw producten ná laatste normalisatie |
 
@@ -111,8 +110,8 @@ scripts\products.cmd --kinds mscz content-source
 
 ## Klaar als
 
-In de catalogus liggen `.mscz`, `.pdf` en `.mxl` met dezelfde
-publicatiestam; de PDF ziet er basispartituur-achtig uit; je kunt door naar
+In de catalogus liggen `.mscz`, `.mscz.mxl` en `.mscz.svg` met dezelfde
+publicatiestam; de SVG ziet er basispartituur-achtig uit; je kunt door naar
 [catalogus en koormap](../../publiceren/1-bladermap/).
 
 {{< navbuttons "Volgende: afgeleiden|/handleiding/partituur/6-afgeleiden/" >}}

@@ -70,7 +70,7 @@ Op catalogus-id-pagina’s schrijft het script **geen** `title` / `linkTitle`.
 (`check_catalogus_leaf_titles`).
 
 Sibling-PDF/MXL krijgen de doelvorm `{stam}.mscz.pdf` / `{stam}.mscz.mxl`
-(of `.vsa.mxl` / `.tekstblad.pdf`). Een kale ongekuiste `.mxl` wordt
+(of een andere dubbele extensie). Een kale ongekuiste `.mxl` wordt
 geweigerd — eerst [opkuisen](../opkuisen/) / [layout](../layout/). Default
 `publicatiestatus: reviewable` (`voorzien` bij `--stub`). Status `productie`
 alleen met `--force`.

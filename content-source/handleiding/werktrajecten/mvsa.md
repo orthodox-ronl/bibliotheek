@@ -7,14 +7,14 @@ weight: 80
 # mvsa
 
 **mvsa** (meerstemmige VSA) is een **actief** publicatiespoor: canonieke
-bron `{stam}.mvsa`, afgeleiden `{stam}.mvsa.mxl` (Coria),
-`{stam}.mvsa.pdf` (A4 voor zangers) en `{stam}.mvsa.svg` (koormap-web).
+bron `{stam}.mvsa`, afgeleiden onder meer `{stam}.mvsa.mxl` (Coria),
+`{stam}.mvsa.from-ir.musicxml` (scherm) en `{stam}.mvsa.svg` (koormap-web).
 
 ## Waartoe
 
 Meerstemmige notatie in tekstvorm bewerken en publiceren, met dezelfde
 soort siblings als bij [VSA](../vsa/) (Coria) en
-[Basispartituur](../basispartituur/) (PDF), maar vanuit `.mvsa`.
+[Basispartituur](../basispartituur/) (scherm), maar vanuit `.mvsa`.
 
 ## Eindresultaat
 
@@ -22,7 +22,7 @@ soort siblings als bij [VSA](../vsa/) (Coria) en
 | --- | --- |
 | Canonieke bron | `{stam}.mvsa` |
 | Coria | `{stam}.mvsa.mxl` + `vsa-source-sha256` |
-| Print-PDF | `{stam}.mvsa.pdf` + `vsa-source-sha256` |
+| Score-IR en schermpartituur | `{stam}.mvsa.score-ir.json`, `{stam}.mvsa.from-ir.musicxml` |
 | Koormap-SVG | `{stam}.mvsa.svg` + `vsa-source-sha256` (muziek-only; shortcode `muziek`) |
 
 In één bladermap mag ook een basispartituur-`.mscz` staan; elk spoor houdt
