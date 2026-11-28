@@ -14,7 +14,7 @@ Wat wél in de bibliotheek staat:
 
 | Wat je wilt | Commando |
 | --- | --- |
-| Liturgische tekst in de catalogus (`{stam}.tekstblad.md` → `{stam}.tekstblad.pdf`) | [products (tekstblad)](../../scripts/tekstblad-products/) |
+| Liturgische tekst in de catalogus (`{stam}.tekstblad.md` → `{stam}.tekstblad.scherm.html`) | [products (tekstblad)](../../scripts/tekstblad-products/) |
 | PDF van een koormap- of cataloguspagina (`index.md.pdf`) | [pdf](../../scripts/pdf/) |
 | A4-blad bij een `.vsa` of `.mvsa` | [products (vsa)](../../scripts/vsa-products/) / [products (mvsa)](../../scripts/mvsa-products/) |
 

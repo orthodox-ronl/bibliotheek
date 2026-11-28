@@ -28,7 +28,7 @@ de bestaande productscripts en publicatiecontrole. Overzicht:
 | --- | --- |
 | `catalogus\<zangstuk>\<variant>\<uitvoeringsvorm>\index.md` | Pagina + shortcode `bieb`; `publicatiestatus` |
 | Zelfde map: `{stam}.mscz` / `.vsa` / `.mvsa` / `.tekstblad.md` | **Canonieke bron** |
-| Zelfde map: `{stam}.mscz.pdf`, `.vsa.mxl`, `.mp3`, … | **Afgeleiden** (siblings); vernieuwen via products |
+| Zelfde map: `{stam}.mscz.mxl`, `.vsa.svg`, `.mp3`, … | **Afgeleiden** (siblings); vernieuwen via products |
 | `koormappen\…\index.md` | View: verwijst met `bieb`, bevat geen partituurbestanden |
 
 Namen: [Publicatiecontrole](publicatiecontrole/). Model:
@@ -41,7 +41,7 @@ Namen: [Publicatiecontrole](publicatiecontrole/). Model:
 
 | Wel met de hand | Via regeneratie / script |
 | --- | --- |
-| Canonieke bron (`.mscz`, `.vsa`, `.mvsa`, `.tekstblad.md`) | `{stam}.….pdf` / `.mxl` / `.svg` / `.mp3` / `.lyrics.txt` via `products` |
+| Canonieke bron (`.mscz`, `.vsa`, `.mvsa`, `.tekstblad.md`) | `{stam}.….mxl` / `.svg` / `.mp3` / `.lyrics.txt` via `products` |
 | Frontmatter `publicatiestatus`, titel, `manueel` / `manual` | Legacy bladermap-SVG (`python scripts\sync_oefenhoek_index.py --svg`, alleen fallback) |
 | Koormap-markdown en `bieb`-id | Coria-fingerprints (gegenereerd, niet committen) |
 

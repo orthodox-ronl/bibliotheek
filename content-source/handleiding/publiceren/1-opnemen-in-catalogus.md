@@ -57,7 +57,7 @@ Het commando `bieb accepteer`:
 - controleert een `.vsa` met `vsa validate` voordat die wordt opgenomen.
 
 Het script doet **niet** de muzikale opkuis in MuseScore en maakt **niet**
-automatisch PDF/Coria — dat blijft [PDF en Coria](../../partituur/5-pdf-en-coria/)
+automatisch PDF/Coria — dat blijft [Coria en SVG](../../partituur/5-pdf-en-coria/)
 of [VSA](../../vsa/).
 
 ## Stap voor stap

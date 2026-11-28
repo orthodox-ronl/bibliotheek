@@ -9,7 +9,7 @@ weight: 30
 {{< cue >}}
 Spaties in de publicatiestam? Hernoemen. Layout kwijt? Niet via MusicXML;
 wel `scripts\layout.cmd` op de basispartituur-`.mscz`. Coria rood bij `check`? Gebruik
-de `.mxl` in het **bibliotheek** (partituur-product of `{stam}.vsa.mxl`), niet een
+de `.mxl` in het **bibliotheek** (`.mscz.mxl` of `.mvsa.mxl`), niet een
 `.mxl` onder `input\`. MuseScore niet gevonden? Versie **4**, pad
 `C:\Program Files\MuseScore 4\bin\MuseScore4.exe`.
 {{< /cue >}}
@@ -142,8 +142,8 @@ Of producten opnieuw: `scripts\products.cmd --kinds mscz,mvsa,vsa`
 
 | Banner | Oorzaak | Actie |
 | --- | --- | --- |
-| Basispartituur-afgeleiden | PDF/MXL passen niet bij de basispartituur-`.mscz` | [Afgeleiden](../../partituur/6-afgeleiden/) — layout + `products --kinds mscz` |
-| VSA-afgeleiden | `{stam}.vsa.mxl`, `.vsa.pdf` of `.vsa.svg` ontbreekt of past niet bij de `.vsa` | `scripts\products.cmd --kinds vsa`, commit bron en siblings |
+| Basispartituur-afgeleiden | MXL/SVG passen niet bij de basispartituur-`.mscz` | [Afgeleiden](../../partituur/6-afgeleiden/) — layout + `products --kinds mscz` |
+| VSA-afgeleiden | `{stam}.vsa.svg` of `.vsa.mvsa` ontbreekt of past niet bij de `.vsa` | `scripts\products.cmd --kinds vsa`, commit bron en siblings |
 
 Op `main` faalt de build bij dezelfde situaties.
 

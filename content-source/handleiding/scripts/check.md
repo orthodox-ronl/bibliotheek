@@ -27,10 +27,10 @@ Of: `scripts\check.cmd` vanuit de repo-root.
    `manueel` / `manual`) passende `{stam}.vsa.svg` heeft, en — als T1
    een formule kiest — ook `{stam}.vsa.mvsa` (geen `.vsa.mxl` meer)
 3. MSCZ-publicatiecontrole — of elke basispartituur-`.mscz` (behalve
-   handmatig/print) passende siblings `{stam}.mscz.pdf` en
-   `{stam}.mscz.mxl` heeft met `vsa-partituur-sha256`
+   handmatig/print) passende siblings `{stam}.mscz.mxl` en
+   `{stam}.mscz.svg` heeft
 4. Tekstblad-publicatiecontrole — of elke `{stam}.tekstblad.md` een
-   passende `{stam}.tekstblad.pdf` heeft met `vsa-source-sha256`
+   passende `{stam}.tekstblad.scherm.html` heeft
 5. Importcontrole — of elke **bestaande** `{stam}.mscz.mvsa` bij de
    bijbehorende basispartituur-`.mscz` past (`vsa-partituur-sha256`);
    ontbrekende import-siblings zijn geen fout

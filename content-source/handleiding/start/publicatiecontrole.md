@@ -21,7 +21,7 @@ Naamgevingsconventie voor conversies (tooling):
 {{< cue >}}
 - **Bron** = één echte extensie: `{stam}.vsa`, `{stam}.mscz`, `{stam}.mvsa`
 - **Afgeleide** = `{stam}.{bron-extensie}.{doel-extensie}` —
-  bijv. `{stam}.vsa.svg`, `{stam}.vsa.mvsa`, `{stam}.mscz.pdf`,
+  bijv. `{stam}.vsa.svg`, `{stam}.vsa.mvsa`, `{stam}.mscz.mxl`,
   `{stam}.vsa.lyrics.txt`
 - **Publicatiecontrole** = versheidscontrole op site-producten (sibling +
   herkomststempel); CI genereert die niet, jij wel lokaal (de blad-PDF's bouwt
@@ -161,7 +161,7 @@ Voorbeeld: `trisagion-8a-nederlands-hemelum`.
 | Rol           | Patroon                                  | Voorbeelden                                                                |
 | ------------- | ---------------------------------------- | -------------------------------------------------------------------------- |
 | **Bron**      | `{stam}` + **één** echte extensie        | `….vsa`, `….mscz`, `….mvsa`                                                |
-| **Afgeleide** | `{stam}.{bron-extensie}.{doel-extensie}` | `….vsa.mxl`, `….mscz.pdf`, `….mscz.mxl`, `….mvsa.mscz`, `….vsa.lyrics.txt` |
+| **Afgeleide** | `{stam}.{bron-extensie}.{doel-extensie}` | `….vsa.svg`, `….mscz.svg`, `….mscz.mxl`, `….mvsa.mscz`, `….vsa.lyrics.txt` |
 
 Het **laatste** segment is wat programma’s als bestandstype zien (`.mxl`,
 `.pdf`, `.mscz`, …). Het middelste segment zegt **uit welke bron** het
@@ -187,7 +187,7 @@ verplichte product-`.tekstblad.pdf` meer; geen Coria uit dit spoor.
 
 ### Wat geen bron is
 
-- `{stam}.vsa.mxl`, `{stam}.mscz.pdf`, … — altijd **afgeleide**; niet
+- `{stam}.vsa.svg`, `{stam}.mscz.mxl`, … — altijd **afgeleide**; niet
   terug importeren om te “layouten”.
 - `{stam}.mvsa.mscz` / `{stam}.vsa.mscz` — optioneel *één* product naast
   `.mvsa`/`.vsa`, maar **geen** bron voor een map-brede `products`-run
@@ -269,7 +269,7 @@ of **stale**. Ontbreekt het sibling-bestand → **missing**.
 | ---------------------------------------------------------- | ------------------------------------ | ---------------------------- |
 | Geldigheidscontrole (`vsa validate`) op bibliotheek        | ja                                   | ja                           |
 | Publicatiecontrole VSA (`.vsa` ↔ MXL/PDF/SVG)              | waarschuwing; met `--strict` fout    | fout (`--fail`)              |
-| Publicatiecontrole partituur (`.mscz` ↔ PDF/MXL)           | waarschuwing; met `--strict` fout    | fout (`--fail`)              |
+| Publicatiecontrole partituur (`.mscz` ↔ MXL/SVG)           | waarschuwing; met `--strict` fout    | fout (`--fail`)              |
 | Publicatiecontrole tekstblad (`.tekstblad.md` ↔ PDF)       | waarschuwing; met `--strict` fout    | fout (`--fail`)              |
 | Importcontrole (bestaande `.mscz.mvsa` ↔ `.mscz`)          | waarschuwing; met `--strict` fout    | fout (`--fail`)              |
 | Publicatiecontrole mvsa (`.mvsa` ↔ MXL/PDF/SVG)            | waarschuwing; met `--strict` fout    | fout (`--fail`)              |

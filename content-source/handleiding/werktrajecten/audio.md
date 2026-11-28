@@ -35,7 +35,7 @@ basis-`.mscz`, `.vsa`), behalve mappen met `manueel: true`.
 Ontbrekende of verouderde audio faalt `check --strict` / CI.
 
 Bij `.vsa` syllabificeert `products --kinds audio` in een **tijdelijk** bestand
-vóór `vsa audio` — dezelfde stap als `products --kinds vsa` voor Coria-`.vsa.mxl`.
+vóór `vsa audio` — alleen voor de audio.
 De canonieke `.vsa` (en het SVG) blijven zonder orthografische `-`.
 
 ## Bestanden en scripts
