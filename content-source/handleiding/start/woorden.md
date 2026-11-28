@@ -18,6 +18,9 @@ weight: 30
 - `.mxl` / `.mvsa.mxl` / `.mscz.mxl` = MusicXML voor Coria (**afgeleide**; niet terug importeren om te layouten)
 - `index.md.pdf` = de blad-PDF achter het **download-icoon**; losse A4-PDF's per uitvoeringsvorm worden niet meer gemaakt
 - `.mp3` / `.mvsa.mp3` / `.mscz.mp3` / `.vsa.mp3` = preview-audio voor **Beluisteren** (zelfde bronnen als Coria-`.mxl`; zie [audio](/handleiding/werktrajecten/audio/))
+- **taal** = wat gezongen wordt: Nederlands (`nl`), Kerkslavisch (`ksl`), …
+- **schrift** = de letters: Latijns schrift of Cyrillisch schrift. Nederlands staat in de bron in Latijns schrift, Kerkslavisch in Cyrillisch schrift
+- **transliteratie** (translit) = dezelfde tekst in het andere schrift, om mee te lezen; de taal blijft gelijk. Zie [Taal en schrift](https://github.com/orthodox-ronl/VSA-tooling/blob/development/docs/formats/taal-en-schrift.md)
 - `.vsa` / `.mvsa` = tekstbronnen (VSA / meerstemmig); overzicht: [Werktrajecten](/handleiding/werktrajecten/)
 - **werktraject** = vaste pijplijn (waartoe, eindresultaat, CI, handmatige `.cmd`); catalogus: [Werktrajecten](/handleiding/werktrajecten/)
 - **tekstblad** = bron `{stam}.tekstblad.md` → product `{stam}.tekstblad.scherm.html`; zie [Tekstblad](/handleiding/werktrajecten/tekstblad/)

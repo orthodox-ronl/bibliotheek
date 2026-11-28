@@ -54,6 +54,14 @@ Onderscheid: **bibliotheek** = deze repository / de site als geheel;
 
 ---
 
+## Taal en schrift
+
+Taal (`nl`, `ksl`, `ro`) en schrift (`latn`, `cyrl`) zijn twee verschillende
+dingen. Agentregel: `.cursor/rules/taal-en-schrift.mdc` (verwijst naar de norm in
+VSA-tooling).
+
+---
+
 ## Terminologie
 
 `zangstuk-id` → `variant-id` → `uitvoeringsvorm-id` → `representatie-id`
