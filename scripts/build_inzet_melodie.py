@@ -1,16 +1,20 @@
-"""Beginnoot voor de knop Inzet bij stukken met alleen een melodie.
+"""Gegevens voor de knop Inzet bij stukken zonder ``.from-ir.musicxml``.
 
-Voor elke catalogusmap met alleen een ``.vsa`` als notatiebron en zonder
-``.from-ir.musicxml`` (dus geen S, A, T en B) schrijft dit script de eerste
-noot van de melodie naar ``data/inzet-melodie.json``. De toonhoogte komt uit
-VSA-tooling; hier staat geen eigen VSA-logica. Het bestand is een
-bouwresultaat voor Hugo (niet in git; geen product voor check/fix).
+Twee gevallen. Een partituur met alleen ``.mscz.mxl``: het script pakt de
+MusicXML uit naar ``static/inzet/``, zodat de pagina daar S, A, T en B uit
+leest. Alleen een ``.vsa``: het schrijft de eerste noot van de melodie; de
+toonhoogte komt uit VSA-tooling. Hier staat geen eigen VSA-logica. Alles
+komt in ``data/inzet-melodie.json``. Beide zijn bouwresultaten voor Hugo
+(niet in git; geen product voor check/fix).
 Contract: docs/specs/schermpartituur.md §2.4.
 """
 
 from __future__ import annotations
 
 import json
+import shutil
+import xml.etree.ElementTree as ET
+import zipfile
 from pathlib import Path
 
 from vsa.pitch_resolver import parse_pitch_string
@@ -21,6 +25,7 @@ from vsa.yaml_frontmatter import parse_vsa_frontmatter_with_body_offset
 REPO_ROOT = Path(__file__).resolve().parents[1]
 CONTENT = REPO_ROOT / "content-source"
 UITVOER = REPO_ROOT / "data" / "inzet-melodie.json"
+STATIC = REPO_ROOT / "static"
 
 
 def melodie_bron(map_: Path) -> Path | None:
@@ -35,6 +40,25 @@ def melodie_bron(map_: Path) -> Path | None:
     if not bronnen or any(p.suffix.lower() != ".vsa" for p in bronnen):
         return None
     return sorted(bronnen)[0]
+
+
+def partituur_bron(map_: Path) -> Path | None:
+    """De ``{stam}.mscz.mxl`` als de map geen from-ir heeft."""
+    if any(map_.glob("*.from-ir.musicxml")):
+        return None
+    return next(iter(sorted(map_.glob("*.mscz.mxl"))), None)
+
+
+def pak_musicxml(mxl: Path) -> bytes:
+    """De partituur-XML uit een gecomprimeerde ``.mxl``."""
+    with zipfile.ZipFile(mxl) as zf:
+        container = ET.fromstring(zf.read("META-INF/container.xml"))
+        pad = next(
+            el.get("full-path")
+            for el in container.iter()
+            if el.tag.endswith("rootfile")
+        )
+        return zf.read(pad)
 
 
 def beginnoot(bron: Path) -> dict[str, object] | None:
@@ -52,11 +76,26 @@ def beginnoot(bron: Path) -> dict[str, object] | None:
 def main() -> int:
     uit: dict[str, dict[str, object]] = {}
     mislukt: list[str] = []
+    partituren = 0
+    shutil.rmtree(STATIC / "inzet", ignore_errors=True)
     for map_ in sorted(p for p in (CONTENT / "catalogus").rglob("*") if p.is_dir()):
+        sleutel = map_.relative_to(CONTENT).as_posix()
+        mxl = partituur_bron(map_)
+        if mxl is not None:
+            try:
+                xml = pak_musicxml(mxl)
+            except Exception as fout:  # noqa: BLE001
+                mislukt.append(f"{sleutel}: {fout}")
+                continue
+            doel = STATIC / "inzet" / f"{sleutel}.musicxml"
+            doel.parent.mkdir(parents=True, exist_ok=True)
+            doel.write_bytes(xml)
+            uit[sleutel] = {"xml": f"inzet/{sleutel}.musicxml"}
+            partituren += 1
+            continue
         bron = melodie_bron(map_)
         if bron is None:
             continue
-        sleutel = map_.relative_to(CONTENT).as_posix()
         try:
             noot = beginnoot(bron)
         except Exception as fout:  # noqa: BLE001 - een stuk zonder knop is geen bouwfout
@@ -66,7 +105,10 @@ def main() -> int:
             uit[sleutel] = noot
     UITVOER.parent.mkdir(parents=True, exist_ok=True)
     UITVOER.write_text(json.dumps(uit, indent=1, sort_keys=True) + "\n", encoding="utf-8")
-    print(f"Inzet-melodie: {len(uit)} stukken, {len(mislukt)} zonder beginnoot")
+    print(
+        f"Inzet: {partituren} uit partituur, {len(uit) - partituren} alleen melodie, "
+        f"{len(mislukt)} zonder beginnoot"
+    )
     for regel in mislukt:
         print(f"  WAARSCHUWING {regel}")
     return 0

@@ -31,7 +31,7 @@ controleren, daarna [normaliseren](../3-standaard-mscz/) of
 stemmen en lettergrepen kloppen — vóór (of, bij een `.mscz`, naast) de
 basispartituur-standaard. **Opkuisen** is geen A4-layout en geen PDF/Coria. Die horen bij
 [normaliseren / layouten](../3-standaard-mscz/) en
-[PDF en Coria](../5-pdf-en-coria/).
+[Coria en SVG](../5-pdf-en-coria/).
 
 **Wanneer:** bij elke nieuwe Capella-/CapToMusic-`.mxl`, en bij elke ruwe
 `.mscz` (VOW, MuseScore-input) waarvan de inhoud nog niet basispartituur-klaar is. Heb je
@@ -52,7 +52,7 @@ repository-map `bibliotheek` (niet als pagina op deze site).
 | --- | --- |
 | Stemmen op de juiste notenbalken | A4, marges, lettertypes (`scripts\layout.cmd`) |
 | Lettergreep ↔ noot synchroon | Reciteertoon-collaps naar feathered `\|\|O\|\|` (normalisatie) |
-| Geen plakkerige multi-klinker op één noot zonder split | PDF en Coria-`.mxl` (`products --kinds mscz`) |
+| Geen plakkerige multi-klinker op één noot zonder split | Coria-`.mxl` en SVG (`products --kinds mscz`) |
 | Capella: verborgen reciteerkwarten, lege maten, titelrommel | Print-vel buiten de basispartituur (`*.print.mscz`) |
 
 **Normaliseren** (gangbaar: **layouten**) is de volgende scriptstap:

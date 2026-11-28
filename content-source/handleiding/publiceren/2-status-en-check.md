@@ -112,7 +112,7 @@ scripts\check.cmd --strict
 ```
 
 Dat controleert onder meer VSA-notatie, Coria-`.mxl` (basispartituur én
-`.vsa.mxl`), of partituur-/VSA-/mvsa-afgeleiden bij hun bron horen, en of
+zetting), of partituur-/VSA-/mvsa-afgeleiden bij hun bron horen, en of
 links op de site kloppen. Rood = niet naar live; eerst
 [als het misgaat](../3-als-het-misgaat/).
 

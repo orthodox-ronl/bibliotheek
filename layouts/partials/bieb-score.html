@@ -280,7 +280,8 @@
   {{- $viewer.Store.Add "translitPdf" (slice "ksl") -}}
 {{- end -}}
 {{- /* Knop Inzet (schermpartituur §2.4): vierstemmige from-ir, anders de
-     beginnoot van de melodie (data/inzet-melodie.json).
+     partituur (.mscz.mxl), anders de beginnoot van de melodie
+     (data/inzet-melodie.json).
      Bij meer dan één from-ir gaat de eigen bron voor de afgeleide .vsa.mvsa. */ -}}
 {{- $inzetSrc := "" -}}
 {{- range $fromIrPlain -}}
@@ -296,6 +297,13 @@
 {{- if and (not $inzetSrc) (not $sectie) $inzetId -}}
   {{- with index hugo.Data "inzet-melodie" -}}
     {{- $melodie = index . $inzetId -}}
+  {{- end -}}
+{{- end -}}
+{{- /* Partituur zonder from-ir: vier stemmen uit de uitgepakte .mscz.mxl. */ -}}
+{{- with $melodie -}}
+  {{- with .xml -}}
+    {{- $inzetSrc = . | relURL -}}
+    {{- $melodie = false -}}
   {{- end -}}
 {{- end -}}
 {{- if or $inzetSrc $melodie }}

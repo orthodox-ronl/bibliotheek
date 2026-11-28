@@ -12,7 +12,7 @@ weight: 10
 3. Zet bovenaan YAML met minstens `do`, `mode` en `tempo: 130`.
 4. `vsa validate pad\naar\bestand.vsa`
 5. Catalogus-`index.md` + slot-pagina (of compositieblad): shortcode `bieb` met de catalogus-id
-6. `scripts\products.cmd --kinds vsa` op die map, daarna `scripts\check.cmd --strict`. Commit `.vsa`, `.vsa.svg`, `.vsa.pdf` en `.vsa.mxl` samen.
+6. `scripts\products.cmd --kinds vsa` op die map, daarna `scripts\check.cmd --strict`. Commit de `.vsa` samen met de bestanden die `products` erbij schreef.
 {{< /cue >}}
 
 **Wat je nu doet:** de gezongen tekst in VSA-notatie zetten en via de
@@ -31,9 +31,8 @@ doet de build twee aparte dingen met hetzelfde `.vsa`-bestand:
 
 | Afgeleide | Rol op de pagina | Hoe maak je die |
 | --- | --- | --- |
-| `{stam}.vsa.svg` naast de `.vsa` | Het **plaatje** dat shortcode `bieb` toont | `scripts\products.cmd --kinds vsa` (samen met PDF en Coria-`.mxl`) |
-| `{stam}.vsa.pdf` naast de `.vsa` | (nog productketen; blad-download = **download-icoon** / `index.md.pdf`) | Zelfde commando |
-| `{stam}.vsa.mxl` naast de `.vsa` | **Oefenen** via tip-icoon **♪** (Coria) | Zelfde commando; export syllabificeert woorden tijdelijk, zonder je `.vsa` te wijzigen |
+| `{stam}.vsa.svg` naast de `.vsa` | Het **plaatje** dat shortcode `bieb` toont | `scripts\products.cmd --kinds vsa` |
+| `{stam}.vsa.mvsa` (met zetting) | Basis voor **Oefenen**, **Beluisteren** en de vierstemmige **Inzet** | Zelfde commando |
 
 `scripts\opkuisen.cmd` past **geen** Capella-/MusicXML-heuristieken toe op een
 `.vsa`. Met `--analyze` of `--dry-run` kan `opkuisen` wél `vsa validate`
@@ -113,10 +112,11 @@ automatische_inhoud: false
 
 7. Draai `scripts\products.cmd --kinds vsa` op de catalogusmap, daarna
    `scripts\check.cmd --strict`. `products --kinds vsa` schrijft
-   `{stam}.vsa.svg`, `{stam}.vsa.pdf` en `{stam}.vsa.mxl`. `check`
-   controleert die siblings en bouwt de site; `check` maakt ze niet.
+   `{stam}.vsa.svg` en, als er een zetting voor het stuk is,
+   `{stam}.vsa.mvsa` met afgeleiden. `check`
+   controleert die bestanden en bouwt de site; `check` maakt ze niet.
 
-   Commit **`.vsa`, `.vsa.svg`, `.vsa.pdf` en `.vsa.mxl` samen**. Op de
+   Commit **de `.vsa` en de geschreven afgeleiden samen**. Op de
    preview verschijnt het plaatje én tip-icoon **♪** met **Oefenen**.
 
 Catalogus-includes horen **niet** in de oefenhoek (geen verwijzing naar
@@ -130,8 +130,8 @@ waar het `.vsa`-bestand hoort en hoe het op de catalogus-site komt.
 ### Handmatige artefacten
 
 Zet je op de catalogus-`index.md` `manueel: true`, dan
-slaat `products --kinds vsa` die map over: geen `.vsa.svg`, geen `.vsa.pdf` en
-geen `.vsa.mxl`. Dat hoort bij een MuseScore-blad dat je zelf bijhoudt
+slaat `products --kinds vsa` die map over: geen `.vsa.svg` en
+geen `.vsa.mvsa`. Dat hoort bij een MuseScore-blad dat je zelf bijhoudt
 — zie [Print-vel](../../werktrajecten/print-vel/) en de gele banner op
 die cataloguspagina. Afspraak over namen en sporen:
 [Publicatiecontrole](/handleiding/start/publicatiecontrole/).
@@ -139,10 +139,10 @@ die cataloguspagina. Afspraak over namen en sporen:
 Een basispartituur-`.mscz` in dezelfde map toont op het scherm de PDF
 van dat spoor, niet de VSA-SVG.
 
-### Banner of check over `.vsa.mxl`
+### Banner of check over VSA-afgeleiden
 
 Rode banner “VSA-afgeleiden niet in orde”, of `check` rood op `main`: de
-`.vsa.mxl`, `.vsa.pdf` of `.vsa.svg` ontbreekt, is ouder dan de `.vsa`,
+`.vsa.svg` of `.vsa.mvsa` ontbreekt, is ouder dan de `.vsa`,
 of mist de herkomststempel. Oplossing: `scripts\products.cmd --kinds vsa`,
 daarna opnieuw `check`, en bron plus siblings committen. Zie ook
 [Als het misgaat](../../publiceren/3-als-het-misgaat/).
@@ -163,8 +163,8 @@ Daarna opnieuw previewen. `check` alleen vult de sibling niet aan.
 
 `vsa validate` is stil, catalogus en koormap verwijzen met hetzelfde id,
 na `products --kinds vsa` en `check` zie je het plaatje op de lokale preview,
-en er liggen verse `{stam}.vsa.svg`, `{stam}.vsa.pdf` en `{stam}.vsa.mxl`
-naast de `.vsa` (scherm, download en **Oefenen**), tenzij
+en er ligt een verse `{stam}.vsa.svg` (en met zetting `{stam}.vsa.mvsa`)
+naast de `.vsa`, tenzij
 `manueel: true` op die cataloguspagina staat (dan houd jij
 de afgeleiden zelf bij).
 

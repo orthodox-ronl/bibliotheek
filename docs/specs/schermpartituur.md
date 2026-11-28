@@ -210,7 +210,8 @@ of lager dan genoteerd.
 | Knop | **Inzet** met daarnaast het instelknopje (**±**, of de verschuiving), direct rechts van **VSA \| Partituur** (zonder die knop: rechts van **♪**), catalogus en koormap. Smal scherm met **VSA \| Partituur**: eigen regel direct eronder. Niet in print. |
 | Vier stemmen | Als het stuk een `….from-ir.musicxml` heeft (bij `@sectie`: die van de sectie). Eerste klinkende noot per stem: deel 1 `voice` 1 = S, `voice` 2 = A; deel 2 `voice` 1 = T, `voice` 2 = B. Rusten tellen niet. |
 | Alleen melodie | Alleen `.vsa` en geen from-ir: knop **Inzet 1 stem**, het paneel zegt dat alleen de melodie bekend is, en er klinkt één toon. De noot komt uit `data/inzet-melodie.json` (`scripts/build_inzet_melodie.py`, rekent met VSA-tooling; niet in git). |
-| Geen knop | Stukken met alleen `.mscz` en geen from-ir. |
+| Partituur | Geen from-ir maar wel een `{stam}.mscz.mxl`: zelfde knop en keuzes. Vier delen = S, A, T, B; eerste klinkende noot van `voice` 1 per deel. De pagina leest de XML uit `static/inzet/` (`scripts/build_inzet_melodie.py` pakt de `.mxl` uit; niet in git). Gaat vóór «alleen melodie». |
+| Geen knop | Partituur zonder `.mscz.mxl` (bijv. alleen `.print.mscz` met handmatige PDF) en zonder `.vsa`. |
 | Klank | Volgorde S, A, T, B; elke toon standaard 0,5 s, 0,1 s stilte ertussen; A4 = 440 Hz. Door de browser gemaakt (geen audiobestanden). |
 | Klank en toonlengte | Klank **Orgel** (standaard), **Fluit** of **Stemfluit**; toonlengte 0,3 · **0,5** · 0,8 · 1,2 · 2 s. Geldt voor alle stukken. |
 | Hoger/lager | Per halve toon, hoogstens 12. Eén **algemene** waarde voor alle stukken; een stuk (uitvoeringsvorm) kan een **eigen** waarde krijgen (keuze «Alleen voor dit stuk»). Wijzigen geldt voor wat bij dat stuk gekozen is. Eigen begint op de algemene waarde; terug naar Algemeen wist de eigen waarde. |
@@ -237,7 +238,7 @@ de notennaam.
 | --- | --- |
 | Tekst | `Inzet SATB: mi,do,so,do (A,F,C,F)`; alleen de melodie bekend: `Inzet: mi (A)`. |
 | Wanneer | Alleen als de bron op het blad een `.vsa` is (ook bij de weergavekeuze en translit). Niet bij partituur, `@sectie`, inline `::: vsa` of tekstblad. |
-| Noten | Zelfde bronkeuze als de knop **Inzet** (§2.4), berekend door VSA-tooling `vsa.beginnoten` ([from-ir §Beginnoten](https://github.com/orthodox-ronl/VSA-tooling/blob/main/docs/formats/from-ir.md)). |
+| Noten | Voor VSA-stukken dezelfde bronkeuze als de knop **Inzet** (§2.4), berekend door VSA-tooling `vsa.beginnoten` ([from-ir §Beginnoten](https://github.com/orthodox-ronl/VSA-tooling/blob/main/docs/formats/from-ir.md)). |
 | Toonhoogte | Zoals genoteerd; de instellingen van de koorleider op het scherm tellen niet. |
 | Plaats | Op dezelfde bladzijde als het eerste systeem van het stuk. |
 | Ontbreekt | Kent de gebruikte VSA-tooling `vsa.beginnoten` niet, of zijn er geen beginnoten: geen regel, wel een waarschuwing bij het eerste geval. |

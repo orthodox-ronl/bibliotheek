@@ -40,11 +40,11 @@ Werkbank (input/ + _werk/)
     v
 Opnemen in de catalogus  (bieb accepteer → Catalogus)
     |
-    +-- Basispartituur  ->  PDF + Coria-.mxl + .mscz.mp3
-    +-- VSA             ->  .vsa.svg + Coria-.vsa.mxl + .vsa.pdf + .vsa.mp3
-    +-- mvsa            ->  Coria-.mxl + PDF + SVG + Score-IR + from-ir + .mp3
+    +-- Basispartituur  ->  Coria-.mxl + SVG + .mscz.mp3
+    +-- VSA             ->  .vsa.svg + .vsa.mvsa (met zetting) + .vsa.mp3
+    +-- mvsa            ->  Coria-.mxl + SVG + Score-IR + from-ir + .mp3
     +-- Print-vel       ->  handmatige PDF
-    +-- Tekstblad       ->  .tekstblad.md -> .tekstblad.pdf
+    +-- Tekstblad       ->  .tekstblad.md -> .tekstblad.scherm.html
     |
     v
 Site-build  (check / build / serve, of CI)  ->  generated/site + GitHub Pages
@@ -65,9 +65,9 @@ komt uit de catalogus-siblings hierboven.
 | --- | --- | --- |
 | Opnemen in de catalogus | Ruw bestand bewaren en later als klaar oefenbestand in de catalogus zetten | [Opnemen](opnemen-in-catalogus/) |
 | Catalogus-id hernoemen | Zangstuk-/variant-/uitvoeringsvorm-id wijzigen inclusief producten en 1:1-koormap-slots | [Hernoemen](zangstuk-hernoemen/) |
-| Basispartituur | MuseScore-basispartituur naar A4-PDF en Coria-`.mxl` | [Basispartituur](basispartituur/) |
-| VSA | Eenstemmige `.vsa` naar `.vsa.svg`, Coria-`.vsa.mxl` en A4-`.vsa.pdf` | [VSA](vsa/) |
-| mvsa | Meerstemmige `.mvsa` naar Coria-MXL, A4-PDF, koormap-SVG, Score-IR en OSMD-MusicXML | [mvsa](mvsa/) |
+| Basispartituur | MuseScore-basispartituur naar Coria-`.mxl` en scherm-SVG | [Basispartituur](basispartituur/) |
+| VSA | Eenstemmige `.vsa` naar `.vsa.svg` en (met zetting) `.vsa.mvsa` | [VSA](vsa/) |
+| mvsa | Meerstemmige `.mvsa` naar Coria-MXL, koormap-SVG, Score-IR en OSMD-MusicXML | [mvsa](mvsa/) |
 | audio | Preview-`.mp3` voor Beluisteren (zelfde bronnen als Coria-MXL) | [audio](audio/) |
 | Print-vel | Print-`.mscz` met handmatige PDF, buiten de basispartituur-keten | [Print-vel](print-vel/) |
 | Tekstblad | Liturgische tekst/dialoog: `.tekstblad.md` naar A4-PDF | [Tekstblad](tekstblad/) |

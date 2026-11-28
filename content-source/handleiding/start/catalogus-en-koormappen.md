@@ -81,8 +81,8 @@ bladtitel; anders uit de mapnaam. Bij elk muziekblok: tip-icoon **♪** voor
 met de gewone of de translit-MusicXML, automatisch volgens de
 translit-knoppen (geen keuze «gewoon / translit» in het ♪-menu).
 Boven de muziek, naast **VSA | Partituur**, staat de knop **Inzet**: de eerste noot van sopraan, alt,
-tenor en bas klinkt na elkaar. De noten komen uit het product
-`.from-ir.musicxml`. Bij een stuk met alleen een `.vsa` heet de knop
+tenor en bas klinkt na elkaar. Dit werkt bij VSA-notatie en bij
+partituren. Bij een stuk met alleen een `.vsa` heet de knop
 **Inzet 1 stem** en klinkt alleen de beginnoot van de melodie.
 
 Met **±** naast **Inzet** stelt de koorleider in:

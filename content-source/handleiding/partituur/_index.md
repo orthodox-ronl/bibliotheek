@@ -25,7 +25,7 @@ Drie begrippen — meng ze niet door elkaar:
 | **Layouten** | Zelfde scriptstap in gewone taal. Na elke MuseScore-edit **opnieuw**, vóór PDF/Coria. | [Standaard-.mscz](3-standaard-mscz/), [reviewen](4-reviewen/) |
 
 Na elke wijziging in MuseScore: opslaan → **normaliseren / layouten** → pas
-daarna PDF en Coria-`.mxl` ([PDF en Coria](5-pdf-en-coria/),
+daarna Coria-`.mxl` en SVG ([Coria en SVG](5-pdf-en-coria/),
 [afgeleiden](6-afgeleiden/)).
 
 Naast dit partituur-spoor bestaat een **print-`.mscz`** (`*.print.mscz`): een
