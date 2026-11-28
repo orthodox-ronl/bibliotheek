@@ -280,9 +280,10 @@ def remove_obsolete_translit(source: Path) -> list[Path]:
         removed.append(path)
         if not match[1]:
             drop_keys.add(key)
-    keep = source.with_name(f"{source.name}.svg")
-    if drop_keys and keep.is_file():
-        write_products_meta(source, {"svg": keep}, merge=True, drop_keys=drop_keys)
+    if drop_keys:
+        from vsa.products_meta import drop_product_keys
+
+        drop_product_keys(source, drop_keys)
     return removed
 
 

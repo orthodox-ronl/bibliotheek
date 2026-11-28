@@ -1,58 +1,65 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "ektinia-dringend-bulgaarse-melodie-dinev.mvsa",
   "bron_sha256": "d9260aa12f58fc5b45185b304bb1cdf7747a3bf52e4cb1c505f0ea20224b568e",
-  "generated_at": "2026-11-27T19:48:27+00:00",
+  "invoer": {
+    "bron": "d9260aa12f58fc5b45185b304bb1cdf7747a3bf52e4cb1c505f0ea20224b568e",
+    "woorden": "bb9845f02e82bd52466fdab31245383c3397f0f624adfe4d67789bafb126e575",
+    "template": "",
+    "recept": 1,
+    "sha256": "d0f704d562878a71d0a7b4464fbbdc00a0bb93e9081dbab1bca7dfd7718588aa"
+  },
+  "generated_at": "2026-11-28T20:41:05+00:00",
   "products": {
     "from-ir": {
       "file": "ektinia-dringend-bulgaarse-melodie-dinev.mvsa.from-ir.musicxml",
       "sha256": "c550d8591261d041a31ac03ac9d82f872fd8c236d92c2f443157e35fa8028795",
-      "generated_at": "2026-11-27T19:31:48+00:00"
+      "generated_at": "2026-11-28T20:37:49+00:00"
     },
     "lyrics": {
       "file": "ektinia-dringend-bulgaarse-melodie-dinev.mvsa.lyrics.txt",
-      "sha256": "347766c3021383ca699523b5e168f8f3cfbed3ff1752ed2db1001557d47d67ce",
-      "generated_at": "2026-11-27T19:31:48+00:00"
+      "sha256": "f78c87a29424f4bbe958980d0b022cd40e6250d3e8cd717ae03c664ad56ff082",
+      "generated_at": "2026-11-28T20:37:49+00:00"
     },
     "mp3": {
       "file": "ektinia-dringend-bulgaarse-melodie-dinev.mvsa.mp3",
-      "sha256": "9dc204df5ee9b61aa3b92336c098efb297dc0dd108645d7201173937e41ee102",
-      "generated_at": "2026-11-27T19:31:48+00:00"
+      "sha256": "61d3e853a0658350617ff3f99dfab7a77e30cacb54603594712e5c70b453dee2",
+      "generated_at": "2026-11-28T20:37:49+00:00"
     },
     "mxl": {
       "file": "ektinia-dringend-bulgaarse-melodie-dinev.mvsa.mxl",
-      "sha256": "c09299fe99671b78eee9644191bf5b0bbda89181f2609bd62f8ade525bdbcb90",
-      "generated_at": "2026-11-27T19:32:04+00:00"
+      "sha256": "cb68d7c22e945107849a5e2a71240af8922be2d4cc0d0c155248f3b5361420f8",
+      "generated_at": "2026-11-28T20:37:56+00:00"
     },
     "mxl-translit": {
       "file": "ektinia-dringend-bulgaarse-melodie-dinev.mvsa.translit.mxl",
-      "sha256": "0663990a35958706cb1e986365b3c88b4bed10e6e1ffed00bd6b1a037cea0f39",
-      "generated_at": "2026-11-27T19:32:04+00:00"
+      "sha256": "d4ffdaab951ca81fe022e1091ba7a67894ea0e2305b85b7fdc576244f07bf202",
+      "generated_at": "2026-11-28T20:37:56+00:00"
     },
     "score-ir": {
       "file": "ektinia-dringend-bulgaarse-melodie-dinev.mvsa.score-ir.json",
       "sha256": "5cc1af6174f01d7bdef0f18fe5f38a223b81be38753b33c01504946323921ccb",
-      "generated_at": "2026-11-27T19:31:48+00:00"
+      "generated_at": "2026-11-28T20:37:49+00:00"
     },
     "svg": {
       "file": "ektinia-dringend-bulgaarse-melodie-dinev.mvsa.svg",
-      "sha256": "51030100973c5a6b6af3cb4a63ae86c2ffaa648ffb2559b0853086d404cac96f",
-      "generated_at": "2026-11-27T19:48:27+00:00"
+      "sha256": "91db460dd77ca25aad8c770a7b0e018d80ebe5e262244ff2540477dd27759cd2",
+      "generated_at": "2026-11-28T20:41:05+00:00"
     },
     "svg-translit-beide": {
       "file": "ektinia-dringend-bulgaarse-melodie-dinev.mvsa.translit.svg",
-      "sha256": "1a16840897149d4cce7ae7343de368d995daee4c501c995a0fa28dbe46447051",
-      "generated_at": "2026-11-27T19:32:03+00:00"
+      "sha256": "8cca521e6270b95b17bd1e4a4fa7b7e750235e220f87acb33e647b40905f7351",
+      "generated_at": "2026-11-28T20:37:55+00:00"
     },
     "svg-translit-ksl": {
       "file": "ektinia-dringend-bulgaarse-melodie-dinev.mvsa.translit-ksl.svg",
-      "sha256": "5b201edc2758cebec97cd4e39989611712a8027935f10e734957102644385c96",
-      "generated_at": "2026-11-27T19:32:03+00:00"
+      "sha256": "c8e5e86447489d9d2a5c68b6353cc0159de8295f064701c26296f7e405a9bf12",
+      "generated_at": "2026-11-28T20:37:55+00:00"
     },
     "svg-translit-nls": {
       "file": "ektinia-dringend-bulgaarse-melodie-dinev.mvsa.translit-nls.svg",
-      "sha256": "0dc3f174424686d29401a8a7936932129648602b7768e464fd78bacb882a0730",
-      "generated_at": "2026-11-27T19:32:03+00:00"
+      "sha256": "dd9a8051a76d99e0e5bac53a4b655100bcd3782f664c8dcfb3ce9ba814d40ae2",
+      "generated_at": "2026-11-28T20:37:55+00:00"
     }
   }
 }
