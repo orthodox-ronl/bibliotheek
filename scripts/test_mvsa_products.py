@@ -143,6 +143,8 @@ class SyncCallsToolingProductsTests(unittest.TestCase):
             write_meta.assert_called_once_with(mvsa, {"svg": svg}, merge=True)
             sync_translit_svg.assert_called_once_with(mvsa, dry_run=False, force=True)
             sync_translit_mxl.assert_not_called()
+            # hele-stuk-svg krijgt een herkomststempel (anders blijft dry-run hem melden)
+            self.assertTrue(sync._stamp_ok_svg(svg, sync.source_sha256(mvsa)))
 
 
 class StampOkTests(unittest.TestCase):
