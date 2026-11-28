@@ -21,7 +21,8 @@ scripts\pdf.cmd content-source\catalogus\<zangstuk>
 scripts\check.cmd --strict
 ```
 Commit de `.tekstblad.md` samen met `.tekstblad.scherm.html` en de
-block-SVG’s; commit `index.md.pdf` na `pdf.cmd`.
+block-SVG’s. `index.md.pdf` hoort niet in git; `pdf.cmd` is voor je lokale
+controle.
 {{< /cue >}}
 
 ## Waartoe
@@ -80,9 +81,10 @@ scripts\pdf.cmd content-source\catalogus\dialoog-met-diaken
 
 - **Wel:** `check_tekstblad_products.py` controleert of de `.tekstblad.md`
   bestaat (statusbestand).
-- **Niet:** scherm-SVG’s of `index.md.pdf` opnieuw genereren op GitHub
-  Actions. Maak die **lokaal** (`products --kinds tekstblad`, `pdf.cmd`)
-  en commit ze samen met de bron.
+- **Wel:** GitHub bouwt `index.md.pdf` en zet die op R2 (op `development`
+  en `main`).
+- **Niet:** scherm-SVG’s opnieuw genereren op GitHub Actions. Maak die
+  **lokaal** (`products --kinds tekstblad`) en commit ze samen met de bron.
 
 ## Handmatig
 

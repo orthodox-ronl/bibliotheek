@@ -78,15 +78,16 @@ look: [schermpartituur.md](specs/schermpartituur.md) §1.
 | Coria-contract             | bestaande `.mscz.mxl` / `.mvsa.mxl` (incl. `….vsa.mvsa.mxl`; legacy `….vsa.mxl` nog mono) | `mxl validate` (mono / satb)                                                                                                                                                                                       | **Actief** (`check_mxl_playback_contract`)                                                                                                       |
 | VSA-SVG (legacy pad)       | `.vsa`                                                                                    | `static/vsa/bladermap/….svg`                                                                                                                                                                                       | **Legacy**; scherm gebruikt sibling `.vsa.svg` (zie VSA hierboven). Optioneel nog `python scripts\sync_oefenhoek_index.py --svg`                 |
 
-CI genereert geen MuseScore-/PDF-/audio-producten en geen sibling-SVG
+CI genereert geen MuseScore-/audio-producten, geen product-PDF’s en geen sibling-SVG
 (`.vsa.svg` / `.mvsa.svg`). Wel, vóór Hugo, een legacy bladermap-plaatje
 uit `.vsa` (`python scripts\sync_oefenhoek_index.py --svg`) voor het geval de sibling-SVG nog
 ontbreekt. Het scherm gebruikt de sibling. Koormap-blad
 `index.md.pdf` hoort niet bij `products.cmd`: lokaal eerst
 `scripts/products.cmd` (verse sibling-SVG’s), daarna `scripts/pdf.cmd`.
-Blad-PDF’s niet in git; op `development` de diff naar R2 met
-`r2-pdf-upload --env development`, na merge naar main
-`r2-pdf-promote`. Op main geen getrackte blad-PDF’s. `pdf.cmd` gebruikt bij voorkeur die
+Blad-PDF’s niet in git; de Pages-workflow bouwt ze en zet op `development`
+de diff op R2 `development/`, op `main` de volledige set op
+`production/` ([pdf-r2.md](plans/pdf-r2.md)). Op main geen getrackte
+blad-PDF’s. `pdf.cmd` gebruikt bij voorkeur die
 product-SVG’s;
 ontbreekt of is de SVG verouderd (stamp), dan exporteert het lokaal
 opnieuw. Wel in `check` (`check_index_md_pdf.py`): ontbrekend of ouder

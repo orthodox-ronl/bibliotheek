@@ -24,7 +24,8 @@ Naamgevingsconventie voor conversies (tooling):
   bijv. `{stam}.vsa.svg`, `{stam}.vsa.mvsa`, `{stam}.mscz.pdf`,
   `{stam}.vsa.lyrics.txt`
 - **Publicatiecontrole** = versheidscontrole op site-producten (sibling +
-  herkomststempel); CI genereert niet, jij wel lokaal
+  herkomststempel); CI genereert die niet, jij wel lokaal (de blad-PDF's bouwt
+  GitHub wel zelf)
 - **Gebreken** = `gebreken: true` op catalogus-leaf of variant-/zangstuk-`_index`
   (overerving; rode stempel op scherm/SVG/PDF) — zie
   [Status en check](/handleiding/publiceren/2-status-en-check/); niet hetzelfde
@@ -277,7 +278,7 @@ of **stale**. Ontbreekt het sibling-bestand → **missing**.
 | Koormap-/catalogus-blad `index.md.pdf`                     | waarschuwing; met `--strict` fout    | fout (`--fail`)              |
 | Coria-fingerprints + Hugo                                  | ja                                   | ja                           |
 
-CI **genereert geen** MuseScore-/PDF-/audio-producten en geen sibling-SVG
+CI **genereert geen** MuseScore-/audio-producten, geen product-PDF's en geen sibling-SVG
 (`.vsa.svg` / `.mvsa.svg` / translit-SVG). Vernieuw die lokaal
 (`products --kinds all`, of apart `products --kinds vsa`, `mscz`,
 `tekstblad`, `mvsa`, `audio`, eventueel `import-mvsa`) en commit

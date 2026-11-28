@@ -83,8 +83,19 @@ translit-knoppen (geen keuze «gewoon / translit» in het ♪-menu).
 Boven de muziek, naast **VSA | Partituur**, staat de knop **Inzet**: de eerste noot van sopraan, alt,
 tenor en bas klinkt na elkaar. De noten komen uit het product
 `.from-ir.musicxml`. Bij een stuk met alleen een `.vsa` heet de knop
-**Inzet 1 stem** en klinkt alleen de beginnoot van de melodie. Met **±**
-stelt de koorleider de inzet hoger of lager in (algemeen of per stuk).
+**Inzet 1 stem** en klinkt alleen de beginnoot van de melodie.
+
+Met **±** naast **Inzet** stelt de koorleider in:
+
+- **hoger of lager**, per halve toon: **Algemeen** (alle stukken) of
+  **Alleen voor dit stuk** (de knop wordt dan oranje);
+- **TB octaaf hoger**: tenor en bas een octaaf hoger;
+- **Klank** (Orgel, Fluit of Stemfluit) en **Toonlengte**.
+
+De keuzes blijven op het eigen apparaat en in die browser. In de
+pagina-PDF staat boven elk stuk in VSA-notatie een regel zoals
+`Inzet SATB: mi,do,so,do (A,F,C,F)`, zoals genoteerd; zie
+[pdf](../scripts/pdf/).
 Pagina-PDF bouwen: [pdf](../scripts/pdf/).
 
 **Spiekbriefje voor beheerders:** [Koormap-blad schrijven](koormap-blad/).

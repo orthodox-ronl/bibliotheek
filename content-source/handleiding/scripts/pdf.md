@@ -49,8 +49,9 @@ het **download-icoon** de translit-knoppen (geen knop → basis-PDF;
 in Cyrillische letters. `check --strict`
 eist de translit-PDF’s nog niet; wél de basis-`index.md.pdf`.
 
-Dit commando hoort niet bij `products`, `products --kinds all` of de
-Pages-build. **Volgorde:** eerst catalogus-siblings vernieuwen met
+Dit commando hoort niet bij `products` of `products --kinds all`. Voor de
+site hoef je het niet zelf te draaien: GitHub bouwt de blad-PDF's met
+dezelfde code (zie [Op de site](#op-de-site)). **Volgorde:** eerst catalogus-siblings vernieuwen met
 [products](../products/) (`.mvsa.svg` / `.vsa.svg` / `.mscz.svg` en
 eventuele translit-SVG’s), daarna pas `pdf.cmd`. Zo gebruikt de
 pagina-PDF de verse product-SVG’s. Ontbreekt of is een sibling-SVG
@@ -59,10 +60,7 @@ verouderd (herkomststempel past niet bij de bron), dan exporteert
 van `products`. Gewijzigde koormap-`index.md` meenemen na een git-edit:
 [products-changed](../products-changed/). De pagina-PDF maak je lokaal
 uit de **notatiebronnen**, de sibling-SVG’s en de Markdown-layout.
-Op de site: lokale PDF als die in de build zit (WIP), anders R2
-`production/`. Op `main` geen blad-PDF’s in git; na stabiele upload:
-[r2-pdf-upload](../r2-pdf-upload/) en [r2-pdf-opschonen](../r2-pdf-opschonen/)
-`--apply`. Op development mag een WIP-PDF wél in git. MuseScore 4 is
+MuseScore 4 is
 nodig voor `.mvsa`/`.mscz`-SVG-export (en dus zodra de pagina zulke
 bronnen of `pdf-bijelkaar` gebruikt).
 
@@ -134,6 +132,23 @@ het tekstblad-frontmatter, toelichting uit gewone alinea’s in de leaf-`index.m
 daarna de getrimde inhoud van het tekstblad-PDF (onderste witruimte weg),
 idealiter op één A4.
 
+## Op de site
+
+Blad-PDF's staan niet in git. Na een wijziging op `development` of een
+samenvoeging naar `main` bouwt GitHub ze en zet ze op Cloudflare R2; zelf
+uploaden is niet nodig. Zie
+[Blad-PDF op R2](../../publiceren/blad-pdf-op-r2/).
+
+## Inzetregel boven VSA-stukken
+
+Staat een stuk als **VSA-notatie** op het blad, dan komt erboven een kleine
+regel met de beginnoten zoals genoteerd, bijvoorbeeld
+`Inzet SATB: mi,do,so,do (A,F,C,F)`: eerst do-re-mi, daarachter de
+notennamen. Is alleen de melodie bekend, dan bijvoorbeeld `Inzet: mi (A)`.
+Bij een partituur staat er geen regel. De noten berekent VSA-tooling; is
+die te oud, dan meldt `pdf.cmd` dat en laat de regel weg. Werk dan je
+VSA-tooling bij en draai `pdf.cmd` met `--force`.
+
 # OPTIONS
 
 | Optie              | Betekenis                                                                          |
@@ -166,9 +181,10 @@ scripts\pdf.cmd tweede-antifoon\weekdagen\hemelum
 # WHEN
 
 Je hebt de shortcodes op een slot-pagina gezet of gewijzigd en wilt de
-**download-icoon** een actuele pagina-PDF geven. Ook vóór
-push/PR: `check` (en CI) eist die PDF bij bladen met `bieb`/`muziek`
-waar een notatiebron bestaat — zie [check](../check/). Na een
+**download-icoon** lokaal (`serve`) een actuele pagina-PDF geven, of het
+blad vooraf wilt bekijken. Ook vóór
+push/PR: `check --strict` eist lokaal die PDF bij bladen met
+`bieb`/`muziek` waar een notatiebron bestaat — zie [check](../check/). Na een
 notatiewijziging: eerst [products](../products/) voor die bronnen, dan
 `pdf.cmd` voor de bladermap-pagina’s die ernaar verwijzen.
 

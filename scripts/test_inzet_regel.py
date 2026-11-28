@@ -1,0 +1,36 @@
+"""Regel "Inzet ..." op de blad-PDF (schermpartituur §2.5)."""
+
+from pathlib import Path
+
+import pytest
+
+import inzet_regel as m
+
+
+def test_alleen_bij_vsa(tmp_path: Path) -> None:
+    assert m.inzet_bron(tmp_path / "a.mvsa") is None
+    assert m.inzet_bron(tmp_path / "a.vsa.mvsa") is None
+    assert m.inzet_bron(tmp_path / "a.mscz") is None
+
+
+def test_zelfde_bronkeuze_als_op_het_scherm(tmp_path: Path) -> None:
+    vsa = tmp_path / "a.vsa"
+    assert m.inzet_bron(vsa) == vsa  # alleen melodie
+    for naam in ("a.vsa.mvsa.from-ir.musicxml", "b.mvsa.translit.from-ir.musicxml",
+                 "b.mvsa@x.from-ir.musicxml"):
+        (tmp_path / naam).write_text("", encoding="utf-8")
+    assert m.inzet_bron(vsa).name == "a.vsa.mvsa.from-ir.musicxml"
+    (tmp_path / "z.mvsa.from-ir.musicxml").write_text("", encoding="utf-8")
+    assert m.inzet_bron(vsa).name == "z.mvsa.from-ir.musicxml"
+
+
+def test_regel(tmp_path: Path) -> None:
+    pytest.importorskip("vsa.beginnoten")
+    vsa = tmp_path / "a.vsa"
+    vsa.write_text("---\ndo: F4\n---\n\\==ligt{Heer}\n", encoding="utf-8")
+    assert m.inzet_regel(vsa) == "Inzet: do (F)"
+    leaf = (
+        Path(__file__).resolve().parents[1] / "content-source" / "catalogus"
+        / "communievers" / "looft-de-heer-in-de-hemelen" / "groningen"
+    )
+    assert m.inzet_regel(leaf / "x.vsa") == "Inzet SATB: mi,do,so,do (A,F,C,F)"

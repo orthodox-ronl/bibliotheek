@@ -40,6 +40,7 @@ if str(_SCRIPTS) not in sys.path:
 
 import weergave  # noqa: E402
 import weergave  # noqa: E402
+from inzet_regel import inzet_bron, inzet_regel  # noqa: E402
 from cli_style import (  # noqa: E402
     add_verbose_argument,
     atomic_replace,
@@ -63,6 +64,8 @@ CATALOGUS = CONTENT / "catalogus"
 _A4_W = 595.28
 _A4_H = 841.89
 _MARGIN = 28.0  # ~10 mm; tooling --compact zet Style-marges al strakker
+_INZET_PT = 9.0  # regel "Inzet ..." boven een stuk in VSA-notatie
+_INZET_H = _INZET_PT * 1.35 + 2.0
 # Minimale gap (SVG user space) tussen staflijn-clusters = nieuw systeem
 _SYSTEM_GAP_MIN = 200.0
 
@@ -1402,6 +1405,9 @@ def _wissel_deps(stukken: list[weergave.Wisselbaar]) -> list[Path]:
         deps.append(stuk.leaf / "index.md")
         for src in stuk.bronnen.values():
             deps += [src, product_svg_path(src)]
+            noten = inzet_bron(src)
+            if noten and noten != src:
+                deps.append(noten)
     return deps
 
 
@@ -1514,6 +1520,9 @@ def pagina_pdf_job(md_path: Path) -> PaginaPdfJob | None:
         ):
             deps.append(src)
             deps.append(product_svg_path(src))
+            noten = inzet_bron(src)
+            if noten and noten != src:
+                deps.append(noten)
         deps += [svg for _src, _modus, svg in _sectie_translit_svgs(flows)]
     except FileNotFoundError:
         return None
@@ -2606,6 +2615,7 @@ def _compose_flow_svg(
         ) from exc
 
     svg_series: dict[str, list[Path]] = {}
+    inzetten: dict[str, str] = {}  # stuk-key → regel "Inzet ..."
     # Documentvolgorde (inclusief herhaalde ids) voor schaal/hoogte-som.
     music_keys: list[str] = []
     for item in flow.items:
@@ -2615,6 +2625,9 @@ def _compose_flow_svg(
             if key in svg_series:
                 continue
             source = item.bron()
+            regel = None if _ref_sectie(item.uv_id) else inzet_regel(source)
+            if regel:
+                inzetten[key] = regel
             from input_paths import rel_for_log
 
             detail(f"  bron {rel_for_log(source, repo_root=ROOT)}")
@@ -2690,6 +2703,7 @@ def _compose_flow_svg(
             + n_text * max(36.0, _PROSE_PT * 2.4)
             + (n_gaps + n_page_gaps) * gap
             + space_pts
+            + sum(_INZET_H for key in music_keys if key in inzetten)
         )
         s_h = ((avail - fixed) / sum_sh) if sum_sh > 1e-6 else 1.0
         s_w = content_w / max_sw if max_sw > 0 else 1.0
@@ -2865,6 +2879,22 @@ def _compose_flow_svg(
                 dims = sizes[key]
                 cut_lists = cuts_map[key]
                 use_cuts = not item.compact
+                regel = inzetten.get(key)
+                if regel:
+                    # Samen met het eerste systeem op dezelfde bladzijde.
+                    sh0 = dims[0][1]
+                    eerste = cut_lists[0][0] if use_cuts and len(cut_lists[0]) > 1 else sh0
+                    nodig = _INZET_H + eerste * scale
+                    if y + nodig > _A4_H - _MARGIN and y > _MARGIN + 1:
+                        new_page()
+                    _draw_lines(
+                        regel,
+                        fontsize=_INZET_PT,
+                        fontfile=font_reg,
+                        fontname="koormap-prose",
+                        align="links",
+                        pad=2.0,
+                    )
                 for page_i, (src, (sw, sh), cuts) in enumerate(
                     zip(docs, dims, cut_lists)
                 ):
@@ -2959,6 +2989,9 @@ def build_one(md_path: Path, *, force: bool = False) -> Path | None:
     deps = [md_path, *_wissel_deps(stukken)]
     for src in _flow_sources(eerste):
         deps += [src, product_svg_path(src)]
+        noten = inzet_bron(src)
+        if noten and noten != src:
+            deps.append(noten)
     deps += [svg for _src, _modus, svg in _sectie_translit_svgs(eerste)]
 
     # Verouderde combinaties (andere standaard of andere stukken) opruimen.
