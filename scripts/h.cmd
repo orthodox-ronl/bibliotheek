@@ -94,7 +94,9 @@ echo     grenzen werkbank vs catalogus
 echo   pdf
 echo     PDF van een koormap- of catalogusblad ^(index.md.pdf^)
 echo   r2-pdf-upload
-echo     blad-PDF's naar Cloudflare R2 ^(alleen production/^)
+echo     noodmiddel: blad-PDF's naar Cloudflare R2 ^(GitHub doet dit zelf^)
+echo   r2-pdf-promote
+echo     noodmiddel: R2 development/ naar production/
 echo   r2-pdf-opschonen
 echo     wis lokale PDF's die gelijk zijn aan R2
 echo.

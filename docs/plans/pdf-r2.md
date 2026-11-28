@@ -60,4 +60,5 @@ Op `main`: CI weigert getrackte blad-PDF’s.
 ## Preview-waarschuwing
 
 Niet-leeg manifest → banier op preview: er staan N preview-PDF’s op R2
-`development/`; na merge naar main horen die gepromoveerd en gewist.
+`development/`. Na een merge naar `main` zet de Pages-workflow de PDF’s
+zelf op `production/`; er is geen handmatige stap.

@@ -100,14 +100,16 @@ of met [products (vsa)](../vsa-products/),
 [products (lyrics)](../lyrics-products/); vernieuw
 import-siblings met [import-mvsa](../import-mvsa/); herstel id’s met
 [ensure-bibliotheek-id](../ensure-bibliotheek-id/) of
-[layout](../layout/). CI genereert geen MuseScore-/PDF-/audio-/lyrics-producten en geen
+[layout](../layout/). CI genereert geen MuseScore-/audio-/lyrics-producten, geen product-PDF’s en geen
 sibling-SVG (`.vsa.svg` / `.mvsa.svg`); wel de zoekindex en de legacy
 bladermap-SVG bij elke site-deploy.
 
-`pdf.cmd` genereert CI niet. `check` controleert lokale `index.md.pdf`
+GitHub bouwt de blad-PDF's zelf (op `development` en `main`, zie
+[Blad-PDF op R2](../../publiceren/blad-pdf-op-r2/)) en controleert je
+lokale PDF's niet. `check` op je computer controleert lokale `index.md.pdf`
 versheid waar die bestaat (`check_index_md_pdf.py`). Ontbreekt of
 verouderd: waarschuwing; fout met `--strict`. Op **main** mag geen
-blad-PDF getrackt zijn (guard). Stabiele PDF’s: R2 +
+blad-PDF getrackt zijn (guard). Lokale PDF's opruimen kan met
 [r2-pdf-opschonen](../r2-pdf-opschonen/).
 
 Per productcontrole zie je eerst wat er getest wordt, dan tellingen
