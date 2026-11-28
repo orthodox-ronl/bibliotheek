@@ -45,6 +45,7 @@ from product_meta import (
 )
 from product_regen import RegenPolicy, list_source_paths
 from score_filenames import is_derived_mscz
+from street_meta import stamp_ok_or_meta, write_products_meta
 from sync_import_mvsa import is_import_mvsa
 from sync_mscz_products import is_print_mscz
 from sync_vsa_products import folder_is_handmatig, playback_vsa_for_export
@@ -182,6 +183,7 @@ def sync_one(job: AudioJob, *, dry_run: bool) -> None:
             generated_at=generated_at,
             generator=GENERATOR_AUDIO,
         )
+        write_products_meta(job.source, {"mp3": mp3}, merge=True)
 
 
 class AudioKind:
@@ -198,6 +200,12 @@ class AudioKind:
         job = _job_for(source)
         exists = job.product.is_file()
         stamp_ok = _stamp_ok(job) if exists else False
+        if exists and job.kind != SOURCE_KIND_PARTITUUR:
+            # vsa/mvsa: versheid uit products-meta (zoals de andere sporen).
+            # Een .mscz houdt de partituur-hash-stempel (inhoud, niet bestandsbytes).
+            stamp_ok = stamp_ok_or_meta(
+                source, required_keys={"mp3"}, stamp_ok=stamp_ok
+            )
         return [
             ProductSlot(
                 path=job.product,
