@@ -20,6 +20,7 @@ from product_meta import (
     FIELD_SOURCE_SHA,
     read_mvsa_stamp,
 )
+from street_meta import issues_from_meta_or
 from sync_lyrics_products import (
     DEFAULT_ROOT,
     collect_lyric_sources,
@@ -61,6 +62,42 @@ def _bladermap_key(source: Path) -> str:
     return rel_for_log(source.parent, repo_root=REPO_ROOT)
 
 
+def _stamp_issues(
+    lyrics: Path, src_hash: str, expect_kind: str
+) -> list[Issue]:
+    """Controle op de stempel in de .lyrics.txt zelf."""
+    issues: list[Issue] = []
+    stamp = read_mvsa_stamp(lyrics)
+    kind = stamp.get(FIELD_SOURCE_KIND, "")
+    got = stamp.get(FIELD_SOURCE_SHA, "")
+    if not got:
+        issues.append(
+            Issue(
+                "unstamped_lyrics",
+                _rel(lyrics),
+                "lyrics.txt mist vsa-source-sha256 (opnieuw products --kinds lyrics)",
+            )
+        )
+    elif kind and kind != expect_kind:
+        issues.append(
+            Issue(
+                "wrong_kind",
+                _rel(lyrics),
+                f"lyrics source-kind is {kind!r}, verwacht {expect_kind!r}",
+            )
+        )
+    elif got != src_hash:
+        when = stamp.get(FIELD_GENERATED_AT, "?")
+        issues.append(
+            Issue(
+                "stale_lyrics",
+                _rel(lyrics),
+                f"lyrics ouder dan bron (stamp {when})",
+            )
+        )
+    return issues
+
+
 def check_one(source: Path) -> FolderStatus:
     lyrics = product_path_for_source(source)
     issues: list[Issue] = []
@@ -76,32 +113,19 @@ def check_one(source: Path) -> FolderStatus:
             )
         )
     else:
-        stamp = read_mvsa_stamp(lyrics)
-        kind = stamp.get(FIELD_SOURCE_KIND, "")
-        got = stamp.get(FIELD_SOURCE_SHA, "")
-        if not got:
-            issues.append(
-                Issue(
-                    "unstamped_lyrics",
-                    _rel(lyrics),
-                    "lyrics.txt mist vsa-source-sha256 (opnieuw products --kinds lyrics)",
-                )
-            )
-        elif kind and kind != expect_kind:
-            issues.append(
-                Issue(
-                    "wrong_kind",
-                    _rel(lyrics),
-                    f"lyrics source-kind is {kind!r}, verwacht {expect_kind!r}",
-                )
-            )
-        elif got != src_hash:
-            when = stamp.get(FIELD_GENERATED_AT, "?")
-            issues.append(
-                Issue(
-                    "stale_lyrics",
-                    _rel(lyrics),
-                    f"lyrics ouder dan bron (stamp {when})",
+        def _stamps() -> list[Issue]:
+            return _stamp_issues(lyrics, src_hash, expect_kind)
+
+        if source.suffix.lower() == ".mscz":
+            issues.extend(_stamps())  # partituur-hash (inhoud, niet bestandsbytes)
+        else:
+            issues.extend(
+                issues_from_meta_or(
+                    source,
+                    required_keys={"lyrics"},
+                    rel=_rel,
+                    stamp_issues=_stamps,
+                    issue_cls=Issue,
                 )
             )
     return FolderStatus(
