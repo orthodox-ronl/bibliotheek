@@ -26,7 +26,7 @@ zoektekst: |-
 # {/en} de broe-der van {Pe_}{\tros_}.
 # Bid daar-om, hei-li-ge An-dre-as, tot de {Mees_}ter {/van} het heel{\al_},
 # {/om} aan de we-reld vre-de te {schen__}{\ken_}, //
-# en aan on-ze zie-len de gro-te ge{-&/na_&_}{\de_}. [//:]
+# en aan on-ze zie-len de gro-te ge{-&\na_&_}{/de_}. [//:]
 
 # === afgeleide mvsa (VSA + template) ===
 # bron: C:/Git/orthodox-ronl/bibliotheek/content-source/catalogus/tropaar/apostel-andreas-toon-4/hemelum/tropaar-apostel-andreas-toon-4-hemelum.vsa
@@ -77,8 +77,8 @@ T: d                             -       \     |c
 B: g                             \4      /3    |f
 
 @sectie laatste
-L: (en aan on-ze zie-len de gro-te ge)-na_&_-de_\. |
-S: a                                   -  &/ \     |a
-A: f                                   -  &/ \     |f
-T: c                                   -  &/ \     |c
-B: f                                   -  &/ \     |f
+L: (en aan on-ze zie-len de gro-te ge)-na_&_ -de_\. |
+S: a                                   -  &\  /     |a
+A: f                                   -  &\  /     |f
+T: c                                   -  &-  -     |c
+B: f                                   -  &\3 /3    |f
