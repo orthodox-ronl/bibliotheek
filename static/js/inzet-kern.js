@@ -3,6 +3,7 @@
  * plus de keuzes van de koorleider (hoger/lager, algemeen of per stuk).
  * Zonder DOM, zodat Node de functies kan testen (tests/inzet-kern.test.mjs).
  * Opbouw van from-ir: deel 1 = S (voice 1) en A (voice 2), deel 2 = T en B.
+ * Opbouw van een partituur-export (.mscz.mxl): vier delen S, A, T, B.
  * Contract: docs/specs/schermpartituur.md §2.4.
  */
 (function (root) {
@@ -39,13 +40,13 @@
   /** [{stem, midi}] voor S, A, T, B; null als het bestand niet zo is opgebouwd. */
   function beginnoten(xml) {
     var parts = String(xml || "").match(/<part\s+id=[\s\S]*?<\/part>/g) || [];
-    if (parts.length !== 2) return null;
-    var midi = [
-      eersteNoot(parts[0], "1"),
-      eersteNoot(parts[0], "2"),
-      eersteNoot(parts[1], "1"),
-      eersteNoot(parts[1], "2"),
-    ];
+    var plek;
+    if (parts.length === 2) plek = [[0, "1"], [0, "2"], [1, "1"], [1, "2"]];
+    else if (parts.length === 4) plek = [[0, "1"], [1, "1"], [2, "1"], [3, "1"]];
+    else return null;
+    var midi = plek.map(function (p) {
+      return eersteNoot(parts[p[0]], p[1]);
+    });
     if (midi.indexOf(null) >= 0) return null;
     return midi.map(function (m, i) {
       return { stem: STEMMEN[i], midi: m };

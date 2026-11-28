@@ -6,8 +6,8 @@ weight: 109
 
 # NAME
 
-`build_inzet_melodie.py` — zoekt de beginnoot voor de knop **Inzet** bij
-stukken met alleen een melodie
+`build_inzet_melodie.py` — zet de gegevens klaar voor de knop **Inzet** bij
+partituren en bij stukken met alleen een melodie
 
 # SYNOPSIS
 
@@ -20,19 +20,23 @@ Pages-deploy draaien het script zelf. Normaal hoef je niets te doen.
 
 # DESCRIPTION
 
-De knop **Inzet** laat op de site de beginnoten van een zangstuk horen. Bij
-vierstemmige muziek haalt de pagina de noten uit het bestand
-`….from-ir.musicxml`. Sommige stukken hebben alleen een `.vsa`-bestand, dus
-alleen de melodie. Voor die stukken zoekt het script de eerste noot en
-schrijft die naar `data\inzet-melodie.json`. VSA-tooling rekent de
-toonhoogte uit.
+De knop **Inzet** laat op de site de beginnoten van een zangstuk horen.
+Meestal haalt de pagina de noten uit het bestand `….from-ir.musicxml`.
+Voor twee soorten stukken zet dit script ze klaar:
 
-Het bestand `data\inzet-melodie.json` staat niet in git en wordt bij elke
-bouw opnieuw gemaakt. `fix` en de productcontroles kijken er niet naar.
+- **partituur** (MuseScore) met een `.mscz.mxl`: het script pakt de noten
+  uit naar `static\inzet\`; je hoort S, A, T en B;
+- alleen een **`.vsa`**: het script zoekt de eerste noot van de melodie
+  (VSA-tooling rekent de toonhoogte uit); je hoort één toon.
+
+`data\inzet-melodie.json` en `static\inzet\` staan niet in git en worden
+bij elke bouw opnieuw gemaakt. `fix` en de productcontroles kijken er niet
+naar.
 
 # MELDINGEN
 
-Het script meldt hoeveel stukken een beginnoot kregen. Staat er een
+Het script meldt hoeveel stukken uit een partituur komen en hoeveel alleen
+een melodie hebben. Staat er een
 `WAARSCHUWING` met de naam van een stuk, dan kon VSA-tooling de noot niet
 bepalen. De site bouwt gewoon; dat ene stuk heeft dan geen knop **Inzet**.
 Controleer de `.vsa` met `vsa validate`.

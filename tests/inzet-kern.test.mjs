@@ -35,6 +35,15 @@ test("ontbrekende stem of andere opbouw geeft null", () => {
   assert.equal(Kern.beginnoten("<score-partwise/>"), null);
 });
 
+test("partituur met vier delen: S, A, T en B", () => {
+  const deel = (i, step, octave) => `<part id="P${i}">${noot(1, step, octave)}</part>`;
+  const xml = `<score-partwise>${deel(1, "A", 4)}${deel(2, "F", 4)}${deel(3, "C", 4)}${deel(4, "F", 3)}</score-partwise>`;
+  assert.deepEqual(
+    Kern.beginnoten(xml).map((n) => n.midi),
+    [69, 65, 60, 53],
+  );
+});
+
 test("toonhoogte en tijden", () => {
   assert.equal(Kern.frequentie(69), 440);
   assert.equal(Kern.frequentie(57), 220);
