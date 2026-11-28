@@ -223,6 +223,26 @@ tests: `scripts/test_inzet_kern_js.py`, `scripts/test_build_inzet_melodie.py`.
 
 ---
 
+### 2.5 Inzetregel op de blad-PDF
+
+Boven elk muziekstuk dat op de blad-PDF in **VSA-notatie** staat, komt links
+één kleine regel met de beginnoten zoals genoteerd: laddergraad en daarachter
+de notennaam.
+
+| Eis | Toelichting |
+| --- | --- |
+| Tekst | `Inzet SATB: mi,do,so,do (A,F,C,F)`; alleen de melodie bekend: `Inzet: mi (A)`. |
+| Wanneer | Alleen als de bron op het blad een `.vsa` is (ook bij de weergavekeuze en translit). Niet bij partituur, `@sectie`, inline `::: vsa` of tekstblad. |
+| Noten | Zelfde bronkeuze als de knop **Inzet** (§2.4), berekend door VSA-tooling `vsa.beginnoten` ([from-ir §Beginnoten](https://github.com/orthodox-ronl/VSA-tooling/blob/main/docs/formats/from-ir.md)). |
+| Toonhoogte | Zoals genoteerd; de instellingen van de koorleider op het scherm tellen niet. |
+| Plaats | Op dezelfde bladzijde als het eerste systeem van het stuk. |
+| Ontbreekt | Kent de gebruikte VSA-tooling `vsa.beginnoten` niet, of zijn er geen beginnoten: geen regel, wel een waarschuwing bij het eerste geval. |
+
+Implementatie: `scripts/inzet_regel.py` en `scripts/index_md_pdf.py`; test:
+`scripts/test_inzet_regel.py`.
+
+---
+
 ## 3. Titels en pagina-chrome (site)
 
 | Context                 | Eis                                                                                                                                                                                                                                                                                                                                                                                                    |
