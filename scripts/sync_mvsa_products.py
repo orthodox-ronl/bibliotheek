@@ -537,6 +537,15 @@ def sync_one(
             meta_products["from-ir"] = from_ir
     if need_svg:
         _run_mvsa_svg(mvsa)
+        if svg.is_file() and not _stamp_ok_svg(svg, digest):
+            # Tooling stampt niet altijd; zelfde herkomststempel als bij @sectie.
+            stamp_svg(
+                svg,
+                source_hash=digest,
+                source_kind=SOURCE_KIND_MVSA,
+                generated_at=utc_now_iso(),
+                generator=GENERATOR_MVSA,
+            )
         meta_products["svg"] = svg
     if meta_products:
         write_products_meta(mvsa, meta_products, merge=True)
