@@ -11,7 +11,43 @@
   var HALVE_TONEN = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
   var TOON_SECONDEN = 0.5; /* standaard */
   var LENGTES = [0.3, 0.5, 0.8, 1.2, 2];
-  var KLANKEN = ["orgel", "fluit", "stemfluit"]; /* de eerste is standaard */
+  /*
+   * Opgenomen instrumenten (static/inzet-klanken/<map>/<midi>.mp3). Per
+   * opname: [afwijking in cent, piek], gemeten aan het bestand; daarmee klinkt
+   * elke toon op A4 = 440 Hz en even sterk.
+   */
+  var OPNAMEN = {
+    piano: {
+      map: "salamander-grand-piano",
+      noten: {
+        21: [-24, 0.44], 30: [-11, 0.35], 39: [-11, 0.44], 48: [-4, 0.49], 57: [1, 0.73],
+        66: [-3, 0.52], 75: [3, 0.53], 84: [9, 0.85], 93: [11, 0.85], 102: [24, 0.84],
+      },
+    },
+    fmpiano: {
+      map: "vcsl-fm-piano",
+      noten: {
+        24: [-2, 0.41], 36: [-2, 0.36], 40: [-1, 0.35], 48: [-1, 0.33], 52: [-1, 0.34],
+        60: [-1, 0.33], 64: [-1, 0.35], 72: [-1, 0.36], 84: [-1, 0.41],
+      },
+    },
+    klavecimbel: {
+      map: "vcsl-harpsichord",
+      noten: {
+        42: [-8, 0.42], 49: [-1, 0.4], 56: [-5, 0.5], 64: [-6, 0.49], 73: [-4, 0.75],
+        80: [-2, 0.7], 88: [-3, 0.63], 96: [-5, 0.66],
+      },
+    },
+    vibrafoon: {
+      map: "vcsl-vibraphone",
+      noten: {
+        53: [0, 0.6], 60: [0, 0.29], 67: [0, 0.23], 74: [0, 0.28], 81: [0, 0.24],
+        88: [0, 0.3],
+      },
+    },
+  };
+  /* de eerste is standaard */
+  var KLANKEN = ["orgel", "fluit", "stemfluit", "piano", "fmpiano", "klavecimbel", "vibrafoon"];
   /* [factor op de sterkte, naam]; de derde is standaard. */
   var VOLUMES = [
     [0.2, "Zeer zacht"],
@@ -73,6 +109,7 @@
     return noten.map(function (noot, i) {
       return {
         stem: noot.stem,
+        midi: noot.midi,
         frequentie: frequentie(noot.midi),
         start: i * (duur + PAUZE_SECONDEN),
         duur: duur,
@@ -150,6 +187,23 @@
     return Math.min(1, basis * VOLUMES[volume - 1][0]);
   }
 
+  /* Dichtstbijzijnde opname voor een toon, en hoe snel die moet afspelen. */
+  function opname(klank, midi) {
+    var set = OPNAMEN[klank];
+    if (!set) return null;
+    var dichtst = Object.keys(set.noten)
+      .map(Number)
+      .sort(function (a, b) {
+        return Math.abs(a - midi) - Math.abs(b - midi) || a - b;
+      })[0];
+    var gemeten = set.noten[dichtst];
+    return {
+      bestand: set.map + "/" + dichtst + ".mp3",
+      snelheid: Math.pow(2, (midi - dichtst - gemeten[0] / 100) / 12),
+      piek: gemeten[1],
+    };
+  }
+
   function heeftEigen(stand, id) {
     return Object.prototype.hasOwnProperty.call(stand.eigen, id);
   }
@@ -175,6 +229,8 @@
     LENGTES: LENGTES,
     VOLUMES: VOLUMES,
     sterkte: sterkte,
+    OPNAMEN: OPNAMEN,
+    opname: opname,
     doUitKruizen: doUitKruizen,
     nootnaam: nootnaam,
     verschuif: verschuif,

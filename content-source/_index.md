@@ -103,7 +103,8 @@ donkerblauwe knopjes:
     om het stuk de algemene hoogte te laten volgen.
   - In hetzelfde venster kun je **TB octaaf hoger** aanzetten: tenor en bas
     klinken dan een octaaf hoger. Dat geldt voor alle stukken.
-  - Onderin kies je de **Klank** (**Orgel**, **Fluit** of **Stemfluit**),
+  - Onderin kies je de **Klank** (**Orgel**, **Fluit**, **Stemfluit**,
+    **Piano**, **Elektrische piano**, **Klavecimbel** of **Vibrafoon**),
     de **Toonlengte** (hoe lang elke toon klinkt) en het **Volume**. Ook dit
     geldt voor alle stukken. Is **Zeer hard** niet genoeg, zet dan het
     geluid van je toestel hoger.
@@ -113,6 +114,17 @@ donkerblauwe knopjes:
     niet mee.
   - De keuzes worden bewaard op jouw telefoon of computer; anderen zien
     ze niet.
+  - De opgenomen klanken zijn vrij te gebruiken opnamen, voor deze site
+    bewerkt (ingekort, mono, MP3) en overgenomen van
+    [midi.community](https://midi.community/samples). **Piano**:
+    [Salamander Grand Piano](https://github.com/sfzinstruments/SalamanderGrandPiano)
+    van Alexander Holm (SFZ-versie: kinwie / SFZ Instruments),
+    [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/); de maker
+    onderschrijft de bewerking niet. **Elektrische piano**,
+    **Klavecimbel** en **Vibrafoon**:
+    [Versilian Community Sample Library](https://github.com/sgossner/VCSL)
+    van Versilian Studios,
+    [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
 - <span class="home-score-icon home-score-icon--bron" aria-hidden="true">{}</span>
   (rechtsboven, alleen in de **catalogus**) — menu voor beheerders
   en ontwikkelaars: brontekst bekijken, en soms wisselen tussen
