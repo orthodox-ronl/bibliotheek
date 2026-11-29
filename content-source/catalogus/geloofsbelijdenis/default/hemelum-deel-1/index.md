@@ -1,6 +1,4 @@
 ---
-title: "Geloofsbelijdenis Standaard (Hemelum-Deel-1)"
-linkTitle: "Hemelum-Deel-1"
 publicatiestatus: reviewable
 automatische_inhoud: false
 ---
@@ -9,4 +7,4 @@ automatische_inhoud: false
 
 {{< witruimte groot>}}
 
-{{< kop links klein >}}Hierachter hoort "geloofsbelijdenis/default/hemelum-deel-2"{{< /kop >}}
+{{< kop links klein >}}Hierachter hoort "geloofsbelijdenis/hemelum-deel-2"{{< /kop >}}

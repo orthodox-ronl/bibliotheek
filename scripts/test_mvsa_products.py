@@ -414,3 +414,32 @@ class StampOkTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SvgViaMetaTests(unittest.TestCase):
+    def test_svg_zonder_stempel_is_vers_als_sidecar_klopt(self) -> None:
+        from product_regen import RegenPolicy
+        from street_meta import write_products_meta
+
+        with tempfile.TemporaryDirectory() as tmp:
+            mvsa = Path(tmp) / "lied.mvsa"
+            mvsa.write_text("L: a\n", encoding="utf-8")
+            producten = {
+                "mxl": sync.product_mxl_for_mvsa(mvsa),
+                "score-ir": sync.product_score_ir_for_mvsa(mvsa),
+                "from-ir": sync.product_from_ir_musicxml_for_mvsa(mvsa),
+                "svg": sync.product_svg_for_mvsa(mvsa),
+            }
+            for pad in producten.values():
+                pad.write_text("x", encoding="utf-8")  # geen stempel
+            import zipfile
+
+            with zipfile.ZipFile(producten["mxl"], "w") as z:
+                z.writestr("score.musicxml", "<score-partwise/>")
+            kind = sync.MvsaKind()
+            svg_slot = lambda: kind.slots_for(mvsa, RegenPolicy())[1]  # noqa: E731
+            self.assertFalse(svg_slot().stamp_ok)  # geen sidecar, geen stempel
+            write_products_meta(mvsa, producten)
+            self.assertTrue(svg_slot().stamp_ok)
+            mvsa.write_text("L: b\n", encoding="utf-8")
+            self.assertFalse(svg_slot().stamp_ok)

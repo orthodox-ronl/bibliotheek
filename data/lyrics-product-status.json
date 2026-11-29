@@ -1,10 +1,10 @@
 [
   {
-    "dir": "catalogus/alleluia/na-communievers-f-majeur/default",
-    "source": "catalogus/alleluia/na-communievers-f-majeur/default/alleluia-na-communievers-f-majeur-default.mvsa",
+    "dir": "catalogus/alleluia/na-communievers/groningen",
+    "source": "catalogus/alleluia/na-communievers/groningen/alleluia-na-communievers-groningen.mvsa",
     "ok": true,
     "issues": [],
-    "fix_cmd": "scripts\\products.cmd --kinds lyrics --reasons missing,stale --skip-post catalogus\\alleluia\\na-communievers-f-majeur\\default\\alleluia-na-communievers-f-majeur-default.mvsa"
+    "fix_cmd": "scripts\\products.cmd --kinds lyrics --reasons missing,stale --skip-post catalogus\\alleluia\\na-communievers\\groningen\\alleluia-na-communievers-groningen.mvsa"
   },
   {
     "dir": "catalogus/alleluia/toon-1-kiev/groningen",

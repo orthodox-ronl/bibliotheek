@@ -2,11 +2,11 @@
   "fix_page": "/handleiding/scripts/audio-products/",
   "policy": "require_all_sources",
   "folders": {
-    "catalogus/alleluia/na-communievers-f-majeur/default|alleluia-na-communievers-f-majeur-default.mvsa.mp3": {
-      "source": "catalogus/alleluia/na-communievers-f-majeur/default/alleluia-na-communievers-f-majeur-default.mvsa",
-      "product": "catalogus/alleluia/na-communievers-f-majeur/default/alleluia-na-communievers-f-majeur-default.mvsa.mp3",
+    "catalogus/alleluia/na-communievers/groningen|alleluia-na-communievers-groningen.mvsa.mp3": {
+      "source": "catalogus/alleluia/na-communievers/groningen/alleluia-na-communievers-groningen.mvsa",
+      "product": "catalogus/alleluia/na-communievers/groningen/alleluia-na-communievers-groningen.mvsa.mp3",
       "ok": true,
-      "fix_cmd": "scripts\\products.cmd --kinds audio --reasons missing,stale --skip-post catalogus\\alleluia\\na-communievers-f-majeur\\default\\alleluia-na-communievers-f-majeur-default.mvsa",
+      "fix_cmd": "scripts\\products.cmd --kinds audio --reasons missing,stale --skip-post catalogus\\alleluia\\na-communievers\\groningen\\alleluia-na-communievers-groningen.mvsa",
       "issues": []
     },
     "catalogus/alleluia/toon-1-kiev/groningen|alleluia-toon-1-kiev-groningen.mvsa.mp3": {

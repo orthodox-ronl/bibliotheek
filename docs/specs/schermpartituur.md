@@ -212,8 +212,9 @@ of lager dan genoteerd.
 | Alleen melodie | Alleen `.vsa` en geen from-ir: knop **Inzet 1 stem**, het paneel zegt dat alleen de melodie bekend is, en er klinkt één toon. De noot komt uit `data/inzet-melodie.json` (`scripts/build_inzet_melodie.py`, rekent met VSA-tooling; niet in git). |
 | Partituur | Geen from-ir maar wel een `{stam}.mscz.mxl`: zelfde knop en keuzes. Vier delen = S, A, T, B; eerste klinkende noot van `voice` 1 per deel. De pagina leest de XML uit `static/inzet/` (`scripts/build_inzet_melodie.py` pakt de `.mxl` uit; niet in git). Gaat vóór «alleen melodie». |
 | Geen knop | Partituur zonder `.mscz.mxl` (bijv. alleen `.print.mscz` met handmatige PDF) en zonder `.vsa`. |
-| Klank | Volgorde S, A, T, B; elke toon standaard 0,5 s, 0,1 s stilte ertussen; A4 = 440 Hz. Door de browser gemaakt (geen audiobestanden). |
-| Klank en toonlengte | Klank **Orgel** (standaard), **Fluit** of **Stemfluit**; toonlengte 0,3 · **0,5** · 0,8 · 1,2 · 2 s. Geldt voor alle stukken. |
+| Klank | Volgorde S, A, T, B; elke toon standaard 0,5 s, 0,1 s stilte ertussen; A4 = 440 Hz. |
+| Klank en toonlengte | Klank **Orgel** (standaard), **Fluit**, **Stemfluit** (door de browser gemaakt), **Piano**, **Elektrische piano**, **Klavecimbel** of **Vibrafoon** (opnamen); toonlengte 0,3 · **0,5** · 0,8 · 1,2 · 2 s. Geldt voor alle stukken. |
+| Opnamen | `static/inzet-klanken/<map>/<midi>.mp3` met per map `LICENSE.txt` (herkomst, bewerking). Alleen de nodige bestanden van de gekozen klank worden opgehaald. Dichtstbijzijnde opname, afspeelsnelheid gecorrigeerd met de gemeten afwijking (`inzet-kern.js`). Laadt een opname niet, dan klinkt Orgel. Piano is CC BY 3.0: naamsvermelding in het paneel en op de startpagina; de andere zijn CC0. |
 | Volume | Zeer zacht · Zacht · **Normaal** · Hard · Zeer hard (factor op de sterkte, nooit boven 1). Geldt voor alle stukken; het volume van het apparaat blijft de grens. |
 | Hoger/lager | Per halve toon, hoogstens 12. Eén **algemene** waarde voor alle stukken; een stuk (uitvoeringsvorm) kan een **eigen** waarde krijgen (keuze «Alleen voor dit stuk»). Wijzigen geldt voor wat bij dat stuk gekozen is. Eigen begint op de algemene waarde; terug naar Algemeen wist de eigen waarde. |
 | Eigen zichtbaar | Knop oranje én het woord «eigen» erop. |

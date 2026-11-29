@@ -15,6 +15,7 @@ Gebruik::
     python scripts/plan.py                 # samenvatting per straat
     python scripts/plan.py --lijst         # ook elk te maken product
     python scripts/plan.py --json plan.json
+    python scripts/plan.py --vergelijk     # plan tegenover data/check-fixlist.json
 """
 
 from __future__ import annotations
@@ -291,6 +292,43 @@ def _pdf_jobs() -> list:
     return jobs
 
 
+def _map_van(pad: str) -> str:
+    """Bladermap (t.o.v. content-source, posix) van een bron-, product- of md-pad."""
+    tekst = (pad or "").replace("\\", "/").strip()
+    while tekst.startswith("./"):
+        tekst = tekst[2:]
+    if tekst.startswith("content-source/"):
+        tekst = tekst[len("content-source/") :]
+    if "." in tekst.rsplit("/", 1)[-1]:
+        tekst = tekst.rsplit("/", 1)[0] if "/" in tekst else ""
+    return tekst
+
+
+def vergelijk_met_check(plan: Plan, fixlist_bronnen: list[str]) -> tuple[list[str], list[str]]:
+    """Verschillen tussen het plan en wat ``check --strict`` meldt, per bladermap.
+
+    Retour: (alleen_plan, alleen_check). Een verschil is een gat in de ene of de
+    andere kant: ``alleen_plan`` = het plan wil iets maken dat check niet ziet
+    (check mist een controle of het plan ziet ten onrechte werk);
+    ``alleen_check`` = check meldt iets wat het plan niet kent (de graaf mist een
+    straat, of de melding komt door een controle buiten de graaf).
+    """
+    def _vanaf_content(pad: str) -> str:
+        # Producten staan t.o.v. de catalogus-root, PDF's/check t.o.v. content-source.
+        return pad if pad.startswith(("catalogus/", "koormappen/")) else f"catalogus/{pad}"
+
+    in_plan = {
+        _map_van(_vanaf_content(p.bron))
+        for p in plan.producten
+        if p.te_maken and not p.gevolg
+    }
+    in_plan |= {_map_van(x.md or x.pdf) for x in plan.pdfs if x.reden not in ("ok", "gevolg")}
+    in_check = {_map_van(b) for b in fixlist_bronnen}
+    in_plan.discard("")
+    in_check.discard("")
+    return sorted(in_plan - in_check), sorted(in_check - in_plan)
+
+
 def samenvatting(plan: Plan) -> list[str]:
     regels: list[str] = []
     per_kind: dict[str, list[Product]] = {}
@@ -339,6 +377,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--contract", action="store_true", help="ook mxl-contract (traag)")
     parser.add_argument("--geen-pdf", action="store_true", help="sla de index.md-PDF's over")
     parser.add_argument("--json", type=Path, default=None, metavar="BESTAND")
+    parser.add_argument(
+        "--vergelijk",
+        action="store_true",
+        help="vergelijk met data/check-fixlist.json (draai eerst check); toont gaten",
+    )
     args = parser.parse_args(argv)
 
     plan = bouw_plan(args.root.resolve(), contract=args.contract)
@@ -356,6 +399,17 @@ def main(argv: list[str] | None = None) -> int:
             if x.reden != "ok":
                 via = f"  (via {x.via})" if x.via else ""
                 print(f"  {x.reden:9} {'pdf':9} {x.pdf}{via}")
+    if args.vergelijk:
+        from check_fixlist import load_fixlist
+
+        alleen_plan, alleen_check = vergelijk_met_check(
+            plan, [x.source or x.file for x in load_fixlist()]
+        )
+        print()
+        print(f"Vergelijking plan <-> check: {len(alleen_plan)} alleen in plan, {len(alleen_check)} alleen in check")
+        for naam, lijst in (("alleen in plan", alleen_plan), ("alleen in check", alleen_check)):
+            for m in lijst:
+                print(f"  {naam:16} {m}")
     if args.json:
         args.json.write_text(
             json.dumps(
