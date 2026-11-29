@@ -126,3 +126,19 @@ def test_aanvullend_werk_geeft_commandos_voor_gevolgen(tmp_path):
     assert [i.checker for i in items] == ["mvsa", "pdf"]
     assert "products.cmd --kinds mvsa" in items[0].fix_cmd
     assert items[1].fix_cmd == "scripts\\pdf.cmd x\\index.md --force"
+
+
+def test_vergelijk_met_check_toont_gaten() -> None:
+    import plan as plan_mod
+
+    p = plan_mod.Plan()
+    p.producten = [
+        plan_mod.Product("vsa", "catalogus/a/x.vsa", "catalogus/a/x.vsa.mvsa", False, False, None, False),
+        plan_mod.Product("vsa", "catalogus/b/y.vsa", "catalogus/b/y.vsa.mvsa", True, True, None, False),
+    ]
+    p.pdfs = [plan_mod.PdfItem("catalogus/c/index.md.pdf", "verouderd", md="catalogus/c/index.md")]
+    alleen_plan, alleen_check = plan_mod.vergelijk_met_check(
+        p, ["content-source/catalogus/a", "catalogus/d/z.mvsa"]
+    )
+    assert alleen_plan == ["catalogus/c"]
+    assert alleen_check == ["catalogus/d"]
