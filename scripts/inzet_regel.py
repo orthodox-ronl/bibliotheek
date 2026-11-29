@@ -46,8 +46,25 @@ def inzet_bron(source: Path) -> Path | None:
     return vierstemmig[0] if vierstemmig else source
 
 
+def _toonsoort(bron: Path) -> str | None:
+    """Van dezelfde bron als de noten; ``None`` bij oudere VSA-tooling."""
+    naam = (
+        "toonsoort_uit_musicxml"
+        if bron.name.endswith(".from-ir.musicxml")
+        else "toonsoort_uit_vsa"
+    )
+    functie = getattr(beginnoten, naam, None)
+    if functie is None:
+        return None
+    try:
+        return functie(bron)
+    except Exception as fout:  # noqa: BLE001 - de noten zijn nog steeds bruikbaar
+        info(f"  WAARSCHUWING: geen toonsoort voor {bron.name}: {fout}")
+        return None
+
+
 def inzet_regel(source: Path) -> str | None:
-    """Bijv. ``Inzet SATB: mi,do,so,do (A,F,C,F)``; ``None`` = geen regel."""
+    """Bijv. ``Inzet SATB: mi,do,so,do (A,F,C,F; F majeur)``; ``None`` = geen regel."""
     bron = inzet_bron(source)
     if bron is None:
         return None
@@ -68,4 +85,7 @@ def inzet_regel(source: Path) -> str | None:
     kop = f"Inzet {stemmen}" if stemmen else "Inzet"
     graden = ",".join(n.graad for n in noten)
     namen = ",".join(n.naam for n in noten)
+    toonsoort = _toonsoort(bron)
+    if toonsoort:
+        namen += f"; {toonsoort}"
     return f"{kop}: {graden} ({namen})"

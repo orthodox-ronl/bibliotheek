@@ -28,9 +28,12 @@ def test_regel(tmp_path: Path) -> None:
     pytest.importorskip("vsa.beginnoten")
     vsa = tmp_path / "a.vsa"
     vsa.write_text("---\ndo: F4\n---\n\\==ligt{Heer}\n", encoding="utf-8")
-    assert m.inzet_regel(vsa) == "Inzet: do (F)"
+    # toonsoort alleen met VSA-tooling die die al kent
+    kent = hasattr(m.beginnoten, "toonsoort_uit_vsa")
+    toon = "; F majeur" if kent else ""
+    assert m.inzet_regel(vsa) == f"Inzet: do (F{toon})"
     leaf = (
         Path(__file__).resolve().parents[1] / "content-source" / "catalogus"
         / "communievers" / "looft-de-heer-in-de-hemelen" / "groningen"
     )
-    assert m.inzet_regel(leaf / "x.vsa") == "Inzet SATB: mi,do,so,do (A,F,C,F)"
+    assert m.inzet_regel(leaf / "x.vsa") == f"Inzet SATB: mi,do,so,do (A,F,C,F{toon})"
