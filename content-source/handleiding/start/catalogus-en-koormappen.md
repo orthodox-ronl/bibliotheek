@@ -189,13 +189,16 @@ is meestal alleen de regel met `bieb`. De PDF achter het **download-icoon**
 | Laag                       | Korte naam (navigatie)                                   | Paginatitel / zoek                                                      |
 | -------------------------- | -------------------------------------------------------- | ----------------------------------------------------------------------- |
 | **Zangstuk**               | Uit mapnaam (streepjes → spaties)                        | Zelfde                                                                  |
-| **Variant**                | Uit mapnaam (`default` → Standaard)                      | Zelfde                                                                  |
+| **Variant**                | Uit mapnaam (`default`: geen naam en geen pagina)        | Zelfde                                                                  |
 | **Uitvoeringsvorm (leaf)** | Label uit uitvoeringsvorm-id (`Hemelum`, `Groningen`, …) | Uit bron-titel als die er is, anders uit id: `Zangstuk Variant (Label)` |
 
 ### Variant-id `default`
 
-Als er nog maar één variant is, heet de map vaak `default`. Op de
-**variant-pagina** in de catalogus is de getoonde naam dan **Standaard**.
+Als er nog maar één variant is, heet de map vaak `default`. De naam
+`default` is alleen voor de beheerder bedoeld. De site toont geen
+variantpagina voor `default` en ook geen woord als «Standaard»: de
+uitvoeringsvormen staan direct onder het zangstuk, en de titel is
+bijvoorbeeld `Geloofsbelijdenis (Hemelum)`.
 Zodra er een tweede variant komt, geef je de map een echte id (hernoemen);
 `default` mag **niet** naast andere variant-ids onder hetzelfde zangstuk
 blijven staan.
@@ -214,8 +217,9 @@ bij `default`).
 
 Extra bij (enige) `default`/`standaard`:
 
-1. De bladtitel in de boom is `Zangstuk (uitvoeringsvorm)` — zonder het
-   woord «Standaard» (het id `…/default/…` blijft in de code zichtbaar).
+1. De bladtitel in de boom is `Zangstuk (uitvoeringsvorm)`. Het id
+   `…/default/…` is nu nog zichtbaar in adressen, bestandsnamen en het
+   colofon.
 2. De sitebuild (`catalogus-referentie`) **faalt** als iemand
    `default`/`standaard` combineert met een andere variant onder
    hetzelfde zangstuk.

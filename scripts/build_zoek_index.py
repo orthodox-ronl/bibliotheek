@@ -30,6 +30,7 @@ from sync_lyrics_products import (
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from catalogus import (  # noqa: E402
+    INTERN_ID,
     derived_leaf_link_title,
     derived_leaf_title,
     section_title,
@@ -318,7 +319,9 @@ def _entry_for_leaf(leaf: Path, synonyms: dict[str, str]) -> dict | None:
                 link,
                 zs_title,
                 var_title,
-                ident.replace("/", " ").replace("-", " "),
+                " ".join(p for p in ident.split("/") if p != INTERN_ID).replace(
+                    "-", " "
+                ),
                 plain,
             ]
         ),

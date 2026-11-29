@@ -7,7 +7,14 @@
 {{- if or (eq $auto true) (eq $auto "true") -}}
   {{- if not .Params.hide_section_list -}}
     {{- range .Sections -}}
-      {{- $items = $items | append . -}}
+      {{- if partial "catalogus-intern-sectie.html" . -}}
+        {{- /* Geen eigen pagina: toon meteen wat eronder hangt. */ -}}
+        {{- range partial "oefenhoek-kind-items.html" . -}}
+          {{- $items = $items | append . -}}
+        {{- end -}}
+      {{- else -}}
+        {{- $items = $items | append . -}}
+      {{- end -}}
     {{- end -}}
   {{- end -}}
   {{- if and .RegularPages (not .Params.hide_page_list) -}}

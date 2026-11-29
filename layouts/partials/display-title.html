@@ -19,12 +19,13 @@
 {{- else if eq (len $segs) 1 -}}
 {{- partial "catalogus-words-title.html" (index $segs 0) -}}
 {{- else if eq (len $segs) 2 -}}
-{{- partial "catalogus-words-title.html" (index $segs 1) -}}
+{{- partial "catalogus-words-title.html" (index $segs 1) | default (partial "catalogus-words-title.html" (index $segs 0)) -}}
 {{- else -}}
 {{- $z := partial "catalogus-words-title.html" (index $segs 0) -}}
 {{- $v := partial "catalogus-words-title.html" (index $segs 1) -}}
 {{- $uvLabel := partial "catalogus-uv-link-title.html" (index $segs 2) -}}
-{{- $fromId := printf "%s %s (%s)" $z $v $uvLabel -}}
+{{- $fromId := trim (printf "%s %s" $z $v) " " -}}
+{{- with $uvLabel -}}{{- $fromId = printf "%s (%s)" $fromId . -}}{{- end -}}
 {{- $hint := "" -}}
 {{- $sources := slice -}}
 {{- range .Resources.Match "*.vsa" -}}{{- $sources = $sources | append . -}}{{- end -}}
@@ -53,7 +54,7 @@
   {{- end -}}
 {{- end -}}
 {{- if $hint -}}
-  {{- if strings.Contains (lower $hint) (lower $uvLabel) -}}
+  {{- if or (not $uvLabel) (strings.Contains (lower $hint) (lower $uvLabel)) -}}
 {{- $hint -}}
   {{- else -}}
 {{- printf "%s (%s)" $hint $uvLabel -}}

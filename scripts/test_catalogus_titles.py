@@ -18,7 +18,7 @@ from check_catalogus_leaf_titles import find_issues
 
 def test_words_and_section_title() -> None:
     assert words_title("johannes-de-theoloog") == "Johannes De Theoloog"
-    assert section_title("default") == "Standaard"
+    assert section_title("default") == ""
     assert section_title("zondag-toon-1") == "Zondag Toon 1"
 
 
@@ -28,6 +28,22 @@ def test_derived_leaf_from_id() -> None:
     assert derived_leaf_title_from_id(ident) == (
         "Kondak Johannes De Theoloog Toon 2 (Liturgikon)"
     )
+
+
+def test_default_variant_has_no_label(tmp_path: Path) -> None:
+    ident = "geloofsbelijdenis/default/hemelum"
+    assert derived_leaf_link_title(ident) == "Hemelum"
+    assert derived_leaf_title_from_id(ident) == "Geloofsbelijdenis (Hemelum)"
+    assert derived_leaf_title(ident) == "Geloofsbelijdenis (Hemelum)"
+
+
+def test_default_uitvoeringsvorm_has_no_label(tmp_path: Path) -> None:
+    ident = "alleluia/communievers/default"
+    assert derived_leaf_link_title(ident) == "Communievers"
+    assert derived_leaf_title_from_id(ident) == "Alleluia Communievers"
+    vsa = tmp_path / "x.vsa"
+    vsa.write_text("---\ntitel: Alleluia\n---\n[/:] a [:]\n", encoding="utf-8")
+    assert derived_leaf_title(ident, source_paths=[vsa]) == "Alleluia"
 
 
 def test_derived_leaf_from_source(tmp_path: Path) -> None:
