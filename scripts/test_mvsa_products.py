@@ -443,3 +443,28 @@ class SvgViaMetaTests(unittest.TestCase):
             self.assertTrue(svg_slot().stamp_ok)
             mvsa.write_text("L: b\n", encoding="utf-8")
             self.assertFalse(svg_slot().stamp_ok)
+
+
+class CheckSvgBuitenSidecarTests(unittest.TestCase):
+    def test_check_meldt_verouderde_svg_die_niet_in_sidecar_staat(self) -> None:
+        import zipfile
+
+        import check_mvsa_products as check
+        from street_meta import write_products_meta
+
+        with tempfile.TemporaryDirectory() as tmp:
+            mvsa = Path(tmp) / "lied.mvsa"
+            mvsa.write_text("L: a\n", encoding="utf-8")
+            sidecar = {
+                "mxl": sync.product_mxl_for_mvsa(mvsa),
+                "score-ir": sync.product_score_ir_for_mvsa(mvsa),
+                "from-ir": sync.product_from_ir_musicxml_for_mvsa(mvsa),
+            }
+            for pad in sidecar.values():
+                pad.write_text("x", encoding="utf-8")
+            with zipfile.ZipFile(sidecar["mxl"], "w") as z:
+                z.writestr("score.musicxml", "<score-partwise/>")
+            write_products_meta(mvsa, sidecar)
+            sync.product_svg_for_mvsa(mvsa).write_text("<svg/>", encoding="utf-8")
+            kinds = [i.kind for i in check.check_one(mvsa).issues]
+            self.assertEqual(kinds, ["stale_svg"])

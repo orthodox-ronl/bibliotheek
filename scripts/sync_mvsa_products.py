@@ -577,6 +577,24 @@ def sync_one(
         )
 
 
+def svg_fresh(source: Path, digest: str | None = None) -> bool:
+    """True als de bestaande ``.mvsa.svg``-uitvoer bij deze bron past.
+
+    Eén regel voor plan, sync en check: de stempel in het bestand klopt, of de
+    sidecar vermeldt de svg en klopt voor deze bron (zoals bij de andere
+    producten). Zonder svg-bestand: ``True`` (niets om te vergelijken).
+    """
+    outs = mvsa_svg_outputs(source)
+    if not outs:
+        return True
+    digest = digest or source_sha256(source)
+    if all(_stamp_ok_svg(p, digest) for p in outs):
+        return True
+    return meta_has_svg_product(source) and meta_ok(
+        source, required_keys=_MVSA_META_KEYS
+    )
+
+
 class MvsaKind:
     id = "mvsa"
     label = "MVSA-producten"
@@ -607,16 +625,7 @@ class MvsaKind:
         svg_exists = bool(svg_outs)
         # Ontbrekende SVG mag als from-ir scherm dekt (OSMD); anders verplicht.
         svg_covered = svg_exists or from_ir_ok
-        if svg_exists:
-            svg_stamp_ok = all(_stamp_ok_svg(p, digest) for p in svg_outs)
-            if not svg_stamp_ok:
-                # Zelfde regel als de andere producten: de sidecar bepaalt. De
-                # svg staat erin vermeld en de rest klopt voor deze bron.
-                svg_stamp_ok = meta_has_svg_product(source) and meta_ok(
-                    source, required_keys=_MVSA_META_KEYS
-                )
-        else:
-            svg_stamp_ok = from_ir_ok
+        svg_stamp_ok = svg_fresh(source, digest) if svg_exists else from_ir_ok
         slots = [
             ProductSlot(
                 path=mxl,
