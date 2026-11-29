@@ -109,11 +109,19 @@ test("algemeen en eigen instelling", () => {
 
 test("kapotte opslag levert een geldige stand", () => {
   assert.deepEqual(Kern.instellingen("rommel"), {
-    algemeen: 0, tbHoger: false, klank: "orgel", lengte: 0.5, eigen: {},
+    algemeen: 0, tbHoger: false, klank: "orgel", lengte: 0.5, volume: 3, eigen: {},
   });
   assert.deepEqual(Kern.instellingen({ algemeen: "99", tbHoger: "ja", eigen: { x: -2.4 } }), {
-    algemeen: 12, tbHoger: false, klank: "orgel", lengte: 0.5, eigen: { x: -2 },
+    algemeen: 12, tbHoger: false, klank: "orgel", lengte: 0.5, volume: 3, eigen: { x: -2 },
   });
+});
+
+test("volume: vijf standen, standaard normaal, nooit boven 1", () => {
+  assert.equal(Kern.instellingen({ volume: "5" }).volume, 5);
+  assert.equal(Kern.instellingen({ volume: 9 }).volume, 3);
+  assert.equal(Kern.sterkte(0.5, 3), 0.5);
+  assert.equal(Kern.sterkte(0.5, 1), 0.1);
+  assert.equal(Kern.sterkte(0.6, 5), 1);
 });
 
 test("klank en toonlengte", () => {

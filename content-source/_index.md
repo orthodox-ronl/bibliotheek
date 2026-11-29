@@ -103,9 +103,10 @@ donkerblauwe knopjes:
     om het stuk de algemene hoogte te laten volgen.
   - In hetzelfde venster kun je **TB octaaf hoger** aanzetten: tenor en bas
     klinken dan een octaaf hoger. Dat geldt voor alle stukken.
-  - Onderin kies je de **Klank** (**Orgel**, **Fluit** of **Stemfluit**) en
-    de **Toonlengte**: hoe lang elke toon klinkt. Ook dit geldt voor alle
-    stukken.
+  - Onderin kies je de **Klank** (**Orgel**, **Fluit** of **Stemfluit**),
+    de **Toonlengte** (hoe lang elke toon klinkt) en het **Volume**. Ook dit
+    geldt voor alle stukken. Is **Zeer hard** niet genoeg, zet dan het
+    geluid van je toestel hoger.
   - In de **download** (PDF) staat boven elk stuk in VSA-notatie een regel
     zoals **Inzet SATB: mi,do,so,do (A,F,C,F)**: eerst do-re-mi, daarachter
     de notennamen, zoals genoteerd. De keuzes uit het venster tellen daar
