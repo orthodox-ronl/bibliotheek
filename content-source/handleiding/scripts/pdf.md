@@ -143,7 +143,7 @@ uploaden is niet nodig. Zie
 
 Staat een stuk als **VSA-notatie** op het blad, dan komt erboven een kleine
 regel met de beginnoten zoals genoteerd, bijvoorbeeld
-`Inzet SATB: mi,do,so,do (A,F,C,F)`: eerst do-re-mi, daarachter de
+`Inzet SATB: mi,do,so,do (A,F,C,F; F majeur)`: eerst do-re-mi, daarachter de
 notennamen. Is alleen de melodie bekend, dan bijvoorbeeld `Inzet: mi (A)`.
 Bij een partituur staat er geen regel. De noten berekent VSA-tooling; is
 die te oud, dan meldt `pdf.cmd` dat en laat de regel weg. Werk dan je

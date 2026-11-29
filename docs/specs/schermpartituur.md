@@ -237,7 +237,8 @@ de notennaam.
 
 | Eis | Toelichting |
 | --- | --- |
-| Tekst | `Inzet SATB: mi,do,so,do (A,F,C,F)`; alleen de melodie bekend: `Inzet: mi (A)`. |
+| Tekst | `Inzet SATB: mi,do,so,do (A,F,C,F; F majeur)`; alleen de melodie bekend: `Inzet: mi (A; F majeur)`. |
+| Toonsoort | Achter de notennamen, uit dezelfde bron als de noten (`vsa.beginnoten`, VSA-tooling from-ir.md §Beginnoten). Kent de tooling die nog niet, dan blijft de toonsoort weg. |
 | Wanneer | Alleen als de bron op het blad een `.vsa` is (ook bij de weergavekeuze en translit). Niet bij partituur, `@sectie`, inline `::: vsa` of tekstblad. |
 | Noten | Voor VSA-stukken dezelfde bronkeuze als de knop **Inzet** (§2.4), berekend door VSA-tooling `vsa.beginnoten` ([from-ir §Beginnoten](https://github.com/orthodox-ronl/VSA-tooling/blob/main/docs/formats/from-ir.md)). |
 | Toonhoogte | Zoals genoteerd; de instellingen van de koorleider op het scherm tellen niet. |
