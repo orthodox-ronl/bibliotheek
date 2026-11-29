@@ -57,7 +57,12 @@ from product_meta import (
 )
 from product_regen import RegenPolicy, list_source_paths, mxl_contract_ok
 from street_consumer_stamps import restamp_after_street_products
-from street_meta import stamp_ok_or_meta, write_products_meta
+from street_meta import (
+    meta_has_svg_product,
+    meta_ok,
+    stamp_ok_or_meta,
+    write_products_meta,
+)
 from sync_import_mvsa import is_import_mvsa
 from sync_vsa_products import folder_is_handmatig
 from translit_svg_products import (
@@ -602,11 +607,16 @@ class MvsaKind:
         svg_exists = bool(svg_outs)
         # Ontbrekende SVG mag als from-ir scherm dekt (OSMD); anders verplicht.
         svg_covered = svg_exists or from_ir_ok
-        svg_stamp_ok = (
-            all(_stamp_ok_svg(p, digest) for p in svg_outs)
-            if svg_exists
-            else from_ir_ok
-        )
+        if svg_exists:
+            svg_stamp_ok = all(_stamp_ok_svg(p, digest) for p in svg_outs)
+            if not svg_stamp_ok:
+                # Zelfde regel als de andere producten: de sidecar bepaalt. De
+                # svg staat erin vermeld en de rest klopt voor deze bron.
+                svg_stamp_ok = meta_has_svg_product(source) and meta_ok(
+                    source, required_keys=_MVSA_META_KEYS
+                )
+        else:
+            svg_stamp_ok = from_ir_ok
         slots = [
             ProductSlot(
                 path=mxl,

@@ -313,7 +313,15 @@ def vergelijk_met_check(plan: Plan, fixlist_bronnen: list[str]) -> tuple[list[st
     ``alleen_check`` = check meldt iets wat het plan niet kent (de graaf mist een
     straat, of de melding komt door een controle buiten de graaf).
     """
-    in_plan = {_map_van(p.bron) for p in plan.producten if p.te_maken and not p.gevolg}
+    def _vanaf_content(pad: str) -> str:
+        # Producten staan t.o.v. de catalogus-root, PDF's/check t.o.v. content-source.
+        return pad if pad.startswith(("catalogus/", "koormappen/")) else f"catalogus/{pad}"
+
+    in_plan = {
+        _map_van(_vanaf_content(p.bron))
+        for p in plan.producten
+        if p.te_maken and not p.gevolg
+    }
     in_plan |= {_map_van(x.md or x.pdf) for x in plan.pdfs if x.reden not in ("ok", "gevolg")}
     in_check = {_map_van(b) for b in fixlist_bronnen}
     in_plan.discard("")
