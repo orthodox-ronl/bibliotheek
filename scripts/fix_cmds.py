@@ -78,6 +78,11 @@ def import_mvsa_fix_cmd(
     return rf"scripts\import-mvsa.cmd {win_repo_rel(source, repo_root=repo_root)}"
 
 
+def taal_fix_cmd(source: Path, *, repo_root: Path = REPO_ROOT) -> str:
+    """``taal.cmd`` voor één bron zonder ``taal`` in de kop."""
+    return rf"scripts\taal.cmd {win_repo_rel(source, repo_root=repo_root)}"
+
+
 def coria_source_for_mxl(mxl: Path) -> Path | None:
     """Bron naast een Coria-``.mxl`` (``.mvsa`` / ``.mscz`` / ``.vsa``)."""
     name = mxl.name

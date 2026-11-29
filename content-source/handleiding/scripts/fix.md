@@ -26,6 +26,10 @@ voor één verouderde uitvoeringsvorm (niet de hele catalogus). Die paden
 zijn kort (zonder `content-source\`), zodat je ze ook handmatig kunt
 plakken — zie [bestand of map](../invoer-bestand-of-map/).
 
+Ontbreekt de `taal` in een bron, dan staat [taal](../taal/) vooraan in de
+lijst. Dat wijzigt de bron, dus daarna maakt `fix --strict` in dezelfde run de
+afgeleide bestanden opnieuw.
+
 Product-herstelregels gebruiken `--reasons missing,stale` en
 `--skip-post`. Zo blijft `fix` bij een handvol wijzigingen klein.
 Zoekindex en Coria-fingerprints draait `fix` daarna één keer.

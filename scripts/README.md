@@ -20,6 +20,7 @@ de subcommando’s). Zie `scripts\cli_help.py`.
 | `h` | Overzicht van commando’s; `h <naam>` = `<naam> -h` |
 | `validate` | `.vsa` → `vsa validate`; `.mvsa` → `mvsa validate`; map → beide waar nodig |
 | `fix` | Auto-fixbare problemen uit `data\check-fixlist.json` afwerken (`--check` = eerst `check --strict`; `--dry-run` = tonen) |
+| `taal` | Ontbrekende `taal` in de kop van `.vsa` / `.mvsa` invullen (`--dry-run` = tonen); ook via `check` en `fix` |
 | `products` | Afgeleiden bouwen (`--kinds vsa,mvsa,mscz,audio,lyrics,…` of `all`); daarna Coria-fingerprints (niet bij `--dry-run`). Geen `pdf.cmd`. |
 | `products-changed` | Alleen producten (+ koormap-`index.md.pdf`) voor git-gewijzigde bronnen onder `content-source` (missing+stale; geen invalid). |
 | `commit` | Commit gewijzigde bronnen onder catalogus + koormappen (geen afgeleiden); filters of `--all` (hele repo minus afgeleiden/product-JSON). |
