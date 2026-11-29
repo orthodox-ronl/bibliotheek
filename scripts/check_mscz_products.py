@@ -174,6 +174,7 @@ def check_one(mscz: Path) -> FolderStatus:
         rel=_rel,
         stamp_issues=lambda: _stamp_issues(mscz, digest),
         issue_cls=Issue,
+        stamp_fallback=True,  # .mscz: partituur-hash in de stempel
     )
     return FolderStatus(
         dir=_bladermap_key(mscz),

@@ -26,7 +26,7 @@ def test_check_one_passes_mxl_svg_required_keys(tmp_path: Path) -> None:
     mscz.write_bytes(b"PK")
     captured: dict = {}
 
-    def fake_issues(bron, *, required_keys, rel, stamp_issues, issue_cls):
+    def fake_issues(bron, *, required_keys, rel, stamp_issues, issue_cls, **_):
         captured["keys"] = set(required_keys)
         return []
 

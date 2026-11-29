@@ -67,13 +67,19 @@ def stamp_ok_or_meta(
     *,
     required_keys: set[str],
     stamp_ok: bool,
+    stamp_fallback: bool = False,
 ) -> bool:
-    """True als sidecar-meta klopt; bij ``no_meta`` nog stamp-fallback."""
+    """True als sidecar-meta klopt.
+
+    Zonder sidecar (``no_meta``) telt de stempel in het bestand alleen als
+    ``stamp_fallback`` aan staat (nu alleen .mscz: partituur-hash, inhoud).
+    Anders geldt een ontbrekende sidecar als niet-vers, zodat ``fix`` hem maakt.
+    """
     status, _ = meta_status(bron, required_keys=required_keys)
     if status == "ok":
         return True
     if status == "no_meta":
-        return stamp_ok
+        return stamp_ok if stamp_fallback else False
     return False
 
 
@@ -84,16 +90,23 @@ def issues_from_meta_or(
     rel: Callable[[Path], str],
     stamp_issues: Callable[[], list],
     issue_cls: type,
+    stamp_fallback: bool = False,
 ) -> list:
-    """Meta-versheid; bij ``no_meta`` fallback naar stamp-controle."""
+    """Meta-versheid. Zonder sidecar telt de stempel alleen met ``stamp_fallback``."""
     from vsa.products_meta import meta_path_for
 
     status, detail = meta_status(bron, required_keys=required_keys)
     if status == "ok":
         return []
     if status == "no_meta":
-        return stamp_issues()
-    kind = "meta_missing" if status == "missing" else "meta_stale"
+        if stamp_fallback:
+            return stamp_issues()
+        # Geen sidecar: de stempelcontrole benoemt ontbrekende bestanden;
+        # zijn die er wel, dan blijft over: de sidecar zelf ontbreekt.
+        gevonden = stamp_issues()
+        if gevonden:
+            return gevonden
+    kind = "meta_missing" if status in ("missing", "no_meta") else "meta_stale"
     return [
         issue_cls(
             kind,
