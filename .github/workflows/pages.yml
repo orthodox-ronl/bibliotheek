@@ -20,17 +20,26 @@ on:
 permissions:
   contents: write
 
-# Eén groep: alle deploys schrijven naar dezelfde gh-pages-branch.
-# cancel-in-progress: false — anders kan een development/branch-push de
-# productie-deploy van main afbreken (gebeurd bij M20 Coria-MXL-merge).
+# Twee jobs. «build» (controle + bouw) draait per tak en mag naast andere
+# takken lopen; een nieuwere push op dezelfde tak vervangt de oudere run
+# (behalve op main). Alleen «publish» schrijft naar gh-pages en staat daarom in
+# één gedeelde groep (cancel-in-progress: false — anders kan een development/
+# branch-push de productie-deploy van main afbreken, gebeurd bij M20).
+# De vereiste PR-check is «Build and deploy» (= build) en wordt dus niet meer
+# geannuleerd doordat een andere tak aan de beurt is.
 concurrency:
-  group: pages-${{ github.repository }}
-  cancel-in-progress: false
+  group: build-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
-  build-and-deploy:
+  build:
     name: Build and deploy
     runs-on: ubuntu-latest
+    outputs:
+      destination_dir: ${{ steps.target.outputs.destination_dir }}
+      keep_files: ${{ steps.target.outputs.keep_files }}
+      pages_url: ${{ steps.target.outputs.pages_url }}
+      bladpdf_outcome: ${{ steps.bladpdf.outcome }}
 
     steps:
       - name: Checkout repository
@@ -313,24 +322,56 @@ jobs:
           BRANCH: ${{ steps.target.outputs.branch }}
         run: printf '%s\n' "$BRANCH" > generated/site/.branch-preview
 
+      - name: Bewaar site voor publicatie
+        uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: generated/site
+          include-hidden-files: true
+          retention-days: 1
+          if-no-files-found: error
+
+  # Publiceren: alleen deze job schrijft naar gh-pages; alle publicaties staan
+  # in dezelfde groep, dus niemand schrijft tegelijk.
+  publish:
+    name: Publish
+    needs: build
+    runs-on: ubuntu-latest
+    concurrency:
+      group: pages-${{ github.repository }}
+      cancel-in-progress: false
+    env:
+      DESTINATION_DIR: ${{ needs.build.outputs.destination_dir }}
+      KEEP_FILES: ${{ needs.build.outputs.keep_files }}
+      PAGES_URL: ${{ needs.build.outputs.pages_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Haal gebouwde site op
+        uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: generated/site
+
       - name: Deploy to GitHub Pages (subdirectory)
-        if: steps.target.outputs.destination_dir != ''
+        if: env.DESTINATION_DIR != ''
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_branch: gh-pages
           publish_dir: ./generated/site
-          destination_dir: ${{ steps.target.outputs.destination_dir }}
-          keep_files: ${{ steps.target.outputs.keep_files }}
+          destination_dir: ${{ needs.build.outputs.destination_dir }}
+          keep_files: ${{ needs.build.outputs.keep_files }}
 
       - name: Deploy to GitHub Pages (root)
-        if: steps.target.outputs.destination_dir == ''
+        if: env.DESTINATION_DIR == ''
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_branch: gh-pages
           publish_dir: ./generated/site
-          keep_files: ${{ steps.target.outputs.keep_files }}
+          keep_files: ${{ needs.build.outputs.keep_files }}
 
       # De stap hierboven voegt alleen toe (keep_files). Haal daarna weg wat
       # niet meer in de echte site hoort.
@@ -341,10 +382,8 @@ jobs:
           GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
           GIT_COMMITTER_NAME: github-actions[bot]
           GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
-        run: python scripts/opruim_productie.py generated/site
+        run: python3 scripts/opruim_productie.py generated/site
 
-      # Alle publicaties zitten in dezelfde concurrency-groep, dus niemand
-      # schrijft tegelijk naar gh-pages.
       - name: Ruim proefsites van verwijderde takken op
         if: github.ref == 'refs/heads/development'
         env:
@@ -352,16 +391,16 @@ jobs:
           GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
           GIT_COMMITTER_NAME: github-actions[bot]
           GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
-        run: python scripts/opruim_previews.py
+        run: python3 scripts/opruim_previews.py
 
       # Pas na de deploy: de testsite komt er, maar de mislukte upload valt op.
       - name: Blad-PDF-upload gelukt?
-        if: steps.bladpdf.outcome == 'failure'
+        if: needs.build.outputs.bladpdf_outcome == 'failure'
         run: |
           echo "::error::Blad-PDF's bouwen of uploaden naar R2 mislukte; zie die stap hierboven."
           exit 1
 
       - name: Show site URL
         run: |
-          echo "Site URL: ${{ steps.target.outputs.pages_url }}"
+          echo "Site URL: $PAGES_URL"
           echo "::notice::Pages-bron moet 'Deploy from a branch' zijn (gh-pages, /)."
