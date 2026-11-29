@@ -16,8 +16,14 @@
 {{- end -}}
 {{- if not $segs -}}
 {{- .LinkTitle -}}
-{{- else if eq (len $segs) 3 -}}
-{{- partial "catalogus-uv-link-title.html" (index $segs 2) -}}
 {{- else -}}
-{{- partial "catalogus-words-title.html" (index $segs (sub (len $segs) 1)) -}}
+{{- /* Laatste padsegment met een zichtbare naam («default» heeft er geen). */ -}}
+{{- $label := "" -}}
+{{- if eq (len $segs) 3 -}}
+  {{- $label = partial "catalogus-uv-link-title.html" (index $segs 2) -}}
+{{- end -}}
+{{- if and (not $label) (ge (len $segs) 2) -}}
+  {{- $label = partial "catalogus-words-title.html" (index $segs 1) -}}
+{{- end -}}
+{{- $label | default (partial "catalogus-words-title.html" (index $segs 0)) -}}
 {{- end -}}

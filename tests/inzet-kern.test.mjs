@@ -124,6 +124,21 @@ test("volume: vijf standen, standaard normaal, nooit boven 1", () => {
   assert.equal(Kern.sterkte(0.6, 5), 1);
 });
 
+test("opgenomen klanken: dichtstbijzijnde opname, op toon gecorrigeerd", () => {
+  assert.equal(Kern.opname("orgel", 60), null);
+  const vib = Kern.opname("vibrafoon", 69);
+  assert.equal(vib.bestand, "vcsl-vibraphone/67.mp3");
+  assert.equal(vib.snelheid, Math.pow(2, 2 / 12));
+  /* piano 84 klinkt 9 cent te hoog en moet dus iets langzamer */
+  assert.ok(Kern.opname("piano", 84).snelheid < 1);
+  for (const [klank, set] of Object.entries(Kern.OPNAMEN)) {
+    assert.ok(Kern.KLANKEN.includes(klank));
+    for (const midi of Object.keys(set.noten)) {
+      readFileSync(path.join(root, "static", "inzet-klanken", set.map, `${midi}.mp3`));
+    }
+  }
+});
+
 test("klank en toonlengte", () => {
   const stand = Kern.instellingen({ klank: "stemfluit", lengte: "1.2" });
   assert.deepEqual([stand.klank, stand.lengte], ["stemfluit", 1.2]);

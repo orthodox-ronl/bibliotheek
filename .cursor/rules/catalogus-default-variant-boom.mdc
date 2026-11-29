@@ -19,11 +19,14 @@ Implementatie: `layouts/partials/catalogus-boom-nodes.html`
 
 ## Wat wél specifiek bij `default` blijft
 
-1. Mapnaam mag `default` zijn; op de **variant-pagina** is de titel
-   **Standaard**.
-2. Bladtitel in de boom bij (enige) default-variant:
-   `ZangstukLabel (uitvoeringsvorm-label)` — **zonder** «Standaard».
-   Het pad mag `…/default/…` blijven.
+1. Mapnaam mag `default` zijn, maar het is een **intern** id: geen label,
+   nergens «Standaard», en geen eigen variantpagina (`hugo.toml`
+   `[[cascade]]`, partial `catalogus-intern-sectie.html`).
+2. Bladtitel bij (enige) default-variant:
+   `ZangstukLabel (uitvoeringsvorm-label)`.
+   Het pad op schijf blijft `…/default/…`. Adressen, bestandsnamen en
+   getoonde id's zonder `default` zijn besloten maar nog niet gebouwd
+   (`docs/catalogus-titels.md` § Intern id `default`).
 3. `default`/`standaard` **naast** een andere variant-id onder hetzelfde
    zangstuk is **verboden**. De shortcode `catalogus-referentie` moet
    de build laten falen; niet stil negeren.

@@ -19,7 +19,7 @@
     <span class="oefenhoek-breadcrumb-current" aria-current="page">{{ partial "display-link-title.html" . }}</span>
     {{- else -}}
       {{- range .Ancestors.Reverse -}}
-        {{- if or (.Eq $root) (.IsDescendant $root) -}}
+        {{- if and (or (.Eq $root) (.IsDescendant $root)) (not (partial "catalogus-intern-sectie.html" .)) -}}
     <a class="oefenhoek-breadcrumb-link" href="{{ .RelPermalink }}">{{ partial "display-link-title.html" . }}</a>
     <span class="oefenhoek-breadcrumb-sep" aria-hidden="true">&rsaquo;</span>
         {{- end -}}

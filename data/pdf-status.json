@@ -1,10 +1,10 @@
 {
   "fix_page": "/handleiding/scripts/pdf/",
   "folders": {
-    "catalogus/alleluia/na-communievers-f-majeur/default": {
-      "source": "catalogus/alleluia/na-communievers-f-majeur/default/index.md",
+    "catalogus/alleluia/na-communievers/groningen": {
+      "source": "catalogus/alleluia/na-communievers/groningen/index.md",
       "ok": true,
-      "fix_cmd": "scripts\\pdf.cmd catalogus\\alleluia\\na-communievers-f-majeur\\default\\index.md --force",
+      "fix_cmd": "scripts\\pdf.cmd catalogus\\alleluia\\na-communievers\\groningen\\index.md --force",
       "issues": []
     },
     "catalogus/alleluia/toon-1-kiev/groningen": {

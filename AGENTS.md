@@ -137,7 +137,8 @@ scripts\_ensure.cmd --hugo --vsa-tool
  als suffix (`-ksl`, …) — zie handleiding
  [Taalvarianten](content-source/handleiding/start/catalogus-en-koormappen.md)
 - Overzichtsbomen: enkelvoudige tussenlagen inklappen (o.a. enige
-  variant-tak); bij `default` bladtitel `Zangstuk (uitvoeringsvorm)`.
+  variant-tak). `default` is intern: geen label, geen «Standaard», geen
+  eigen variantpagina; bladtitel `Zangstuk (uitvoeringsvorm)`.
   Nooit `default` naast andere variant-ids — zie
   [Catalogus en koormappen](content-source/handleiding/start/catalogus-en-koormappen.md)
   en [docs/catalogus-titels.md](docs/catalogus-titels.md)

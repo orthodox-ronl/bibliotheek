@@ -2,7 +2,8 @@
  * Knop "Inzet": laat de beginnoten van S, A, T en B (of van de enige stem) na
  * elkaar klinken. Het knopje ernaast opent de keuzes van de koorleider; die
  * blijven in localStorage op dit apparaat.
- * Het geluid maakt de browser zelf (Web Audio); er zijn geen audiobestanden.
+ * Orgel, fluit en stemfluit maakt de browser zelf (Web Audio); de andere
+ * klanken zijn korte opnamen uit static/inzet-klanken/.
  * Contract: docs/specs/schermpartituur.md §2.4.
  */
 (function () {
@@ -16,6 +17,8 @@
   var einde = 0;
   var beurt = 0; /* alleen de laatste klik mag nog gaan klinken */
   var cache = {};
+  var buffers = {}; /* opgehaalde opnamen */
+  var KLANKMAP = new URL("../inzet-klanken/", document.currentScript.src).href;
   var OPSLAG = "bibliotheek-inzet";
   var stand = lees();
   var paneel = null; /* open paneel */
@@ -62,33 +65,82 @@
       volume: 0.4,
       sterkte: [0, 1, 0.8, 0.75, 0.6, 0.5, 0.4, 0.3, 0.22, 0.16, 0.1],
     },
+    piano: { naam: "Piano" },
+    fmpiano: { naam: "Elektrische piano" },
+    klavecimbel: { naam: "Klavecimbel" },
+    vibrafoon: { naam: "Vibrafoon" },
   };
 
-  function speel(schema) {
-    var gekozen = KLANKEN[stand.klank];
-    var klank = context.createPeriodicWave(
-      new Float32Array(gekozen.sterkte.length),
-      new Float32Array(gekozen.sterkte)
+  function haalOpname(bestand) {
+    if (!buffers[bestand]) {
+      buffers[bestand] = fetch(KLANKMAP + bestand)
+        .then(function (antwoord) {
+          if (!antwoord.ok) throw new Error("HTTP " + antwoord.status);
+          return antwoord.arrayBuffer();
+        })
+        .then(function (data) {
+          return context.decodeAudioData(data);
+        });
+      buffers[bestand].catch(function () {
+        delete buffers[bestand];
+      });
+    }
+    return buffers[bestand];
+  }
+
+  /* Per toon de opname, of null als de klank door de browser wordt gemaakt. */
+  function haalOpnamen(schema) {
+    if (!Kern.OPNAMEN[stand.klank]) return null;
+    return Promise.all(
+      schema.map(function (toon) {
+        var keuze = Kern.opname(stand.klank, toon.midi);
+        return haalOpname(keuze.bestand).then(function (buffer) {
+          return { buffer: buffer, snelheid: keuze.snelheid, piek: keuze.piek };
+        });
+      })
     );
-    var hard = Kern.sterkte(gekozen.volume, stand.volume);
+  }
+
+  /* opnamen: null = de browser maakt de klank zelf. */
+  function speel(schema, opnamen) {
+    var gekozen = KLANKEN[stand.klank];
+    if (!opnamen && !gekozen.sterkte) gekozen = KLANKEN.orgel;
+    var klank =
+      !opnamen &&
+      context.createPeriodicWave(
+        new Float32Array(gekozen.sterkte.length),
+        new Float32Array(gekozen.sterkte)
+      );
     var nu = context.currentTime + 0.05;
-    schema.forEach(function (toon) {
-      var osc = context.createOscillator();
+    schema.forEach(function (toon, i) {
+      var bron;
+      var hard;
+      var aanzet = 0.02;
+      if (opnamen) {
+        bron = context.createBufferSource();
+        bron.buffer = opnamen[i].buffer;
+        bron.playbackRate.value = opnamen[i].snelheid;
+        hard = Kern.sterkte(0.5, stand.volume) / opnamen[i].piek;
+        aanzet = 0.002; /* de aanslag van de opname niet wegvegen */
+      } else {
+        bron = context.createOscillator();
+        bron.setPeriodicWave(klank);
+        bron.frequency.value = toon.frequentie;
+        hard = Kern.sterkte(gekozen.volume, stand.volume);
+      }
       var volume = context.createGain();
       var begin = nu + toon.start;
       var slot = begin + toon.duur;
-      osc.setPeriodicWave(klank);
-      osc.frequency.value = toon.frequentie;
       /* Zacht in en uit, anders hoor je klikken. */
       volume.gain.setValueAtTime(0, begin);
-      volume.gain.linearRampToValueAtTime(hard, begin + 0.02);
+      volume.gain.linearRampToValueAtTime(hard, begin + aanzet);
       volume.gain.setValueAtTime(hard, slot - 0.05);
       volume.gain.linearRampToValueAtTime(0, slot);
-      osc.connect(volume);
+      bron.connect(volume);
       volume.connect(context.destination);
-      osc.start(begin);
-      osc.stop(slot);
-      klinkt.push(osc);
+      bron.start(begin);
+      bron.stop(slot);
+      klinkt.push(bron);
     });
     var laatste = schema[schema.length - 1];
     einde = window.setTimeout(stop, (laatste.start + laatste.duur) * 1000 + 100);
@@ -150,7 +202,19 @@
     Promise.all([gegevens(vak), wakker])
       .then(function (uit) {
         if (mijnBeurt !== beurt) return;
-        speel(Kern.speelschema(klinkend(vak, uit[0]), stand.lengte));
+        var schema = Kern.speelschema(klinkend(vak, uit[0]), stand.lengte);
+        var laden = haalOpnamen(schema);
+        if (!laden) return speel(schema, null);
+        return laden.then(
+          function (opnamen) {
+            if (mijnBeurt === beurt) speel(schema, opnamen);
+          },
+          function (fout) {
+            /* Liever een orgeltoon dan geen inzet. */
+            if (window.console) console.warn("Inzet: opname niet geladen", fout);
+            if (mijnBeurt === beurt) speel(schema, null);
+          }
+        );
       })
       .catch(function (fout) {
         if (mijnBeurt !== beurt) return;
@@ -207,6 +271,19 @@
     });
     label.appendChild(lijst);
     return label;
+  }
+
+  /* Naamsvermelding die de licentie van de pianoklank vraagt (CC BY 3.0). */
+  function pianoBron() {
+    var p = element("p", "inzet-uitleg", "Piano: ");
+    var bron = element("a", "", "Salamander Grand Piano");
+    bron.href = "https://github.com/sfzinstruments/SalamanderGrandPiano";
+    var licentie = element("a", "", "CC BY 3.0");
+    licentie.href = "https://creativecommons.org/licenses/by/3.0/";
+    p.appendChild(bron);
+    p.appendChild(document.createTextNode(" van Alexander Holm, bewerkt, "));
+    p.appendChild(licentie);
+    return p;
   }
 
   function tekenPaneel() {
@@ -334,6 +411,7 @@
       )
     );
     geluid.appendChild(element("p", "inzet-uitleg", "Voor alle stukken."));
+    if (stand.klank === "piano") geluid.appendChild(pianoBron());
     paneel.appendChild(geluid);
 
     if (focus || veld) {

@@ -1,11 +1,11 @@
 {
   "fix_page": "/handleiding/scripts/mvsa-products/",
   "folders": {
-    "catalogus/alleluia/na-communievers-f-majeur/default/alleluia-na-communievers-f-majeur-default.mvsa": {
-      "source": "catalogus/alleluia/na-communievers-f-majeur/default/alleluia-na-communievers-f-majeur-default.mvsa",
-      "dir": "catalogus/alleluia/na-communievers-f-majeur/default",
+    "catalogus/alleluia/na-communievers/groningen/alleluia-na-communievers-groningen.mvsa": {
+      "source": "catalogus/alleluia/na-communievers/groningen/alleluia-na-communievers-groningen.mvsa",
+      "dir": "catalogus/alleluia/na-communievers/groningen",
       "ok": true,
-      "fix_cmd": "scripts\\products.cmd --kinds mvsa --reasons missing,stale --skip-post catalogus\\alleluia\\na-communievers-f-majeur\\default\\alleluia-na-communievers-f-majeur-default.mvsa",
+      "fix_cmd": "scripts\\products.cmd --kinds mvsa --reasons missing,stale --skip-post catalogus\\alleluia\\na-communievers\\groningen\\alleluia-na-communievers-groningen.mvsa",
       "issues": []
     },
     "catalogus/alleluia/toon-1-kiev/groningen/alleluia-toon-1-kiev-groningen.mvsa": {
