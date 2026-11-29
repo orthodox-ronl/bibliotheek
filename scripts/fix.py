@@ -647,6 +647,10 @@ def main(argv: list[str] | None = None) -> int:
             )
             break
         nxt = _refresh_fixlist_from_status()
+        if any(x.checker == "taal" for x in current):
+            # De bron zelf is gewijzigd: wat nu verouderd is, trekt weer
+            # gevolgen mee (zoals pdf's); neem die in dezelfde ronde mee.
+            nxt = _met_gevolgen(nxt)
         remaining = list(nxt)
         if not nxt:
             break

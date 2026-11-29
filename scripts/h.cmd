@@ -67,6 +67,7 @@ echo   commit
 echo     commit alleen gewijzigde bronnen ^(catalogus/koormappen; geen afgeleiden^)
 echo   stage
 echo     stage alleen gewijzigde bronnen ^(zelfde selectie als commit; geen -m^)
+echo   taal
 echo   import-mvsa
 echo     bewerkvorm .mscz.mvsa naast basis-.mscz
 echo   layout

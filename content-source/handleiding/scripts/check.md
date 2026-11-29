@@ -98,7 +98,8 @@ of met [products (vsa)](../vsa-products/),
 [products (mvsa)](../mvsa-products/),
 [products (audio)](../audio-products/) of
 [products (lyrics)](../lyrics-products/); vernieuw
-import-siblings met [import-mvsa](../import-mvsa/); herstel id’s met
+import-siblings met [import-mvsa](../import-mvsa/); vul een ontbrekende `taal` in
+de kop in met [taal](../taal/) (`check` meldt die ook); herstel id’s met
 [ensure-bibliotheek-id](../ensure-bibliotheek-id/) of
 [layout](../layout/). CI genereert geen MuseScore-/audio-/lyrics-producten, geen product-PDF’s en geen
 sibling-SVG (`.vsa.svg` / `.mvsa.svg`); wel de zoekindex en de legacy
@@ -146,6 +147,7 @@ genoeg (die runt fingerprints + Hugo-server, zonder validate/publicatiecontrole)
 - [products (mscz)](../mscz-products/)
 - [products (tekstblad)](../tekstblad-products/)
 - [import-mvsa](../import-mvsa/)
+- [taal](../taal/)
 - [products (mvsa)](../mvsa-products/)
 - [products (audio)](../audio-products/)
 - [products](../products/)

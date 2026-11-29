@@ -32,10 +32,21 @@ if errorlevel 1 exit /b 1
 python scripts\update_werkvoorraad.py
 if errorlevel 1 exit /b 1
 
-REM Product-/pdf-/contract-checks: bij --strict niet meteen stoppen, zodat
+REM Product-/pdf-/contract-checks (en taal in de bron): bij --strict niet meteen stoppen, zodat
 REM data\check-fixlist.json alle bekende fix_cmd’s bevat (voor scripts\fix.cmd).
 REM Zonder --strict: bij onverwachte exit 1 nog steeds meteen stoppen.
 set "PRODUCT_FAIL=0"
+
+REM Elke bron noemt zijn taal (fix vult een ontbrekende taal in).
+if defined STRICT (
+  python scripts\check_taal.py --fail
+) else (
+  python scripts\check_taal.py
+)
+if errorlevel 1 (
+  set "PRODUCT_FAIL=1"
+  if not defined STRICT exit /b 1
+)
 
 if defined STRICT (
   python scripts\check_vsa_products.py --fail
