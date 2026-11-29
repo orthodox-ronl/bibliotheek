@@ -1,11 +1,10 @@
 {{- /*
   Mapnaam → leesbare titel: johannes-de-theoloog → Johannes De Theoloog.
+  Het interne id «default» geeft een lege tekst (docs/catalogus-titels.md).
   Input: string slug. Output: tekst (geen return-keyword; Hugo 0.160).
 */ -}}
 {{- $slug := . -}}
-{{- if eq $slug "default" -}}
-Standaard
-{{- else -}}
+{{- if ne $slug "default" -}}
 {{- $parts := split (replace $slug "-" " ") " " -}}
 {{- $out := slice -}}
 {{- range $parts -}}

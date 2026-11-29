@@ -465,7 +465,6 @@ UITVOERINGSVORM_LINK_TITLES: dict[str, str] = {
     "meneon-1": "Meneon I",
     "meneon-i-den-haag": "Meneon I Den Haag",
     "vokn-25": "VOKN-25",
-    "default": "Standaard",
     "asten": "Asten",
     "rode-gebedenboek": "Rode gebedenboek",
 }
@@ -483,8 +482,15 @@ _PUBLICATION_SUFFIXES = (
 )
 
 
+# Intern id voor «er is maar één»: krijgt nergens een zichtbaar label
+# (docs/catalogus-titels.md, § Intern id ``default``).
+INTERN_ID = "default"
+
+
 def uitvoeringsvorm_link_title(uitvoeringsvorm: str) -> str:
-    """Korte navigatienaam voor een uitvoeringsvorm-id."""
+    """Korte navigatienaam voor een uitvoeringsvorm-id (``default``: leeg)."""
+    if uitvoeringsvorm == INTERN_ID:
+        return ""
     known = UITVOERINGSVORM_LINK_TITLES.get(uitvoeringsvorm)
     if known:
         return known
@@ -503,16 +509,31 @@ def words_title(slug: str) -> str:
 
 
 def section_title(slug: str) -> str:
-    """Titel/linkTitle voor zangstuk- of variant-sectie uit mapnaam."""
-    if slug == "default":
-        return "Standaard"
+    """Titel/linkTitle voor zangstuk- of variant-sectie (``default``: leeg)."""
+    if slug == INTERN_ID:
+        return ""
     return words_title(slug)
 
 
 def derived_leaf_link_title(ident: str) -> str:
-    """Leaf-linkTitle uit uitvoeringsvorm-id."""
-    _z, _v, uv = parse_id(ident)
-    return uitvoeringsvorm_link_title(uv)
+    """Leaf-linkTitle uit uitvoeringsvorm-id.
+
+    Heet de uitvoeringsvorm zelf ``default``, dan telt de naam van de
+    variant (of van het zangstuk), zodat een link nooit leeg is.
+    """
+    zangstuk, variant, uv = parse_id(ident)
+    return (
+        uitvoeringsvorm_link_title(uv)
+        or section_title(variant)
+        or section_title(zangstuk)
+    )
+
+
+def _with_label(title: str, label: str) -> str:
+    """``Titel (Label)``; zonder label (of als het er al in staat) alleen titel."""
+    if not label or label.lower() in title.lower():
+        return title
+    return f"{title} ({label})"
 
 
 def title_hint_from_source(path: Path) -> str | None:
@@ -551,10 +572,10 @@ def title_hint_from_source(path: Path) -> str | None:
 def derived_leaf_title_from_id(ident: str) -> str:
     """Leaf-title uitsluitend uit id: ``Kondak Variant (Hemelum)``."""
     zangstuk, variant, uv = parse_id(ident)
-    return (
-        f"{section_title(zangstuk)} {section_title(variant)} "
-        f"({uitvoeringsvorm_link_title(uv)})"
+    name = " ".join(
+        part for part in (section_title(zangstuk), section_title(variant)) if part
     )
+    return _with_label(name, uitvoeringsvorm_link_title(uv))
 
 
 def derived_leaf_title(
@@ -581,9 +602,7 @@ def derived_leaf_title(
         hint = title_hint_from_source(path)
         if not hint:
             continue
-        if uv_label.lower() not in hint.lower():
-            return f"{hint} ({uv_label})"
-        return hint
+        return _with_label(hint, uv_label)
     return derived_leaf_title_from_id(ident)
 
 
