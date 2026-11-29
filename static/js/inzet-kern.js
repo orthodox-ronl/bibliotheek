@@ -12,6 +12,15 @@
   var TOON_SECONDEN = 0.5; /* standaard */
   var LENGTES = [0.3, 0.5, 0.8, 1.2, 2];
   var KLANKEN = ["orgel", "fluit", "stemfluit"]; /* de eerste is standaard */
+  /* [factor op de sterkte, naam]; de derde is standaard. */
+  var VOLUMES = [
+    [0.2, "Zeer zacht"],
+    [0.5, "Zacht"],
+    [1, "Normaal"],
+    [1.5, "Hard"],
+    [2, "Zeer hard"],
+  ];
+  var VOLUME_STANDAARD = 3;
   var PAUZE_SECONDEN = 0.1;
   var MAX_HALVE_TONEN = 12;
   var NOOTNAMEN = ["C", "Des", "D", "Es", "E", "F", "Fis", "G", "As", "A", "Bes", "B"];
@@ -114,13 +123,14 @@
     return (n > 0 ? "+" : "\u2212") + grootte(n);
   }
 
-  /** Instellingen uit opslag opschonen: {algemeen, tbHoger, klank, lengte, eigen}. */
+  /** Instellingen uit opslag opschonen: {algemeen, tbHoger, klank, lengte, volume, eigen}. */
   function instellingen(ruw) {
     var uit = {
       algemeen: 0,
       tbHoger: false,
       klank: KLANKEN[0],
       lengte: TOON_SECONDEN,
+      volume: VOLUME_STANDAARD,
       eigen: {},
     };
     if (!ruw || typeof ruw !== "object") return uit;
@@ -128,10 +138,16 @@
     uit.tbHoger = ruw.tbHoger === true;
     if (KLANKEN.indexOf(ruw.klank) >= 0) uit.klank = ruw.klank;
     if (LENGTES.indexOf(Number(ruw.lengte)) >= 0) uit.lengte = Number(ruw.lengte);
+    if (VOLUMES[Number(ruw.volume) - 1]) uit.volume = Number(ruw.volume);
     Object.keys(ruw.eigen || {}).forEach(function (id) {
       uit.eigen[id] = grens(ruw.eigen[id]);
     });
     return uit;
+  }
+
+  /* Sterkte van een klank bij de gekozen stand; boven 1 zou vervormen. */
+  function sterkte(basis, volume) {
+    return Math.min(1, basis * VOLUMES[volume - 1][0]);
   }
 
   function heeftEigen(stand, id) {
@@ -157,6 +173,8 @@
   var api = {
     KLANKEN: KLANKEN,
     LENGTES: LENGTES,
+    VOLUMES: VOLUMES,
+    sterkte: sterkte,
     doUitKruizen: doUitKruizen,
     nootnaam: nootnaam,
     verschuif: verschuif,

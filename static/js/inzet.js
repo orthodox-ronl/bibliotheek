@@ -70,6 +70,7 @@
       new Float32Array(gekozen.sterkte.length),
       new Float32Array(gekozen.sterkte)
     );
+    var hard = Kern.sterkte(gekozen.volume, stand.volume);
     var nu = context.currentTime + 0.05;
     schema.forEach(function (toon) {
       var osc = context.createOscillator();
@@ -80,8 +81,8 @@
       osc.frequency.value = toon.frequentie;
       /* Zacht in en uit, anders hoor je klikken. */
       volume.gain.setValueAtTime(0, begin);
-      volume.gain.linearRampToValueAtTime(gekozen.volume, begin + 0.02);
-      volume.gain.setValueAtTime(gekozen.volume, slot - 0.05);
+      volume.gain.linearRampToValueAtTime(hard, begin + 0.02);
+      volume.gain.setValueAtTime(hard, slot - 0.05);
       volume.gain.linearRampToValueAtTime(0, slot);
       osc.connect(volume);
       volume.connect(context.destination);
@@ -322,6 +323,16 @@
         stand.lengte
       )
     );
+    geluid.appendChild(
+      keuzelijst(
+        "Volume",
+        "volume",
+        Kern.VOLUMES.map(function (v, i) {
+          return [i + 1, v[1]];
+        }),
+        stand.volume
+      )
+    );
     geluid.appendChild(element("p", "inzet-uitleg", "Voor alle stukken."));
     paneel.appendChild(geluid);
 
@@ -374,6 +385,7 @@
     stop();
     beurt++;
     if (veld === "klank") stand.klank = event.target.value;
+    else if (veld === "volume") stand.volume = Number(event.target.value);
     else stand.lengte = Number(event.target.value);
     stand = Kern.instellingen(stand);
     bewaar();

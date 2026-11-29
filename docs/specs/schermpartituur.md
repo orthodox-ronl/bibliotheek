@@ -214,6 +214,7 @@ of lager dan genoteerd.
 | Geen knop | Partituur zonder `.mscz.mxl` (bijv. alleen `.print.mscz` met handmatige PDF) en zonder `.vsa`. |
 | Klank | Volgorde S, A, T, B; elke toon standaard 0,5 s, 0,1 s stilte ertussen; A4 = 440 Hz. Door de browser gemaakt (geen audiobestanden). |
 | Klank en toonlengte | Klank **Orgel** (standaard), **Fluit** of **Stemfluit**; toonlengte 0,3 · **0,5** · 0,8 · 1,2 · 2 s. Geldt voor alle stukken. |
+| Volume | Zeer zacht · Zacht · **Normaal** · Hard · Zeer hard (factor op de sterkte, nooit boven 1). Geldt voor alle stukken; het volume van het apparaat blijft de grens. |
 | Hoger/lager | Per halve toon, hoogstens 12. Eén **algemene** waarde voor alle stukken; een stuk (uitvoeringsvorm) kan een **eigen** waarde krijgen (keuze «Alleen voor dit stuk»). Wijzigen geldt voor wat bij dat stuk gekozen is. Eigen begint op de algemene waarde; terug naar Algemeen wist de eigen waarde. |
 | Eigen zichtbaar | Knop oranje én het woord «eigen» erop. |
 | Tenor en bas | Keuze «TB octaaf hoger», geldt voor alle vierstemmige stukken, los van algemeen/eigen. |
