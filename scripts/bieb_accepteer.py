@@ -200,8 +200,10 @@ def write_tekstblad_source(
 
 
 def section_index_text(title: str) -> str:
+    # Lege titel (variant ``default``): dan geen title/linkTitle schrijven.
+    titles = f"title: \"{title}\"\nlinkTitle: \"{title}\"\n" if title else ""
     return (
-        f"---\ntitle: \"{title}\"\nlinkTitle: \"{title}\"\n"
+        f"---\n{titles}"
         "nav_sort: weight\npublicatiestatus: concept\n"
         "automatische_inhoud: true\n---\n"
     )

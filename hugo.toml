@@ -8,6 +8,17 @@ enableGitInfo = true
 
 disableKinds = ["taxonomy", "term"]
 
+# Variant «default» is alleen een interne mapnaam: geen eigen pagina. De
+# uitvoeringsvormen hangen op de site direct onder het zangstuk
+# (docs/catalogus-titels.md, § Intern id default).
+[[cascade]]
+  [cascade.build]
+    render = "never"
+    list = "local"
+  [cascade.target]
+    kind = "section"
+    path = "/catalogus/*/default"
+
 # Ruwe inputs + tekstblad-bronnen: geen Hugo-pagina's.
 ignoreFiles = [
   '(?i)[/\\\\]input[/\\\\]',

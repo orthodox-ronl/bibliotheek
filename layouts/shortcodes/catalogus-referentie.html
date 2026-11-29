@@ -48,7 +48,8 @@
       {{- $hLabel := partial "catalogus-uv-link-title.html" $hStam -}}
       {{- $title := "" -}}
       {{- if or (eq $v "default") (eq $v "standaard") -}}
-        {{- $title = printf "%s (%s)" $zLabel $uLabel -}}
+        {{- $title = $zLabel -}}
+        {{- with $uLabel -}}{{- $title = printf "%s (%s)" $zLabel . -}}{{- end -}}
       {{- else -}}
         {{- $title = partial "display-title.html" . -}}
       {{- end -}}

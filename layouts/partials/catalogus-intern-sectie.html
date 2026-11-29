@@ -1,0 +1,10 @@
+{{- /*
+  True voor de variant-sectie «default»: een interne mapnaam zonder eigen
+  pagina (hugo.toml, cascade; docs/catalogus-titels.md).
+*/ -}}
+{{- $intern := false -}}
+{{- if and .IsSection .File -}}
+  {{- $dir := strings.TrimSuffix "/" (replace .File.Dir "\\" "/") -}}
+  {{- $intern = gt (len (findRE `^catalogus/[^/]+/default$` $dir)) 0 -}}
+{{- end -}}
+{{- return $intern -}}
