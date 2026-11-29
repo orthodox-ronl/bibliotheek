@@ -90,7 +90,8 @@ Met **±** naast **Inzet** stelt de koorleider in:
 - **hoger of lager**, per halve toon: **Algemeen** (alle stukken) of
   **Alleen voor dit stuk** (de knop wordt dan oranje);
 - **TB octaaf hoger**: tenor en bas een octaaf hoger;
-- **Klank** (Orgel, Fluit of Stemfluit), **Toonlengte** en **Volume**.
+- **Klank** (Orgel, Fluit, Stemfluit, Piano, Elektrische piano,
+  Klavecimbel of Vibrafoon), **Toonlengte** en **Volume**.
 
 De keuzes blijven op het eigen apparaat en in die browser. In de
 pagina-PDF staat boven elk stuk in VSA-notatie een regel zoals
