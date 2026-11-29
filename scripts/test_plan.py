@@ -133,8 +133,8 @@ def test_vergelijk_met_check_toont_gaten() -> None:
 
     p = plan_mod.Plan()
     p.producten = [
-        plan_mod.Product("vsa", "catalogus/a/x.vsa", "catalogus/a/x.vsa.mvsa", False, False, None, False),
-        plan_mod.Product("vsa", "catalogus/b/y.vsa", "catalogus/b/y.vsa.mvsa", True, True, None, False),
+        plan_mod.Product("vsa", "a/x.vsa", "a/x.vsa.mvsa", False, False, None, False),
+        plan_mod.Product("vsa", "b/y.vsa", "b/y.vsa.mvsa", True, True, None, False),
     ]
     p.pdfs = [plan_mod.PdfItem("catalogus/c/index.md.pdf", "verouderd", md="catalogus/c/index.md")]
     alleen_plan, alleen_check = plan_mod.vergelijk_met_check(
