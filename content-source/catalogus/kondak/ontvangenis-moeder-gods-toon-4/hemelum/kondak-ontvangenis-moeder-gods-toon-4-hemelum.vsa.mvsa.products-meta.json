@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "kondak-ontvangenis-moeder-gods-toon-4-hemelum.vsa.mvsa",
   "bron_sha256": "8545037fba423ca0c584388befc9740e95fa486197c7af4dd79f26e5bb6c7253",
-  "generated_at": "2026-11-27T21:00:38+00:00",
+  "invoer": {
+    "bron": "8545037fba423ca0c584388befc9740e95fa486197c7af4dd79f26e5bb6c7253",
+    "woorden": "171232ed90e878fe91cd49acbd4d22307b069c2cdc5fae7f108aa54cf914fc0a",
+    "template": "",
+    "recept": 1,
+    "sha256": "46158c316d775c41b3d4c668ae243ac138f35f32551a5ec2022274c96ea1dd2b"
+  },
+  "generated_at": "2026-11-30T10:39:40+00:00",
   "products": {
     "from-ir": {
       "file": "kondak-ontvangenis-moeder-gods-toon-4-hemelum.vsa.mvsa.from-ir.musicxml",
@@ -36,13 +43,13 @@
     },
     "svg": {
       "file": "kondak-ontvangenis-moeder-gods-toon-4-hemelum.vsa.mvsa.svg",
-      "sha256": "14480ecd484423331e1b4aa17e1a9d9c7538c2b362bdb53d5e4fffe3d358e76c",
-      "generated_at": "2026-11-27T21:00:38+00:00"
+      "sha256": "94f6cba49b228cd4d8175a134032cf760c61c80dd0004e71bbd08402c4e6d247",
+      "generated_at": "2026-11-30T10:39:40+00:00"
     },
     "svg-translit-ksl": {
       "file": "kondak-ontvangenis-moeder-gods-toon-4-hemelum.vsa.mvsa.translit-ksl.svg",
-      "sha256": "1aaa86ba7dc536320e806c677cd89f08ae2b4f0a2afed80f91ab8a5794a5856e",
-      "generated_at": "2026-11-27T19:43:26+00:00"
+      "sha256": "8cdf0f46a1979f4d31274ee877f21bf705786b17b308ef6f9b68ee25dd6147e5",
+      "generated_at": "2026-11-30T10:39:40+00:00"
     }
   }
 }

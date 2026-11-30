@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "kondak-vera-dadjezjda-ljoebov-toon-1-hemelum.vsa.mvsa",
   "bron_sha256": "ee9d9881e8387953b6783a3ba34ceded2ba3619c23f357436ad320fc91c05701",
-  "generated_at": "2026-11-27T21:01:04+00:00",
+  "invoer": {
+    "bron": "ee9d9881e8387953b6783a3ba34ceded2ba3619c23f357436ad320fc91c05701",
+    "woorden": "d1cfed57149815e28bea490b2717eb45e166e05c29b939346b253c8c1735ef95",
+    "template": "",
+    "recept": 1,
+    "sha256": "1d4e3b9b953d7136527bf16d25b45c3a9f2f31cb81c17462eb6a44c4c3c4df35"
+  },
+  "generated_at": "2026-11-30T10:40:05+00:00",
   "products": {
     "from-ir": {
       "file": "kondak-vera-dadjezjda-ljoebov-toon-1-hemelum.vsa.mvsa.from-ir.musicxml",
@@ -36,13 +43,13 @@
     },
     "svg": {
       "file": "kondak-vera-dadjezjda-ljoebov-toon-1-hemelum.vsa.mvsa.svg",
-      "sha256": "88213292458fe3844282d4f7d1a97a2075fe930065111fc66d1f5b8239f04215",
-      "generated_at": "2026-11-27T21:01:04+00:00"
+      "sha256": "573ae282dd8a4695ad0ed35e8758a7d8a5767b800ccddb4577f42857d776a8f5",
+      "generated_at": "2026-11-30T10:40:05+00:00"
     },
     "svg-translit-ksl": {
       "file": "kondak-vera-dadjezjda-ljoebov-toon-1-hemelum.vsa.mvsa.translit-ksl.svg",
-      "sha256": "67dd2e039f13676743b143f22b79dce01edf9929b4fa3ad5e47f9e5b7b768589",
-      "generated_at": "2026-11-27T19:44:34+00:00"
+      "sha256": "aeaeb2030b4ee44b585251db48e33da0ece809604e8c817c6d8da3e1e7bc6f3c",
+      "generated_at": "2026-11-30T10:40:05+00:00"
     }
   }
 }

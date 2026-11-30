@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "tropaar-heilige-martelaren-toon-4-hemelum.vsa.mvsa",
   "bron_sha256": "1a4e8880d5b6024dbf502ffe4fdd7b2fed00767e1cc1b86ccf4818f653c597d2",
-  "generated_at": "2026-11-27T21:03:32+00:00",
+  "invoer": {
+    "bron": "1a4e8880d5b6024dbf502ffe4fdd7b2fed00767e1cc1b86ccf4818f653c597d2",
+    "woorden": "b8dd56f85ae3e0b88c29cb52b4d1b41b6518bb11e90cf48ba4d7031f3ddd1f0f",
+    "template": "",
+    "recept": 1,
+    "sha256": "d1a5922f0669c5087da16b8d4bae3ffc2928779123281ba7e0e28124b7e86387"
+  },
+  "generated_at": "2026-11-30T10:43:35+00:00",
   "products": {
     "from-ir": {
       "file": "tropaar-heilige-martelaren-toon-4-hemelum.vsa.mvsa.from-ir.musicxml",
@@ -36,13 +43,13 @@
     },
     "svg": {
       "file": "tropaar-heilige-martelaren-toon-4-hemelum.vsa.mvsa.svg",
-      "sha256": "660ff56a27ba19ec6bda6a7226e846498154a4c992187215013a30d49cf5e5e9",
-      "generated_at": "2026-11-27T21:03:32+00:00"
+      "sha256": "259d1de0aae62911135411d57d380e8241165d378f117b2e0e123015b7042f4c",
+      "generated_at": "2026-11-30T10:43:35+00:00"
     },
     "svg-translit-ksl": {
       "file": "tropaar-heilige-martelaren-toon-4-hemelum.vsa.mvsa.translit-ksl.svg",
-      "sha256": "c97d26ed97a594488496444b653595addf81d070be00455e7890f3b3c406719b",
-      "generated_at": "2026-11-27T19:56:23+00:00"
+      "sha256": "a303fd4e3f0d5bd32b62caea26c5eaf001e7af7ed51ede57cff53fb5bd5409c1",
+      "generated_at": "2026-11-30T10:43:35+00:00"
     }
   }
 }

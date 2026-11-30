@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "moeder-godslied-20d-in-waarheid-hemelum.mscz",
   "bron_sha256": "fd625c4410b596190a053e3c845c9c5882b7ce6cf57f2ae9bc5c0aa247c52a93",
-  "generated_at": "2026-11-24T13:22:15+00:00",
+  "invoer": {
+    "bron": "fd625c4410b596190a053e3c845c9c5882b7ce6cf57f2ae9bc5c0aa247c52a93",
+    "woorden": "",
+    "template": "",
+    "recept": 1,
+    "sha256": "97ad4a05804cbcf853dfbc75453c8f72689a44614f71119a19e96499aa34aaf9"
+  },
+  "generated_at": "2026-11-30T10:32:31+00:00",
   "products": {
     "mp3": {
       "file": "moeder-godslied-20d-in-waarheid-hemelum.mscz.mp3",
@@ -11,13 +18,13 @@
     },
     "mxl": {
       "file": "moeder-godslied-20d-in-waarheid-hemelum.mscz.mxl",
-      "sha256": "7eb74024a94fe17ffb7207035d901558e8f5f1f43d32654b5326712692c9e229",
-      "generated_at": "2026-11-24T13:22:15+00:00"
+      "sha256": "abc3a4057a6fb60afccf433bd40ba14a31eac58bc6ec235b78023decf2150bc5",
+      "generated_at": "2026-11-30T10:32:31+00:00"
     },
     "svg": {
       "file": "moeder-godslied-20d-in-waarheid-hemelum.mscz.svg",
-      "sha256": "3c9538d5df4dc337e94ebc1b5cb78b9f941f34c786ead3ca1b95c33190f0c67d",
-      "generated_at": "2026-11-24T12:23:56+00:00"
+      "sha256": "0e1ec7f780a3897fc7c58eabdf4a83efb521c01f1c89331aec0b3a6effdf8be5",
+      "generated_at": "2026-11-30T10:32:31+00:00"
     }
   }
 }

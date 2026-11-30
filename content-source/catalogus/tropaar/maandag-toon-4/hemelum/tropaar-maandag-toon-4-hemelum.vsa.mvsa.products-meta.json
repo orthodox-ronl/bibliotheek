@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "tropaar-maandag-toon-4-hemelum.vsa.mvsa",
   "bron_sha256": "f9484fdd91111920cc9aaa0a200b41da114d990debf0722e5be11eb5aa44a74c",
-  "generated_at": "2026-11-28T20:07:47+00:00",
+  "invoer": {
+    "bron": "f9484fdd91111920cc9aaa0a200b41da114d990debf0722e5be11eb5aa44a74c",
+    "woorden": "9b5d6be882afd09218341edb1f9ec7a6fe02bb50443a3bfa5851d3419eec1ee1",
+    "template": "",
+    "recept": 1,
+    "sha256": "04001cf4efa1e3e2a51352647d7b35350eb81e9e0418be4bf1c97fc7203a69af"
+  },
+  "generated_at": "2026-11-30T10:44:01+00:00",
   "products": {
     "from-ir": {
       "file": "tropaar-maandag-toon-4-hemelum.vsa.mvsa.from-ir.musicxml",
@@ -36,13 +43,13 @@
     },
     "svg": {
       "file": "tropaar-maandag-toon-4-hemelum.vsa.mvsa.svg",
-      "sha256": "d66aee26f51d0267a5f5461996e7a1e46bbf14139c5419b805a1371ac1dddd62",
-      "generated_at": "2026-11-28T20:07:47+00:00"
+      "sha256": "5c74399484bf5ea0bfe1227516fae91cb7eceb775c8fd466d5f1e399100aa1ad",
+      "generated_at": "2026-11-30T10:44:01+00:00"
     },
     "svg-translit-ksl": {
       "file": "tropaar-maandag-toon-4-hemelum.vsa.mvsa.translit-ksl.svg",
-      "sha256": "fa3929f37e605bfd803667c4e12be361c93008eec032589ecad1eda25f9afb35",
-      "generated_at": "2026-11-28T20:06:49+00:00"
+      "sha256": "5863a2906b16bc8d77008d10d9b3c6ae4fc6134016e7f608e5e0ea8c363d8b56",
+      "generated_at": "2026-11-30T10:44:01+00:00"
     }
   }
 }

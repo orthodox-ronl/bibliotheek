@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "tropaar-nikolaas-van-myra-toon-4-liturgikon.vsa.mvsa",
   "bron_sha256": "9cb1f28227db89bf3ea60ebb50f9615da44f0506737f249f10c744e8947e0bdf",
-  "generated_at": "2026-11-27T21:04:35+00:00",
+  "invoer": {
+    "bron": "9cb1f28227db89bf3ea60ebb50f9615da44f0506737f249f10c744e8947e0bdf",
+    "woorden": "689667b3430772f5b3af003a2aab7b8050c78128ed91a30d1867144711dfd3f1",
+    "template": "",
+    "recept": 1,
+    "sha256": "92507f8c3e824cd3e9d1d27789d65cf4f461b51774652344a980ea30fe4b2ca2"
+  },
+  "generated_at": "2026-11-30T10:44:37+00:00",
   "products": {
     "from-ir": {
       "file": "tropaar-nikolaas-van-myra-toon-4-liturgikon.vsa.mvsa.from-ir.musicxml",
@@ -36,13 +43,13 @@
     },
     "svg": {
       "file": "tropaar-nikolaas-van-myra-toon-4-liturgikon.vsa.mvsa.svg",
-      "sha256": "4315eb3b57e3f85801422244340aaefbe51676da86d02e0d135d21091f409da3",
-      "generated_at": "2026-11-27T21:04:35+00:00"
+      "sha256": "7d0be4eef314a60cc845b2ee61a33912b7eab6213a80be12d197dca1229f54f1",
+      "generated_at": "2026-11-30T10:44:37+00:00"
     },
     "svg-translit-ksl": {
       "file": "tropaar-nikolaas-van-myra-toon-4-liturgikon.vsa.mvsa.translit-ksl.svg",
-      "sha256": "a33926b4e038500a27f972a3a521baca769e8498cda92b447c4f4900c6fce855",
-      "generated_at": "2026-11-27T19:58:38+00:00"
+      "sha256": "ac8166378f171b5e7506cd2fb3996370cbe6563252ce6099ab2bc1c2b2cd07f7",
+      "generated_at": "2026-11-30T10:44:37+00:00"
     }
   }
 }
