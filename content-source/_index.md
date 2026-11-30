@@ -24,7 +24,7 @@ Kies hieronder wat bij je past.
 - de gezangen opzoeken die je koor zingt;
 - de muziek op het scherm lezen, op een computer, tablet of telefoon;
 - een voorbeeld beluisteren en je eigen stem meezingen;
-- onder de tekst een meeleesregel in een ander schrift zetten;
+- onder de tekst een transliteratie (dezelfde woorden in het andere schrift) zetten;
 - een blad downloaden en afdrukken.
 
 **Niet:**
