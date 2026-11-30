@@ -39,5 +39,6 @@ Heb je je pc al eens klaargezet? Dan volstaat vaak alleen de
 11. [Zoeken](zoeken/) — cataloguszoeken: hoofdlijnen en specificatie
 12. [Woorden](woorden/)
 13. [Publicatiecontrole](publicatiecontrole/) — bron vs afgeleide, namen, wat CI controleert
+14. [Pc en GitHub](producten-pc-en-github/) — wat je pc maakt en wat GitHub maakt (notenplaatjes)
 
 {{< navbuttons "Handleiding|/handleiding/" "Wat heb je nodig|/handleiding/start/wat-heb-je-nodig/" >}}
