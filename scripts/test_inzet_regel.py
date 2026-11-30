@@ -24,6 +24,13 @@ def test_zelfde_bronkeuze_als_op_het_scherm(tmp_path: Path) -> None:
     assert m.inzet_bron(vsa).name == "z.mvsa.from-ir.musicxml"
 
 
+def test_muziektekens() -> None:
+    assert [m._naam(n) for n in ("C", "Bes", "Es", "As", "Fis", "Eses", "Fisis")] == [
+        "C", "B\u266d", "E\u266d", "A\u266d", "F\u266f", "E\u266d\u266d", "F\u266f\u266f",
+    ]
+    assert [m._graad(g) for g in ("do", "bti", "#fa")] == ["do", "\u266dti", "\u266ffa"]
+
+
 def test_regel(tmp_path: Path) -> None:
     pytest.importorskip("vsa.beginnoten")
     vsa = tmp_path / "a.vsa"

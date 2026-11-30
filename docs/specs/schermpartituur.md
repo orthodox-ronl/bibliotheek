@@ -238,6 +238,7 @@ tussen haakjes de laddergraden.
 | Eis | Toelichting |
 | --- | --- |
 | Tekst | `F majeur; SATB: A,F,C-,F- (mi,do,so-,do-)`; alleen de melodie bekend: `F majeur; A (mi)`. Geen woord «Inzet». |
+| Mol en kruis | Als muziekteken: `B♭`, `E♭`, `F♯`, ook in de laddergraad (`♭ti`, `♯fa`) en de toonsoort (`B♭ majeur`); niet `Bes`, `Fis` of `#`. Op het blad in DejaVu Sans. Zo ook in het venster (§2.4). |
 | Octaaftekens | `+` of `-` achter notennaam én laddergraad: een octaaf boven of onder het do-octaaf (van do tot en met ti); twee octaven: `++`, `--`. Do-octaaf: bij vier stemmen vanaf do in het octaaf van de centrale C (C4–B4); bij alleen melodie vanaf de `do` van de `.vsa`. Kent de tooling het octaaf nog niet, dan geen teken. |
 | Toonsoort | Vooraan, vóór de notennamen (zo is de `F` van `F majeur` geen stemhoogte), uit dezelfde bron als de noten (`vsa.beginnoten`, VSA-tooling from-ir.md §Beginnoten). Kent de tooling die nog niet, dan blijft de toonsoort weg. |
 | Wanneer | Alleen als de bron op het blad een `.vsa` is (ook bij de weergavekeuze en translit). Niet bij partituur, `@sectie`, inline `::: vsa` of tekstblad. |

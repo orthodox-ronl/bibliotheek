@@ -2887,11 +2887,13 @@ def _compose_flow_svg(
                     nodig = _INZET_H + eerste * scale
                     if y + nodig > _A4_H - _MARGIN and y > _MARGIN + 1:
                         new_page()
+                    # DejaVu kent de mol en het kruis; Arial/Liberation niet.
+                    dejavu = _notation_font_file("DejaVu Sans")
                     _draw_lines(
                         regel,
                         fontsize=_INZET_PT,
-                        fontfile=font_reg,
-                        fontname="koormap-prose",
+                        fontfile=dejavu or font_reg,
+                        fontname="inzet-regel" if dejavu else "koormap-prose",
                         align="links",
                         pad=2.0,
                     )

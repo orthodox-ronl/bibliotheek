@@ -142,6 +142,15 @@
     return eerste + new Array(-alter).join(step === "A" ? "as" : "es");
   }
 
+  /* Voor op het scherm: Bes -> B\u266d, Fis -> F\u266f, Es -> E\u266d. */
+  function metTekens(naam) {
+    var stam = naam.charAt(0);
+    var rest = naam.slice(1);
+    var kruisen = (rest.match(/is/g) || []).length;
+    if (rest.indexOf("is") === 0) return stam + new Array(kruisen + 1).join("\u266f");
+    return stam + new Array((rest.match(/s/g) || []).length + 1).join("\u266d");
+  }
+
   function laddergraad(noot, dootje) {
     var trap = mod(LETTERS.indexOf(noot.step) - LETTERS.indexOf(dootje.step), 7);
     var verschil =
@@ -150,7 +159,7 @@
           STAMTONEN[trap] + 6,
         12
       ) - 6;
-    var voor = new Array(Math.abs(verschil) + 1).join(verschil > 0 ? "#" : "b");
+    var voor = new Array(Math.abs(verschil) + 1).join(verschil > 0 ? "\u266f" : "\u266d");
     return voor + GRADEN[trap];
   }
 
@@ -202,18 +211,18 @@
     uit.noten.forEach(function (noot) {
       var tb = keuze.tbHoger && (noot.stem === "T" || noot.stem === "B") ? 1 : 0;
       if (!d) {
-        namen.push(nootnaam(noot.midi + n + 12 * tb));
+        namen.push(metTekens(nootnaam(noot.midi + n + 12 * tb)));
         return;
       }
       var trap = mod(LETTERS.indexOf(noot.step) - LETTERS.indexOf(d.step), 7);
       var stam = LETTERS.charAt(mod(LETTERS.indexOf(nieuw.step) + trap, 7));
       var alter = mod(noot.midi + n - HALVE_TONEN[stam] + 6, 12) - 6;
       var teken = octaafTeken(noot, d, tb);
-      namen.push(notennaam(stam, alter) + teken);
+      namen.push(metTekens(notennaam(stam, alter)) + teken);
       graden.push(laddergraad(noot, d) + teken);
     });
     var voor =
-      d && uit.mode ? notennaam(nieuw.step, nieuw.alter) + " " + uit.mode + "; " : "";
+      d && uit.mode ? metTekens(notennaam(nieuw.step, nieuw.alter)) + " " + uit.mode + "; " : "";
     return (
       voor +
       (stemmen ? stemmen + ": " : "") +

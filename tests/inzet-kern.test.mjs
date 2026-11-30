@@ -106,12 +106,14 @@ test("inzetregel: toonsoort, namen, laddergraden en octaaftekens", () => {
   assert.equal(regel(0, true), "F majeur; SATB: A,F,C,F (mi,do,so,do)");
   /* hoger of lager verandert de namen, niet de graden en tekens */
   assert.equal(regel(2, true), "G majeur; SATB: B,G,D,G (mi,do,so,do)");
-  assert.equal(regel(-1, false), "E majeur; SATB: Gis,E,B-,E- (mi,do,so-,do-)");
-  assert.equal(regel(5, true), "Bes majeur; SATB: D,Bes,F,Bes (mi,do,so,do)");
+  assert.equal(regel(-1, false), "E majeur; SATB: G\u266f,E,B-,E- (mi,do,so-,do-)");
+  assert.equal(regel(5, true), "B\u266d majeur; SATB: D,B\u266d,F,B\u266d (mi,do,so,do)");
   const hoog = { noten: [n("", "B", 5, -1)], dootje: { step: "F", alter: 0, octave: 4 }, mode: null };
-  assert.equal(Kern.inzetRegel(hoog, { verschuiving: 0, tbHoger: true }), "Bes+ (fa+)");
+  assert.equal(Kern.inzetRegel(hoog, { verschuiving: 0, tbHoger: true }), "B\u266d+ (fa+)");
   const kaal = { noten: [{ stem: "", midi: 69 }], dootje: null, mode: null };
-  assert.equal(Kern.inzetRegel(kaal, { verschuiving: 1, tbHoger: false }), "Bes");
+  assert.equal(Kern.inzetRegel(kaal, { verschuiving: 1, tbHoger: false }), "B\u266d");
+  const kruis = { noten: [n("", "F", 4, 1)], dootje: { step: "C", alter: 0, octave: 4 }, mode: "majeur" };
+  assert.equal(Kern.inzetRegel(kruis, { verschuiving: 0, tbHoger: false }), "C majeur; F\u266f (\u266ffa)");
 });
 
 const STANDAARD = { verschuiving: 0, tbHoger: true, klank: "orgel", lengte: 0.5, volume: 3 };

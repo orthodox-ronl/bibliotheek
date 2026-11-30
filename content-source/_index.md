@@ -112,7 +112,7 @@ donkerblauwe knopjes:
     **F majeur; SATB: A,F,C,F (mi,do,so,do)**: de toonsoort, de notennamen
     en tussen haakjes do-re-mi, zoals het klinkt. Een **+** of **-** achter
     een noot betekent een octaaf hoger of lager dan het octaaf van do tot
-    en met ti.
+    en met ti. Een mol en een kruis staan als **♭** en **♯** (B♭, F♯).
   - In de **download** (PDF) staat dezelfde regel boven elk stuk in
     VSA-notatie, maar dan zoals genoteerd. De keuzes uit het venster
     (ook TB octaaf hoger) tellen daar niet mee.
