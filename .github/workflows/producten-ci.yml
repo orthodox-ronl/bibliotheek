@@ -25,7 +25,7 @@ on:
         required: false
         default: "mvsa,mscz,import"
       force:
-        description: "Ook verse producten opnieuw maken"
+        description: "Ook verse MuseScore-producten (svg) opnieuw maken"
         type: boolean
         default: false
   push:
@@ -46,7 +46,7 @@ jobs:
     env:
       PAD: ${{ inputs.pad || (github.ref_name == 'ci-producten-alles' && 'content-source/catalogus') || 'content-source/catalogus/onze-vader/default/hemelum' }}
       KINDS: ${{ inputs.kinds || 'mvsa,mscz,import' }}
-      FORCE: ${{ (inputs.force || github.event_name == 'push') && '--force' || '' }}
+      FORCE: ${{ (inputs.force || github.event_name == 'push') && '--force-musescore' || '' }}
     steps:
       - uses: actions/checkout@v5
         with:

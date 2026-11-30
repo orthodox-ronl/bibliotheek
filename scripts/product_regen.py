@@ -7,6 +7,8 @@ Condities (default: alle drie):
 - ``invalid`` — bestand bestaat, maar faalt een contractcheck (nu: ``mxl validate``)
 
 ``--force`` negeert condities en regenereert altijd.
+``--force-musescore`` doet dat alleen voor producten die MuseScore nodig hebben
+(svg's); alles wat zonder MuseScore kan volgt de gewone condities.
 """
 
 from __future__ import annotations
@@ -31,6 +33,7 @@ class RegenPolicy:
     stale: bool = True
     invalid: bool = True
     force: bool = False
+    force_musescore: bool = False
 
     def active_reasons(self) -> tuple[str, ...]:
         if self.force:
@@ -52,6 +55,12 @@ def add_regen_arguments(parser: argparse.ArgumentParser) -> None:
         "--force",
         action="store_true",
         help="Regenereer alle producten onder root (negeert missing/stale/invalid).",
+    )
+    parser.add_argument(
+        "--force-musescore",
+        action="store_true",
+        help="Regenereer alle producten die MuseScore nodig hebben (svg's); "
+        "de rest volgt de gewone condities.",
     )
     only = parser.add_mutually_exclusive_group()
     only.add_argument(
@@ -85,6 +94,23 @@ def policy_from_args(args: argparse.Namespace) -> RegenPolicy:
     force = bool(getattr(args, "force", False))
     if force:
         return RegenPolicy(force=True)
+    force_ms = bool(getattr(args, "force_musescore", False))
+    if force_ms:
+        reasons = getattr(args, "reasons", None)
+        base = RegenPolicy()
+        if reasons:
+            parts = {x.strip().lower() for x in str(reasons).split(",") if x.strip()}
+            base = RegenPolicy(
+                missing=REASON_MISSING in parts,
+                stale=REASON_STALE in parts,
+                invalid=REASON_INVALID in parts,
+            )
+        return RegenPolicy(
+            missing=base.missing,
+            stale=base.stale,
+            invalid=base.invalid,
+            force_musescore=True,
+        )
 
     only_missing = bool(getattr(args, "only_missing", False))
     only_stale = bool(getattr(args, "only_stale", False))
@@ -128,9 +154,10 @@ def need_regen(
     exists: bool,
     stamp_ok: bool,
     contract_ok: bool | None = None,
+    needs_musescore: bool = False,
 ) -> bool:
     """Of dit product opnieuw gegenereerd moet worden."""
-    if policy.force:
+    if policy.force or (policy.force_musescore and needs_musescore):
         return True
     if not exists:
         return policy.missing
