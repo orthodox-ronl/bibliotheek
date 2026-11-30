@@ -1,7 +1,8 @@
 """Catalogus-root: catalogus-id (zangstuk/variant/uitvoeringsvorm) <-> pad.
 
 Id: ``zangstuk/variant/uitvoeringsvorm`` (``[a-z0-9_-]+``, drie lagen).
-Publicatiestam: ``zangstuk-variant-uitvoeringsvorm``.
+Publicatiestam: ``zangstuk-variant-uitvoeringsvorm``; zonder het interne
+variant-id ``default``: ``zangstuk-uitvoeringsvorm``.
 Colofon in ``.mscz`` blijft de tooling-regel ``Bibliotheek-id:``.
 """
 
@@ -48,13 +49,20 @@ def variant_folder(value: str) -> Path:
 
 
 def stem(value: str) -> str:
-    zangstuk, variant, uitvoeringsvorm = parse_id(value)
-    return f"{zangstuk}-{variant}-{uitvoeringsvorm}"
+    """Publicatiestam van een leaf-id (zonder intern ``default``)."""
+    return slash_to_stem("/".join(parse_id(value)))
 
 
 def slash_to_stem(slash_id: str) -> str:
-    """``a/b/c`` → ``a-b-c`` (ook voor 1 of 2 segmenten)."""
-    return slash_id.strip().strip("/").replace("/", "-")
+    """``a/b/c`` → ``a-b-c`` (ook voor 1 of 2 segmenten).
+
+    Bij een leaf-id valt het interne variant-id ``default`` weg:
+    ``a/default/c`` → ``a-c``. Dit is de enige plek die die regel kent.
+    """
+    parts = slash_id.strip().strip("/").split("/")
+    if len(parts) == 3 and parts[1] == INTERN_ID:
+        del parts[1]
+    return "-".join(parts)
 
 
 def ref_folder(slash_id: str) -> Path:
@@ -688,6 +696,12 @@ def id_from_publication_stem(stam: str) -> str | None:
             uv = rest[len(vprefix) :]
             if uv and _ID_PART.fullmatch(uv):
                 return f"{zangstuk}/{variant}/{uv}"
+        # Eén variant (intern ``default``): de stam is ``{zangstuk}-{uv}``.
+        if (
+            INTERN_ID in _known_variant_ids(zangstuk)
+            and (CATALOGUS_ROOT / zangstuk / INTERN_ID / rest).is_dir()
+        ):
+            return f"{zangstuk}/{INTERN_ID}/{rest}"
         # Nieuw variant-id: rest = ``{variant}-{uv}`` met bekende uv-suffix.
         for uv in sorted(UITVOERINGSVORM_LINK_TITLES, key=len, reverse=True):
             usuf = f"-{uv}"

@@ -55,7 +55,9 @@ zoals «Standaard».
   menu's en broodkruimels slaan de laag over
   (`layouts/partials/catalogus-intern-sectie.html`).
 - Bronbestanden krijgen geen `titel:` / `@title` met `default` erin.
-- Besloten, nog niet gebouwd: ook adressen, bestandsnamen en getoonde
+- Bestandsnamen (publicatiestam) laten `default` weg:
+  `onze-vader-hemelum.mvsa` (`catalogus.slash_to_stem`).
+- Besloten, nog niet gebouwd: ook adressen en getoonde
   id's gebruiken naar buiten de korte vorm `zangstuk/uitvoeringsvorm`.
   Oude adressen verwijzen dan niet door. Intern (map, `bieb id=`) blijft
   de vorm `zangstuk/default/uitvoeringsvorm` bestaan. De regel «geen
