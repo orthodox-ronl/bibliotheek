@@ -1514,7 +1514,7 @@ a.btn.coria-play:focus,
 }
 
 .score-action-menu:hover > .score-action-help,
-.score-action-menu:focus-within > .score-action-help {
+.score-action-menu:has(:focus-visible) > .score-action-help {
   display: block;
 }
 
@@ -2104,7 +2104,10 @@ body.score-audio-bar-open {
     background: #1a1a1a;
     color: #fff;
     font-weight: 500;
-    white-space: nowrap;
+    line-height: 1.25;
+    width: max-content;
+    max-width: min(16rem, 60vw);
+    text-align: left;
     pointer-events: none;
   }
 }
@@ -3359,7 +3362,7 @@ body.score-audio-bar-open {
 }
 
 .catalogus-zoek-rate.is-open .catalogus-zoek-rate-panel,
-.catalogus-zoek-rate:focus-within .catalogus-zoek-rate-panel {
+.catalogus-zoek-rate:has(:focus-visible) .catalogus-zoek-rate-panel {
   display: block;
 }
 
@@ -3495,7 +3498,7 @@ body.score-audio-bar-open {
 }
 
 .catalogus-zoek-tip.is-open .catalogus-zoek-tip-panel,
-.catalogus-zoek-tip:focus-within .catalogus-zoek-tip-panel {
+.catalogus-zoek-tip:has(:focus-visible) .catalogus-zoek-tip-panel {
   display: block;
 }
 
@@ -3589,5 +3592,71 @@ body.score-audio-bar-open {
 
   .paginatabs--actief .paginatab-titel {
     display: block;
+  }
+}
+
+/* Popups (docs/specs/schermpartituur.md §2.6).
+   De knop met een zichtbare popup komt boven alle andere knoppen en boven de kop;
+   z-index op het paneel zelf helpt niet, want de knop vormt een eigen laag. */
+.score-oefen-tip[open],
+.score-bron-tip[open],
+.score-inzet:has(> .inzet-paneel) {
+  z-index: 130;
+}
+
+.score-oefen-tip:hover,
+.score-oefen-tip:has(:focus-visible),
+.score-bron-tip:hover,
+.score-bron-tip:has(:focus-visible),
+.score-weergave:hover,
+.score-weergave:has(:focus-visible) {
+  z-index: 140;
+}
+
+.site-chrome:has(.site-chrome-tip:hover),
+.site-chrome:has(.site-chrome-tip :focus-visible),
+.site-chrome:has(.site-nav-group[open]) {
+  z-index: 150;
+}
+
+/* Grote uitleg pas na even wachten: bij langs bewegen blijft de tekst leesbaar. */
+.site-chrome-tip:hover > .site-chrome-tip-panel,
+.score-action-menu:hover > .score-action-help {
+  animation: popup-wacht 0s linear 0.4s backwards;
+}
+
+@keyframes popup-wacht {
+  from {
+    visibility: hidden;
+  }
+}
+
+/* Na een klik of Escape: uitleg weg tot de muis of focus opnieuw komt. */
+.site-chrome-tip.tip-weg > .site-chrome-tip-panel,
+.score-action-menu.tip-weg > .score-action-help {
+  display: none !important;
+}
+
+.score-weergave button.tip-weg::after {
+  display: none !important;
+}
+
+.score-oefen-tip.tip-weg > summary::before,
+.score-bron-tip.tip-weg > summary::before {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+/* Muis weg na een klik: het keuzemenu niet laten hangen op de focus. */
+@media (hover: hover) and (pointer: fine) {
+  .score-action-menu:not(:hover):not(:has(:focus-visible)) > .score-action-menu-panel {
+    display: none;
+  }
+}
+
+/* Aanraakscherm: "hover" blijft na een tik hangen, dus daar geen hover-uitleg. */
+@media (hover: none) {
+  .site-chrome-tip:hover > .site-chrome-tip-panel {
+    display: none;
   }
 }

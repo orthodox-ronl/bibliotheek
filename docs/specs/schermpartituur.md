@@ -250,6 +250,18 @@ tussen haakjes de laddergraden.
 Implementatie: `scripts/inzet_regel.py` en `scripts/index_md_pdf.py`; test:
 `scripts/test_inzet_regel.py`.
 
+### 2.6 Popups (uitleg en keuzemenu's)
+
+| Onderwerp | Regel |
+|---|---|
+| Bovenop | De knop met een zichtbare popup komt boven alle andere knoppen en de paginakop (verhoog de laag van de knop, niet alleen van het paneel). Onder de muis wint van een open menu. |
+| Uitleg bij hover | Alleen zolang de muis erop staat, of bij toetsenbordfocus (`:focus-visible`), niet op focus na een muisklik. Grote uitleg verschijnt na 0,4 s. |
+| Klik en Escape | Daarna is de uitleg weg tot de muis of focus opnieuw komt. Escape sluit ook de menu's. |
+| Keuzemenu | Het ♪-/`{}`-menu klapt dicht na een keuze en bij een klik erbuiten. |
+| Aanraakscherm | Geen hover-uitleg. |
+
+Nieuwe popups volgen deze regels (`static/css/site.css` blok «Popups», `static/js/site-nav.js`).
+
 ---
 
 ## 3. Titels en pagina-chrome (site)
