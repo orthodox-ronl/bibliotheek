@@ -63,8 +63,12 @@ def _toonsoort(bron: Path) -> str | None:
         return None
 
 
+def _merk(octaaf: int) -> str:
+    return ("+" if octaaf > 0 else "-") * abs(octaaf)
+
+
 def inzet_regel(source: Path) -> str | None:
-    """Bijv. ``Inzet SATB: F majeur; A,F,C,F (mi,do,so,do)``; ``None`` = geen regel."""
+    """Bijv. ``F majeur; SATB: A,F,C-,F- (mi,do,so-,do-)``; ``None`` = geen regel."""
     bron = inzet_bron(source)
     if bron is None:
         return None
@@ -82,9 +86,11 @@ def inzet_regel(source: Path) -> str | None:
     if not noten:
         return None
     stemmen = "".join(n.stem for n in noten)
-    kop = f"Inzet {stemmen}" if stemmen else "Inzet"
-    graden = ",".join(n.graad for n in noten)
-    namen = ",".join(n.naam for n in noten)
+    # + of - : boven of onder het do-octaaf (oudere VSA-tooling: geen teken).
+    merk = [_merk(getattr(n, "octaaf", 0)) for n in noten]
+    graden = ",".join(n.graad + m for n, m in zip(noten, merk))
+    namen = ",".join(n.naam + m for n, m in zip(noten, merk))
     toonsoort = _toonsoort(bron)
     voor = f"{toonsoort}; " if toonsoort else ""
-    return f"{kop}: {voor}{namen} ({graden})"
+    kop = f"{stemmen}: " if stemmen else ""
+    return f"{voor}{kop}{namen} ({graden})"
