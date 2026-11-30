@@ -109,8 +109,8 @@ donkerblauwe knopjes:
     geldt voor alle stukken. Is **Zeer hard** niet genoeg, zet dan het
     geluid van je toestel hoger.
   - In de **download** (PDF) staat boven elk stuk in VSA-notatie een regel
-    zoals **Inzet SATB: mi,do,so,do (A,F,C,F; F majeur)**: eerst do-re-mi, daarachter
-    de notennamen en de toonsoort, zoals genoteerd. De keuzes uit het venster tellen daar
+    zoals **Inzet SATB: F majeur; A,F,C,F (mi,do,so,do)**: eerst de toonsoort, dan de
+    notennamen en tussen haakjes do-re-mi, zoals genoteerd. De keuzes uit het venster tellen daar
     niet mee.
   - De keuzes worden bewaard op jouw telefoon of computer; anderen zien
     ze niet.

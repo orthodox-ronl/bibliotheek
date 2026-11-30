@@ -64,7 +64,7 @@ def _toonsoort(bron: Path) -> str | None:
 
 
 def inzet_regel(source: Path) -> str | None:
-    """Bijv. ``Inzet SATB: mi,do,so,do (A,F,C,F; F majeur)``; ``None`` = geen regel."""
+    """Bijv. ``Inzet SATB: F majeur; A,F,C,F (mi,do,so,do)``; ``None`` = geen regel."""
     bron = inzet_bron(source)
     if bron is None:
         return None
@@ -86,6 +86,5 @@ def inzet_regel(source: Path) -> str | None:
     graden = ",".join(n.graad for n in noten)
     namen = ",".join(n.naam for n in noten)
     toonsoort = _toonsoort(bron)
-    if toonsoort:
-        namen += f"; {toonsoort}"
-    return f"{kop}: {graden} ({namen})"
+    voor = f"{toonsoort}; " if toonsoort else ""
+    return f"{kop}: {voor}{namen} ({graden})"
