@@ -63,6 +63,9 @@ proefsite van een andere tak brengt het totaal op ongeveer 980 MB.
 
 ## Later, als het weer krap wordt
 
+Gedaan op 30 november 2026: een proefsite van een andere tak verschijnt
+alleen nog op verzoek (Run workflow met het vakje voor de proefsite).
+
 | Maatregel | Winst per proefsite | Nadeel |
 | --- | --- | --- |
 | Geen proefsite meer per tak, alleen `preview/` | 366 MB | Een wijziging is pas te bekijken na samenvoegen. |

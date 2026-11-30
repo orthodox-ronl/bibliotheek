@@ -1,7 +1,9 @@
 # Deploy bibliotheek to GitHub Pages.
 # - push main         -> productie (gh-pages root); VSA-tooling PINNED
 # - push development  -> preview (gh-pages:/preview/); VSA-tooling FLOAT @main
-# - andere branch     -> branch-preview; VSA-tooling FLOAT @main
+# - andere branch     -> alleen controle en bouw; een proefsite (branch-preview)
+#                        verschijnt alleen op verzoek: Run workflow op die
+#                        branch met het vakje «proefsite». VSA-tooling FLOAT.
 # URL prod:        https://orthodox-ronl.github.io/bibliotheek/
 # URL development: https://orthodox-ronl.github.io/bibliotheek/preview/
 # Branch-previews van gemergede of verwijderde takken: opgeruimd bij de
@@ -17,6 +19,10 @@ on:
       - gh-pages
   workflow_dispatch:
     inputs:
+      proefsite:
+        description: "Proefsite van deze branch online zetten (niet nodig voor development en main)"
+        type: boolean
+        default: false
       alle_pdfs:
         description: "Alle blad-PDF's opnieuw bouwen (alleen development en main)"
         type: boolean
@@ -44,6 +50,7 @@ jobs:
       destination_dir: ${{ steps.target.outputs.destination_dir }}
       keep_files: ${{ steps.target.outputs.keep_files }}
       pages_url: ${{ steps.target.outputs.pages_url }}
+      publiceren: ${{ steps.target.outputs.publiceren }}
       bladpdf_outcome: ${{ steps.bladpdf.outcome }}
 
     steps:
@@ -56,10 +63,19 @@ jobs:
       - name: Determine deploy target
         id: target
         shell: bash
+        env:
+          PROEFSITE: ${{ inputs.proefsite }}
         run: |
           set -euo pipefail
           branch="${GITHUB_REF#refs/heads/}"
           echo "branch=$branch" >> "$GITHUB_OUTPUT"
+          # Elke proefsite is zo groot als de testsite; daarom alleen op verzoek.
+          if [[ "$branch" == "main" || "$branch" == "development" || "$PROEFSITE" == "true" ]]; then
+            echo "publiceren=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "publiceren=false" >> "$GITHUB_OUTPUT"
+            echo "Geen proefsite voor deze push. Wil je er een: Actions, Deploy site to GitHub Pages, Run workflow, branch $branch, vakje proefsite." >> "$GITHUB_STEP_SUMMARY"
+          fi
 
           # Keep in sync with scripts/fingerprint_coria_mxl.py::_pages_subdir
           reserved='^(preview|main|gh-pages|development|bibliotheek|catalogus|overzichten|koormappen|handleiding|coria|css|images|js|mxl|vsa|input)$'
@@ -334,6 +350,7 @@ jobs:
         run: printf '%s\n' "$BRANCH" > generated/site/.branch-preview
 
       - name: Bewaar site voor publicatie
+        if: steps.target.outputs.publiceren == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: site
@@ -347,6 +364,7 @@ jobs:
   publish:
     name: Publish
     needs: build
+    if: needs.build.outputs.publiceren == 'true'
     runs-on: ubuntu-latest
     concurrency:
       group: pages-${{ github.repository }}
