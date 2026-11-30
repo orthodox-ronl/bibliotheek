@@ -87,6 +87,20 @@ jobs:
           sudo chmod +x /usr/local/bin/mscore
           mscore --version
 
+      - name: Installeer lettertype Source Sans 3 (zoals in de partituren)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # De partituren gebruiken Source Sans 3. Zonder dit lettertype kiest MuseScore
+          # op Linux een ander lettertype met andere letterbreedtes (lyrics te dicht op elkaar).
+          mkdir -p /tmp/ssp ~/.local/share/fonts
+          gh release download -R adobe-fonts/source-sans -p 'OTF-*.zip' -D /tmp/ssp
+          unzip -q -o /tmp/ssp/*.zip -d /tmp/ssp/uit
+          find /tmp/ssp/uit -name '*.otf' -path '*OTF*' ! -name '*Italic*' -exec cp {} ~/.local/share/fonts/ \;
+          fc-cache -f
+          fc-list | grep -i "Source Sans 3" | head -3
+          fc-list | grep -qi "Source Sans 3" || { echo "Source Sans 3 niet gevonden"; exit 1; }
+
       - name: Maak producten
         run: |
           python scripts/products.py "$PAD" --kinds "$KINDS" --reasons missing,stale $FORCE --skip-post -y
