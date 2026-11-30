@@ -176,6 +176,11 @@ def check_one(mscz: Path) -> FolderStatus:
         issue_cls=Issue,
         stamp_fallback=True,  # .mscz: partituur-hash in de stempel
     )
+    from ci_producten import WACHT_OP_CI, splits_issues
+
+    issues, wacht = splits_issues("mscz", issues)
+    if wacht:
+        WACHT_OP_CI.append(_rel(mscz))
     return FolderStatus(
         dir=_bladermap_key(mscz),
         mscz=_rel(mscz),
@@ -248,6 +253,13 @@ def main() -> int:
     write_status_json(statuses)
     bad = [s for s in statuses if not s.ok]
     from check_report import print_check_findings
+    from ci_producten import WACHT_OP_CI
+
+    if WACHT_OP_CI:
+        print(
+            f"MSCZ-producten: {len(WACHT_OP_CI)} bron(nen) met MuseScore-producten "
+            "die de CI maakt (geen lokale fout)."
+        )
 
     print_check_findings(
         headline=(

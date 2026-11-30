@@ -295,6 +295,11 @@ def check_one(
     if not issues:
         _append_svg_issues(issues, mvsa, digest)
     _append_sectie_issues(issues, mvsa, digest, refs)
+    from ci_producten import WACHT_OP_CI, splits_issues
+
+    issues, wacht = splits_issues("mvsa", issues)
+    if wacht:
+        WACHT_OP_CI.append(_rel(mvsa))
     return FolderStatus(
         dir=_bladermap_key(mvsa),
         source=_rel(mvsa),
@@ -358,6 +363,13 @@ def main() -> int:
     write_status_json(statuses)
     bad = [s for s in statuses if not s.ok]
     from check_report import print_check_findings
+    from ci_producten import WACHT_OP_CI
+
+    if WACHT_OP_CI:
+        print(
+            f"MVSA-producten: {len(WACHT_OP_CI)} bron(nen) met MuseScore-producten "
+            "die de CI maakt (geen lokale fout)."
+        )
 
     print_check_findings(
         headline=(
