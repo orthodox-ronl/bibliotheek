@@ -62,3 +62,12 @@ def test_derived_leaf_from_source(tmp_path: Path) -> None:
 def test_uv_data_file_matches_python() -> None:
     assert find_issues() == []
     assert "hemelum" in UITVOERINGSVORM_LINK_TITLES
+
+
+def test_publicatiestam_zonder_intern_default():
+    from catalogus import slash_to_stem, stem
+
+    assert stem("onze-vader/default/hemelum-ksl") == "onze-vader-hemelum-ksl"
+    assert stem("trisagion/gewoon/groningen") == "trisagion-gewoon-groningen"
+    assert slash_to_stem("onze-vader/default/hemelum") == "onze-vader-hemelum"
+    assert slash_to_stem("trisagion/gewoon") == "trisagion-gewoon"

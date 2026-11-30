@@ -26,7 +26,8 @@ kan achterlopen op de catalogus.
 Een catalogus-id heeft drie lagen: `zangstuk-id` / `variant-id` /
 `uitvoeringsvorm-id` (elk segment `[a-z0-9_-]+`). De **publicatiestam**
 voor basispartituur-bestanden is
-`{zangstuk}-{variant}-{uitvoeringsvorm}`.
+`{zangstuk}-{variant}-{uitvoeringsvorm}`; het variant-id `default` valt
+daaruit weg.
 
 De migratietabellen SCORE / PRINT / STUB staan onder
 [Geschiedenis](#geschiedenis-hemelum-migratie).
