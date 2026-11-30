@@ -34,6 +34,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  actions: write
 
 concurrency:
   group: producten-ci
@@ -140,3 +141,6 @@ jobs:
             --title "Producten opnieuw gemaakt in CI (run ${GITHUB_RUN_ID})" \
             --body "Automatisch gemaakt door de workflow «Producten in CI». Pad: \`$PAD\`, soorten: \`$KINDS\`." \
             || echo "::warning::PR maken lukte niet; de branch $branch staat er wel (Settings -> Actions -> 'Allow GitHub Actions to create pull requests')."
+          # Een push/PR door GITHUB_TOKEN start geen workflows; zonder de vereiste check
+          # blijft de PR geblokkeerd. Handmatig starten (workflow_dispatch) mag wel.
+          gh workflow run pages.yml --ref "$branch" || echo "::warning::vereiste check niet gestart"
