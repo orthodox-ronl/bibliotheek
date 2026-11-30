@@ -16,6 +16,11 @@ on:
     branches-ignore:
       - gh-pages
   workflow_dispatch:
+    inputs:
+      alle_pdfs:
+        description: "Alle blad-PDF's opnieuw bouwen (alleen development en main)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -239,10 +244,11 @@ jobs:
         run: python scripts/build_zoek_index.py
 
       # Blad-PDF's bouwen en naar R2 zetten (docs/plans/pdf-r2.md).
-      # development: alleen de diff naar R2 development/; een fout laat de
-      # testsite toch verschijnen (zie "Blad-PDF-upload gelukt?").
-      # main: de volledige set naar R2 production/; een fout stopt de
-      # publicatie vóór de site verandert.
+      # Alleen pagina's waarvan de invoer veranderd is (scripts/pdf_bouwstaat.py).
+      # development: de diff naar R2 development/; een fout laat de testsite
+      # toch verschijnen (zie "Blad-PDF-upload gelukt?").
+      # main: naar R2 production/; een fout stopt de publicatie vóór de site
+      # verandert.
       - name: Blad-PDF's bouwen en naar R2
         id: bladpdf
         if: github.ref == 'refs/heads/development' || github.ref == 'refs/heads/main'
@@ -254,6 +260,7 @@ jobs:
           R2_BUCKET: ${{ secrets.R2_BUCKET }}
           R2_JURISDICTION: ${{ secrets.R2_JURISDICTION }}
           R2_ENV: ${{ github.ref == 'refs/heads/main' && 'production' || 'development' }}
+          ALLE_PDFS: ${{ inputs.alle_pdfs && '--alles' || '' }}
         run: |
           set -euo pipefail
           if [[ -z "$R2_ACCOUNT_ID" || -z "$R2_ACCESS_KEY_ID" || -z "$R2_SECRET_ACCESS_KEY" || -z "$R2_BUCKET" ]]; then
@@ -270,8 +277,8 @@ jobs:
           # Chromium op deze machine kan zijn sandbox niet starten.
           mkdir -p "$RUNNER_TEMP/browser"
           ln -sf "$(command -v google-chrome)" "$RUNNER_TEMP/browser/msedge"
-          PATH="$RUNNER_TEMP/browser:$PATH" python scripts/index_md_pdf.py content-source/koormappen content-source/catalogus
-          python scripts/r2_pdf_upload.py --env "$R2_ENV"
+          PATH="$RUNNER_TEMP/browser:$PATH" python scripts/pdf_bouwstaat.py --env "$R2_ENV" $ALLE_PDFS \
+            content-source/koormappen content-source/catalogus
 
       # Altijd weg vóór Hugo: anders linkt de site naar lokale PDF's die niet
       # gepubliceerd worden.
