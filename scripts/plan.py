@@ -29,6 +29,9 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_ROOT = REPO_ROOT / "content-source" / "catalogus"
 
+#: Controles die de bron zelf aanpassen (geen producten): staan niet in de graaf.
+BUITEN_GRAAF = frozenset({"taal"})
+
 #: kind-id -> module met ``KIND`` (zelfde tabel als ``products.py``).
 RUNNERS = {
     "vsa": "sync_vsa_products",
@@ -402,8 +405,15 @@ def main(argv: list[str] | None = None) -> int:
     if args.vergelijk:
         from check_fixlist import load_fixlist
 
+        items = load_fixlist()
+        in_graaf = [x for x in items if x.checker not in BUITEN_GRAAF]
+        if len(in_graaf) != len(items):
+            print(
+                f"\n({len(items) - len(in_graaf)} melding(en) van controles op de bron "
+                f"zelf, buiten de graaf: {', '.join(sorted(BUITEN_GRAAF))}; niet vergeleken)"
+            )
         alleen_plan, alleen_check = vergelijk_met_check(
-            plan, [x.source or x.file for x in load_fixlist()]
+            plan, [x.source or x.file for x in in_graaf]
         )
         print()
         print(f"Vergelijking plan <-> check: {len(alleen_plan)} alleen in plan, {len(alleen_check)} alleen in check")
