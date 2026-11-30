@@ -4,8 +4,8 @@
 # - andere branch     -> branch-preview; VSA-tooling FLOAT @main
 # URL prod:        https://orthodox-ronl.github.io/bibliotheek/
 # URL development: https://orthodox-ronl.github.io/bibliotheek/preview/
-# Branch-previews van verwijderde takken: opgeruimd bij de eerstvolgende
-# publicatie van development (scripts/opruim_previews.py).
+# Branch-previews van gemergede of verwijderde takken: opgeruimd bij de
+# eerstvolgende publicatie van development (scripts/opruim_previews.py).
 # Pages setting: Deploy from a branch -> gh-pages -> /.
 # Tooling: docs/tooling-koppeling.md
 
@@ -351,6 +351,11 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
+        with:
+          # Alle takken en geschiedenis (zonder bestandsinhoud): nodig om te
+          # zien welke takken al in development zitten.
+          fetch-depth: 0
+          filter: blob:none
 
       - name: Haal gebouwde site op
         uses: actions/download-artifact@v4
@@ -388,7 +393,7 @@ jobs:
           GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
         run: python3 scripts/opruim_productie.py generated/site
 
-      - name: Ruim proefsites van verwijderde takken op
+      - name: Ruim proefsites van afgeronde takken op
         if: github.ref == 'refs/heads/development'
         env:
           GIT_AUTHOR_NAME: github-actions[bot]

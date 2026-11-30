@@ -314,8 +314,8 @@ zichtbaar is, staat in `weergave: vsa` of `weergave: partituur` bovenin de
 catalogus: icoon **{}** (rechtsboven) opent **Bronnen** (het echte
 `.vsa`- en `.mvsa`-/`.vsa.mvsa`-bestand als tekst) en eventueel **SVG** /
 **OSMG**. In de navigatie:
-**download-icoon** (volgt translit-stand) en icoonknoppen **Ксл→Nls**
-(Nls) / **Nls→Ксл** (Ksl). **Ксл** is Ksl in Cyrillische letters. Bij
+**download-icoon** (volgt translit-stand) en icoonknoppen **Ксл→Latn**
+en **Nls→Кирл**. Bij
 alleen een `.mscz` (geen VSA-tekst) ontbreekt **Bronnen** in **{}**.
 
 ## Legacy-namen (nog toegestaan tot migratie)

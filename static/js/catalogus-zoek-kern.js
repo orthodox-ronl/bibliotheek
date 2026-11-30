@@ -153,11 +153,18 @@
       };
     });
 
+    /** Een veld is één waarde of een lijst (taal van een gemengd stuk). */
+    function waarden(v) {
+      return (Array.isArray(v) ? v : [v]).map(function (x) {
+        return String(x || "");
+      });
+    }
+
     /** Past een filter {soort, toon, taal} toe; lege waarde = alles. */
     function passes(entry, filter) {
       if (!filter) return true;
       return ["soort", "toon", "taal"].every(function (k) {
-        return !filter[k] || String(entry[k] || "") === String(filter[k]);
+        return !filter[k] || waarden(entry[k]).indexOf(String(filter[k])) !== -1;
       });
     }
 
@@ -263,8 +270,9 @@
       const out = { soort: {}, toon: {}, taal: {} };
       entries.forEach(function (e) {
         Object.keys(out).forEach(function (k) {
-          const v = String(e[k] || "");
-          if (v) out[k][v] = (out[k][v] || 0) + 1;
+          waarden(e[k]).forEach(function (v) {
+            if (v) out[k][v] = (out[k][v] || 0) + 1;
+          });
         });
       });
       const res = {};

@@ -283,7 +283,14 @@ def _canonical_source_fm(leaf_dir: Path) -> dict[str, str]:
     return _fm(best[1]) if best else {}
 
 
-def soort_toon_taal(ident: str, fm: dict[str, str]) -> tuple[str, str, str]:
+def talen(waarde: str) -> list[str]:
+    """``nl`` of ``[nl, ksl]`` uit de frontmatter als lijst taalcodes."""
+    kaal = (waarde or "").strip().strip("[]")
+    delen = (d.strip().strip("\"'").lower() for d in kaal.split(","))
+    return list(dict.fromkeys(d for d in delen if d))
+
+
+def soort_toon_taal(ident: str, fm: dict[str, str]) -> tuple[str, str, list[str]]:
     """``(soort, toon, taal)`` voor de zoekindex.
 
     ``soort`` = frontmatter ``soort`` (anders het zangstuk-id: tropaar, ektinia, ...).
@@ -296,7 +303,7 @@ def soort_toon_taal(ident: str, fm: dict[str, str]) -> tuple[str, str, str]:
     if not re.fullmatch(r"[1-8]", toon):
         m = _TOON_IN_ID_RE.search(variant)
         toon = m.group(1) if m else ""
-    taal = (fm.get("taal") or "").strip().lower()
+    taal = talen(fm.get("taal") or "")
     return soort, toon, taal
 
 

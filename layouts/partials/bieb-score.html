@@ -329,16 +329,16 @@
   {{- end -}}
   </div>
   {{- /* Translit-modus per knop, per UV (schermpartituur § Translit):
-       - nls (Ксл→Nls): .translit-nls.svg; anders kale SVG
+       - nls (Ксл→Latn): .translit-nls.svg; anders kale SVG
          (puur Nls-stuk op een gemengde koormap blijft ongemoeid).
-       - ksl (Nls→Ксл): .translit-ksl.svg; anders kale SVG.
+       - ksl (Nls→Кирл): .translit-ksl.svg; anders kale SVG.
        - beide: hybride → .translit.svg (beide richtingen); anders
          nls- else ksl-sibling (puur UV op gemengd blad).
        «missing» alleen als er überhaupt geen SVG is. */ -}}
   <div data-translit-view="aan" data-translit-for-modus="nls" hidden>
   {{- if $musicSvgsTranslitNls -}}
     {{- range $musicSvgsTranslitNls -}}
-<div class="vsa-container"><img class="vsa-notation" src="{{ . }}" alt="{{ $alt }} (translit Nls)"></div>
+<div class="vsa-container"><img class="vsa-notation" src="{{ . }}" alt="{{ $alt }} (transliteratie in Latijns schrift)"></div>
     {{- end -}}
   {{- else if $musicSvgs -}}
     {{- range $musicSvgs -}}
@@ -349,13 +349,13 @@
 <div class="vsa-container"><img class="vsa-notation" src="{{ . | relURL }}" alt="{{ $alt }}"></div>
     {{- end -}}
   {{- else -}}
-<p class="score-scherm-missing">Geen SVG voor dit blad (ook geen translit-Nls). Vernieuw met <code>scripts\products.cmd --kinds vsa</code> of <code>mvsa</code>.</p>
+<p class="score-scherm-missing">Geen SVG voor dit blad (ook geen transliteratie in Latijns schrift). Vernieuw met <code>scripts\products.cmd --kinds vsa</code> of <code>mvsa</code>.</p>
   {{- end -}}
   </div>
   <div data-translit-view="aan" data-translit-for-modus="ksl" hidden>
   {{- if $musicSvgsTranslitKsl -}}
     {{- range $musicSvgsTranslitKsl -}}
-<div class="vsa-container"><img class="vsa-notation" src="{{ . }}" alt="{{ $alt }} (translit Ksl)"></div>
+<div class="vsa-container"><img class="vsa-notation" src="{{ . }}" alt="{{ $alt }} (transliteratie in Cyrillisch schrift)"></div>
     {{- end -}}
   {{- else if $musicSvgs -}}
     {{- range $musicSvgs -}}
@@ -366,7 +366,7 @@
 <div class="vsa-container"><img class="vsa-notation" src="{{ . | relURL }}" alt="{{ $alt }}"></div>
     {{- end -}}
   {{- else -}}
-<p class="score-scherm-missing">Geen SVG voor dit blad (ook geen translit-Ksl). Vernieuw met <code>scripts\products.cmd --kinds vsa</code> of <code>mvsa</code>.</p>
+<p class="score-scherm-missing">Geen SVG voor dit blad (ook geen transliteratie in Cyrillisch schrift). Vernieuw met <code>scripts\products.cmd --kinds vsa</code> of <code>mvsa</code>.</p>
   {{- end -}}
   </div>
   <div data-translit-view="aan" data-translit-for-modus="beide" hidden>
@@ -376,11 +376,11 @@
     {{- end -}}
   {{- else if $musicSvgsTranslitNls -}}
     {{- range $musicSvgsTranslitNls -}}
-<div class="vsa-container"><img class="vsa-notation" src="{{ . }}" alt="{{ $alt }} (translit Nls)"></div>
+<div class="vsa-container"><img class="vsa-notation" src="{{ . }}" alt="{{ $alt }} (transliteratie in Latijns schrift)"></div>
     {{- end -}}
   {{- else if $musicSvgsTranslitKsl -}}
     {{- range $musicSvgsTranslitKsl -}}
-<div class="vsa-container"><img class="vsa-notation" src="{{ . }}" alt="{{ $alt }} (translit Ksl)"></div>
+<div class="vsa-container"><img class="vsa-notation" src="{{ . }}" alt="{{ $alt }} (transliteratie in Cyrillisch schrift)"></div>
     {{- end -}}
   {{- else if $musicSvgs -}}
     {{- range $musicSvgs -}}

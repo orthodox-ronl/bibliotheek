@@ -144,7 +144,7 @@ body {
   box-sizing: border-box;
 }
 
-/* Nls / Ksl: icoonknoppen Ксл↔Nls (beide aan = beide richtingen) */
+/* Transliteratie: icoonknoppen Ксл→Latn en Nls→Кирл (beide mag) */
 .pagina-acties-translit-modus {
   display: inline-flex;
   align-items: stretch;
@@ -674,6 +674,32 @@ code.catalogus-id {
 
 .catalogus-id-line code.catalogus-id {
   margin-left: 0.25rem;
+}
+
+.kopieer-knoppen {
+  margin-left: 0.5rem;
+}
+
+.kopieer-knop {
+  margin-right: 0.25rem;
+  padding: 0.05rem 0.45rem;
+  font: inherit;
+  font-size: 0.8rem;
+  color: #555;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.kopieer-knop:hover {
+  color: #003366;
+  border-color: #003366;
+}
+
+.kopieer-melding {
+  font-size: 0.8rem;
+  color: #2e6b2e;
 }
 
 .catalogus-overzicht,

@@ -72,7 +72,7 @@ uitleg zet je zelf; `bieb` haalt muziek (en desgewenst titel/bron) uit de
 catalogus; bladtitels met `kop`; bladindeling in de download met
 `pdf-pagina` / `pdf-bijelkaar`. Bovenaan de pagina: **download-icoon**
 (pijl omlaag) als `index.md.pdf` bestaat (niet de browserafdruk van de
-HTML), plus translit-icoonknoppen **Ксл→Nls** / **Nls→Ксл**. De
+HTML), plus translit-icoonknoppen **Ксл→Latn** / **Nls→Кирл**. De
 voorgestelde bestandsnaam bij downloaden komt uit frontmatter
 `pdf_bestandsnaam`; anders op een
 **koormap** uit `title` en op een **catalogus**-blad uit de afgeleide
@@ -307,18 +307,20 @@ migratie; voor **nieuwe** ids volg je de suffix-regel hierboven.
 
 **Transliteratie (hulpregel)** is géén extra leaf en geen aparte
 uitvoeringsvorm-id. Op de site staan in de navigatie twee icoonknoppen:
-**Ксл→Nls** (Nls: Latijn onder kerkslavisch) en **Nls→Ксл** (Ksl:
-Cyrillisch onder Nederlands). **Ксл** is Ksl in Cyrillische letters. De knoppen werken onafhankelijk; beide
+**Ксл→Latn** (Kerkslavisch in Latijns schrift) en **Nls→Кирл**
+(Nederlands in Cyrillisch schrift). De bestandsnamen gebruiken nog de
+oude aanduidingen `nls` (= Latijns schrift) en `ksl` (= Cyrillisch
+schrift). De knoppen werken onafhankelijk; beide
 indrukken = beide richtingen. Geen knop = uit. Bij actieve knop(pen)
 toont het scherm sibling-SVG’s met die meeleesregel (vorm A); het
-download-icoon volgt die stand. Handig op een koormap met NL én ksl
+download-icoon volgt die stand. Handig op een koormap met Nederlands én Kerkslavisch
 naast elkaar. Bestandsnamen naast de bron:
 
 | Stand          | Scherm-SVG (afhankelijk van bron) | Pagina-PDF |
 | -------------- | ----------------------------------- | ---------- |
 | uit            | kale `{stam}.….svg` | `index.md.pdf` |
-| alleen Ксл→Nls | puur Ksl of hybride: `.translit-nls.svg`; puur Nls: kale | `index.md.translit-nls.pdf` (als die er is) |
-| alleen Nls→Ксл | puur Nls of hybride: `.translit-ksl.svg`; puur Ksl: kale | `index.md.translit-ksl.pdf` (als die er is) |
+| alleen Ксл→Latn | puur Ksl of hybride: `.translit-nls.svg`; puur Nls: kale | `index.md.translit-nls.pdf` (als die er is) |
+| alleen Nls→Кирл | puur Nls of hybride: `.translit-ksl.svg`; puur Ksl: kale | `index.md.translit-ksl.pdf` (als die er is) |
 | beide knoppen  | hybride: `.translit.svg` (beide richtingen); puur: de ene zinvolle sibling | `index.md.translit-beide.pdf` op gemengd/hybride blad |
 
 Puur Nls bouwt **geen** `.translit-nls.svg`; puur Ksl **geen**
@@ -333,6 +335,20 @@ products, dan pdf; zie [pdf](/handleiding/scripts/pdf/) en
 translit-SVG voor de gekozen modus bij een uitvoeringsvorm (bijv.
 Nederlandse litanie bij Nls), dan toont het scherm de gewone SVG van
 die uitvoeringsvorm.
+
+### Id, bieb-statement en pad kopiëren
+
+Op de pagina van een stuk in de catalogus staan achter **Catalogus-id** drie
+knopjes. Een klik zet de tekst op het klembord:
+
+| Knop | Wat je kunt plakken |
+| ---- | ------------------- |
+| id | de kale catalogus-id |
+| bieb | het hele `bieb`-statement voor een koormap |
+| pad | het pad van het bronbestand, vanaf de map `bibliotheek` |
+
+Bij meer dan een bronbestand krijg je elk pad op een eigen regel. Zonder
+bronbestand is er geen knop **pad**.
 
 ### Pad, catalogus-id en bestandsstam
 

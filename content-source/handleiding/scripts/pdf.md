@@ -45,8 +45,8 @@ wisselbare stukken per pagina; zie
 Ontbreekt de bijbehorende `{bron}.translit-*.svg`, dan exporteert
 `pdf.cmd` die SVG onderweg (MuseScore bij `.mvsa`). Op de site volgt
 het **download-icoon** de translit-knoppen (geen knop → basis-PDF;
-**Ксл→Nls** kiest de Nls-PDF, **Nls→Ксл** de Ksl-PDF). **Ксл** is Ksl
-in Cyrillische letters. `check --strict`
+**Ксл→Latn** kiest de PDF `translit-nls`, **Nls→Кирл** de PDF
+`translit-ksl`; die bestandsnamen zijn nog de oude). `check --strict`
 eist de translit-PDF’s nog niet; wél de basis-`index.md.pdf`.
 
 Dit commando hoort niet bij `products` of `products --kinds all`. Voor de
@@ -83,7 +83,7 @@ Het **download-icoon** gebruikt die PDF’s. De site stelt een bestandsnaam voor
 frontmatter `pdf_bestandsnaam`; anders op een koormap `title`, op een catalogus-blad
 de afgeleide bladtitel; anders de mapnaam — zie
 `docs\specs\koormap-paginataal.md`. Bij actieve translit-knop krijgt de
-voorgestelde naam het achtervoegsel « (translit Nls)» of « (translit Ksl)»;
+voorgestelde naam het achtervoegsel « (translit Latn)» of « (translit Cyrl)»;
 op schijf blijven de namen `index.md.pdf` / `index.md.translit-*.pdf`.
 Zonder basis-`index.md.pdf` (en zonder enige translit-PDF) blijft het
 download-icoon weg. Er is geen aparte browser-HTML-afdruk meer via de

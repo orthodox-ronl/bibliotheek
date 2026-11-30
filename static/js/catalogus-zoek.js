@@ -482,6 +482,7 @@
     en: "Engels",
     ksl: "Kerkslavisch",
     ru: "Russisch",
+    ro: "Roemeens",
   };
 
   function soortLabel(soort) {
@@ -498,7 +499,9 @@
     const b = [];
     if (e.soort) b.push('<span class="catalogus-zoek-badge">' + escapeHtml(soortLabel(e.soort)) + "</span>");
     if (e.toon) b.push('<span class="catalogus-zoek-badge catalogus-zoek-badge--toon">toon ' + escapeHtml(e.toon) + "</span>");
-    if (e.taal) b.push('<span class="catalogus-zoek-badge catalogus-zoek-badge--taal">' + escapeHtml(taalLabel(e.taal)) + "</span>");
+    [].concat(e.taal || []).forEach(function (t) {
+      b.push('<span class="catalogus-zoek-badge catalogus-zoek-badge--taal">' + escapeHtml(taalLabel(t)) + "</span>");
+    });
     return b.length ? '<span class="catalogus-zoek-badges">' + b.join("") + "</span>" : "";
   }
 
