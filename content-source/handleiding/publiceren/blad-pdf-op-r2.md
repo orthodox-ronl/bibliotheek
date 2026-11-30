@@ -21,12 +21,18 @@ Voor het publiceren hoef je niets met R2 te doen. Wijzig het blad, bekijk het
 met `serve` en leg de bron vast op `development`. GitHub doet daarna het
 volgende vanzelf:
 
-- Na een wijziging op `development` bouwt GitHub de blad-PDF's en zet de
-  gewijzigde PDF's op R2 `development/`.
-- Na een samenvoeging van `development` naar `main` bouwt GitHub alle
-  blad-PDF's en zet ze op R2 `production/`. Mislukt het bouwen of uploaden,
+- Na een wijziging op `development` bouwt GitHub de blad-PDF's die door die
+  wijziging kunnen veranderen en zet ze op R2 `development/`. De andere
+  blad-PDF's slaat GitHub over.
+- Na een samenvoeging van `development` naar `main` doet GitHub hetzelfde
+  voor R2 `production/`. Mislukt het bouwen of uploaden,
   dan verandert de echte site niet. De mislukte publicatie staat dan op
   GitHub onder het tabblad **Actions**.
+
+Denk je dat een PDF ten onrechte is overgeslagen, laat dan alles opnieuw
+bouwen: kies op GitHub **Actions**, dan **Deploy site to GitHub Pages**, dan
+**Run workflow**, kies de branch `development`, vink het vakje voor alle
+blad-PDF's aan en klik op de groene knop **Run workflow**.
 
 GitHub gebruikt hiervoor de R2-sleutels die in de instellingen van de
 repository staan (**Settings**, **Secrets and variables**, **Actions**).
