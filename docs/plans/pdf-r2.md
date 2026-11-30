@@ -15,15 +15,15 @@ Status: **lokaal bewaren; git negeert blad-PDF’s; `production/` = main;
 3. **R2 `production/`:** volledige stabiele set (main).
 4. **R2 `development/`:** alleen PDF’s waarvan de lokale SHA-256 afwijkt
    van (of ontbreekt op) `production/` — geen dubbele volledige set.
-5. **Automatisch (branch `development`):** de Pages-workflow bouwt alle
-   blad-PDF’s, zet de diff op `development/` (ongewijzigde worden
-   overgeslagen) en schrijft het manifest voor die build; niets te
+5. **Automatisch (branch `development`):** de Pages-workflow bouwt de
+   blad-PDF’s van pagina’s waarvan de invoer veranderd is, zet de diff op
+   `development/` en schrijft het manifest voor die build; niets te
    committen. Vereist de repository-secrets `R2_ACCOUNT_ID`,
    `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` en
    `R2_JURISDICTION`; zonder secrets gebeurt er niets. Andere branches
    uploaden niet (er is één `development/`).
-6. **Automatisch (branch `main`):** de Pages-workflow bouwt alle blad-PDF’s
-   uit `main` en zet ze op `production/` (ongewijzigde worden overgeslagen).
+6. **Automatisch (branch `main`):** de Pages-workflow bouwt op dezelfde
+   manier de veranderde blad-PDF’s uit `main` en zet ze op `production/`.
    Mislukt dat, dan verandert de echte site niet. Na de publicatie haalt
    `scripts/opruim_productie.py` verouderde bestanden van de echte site.
    Handmatig promoveren is daardoor niet meer nodig.
@@ -33,6 +33,19 @@ Status: **lokaal bewaren; git negeert blad-PDF’s; `production/` = main;
 Naast `index.md.pdf` en `index.md.translit-*.pdf` horen ook
 `index.md.weergave-*.pdf` (keuze VSA / partituur,
 [schermpartituur.md §2.1](../specs/schermpartituur.md)) bij de blad-PDF’s.
+
+## Wat de CI overslaat
+
+`scripts/pdf_bouwstaat.py` maakt per `index.md` een vingerafdruk van de
+git-inhoud van die map, de aangehaalde catalogusstukken, de `*.md`
+daarboven, de scripts van de PDF-bouwer, de VSA-tooling-commit en de
+versies van `pymupdf` en `pypdf`. De vingerafdrukken staan op R2 in
+`<env>/_bouwstaat.json`. Een pagina wordt overgeslagen als de vingerafdruk
+gelijk is en haar PDF’s nog onveranderd op R2 staan.
+
+Wijzigt de PDF-bouwer of de tooling, dan bouwt de CI alles opnieuw. Alles
+opnieuw afdwingen: GitHub, **Actions**, **Deploy site to GitHub Pages**,
+**Run workflow**, vakje voor alle blad-PDF’s aanvinken.
 
 ## Commando’s
 
