@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "vriendelijk-licht-default-pancakescrawlspace.mscz",
   "bron_sha256": "7efb656e3c1cf16f6f444d611fa4e8463a281c90f6bbc6e11fec5675edce3e36",
-  "generated_at": "2026-11-24T13:22:31+00:00",
+  "invoer": {
+    "bron": "7efb656e3c1cf16f6f444d611fa4e8463a281c90f6bbc6e11fec5675edce3e36",
+    "woorden": "",
+    "template": "",
+    "recept": 1,
+    "sha256": "257b63c4578ad5932d6d4f275a1b5e732392569bad05c4b0faaa1fc79263bd58"
+  },
+  "generated_at": "2026-11-30T10:32:41+00:00",
   "products": {
     "mp3": {
       "file": "vriendelijk-licht-default-pancakescrawlspace.mscz.mp3",
@@ -11,13 +18,13 @@
     },
     "mxl": {
       "file": "vriendelijk-licht-default-pancakescrawlspace.mscz.mxl",
-      "sha256": "5b2003343a1309e98165d0a00cf9d71296d40f5cdd786dca73c9dfb47f32bddd",
-      "generated_at": "2026-11-24T13:22:31+00:00"
+      "sha256": "3e383ed692a35a68422af21bd338e7f8f1fc420b570775259aaaff63f45899da",
+      "generated_at": "2026-11-30T10:32:41+00:00"
     },
     "svg": {
       "file": "vriendelijk-licht-default-pancakescrawlspace.mscz.svg",
-      "sha256": "f89fcca633adea6de4c992085bb7a6dc3b4d93040ffa0ff1e0e1d5af901526b5",
-      "generated_at": "2026-11-24T12:24:18+00:00"
+      "sha256": "55d038a359f25bd62548d4f3675ffc11539831661ea2bc6afe0960c3b68836d5",
+      "generated_at": "2026-11-30T10:32:41+00:00"
     }
   }
 }

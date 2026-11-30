@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "tropaar-icoon-moeder-gods-vladimir-toon-4-hemelum.vsa.mvsa",
   "bron_sha256": "5cbf12daecfb06db06daa9912d4ad3ed8ae81e3834716765f5d3fc7bfe65c435",
-  "generated_at": "2026-11-27T21:03:43+00:00",
+  "invoer": {
+    "bron": "5cbf12daecfb06db06daa9912d4ad3ed8ae81e3834716765f5d3fc7bfe65c435",
+    "woorden": "43cf47d3d3f8428ec77336ab1724a5ee6f9195c96190ad3bd99ea1e42b99cdb4",
+    "template": "",
+    "recept": 1,
+    "sha256": "f23c0d2e6951f861f6e3f66c2589851b698b8d68ed93a96e263e69a57bd223d7"
+  },
+  "generated_at": "2026-11-30T10:43:46+00:00",
   "products": {
     "from-ir": {
       "file": "tropaar-icoon-moeder-gods-vladimir-toon-4-hemelum.vsa.mvsa.from-ir.musicxml",
@@ -36,13 +43,13 @@
     },
     "svg": {
       "file": "tropaar-icoon-moeder-gods-vladimir-toon-4-hemelum.vsa.mvsa.svg",
-      "sha256": "12de34604119f1dd7dfb61e95954595d0d3d60eb3e815671eaa5fd1abc49037a",
-      "generated_at": "2026-11-27T21:03:43+00:00"
+      "sha256": "57e70f4db93c2169316a6b142cd3f7cb88f66eea71db20db89eef91d6f32c0fe",
+      "generated_at": "2026-11-30T10:43:46+00:00"
     },
     "svg-translit-ksl": {
       "file": "tropaar-icoon-moeder-gods-vladimir-toon-4-hemelum.vsa.mvsa.translit-ksl.svg",
-      "sha256": "1d5fcaa36ffe86899179b365b303d3b57f1a832f48d174601f95a25c337f0fe7",
-      "generated_at": "2026-11-27T19:56:47+00:00"
+      "sha256": "662c4976e4f872867c6eafa32b17d2829ea5e8206f5c4bf52fa9345ed084394f",
+      "generated_at": "2026-11-30T10:43:46+00:00"
     }
   }
 }

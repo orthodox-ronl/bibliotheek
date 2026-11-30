@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "kondak-maandag-toon-2-hemelum.vsa.mvsa",
   "bron_sha256": "66d2357447c6f4e7d23b78d3dd63aec3a9b05c43b80e09a2c6b98363062fdeff",
-  "generated_at": "2026-11-27T20:59:37+00:00",
+  "invoer": {
+    "bron": "66d2357447c6f4e7d23b78d3dd63aec3a9b05c43b80e09a2c6b98363062fdeff",
+    "woorden": "3ff1d406cdf5354a8953ddda56af5351152b86ba1d2abdd0e19bf6d939e4defd",
+    "template": "",
+    "recept": 1,
+    "sha256": "e0b4daed6228428b3b2d933ccb8ca1bb950ae283ff56c8925a2a4b7b7b985691"
+  },
+  "generated_at": "2026-11-30T10:38:44+00:00",
   "products": {
     "from-ir": {
       "file": "kondak-maandag-toon-2-hemelum.vsa.mvsa.from-ir.musicxml",
@@ -36,13 +43,13 @@
     },
     "svg": {
       "file": "kondak-maandag-toon-2-hemelum.vsa.mvsa.svg",
-      "sha256": "c4f51b1dbd5dcb33afecbfe54a68454351be2b51e9dd4446d11c7cd913f4a4d9",
-      "generated_at": "2026-11-27T20:59:37+00:00"
+      "sha256": "3be31987dc71188847d968f10cf86bc35da07b53b785bc5e4f1f009dac388237",
+      "generated_at": "2026-11-30T10:38:44+00:00"
     },
     "svg-translit-ksl": {
       "file": "kondak-maandag-toon-2-hemelum.vsa.mvsa.translit-ksl.svg",
-      "sha256": "3f3e6f15b1eb26dad1bb07d3d3c636fb271cfed173538a62f57d1452fbd516b1",
-      "generated_at": "2026-11-27T19:41:03+00:00"
+      "sha256": "ac75b3ae2fe9466f3574e4b229220f309d57c156bc2c8e91339fc51a9717f764",
+      "generated_at": "2026-11-30T10:38:44+00:00"
     }
   }
 }

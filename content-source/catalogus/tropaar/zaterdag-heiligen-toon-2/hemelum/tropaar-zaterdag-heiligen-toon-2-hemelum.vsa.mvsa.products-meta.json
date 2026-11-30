@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "tropaar-zaterdag-heiligen-toon-2-hemelum.vsa.mvsa",
   "bron_sha256": "9d746be904edacc13da644248c5433d0054874de006bf0dec239895f590298f0",
-  "generated_at": "2026-11-27T21:05:21+00:00",
+  "invoer": {
+    "bron": "9d746be904edacc13da644248c5433d0054874de006bf0dec239895f590298f0",
+    "woorden": "ea40052e8e9702ccca7b7dd465637e0d86b7ef26e631c210987319b4c01b11a9",
+    "template": "",
+    "recept": 1,
+    "sha256": "f293b969603830b858b276327dc3a8703059629d5b31fbc99fe947150aa05c5f"
+  },
+  "generated_at": "2026-11-30T10:45:41+00:00",
   "products": {
     "from-ir": {
       "file": "tropaar-zaterdag-heiligen-toon-2-hemelum.vsa.mvsa.from-ir.musicxml",
@@ -36,13 +43,13 @@
     },
     "svg": {
       "file": "tropaar-zaterdag-heiligen-toon-2-hemelum.vsa.mvsa.svg",
-      "sha256": "6269e4588bea3e02123df7173c425ced6691ff91c958783d565d34375e1e9ece",
-      "generated_at": "2026-11-27T21:05:21+00:00"
+      "sha256": "bb64a254df048037bc48070eb2d0a035b8cdd5417c91135bd1a50cf698a69912",
+      "generated_at": "2026-11-30T10:45:41+00:00"
     },
     "svg-translit-ksl": {
       "file": "tropaar-zaterdag-heiligen-toon-2-hemelum.vsa.mvsa.translit-ksl.svg",
-      "sha256": "85c7024d9aa7b6ff01047a1395c9a4d0bc71678f0332b326851e94bf7ceff8c4",
-      "generated_at": "2026-11-27T20:01:07+00:00"
+      "sha256": "147227a408c42cb1be887fbb54824a170a433fdfdc141c72c652e56ff92281ad",
+      "generated_at": "2026-11-30T10:45:41+00:00"
     }
   }
 }

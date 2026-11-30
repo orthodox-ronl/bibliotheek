@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "tropaar-uw-heilig-kruis-hemelum-ksl.mvsa",
   "bron_sha256": "98babf4c46247143429931160a2ffd1f91569d214796e990de0443524a771462",
-  "generated_at": "2026-11-28T15:50:59+00:00",
+  "invoer": {
+    "bron": "98babf4c46247143429931160a2ffd1f91569d214796e990de0443524a771462",
+    "woorden": "b552cb2f505ac6d0ef111cf0b4e98d43ac9f2824d5be95a4d7a2a3eea9ad3a20",
+    "template": "",
+    "recept": 1,
+    "sha256": "efaf3cd7f7f0b51a11aa3eadfcdc0bb9ae03474b24c58167d5a4208092f29aa2"
+  },
+  "generated_at": "2026-11-30T10:45:27+00:00",
   "products": {
     "from-ir": {
       "file": "tropaar-uw-heilig-kruis-hemelum-ksl.mvsa.from-ir.musicxml",
@@ -36,13 +43,13 @@
     },
     "svg": {
       "file": "tropaar-uw-heilig-kruis-hemelum-ksl.mvsa.svg",
-      "sha256": "b834208fea8b51eeb60a1d57a7e6e92b62cbe8ad2c39eff4cc51dfc80c5b2beb",
-      "generated_at": "2026-11-28T15:50:59+00:00"
+      "sha256": "95421d2724d6c2e274be9b9eb981a048fe75e3fd7b778639c579198dbaad7a66",
+      "generated_at": "2026-11-30T10:45:27+00:00"
     },
     "svg-translit-nls": {
       "file": "tropaar-uw-heilig-kruis-hemelum-ksl.mvsa.translit-nls.svg",
-      "sha256": "494d9cbcc9f58170fdd820f43d48d8dbb99dc8e7cb73a6c1f05e9230c6a06d25",
-      "generated_at": "2026-11-27T20:00:32+00:00"
+      "sha256": "fb3ecfd03a864e23a14ee9d1bfc08a2a34400e491b1916ab80a46ca1ef68ff43",
+      "generated_at": "2026-11-30T10:45:27+00:00"
     }
   }
 }

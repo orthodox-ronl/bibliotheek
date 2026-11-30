@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "kondak-transfiguratie-toon-7-liturgikon.vsa.mvsa",
   "bron_sha256": "9a264ed58b6d2f9ae2df6d312cfb07e3e9ce7302677fccb12acbc3f4250dd709",
-  "generated_at": "2026-11-27T21:00:59+00:00",
+  "invoer": {
+    "bron": "9a264ed58b6d2f9ae2df6d312cfb07e3e9ce7302677fccb12acbc3f4250dd709",
+    "woorden": "2e4174052a82ae468e0669a7d89cc32cf4cad9e5cdbdfed6c3dc18e96b4e8182",
+    "template": "",
+    "recept": 1,
+    "sha256": "5d3e429f2fcdecaa4b769ed6a7958c8a582d2e17aff4acca3fb30609e588493b"
+  },
+  "generated_at": "2026-11-30T10:40:00+00:00",
   "products": {
     "from-ir": {
       "file": "kondak-transfiguratie-toon-7-liturgikon.vsa.mvsa.from-ir.musicxml",
@@ -36,13 +43,13 @@
     },
     "svg": {
       "file": "kondak-transfiguratie-toon-7-liturgikon.vsa.mvsa.svg",
-      "sha256": "a7ff8c7a98c8c39afa2846cba86f071fc08a13a820942f2a8c206420a67056d7",
-      "generated_at": "2026-11-27T21:00:59+00:00"
+      "sha256": "19c289e7479bafb67267cc6f585580c1e1974e26f72a595136e6281f58601a60",
+      "generated_at": "2026-11-30T10:40:00+00:00"
     },
     "svg-translit-ksl": {
       "file": "kondak-transfiguratie-toon-7-liturgikon.vsa.mvsa.translit-ksl.svg",
-      "sha256": "3c45c17cfa54d5452d426a7b97d3cdd680c831ccaf76da06b4cec3692d1f6fe5",
-      "generated_at": "2026-11-27T19:44:18+00:00"
+      "sha256": "1a7a09bec3c87bd96231133aa528407ec071e2cd27c4311fd1c9c4a1298b443b",
+      "generated_at": "2026-11-30T10:40:00+00:00"
     }
   }
 }

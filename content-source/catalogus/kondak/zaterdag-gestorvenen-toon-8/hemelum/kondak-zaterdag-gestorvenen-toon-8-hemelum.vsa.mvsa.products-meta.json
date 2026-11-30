@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "kondak-zaterdag-gestorvenen-toon-8-hemelum.vsa.mvsa",
   "bron_sha256": "c865af764e317db9ec6d93c0a0adb25922ab80281d3ed375673978f24e756ddc",
-  "generated_at": "2026-11-27T21:01:10+00:00",
+  "invoer": {
+    "bron": "c865af764e317db9ec6d93c0a0adb25922ab80281d3ed375673978f24e756ddc",
+    "woorden": "be2f9d40738749e596f3962cb2f2ffb4155ab2b19a0846c6b998180bedb723a1",
+    "template": "",
+    "recept": 1,
+    "sha256": "6e396c288832ab89f1dd58d876656e6f03c6c960118cfda0e6c346d3e8094d32"
+  },
+  "generated_at": "2026-11-30T10:40:10+00:00",
   "products": {
     "from-ir": {
       "file": "kondak-zaterdag-gestorvenen-toon-8-hemelum.vsa.mvsa.from-ir.musicxml",
@@ -36,13 +43,13 @@
     },
     "svg": {
       "file": "kondak-zaterdag-gestorvenen-toon-8-hemelum.vsa.mvsa.svg",
-      "sha256": "57edb95f1e444ead34618570302a6d347594d65ce598d48c3f47f7db5726818d",
-      "generated_at": "2026-11-27T21:01:10+00:00"
+      "sha256": "2bd931ed63a858a9d1e1674d38eabfee3d05047a1c4ef1e202b17825f7ca5a88",
+      "generated_at": "2026-11-30T10:40:10+00:00"
     },
     "svg-translit-ksl": {
       "file": "kondak-zaterdag-gestorvenen-toon-8-hemelum.vsa.mvsa.translit-ksl.svg",
-      "sha256": "7ec9db1a67c5859e1276482a3e31b0c68885397f416ddd32b15f66776c37756a",
-      "generated_at": "2026-11-27T19:44:54+00:00"
+      "sha256": "290592531c1388edec432e5cf517900f8203919eaf7797d5c1a4341556abfae2",
+      "generated_at": "2026-11-30T10:40:10+00:00"
     }
   }
 }
