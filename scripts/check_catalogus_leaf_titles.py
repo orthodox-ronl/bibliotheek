@@ -11,11 +11,18 @@ geëist of gecontroleerd — Hugo en de zoekindex leiden af uit pad/id (bron).
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from catalogus import REPO_ROOT, UITVOERINGSVORM_LINK_TITLES  # noqa: E402
+from catalogus import (  # noqa: E402
+    CATALOGUS_ROOT,
+    REPO_ROOT,
+    UITVOERINGSVORM_LINK_TITLES,
+    id_from_path,
+    zet_leaf_url,
+)
 
 DATA_PATH = REPO_ROOT / "data" / "uitvoeringsvorm-link-titles.yaml"
 
@@ -37,6 +44,23 @@ def _load_data_labels() -> dict[str, str]:
     if not isinstance(raw, dict):
         return {}
     return {str(k): str(v) for k, v in raw.items()}
+
+
+def url_issues() -> list[str]:
+    """Intern ``default`` mag niet in het adres komen (leaf ``url:``)."""
+    issues: list[str] = []
+    for index in sorted(CATALOGUS_ROOT.glob("*/*/*/index.md")):
+        ident = id_from_path(index)
+        if not ident:
+            continue
+        text = index.read_text(encoding="utf-8")
+        goed = zet_leaf_url(text, ident)
+        verwacht = re.findall(r"(?m)^url:.*$", goed.split("\n---", 1)[0])
+        heeft = re.findall(r"(?m)^url:.*$", text.split("\n---", 1)[0])
+        if [r.strip() for r in heeft] != [r.strip() for r in verwacht]:
+            wil = verwacht[0].strip() if verwacht else "geen url:-regel"
+            issues.append(f"{_rel(index)}: frontmatter hoort te hebben: {wil}")
+    return issues
 
 
 def find_issues() -> list[str]:
@@ -79,7 +103,7 @@ def main(argv: list[str] | None = None) -> int:
         help="Exit 1 bij problemen (standaard: waarschuwen, exit 0)",
     )
     args = parser.parse_args(argv)
-    issues = find_issues()
+    issues = find_issues() + url_issues()
     if not issues:
         print("catalogus-titels: OK")
         return 0

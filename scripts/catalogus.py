@@ -16,8 +16,56 @@ CATALOGUS_ROOT = REPO_ROOT / "content-source" / "catalogus"
 _ID_PART = re.compile(r"^[a-z0-9_-]+$")
 
 
+def uiterlijk_id(ident: str) -> str:
+    """Id zoals de lezer het ziet: ``z/default/uv`` → ``z/uv``."""
+    base, at, sectie = ident.partition("@")
+    parts = base.split("/")
+    if len(parts) == 3 and parts[1] == "default":
+        del parts[1]
+    return "/".join(parts) + at + sectie
+
+
+def uiterlijk_pad(pad: str) -> str:
+    """``catalogus/z/default/uv/…`` → ``catalogus/z/uv/…`` (openbare sleutel)."""
+    parts = pad.split("/")
+    if len(parts) > 3 and parts[0] == "catalogus" and parts[2] == "default":
+        del parts[2]
+    return "/".join(parts)
+
+
+def inwendig_id(ref: str) -> str:
+    """Korte vorm ``z/uv`` → ``z/default/uv`` als die map bestaat."""
+    base, at, sectie = ref.strip().partition("@")
+    parts = base.strip("/").split("/")
+    if (
+        len(parts) == 2
+        and all(_ID_PART.fullmatch(p) for p in parts)
+        and not (CATALOGUS_ROOT / parts[0] / parts[1]).is_dir()
+        and (CATALOGUS_ROOT / parts[0] / "default" / parts[1]).is_dir()
+    ):
+        return f"{parts[0]}/default/{parts[1]}" + at + sectie
+    return ref
+
+
+def leaf_url_regel(ident: str) -> str:
+    """Frontmatterregel ``url:`` voor een leaf; leeg als het pad al goed is."""
+    kort = uiterlijk_id(ident)
+    return f"url: /catalogus/{kort}/\n" if kort != ident else ""
+
+
+def zet_leaf_url(text: str, ident: str) -> str:
+    """Zet, vervang of verwijder ``url:`` in de frontmatter van een leaf."""
+    m = re.match(r"\A---\r?\n.*?^---", text, re.S | re.M)
+    if not m:
+        return text
+    nl = "\r\n" if "\r\n" in m.group(0) else "\n"
+    fm = re.sub(r"(?m)^url:[^\n]*\n", "", m.group(0))
+    regel = leaf_url_regel(ident).replace("\n", nl)
+    return fm.replace(f"---{nl}", f"---{nl}{regel}", 1) + text[m.end() :]
+
+
 def parse_id(value: str) -> tuple[str, str, str]:
-    parts = value.strip().strip("/").split("/")
+    parts = inwendig_id(value).strip().strip("/").split("/")
     if len(parts) != 3:
         raise ValueError(
             f"verwacht zangstuk/variant/uitvoeringsvorm, kreeg {value!r}"
@@ -261,7 +309,7 @@ def resolve_existing_ref(value: str) -> tuple[str, str]:
     - unieke suffix ``variant/uv`` of ``variant-uv``
     - unieke uitvoeringsvorm alleen (``uv``) als die nergens anders voorkomt
     """
-    raw = normalize_ref_input(value)
+    raw = inwendig_id(normalize_ref_input(value))
     if not raw:
         raise ValueError("leeg id")
 

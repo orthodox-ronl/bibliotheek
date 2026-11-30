@@ -22,6 +22,9 @@ import os
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from catalogus import uiterlijk_pad  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
 CONTENT = ROOT / "content-source"
 MANIFEST_PATH = ROOT / "data" / "pdf-r2-development.json"
@@ -69,10 +72,12 @@ def _iter_pdfs(paths: list[Path]) -> list[Path]:
 
 def content_rel(pdf: Path) -> str:
     try:
-        return pdf.relative_to(CONTENT).as_posix()
+        rel = pdf.relative_to(CONTENT).as_posix()
     except ValueError:
         _die(f"PDF ligt niet onder content-source: {pdf}")
         raise  # unreachable
+    # Intern variant-id ``default`` komt niet in het openbare adres.
+    return uiterlijk_pad(rel)
 
 
 def object_key(pdf: Path, env: str = R2_ENV_PRODUCTION) -> str:

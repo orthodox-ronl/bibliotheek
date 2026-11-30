@@ -15,6 +15,7 @@
     {{- if eq (len $segs) 3 -}}
       {{- $id := delimit $segs "/" -}}
       {{- $id = partial "catalogus-canonical-id.html" $id -}}
+      {{- $id = partial "catalogus-uiterlijk-id.html" $id -}}
 {{- $bieb := printf `{{< bieb id=%q />}}` $id -}}
       {{- $bronnen := slice -}}
       {{- range os.ReadDir (printf "content-source/%s" $dir) -}}

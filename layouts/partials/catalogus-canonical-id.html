@@ -5,6 +5,15 @@
   Uit: canonieke id (ongewijzigd als de variant geen alias is).
 */ -}}
 {{- $id := . -}}
+{{- /* Korte vorm z/uv -> z/default/uv als die pagina bestaat. */ -}}
+{{- $kort := split (index (split $id "@") 0) "/" -}}
+{{- if eq (len $kort) 2 -}}
+  {{- $z := index $kort 0 -}}
+  {{- $uv := index $kort 1 -}}
+  {{- if and (not (site.GetPage (printf "/catalogus/%s/%s" $z $uv))) (site.GetPage (printf "/catalogus/%s/default/%s" $z $uv)) -}}
+    {{- $id = replaceRE `^([^/]+)/` `${1}/default/` $id -}}
+  {{- end -}}
+{{- end -}}
 {{- $parts := split $id "/" -}}
 {{- if eq (len $parts) 3 -}}
   {{- $varPath := printf "/catalogus/%s/%s" (index $parts 0) (index $parts 1) -}}

@@ -71,3 +71,24 @@ def test_publicatiestam_zonder_intern_default():
     assert stem("trisagion/gewoon/groningen") == "trisagion-gewoon-groningen"
     assert slash_to_stem("onze-vader/default/hemelum") == "onze-vader-hemelum"
     assert slash_to_stem("trisagion/gewoon") == "trisagion-gewoon"
+
+
+def test_uiterlijke_vorm_zonder_default():
+    from catalogus import (
+        inwendig_id,
+        parse_id,
+        uiterlijk_id,
+        uiterlijk_pad,
+        zet_leaf_url,
+    )
+
+    assert uiterlijk_id("onze-vader/default/hemelum") == "onze-vader/hemelum"
+    assert inwendig_id("onze-vader/hemelum") == "onze-vader/default/hemelum"
+    assert parse_id("onze-vader/hemelum") == ("onze-vader", "default", "hemelum")
+    assert (
+        uiterlijk_pad("catalogus/onze-vader/default/hemelum/index.md.pdf")
+        == "catalogus/onze-vader/hemelum/index.md.pdf"
+    )
+    tekst = zet_leaf_url("---\ntitle: x\n---\nbody\n", "onze-vader/default/hemelum")
+    assert tekst == "---\nurl: /catalogus/onze-vader/hemelum/\ntitle: x\n---\nbody\n"
+    assert zet_leaf_url(tekst, "a/gewoon/b") == "---\ntitle: x\n---\nbody\n"

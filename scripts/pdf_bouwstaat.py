@@ -32,6 +32,7 @@ if str(_SCRIPTS) not in sys.path:
     sys.path.insert(0, str(_SCRIPTS))
 
 import r2_pdf_upload as r2  # noqa: E402
+from catalogus import inwendig_id  # noqa: E402
 
 ROOT = _SCRIPTS.parent
 CONTENT = ROOT / "content-source"
@@ -161,7 +162,7 @@ def referenced_dirs(md_text: str) -> set[str]:
     """Catalogusmappen die de ``id="..."`` in *md_text* aanwijzen."""
     dirs: set[str] = set()
     for ref in _ID.findall(md_text):
-        base = ref.split("@", 1)[0].strip().strip("/")
+        base = inwendig_id(ref.split("@", 1)[0].strip().strip("/"))
         if base:
             dirs.add(f"content-source/catalogus/{base}")
     return dirs

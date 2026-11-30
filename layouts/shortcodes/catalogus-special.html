@@ -55,7 +55,7 @@
     {{- else -}}
     <span class="oefenhoek-voorzien">{{ .title }} <span class="oefenhoek-voorzien-tag">(voorzien)</span></span>
     {{- end -}}
-    <code class="catalogus-id">{{ .id }}</code>
+    <code class="catalogus-id">{{ partial "catalogus-uiterlijk-id.html" .id }}</code>
   </li>
   {{- end -}}
 </ul>
@@ -88,7 +88,7 @@
     {{- else -}}
     <span class="oefenhoek-voorzien">{{ .title }} <span class="oefenhoek-voorzien-tag">(voorzien)</span></span>
     {{- end -}}
-    <code class="catalogus-id">{{ .id }}</code>
+    <code class="catalogus-id">{{ partial "catalogus-uiterlijk-id.html" .id }}</code>
   </li>
   {{- end -}}
 </ul>
@@ -119,7 +119,7 @@
   <li>
     <code>{{ .input }}</code>
         {{- if .doel_id -}}
-    → <code class="catalogus-id">{{ .doel_id }}</code>
+    → <code class="catalogus-id">{{ partial "catalogus-uiterlijk-id.html" .doel_id }}</code>
         {{- else -}}
     → <span class="oefenhoek-voorzien-tag">(geen doel-id)</span>
         {{- end -}}
@@ -134,7 +134,7 @@
 <ul class="page-list catalogus-special">
       {{- range $stubs -}}
   <li>
-    <code class="catalogus-id">{{ .id }}</code>
+    <code class="catalogus-id">{{ partial "catalogus-uiterlijk-id.html" .id }}</code>
     <span class="oefenhoek-voorzien-tag">{{ .publicatiestatus }}</span>
   </li>
       {{- end -}}
@@ -212,7 +212,7 @@
     {{- else -}}
     <span class="oefenhoek-voorzien">{{ .title }} <span class="oefenhoek-voorzien-tag">(voorzien)</span></span>
     {{- end -}}
-    <code class="catalogus-id">{{ .id }}</code>
+    <code class="catalogus-id">{{ partial "catalogus-uiterlijk-id.html" .id }}</code>
   </li>
   {{- end -}}
 </ul>

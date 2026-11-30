@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import json
 import shutil
+import sys
 import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
@@ -21,6 +22,9 @@ from vsa.pitch_resolver import parse_pitch_string
 from vsa.template_instance import midi_of
 from vsa.vsa_stanzas import extract_stanza_notes
 from vsa.yaml_frontmatter import parse_vsa_frontmatter_with_body_offset
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from catalogus import uiterlijk_pad  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 CONTENT = REPO_ROOT / "content-source"
@@ -90,7 +94,7 @@ def main() -> int:
     partituren = 0
     shutil.rmtree(STATIC / "inzet", ignore_errors=True)
     for map_ in sorted(p for p in (CONTENT / "catalogus").rglob("*") if p.is_dir()):
-        sleutel = map_.relative_to(CONTENT).as_posix()
+        sleutel = uiterlijk_pad(map_.relative_to(CONTENT).as_posix())
         mxl = partituur_bron(map_)
         if mxl is not None:
             try:
