@@ -44,7 +44,7 @@ jobs:
     name: Producten maken
     runs-on: ubuntu-latest
     env:
-      PAD: ${{ inputs.pad || (github.ref_name == 'ci-producten-alles' && 'content-source/catalogus') || 'content-source/catalogus/onze-vader/default/hemelum' }}
+      PAD: ${{ inputs.pad || (github.ref_name == 'ci-producten-alles' && 'content-source/catalogus') || 'content-source/catalogus/onder-uwe-hoede/default/pancakescrawlspace' }}
       KINDS: ${{ inputs.kinds || 'mvsa,mscz' }}
       FORCE: ${{ (inputs.force || github.event_name == 'push') && '--force-musescore' || '' }}
     steps:
