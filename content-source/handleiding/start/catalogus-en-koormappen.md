@@ -95,7 +95,7 @@ Met **±** naast **Inzet** stelt de koorleider in:
 
 De keuzes blijven op het eigen apparaat en in die browser. In de
 pagina-PDF staat boven elk stuk in VSA-notatie een regel zoals
-`Inzet SATB: mi,do,so,do (A,F,C,F; F majeur)`, zoals genoteerd; zie
+`Inzet SATB: F majeur; A,F,C,F (mi,do,so,do)`, zoals genoteerd; zie
 [pdf](../scripts/pdf/).
 Pagina-PDF bouwen: [pdf](../scripts/pdf/).
 

@@ -219,7 +219,7 @@ of lager dan genoteerd.
 | Hoger/lager | Per halve toon, hoogstens 12. Eén **algemene** waarde voor alle stukken; een stuk (uitvoeringsvorm) kan een **eigen** waarde krijgen (keuze «Alleen voor dit stuk»). Wijzigen geldt voor wat bij dat stuk gekozen is. Eigen begint op de algemene waarde; terug naar Algemeen wist de eigen waarde. |
 | Eigen zichtbaar | Knop oranje én het woord «eigen» erop. |
 | Tenor en bas | Keuze «TB octaaf hoger», geldt voor alle vierstemmige stukken, los van algemeen/eigen. |
-| Paneel | Toont de verschuiving, hoe do klinkt (majeur) en de klinkende notennamen (`SATB: F,C,A,F`). Sluit met Escape of een klik ernaast. |
+| Paneel | Toont de verschuiving, hoe do klinkt (majeur) en de klinkende notennamen (`SATB: F,C,A,F`). Bij openen schuift de pagina zo nodig, zodat het hele paneel (ook Klank en Volume) in beeld is. Sluit met Escape of een klik ernaast. |
 | Onthouden | `localStorage` sleutel `bibliotheek-inzet`: per apparaat en browser, niet gedeeld met het koor. |
 | Bediening | Nog eens klikken op **Inzet** stopt. Een andere **Inzet** of **Inzet** tijdens Beluisteren stopt wat al klinkt. |
 
@@ -233,13 +233,13 @@ tests: `scripts/test_inzet_kern_js.py`, `scripts/test_build_inzet_melodie.py`.
 ### 2.5 Inzetregel op de blad-PDF
 
 Boven elk muziekstuk dat op de blad-PDF in **VSA-notatie** staat, komt links
-één kleine regel met de beginnoten zoals genoteerd: laddergraad en daarachter
-de notennaam.
+één kleine regel met de beginnoten zoals genoteerd: toonsoort, notennamen en
+tussen haakjes de laddergraden.
 
 | Eis | Toelichting |
 | --- | --- |
-| Tekst | `Inzet SATB: mi,do,so,do (A,F,C,F; F majeur)`; alleen de melodie bekend: `Inzet: mi (A; F majeur)`. |
-| Toonsoort | Achter de notennamen, uit dezelfde bron als de noten (`vsa.beginnoten`, VSA-tooling from-ir.md §Beginnoten). Kent de tooling die nog niet, dan blijft de toonsoort weg. |
+| Tekst | `Inzet SATB: F majeur; A,F,C,F (mi,do,so,do)`; alleen de melodie bekend: `Inzet: F majeur; A (mi)`. |
+| Toonsoort | Vooraan, vóór de notennamen (zo is de `F` van `F majeur` geen stemhoogte), uit dezelfde bron als de noten (`vsa.beginnoten`, VSA-tooling from-ir.md §Beginnoten). Kent de tooling die nog niet, dan blijft de toonsoort weg. |
 | Wanneer | Alleen als de bron op het blad een `.vsa` is (ook bij de weergavekeuze en translit). Niet bij partituur, `@sectie`, inline `::: vsa` of tekstblad. |
 | Noten | Voor VSA-stukken dezelfde bronkeuze als de knop **Inzet** (§2.4), berekend door VSA-tooling `vsa.beginnoten` ([from-ir §Beginnoten](https://github.com/orthodox-ronl/VSA-tooling/blob/main/docs/formats/from-ir.md)). |
 | Toonhoogte | Zoals genoteerd; de instellingen van de koorleider op het scherm tellen niet. |

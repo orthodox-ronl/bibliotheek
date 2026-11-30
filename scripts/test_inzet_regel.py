@@ -30,10 +30,10 @@ def test_regel(tmp_path: Path) -> None:
     vsa.write_text("---\ndo: F4\n---\n\\==ligt{Heer}\n", encoding="utf-8")
     # toonsoort alleen met VSA-tooling die die al kent
     kent = hasattr(m.beginnoten, "toonsoort_uit_vsa")
-    toon = "; F majeur" if kent else ""
-    assert m.inzet_regel(vsa) == f"Inzet: do (F{toon})"
+    toon = "F majeur; " if kent else ""
+    assert m.inzet_regel(vsa) == f"Inzet: {toon}F (do)"
     leaf = (
         Path(__file__).resolve().parents[1] / "content-source" / "catalogus"
         / "communievers" / "looft-de-heer-in-de-hemelen" / "groningen"
     )
-    assert m.inzet_regel(leaf / "x.vsa") == f"Inzet SATB: mi,do,so,do (A,F,C,F{toon})"
+    assert m.inzet_regel(leaf / "x.vsa") == f"Inzet SATB: {toon}A,F,C,F (mi,do,so,do)"
