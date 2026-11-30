@@ -79,14 +79,14 @@ Nederlands; andere talen via suffix op het derde segment. Handleiding
 | Suffix op uitvoeringsvorm-id | Betekenis | Wanneer |
 | --- | --- | --- |
 | *(geen)* | Nederlands | Altijd voor NL (ook naast een andere taal) |
-| `-ksl` | Kerkslavisch, Cyrillisch | KSL-uitvoeringsvorm |
+| `-ksl` | Kerkslavisch (Cyrillisch schrift) | KSL-uitvoeringsvorm |
 | `-nl-ksl` | Mengvorm NL + kerkslavisch | Zeldzaam; één partituur met beide |
 
 Voorbeelden (publicatiestam):
 
 - `cherubijnenhymne-15c-kastorski-hemelum` — Nederlands (geen suffix)
 - `prijslied-bisschop-gregorios-hemelum` / `…-hemelum-ksl` — paar (schets)
-- `tropaar-uw-heilig-kruis-hemelum-ksl` — KSL Cyrillisch
+- `tropaar-uw-heilig-kruis-hemelum-ksl` — Kerkslavisch (Cyrillisch schrift)
 - `cherubijnenhymne-15c-kastorski-hemelum-nl-ksl` — mengvorm (indien nodig)
 
 Getranslitereerde producten later; bestaande stub

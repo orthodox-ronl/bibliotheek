@@ -306,7 +306,7 @@ translit-variant) en faalt `check --strict` zonder basis-PDF.
 Op bibliotheek-bladermappen: icoon **♪** (linksboven op de partituur)
 opent **Oefenen** en **Beluisteren** (Beluisteren bij elke bron met
 passende `.mp3`). **Oefenen** volgt dezelfde translit-stand als de
-navigatieknoppen: uit → gewone Coria-`.mxl`; Nls, Ksl of beide aan →
+navigatieknoppen: uit → gewone Coria-`.mxl`; Ксл→Latn, Nls→Кирл of beide aan →
 sibling `…translit.mxl` (geen aparte keuzelijst daarvoor). Heeft een muziekstuk twee weergaven, dan staat naast **♪** de knop
 **VSA | Partituur** (VSA is de streepjesnotatie). Welke weergave eerst
 zichtbaar is, staat in `weergave: vsa` of `weergave: partituur` bovenin de
