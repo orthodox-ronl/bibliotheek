@@ -1,0 +1,6 @@
+{{- /* Tabbladen op een pagina (nu: de homepagina). Inhoud: een of meer
+     shortcodes «tab». Zonder JavaScript en op papier staan alle tabbladen
+     onder elkaar; static/js/tabs.js maakt er tabbladen van. */ -}}
+<div class="paginatabs" data-tabs aria-label="{{ .Get "label" | default "Onderwerpen" }}">
+{{ .Inner | safeHTML }}
+</div>
