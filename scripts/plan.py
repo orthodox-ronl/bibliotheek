@@ -26,6 +26,8 @@ import sys
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
+from ci_producten import ci_maakt
+
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_ROOT = REPO_ROOT / "content-source" / "catalogus"
 
@@ -56,15 +58,26 @@ class Product:
     #: ``True`` als dit product nu nog klopt, maar verouderd raakt doordat zijn
     #: bron in dezelfde run opnieuw gemaakt wordt (gevolg, geen eigen reden).
     gevolg: bool = False
+    #: ``True`` als de CI dit MuseScore-product maakt (lokaal niet te maken).
+    door_ci: bool = False
 
     @property
-    def te_maken(self) -> bool:
+    def wacht_op_ci(self) -> bool:
+        return self.door_ci and self._eigen_reden
+
+    @property
+    def _eigen_reden(self) -> bool:
         return (
-            self.gevolg
-            or (not self.bestaat)
+            (not self.bestaat)
             or (not self.stempel_ok)
             or self.contract_ok is False
         )
+
+    @property
+    def te_maken(self) -> bool:
+        if self.door_ci:
+            return self.gevolg
+        return self.gevolg or self._eigen_reden
 
     @property
     def reden(self) -> str:
@@ -133,6 +146,7 @@ def bouw_plan(
                         stempel_ok=slot.stamp_ok,
                         contract_ok=slot.contract_ok,
                         alleen_lokaal=slot.needs_musescore,
+                        door_ci=slot.needs_musescore and ci_maakt(kind),
                     )
                 )
 
@@ -347,6 +361,9 @@ def samenvatting(plan: Plan) -> list[str]:
         )
         if lokaal:
             regel += f" ({lokaal} alleen lokaal: MuseScore)"
+        wacht = sum(1 for p in prods if p.wacht_op_ci)
+        if wacht:
+            regel += f" + {wacht} wachten op CI"
         regels.append(regel)
     if plan.pdfs:
         te_pdf = [x for x in plan.pdfs if x.reden != "ok"]

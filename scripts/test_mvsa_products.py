@@ -446,6 +446,7 @@ class SvgViaMetaTests(unittest.TestCase):
 
 
 class CheckSvgBuitenSidecarTests(unittest.TestCase):
+    @mock.patch.dict("os.environ", {"CI": "true"})
     def test_check_meldt_verouderde_svg_die_niet_in_sidecar_staat(self) -> None:
         import zipfile
 
