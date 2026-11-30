@@ -32,7 +32,7 @@ translit-SVG-siblings:
 | ---------------------- | ------------------------------------ |
 | Puur Nederlands        | `index.md.translit-cyrl.pdf`          |
 | Puur kerkslavisch      | `index.md.translit-latn.pdf`          |
-| Hybride (NL+Ksl in één bron) | latn- én cyrl-PDF, plus `index.md.translit-beide.pdf` uit `.translit.svg` |
+| Hybride (Nederlands + Kerkslavisch in één bron) | latn- én cyrl-PDF, plus `index.md.translit-beide.pdf` uit `.translit.svg` |
 
 **VSA of partituur.** Heeft een stuk op het blad beide, dan maakt `pdf.cmd`
 voor elke andere keuze ook `index.md.weergave-<letters>.pdf` (letters `v` /
@@ -88,7 +88,7 @@ Zonder basis-`index.md.pdf` (en zonder enige translit-PDF) blijft het
 download-icoon weg. Er is geen aparte browser-HTML-afdruk meer via de
 navigatie (dat was hetzelfde als Ctrl+P).
 
-Lange bladen (ook met translit: bronregel + Cyrillisch/Latijn eronder)
+Lange bladen (ook met translit: bronregel + transliteratie eronder)
 worden op A4 **geschaald** op de breedte en zo nodig over meerdere
 bladzijden gesneden. De snede valt tussen VSA-regels (of notenbalken),
 niet door de letters van een regel heen.

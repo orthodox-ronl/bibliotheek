@@ -97,7 +97,7 @@ optioneel `index.md.translit-latn.pdf` / `index.md.translit-cyrl.pdf`
 en bij gemengd blad ook `index.md.translit-beide.pdf`
 (uit translit-SVG’s; check eist die nog niet).
 Op de site volgt het **download-icoon** de translit-knoppen (geen knop →
-`index.md.pdf`; Nls/Ksl → bijbehorende translit-PDF; beide knoppen →
+`index.md.pdf`; Ксл→Latn of Nls→Кирл → bijbehorende translit-PDF; beide knoppen →
 `translit-beide.pdf` als die er is). Het scherm toont
 de sibling-SVG’s (niet OSMG).
 Importcontrole eist **geen** `.mscz.mvsa` bij elke partituur —

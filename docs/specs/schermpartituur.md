@@ -138,7 +138,7 @@ Latijns schrift, `cyrl` = Cyrillisch schrift). Bouwen: `products --kinds vsa` /
 `mvsa` + `pdf.cmd`. (``.mscz`` als notatiebron krijgt via
 bibliotheek-products **geen** translit-SVG-siblings.)
 
-**Productmatrix per bron** (``.vsa`` / ``.mvsa``). Of een bron Nls, Ksl of
+**Productmatrix per bron** (``.vsa`` / ``.mvsa``). Of een bron Nederlands, Kerkslavisch of
 hybride is, volgt alleen uit de **gezongen tekst**: stemregels, frontmatter,
 commentaar en passages in een andere taal (`@taal ro`) tellen niet mee
 (VSA-tooling `translit_modi_for_source`). Siblings die niet (meer) bij de bron
@@ -148,7 +148,7 @@ horen, wist de translit-synchronisatie.
 | ------------------------------- | ------------------------------------------------------------------ | ------------------------------------ |
 | Puur Nederlands                 | kale + `.translit-cyrl.svg`                                         | `.translit-latn.svg`, `.translit.svg` |
 | Puur Kerkslavisch               | kale + `.translit-latn.svg`                                         | `.translit-cyrl.svg`, `.translit.svg` |
-| Hybride (NL én Ksl in één stuk) | kale + `.translit-latn.svg` + `.translit-cyrl.svg` + `.translit.svg` | —                                    |
+| Hybride (beide talen)           | kale + `.translit-latn.svg` + `.translit-cyrl.svg` + `.translit.svg` | —                                    |
 
 **Knop → SVG:**
 

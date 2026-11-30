@@ -293,7 +293,7 @@ Andere talen krijgen een suffix achter de leaf-naam (`-ksl`, later
 | -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
 | Nederlands (alleen of naast een andere taal) | Geen taalsuffix: leaf `hemelum`                                                                                         |
 | Zelfde herkomst in **beide** talen           | Twee leaves: `hemelum` en `hemelum-ksl` (in het overzicht *Per herkomst* onder dezelfde herkomst-tak, Nederlands eerst) |
-| Alleen kerkslavisch (Cyrillisch)             | Suffix `-ksl` op de uitvoeringsvorm-id                                                                                  |
+| Alleen Kerkslavisch                          | Suffix `-ksl` op de uitvoeringsvorm-id                                                                                  |
 | Mengvorm NL + kerkslavisch in één partituur  | Suffix `-nl-ksl` (zeldzaam)                                                                                             |
 
 **Voorkeursconventie** voor nieuw werk: Nederlands zonder suffix; andere
@@ -309,20 +309,20 @@ migratie; voor **nieuwe** ids volg je de suffix-regel hierboven.
 uitvoeringsvorm-id. Op de site staan in de navigatie twee icoonknoppen:
 **Ксл→Latn** (Kerkslavisch in Latijns schrift) en **Nls→Кирл**
 (Nederlands in Cyrillisch schrift). De bestandsnamen noemen het schrift
-van de meeleesregel: `latn` (Latijns) en `cyrl` (Cyrillisch). De knoppen werken onafhankelijk; beide
+van de transliteratie: `latn` (Latijns) en `cyrl` (Cyrillisch). De knoppen werken onafhankelijk; beide
 indrukken = beide richtingen. Geen knop = uit. Bij actieve knop(pen)
-toont het scherm sibling-SVG’s met die meeleesregel (vorm A); het
+toont het scherm sibling-SVG’s met die transliteratie (vorm A); het
 download-icoon volgt die stand. Handig op een koormap met Nederlands én Kerkslavisch
 naast elkaar. Bestandsnamen naast de bron:
 
 | Stand          | Scherm-SVG (afhankelijk van bron) | Pagina-PDF |
 | -------------- | ----------------------------------- | ---------- |
 | uit            | kale `{stam}.….svg` | `index.md.pdf` |
-| alleen Ксл→Latn | puur Ksl of hybride: `.translit-latn.svg`; puur Nls: kale | `index.md.translit-latn.pdf` (als die er is) |
-| alleen Nls→Кирл | puur Nls of hybride: `.translit-cyrl.svg`; puur Ksl: kale | `index.md.translit-cyrl.pdf` (als die er is) |
+| alleen Ксл→Latn | puur Kerkslavisch of hybride: `.translit-latn.svg`; puur Nederlands: kale | `index.md.translit-latn.pdf` (als die er is) |
+| alleen Nls→Кирл | puur Nederlands of hybride: `.translit-cyrl.svg`; puur Kerkslavisch: kale | `index.md.translit-cyrl.pdf` (als die er is) |
 | beide knoppen  | hybride: `.translit.svg` (beide richtingen); puur: de ene zinvolle sibling | `index.md.translit-beide.pdf` op gemengd/hybride blad |
 
-Puur Nls bouwt **geen** `.translit-latn.svg`; puur Ksl **geen**
+Puur Nederlands bouwt **geen** `.translit-latn.svg`; puur Kerkslavisch **geen**
 `.translit-cyrl.svg`; alleen hybride bouwt `.translit.svg`. Normatief:
 `docs/specs/schermpartituur.md` in deze repository.
 
@@ -332,7 +332,7 @@ products, dan pdf; zie [pdf](/handleiding/scripts/pdf/) en
 [Publicatiecontrole](/handleiding/start/publicatiecontrole/)).
 `check --strict` eist de translit-bestanden nog niet. Ontbreekt de
 translit-SVG voor de gekozen modus bij een uitvoeringsvorm (bijv.
-Nederlandse litanie bij Nls), dan toont het scherm de gewone SVG van
+Nederlandse litanie bij Nederlands), dan toont het scherm de gewone SVG van
 die uitvoeringsvorm.
 
 ### Id, bieb-statement en pad kopiëren
