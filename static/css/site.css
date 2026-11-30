@@ -1157,12 +1157,13 @@ body.site-zoek-open {
 }
 
 .site-footer .site-jumps {
-  margin: 0;
+  width: auto;
+  margin: 0 0 0 auto;
 }
 
 .site-footer .site-meta {
   margin: 0;
-  text-align: right;
+  text-align: left;
 }
 
 .site-meta {
@@ -3507,4 +3508,86 @@ body.score-audio-bar-open {
 .catalogus-zoek-leeg {
   margin: 0.75rem 0;
   color: #555;
+}
+
+/* Tabbladen op de homepagina (shortcodes tabs/tab, js/tabs.js). */
+.paginatabs {
+  margin-top: 1.5rem;
+}
+
+.paginatabs-lijst {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  border-bottom: 2px solid #2f5d8a;
+}
+
+.paginatabs-lijst button {
+  font: inherit;
+  font-weight: 600;
+  color: #003366;
+  background: #eef5fb;
+  border: 1px solid #b7cadc;
+  border-bottom: 0;
+  border-radius: 6px 6px 0 0;
+  padding: 0.4rem 0.9rem;
+  cursor: pointer;
+}
+
+.paginatabs-lijst button:hover {
+  background: #dfeaf5;
+}
+
+.paginatabs-lijst button[aria-selected="true"] {
+  color: #fff;
+  background: #2f5d8a;
+  border-color: #2f5d8a;
+}
+
+.paginatabs--actief .paginatab-titel {
+  display: none;
+}
+
+.paginatab table {
+  width: 100%;
+}
+
+.paginatab th,
+.paginatab td {
+  vertical-align: top;
+}
+
+.paginatab kbd {
+  display: inline-block;
+  font: inherit;
+  font-size: 0.85em;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  padding: 0 0.4em;
+  border: 1px solid #b7cadc;
+  border-radius: 4px;
+  background: #eef5fb;
+  color: #003366;
+}
+
+@media (max-width: 520px) {
+  .paginatabs-lijst button {
+    font-size: 0.85rem;
+    padding: 0.3rem 0.6rem;
+  }
+}
+
+@media print {
+  .paginatabs-lijst {
+    display: none;
+  }
+
+  .paginatab[hidden] {
+    display: block !important;
+  }
+
+  .paginatabs--actief .paginatab-titel {
+    display: block;
+  }
 }

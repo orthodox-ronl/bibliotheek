@@ -1,0 +1,11 @@
+{{- /* Eén tabblad binnen «tabs». id = anker in het adres (…/#zangers),
+     titel = tekst op de tab. De inhoud is gewone Markdown. */ -}}
+{{- $id := .Get "id" -}}
+{{- $titel := .Get "titel" -}}
+{{- if or (not $id) (not $titel) -}}
+  {{- errorf "%s: shortcode tab vraagt id= en titel=" (partial "diag-location.html" (dict "page" .Page "position" .Position)) -}}
+{{- end -}}
+<section class="paginatab" id="{{ $id }}" data-tab-titel="{{ $titel }}">
+<h2 class="paginatab-titel">{{ $titel }}</h2>
+{{ .Inner | .Page.RenderString (dict "display" "block") }}
+</section>
