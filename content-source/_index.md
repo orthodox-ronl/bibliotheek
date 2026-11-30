@@ -101,9 +101,9 @@ donkerblauwe knopjes:
     **Alleen voor dit stuk** (de knop wordt oranje en er staat «eigen»
     op). Kies weer **Algemeen** om het stuk de algemene keuzes te laten
     volgen.
-  - Alles daaronder geldt voor wat je bovenaan koos: **Toonhoogte** (in
-    halve tonen), **TB octaaf hoger** (tenor en bas een octaaf hoger;
-    staat standaard aan), **Volume**, **Toonlengte** (hoe lang elke toon
+  - Alles daaronder geldt voor wat je bovenaan koos: **TB octaaf hoger**
+    (tenor en bas een octaaf hoger; staat standaard aan), **Toonhoogte**
+    (in halve tonen), **Volume**, **Toonlengte** (hoe lang elke toon
     klinkt) en **Klank** (**Orgel**, **Fluit**, **Stemfluit**, **Piano**,
     **Elektrische piano**, **Klavecimbel** of **Vibrafoon**). Met **−** en
     **+** ga je een stap omlaag of omhoog. Is **Zeer hard** niet genoeg,

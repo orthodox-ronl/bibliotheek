@@ -346,18 +346,6 @@
     regime.appendChild(keuzeknop("Alleen voor dit stuk", "eigen", eigen));
     paneel.appendChild(regime);
 
-    paneel.appendChild(
-      stapper(
-        "Toonhoogte",
-        "verschuiving",
-        Kern.verschuivingTekst(n),
-        n <= -Kern.MAX_HALVE_TONEN,
-        n >= Kern.MAX_HALVE_TONEN,
-        "Halve toon lager",
-        "Halve toon hoger"
-      )
-    );
-
     var tonen = element("p", "inzet-tonen", " ");
     paneel.appendChild(tonen);
     var dit = paneel;
@@ -381,6 +369,17 @@
       paneel.appendChild(label);
     }
 
+    paneel.appendChild(
+      stapper(
+        "Toonhoogte",
+        "verschuiving",
+        Kern.verschuivingTekst(n),
+        n <= -Kern.MAX_HALVE_TONEN,
+        n >= Kern.MAX_HALVE_TONEN,
+        "Halve toon lager",
+        "Halve toon hoger"
+      )
+    );
     paneel.appendChild(
       stapper(
         "Volume",
