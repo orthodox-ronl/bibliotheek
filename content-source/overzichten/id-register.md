@@ -178,12 +178,12 @@ of Speciaal.
 | `tweede-antifoon/zondag/` | `tweede-antifoon/zondag/hemelum` | `tweede-antifoon-zondag-hemelum` | mscz, mxl, pdf | |
 | `derde-antifoon/weekdagen/` | `derde-antifoon/weekdagen/hemelum` | `derde-antifoon-weekdagen-hemelum` | vsa, vsa.mxl | |
 | `derde-antifoon/zondag/` | `derde-antifoon/zondag/hemelum` | `derde-antifoon-zondag-hemelum` | mscz, mxl, pdf | Variant-id = koormap-mapnaam |
-| `eniggeboren-zoon/` | `eniggeboren-zoon/default/hemelum` | `eniggeboren-zoon-default-hemelum` | mscz, mxl, pdf | `default` = enige variant |
+| `eniggeboren-zoon/` | `eniggeboren-zoon/hemelum` | `eniggeboren-zoon-default-hemelum` | mscz, mxl, pdf | `default` = enige variant |
 | `kleine-intocht/zondag/` | `kleine-intocht/zondag/hemelum` | `kleine-intocht-zondag-hemelum` | mscz, mxl, pdf, mvsa | |
 | `kleine-intocht/weekdagen/` | `kleine-intocht/weekdagen/hemelum` | `kleine-intocht-weekdagen-hemelum` | mscz, mxl, pdf | |
 | `kleine-intocht/moeder-gods/` | `kleine-intocht/moeder-gods/hemelum` | `kleine-intocht-moeder-gods-hemelum` | mscz, mxl, pdf | |
-| `wij-hebben-het-ware-licht/` | `wij-hebben-het-ware-licht/default/hemelum` | `wij-hebben-het-ware-licht-default-hemelum` | mscz, mxl, pdf | |
-| `de-naam-des-heren-zij-gezegend/` | `de-naam-des-heren-zij-gezegend/default/groningen` | `de-naam-des-heren-zij-gezegend-default-groningen` | mscz, mxl, pdf | |
+| `wij-hebben-het-ware-licht/` | `wij-hebben-het-ware-licht/hemelum` | `wij-hebben-het-ware-licht-default-hemelum` | mscz, mxl, pdf | |
+| `de-naam-des-heren-zij-gezegend/` | `de-naam-des-heren-zij-gezegend/groningen` | `de-naam-des-heren-zij-gezegend-default-groningen` | mscz, mxl, pdf | |
 
 ### PRINT — koormap-vel (geen basispartituur-pijplijn)
 
@@ -200,19 +200,19 @@ of Speciaal.
 | `vredeslitanie/` | `ektinia/vrede/hemelum` | `.mvsa` (reviewable) |
 | `eerste-kleine-litanie/` | `ektinia/eerste-kleine/hemelum` | `.mvsa` (reviewable) |
 | `tweede-kleine-litanie/` | `ektinia/tweede-kleine/hemelum` | `.mvsa` (reviewable) |
-| `evangelielezing/` | `evangelielezing/default/hemelum` | |
+| `evangelielezing/` | `evangelielezing/hemelum` | |
 | `dringende-litanie/` | `ektinia/dringend/hemelum` + `…/hemelum-ksl` | `.mvsa` (reviewable) |
 | `ontslapenen-litanie/` | `ektinia/ontslapenen/hemelum` + `…/hemelum-ksl` | `.mvsa` (reviewable) |
 | `catechumenen-litanie/` | `ektinia/catechumenen/hemelum` + `…/hemelum-ksl` | `.mvsa` (reviewable) |
 | `gelovigen-litanie/` | `ektinia/gelovigen-1/hemelum` + `…/hemelum-ksl` | `.mvsa` (reviewable) |
 | `vragende-litanie-16/` | `ektinia/vragend-16/hemelum` + `…/hemelum-ksl` | `.mvsa` (reviewable) |
-| `vredeswens/` | `vredeswens/default/hemelum` | |
-| `en-allen/` | `en-allen/default/hemelum` | |
+| `vredeswens/` | `vredeswens/hemelum` | |
+| `en-allen/` | `en-allen/hemelum` | |
 | `vragende-litanie-22/` | `ektinia/vragend-22/hemelum` + `…/hemelum-ksl` | `.mvsa` (reviewable) |
-| `onze-vader/` | `onze-vader/default/hemelum` | |
-| `een-is-heilig/` | `een-is-heilig/default/hemelum` | |
-| `gezegend-hij-die-komt/` | `gezegend-hij-die-komt/default/hemelum` | |
-| `dialoog-met-diaken/` | `dialoog-met-diaken/default/hemelum` | tekstblad.md, tekstblad.pdf |
+| `onze-vader/` | `onze-vader/hemelum` | |
+| `een-is-heilig/` | `een-is-heilig/hemelum` | |
+| `gezegend-hij-die-komt/` | `gezegend-hij-die-komt/hemelum` | |
+| `dialoog-met-diaken/` | `dialoog-met-diaken/hemelum` | tekstblad.md, tekstblad.pdf |
 
 ### Oude catalogus-paden → huidige ids
 

@@ -31,6 +31,7 @@ from sync_lyrics_products import (
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from catalogus import (  # noqa: E402
     INTERN_ID,
+    uiterlijk_id,
     derived_leaf_link_title,
     derived_leaf_title,
     section_title,
@@ -240,7 +241,7 @@ def preferred_audio_url(leaf_dir: Path, ident: str) -> str:
     if not mp3s:
         return ""
     best = sorted(mp3s, key=lambda p: (_audio_rank(p.name), p.name.lower()))[0]
-    return f"/catalogus/{ident}/{best.name}"
+    return f"/catalogus/{uiterlijk_id(ident)}/{best.name}"
 
 
 def _plain_for_source(source: Path) -> str:
@@ -336,12 +337,12 @@ def _entry_for_leaf(leaf: Path, synonyms: dict[str, str]) -> dict | None:
     )
     soort, toon, taal = soort_toon_taal(ident, _canonical_source_fm(leaf_dir))
     return {
-        "id": ident,
-        "variant": f"{zangstuk}/{variant}",
+        "id": uiterlijk_id(ident),
+        "variant": zangstuk if variant == INTERN_ID else f"{zangstuk}/{variant}",
         "soort": soort,
         "toon": toon,
         "taal": taal,
-        "url": f"/catalogus/{ident}/",
+        "url": f"/catalogus/{uiterlijk_id(ident)}/",
         "title": title,
         "linkTitle": link,
         "zangstukTitle": zs_title,

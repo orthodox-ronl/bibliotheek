@@ -19,6 +19,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bieb_fs  # noqa: E402
 from catalogus import (  # noqa: E402
+    leaf_url_regel,
     CATALOGUS_ROOT,
     REPO_ROOT,
     derived_leaf_link_title,
@@ -222,7 +223,8 @@ def leaf_index_text(
     link = link_title or default_link_title(ident)
     # Geen Markdown-``#``: catalogus toont al template-H1 (catalogus-titels).
     return (
-        f"---\ntitle: \"{title}\"\nlinkTitle: \"{link}\"\n"
+        f"---\n{leaf_url_regel(ident)}"
+        f"title: \"{title}\"\nlinkTitle: \"{link}\"\n"
         f"publicatiestatus: {status}\n"
         f"{handmatig}"
         "automatische_inhoud: false\n---\n\n"

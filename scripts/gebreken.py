@@ -15,7 +15,13 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-from catalogus import CATALOGUS_ROOT, REPO_ROOT, id_from_path, leaf_folders
+from catalogus import (
+    CATALOGUS_ROOT,
+    REPO_ROOT,
+    id_from_path,
+    inwendig_id,
+    leaf_folders,
+)
 
 # ASCII-koppelteken: Helvetica in PDF kan geen em-dash (—) betrouwbaar.
 STEMPEL_TEKST = "Gebreken - niet als definitief gebruiken"
@@ -143,7 +149,7 @@ def bieb_ids_in_markdown(text: str) -> list[str]:
     for match in _BIEB_ID_RE.finditer(text):
         raw = match.group(1).strip()
         # sectie-suffix @… negeren voor leaf-lookup
-        leaf = raw.split("@", 1)[0].strip().strip("/")
+        leaf = inwendig_id(raw.split("@", 1)[0].strip().strip("/"))
         if not leaf or leaf in seen:
             continue
         seen.add(leaf)

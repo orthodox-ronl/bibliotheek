@@ -1,4 +1,5 @@
 ---
+url: /catalogus/geloofsbelijdenis/groningen/
 publicatiestatus: reviewable
 automatische_inhoud: false
 ---
