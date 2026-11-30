@@ -441,6 +441,8 @@
     vak.appendChild(paneel);
     kies.setAttribute("aria-expanded", "true");
     tekenPaneel();
+    /* Anders vallen Klank en Volume op een laag scherm buiten beeld. */
+    paneel.scrollIntoView({ block: "nearest", behavior: "smooth" });
   }
 
   function doe(actie) {
