@@ -11,9 +11,9 @@ hangt ook van die sibling-SVG’s af. Compose snijdt op systeembrenzen
 (MuseScore ``StaffLines``, anders VSA ``vsa-line``) zodat rest-ruimte na
 titel/proza op A4 wél gevuld wordt.
 
-Naast de basis-PDF: optioneel ``index.md.translit-nls.pdf`` /
-``index.md.translit-ksl.pdf`` (§5a) uit translit-SVG-siblings
-(``.translit-nls.svg`` / ``.translit-ksl.svg``); bij gemengd blad
+Naast de basis-PDF: optioneel ``index.md.translit-latn.pdf`` /
+``index.md.translit-cyrl.pdf`` (§5a) uit translit-SVG-siblings
+(``.translit-latn.svg`` / ``.translit-cyrl.svg``); bij gemengd blad
 ook ``index.md.translit-beide.pdf`` (per bron de passende richting).
 
 Catalogus-leaves zonder Markdown-titel: afgeleide leaf-titel injecteren
@@ -1469,7 +1469,7 @@ def _apply_gebreken_watermark_if_needed(md_path: Path, pdf_path: Path) -> None:
 
 
 def _pagina_translit_pdf_out_path(md_path: Path, modus: str) -> Path:
-    """``index.md`` + ``nls`` → ``index.md.translit-nls.pdf``."""
+    """``index.md`` + ``latn`` → ``index.md.translit-latn.pdf``."""
     from translit_svg_products import pagina_translit_pdf_path
 
     return pagina_translit_pdf_path(md_path, modus)
@@ -2187,9 +2187,9 @@ def resolve_svgs_for_pdf(
 ) -> list[Path]:
     """Kies SVG voor compose: verse product → legacy bladreeks → lokaal exporteren.
 
-    Met ``translit_modus`` (``nls``/``ksl``/``beide``): translit-sibling als
+    Met ``translit_modus`` (``latn``/``cyrl``/``beide``): translit-sibling als
     die modus bij de bron hoort (``beide`` = per bron: hybride →
-    ``.translit.svg`` / both; puur Ksl → nls; puur Nls → ksl); anders de
+    ``.translit.svg`` / both; puur Kerkslavisch → latn; puur Nederlands → cyrl); anders de
     kale bron-SVG. Ontbrekende of verouderde translit-SVG wordt lokaal
     geëxporteerd (``vsa``/``mvsa svg --translit`` / ``--translit-modus``).
 
@@ -3096,9 +3096,9 @@ def _build_translit_pagina_pdfs(
 ) -> list[Path]:
     """Schrijf ``index.md.translit-*.pdf`` waar §5a dat vraagt.
 
-    Bij gemengd/hybride blad (Nls én Ksl nodig): ook
+    Bij gemengd/hybride blad (latn én cyrl nodig): ook
     ``index.md.translit-beide.pdf``, per bron de passende SVG (hybride:
-    ``.translit.svg``; puur: enkelvoudige nls- of ksl-sibling) — zoals
+    ``.translit.svg``; puur: enkelvoudige latn- of cyrl-sibling) — zoals
     beide knoppen op het scherm.
     """
     from translit_svg_products import (
@@ -3222,8 +3222,8 @@ def main(argv: list[str] | None = None) -> int:
 
     ap = argparse.ArgumentParser(
         description=(
-            "Bouw index.md.pdf (+ optioneel index.md.translit-nls.pdf / "
-            "index.md.translit-ksl.pdf) uit kale blad-SVG's + Markdown-koppen "
+            "Bouw index.md.pdf (+ optioneel index.md.translit-latn.pdf / "
+            "index.md.translit-cyrl.pdf) uit kale blad-SVG's + Markdown-koppen "
             "(pdf-bijelkaar → --compact). Pad = één .md of een map "
             "(recursief index.md)."
         ),

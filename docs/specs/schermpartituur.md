@@ -45,7 +45,7 @@ Bladvorm op scherm: §4.4 hieronder.
 | Kanaal                | Bedoeling                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Scherm**            | Doorlopende partituur om mee te lezen/oefenen in de browser. Geen A4-bladkaders als primaire look. Translit-icoonknoppen wisselen sibling-SVG’s (vorm A); niet via OSMG.                                                                                                                                                                                                                                                                                             |
-| **Download (pagina)** | Nav **download-icoon** (pijl omlaag): `index.md.pdf` (translit uit), of `index.md.translit-nls.pdf` / `index.md.translit-ksl.pdf` (één knop), of `index.md.translit-beide.pdf` (beide knoppen; hybride UV → uit `.translit.svg`, anders per UV de enkelvoudige sibling). Geen score-knoppen naar product-`.vsa.pdf` / `.mvsa.pdf`. Hosting: lokaal in de build als aanwezig, anders R2 `development/` (override) of `production/` — [pdf-r2.md](../plans/pdf-r2.md). Welke translit-PDF’s het icoon kent, volgt uit de translit-SVG’s van de stukken op de pagina, niet uit lokale PDF-bestanden. |
+| **Download (pagina)** | Nav **download-icoon** (pijl omlaag): `index.md.pdf` (translit uit), of `index.md.translit-latn.pdf` / `index.md.translit-cyrl.pdf` (één knop), of `index.md.translit-beide.pdf` (beide knoppen; hybride UV → uit `.translit.svg`, anders per UV de enkelvoudige sibling). Geen score-knoppen naar product-`.vsa.pdf` / `.mvsa.pdf`. Hosting: lokaal in de build als aanwezig, anders R2 `development/` (override) of `production/` — [pdf-r2.md](../plans/pdf-r2.md). Welke translit-PDF’s het icoon kent, volgt uit de translit-SVG’s van de stukken op de pagina, niet uit lokale PDF-bestanden. |
 
 **Gebreken-markering (bibliotheek-laag):** als de *effectieve* markering
 aan staat (`gebreken: true` op leaf, variant-`_index` of
@@ -133,8 +133,8 @@ dan een korte melding — niet stiekem de andere keten.
 
 **Translit** (nav: icoonknoppen **Ксл→Latn** en **Nls→Кирл**,
 onafhankelijk; default beide uit):
-sitebreed in `localStorage` (waarden en bestandsnamen nog `nls` =
-Latijns schrift, `ksl` = Cyrillisch schrift). Bouwen: `products --kinds vsa` /
+sitebreed in `localStorage` (waarden en bestandsnamen: `latn` =
+Latijns schrift, `cyrl` = Cyrillisch schrift). Bouwen: `products --kinds vsa` /
 `mvsa` + `pdf.cmd`. (``.mscz`` als notatiebron krijgt via
 bibliotheek-products **geen** translit-SVG-siblings.)
 
@@ -146,18 +146,18 @@ horen, wist de translit-synchronisatie.
 
 | Bron                            | Wel                                                                | Niet                                 |
 | ------------------------------- | ------------------------------------------------------------------ | ------------------------------------ |
-| Puur Nederlands                 | kale + `.translit-ksl.svg`                                         | `.translit-nls.svg`, `.translit.svg` |
-| Puur Kerkslavisch               | kale + `.translit-nls.svg`                                         | `.translit-ksl.svg`, `.translit.svg` |
-| Hybride (NL én Ksl in één stuk) | kale + `.translit-nls.svg` + `.translit-ksl.svg` + `.translit.svg` | —                                    |
+| Puur Nederlands                 | kale + `.translit-cyrl.svg`                                         | `.translit-latn.svg`, `.translit.svg` |
+| Puur Kerkslavisch               | kale + `.translit-latn.svg`                                         | `.translit-cyrl.svg`, `.translit.svg` |
+| Hybride (NL én Ksl in één stuk) | kale + `.translit-latn.svg` + `.translit-cyrl.svg` + `.translit.svg` | —                                    |
 
 **Knop → SVG:**
 
 | Knopstand      | Puur Nederlands     | Puur Kerkslavisch   | Hybride             |
 | -------------- | ------------------- | ------------------- | ------------------- |
 | uit            | kale                | kale                | kale                |
-| alleen Ксл→Latn | kale                | `.translit-nls.svg` | `.translit-nls.svg` |
-| alleen Nls→Кирл | `.translit-ksl.svg` | kale                | `.translit-ksl.svg` |
-| beide knoppen  | `.translit-ksl.svg` | `.translit-nls.svg` | `.translit.svg`     |
+| alleen Ксл→Latn | kale                | `.translit-latn.svg` | `.translit-latn.svg` |
+| alleen Nls→Кирл | `.translit-cyrl.svg` | kale                | `.translit-cyrl.svg` |
+| beide knoppen  | `.translit-cyrl.svg` | `.translit-latn.svg` | `.translit.svg`     |
 
 **Fallback:** ontbreekt de sibling voor de actieve stand, toon de kale
 SVG van die uitvoeringsvorm — niet «missing». Op een koormap met aparte

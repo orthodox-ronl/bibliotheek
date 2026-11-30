@@ -24,13 +24,13 @@ def test_object_key_and_rel(tmp_path: Path, monkeypatch) -> None:
 def test_manifest_rels_from_keys() -> None:
     keys = [
         "development/catalogus/a/index.md.pdf",
-        "development/catalogus/b/index.md.translit-ksl.pdf",
+        "development/catalogus/b/index.md.translit-cyrl.pdf",
         "development/readme.txt",
         "production/catalogus/a/index.md.pdf",
     ]
     assert r2.manifest_rels_from_keys(keys) == [
         "catalogus/a/index.md.pdf",
-        "catalogus/b/index.md.translit-ksl.pdf",
+        "catalogus/b/index.md.translit-cyrl.pdf",
     ]
 
 

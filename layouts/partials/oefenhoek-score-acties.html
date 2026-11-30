@@ -8,7 +8,7 @@
   schermproducten er zijn. {}-menu: op catalogus brontekst + SVG/OSMG.
   Schermstand SVG|OSMG (localStorage) geldt sitebreed.
   Download blad: nav download-icoon (index.md.pdf / translit-PDF).
-  Transliteratie: icoonknoppen Ксл→Latn (Nls) / Nls→Кирл (Ksl) in de nav.
+  Transliteratie: icoonknoppen Ксл→Latn / Nls→Кирл in de nav.
 */ -}}
 {{- $score := .score -}}
 {{- $viewer := or .viewer $score -}}
@@ -56,7 +56,7 @@
 {{- end -}}
 {{- /* Coria-MXL’s: gewone + optioneel sibling …translit.mxl.
      Oefenen toont géén keuze tussen die twee — JS wisselt de URL mee
-     met de translit-knoppen (uit → gewoon; Nls/Ksl/beide → translit). */ -}}
+     met de translit-knoppen (uit → gewoon; latn/cyrl/beide → translit). */ -}}
 {{- $coriaItems := slice -}}
 {{- $scoreDir := "" -}}
 {{- with $score.File -}}

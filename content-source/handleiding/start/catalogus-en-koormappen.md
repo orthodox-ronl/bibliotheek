@@ -308,9 +308,8 @@ migratie; voor **nieuwe** ids volg je de suffix-regel hierboven.
 **Transliteratie (hulpregel)** is géén extra leaf en geen aparte
 uitvoeringsvorm-id. Op de site staan in de navigatie twee icoonknoppen:
 **Ксл→Latn** (Kerkslavisch in Latijns schrift) en **Nls→Кирл**
-(Nederlands in Cyrillisch schrift). De bestandsnamen gebruiken nog de
-oude aanduidingen `nls` (= Latijns schrift) en `ksl` (= Cyrillisch
-schrift). De knoppen werken onafhankelijk; beide
+(Nederlands in Cyrillisch schrift). De bestandsnamen noemen het schrift
+van de meeleesregel: `latn` (Latijns) en `cyrl` (Cyrillisch). De knoppen werken onafhankelijk; beide
 indrukken = beide richtingen. Geen knop = uit. Bij actieve knop(pen)
 toont het scherm sibling-SVG’s met die meeleesregel (vorm A); het
 download-icoon volgt die stand. Handig op een koormap met Nederlands én Kerkslavisch
@@ -319,12 +318,12 @@ naast elkaar. Bestandsnamen naast de bron:
 | Stand          | Scherm-SVG (afhankelijk van bron) | Pagina-PDF |
 | -------------- | ----------------------------------- | ---------- |
 | uit            | kale `{stam}.….svg` | `index.md.pdf` |
-| alleen Ксл→Latn | puur Ksl of hybride: `.translit-nls.svg`; puur Nls: kale | `index.md.translit-nls.pdf` (als die er is) |
-| alleen Nls→Кирл | puur Nls of hybride: `.translit-ksl.svg`; puur Ksl: kale | `index.md.translit-ksl.pdf` (als die er is) |
+| alleen Ксл→Latn | puur Ksl of hybride: `.translit-latn.svg`; puur Nls: kale | `index.md.translit-latn.pdf` (als die er is) |
+| alleen Nls→Кирл | puur Nls of hybride: `.translit-cyrl.svg`; puur Ksl: kale | `index.md.translit-cyrl.pdf` (als die er is) |
 | beide knoppen  | hybride: `.translit.svg` (beide richtingen); puur: de ene zinvolle sibling | `index.md.translit-beide.pdf` op gemengd/hybride blad |
 
-Puur Nls bouwt **geen** `.translit-nls.svg`; puur Ksl **geen**
-`.translit-ksl.svg`; alleen hybride bouwt `.translit.svg`. Normatief:
+Puur Nls bouwt **geen** `.translit-latn.svg`; puur Ksl **geen**
+`.translit-cyrl.svg`; alleen hybride bouwt `.translit.svg`. Normatief:
 `docs/specs/schermpartituur.md` in deze repository.
 
 Die siblings maak je lokaal met `scripts\products.cmd --kinds vsa` of

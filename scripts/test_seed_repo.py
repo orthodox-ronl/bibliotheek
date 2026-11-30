@@ -51,7 +51,7 @@ def test_should_copy_excludes_generated_products() -> None:
         Path("content-source/catalogus/x/y/z/foo.mvsa.mscz.mp3"),
         Path("content-source/catalogus/x/y/z/foo.products-meta.json"),
         Path("content-source/koormappen/a/b/index.md.pdf"),
-        Path("content-source/koormappen/a/b/index.md.translit-nls.pdf"),
+        Path("content-source/koormappen/a/b/index.md.translit-latn.pdf"),
         Path("content-source/catalogus/x/y/z/index.md.pdf"),
         Path("content-source/input/_inbox/dump.mscz"),
         Path("generated/site/index.html"),

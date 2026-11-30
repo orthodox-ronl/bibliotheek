@@ -16,22 +16,22 @@ class SectieTranslitTests(unittest.TestCase):
     def test_names(self) -> None:
         src = Path("lied.mvsa")
         self.assertEqual(
-            tsp.product_translit_svg(src, "nls", "een").name,
-            "lied.mvsa@een.translit-nls.svg",
+            tsp.product_translit_svg(src, "latn", "een").name,
+            "lied.mvsa@een.translit-latn.svg",
         )
         self.assertEqual(
             tsp.product_translit_svg(src, "beide", "een").name,
             "lied.mvsa@een.translit.svg",
         )
         self.assertEqual(
-            tsp.product_translit_svg(src, "ksl").name, "lied.mvsa.translit-ksl.svg"
+            tsp.product_translit_svg(src, "cyrl").name, "lied.mvsa.translit-cyrl.svg"
         )
 
     def test_export_passes_section(self) -> None:
         with mock.patch.object(tsp, "check_call") as call, mock.patch.object(
             Path, "is_file", return_value=True
         ):
-            tsp.export_one_translit_svg(Path("lied.mvsa"), "ksl", "een")
+            tsp.export_one_translit_svg(Path("lied.mvsa"), "cyrl", "een")
         cmd = call.call_args.args[0]
         self.assertEqual(cmd[cmd.index("--section") + 1], "een")
 

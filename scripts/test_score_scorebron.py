@@ -44,15 +44,15 @@ class ScorebronFromSrcTests(unittest.TestCase):
     def test_vsa_vs_partituur(self) -> None:
         cases = [
             ("/x/lied.vsa.svg", "vsa"),
-            ("/x/lied.vsa.translit-ksl.svg", "vsa"),
+            ("/x/lied.vsa.translit-cyrl.svg", "vsa"),
             ("/vsa/bladermap/a/b.svg", "vsa"),
             ("/x/lied.vsa.mvsa.svg", "partituur"),
-            ("/x/lied.vsa.mvsa.translit-ksl.svg", "partituur"),
+            ("/x/lied.vsa.mvsa.translit-cyrl.svg", "partituur"),
             ("/x/lied.mvsa.svg", "partituur"),
             ("/x/lied.mvsa.from-ir.musicxml", "partituur"),
             ("/x/lied.mscz.svg", "partituur"),
             ("/x/lied.mvsa.vsa.svg", "vsa"),
-            ("/x/lied.mvsa.vsa.translit-ksl.svg", "vsa"),
+            ("/x/lied.mvsa.vsa.translit-cyrl.svg", "vsa"),
         ]
         for src, want in cases:
             with self.subTest(src=src):

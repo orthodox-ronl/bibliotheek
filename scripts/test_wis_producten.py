@@ -23,9 +23,9 @@ def test_generated_names() -> None:
         "lied.vsa.products-meta.json",
         "lied.vsa.lyrics.txt",
         "lied.mscz.svg",
-        "lied.vsa.translit-ksl.svg",
+        "lied.vsa.translit-cyrl.svg",
         "index.md.pdf",
-        "index.md.translit-ksl.pdf",
+        "index.md.translit-cyrl.pdf",
     ):
         assert wp.is_generated_name(name), name
 

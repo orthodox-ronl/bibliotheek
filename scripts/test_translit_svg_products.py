@@ -14,12 +14,12 @@ class NamingTests(unittest.TestCase):
     def test_product_names(self) -> None:
         vsa = Path("a/lied.vsa")
         self.assertEqual(
-            tsp.product_translit_svg(vsa, "nls").name,
-            "lied.vsa.translit-nls.svg",
+            tsp.product_translit_svg(vsa, "latn").name,
+            "lied.vsa.translit-latn.svg",
         )
         self.assertEqual(
-            tsp.product_translit_svg(vsa, "ksl").name,
-            "lied.vsa.translit-ksl.svg",
+            tsp.product_translit_svg(vsa, "cyrl").name,
+            "lied.vsa.translit-cyrl.svg",
         )
         self.assertEqual(
             tsp.product_translit_svg(vsa, "both").name,
@@ -31,13 +31,13 @@ class NamingTests(unittest.TestCase):
         )
         mvsa = Path("b/score.mvsa")
         self.assertEqual(
-            tsp.product_translit_svg(mvsa, "nls").name,
-            "score.mvsa.translit-nls.svg",
+            tsp.product_translit_svg(mvsa, "latn").name,
+            "score.mvsa.translit-latn.svg",
         )
 
     def test_meta_keys(self) -> None:
-        self.assertEqual(tsp.meta_key_for_modus("nls"), "svg-translit-nls")
-        self.assertEqual(tsp.meta_key_for_modus("ksl"), "svg-translit-ksl")
+        self.assertEqual(tsp.meta_key_for_modus("latn"), "svg-translit-latn")
+        self.assertEqual(tsp.meta_key_for_modus("cyrl"), "svg-translit-cyrl")
         self.assertEqual(tsp.meta_key_for_modus("both"), "svg-translit-beide")
 
 
@@ -52,17 +52,17 @@ class SourceTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             source = Path(tmp) / "lied.mvsa"
             source.write_text(self.MVSA, encoding="utf-8")
-            self.assertEqual(tsp.translit_modi_for_source(source), ("nls",))
+            self.assertEqual(tsp.translit_modi_for_source(source), ("latn",))
 
     def test_obsolete_siblings_are_removed(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             source = Path(tmp) / "lied.mvsa"
             source.write_text(self.MVSA, encoding="utf-8")
             names = [
-                "lied.mvsa.translit-nls.svg",
-                "lied.mvsa.translit-ksl.svg",
+                "lied.mvsa.translit-latn.svg",
+                "lied.mvsa.translit-cyrl.svg",
                 "lied.mvsa.translit.svg",
-                "lied.mvsa@deel.translit-ksl.svg",
+                "lied.mvsa@deel.translit-cyrl.svg",
                 "lied.mvsa.translit.mxl",
             ]
             for name in names:
@@ -70,21 +70,21 @@ class SourceTests(unittest.TestCase):
             tsp.remove_obsolete_translit(source)
             self.assertEqual(
                 sorted(p.name for p in Path(tmp).glob("*translit*")),
-                ["lied.mvsa.translit-nls.svg", "lied.mvsa.translit.mxl"],
+                ["lied.mvsa.translit-latn.svg", "lied.mvsa.translit.mxl"],
             )
 
 
 class ModiTests(unittest.TestCase):
     def test_pure_latin_needs_ksl(self) -> None:
-        self.assertEqual(tsp.translit_modi_for_text("Amen Heer."), ("ksl",))
+        self.assertEqual(tsp.translit_modi_for_text("Amen Heer."), ("cyrl",))
 
     def test_pure_cyrillic_needs_nls(self) -> None:
-        self.assertEqual(tsp.translit_modi_for_text("Аминь Господи."), ("nls",))
+        self.assertEqual(tsp.translit_modi_for_text("Аминь Господи."), ("latn",))
 
     def test_hybrid_needs_nls_ksl_and_both(self) -> None:
         self.assertEqual(
             tsp.translit_modi_for_text("Amen и Аминь"),
-            ("nls", "ksl", "both"),
+            ("latn", "cyrl", "both"),
         )
 
     def test_empty_or_digits_only(self) -> None:
@@ -96,12 +96,12 @@ class PagePdfNamingTests(unittest.TestCase):
     def test_pagina_translit_pdf_path(self) -> None:
         md = Path("content-source/catalogus/x/index.md")
         self.assertEqual(
-            tsp.pagina_translit_pdf_path(md, "nls").name,
-            "index.md.translit-nls.pdf",
+            tsp.pagina_translit_pdf_path(md, "latn").name,
+            "index.md.translit-latn.pdf",
         )
         self.assertEqual(
-            tsp.pagina_translit_pdf_path(md, "ksl").name,
-            "index.md.translit-ksl.pdf",
+            tsp.pagina_translit_pdf_path(md, "cyrl").name,
+            "index.md.translit-cyrl.pdf",
         )
         self.assertEqual(
             tsp.pagina_translit_pdf_path(md, "beide").name,
@@ -115,19 +115,19 @@ class PagePdfNamingTests(unittest.TestCase):
             ksl = root / "ksl.vsa"
             nl.write_text("[:] Amen. [:]\n", encoding="utf-8")
             ksl.write_text("[:] Аминь. [:]\n", encoding="utf-8")
-            self.assertEqual(tsp.page_translit_modi([nl]), ("ksl",))
-            self.assertEqual(tsp.page_translit_modi([ksl]), ("nls",))
-            self.assertEqual(tsp.page_translit_modi([nl, ksl]), ("nls", "ksl"))
+            self.assertEqual(tsp.page_translit_modi([nl]), ("cyrl",))
+            self.assertEqual(tsp.page_translit_modi([ksl]), ("latn",))
+            self.assertEqual(tsp.page_translit_modi([nl, ksl]), ("latn", "cyrl"))
             self.assertFalse(tsp.page_needs_beide_pdf([nl]))
             self.assertFalse(tsp.page_needs_beide_pdf([ksl]))
             self.assertTrue(tsp.page_needs_beide_pdf([nl, ksl]))
-            self.assertEqual(tsp.beide_modus_for_source(nl), "ksl")
-            self.assertEqual(tsp.beide_modus_for_source(ksl), "nls")
+            self.assertEqual(tsp.beide_modus_for_source(nl), "cyrl")
+            self.assertEqual(tsp.beide_modus_for_source(ksl), "latn")
             hybrid = root / "hybride.mvsa"
             hybrid.write_text("L: Amen и Аминь ||\nS: a - - - ||\n", encoding="utf-8")
             self.assertEqual(
                 tsp.translit_modi_for_source(hybrid),
-                ("nls", "ksl", "both"),
+                ("latn", "cyrl", "both"),
             )
             self.assertEqual(tsp.beide_modus_for_source(hybrid), "both")
             self.assertTrue(tsp.page_needs_beide_pdf([hybrid]))
@@ -189,11 +189,11 @@ class SyncTranslitTests(unittest.TestCase):
             root = Path(tmp)
             vsa = root / "lied.vsa"
             vsa.write_text("[:] Amen. [:]\n", encoding="utf-8")
-            dest = tsp.product_translit_svg(vsa, "ksl")
+            dest = tsp.product_translit_svg(vsa, "cyrl")
 
             def fake_export(source: Path, modus: str) -> Path:
                 self.assertEqual(source, vsa)
-                self.assertEqual(modus, "ksl")
+                self.assertEqual(modus, "cyrl")
                 dest.write_text(
                     '<?xml version="1.0"?>\n<svg xmlns="http://www.w3.org/2000/svg"/>\n',
                     encoding="utf-8",
@@ -209,9 +209,9 @@ class SyncTranslitTests(unittest.TestCase):
             ):
                 out = tsp.sync_translit_svgs(vsa, dry_run=False, force=True)
 
-            self.assertEqual(out, {"svg-translit-ksl": dest})
+            self.assertEqual(out, {"svg-translit-cyrl": dest})
             write_meta.assert_called_once_with(
-                vsa, {"svg-translit-ksl": dest}, merge=True
+                vsa, {"svg-translit-cyrl": dest}, merge=True
             )
             self.assertTrue(dest.is_file())
 

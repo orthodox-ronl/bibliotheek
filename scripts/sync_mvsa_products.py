@@ -2,8 +2,8 @@
 
 Export per slot: ``mvsa mxl``, ``mvsa svg``, ``mvsa score-ir``
 (+ ``--musicxml`` voor from-ir) — geen atomair ``mvsa products`` (dat zou
-ook mp3/pdf/mscz meenemen). Translit-SVG’s (``.translit-nls.svg`` /
-``.translit-ksl.svg`` / hybride ``.translit.svg``) via ``mvsa svg
+ook mp3/pdf/mscz meenemen). Translit-SVG’s (``.translit-latn.svg`` /
+``.translit-cyrl.svg`` / hybride ``.translit.svg``) via ``mvsa svg
 --translit-modus`` / ``--translit``; Coria ``{bron}.translit.mxl`` via
 ``mvsa mxl --translit-as-parts`` (§5a).
 Bibliotheek merget die keys in products-meta. Geen in-file
