@@ -42,6 +42,20 @@ PAKKETTEN = ("pymupdf", "pypdf")
 # Na zoveel pagina's uploaden en de staat bewaren: een afgebroken run (nieuwere
 # push) houdt zo zijn werk.
 BLOK = 40
+# Wel geimporteerd, maar zonder invloed op hoe een PDF eruitziet (meldingen,
+# tijdschatting, versheid van producten). Deze wijzigen vaak; meewegen zou
+# steeds alle PDF's opnieuw laten bouwen.
+GEEN_INVLOED = frozenset(
+    {
+        "batch_guard",
+        "cli_help",
+        "cli_style",
+        "product_kind",
+        "product_meta",
+        "product_regen",
+        "street_meta",
+    }
+)
 
 _ID = re.compile(r"""\bid\s*=\s*["'`]([^"'`]+)["'`]""")
 _ALIAS = re.compile(r"""(?m)^alias_van:\s*["']?([^"'\s#]+)""")
@@ -103,6 +117,8 @@ def tooling_id(root: Path = ROOT) -> str:
 def global_fingerprint(files: dict[str, str]) -> str:
     parts = [f"versie {STATE_VERSION}", f"tooling {tooling_id()}"]
     for name in [*script_closure(_SCRIPTS, "index_md_pdf"), "pdf_bouwstaat"]:
+        if name in GEEN_INVLOED:
+            continue
         parts.append(f"{name} {files.get(f'scripts/{name}.py', '-')}")
     for pakket in PAKKETTEN:
         try:
