@@ -334,6 +334,20 @@ translit-SVG voor de gekozen modus bij een uitvoeringsvorm (bijv.
 Nederlandse litanie bij Nls), dan toont het scherm de gewone SVG van
 die uitvoeringsvorm.
 
+### Id, bieb-statement en pad kopiëren
+
+Op de pagina van een stuk in de catalogus staan achter **Catalogus-id** drie
+knopjes. Een klik zet de tekst op het klembord:
+
+| Knop | Wat je kunt plakken |
+| ---- | ------------------- |
+| id | de kale catalogus-id |
+| bieb | het hele `bieb`-statement voor een koormap |
+| pad | het pad van het bronbestand, vanaf de map `bibliotheek` |
+
+Bij meer dan een bronbestand krijg je elk pad op een eigen regel. Zonder
+bronbestand is er geen knop **pad**.
+
 ### Pad, catalogus-id en bestandsstam
 
 | Begrip                | Vorm                                                | Voorbeeld (schets)                                |
