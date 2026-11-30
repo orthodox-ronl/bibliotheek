@@ -145,7 +145,7 @@ Staat een stuk als **VSA-notatie** op het blad, dan komt erboven een kleine
 regel met de beginnoten zoals genoteerd, bijvoorbeeld
 `F majeur; SATB: A,F,C-,F- (mi,do,so-,do-)`: de toonsoort, de notennamen en
 tussen haakjes do-re-mi. Een `+` of `-` betekent een octaaf boven of onder
-het do-octaaf. Is alleen de melodie bekend, dan bijvoorbeeld
+het do-octaaf; mol en kruis staan als `♭` en `♯` (`B♭`, `F♯`). Is alleen de melodie bekend, dan bijvoorbeeld
 `F majeur; A (mi)`.
 Bij een partituur staat er geen regel. De noten berekent VSA-tooling; is
 die te oud, dan meldt `pdf.cmd` dat en laat de regel weg. Werk dan je
