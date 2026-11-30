@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "tropaar-maria-magdalena-toon-1-liturgikon.vsa.mvsa",
   "bron_sha256": "396c612a6f83dcaded31d62b22849a907b227f350da24a26a043780fbdf2b18d",
-  "generated_at": "2026-11-27T21:04:23+00:00",
+  "invoer": {
+    "bron": "396c612a6f83dcaded31d62b22849a907b227f350da24a26a043780fbdf2b18d",
+    "woorden": "0635df0e76843a52fd9c7ae41ec7861cb63b2b8e75b604d0091e1e0be7692850",
+    "template": "",
+    "recept": 1,
+    "sha256": "1c1308c7e6e0402b878904b517c350a77ec2e19030652947588860562e6e0f52"
+  },
+  "generated_at": "2026-11-30T10:18:40+00:00",
   "products": {
     "from-ir": {
       "file": "tropaar-maria-magdalena-toon-1-liturgikon.vsa.mvsa.from-ir.musicxml",
@@ -11,13 +18,13 @@
     },
     "lyrics": {
       "file": "tropaar-maria-magdalena-toon-1-liturgikon.vsa.mvsa.lyrics.txt",
-      "sha256": "54a6013fa4f22ca7cdc0cc3f06413cecca9c7be0a6179da0bad0905ceae0cf01",
-      "generated_at": "2026-11-27T19:58:00+00:00"
+      "sha256": "934db9f4d6e48aeaff2d0fca36e22483a23d905cbd84918969d30c1247fe551d",
+      "generated_at": "2026-11-30T10:18:37+00:00"
     },
     "mp3": {
       "file": "tropaar-maria-magdalena-toon-1-liturgikon.vsa.mvsa.mp3",
-      "sha256": "cee501d23847276132bf57fd88459e0c8aa29f6bd4fbfd75525bd499fec9c371",
-      "generated_at": "2026-11-27T19:58:00+00:00"
+      "sha256": "36796e5bdf77c572701e9b68bb7fb8d8b512c2a839f5d5ad2114dfd8c052bab8",
+      "generated_at": "2026-11-30T10:18:37+00:00"
     },
     "mxl": {
       "file": "tropaar-maria-magdalena-toon-1-liturgikon.vsa.mvsa.mxl",
@@ -36,13 +43,13 @@
     },
     "svg": {
       "file": "tropaar-maria-magdalena-toon-1-liturgikon.vsa.mvsa.svg",
-      "sha256": "5931270e88cf72d07bdd4b498a0f768c2f587b6667f336b93ce7a5ba3beba7b7",
-      "generated_at": "2026-11-27T21:04:23+00:00"
+      "sha256": "09bf63fab7840f61fa9564c40f9fd79b3264d107b55eae3e69b73ba4a0123028",
+      "generated_at": "2026-11-30T10:18:40+00:00"
     },
     "svg-translit-ksl": {
       "file": "tropaar-maria-magdalena-toon-1-liturgikon.vsa.mvsa.translit-ksl.svg",
-      "sha256": "9f7adc610bb074170ab0181b127cb366c4c434f5b2fe0ffaac7d9aa109188951",
-      "generated_at": "2026-11-27T19:58:04+00:00"
+      "sha256": "ad0821a25dbe0856d479d2dbdb52b5a63a3d7e666a2114bce1b9bda93977a123",
+      "generated_at": "2026-11-30T10:18:40+00:00"
     }
   }
 }

@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "tropaar-besnijdenis-des-heren-toon-2-hemelum.vsa.mvsa",
   "bron_sha256": "3b7f75582b3a484ea934f2cb438e48f8f14ca1ae972766760c381d7dc1ef3f62",
-  "generated_at": "2026-11-27T21:02:48+00:00",
+  "invoer": {
+    "bron": "3b7f75582b3a484ea934f2cb438e48f8f14ca1ae972766760c381d7dc1ef3f62",
+    "woorden": "aba8824a42805e128c3053cb85ba9f590a59f9aabb332a95bc5932f3d79e46b9",
+    "template": "",
+    "recept": 1,
+    "sha256": "cc6a1eb2b84a882d08608b3ff8ac1cc24171d37135c19de7aff1373bff04a3d8"
+  },
+  "generated_at": "2026-11-30T10:17:04+00:00",
   "products": {
     "from-ir": {
       "file": "tropaar-besnijdenis-des-heren-toon-2-hemelum.vsa.mvsa.from-ir.musicxml",
@@ -11,13 +18,13 @@
     },
     "lyrics": {
       "file": "tropaar-besnijdenis-des-heren-toon-2-hemelum.vsa.mvsa.lyrics.txt",
-      "sha256": "05be921a5bc7d20b758c5ad341fbaf8ffd23f08bf548e6757423af34953fd9b0",
-      "generated_at": "2026-11-27T19:54:28+00:00"
+      "sha256": "e09b432244af8a1a6f08e51fed58cce11c20af0d13de2f406760c86823aad11e",
+      "generated_at": "2026-11-30T10:17:01+00:00"
     },
     "mp3": {
       "file": "tropaar-besnijdenis-des-heren-toon-2-hemelum.vsa.mvsa.mp3",
-      "sha256": "975f72b5aed8f3f7648614d145a55419d924171a1414879036984d51cdd66bd9",
-      "generated_at": "2026-11-27T19:54:28+00:00"
+      "sha256": "c22c219732328a2a542b7a5cdbca60a8fe48582f067e2fd33d82da5025db5d14",
+      "generated_at": "2026-11-30T10:17:01+00:00"
     },
     "mxl": {
       "file": "tropaar-besnijdenis-des-heren-toon-2-hemelum.vsa.mvsa.mxl",
@@ -36,13 +43,13 @@
     },
     "svg": {
       "file": "tropaar-besnijdenis-des-heren-toon-2-hemelum.vsa.mvsa.svg",
-      "sha256": "04d29541ea8657806dff86ad7155514466afe4bc33c98e23c1b376d2bacde162",
-      "generated_at": "2026-11-27T21:02:48+00:00"
+      "sha256": "360572f79cdcef1f4e18caeb7590b4d76eae2be0df1a592acd20fb8f8568925c",
+      "generated_at": "2026-11-30T10:17:04+00:00"
     },
     "svg-translit-ksl": {
       "file": "tropaar-besnijdenis-des-heren-toon-2-hemelum.vsa.mvsa.translit-ksl.svg",
-      "sha256": "c5f62b36bcfa301bf7bba4b4c2adc19251196cd04d04927d2729c10307261e93",
-      "generated_at": "2026-11-27T19:54:38+00:00"
+      "sha256": "416168bd73a50ca5efc81e33424770a47e1ad167ea229dfc3d90b0037c14ea34",
+      "generated_at": "2026-11-30T10:17:04+00:00"
     }
   }
 }

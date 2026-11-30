@@ -1,23 +1,35 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "eucharistische-canon-19a-feofan-hemelum.mscz",
   "bron_sha256": "8843b232559784f6653220d3cda3f4743e8073b61c2e4f3f1b286563575609d8",
-  "generated_at": "2026-11-24T13:22:10+00:00",
+  "invoer": {
+    "bron": "8843b232559784f6653220d3cda3f4743e8073b61c2e4f3f1b286563575609d8",
+    "woorden": "",
+    "template": "",
+    "recept": 1,
+    "sha256": "f6dab7d15b8ecf35ef6ddf23508276cce6114808f60d646494c9636b4216be85"
+  },
+  "generated_at": "2026-11-30T10:06:05+00:00",
   "products": {
+    "lyrics": {
+      "file": "eucharistische-canon-19a-feofan-hemelum.mscz.lyrics.txt",
+      "sha256": "1f85ee0da91f4910adba2517b51865ea3ffec08a968ee28b28c35ac072110696",
+      "generated_at": "2026-11-30T10:06:05+00:00"
+    },
     "mp3": {
       "file": "eucharistische-canon-19a-feofan-hemelum.mscz.mp3",
-      "sha256": "294be16dc2ab8e0adb0434a859273d98f27ad503c371613b43e1c13b8f5454e1",
-      "generated_at": "2026-11-24T13:06:03+00:00"
+      "sha256": "2084d89db8120197d47045fbb3668db0a770ccfb9bf89bced38a6deb76752995",
+      "generated_at": "2026-11-30T10:06:05+00:00"
     },
     "mxl": {
       "file": "eucharistische-canon-19a-feofan-hemelum.mscz.mxl",
-      "sha256": "e4adb8408cbdb562704dd9c25e0c8707df79221ade91cdc653f387aac5ebd68b",
-      "generated_at": "2026-11-24T13:22:10+00:00"
+      "sha256": "9afb7e4e143ed78bd6e4af0e09851ee3474d88810709fc35f9ac1530c0718708",
+      "generated_at": "2026-11-30T10:06:05+00:00"
     },
     "svg": {
       "file": "eucharistische-canon-19a-feofan-hemelum.mscz.svg",
-      "sha256": "9b6b81cc98564a0d2d788b617be8edf213024fcb8a5ea15671aac6eea500c6ca",
-      "generated_at": "2026-11-24T12:23:50+00:00"
+      "sha256": "aee6d05d53e90d15fcacb7e121e885beef3343a122715a0cb9120feec152c6ec",
+      "generated_at": "2026-11-30T10:06:05+00:00"
     }
   }
 }

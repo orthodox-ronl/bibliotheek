@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "kondak-apostel-andreas-toon-2-hemelum.vsa.mvsa",
   "bron_sha256": "cedad69049ac206502256e87deb2b48dab5fa6ded138c7441160c15792a1a1a8",
-  "generated_at": "2026-11-27T20:58:36+00:00",
+  "invoer": {
+    "bron": "cedad69049ac206502256e87deb2b48dab5fa6ded138c7441160c15792a1a1a8",
+    "woorden": "19e47c32aaf9af11d397f46d8fe960f812e4e3b96aa27b53c7ed9e20678960b6",
+    "template": "",
+    "recept": 1,
+    "sha256": "788c3334b46683ae743227db7cf81039e8195ca7ef06f923d3334bcb0f606d66"
+  },
+  "generated_at": "2026-11-30T10:11:44+00:00",
   "products": {
     "from-ir": {
       "file": "kondak-apostel-andreas-toon-2-hemelum.vsa.mvsa.from-ir.musicxml",
@@ -11,13 +18,13 @@
     },
     "lyrics": {
       "file": "kondak-apostel-andreas-toon-2-hemelum.vsa.mvsa.lyrics.txt",
-      "sha256": "79c558d31dcf94f64f8f3d14c6cd7b41837c3ed77006b5535aff200240878e17",
-      "generated_at": "2026-11-27T19:38:47+00:00"
+      "sha256": "14bbe16c873653d904c566cae957e93e33c221d783cb58d62320e6f311da8f71",
+      "generated_at": "2026-11-30T10:11:41+00:00"
     },
     "mp3": {
       "file": "kondak-apostel-andreas-toon-2-hemelum.vsa.mvsa.mp3",
-      "sha256": "e27c036a3fe9e3238eaff2a6d998b28878441482e9e72f81f9963b0bbbfaa0bf",
-      "generated_at": "2026-11-27T19:38:47+00:00"
+      "sha256": "2946140df1b9c76c276be797b69de08cb60491c34d7721981929c531217426af",
+      "generated_at": "2026-11-30T10:11:41+00:00"
     },
     "mxl": {
       "file": "kondak-apostel-andreas-toon-2-hemelum.vsa.mvsa.mxl",
@@ -36,13 +43,13 @@
     },
     "svg": {
       "file": "kondak-apostel-andreas-toon-2-hemelum.vsa.mvsa.svg",
-      "sha256": "e6c012db86294493397652e125dd5a9f5b6fdb83664ebcaad59f36204ace78e3",
-      "generated_at": "2026-11-27T20:58:36+00:00"
+      "sha256": "d17133e279c89087a0ec468b04caccb330309eb85a823a08f2dc4c9a73146724",
+      "generated_at": "2026-11-30T10:11:44+00:00"
     },
     "svg-translit-ksl": {
       "file": "kondak-apostel-andreas-toon-2-hemelum.vsa.mvsa.translit-ksl.svg",
-      "sha256": "e8aa4d64b305bac017b4553dacd4ad612058149677191aa85c56756325ac8ff5",
-      "generated_at": "2026-11-27T19:38:52+00:00"
+      "sha256": "5a2ff0f5f560306da88b75e10ea2ff336f7fcfd5335881d29dcbeb3bbb436eb7",
+      "generated_at": "2026-11-30T10:11:44+00:00"
     }
   }
 }

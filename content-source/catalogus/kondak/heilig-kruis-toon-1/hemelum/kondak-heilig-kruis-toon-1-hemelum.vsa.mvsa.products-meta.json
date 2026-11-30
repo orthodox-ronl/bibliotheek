@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "kondak-heilig-kruis-toon-1-hemelum.vsa.mvsa",
   "bron_sha256": "4fc98c42e67c954d1b9f19ce1721981933487197fdb52078ce318f75f80ff613",
-  "generated_at": "2026-11-27T20:59:11+00:00",
+  "invoer": {
+    "bron": "4fc98c42e67c954d1b9f19ce1721981933487197fdb52078ce318f75f80ff613",
+    "woorden": "0380b51a4a9a527998f1308f63dc0985214cfd4f496005fb66ce75c207f12821",
+    "template": "",
+    "recept": 1,
+    "sha256": "7f15d7d50a6be3af1ceecf067236290a6a636b83304bf203d5b115383080b183"
+  },
+  "generated_at": "2026-11-30T10:12:17+00:00",
   "products": {
     "from-ir": {
       "file": "kondak-heilig-kruis-toon-1-hemelum.vsa.mvsa.from-ir.musicxml",
@@ -11,13 +18,13 @@
     },
     "lyrics": {
       "file": "kondak-heilig-kruis-toon-1-hemelum.vsa.mvsa.lyrics.txt",
-      "sha256": "1000154eaf2e19ac9170d6b5319b466ce3d25d6364107d6109ddb64e32a86859",
-      "generated_at": "2026-11-27T19:40:00+00:00"
+      "sha256": "c2f62fb3bd9d7ca4b07b9bd2bffe1a045268f22cf8745194ed114e8525e920cf",
+      "generated_at": "2026-11-30T10:12:14+00:00"
     },
     "mp3": {
       "file": "kondak-heilig-kruis-toon-1-hemelum.vsa.mvsa.mp3",
-      "sha256": "84cdbedcfddf62721be3f92df40cadf85a6c63649917a7f0f6980a3670c78283",
-      "generated_at": "2026-11-27T19:40:00+00:00"
+      "sha256": "cf4b24cc86783e823ea48285b4ff94afe19fb7346d667fc8b477e6d391107ab7",
+      "generated_at": "2026-11-30T10:12:14+00:00"
     },
     "mxl": {
       "file": "kondak-heilig-kruis-toon-1-hemelum.vsa.mvsa.mxl",
@@ -36,13 +43,13 @@
     },
     "svg": {
       "file": "kondak-heilig-kruis-toon-1-hemelum.vsa.mvsa.svg",
-      "sha256": "84be5ba8a28b22849c4376a8c0f718aa81e7f48b6bad1f1c9bd98dfa010f7b1b",
-      "generated_at": "2026-11-27T20:59:11+00:00"
+      "sha256": "e50f4853c10ecda3ab4eb10b42edcb21561d9c76edbf8f617932ada84b64c3e0",
+      "generated_at": "2026-11-30T10:12:17+00:00"
     },
     "svg-translit-ksl": {
       "file": "kondak-heilig-kruis-toon-1-hemelum.vsa.mvsa.translit-ksl.svg",
-      "sha256": "2c67fd27caa92d7343d7a120e76783c7adbdd0d8486528aa7bdc47dab8066ce5",
-      "generated_at": "2026-11-27T19:40:05+00:00"
+      "sha256": "39f5051f802acb97177ec8977149415e07cb588eb960f28a59c149e7d882b40a",
+      "generated_at": "2026-11-30T10:12:17+00:00"
     }
   }
 }

@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "tropaar-ontvangenis-moeder-gods-toon-4-meneon-1.vsa.mvsa",
   "bron_sha256": "cf2d1d86ab11a5cb991bb9e0c4d166e14975c9f018e1906a7a593750f0453642",
-  "generated_at": "2026-11-27T21:04:52+00:00",
+  "invoer": {
+    "bron": "cf2d1d86ab11a5cb991bb9e0c4d166e14975c9f018e1906a7a593750f0453642",
+    "woorden": "17a52ab41acc1377ebda5892d5394e13954b41434526fa57fc094e549d380fe2",
+    "template": "",
+    "recept": 1,
+    "sha256": "06c7df0c42c5879515e1293ca1d9c6c7b07db47b1b0fb6e90b427b780f44933f"
+  },
+  "generated_at": "2026-11-30T10:19:12+00:00",
   "products": {
     "from-ir": {
       "file": "tropaar-ontvangenis-moeder-gods-toon-4-meneon-1.vsa.mvsa.from-ir.musicxml",
@@ -11,13 +18,13 @@
     },
     "lyrics": {
       "file": "tropaar-ontvangenis-moeder-gods-toon-4-meneon-1.vsa.mvsa.lyrics.txt",
-      "sha256": "ce0e4d6e4b620b224bc5354719bff4d4f8bfe1f19b79d889a4d294bd8bc7877a",
-      "generated_at": "2026-11-27T19:59:06+00:00"
+      "sha256": "9ea3911c4a6f0021c63f908e5f8544efe77b9d310a9f93a2cb6c5fc57a0441dc",
+      "generated_at": "2026-11-30T10:19:10+00:00"
     },
     "mp3": {
       "file": "tropaar-ontvangenis-moeder-gods-toon-4-meneon-1.vsa.mvsa.mp3",
-      "sha256": "2f4327168f4545bc8a96559ed020da1262fefe04ec102fab3fa34746add7beb7",
-      "generated_at": "2026-11-27T19:59:06+00:00"
+      "sha256": "8d31c45157faed07cbe242f309c2427c6484d0fbd2acefc7079cfcf11e749dc3",
+      "generated_at": "2026-11-30T10:19:10+00:00"
     },
     "mxl": {
       "file": "tropaar-ontvangenis-moeder-gods-toon-4-meneon-1.vsa.mvsa.mxl",
@@ -36,13 +43,13 @@
     },
     "svg": {
       "file": "tropaar-ontvangenis-moeder-gods-toon-4-meneon-1.vsa.mvsa.svg",
-      "sha256": "71b4baabad53801a80a597e0f93485d1550f18013d9701cfe4a1bb331df29194",
-      "generated_at": "2026-11-27T21:04:52+00:00"
+      "sha256": "b30efa319065becb72129174bd696cbbd424cc4b7be56b7cc3d90c2f4992bca8",
+      "generated_at": "2026-11-30T10:19:12+00:00"
     },
     "svg-translit-ksl": {
       "file": "tropaar-ontvangenis-moeder-gods-toon-4-meneon-1.vsa.mvsa.translit-ksl.svg",
-      "sha256": "239dd3adb810de26b54a95eb81231faf4c29351ee3b2ab76d9a8ca1edd0eade8",
-      "generated_at": "2026-11-27T19:59:11+00:00"
+      "sha256": "fa4b0ef15379d49d7556be13cdb6cfd7b035eb3e09af3943f050024e0dff864d",
+      "generated_at": "2026-11-30T10:19:12+00:00"
     }
   }
 }

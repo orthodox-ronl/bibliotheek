@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "tropaar-profeet-elia-toon-4-liturgikon.vsa.mvsa",
   "bron_sha256": "82a81d79df3a5f63f5a55969446890a757ff37bdef55d1ce21898563283d231c",
-  "generated_at": "2026-11-27T21:04:57+00:00",
+  "invoer": {
+    "bron": "82a81d79df3a5f63f5a55969446890a757ff37bdef55d1ce21898563283d231c",
+    "woorden": "c5eec1f642b838a9322bccdeccdc644bcb83b078c12050b2270e83e534cafd02",
+    "template": "",
+    "recept": 1,
+    "sha256": "52070821fb09fd38bcbbd5ba89a4736367c8aae1487b6e0c7c9647cbba800656"
+  },
+  "generated_at": "2026-11-30T10:19:18+00:00",
   "products": {
     "from-ir": {
       "file": "tropaar-profeet-elia-toon-4-liturgikon.vsa.mvsa.from-ir.musicxml",
@@ -11,13 +18,13 @@
     },
     "lyrics": {
       "file": "tropaar-profeet-elia-toon-4-liturgikon.vsa.mvsa.lyrics.txt",
-      "sha256": "01cd133cb9aac625dd8b5edc479002759cd7133078bcf70740cf36493fb3a8c6",
-      "generated_at": "2026-11-27T19:59:17+00:00"
+      "sha256": "29acecd0f41388078c81760d1e2b0991f872fb09d29c66770c8c4faf1fc910b9",
+      "generated_at": "2026-11-30T10:19:15+00:00"
     },
     "mp3": {
       "file": "tropaar-profeet-elia-toon-4-liturgikon.vsa.mvsa.mp3",
-      "sha256": "0c6d8ea3ed5023fa8c1eb31fcc42ba95dd020a4ec8f39564b4227fdc3b1e985d",
-      "generated_at": "2026-11-27T19:59:17+00:00"
+      "sha256": "d321c94a0aa2630bc54eee3f272d0dbdde840e417a7c0c0fe876a97465304fe7",
+      "generated_at": "2026-11-30T10:19:15+00:00"
     },
     "mxl": {
       "file": "tropaar-profeet-elia-toon-4-liturgikon.vsa.mvsa.mxl",
@@ -36,13 +43,13 @@
     },
     "svg": {
       "file": "tropaar-profeet-elia-toon-4-liturgikon.vsa.mvsa.svg",
-      "sha256": "8d331a59459c7332faa02962f9ea2445044196c57d6a5555d16f9c534cf28e67",
-      "generated_at": "2026-11-27T21:04:57+00:00"
+      "sha256": "f14610cbfd958e21a71b47246a32959b42347b36b7dfe074353960683b504d72",
+      "generated_at": "2026-11-30T10:19:18+00:00"
     },
     "svg-translit-ksl": {
       "file": "tropaar-profeet-elia-toon-4-liturgikon.vsa.mvsa.translit-ksl.svg",
-      "sha256": "79614e941fa059643baae5a227d3124289c2804802237c2e2381931a4c37d004",
-      "generated_at": "2026-11-27T19:59:21+00:00"
+      "sha256": "bbd4f95b3e446f885b01ece6f6a818f213e38e86ed81991513ec555eacefbd25",
+      "generated_at": "2026-11-30T10:19:18+00:00"
     }
   }
 }

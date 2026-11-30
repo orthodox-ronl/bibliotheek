@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "kondak-vera-dadjezjda-ljoebov-toon-1-hemelum.vsa.mvsa",
   "bron_sha256": "ee9d9881e8387953b6783a3ba34ceded2ba3619c23f357436ad320fc91c05701",
-  "generated_at": "2026-11-27T21:01:04+00:00",
+  "invoer": {
+    "bron": "ee9d9881e8387953b6783a3ba34ceded2ba3619c23f357436ad320fc91c05701",
+    "woorden": "d1cfed57149815e28bea490b2717eb45e166e05c29b939346b253c8c1735ef95",
+    "template": "",
+    "recept": 1,
+    "sha256": "1d4e3b9b953d7136527bf16d25b45c3a9f2f31cb81c17462eb6a44c4c3c4df35"
+  },
+  "generated_at": "2026-11-30T10:14:09+00:00",
   "products": {
     "from-ir": {
       "file": "kondak-vera-dadjezjda-ljoebov-toon-1-hemelum.vsa.mvsa.from-ir.musicxml",
@@ -11,13 +18,13 @@
     },
     "lyrics": {
       "file": "kondak-vera-dadjezjda-ljoebov-toon-1-hemelum.vsa.mvsa.lyrics.txt",
-      "sha256": "b289ceb4286cf463996ccd7516bd513be318d93e08344d8c500ae86cf8c2e10f",
-      "generated_at": "2026-11-27T19:44:27+00:00"
+      "sha256": "7ec1c31868d21edb3f2fcc84f0c684494fa2d2f5905e30a20f7e4e2aa045b98a",
+      "generated_at": "2026-11-30T10:14:06+00:00"
     },
     "mp3": {
       "file": "kondak-vera-dadjezjda-ljoebov-toon-1-hemelum.vsa.mvsa.mp3",
-      "sha256": "e7ca04947a604398dfe86a79460b5e9b3e2640a93f694ebfd0e333945e7525cb",
-      "generated_at": "2026-11-27T19:44:27+00:00"
+      "sha256": "c11ed83a9892a770a8a2a63f1511330c6e0c33415e8360dd22b06dd2ed85e69e",
+      "generated_at": "2026-11-30T10:14:06+00:00"
     },
     "mxl": {
       "file": "kondak-vera-dadjezjda-ljoebov-toon-1-hemelum.vsa.mvsa.mxl",
@@ -36,13 +43,13 @@
     },
     "svg": {
       "file": "kondak-vera-dadjezjda-ljoebov-toon-1-hemelum.vsa.mvsa.svg",
-      "sha256": "88213292458fe3844282d4f7d1a97a2075fe930065111fc66d1f5b8239f04215",
-      "generated_at": "2026-11-27T21:01:04+00:00"
+      "sha256": "83a7fd7b039e055cdf8ad0d52fac17c646cb0e6c3436375f99f2d9caaebf2f00",
+      "generated_at": "2026-11-30T10:14:09+00:00"
     },
     "svg-translit-ksl": {
       "file": "kondak-vera-dadjezjda-ljoebov-toon-1-hemelum.vsa.mvsa.translit-ksl.svg",
-      "sha256": "67dd2e039f13676743b143f22b79dce01edf9929b4fa3ad5e47f9e5b7b768589",
-      "generated_at": "2026-11-27T19:44:34+00:00"
+      "sha256": "c45022565084df53322cefc1366f35431c645c1b700a907501b85410a2c1e158",
+      "generated_at": "2026-11-30T10:14:09+00:00"
     }
   }
 }

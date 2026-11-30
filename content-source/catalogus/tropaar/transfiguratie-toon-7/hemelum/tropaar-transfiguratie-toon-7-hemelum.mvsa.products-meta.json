@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "tropaar-transfiguratie-toon-7-hemelum.mvsa",
   "bron_sha256": "8266aa47f1dd52146b23c2ab0d29640f25ff512ffe63730fbdebee1a26b1349d",
-  "generated_at": "2026-11-27T20:04:42+00:00",
+  "invoer": {
+    "bron": "8266aa47f1dd52146b23c2ab0d29640f25ff512ffe63730fbdebee1a26b1349d",
+    "woorden": "2022832386a60958170ef52aec8700f92e982e45dcb220957c3c4fb9bd9eff14",
+    "template": "",
+    "recept": 1,
+    "sha256": "ff092c40a5893dd11d1e53d1d9552941acded1abd2f83ea9595ec97d42c8f750"
+  },
+  "generated_at": "2026-11-30T10:19:34+00:00",
   "products": {
     "from-ir": {
       "file": "tropaar-transfiguratie-toon-7-hemelum.mvsa.from-ir.musicxml",
@@ -11,13 +18,13 @@
     },
     "lyrics": {
       "file": "tropaar-transfiguratie-toon-7-hemelum.mvsa.lyrics.txt",
-      "sha256": "2f3dc1885263f3ab5fae89550a2fafda75b48993aca4ff930811c73810d810ea",
-      "generated_at": "2026-11-27T19:59:49+00:00"
+      "sha256": "ec402ce032a5a73c2364fb889f0bf3a815b4864e4c7a65214b9d46ff0e10fc4b",
+      "generated_at": "2026-11-30T10:19:31+00:00"
     },
     "mp3": {
       "file": "tropaar-transfiguratie-toon-7-hemelum.mvsa.mp3",
-      "sha256": "9f4559f368ae9f7a90395ecfb3606de0d305b59bc511d2d32290282f4c52f4c2",
-      "generated_at": "2026-11-27T19:59:49+00:00"
+      "sha256": "934eafd9ca2e485d051cc6129733186bacceb85c6a37ebf24d3f255c66daa1df",
+      "generated_at": "2026-11-30T10:19:31+00:00"
     },
     "mxl": {
       "file": "tropaar-transfiguratie-toon-7-hemelum.mvsa.mxl",
@@ -36,13 +43,13 @@
     },
     "svg": {
       "file": "tropaar-transfiguratie-toon-7-hemelum.mvsa.svg",
-      "sha256": "44a8e8dbe9536253868d1ca6ee0a1828de0b7031c2aa453cef078518c1a15607",
-      "generated_at": "2026-11-27T20:04:42+00:00"
+      "sha256": "0575e962aab88eb7f9af10ac8e55acb58c79ab5212dcf85a98dd367ecb32dae7",
+      "generated_at": "2026-11-30T10:19:34+00:00"
     },
     "svg-translit-ksl": {
       "file": "tropaar-transfiguratie-toon-7-hemelum.mvsa.translit-ksl.svg",
-      "sha256": "db00bee30d56ddc4b4283681195832157770587f3a4f57bab93ce4540719edc9",
-      "generated_at": "2026-11-27T19:59:53+00:00"
+      "sha256": "37ba8e853965832b2a9b5b5e09939b31b3eacb13531f9d145190fb95e9d501c8",
+      "generated_at": "2026-11-30T10:19:34+00:00"
     }
   }
 }

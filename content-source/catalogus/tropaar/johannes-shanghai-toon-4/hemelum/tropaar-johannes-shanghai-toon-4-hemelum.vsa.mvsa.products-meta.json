@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "tropaar-johannes-shanghai-toon-4-hemelum.vsa.mvsa",
   "bron_sha256": "2f040a2655a1396812a0e5e0a0b6f9e48d73cc4afd69a59fc02ea3bf2e38b925",
-  "generated_at": "2026-11-28T20:07:41+00:00",
+  "invoer": {
+    "bron": "2f040a2655a1396812a0e5e0a0b6f9e48d73cc4afd69a59fc02ea3bf2e38b925",
+    "woorden": "a78476e305272f8c48f40f7a84f3512e23dfe8b07ff79380af1891ba62584e5e",
+    "template": "",
+    "recept": 1,
+    "sha256": "eb1ad0fb123e510474ac3a83387870448713469cad050eeb64fdbf0b752100d7"
+  },
+  "generated_at": "2026-11-30T10:18:13+00:00",
   "products": {
     "from-ir": {
       "file": "tropaar-johannes-shanghai-toon-4-hemelum.vsa.mvsa.from-ir.musicxml",
@@ -11,13 +18,13 @@
     },
     "lyrics": {
       "file": "tropaar-johannes-shanghai-toon-4-hemelum.vsa.mvsa.lyrics.txt",
-      "sha256": "906c56085dec146884cf489af0d2cd7fa37892c09286be5494b0c9edd234776e",
-      "generated_at": "2026-11-28T20:06:34+00:00"
+      "sha256": "b7221980b26135972245ff88eb1f13a4f730338027b8e0d9444b66700a2a2283",
+      "generated_at": "2026-11-30T10:18:10+00:00"
     },
     "mp3": {
       "file": "tropaar-johannes-shanghai-toon-4-hemelum.vsa.mvsa.mp3",
-      "sha256": "4f97a11a32df98d8ea1da35a8e31aff9ed46ab49bcd63065d3c6a19784fdbbf0",
-      "generated_at": "2026-11-28T20:06:34+00:00"
+      "sha256": "23cb9a1198f176f5a96e538b311586d3d01cde602c2ebd856345311d5653555b",
+      "generated_at": "2026-11-30T10:18:10+00:00"
     },
     "mxl": {
       "file": "tropaar-johannes-shanghai-toon-4-hemelum.vsa.mvsa.mxl",
@@ -36,13 +43,13 @@
     },
     "svg": {
       "file": "tropaar-johannes-shanghai-toon-4-hemelum.vsa.mvsa.svg",
-      "sha256": "aca7a404e380f6c76a890623369be41b5455e2aeb24060ca768255b08d5ba86e",
-      "generated_at": "2026-11-28T20:07:41+00:00"
+      "sha256": "8343decf950a6a651f5633a388f7622f9330788381b71f972f4074077de34830",
+      "generated_at": "2026-11-30T10:18:13+00:00"
     },
     "svg-translit-ksl": {
       "file": "tropaar-johannes-shanghai-toon-4-hemelum.vsa.mvsa.translit-ksl.svg",
-      "sha256": "b05c5692b8e90f446ed64cdb583234408732bb16f1c3089849d319a3b4bc8d23",
-      "generated_at": "2026-11-28T20:06:39+00:00"
+      "sha256": "82d3795bd4530de957ae43d1508871fec190304001ee2eed1c025c8b2644e3ad",
+      "generated_at": "2026-11-30T10:18:13+00:00"
     }
   }
 }

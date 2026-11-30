@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "tropaar-uw-heilig-kruis-hemelum.mvsa",
   "bron_sha256": "c13b0d13499245ce4348e3baef428d3f024199f475f2b00469d441fcfe219b5e",
-  "generated_at": "2026-11-27T20:04:48+00:00",
+  "invoer": {
+    "bron": "c13b0d13499245ce4348e3baef428d3f024199f475f2b00469d441fcfe219b5e",
+    "woorden": "5d0575b423bce99f912010792ee263b4b001cf7b3838cc055c19196234fc19b0",
+    "template": "",
+    "recept": 1,
+    "sha256": "44dad0ddbe140bf4b9bc0f844407d696da27bc55741d656110e312dee0732463"
+  },
+  "generated_at": "2026-11-30T10:19:44+00:00",
   "products": {
     "from-ir": {
       "file": "tropaar-uw-heilig-kruis-hemelum.mvsa.from-ir.musicxml",
@@ -11,13 +18,13 @@
     },
     "lyrics": {
       "file": "tropaar-uw-heilig-kruis-hemelum.mvsa.lyrics.txt",
-      "sha256": "bb19288058db3fc26b14ae4f735df305110113d96417cbc9efb4c28dd4b0da50",
-      "generated_at": "2026-11-27T20:00:09+00:00"
+      "sha256": "5ba5544f6b91642c2c0695771bbc490e61467beb6e6839d54d4fbd7d00488e82",
+      "generated_at": "2026-11-30T10:19:41+00:00"
     },
     "mp3": {
       "file": "tropaar-uw-heilig-kruis-hemelum.mvsa.mp3",
-      "sha256": "941e59789b2f443bbf03c62dc54cb8cdfc1dbf45abdb33c38c43b2d4d1cf5d3c",
-      "generated_at": "2026-11-27T20:00:09+00:00"
+      "sha256": "c8c90da8203f0c825bf11e0608f94ef6c36a0da57281c0e7ca651d509a15e3a2",
+      "generated_at": "2026-11-30T10:19:41+00:00"
     },
     "mxl": {
       "file": "tropaar-uw-heilig-kruis-hemelum.mvsa.mxl",
@@ -36,13 +43,13 @@
     },
     "svg": {
       "file": "tropaar-uw-heilig-kruis-hemelum.mvsa.svg",
-      "sha256": "dcdb400bc174d578956c77aad76cca5006228025a6fcb02926969946cbbbd157",
-      "generated_at": "2026-11-27T20:04:48+00:00"
+      "sha256": "354e4351f4c1a94b0e2d256748d0350c4ac99102441bcdf7513968b5ad42677b",
+      "generated_at": "2026-11-30T10:19:44+00:00"
     },
     "svg-translit-ksl": {
       "file": "tropaar-uw-heilig-kruis-hemelum.mvsa.translit-ksl.svg",
-      "sha256": "f27bd3e3401402fb57357b82f7de79a35e1c92ad9011e83107597808f3a5e641",
-      "generated_at": "2026-11-27T20:00:13+00:00"
+      "sha256": "fbdf91fa826327f54f44d33e38a44dbac1a6708330420a07668e77879f5d259c",
+      "generated_at": "2026-11-30T10:19:44+00:00"
     }
   }
 }

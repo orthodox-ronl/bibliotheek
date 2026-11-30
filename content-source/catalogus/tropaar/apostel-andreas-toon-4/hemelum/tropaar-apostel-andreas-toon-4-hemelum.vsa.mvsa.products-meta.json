@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "tropaar-apostel-andreas-toon-4-hemelum.vsa.mvsa",
   "bron_sha256": "d00530cee3df9cabd7c4c3b60628b7006f214fa848573863dc39cde85d578d89",
-  "generated_at": "2026-11-28T20:07:30+00:00",
+  "invoer": {
+    "bron": "d00530cee3df9cabd7c4c3b60628b7006f214fa848573863dc39cde85d578d89",
+    "woorden": "25b8a39c6ca9d817982f0e9c389fa06b283f7b6aacebcf9cdb4c051211650939",
+    "template": "",
+    "recept": 1,
+    "sha256": "cb95f5c47d8cd905ba2cdf556159d82b4f5f389771a75c53361ee5b54fc3a608"
+  },
+  "generated_at": "2026-11-30T10:16:53+00:00",
   "products": {
     "from-ir": {
       "file": "tropaar-apostel-andreas-toon-4-hemelum.vsa.mvsa.from-ir.musicxml",
@@ -11,13 +18,13 @@
     },
     "lyrics": {
       "file": "tropaar-apostel-andreas-toon-4-hemelum.vsa.mvsa.lyrics.txt",
-      "sha256": "009f3da76edd4af24f4dab46f2802d8bd226dbf272b96411cf0c0dc18a1baac3",
-      "generated_at": "2026-11-28T20:06:14+00:00"
+      "sha256": "dd9d3215c4fdd48efb723613ca2582db8c3545f035aa72af9c69082dfc5c4600",
+      "generated_at": "2026-11-30T10:16:51+00:00"
     },
     "mp3": {
       "file": "tropaar-apostel-andreas-toon-4-hemelum.vsa.mvsa.mp3",
-      "sha256": "7105785bcf37ab40df2d6e63461ab1078cc1753d148731f8c6d0dfd3a2198ba6",
-      "generated_at": "2026-11-28T20:06:14+00:00"
+      "sha256": "cf837b789c1589278b012d46f941d3b62ba389a765cff9b010e98b0e1c283050",
+      "generated_at": "2026-11-30T10:16:51+00:00"
     },
     "mxl": {
       "file": "tropaar-apostel-andreas-toon-4-hemelum.vsa.mvsa.mxl",
@@ -36,13 +43,13 @@
     },
     "svg": {
       "file": "tropaar-apostel-andreas-toon-4-hemelum.vsa.mvsa.svg",
-      "sha256": "20072f54c4679d9c3a16700c4fc0dc5e8201be605a3349ca1a836241581aeb7c",
-      "generated_at": "2026-11-28T20:07:30+00:00"
+      "sha256": "fed6657414c881f9674e8f9000350c7faa1015433db4776d4cfa987caa828b58",
+      "generated_at": "2026-11-30T10:16:53+00:00"
     },
     "svg-translit-ksl": {
       "file": "tropaar-apostel-andreas-toon-4-hemelum.vsa.mvsa.translit-ksl.svg",
-      "sha256": "b0b6ac51f3b9296aad0ac002be014961fa9593b8930b3ed665c1a7d5efd6548c",
-      "generated_at": "2026-11-28T20:06:18+00:00"
+      "sha256": "6f49c1b5c26fed7e817ff648bfd096b9eed3cb44ba0fea3000242fa898341230",
+      "generated_at": "2026-11-30T10:16:53+00:00"
     }
   }
 }

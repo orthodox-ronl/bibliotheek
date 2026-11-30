@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "kondak-zondag-toon-1-groningen.vsa.mvsa",
   "bron_sha256": "1af2ccf2f0abd287444578afa32e3202b51202c9ab9b06f21c4c984c0a112efd",
-  "generated_at": "2026-11-27T21:01:21+00:00",
+  "invoer": {
+    "bron": "1af2ccf2f0abd287444578afa32e3202b51202c9ab9b06f21c4c984c0a112efd",
+    "woorden": "c5695110fb53ff8c11d7c9d04ca924dab90534214460300d797cd9d6d73f4e37",
+    "template": "",
+    "recept": 1,
+    "sha256": "1d6b7eac79c7c76365afe941e60b827637cc0f9aeb44eee0cbd11dab99199dc3"
+  },
+  "generated_at": "2026-11-30T10:14:24+00:00",
   "products": {
     "from-ir": {
       "file": "kondak-zondag-toon-1-groningen.vsa.mvsa.from-ir.musicxml",
@@ -11,13 +18,13 @@
     },
     "lyrics": {
       "file": "kondak-zondag-toon-1-groningen.vsa.mvsa.lyrics.txt",
-      "sha256": "a6c403f94e2d3cb32dad4ec2954573409ed0fe7b4093314e4866dcf97504e31a",
-      "generated_at": "2026-11-27T19:45:26+00:00"
+      "sha256": "afa8c4283383d826dc9e137f3df08aebaa70dd85e6691aa83a719556d664b42b",
+      "generated_at": "2026-11-30T10:14:21+00:00"
     },
     "mp3": {
       "file": "kondak-zondag-toon-1-groningen.vsa.mvsa.mp3",
-      "sha256": "4e32a9894c282f18000b064473b07177d68a61c375cc6d29e7d5e17174b8a8d6",
-      "generated_at": "2026-11-27T19:45:26+00:00"
+      "sha256": "31c6dd9078c7b3ec640b8ae8241bda0a231dc7f862c75bd409dba86205d55871",
+      "generated_at": "2026-11-30T10:14:21+00:00"
     },
     "mxl": {
       "file": "kondak-zondag-toon-1-groningen.vsa.mvsa.mxl",
@@ -36,13 +43,13 @@
     },
     "svg": {
       "file": "kondak-zondag-toon-1-groningen.vsa.mvsa.svg",
-      "sha256": "8945b076afb6c064c9755efdfdc59951c21b1ffd032e1724809f0dd35cd1314e",
-      "generated_at": "2026-11-27T21:01:21+00:00"
+      "sha256": "c9b52fde751d899bec98e02e734d73aebe016f3a84cedb69aa9000fed579e323",
+      "generated_at": "2026-11-30T10:14:24+00:00"
     },
     "svg-translit-ksl": {
       "file": "kondak-zondag-toon-1-groningen.vsa.mvsa.translit-ksl.svg",
-      "sha256": "b605487ae307c07aa572cba743eb501f9f0d083f5a408c140fb86a449c5c32a6",
-      "generated_at": "2026-11-27T19:45:34+00:00"
+      "sha256": "5f2cf64e90fe705444a77cba0a4f49f010cea98ffc93a92e1ad1ea5917c8acc1",
+      "generated_at": "2026-11-30T10:14:24+00:00"
     }
   }
 }

@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "kondak-johannes-de-theoloog-toon-2-liturgikon.vsa.mvsa",
   "bron_sha256": "d76b853178e44bd6df9d2aa8e1126404c29ce04c84a62af072eae5634487388a",
-  "generated_at": "2026-11-27T20:59:27+00:00",
+  "invoer": {
+    "bron": "d76b853178e44bd6df9d2aa8e1126404c29ce04c84a62af072eae5634487388a",
+    "woorden": "9e65b8633a8460d355e2bddee819d145b9f142941142507b156696127684bcb5",
+    "template": "",
+    "recept": 1,
+    "sha256": "d956ae3f0b01e64bd31f5801bb8db08833f48fab2ef28b44b07ac350c0f2a057"
+  },
+  "generated_at": "2026-11-30T10:12:32+00:00",
   "products": {
     "from-ir": {
       "file": "kondak-johannes-de-theoloog-toon-2-liturgikon.vsa.mvsa.from-ir.musicxml",
@@ -11,13 +18,13 @@
     },
     "lyrics": {
       "file": "kondak-johannes-de-theoloog-toon-2-liturgikon.vsa.mvsa.lyrics.txt",
-      "sha256": "53b69c7f819c313350da17a0704598a6c3362703fedda554abf0d5b12c076347",
-      "generated_at": "2026-11-27T19:40:34+00:00"
+      "sha256": "2b221f0ccf266a0f3f125f044dd10f9e0b3c91363cf844516bc99c8d85965240",
+      "generated_at": "2026-11-30T10:12:30+00:00"
     },
     "mp3": {
       "file": "kondak-johannes-de-theoloog-toon-2-liturgikon.vsa.mvsa.mp3",
-      "sha256": "50e7193cbf8fe63080ed69591340a58286494f1dee86002a39f8beb1633f550f",
-      "generated_at": "2026-11-27T19:40:34+00:00"
+      "sha256": "8f7a81b9e7a5ad20cdd9c5a1a97bd386008afe0b467effc5f09a4d4566a2e68b",
+      "generated_at": "2026-11-30T10:12:30+00:00"
     },
     "mxl": {
       "file": "kondak-johannes-de-theoloog-toon-2-liturgikon.vsa.mvsa.mxl",
@@ -36,13 +43,13 @@
     },
     "svg": {
       "file": "kondak-johannes-de-theoloog-toon-2-liturgikon.vsa.mvsa.svg",
-      "sha256": "a86621a400e4ba731c9a1797051a9ea05978f996652b199530a3b148a9a6881b",
-      "generated_at": "2026-11-27T20:59:27+00:00"
+      "sha256": "7f270bbaaf3ec869a221cb3a7d6c6a84101732051699d0185fa43387d69f1415",
+      "generated_at": "2026-11-30T10:12:32+00:00"
     },
     "svg-translit-ksl": {
       "file": "kondak-johannes-de-theoloog-toon-2-liturgikon.vsa.mvsa.translit-ksl.svg",
-      "sha256": "6eecc80eb7db464329e7d1a9a20397eb2f971f2270e1d7a9930523336ee763be",
-      "generated_at": "2026-11-27T19:40:39+00:00"
+      "sha256": "1fed942f1e6d085907713355fe1c0834fd1e5d7da27a0801dc21d389edfb8358",
+      "generated_at": "2026-11-30T10:12:32+00:00"
     }
   }
 }

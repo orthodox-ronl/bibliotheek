@@ -1,23 +1,35 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "onder-uwe-hoede-default-pancakescrawlspace.mscz",
   "bron_sha256": "73a568990a1888dd7df14a2cd1981a6dce0d4574a12b4b403e55c25787c42882",
-  "generated_at": "2026-11-24T13:22:21+00:00",
+  "invoer": {
+    "bron": "73a568990a1888dd7df14a2cd1981a6dce0d4574a12b4b403e55c25787c42882",
+    "woorden": "",
+    "template": "",
+    "recept": 1,
+    "sha256": "8e6446e4c7273a107e487ab3e4d1beada168560f6edff006e323716e699b3253"
+  },
+  "generated_at": "2026-11-30T10:06:13+00:00",
   "products": {
+    "lyrics": {
+      "file": "onder-uwe-hoede-default-pancakescrawlspace.mscz.lyrics.txt",
+      "sha256": "1a925cbc79d51dd72bcd9166b4e045a75346f63531b878a2f572ce694e4bd21e",
+      "generated_at": "2026-11-30T10:06:13+00:00"
+    },
     "mp3": {
       "file": "onder-uwe-hoede-default-pancakescrawlspace.mscz.mp3",
-      "sha256": "113d9425583427acbb65a8b672ca1aa16f8b2871017c11623d2c41f9f6e5014c",
-      "generated_at": "2026-11-24T13:12:32+00:00"
+      "sha256": "9baafab32f74abbacca46252322e4406f61f546744a6160c0494a80de62c6e0d",
+      "generated_at": "2026-11-30T10:06:13+00:00"
     },
     "mxl": {
       "file": "onder-uwe-hoede-default-pancakescrawlspace.mscz.mxl",
-      "sha256": "8cc80290a64c93a212f85f51ed33c978d8f324362110b2f6a91ba61e75e94c38",
-      "generated_at": "2026-11-24T13:22:21+00:00"
+      "sha256": "815bcc6ae936f594d5e3c6f1db2d9dde7b3b15a7f3c00f23bc24401fa9cb2655",
+      "generated_at": "2026-11-30T10:06:13+00:00"
     },
     "svg": {
       "file": "onder-uwe-hoede-default-pancakescrawlspace.mscz.svg",
-      "sha256": "fd6119ecd2ecb879d967f2f95e50f79af59242b5cc02088a7e014d84162438e1",
-      "generated_at": "2026-11-24T12:24:06+00:00"
+      "sha256": "7293f6ac14b7af61ef7349dce8c9e1f7f6c7a54c2eafafaf7d795994e6aa7308",
+      "generated_at": "2026-11-30T10:06:13+00:00"
     }
   }
 }

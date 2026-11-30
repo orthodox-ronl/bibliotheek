@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "kondak-geboorte-moeder-gods-toon-4-liturgikon.vsa.mvsa",
   "bron_sha256": "46d625df35b9fabeedbe1b441906ce2465b61b2597d1910414353bba023b39f3",
-  "generated_at": "2026-11-27T20:59:05+00:00",
+  "invoer": {
+    "bron": "46d625df35b9fabeedbe1b441906ce2465b61b2597d1910414353bba023b39f3",
+    "woorden": "586dcacf059a6d71b704e15f479cb01f471c1811bd24d94a5edca023035098b5",
+    "template": "",
+    "recept": 1,
+    "sha256": "837fde5421c9e93ecd96410ad005e98e7c9c7cd669f282e144a7729d690e26cc"
+  },
+  "generated_at": "2026-11-30T10:12:11+00:00",
   "products": {
     "from-ir": {
       "file": "kondak-geboorte-moeder-gods-toon-4-liturgikon.vsa.mvsa.from-ir.musicxml",
@@ -11,13 +18,13 @@
     },
     "lyrics": {
       "file": "kondak-geboorte-moeder-gods-toon-4-liturgikon.vsa.mvsa.lyrics.txt",
-      "sha256": "2d8d9274fdf0cd403c68935cfb3e480ed689d10574df8ace45b05a27b88e1463",
-      "generated_at": "2026-11-27T19:39:48+00:00"
+      "sha256": "62bc9445f42806081923476c73cc389e4540d6477c6fdc370ed5fe9c58a3d222",
+      "generated_at": "2026-11-30T10:12:08+00:00"
     },
     "mp3": {
       "file": "kondak-geboorte-moeder-gods-toon-4-liturgikon.vsa.mvsa.mp3",
-      "sha256": "5a33e25e63c514e22009f5c8b4bc1ff0e04e363cf2659ecae8aaea7f3bb439b6",
-      "generated_at": "2026-11-27T19:39:48+00:00"
+      "sha256": "bf57a172f306fb874cef2e7685450a126ad9c3fc46aa50f153f1c096d8b58ccf",
+      "generated_at": "2026-11-30T10:12:08+00:00"
     },
     "mxl": {
       "file": "kondak-geboorte-moeder-gods-toon-4-liturgikon.vsa.mvsa.mxl",
@@ -36,13 +43,13 @@
     },
     "svg": {
       "file": "kondak-geboorte-moeder-gods-toon-4-liturgikon.vsa.mvsa.svg",
-      "sha256": "91aa4de3072a4906647eb4d9985a83b267c80056dcccbff5d313a986e3192767",
-      "generated_at": "2026-11-27T20:59:05+00:00"
+      "sha256": "5518ec2a8f536ae1f4d617489996790f3394d1df8f31306e167f37387b4e69dd",
+      "generated_at": "2026-11-30T10:12:11+00:00"
     },
     "svg-translit-ksl": {
       "file": "kondak-geboorte-moeder-gods-toon-4-liturgikon.vsa.mvsa.translit-ksl.svg",
-      "sha256": "708d2b74237584befd5e7110d5c7491794fa8e3c461bacaf9656304302de476b",
-      "generated_at": "2026-11-27T19:39:53+00:00"
+      "sha256": "5f1de006a26687d62512e14e9a9a2d52728a441a96761bfd284de14f20b228f7",
+      "generated_at": "2026-11-30T10:12:11+00:00"
     }
   }
 }

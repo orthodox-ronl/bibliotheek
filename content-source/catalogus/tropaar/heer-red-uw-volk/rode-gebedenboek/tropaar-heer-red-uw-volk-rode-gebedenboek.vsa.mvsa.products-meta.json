@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "tropaar-heer-red-uw-volk-rode-gebedenboek.vsa.mvsa",
   "bron_sha256": "81d6aa8b36499745cf55ed7acc5081f092b31aac60d94e0ba9055b19511daca8",
-  "generated_at": "2026-11-27T21:03:26+00:00",
+  "invoer": {
+    "bron": "81d6aa8b36499745cf55ed7acc5081f092b31aac60d94e0ba9055b19511daca8",
+    "woorden": "c927cc7b0fec35e032b3e89f998af5209d8fb8f980678a5cd7279319fce42985",
+    "template": "",
+    "recept": 1,
+    "sha256": "5ee5ed96f7f0727a4f1a3cdfd22e37114afaf35c0c3b2369cda3e1cea439d4d1"
+  },
+  "generated_at": "2026-11-30T10:17:45+00:00",
   "products": {
     "from-ir": {
       "file": "tropaar-heer-red-uw-volk-rode-gebedenboek.vsa.mvsa.from-ir.musicxml",
@@ -11,13 +18,13 @@
     },
     "lyrics": {
       "file": "tropaar-heer-red-uw-volk-rode-gebedenboek.vsa.mvsa.lyrics.txt",
-      "sha256": "03ef0ff699b19c82fa3fee847d3fb3b3ae24fa50ea7be618039ae2c55130ec03",
-      "generated_at": "2026-11-27T19:56:08+00:00"
+      "sha256": "8c9e3500aae46e868243c71adee817615ef152b38a288139d3c1aeb40553c4a9",
+      "generated_at": "2026-11-30T10:17:43+00:00"
     },
     "mp3": {
       "file": "tropaar-heer-red-uw-volk-rode-gebedenboek.vsa.mvsa.mp3",
-      "sha256": "c1d0259d1f355560ebb9ec352b69ed6b15769d59969398b6033216967a6992b8",
-      "generated_at": "2026-11-27T19:56:08+00:00"
+      "sha256": "475fbc2e3cbee9788e263b0bb13b093feffa98ed6964ccbd1d4cd919bb0f30f3",
+      "generated_at": "2026-11-30T10:17:43+00:00"
     },
     "mxl": {
       "file": "tropaar-heer-red-uw-volk-rode-gebedenboek.vsa.mvsa.mxl",
@@ -36,13 +43,13 @@
     },
     "svg": {
       "file": "tropaar-heer-red-uw-volk-rode-gebedenboek.vsa.mvsa.svg",
-      "sha256": "da73c36b5b0fc1db9d511fcecbb740a87fc5ffbbca9390a7d57840887aeeb933",
-      "generated_at": "2026-11-27T21:03:26+00:00"
+      "sha256": "0c3634d9b90ff7351f043bb31cdd1a9814d8a7125f9ccd8338e3063bda2fd321",
+      "generated_at": "2026-11-30T10:17:45+00:00"
     },
     "svg-translit-ksl": {
       "file": "tropaar-heer-red-uw-volk-rode-gebedenboek.vsa.mvsa.translit-ksl.svg",
-      "sha256": "4495a7036cc66665d352b0c2b2322502298e2fa7af28184f57fea4c03c5f6ee3",
-      "generated_at": "2026-11-27T19:56:13+00:00"
+      "sha256": "de9fb209470f8f4b0a901b9427ee834f35d84a423afc936dea25f5b57833950b",
+      "generated_at": "2026-11-30T10:17:45+00:00"
     }
   }
 }

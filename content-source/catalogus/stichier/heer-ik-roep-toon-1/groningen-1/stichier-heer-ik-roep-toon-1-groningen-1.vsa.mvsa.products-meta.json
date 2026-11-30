@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "stichier-heer-ik-roep-toon-1-groningen-1.vsa.mvsa",
   "bron_sha256": "65f13600557bb32e131d20d3d53808e5e6c5388296dd00cdf666212188b426e1",
-  "generated_at": "2026-11-27T21:06:59+00:00",
+  "invoer": {
+    "bron": "65f13600557bb32e131d20d3d53808e5e6c5388296dd00cdf666212188b426e1",
+    "woorden": "27aba5da56570af56602b26de1beb6ca3e247c29d8d861e668d143993e0f3168",
+    "template": "",
+    "recept": 1,
+    "sha256": "2dd7330d46053959d66a59436d3a3c62c6b3f87dead4cb8c54505fec421bd0ad"
+  },
+  "generated_at": "2026-11-30T10:16:12+00:00",
   "products": {
     "from-ir": {
       "file": "stichier-heer-ik-roep-toon-1-groningen-1.vsa.mvsa.from-ir.musicxml",
@@ -11,13 +18,13 @@
     },
     "lyrics": {
       "file": "stichier-heer-ik-roep-toon-1-groningen-1.vsa.mvsa.lyrics.txt",
-      "sha256": "a9ce5d8f2786e09ece167ec366fa774512090e495c9da09839518f5aa0870143",
-      "generated_at": "2026-11-27T19:51:53+00:00"
+      "sha256": "c21fe017a55780d34b36dfc3a1a432ca6a98088fd9a6c3d8dae36b3df174a72c",
+      "generated_at": "2026-11-30T10:16:09+00:00"
     },
     "mp3": {
       "file": "stichier-heer-ik-roep-toon-1-groningen-1.vsa.mvsa.mp3",
-      "sha256": "3880cc8b904cec8e44a346db72d9139d51a8e4262470f7334eca751f57d0e622",
-      "generated_at": "2026-11-27T19:51:53+00:00"
+      "sha256": "d89c18eb2a7a77fbfb6cceb348be7a41206bcf9c8513c94561a5cb43d28458e8",
+      "generated_at": "2026-11-30T10:16:09+00:00"
     },
     "mxl": {
       "file": "stichier-heer-ik-roep-toon-1-groningen-1.vsa.mvsa.mxl",
@@ -36,13 +43,13 @@
     },
     "svg": {
       "file": "stichier-heer-ik-roep-toon-1-groningen-1.vsa.mvsa.svg",
-      "sha256": "43367ebb97db20ca6681e4edb4f73bcc901aa48cae2d47f2a6d22d93d2f93c9a",
-      "generated_at": "2026-11-27T21:06:59+00:00"
+      "sha256": "aa5d44d1dc10c2fab79071de3645d6661f9753cf5d7b5a7bbb445d7967818448",
+      "generated_at": "2026-11-30T10:16:12+00:00"
     },
     "svg-translit-ksl": {
       "file": "stichier-heer-ik-roep-toon-1-groningen-1.vsa.mvsa.translit-ksl.svg",
-      "sha256": "9bff2da8523851121264596db07243461a883360f41abd58b9a60400784da371",
-      "generated_at": "2026-11-27T19:55:07+00:00"
+      "sha256": "29dcd79bd00b712e4b7ed5aac2ef2386f307b153122cb19d5b54194e9427d92e",
+      "generated_at": "2026-11-30T10:16:12+00:00"
     }
   }
 }

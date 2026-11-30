@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "kondak-maria-magdalena-toon-3-liturgikon.vsa.mvsa",
   "bron_sha256": "9f6ccedd7f33222f48fd7d09626ada21ae2e01a348863342f1a61e88c3b1cbb4",
-  "generated_at": "2026-11-27T20:59:54+00:00",
+  "invoer": {
+    "bron": "9f6ccedd7f33222f48fd7d09626ada21ae2e01a348863342f1a61e88c3b1cbb4",
+    "woorden": "925f3b418764c20881aa80117ee8e2927f0212d8f92c7d2aafa6caa9e7bedc64",
+    "template": "",
+    "recept": 1,
+    "sha256": "e973e26f5eca903769bbb0af79d82aa9e47be6960983e15990a9568ed9a310ef"
+  },
+  "generated_at": "2026-11-30T10:12:59+00:00",
   "products": {
     "from-ir": {
       "file": "kondak-maria-magdalena-toon-3-liturgikon.vsa.mvsa.from-ir.musicxml",
@@ -11,13 +18,13 @@
     },
     "lyrics": {
       "file": "kondak-maria-magdalena-toon-3-liturgikon.vsa.mvsa.lyrics.txt",
-      "sha256": "d69fd05c4305bf2bc5b58ca8b78917231f29b2b6630936f177455eebf9559b49",
-      "generated_at": "2026-11-27T19:41:34+00:00"
+      "sha256": "105497190fe325a83e12e41828eacccca57a9e36265ab661ff33d9afa1a090ee",
+      "generated_at": "2026-11-30T10:12:57+00:00"
     },
     "mp3": {
       "file": "kondak-maria-magdalena-toon-3-liturgikon.vsa.mvsa.mp3",
-      "sha256": "b2d9d25ed8ed9dedd71977d8bb9c07b445ce0c8abf2fa8c6099423e2b1b84674",
-      "generated_at": "2026-11-27T19:41:34+00:00"
+      "sha256": "44b72b339127549d7df8c9fb76d9ef1720f5bdcf0d724a6db27f0bdde8462548",
+      "generated_at": "2026-11-30T10:12:57+00:00"
     },
     "mxl": {
       "file": "kondak-maria-magdalena-toon-3-liturgikon.vsa.mvsa.mxl",
@@ -36,13 +43,13 @@
     },
     "svg": {
       "file": "kondak-maria-magdalena-toon-3-liturgikon.vsa.mvsa.svg",
-      "sha256": "f912e523a044b0392341054130342e9b0bae9ae053e4dc900dd23a693a4479d9",
-      "generated_at": "2026-11-27T20:59:54+00:00"
+      "sha256": "1d8578df0962a0984b7b1c17ad6d0cbe328a84f2167a7ce352d723a22fb557ec",
+      "generated_at": "2026-11-30T10:12:59+00:00"
     },
     "svg-translit-ksl": {
       "file": "kondak-maria-magdalena-toon-3-liturgikon.vsa.mvsa.translit-ksl.svg",
-      "sha256": "a6602ebf4ef85bd3f6c48a24a7c917608bf1576ae0b892f1b890efcfb5036289",
-      "generated_at": "2026-11-27T19:41:40+00:00"
+      "sha256": "42fd13f1d4b1f0269419b493a5296a4b2f09e023921e76aabb5bf526dfba61e2",
+      "generated_at": "2026-11-30T10:12:59+00:00"
     }
   }
 }

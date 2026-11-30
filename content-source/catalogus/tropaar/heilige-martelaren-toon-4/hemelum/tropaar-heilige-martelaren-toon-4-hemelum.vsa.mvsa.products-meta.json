@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "tropaar-heilige-martelaren-toon-4-hemelum.vsa.mvsa",
   "bron_sha256": "1a4e8880d5b6024dbf502ffe4fdd7b2fed00767e1cc1b86ccf4818f653c597d2",
-  "generated_at": "2026-11-27T21:03:32+00:00",
+  "invoer": {
+    "bron": "1a4e8880d5b6024dbf502ffe4fdd7b2fed00767e1cc1b86ccf4818f653c597d2",
+    "woorden": "b8dd56f85ae3e0b88c29cb52b4d1b41b6518bb11e90cf48ba4d7031f3ddd1f0f",
+    "template": "",
+    "recept": 1,
+    "sha256": "d1a5922f0669c5087da16b8d4bae3ffc2928779123281ba7e0e28124b7e86387"
+  },
+  "generated_at": "2026-11-30T10:17:51+00:00",
   "products": {
     "from-ir": {
       "file": "tropaar-heilige-martelaren-toon-4-hemelum.vsa.mvsa.from-ir.musicxml",
@@ -11,13 +18,13 @@
     },
     "lyrics": {
       "file": "tropaar-heilige-martelaren-toon-4-hemelum.vsa.mvsa.lyrics.txt",
-      "sha256": "125b122c2b81b75bdf556b72554fba859487687ce8e1059b02fb4c4c1ba5b78b",
-      "generated_at": "2026-11-27T19:56:19+00:00"
+      "sha256": "918fd0a080e732c98bacd23adadac1d336048c7a1f2ddcf1e72481688e756241",
+      "generated_at": "2026-11-30T10:17:48+00:00"
     },
     "mp3": {
       "file": "tropaar-heilige-martelaren-toon-4-hemelum.vsa.mvsa.mp3",
-      "sha256": "64d824d06bb1294b97c4708be863ded83e603c165e204da6221cc3f883d3e8b6",
-      "generated_at": "2026-11-27T19:56:19+00:00"
+      "sha256": "584e641c7541d5525eec1a2a7b3b033373e08ba21812484e227feb9d98f19248",
+      "generated_at": "2026-11-30T10:17:48+00:00"
     },
     "mxl": {
       "file": "tropaar-heilige-martelaren-toon-4-hemelum.vsa.mvsa.mxl",
@@ -36,13 +43,13 @@
     },
     "svg": {
       "file": "tropaar-heilige-martelaren-toon-4-hemelum.vsa.mvsa.svg",
-      "sha256": "660ff56a27ba19ec6bda6a7226e846498154a4c992187215013a30d49cf5e5e9",
-      "generated_at": "2026-11-27T21:03:32+00:00"
+      "sha256": "065c6033731abf59caacbea8ca00d9635f9f2957fc77ef005c8742fe018cace8",
+      "generated_at": "2026-11-30T10:17:51+00:00"
     },
     "svg-translit-ksl": {
       "file": "tropaar-heilige-martelaren-toon-4-hemelum.vsa.mvsa.translit-ksl.svg",
-      "sha256": "c97d26ed97a594488496444b653595addf81d070be00455e7890f3b3c406719b",
-      "generated_at": "2026-11-27T19:56:23+00:00"
+      "sha256": "34a166ebcdafc555e9322d9ca144818b142ba89c3b2615cc392407a7c300c5dc",
+      "generated_at": "2026-11-30T10:17:51+00:00"
     }
   }
 }

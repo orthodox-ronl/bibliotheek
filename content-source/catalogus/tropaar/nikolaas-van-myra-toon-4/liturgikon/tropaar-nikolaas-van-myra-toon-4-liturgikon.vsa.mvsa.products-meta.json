@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "tropaar-nikolaas-van-myra-toon-4-liturgikon.vsa.mvsa",
   "bron_sha256": "9cb1f28227db89bf3ea60ebb50f9615da44f0506737f249f10c744e8947e0bdf",
-  "generated_at": "2026-11-27T21:04:35+00:00",
+  "invoer": {
+    "bron": "9cb1f28227db89bf3ea60ebb50f9615da44f0506737f249f10c744e8947e0bdf",
+    "woorden": "689667b3430772f5b3af003a2aab7b8050c78128ed91a30d1867144711dfd3f1",
+    "template": "",
+    "recept": 1,
+    "sha256": "92507f8c3e824cd3e9d1d27789d65cf4f461b51774652344a980ea30fe4b2ca2"
+  },
+  "generated_at": "2026-11-30T10:18:56+00:00",
   "products": {
     "from-ir": {
       "file": "tropaar-nikolaas-van-myra-toon-4-liturgikon.vsa.mvsa.from-ir.musicxml",
@@ -11,13 +18,13 @@
     },
     "lyrics": {
       "file": "tropaar-nikolaas-van-myra-toon-4-liturgikon.vsa.mvsa.lyrics.txt",
-      "sha256": "01ae15dabf386f294f6e400069b48d77c2c37e61ae444d9a2583c81db7a3aaa5",
-      "generated_at": "2026-11-27T19:58:33+00:00"
+      "sha256": "c15a227210c1c01bc9f0ad876a32e1b99942b07e7307e67ab595b1521d966166",
+      "generated_at": "2026-11-30T10:18:53+00:00"
     },
     "mp3": {
       "file": "tropaar-nikolaas-van-myra-toon-4-liturgikon.vsa.mvsa.mp3",
-      "sha256": "225ae4c08d611259acfafe140905a34afdd66acdaa0ee33d9dccc6bb00c55686",
-      "generated_at": "2026-11-27T19:58:33+00:00"
+      "sha256": "609e3fdc7a3e6ff07f5cfc6885e4ec3d35ce57c950b3495f9bf1bcf20d66aac4",
+      "generated_at": "2026-11-30T10:18:53+00:00"
     },
     "mxl": {
       "file": "tropaar-nikolaas-van-myra-toon-4-liturgikon.vsa.mvsa.mxl",
@@ -36,13 +43,13 @@
     },
     "svg": {
       "file": "tropaar-nikolaas-van-myra-toon-4-liturgikon.vsa.mvsa.svg",
-      "sha256": "4315eb3b57e3f85801422244340aaefbe51676da86d02e0d135d21091f409da3",
-      "generated_at": "2026-11-27T21:04:35+00:00"
+      "sha256": "b8e29d659d59a51a2a445d7a0a39892a3ae31c905b72fe00ed6dce25ba0ab0ca",
+      "generated_at": "2026-11-30T10:18:56+00:00"
     },
     "svg-translit-ksl": {
       "file": "tropaar-nikolaas-van-myra-toon-4-liturgikon.vsa.mvsa.translit-ksl.svg",
-      "sha256": "a33926b4e038500a27f972a3a521baca769e8498cda92b447c4f4900c6fce855",
-      "generated_at": "2026-11-27T19:58:38+00:00"
+      "sha256": "78e3351e65373fabc2283494b1f3f97c113f1156bfd1115e03a5439a6baa2546",
+      "generated_at": "2026-11-30T10:18:56+00:00"
     }
   }
 }

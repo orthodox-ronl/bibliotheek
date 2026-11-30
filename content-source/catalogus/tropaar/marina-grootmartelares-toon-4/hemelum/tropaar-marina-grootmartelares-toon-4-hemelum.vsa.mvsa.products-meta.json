@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "tropaar-marina-grootmartelares-toon-4-hemelum.vsa.mvsa",
   "bron_sha256": "f771d990246f04c0347781efa36f8da37454b6765e094eea6ee7e2075b70168b",
-  "generated_at": "2026-11-27T21:04:28+00:00",
+  "invoer": {
+    "bron": "f771d990246f04c0347781efa36f8da37454b6765e094eea6ee7e2075b70168b",
+    "woorden": "f7e88c047cdfdc6015b5b7ccc1ea7a9979038a2cb4151e85a88e39b13dcf7372",
+    "template": "",
+    "recept": 1,
+    "sha256": "f07b7ab1259c2d4498adbd840aca25129d4ee8585478992d01d5df832bd04491"
+  },
+  "generated_at": "2026-11-30T10:18:45+00:00",
   "products": {
     "from-ir": {
       "file": "tropaar-marina-grootmartelares-toon-4-hemelum.vsa.mvsa.from-ir.musicxml",
@@ -11,13 +18,13 @@
     },
     "lyrics": {
       "file": "tropaar-marina-grootmartelares-toon-4-hemelum.vsa.mvsa.lyrics.txt",
-      "sha256": "41b8718a33a65f70f927abf109fa380808f0f35618f27a3db48ae71f8dd55814",
-      "generated_at": "2026-11-27T19:58:11+00:00"
+      "sha256": "ffd890528bceaccb7edd6a992f13338ea00d40bdcad2da2e7a1569d586db4dd9",
+      "generated_at": "2026-11-30T10:18:42+00:00"
     },
     "mp3": {
       "file": "tropaar-marina-grootmartelares-toon-4-hemelum.vsa.mvsa.mp3",
-      "sha256": "4e4c980b9d2a893c350e49b92ca500fd556f2f79a66d5c787c64dec9e65aa745",
-      "generated_at": "2026-11-27T19:58:11+00:00"
+      "sha256": "6b3464e9775904ac5710ce8a3b6b8ea8c368ff8ffd091d5d64373b308af55c06",
+      "generated_at": "2026-11-30T10:18:42+00:00"
     },
     "mxl": {
       "file": "tropaar-marina-grootmartelares-toon-4-hemelum.vsa.mvsa.mxl",
@@ -36,13 +43,13 @@
     },
     "svg": {
       "file": "tropaar-marina-grootmartelares-toon-4-hemelum.vsa.mvsa.svg",
-      "sha256": "d7d07c9724345cca67637905f7dc03c3f8d2b7dc85b26fb5b8ca6b375b9b220c",
-      "generated_at": "2026-11-27T21:04:28+00:00"
+      "sha256": "8ace46ebc8cd7e3ff337beec0a7d2e65dd107dc2fcf5c46fb2a6756daade60bf",
+      "generated_at": "2026-11-30T10:18:45+00:00"
     },
     "svg-translit-ksl": {
       "file": "tropaar-marina-grootmartelares-toon-4-hemelum.vsa.mvsa.translit-ksl.svg",
-      "sha256": "5229f02f797fd175acd201af7d1d0b1b75b52a0569164300c35967715c2cd0f3",
-      "generated_at": "2026-11-27T19:58:15+00:00"
+      "sha256": "49fb3ba99d1e09075aa28d4bb5c866baed8ce78d912a4442e80367f2f766280a",
+      "generated_at": "2026-11-30T10:18:45+00:00"
     }
   }
 }

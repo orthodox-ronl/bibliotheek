@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "tropaar-zondag-toon-4-groningen.vsa.mvsa",
   "bron_sha256": "1d7102fea80b8a00ffd0bf34ca64079fab49154030290b4c004cf9d65273e4d5",
-  "generated_at": "2026-11-27T21:05:38+00:00",
+  "invoer": {
+    "bron": "1d7102fea80b8a00ffd0bf34ca64079fab49154030290b4c004cf9d65273e4d5",
+    "woorden": "8080fa26607812af05913335a6cc29863d5c3c64d8fc505e81d05ae78bc2ddb9",
+    "template": "",
+    "recept": 1,
+    "sha256": "cb3d3075eba7373afe540bf13ae28f261ec09f34e09e1686cc48db5e54b8114d"
+  },
+  "generated_at": "2026-11-30T10:20:25+00:00",
   "products": {
     "from-ir": {
       "file": "tropaar-zondag-toon-4-groningen.vsa.mvsa.from-ir.musicxml",
@@ -11,13 +18,13 @@
     },
     "lyrics": {
       "file": "tropaar-zondag-toon-4-groningen.vsa.mvsa.lyrics.txt",
-      "sha256": "242083426afb357b7e407bed00f4b3a2721b80fe3bc946de5ff4fd67e9d19296",
-      "generated_at": "2026-11-27T20:01:56+00:00"
+      "sha256": "ce92b7e3d80731c264b2a2d9344febdff57d85c3e4d9b18837eb30cd25d53814",
+      "generated_at": "2026-11-30T10:20:22+00:00"
     },
     "mp3": {
       "file": "tropaar-zondag-toon-4-groningen.vsa.mvsa.mp3",
-      "sha256": "c55981cc81970659a4120e7e8ede08f16e58d91e4d96a6fd851063bda8cd5560",
-      "generated_at": "2026-11-27T20:01:56+00:00"
+      "sha256": "39f3ada28fb680d15d9229438ee4e83fbe4d01efb88f67e4f80773cd65361d77",
+      "generated_at": "2026-11-30T10:20:22+00:00"
     },
     "mxl": {
       "file": "tropaar-zondag-toon-4-groningen.vsa.mvsa.mxl",
@@ -36,13 +43,13 @@
     },
     "svg": {
       "file": "tropaar-zondag-toon-4-groningen.vsa.mvsa.svg",
-      "sha256": "d7d9ee5b4efe096551d7f496714de244efae7675310539d97b73c364362ac499",
-      "generated_at": "2026-11-27T21:05:38+00:00"
+      "sha256": "cc90a98295b440e7690799ee6a73474da971659505a380439d6e9fd89ce2116a",
+      "generated_at": "2026-11-30T10:20:25+00:00"
     },
     "svg-translit-ksl": {
       "file": "tropaar-zondag-toon-4-groningen.vsa.mvsa.translit-ksl.svg",
-      "sha256": "d9df8862a2fd11a6a5bc04aa968769ca1de965c0d874a342e9fd61e523e089fb",
-      "generated_at": "2026-11-27T20:02:02+00:00"
+      "sha256": "fd4a51a199aeee21567947686c1c89be8a25162f3df0568be6ad64204d5587ac",
+      "generated_at": "2026-11-30T10:20:25+00:00"
     }
   }
 }

@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "tropaar-mantel-moeder-gods-toon-4-hemelum.vsa.mvsa",
   "bron_sha256": "b218e23fe4e657a1c4784f95cf58571c4b66faf924f509a43eaa9a08eda011e4",
-  "generated_at": "2026-11-27T21:04:06+00:00",
+  "invoer": {
+    "bron": "b218e23fe4e657a1c4784f95cf58571c4b66faf924f509a43eaa9a08eda011e4",
+    "woorden": "a56241d7b2cb062eba62308e7b3c57f80257da8c38477934ed3545bc10dabcc2",
+    "template": "",
+    "recept": 1,
+    "sha256": "8347c1c08b5a8c5db4600f3447af9d16e7a32f2727094aa7205286207f19c58d"
+  },
+  "generated_at": "2026-11-30T10:18:24+00:00",
   "products": {
     "from-ir": {
       "file": "tropaar-mantel-moeder-gods-toon-4-hemelum.vsa.mvsa.from-ir.musicxml",
@@ -11,13 +18,13 @@
     },
     "lyrics": {
       "file": "tropaar-mantel-moeder-gods-toon-4-hemelum.vsa.mvsa.lyrics.txt",
-      "sha256": "27de00f07e5abf912bbfe805ae51d9793f9890106c2724b0141706558a1262bf",
-      "generated_at": "2026-11-27T19:57:27+00:00"
+      "sha256": "33a84a1b29520ea11bca297eb7e2a865e549de7d4cd1d4dbaf33bd7024639a79",
+      "generated_at": "2026-11-30T10:18:21+00:00"
     },
     "mp3": {
       "file": "tropaar-mantel-moeder-gods-toon-4-hemelum.vsa.mvsa.mp3",
-      "sha256": "0e62a9b360db599956023c98bb7043bffd9c1be04eddd3fa9261687a25133225",
-      "generated_at": "2026-11-27T19:57:27+00:00"
+      "sha256": "b6309b943640f48e280664cf56179eed55f5ce84a309d1f22488ebd0bdbafe80",
+      "generated_at": "2026-11-30T10:18:21+00:00"
     },
     "mxl": {
       "file": "tropaar-mantel-moeder-gods-toon-4-hemelum.vsa.mvsa.mxl",
@@ -36,13 +43,13 @@
     },
     "svg": {
       "file": "tropaar-mantel-moeder-gods-toon-4-hemelum.vsa.mvsa.svg",
-      "sha256": "408f47282c08d5b0fd404c2614ea698b0bdc5914b5bf3244ace77e38c4a172ed",
-      "generated_at": "2026-11-27T21:04:06+00:00"
+      "sha256": "d132073f6f2d32f5f4e071d1e4bf4bcaed8ef6c8e2fa734c47d7bb374fc042c7",
+      "generated_at": "2026-11-30T10:18:24+00:00"
     },
     "svg-translit-ksl": {
       "file": "tropaar-mantel-moeder-gods-toon-4-hemelum.vsa.mvsa.translit-ksl.svg",
-      "sha256": "4101f67a0fd59fb480f889d67bfcf47bb0bb84528f4ae58fecef496a7101a1a3",
-      "generated_at": "2026-11-27T19:57:31+00:00"
+      "sha256": "0a258e6742438e07f348fb3f9313cb2df4b8be7c1e7a869e9b6c85d37ebe021b",
+      "generated_at": "2026-11-30T10:18:24+00:00"
     }
   }
 }

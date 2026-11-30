@@ -1,23 +1,35 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "moeder-godslied-20d-in-waarheid-hemelum.mscz",
   "bron_sha256": "fd625c4410b596190a053e3c845c9c5882b7ce6cf57f2ae9bc5c0aa247c52a93",
-  "generated_at": "2026-11-24T13:22:15+00:00",
+  "invoer": {
+    "bron": "fd625c4410b596190a053e3c845c9c5882b7ce6cf57f2ae9bc5c0aa247c52a93",
+    "woorden": "",
+    "template": "",
+    "recept": 1,
+    "sha256": "97ad4a05804cbcf853dfbc75453c8f72689a44614f71119a19e96499aa34aaf9"
+  },
+  "generated_at": "2026-11-30T10:06:08+00:00",
   "products": {
+    "lyrics": {
+      "file": "moeder-godslied-20d-in-waarheid-hemelum.mscz.lyrics.txt",
+      "sha256": "d1a1364478979348f7550a9d29c6722ab414ae4039d556cbdf6182a6f047bb8d",
+      "generated_at": "2026-11-30T10:06:08+00:00"
+    },
     "mp3": {
       "file": "moeder-godslied-20d-in-waarheid-hemelum.mscz.mp3",
-      "sha256": "c777243e85cf297bf6dddfa05b8597e9728e3c9b927225640812bf0e4f7a747d",
-      "generated_at": "2026-11-24T13:12:00+00:00"
+      "sha256": "c726be78dfdbe8aab9db6f55d3557029966558149df8a46b29ace67fd42a2e3d",
+      "generated_at": "2026-11-30T10:06:08+00:00"
     },
     "mxl": {
       "file": "moeder-godslied-20d-in-waarheid-hemelum.mscz.mxl",
-      "sha256": "7eb74024a94fe17ffb7207035d901558e8f5f1f43d32654b5326712692c9e229",
-      "generated_at": "2026-11-24T13:22:15+00:00"
+      "sha256": "0f9e4bc66e97bf9be86fb182bbe13a98d882db21f1e01fe5e9df818ff2d90f87",
+      "generated_at": "2026-11-30T10:06:08+00:00"
     },
     "svg": {
       "file": "moeder-godslied-20d-in-waarheid-hemelum.mscz.svg",
-      "sha256": "3c9538d5df4dc337e94ebc1b5cb78b9f941f34c786ead3ca1b95c33190f0c67d",
-      "generated_at": "2026-11-24T12:23:56+00:00"
+      "sha256": "2943ad6b9b219726ffb3f0ba734b00015d27ab4ff7a561bba41bbba8229c84c6",
+      "generated_at": "2026-11-30T10:06:08+00:00"
     }
   }
 }

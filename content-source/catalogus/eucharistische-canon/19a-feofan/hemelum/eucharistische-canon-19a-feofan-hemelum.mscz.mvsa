@@ -1,138 +1,132 @@
 ---
+titel: Zonder titel
 taal: nl
+zoektekst: |-
+  Barmhartigheid, vrede, een offer, een offer van lof en met uw geest Wij hebben ze bij de Heer Het is waardig en recht U te aanbidden de Vader en de Zoon, en de Heilige Geest, de Eenwezenlijke en Ondeelbare Drievuldigheid Heilig, heilig, heilig de Heer Sabaoth, vol zijn hemel en aarde van Uw heerlijkheid Hosanna, hosanna in den hoge Gezegendis Hij, die komt in de Naam des Heren Hosannain den hoge Amen, amen U bezingen wij, U zegenen wij, U danken wij, o Heer en wij bidden U, en wij bidden U onze God, onze God, onze God
+do: G4
+mode: major
+tempo: 131
 ---
-
 # vsa-partituur-sha256: 8843b232559784f6653220d3cda3f4743e8073b61c2e4f3f1b286563575609d8
 # vsa-source-kind: partituur
-# vsa-generated-at: 2026-10-28T09:21:06+00:00
+# vsa-generated-at: 2026-11-30T10:21:19+00:00
 # vsa-generator: import-mvsa
-# Imported: (19a) Eucharistische kanon
-#  ##########################################################################  #
-#  #                                                                        #  #
-#  #   WAARSCHUWING:                                                        #  #
-#  #                                                                        #  #
-#  #   DIT BESTAND IS GEÏMPORTEERD UIT EEN PARTITUUR EN IS EEN SCHETS.      #  #
-#  #   CONTROLEER VÓÓR OPNAME IN DE CATALOGUS TEN MINSTE:                   #  #
-#  #   - woordstreepjes (te veel / te weinig / valse koppelingen)           #  #
-#  #   - lettergreepgrenzen in recite ( ... )                               #  #
-#  #   - uitlijning A/T/B t.o.v. L/S (verschoven of ontbrekende -)          #  #
-#  #   - ritme & / duren / maatstrepen t.o.v. de bronpartituur              #  #
-#  #   - ontbrekende metadata (bijv. @tempo) die niet meekwam bij import    #  #
-#  #                                                                        #  #
-#  ##########################################################################  #
+@title "Zonder titel"
 @do G4
 @mode major
+@tempo 131
 @oct S=0 A=-1 T=-1 B=-2
 
 @sectie schets
 #maat 1
-L: Barm | -har~&~-tig-heid, | vre~&~-de, een | of_-fer, een | of.&.&.&.&~&~       |
-S: f#4  | g4&f#4  g4  a4    | b4&d5  c5  b4  | a4  -    -   | b4&a4&g4&f#4&g4&b4  |
-A: d#4  | e4&d#4  e4  f#4   | g4&b4  a4  g4  | f#4 -    -   | g4&f#4&e4&d#4&e4&g4 |
-T: b3   | -&-     -   d4    | -&-    -   -   | -   -    -   | -&b3&-&-&-&-        |
-B: b2   | e3&b2   e3  d3    | g3&-   f#3 g3  | d3  -    -   | -&e3&b2&e3&-&-      |
+L: Barm | -har~&~ -tig-heid, | vre~&~ -de, een | of_-fer, een | of.&. &.&.  &~&~  |
+S: f#-  | g   &f#- g   a     | b   &d  c   b   | a   -    -   | b  &a &g&f#-&g&b  |
+A: d#   | e   &d#  e   f#    | g+  &b+ a+  g+  | f#  -    -   | g+ &f#&e&d# &e&g+ |
+T: b    | -   &-   -   d     | -   &-  -   -   | -   -    -   | -  &b &-&-  &-&-  |
+B: b    | e   &b   e   d     | g+  &-  f#  g+  | d   -    -   | -  &e &b&e  &-&-  |
 
 #maat 6
-L: ().&.&.&.   -fer van | lof__ | en_ met~&~ | uw.&.&.&.&_      | geest__ | Wij |
-S: c5&b4&a4&g4  f#4 -   | g4    | f#4 g4&b4  | c5&b4&a4&g4&f#4  | g4      | b4  |
-A: a4&g4&f#4&e4 d#4 -   | e4    | d#4 e4&g4  | a4&g4&f#4&e4&d#4 | e4      | g4  |
-T: a3&b3&c4&b3  -   -   | -     | -   -&-    | a3&b3&c4&b3&-    | -       | d4  |
-B: -&-&d#3&e3   b2  -   | e3    | b2  e3&-   | -&d#3&e3&b2&-    | e3      | g3  |
+L: ().&. &. &.-fer van | lof__ | en_ met~&~  | uw.&. &. &.&_   | geest__ | Wij |
+S: c  &b &a &g f#- -   | g     | f#- g   &b  | c  &b &a &g&f#- | g       | b   |
+A: a+ &g+&f#&e d#  -   | e     | d#  e   &g+ | a+ &g+&f#&e&d#  | e       | g+  |
+T: a  &b &c &b -   -   | -     | -   -   &-  | a  &b &c &b&-   | -       | d   |
+B: -  &- &d#&e b   -   | e     | b   e   &-  | -  &d#&e &b&-   | e       | g+  |
 
 #maat 12
-L: heb_-ben ze | bij~&.&.&~  de | Heer__ | Het is | waar~&~&~&~  | -dig_ en~&~  |
-S: -    a4  b4 | c5&b4&c5&d5 c5 | b4     | f#4 -  | g4&b4&a4&g4  | f#4   g4&a4  |
-A: -    f#4 g4 | a4&g4&a4&b4 a4 | g4     | d#4 -  | e4&g4&f#4&e4 | d#4   e4&f#4 |
-T: -    -   -  | -&-&-&-     -  | -      | b3  -  | -&-&-&-      | -     -&d4   |
-B: -    d3  -  | -&-&-&-     -  | g3     | b2  -  | e3&-&d#3&e3  | b2    e3&d3  |
+L: heb_-ben ze | bij~&. &. &~  de | Heer__ | Het is | waar~&~ &~ &~ | -dig_ en~&~  |
+S: -    a   b  | c   &b &c &d  c  | b      | f#- -  | g    &b &a &g | f#-   g  &a  |
+A: -    f#  g+ | a+  &g+&a+&b+ a+ | g+     | d#  -  | e    &g+&f#&e | d#    e  &f# |
+T: -    -   -  | -   &- &- &-  -  | -      | b   -  | -    &- &- &- | -     -  &d  |
+B: -    d   -  | -   &- &- &-  -  | g+     | b   -  | e    &- &d#&e | b     e  &d  |
 
 #maat 18
-L: recht~&~&~&~ | U_  te aan | -bid.&.&.&.  -den de | Va.&.-der.&. en  de |
-S: b4&d5&c5&b4  | a4  -  -   | b4&a4&g4&f#4  g4  b4 | c5&b4 a4&g4  f#4 -  |
-A: g4&b4&a4&g4  | f#4 -  -   | g4&f#4&e4&d#4 e4  g4 | a4&g4 f#4&e4 d#4 -  |
-T: -&-&-&-      | -   -  -   | -&c4&b3&-     -   -  | a3&b3 c4&b3  -   -  |
-B: g3&-&f#3&g3  | d3  -  -   | g2&a2&b2&-    e3  -  | -&-   d#3&e3 b2  -  |
+L: recht~&~ &~ &~  | U_ te aan | -bid.&. &.&. -den de | Va.&. -der.&. en  de |
+S: b     &d &c &b  | a  -  -   | b   &a &g&f#- g   b  | c  &b  a   &g f#- -  |
+A: g+    &b+&a+&g+ | f# -  -   | g+  &f#&e&d#  e   g+ | a+ &g+ f#  &e d#  -  |
+T: -     &- &- &-  | -  -  -   | -   &c &b&-   -   -  | a  &b  c   &b -   -  |
+B: g+    &- &f#&g+ | d  -  -   | g   &a &b&-   e   -  | -  &-  d#  &e b   -  |
 
 #maat 22
-L: Zoon,~&~&~&~ | ()-.&.&~&~  | en de Hei~&~ | ()~&.&. -li-ge |
-S: g4&b4&a4&g4  | f#4&r&r&r   | b4 -  a4&b4  | c5&b4&c5 d5 c5 |
-A: e4&g4&f#4&e4 | d#4&-&-&-   | g4 -  f#4&g4 | a4&g4&a4 b4 a4 |
-T: -&-&-&-      | -&c4&b3&a3  | d4 -  -&-    | -&-&-    -  -  |
-B: e3&-&d#3&e3  | b2&c3&b2&a2 | g2 -  d3&-   | -&-&-    -  -  |
+L: Zoon,~&~ &~ &~ | ()-.&.&~&~ | en de Hei~&~  | ()~&. &. -li-ge |
+S: g     &b &a &g | f#- &r&r&r | b  -  a   &b  | c  &b &c  d  c  |
+A: e     &g+&f#&e | d#  &-&-&- | g+ -  f#  &g+ | a+ &g+&a+ b+ a+ |
+T: -     &- &- &- | -   &c&b&a | d  -  -   &-  | -  &- &-  -  -  |
+B: e     &- &d#&e | b   &c&b&a | g  -  d   &-  | -  &- &-  -  -  |
 
 #maat 26
-L: Geest,_ de.&.  Een.&. | -we_-zen-lij | -ke_ en On  | -deel~&~-ba~&~  |
-S: b4      a4&b4  a4&g4  | b4   a4  -   | g4   -  a4  | b4&d5    c5&b4  |
-A: g4      f#4&g4 f#4&e4 | g4   f#4 -   | e4   -  f#4 | g4&b4    a4&g4  |
-T: -       -&-    -&b3   | -    -   -   | -    -  d4  | -&-      -&-    |
-B: g3      d3&-   -&e3   | b2   -   -   | e3   -  d3  | g3&-     f#3&g3 |
+L: Geest,_ de.&.  Een.&. | -we_-zen-lij | -ke_ en On | -deel~&~-ba~&~  |
+S: b       a  &b  a   &g | b    a   -   | g    -  a  | b    &d  c  &b  |
+A: g+      f# &g+ f#  &e | g+   f#  -   | e    -  f# | g+   &b+ a+ &g+ |
+T: -       -  &-  -   &b | -    -   -   | -    -  d  | -    &-  -  &-  |
+B: g+      d  &-  -   &e | b    -   -   | e    -  d  | g+   &-  f# &g+ |
 
 #maat 30
-L: -re_ Drie_ | -vul.&.&.&.&~&~     | ().&.&.&.&~     -dig | -heid__ | Hei_-lig,_ |
-S: a4   -     | b4&a4&g4&f#4&g4&b4  | c5&b4&a4&g4&f#4  -   | g4      | b4   -     |
-A: f#4  -     | g4&f#4&e4&d#4&e4&g4 | a4&g4&f#4&e4&d#4 -   | e4      | g4   -     |
-T: -    -     | -&c4&b3&-&-&-       | a3&b3&c4&b3&-    -   | -       | d4   -     |
-B: d3   -     | g2&a2&b2&e3&-&-     | -&-&d#3&e3&b2    -   | e3      | g3   -     |
+L: -re_ Drie_ | -vul.&. &.&.  &~&~ | ().&. &. &.&~  -dig | -heid__ | Hei_-lig,_ |
+S: a    -     | b   &a &g&f#-&g&b  | c  &b &a &g&f#- -   | g       | b    -     |
+A: f#   -     | g+  &f#&e&d# &e&g+ | a+ &g+&f#&e&d#  -   | e       | g+   -     |
+T: -    -     | -   &c &b&-  &-&-  | a  &b &c &b&-   -   | -       | d    -     |
+B: d    -     | g   &a &b&e  &-&-  | -  &- &d#&e&b   -   | e       | g+   -     |
 
 #maat 35
-L: hei_-lig,_ | hei~&~-lig de | Heer_ Sa-ba  | -oth,~&~&~&~ | vol_ zijn_ |
-S: a4   -     | g4&b4  a4  g4 | f#4   g4 a4  | b4&d5&c5&b4  | a4   -     |
-A: f#4  -     | e4&g4  f#4 e4 | d#4   e4 f#4 | g4&b4&a4&g4  | f#4  -     |
-T: -    -     | b3&-   -   -  | -     -  d4  | -&-&-&-      | -    -     |
-B: d3   -     | e3&-   d#3 e3 | b2    e3 d3  | g3&-&f#3&g3  | d3   -     |
+L: hei_-lig,_ | hei~&~ -lig de | Heer_ Sa-ba | -oth,~&~ &~ &~ | vol_ zijn_ |
+S: a    -     | g   &b  a   g  | f#-   g  a  | b    &d &c &b  | a    -     |
+A: f#   -     | e   &g+ f#  e  | d#    e  f# | g+   &b+&a+&g+ | f#   -     |
+T: -    -     | b   &-  -   -  | -     -  d  | -    &- &- &-  | -    -     |
+B: d    -     | e   &-  d#  e  | b     e  d  | g+   &- &f#&g+ | d    -     |
 
 #maat 40
-L: he.&.&.&.    -mel en | aar.&.-de.&.  van Uw | heer-.-lijk.-heid Ho  |
-S: b4&a4&g4&f#4  g4  b4 | c5&b4  a4&g4  f#4 -  | g4     f#4   g4   a4  |
-A: g4&f#4&e4&d#4 e4  g4 | a4&g4  f#4&e4 d#4 -  | e4     d#4   e4   f#4 |
-T: -&c4&b3&-     -   -  | a3&b3  c4&b3  -   -  | -      -     -    d4  |
-B: g2&a2&b2&-    e3  -  | -&-    d#3&e3 b2  -  | e3     b2    e3   d3  |
+L: he.&. &.&.  -mel en | aar.&. -de.&. van Uw | heer-.-lijk.-heid Ho |
+S: b  &a &g&f#- g   b  | c   &b  a  &g f#- -  | g      f#-   g    a  |
+A: g+ &f#&e&d#  e   g+ | a+  &g+ f# &e d#  -  | e      d#    e    f# |
+T: -  &c &b&-   -   -  | a   &b  c  &b -   -  | -      -     -    d  |
+B: g  &a &b&-   e   -  | -   &-  d# &e b   -  | e      b     e    d  |
 
 #maat 43
-L: -san-na,. ho.-san-na | in den.&. ho~&~ | -ge_. Ge | -ze-gend.-is. Hij, die |
-S: b4   -    -   a4  b4 | c5 b4&c5  d5&c5 | b4    -  | -   -     -   a4   b4  |
-A: g4   -    -   f#4 g4 | a4 g4&a4  b4&a4 | g4    -  | -   -     -   f#4  g4  |
-T: -    -    -   -   -  | -  -&-    -&-   | -     -  | -   -     -   -    -   |
-B: g3   -    -   d3  -  | -  -&-    -&-   | g3    -  | -   -     -   d3   -   |
+L: -san-na,. ho.-san-na | in den.&.  ho~&~  | -ge_. Ge | -ze-gend.-is. Hij, die |
+S: b    -    -   a   b  | c  b   &c  d  &c  | b     -  | -   -     -   a    b   |
+A: g+   -    -   f#  g+ | a+ g+  &a+ b+ &a+ | g+    -  | -   -     -   f#   g+  |
+T: -    -    -   -   -  | -  -   &-  -  &-  | -     -  | -   -     -   -    -   |
+B: g+   -    -   d   -  | -  -   &-  -  &-  | g+    -  | -   -     -   d    -   |
 
 #maat 47
-L: komt~&.&. in de | Naam_. des.&. | He_-ren Ho | -san.&.-na.&. -in den |
-S: c5&b4&c5  d5 c5 | b4     c5&b4  | a4  -   -  | b4&a4   g4&f#4 g4 b4  |
-A: a4&g4&a4  b4 a4 | g4     a4&g4  | f#4 -   -  | g4&f#4  e4&d#4 e4 g4  |
-T: -&-&-     -  -  | -      -&-    | -   -   -  | -&c4    b3&-   -  -   |
-B: -&-&-     -  -  | g3     f#3&g3 | d3  -   -  | g2&a2   b2&-   e3 -   |
+L: komt~&. &.  in de | Naam_. des.&.  | He_-ren Ho | -san.&.-na.&.  -in den |
+S: c    &b &c  d  c  | b      c   &b  | a   -   -  | b   &a  g  &f#- g  b   |
+A: a+   &g+&a+ b+ a+ | g+     a+  &g+ | f#  -   -  | g+  &f# e  &d#  e  g+  |
+T: -    &- &-  -  -  | -      -   &-  | -   -   -  | -   &c  b  &-   -  -   |
+B: -    &- &-  -  -  | g+     f#  &g+ | d   -   -  | g   &a  b  &-   e  -   |
 
 #maat 51
-L: ho.&.&.&.&_      | -ge__ | A_ -men,_ | a_&~&~    | ()~&.&.&~&~    | -men__ | U   be |
-S: c5&b4&a4&g4&f#4  | g4    | f#4 g4    | b4&a4&b4  | c5&b4&c5&d5&c5 | b4     | f#4 -  |
-A: a4&g4&f#4&e4&d#4 | e4    | d#4 e4    | g4&f#4&g4 | a4&g4&a4&b4&a4 | g4     | d#4 -  |
-T: a3&b3&c4&b3&-    | -     | -   -     | d4&-&-    | -&-&-&-&-      | -      | b3  -  |
-B: -&d#3&e3&b2&-    | e3    | b2  e3    | g3&-&d3   | -&-&-&-&-      | g3     | b2  -  |
+L: ho.&. &. &.&_   | -ge__ | A_ -men,_ | a_&~ &~  | ()~&. &. &~ &~  | -men__ | U   be |
+S: c  &b &a &g&f#- | g     | f#- g     | b &a &b  | c  &b &c &d &c  | b      | f#- -  |
+A: a+ &g+&f#&e&d#  | e     | d#  e     | g+&f#&g+ | a+ &g+&a+&b+&a+ | g+     | d#  -  |
+T: a  &b &c &b&-   | -     | -   -     | d &- &-  | -  &- &- &- &-  | -      | b   -  |
+B: -  &d#&e &b&-   | e     | b   e     | g+&- &d  | -  &- &- &- &-  | g+     | b   -  |
 
 #maat 58
-L: -zin~&~&~ | -gen wij,_&~ U  | ()~ ze~&~-ge  | -nen wij,_&~ U_ | dan-.&.&~-ken |
-S: g4&b4&a4  | g4   f#4&r   g4 | a4  b4&d5 c5  | b4   a4&r    -  | b4&a4&g4  f#4 |
-A: e4&g4&f#4 | e4   d#4&r   e4 | f#4 g4&b4 a4  | g4   f#4&r   -  | g4&f#4&e4 d#4 |
-T: -&-&-     | -    -&r     -  | d4  -&-   -   | -    -&r     -  | -&c4&b3   -   |
-B: e3&-&d#3  | e3   b2&r    e3 | d3  g3&-  f#3 | g3   d3&r    -  | g2&a2&b2  -   |
+L: -zin~&~ &~ | -gen wij,_&~ U | () ze~&~ -ge | -nen wij,_&~ U_ | dan-.&. &~-ken |
+S: g   &b &a  | g    f#-  &r g | a  b  &d  c  | b    a    &r -  | b    &a &g f#- |
+A: e   &g+&f# | e    d#   &r e | f# g+ &b+ a+ | g+   f#   &r -  | g+   &f#&e d#  |
+T: -   &- &-  | -    -    &r - | d  -  &-  -  | -    -    &r -  | -    &c &b -   |
+B: e   &- &d# | e    b    &r e | d  g+ &-  f# | g+   d    &r -  | g    &a &b -   |
 
 #maat 63
-L: wij,_&~ o_ | Heer-.&.&~&~ | ()_&~ en wij | bid~&~&~ -den | U,-.&.&~&~  |
-S: g4&r    b4 | c5&b4&a4&g4  | f#4&r -  -   | g4&b4&a4  g4  | f#4&r&r&r   |
-A: e4&r    g4 | a4&g4&f#4&e4 | d#4&r -  -   | e4&g4&f#4 e4  | d#4&-&-&-   |
-T: -&r     -  | a3&b3&c4&b3  | -&r   -  -   | -&-&-     -   | -&c4&b3&a3  |
-B: e3&r    -  | -&-&d#3&e3   | b2&r  -  -   | e3&-&d#3  e3  | b2&c3&b2&a2 |
+L: wij,_&~ o_ | Heer-.&. &~ &~ | ()_&~ en wij | bid~&~ &~ -den | U,-.&.&~&~ |
+S: g    &r b  | c     &b &a &g | f#-&r -  -   | g   &b &a  g   | f#- &r&r&r |
+A: e    &r g+ | a+    &g+&f#&e | d# &r -  -   | e   &g+&f# e   | d#  &-&-&- |
+T: -    &r -  | a     &b &c &b | -  &r -  -   | -   &- &-  -   | -   &c&b&a |
+B: e    &r -  | -     &- &d#&e | b  &r -  -   | e   &- &d# e   | b   &c&b&a |
 
 #maat 68
-L: en wij bid-den | U~&.&.   on-ze | God,_&~ on-ze.&.  | God,-.&.&~&~  | on_&~-ze |
-S: b4 -   a4  b4  | c5&b4&c5 d5 c5 | b4&r    -  c5&b4  | a4&b4&a4&g4   | f#4&- -  |
-A: g4 -   f#4 g4  | a4&g4&a4 b4 a4 | g4&r    -  a4&g4  | f#4&g4&f#4&e4 | -&d#4 -  |
-T: d4 -   -   -   | -&-&-    -  -  | -&r     -  -&-    | -&-&-&b3      | c4&b3 -  |
-B: g2 -   d3  -   | -&-&-    -  -  | g3&r    -  f#3&g3 | d3&g3&d3&e3   | a2&b2 -  |
+L: en wij bid-den | U~&. &.  on-ze | God,_&~ on-ze.&.  | God,-.&. &~ &~ | on_&~ -ze |
+S: b  -   a   b   | c &b &c  d  c  | b    &r -  c  &b  | a     &b &a &g | f#-&-  -  |
+A: g+ -   f#  g+  | a+&g+&a+ b+ a+ | g+   &r -  a+ &g+ | f#    &g+&f#&e | -  &d# -  |
+T: d  -   -   -   | - &- &-  -  -  | -    &r -  -  &-  | -     &- &- &b | c  &b  -  |
+B: g  -   d   -   | - &- &-  -  -  | g+   &r -  f# &g+ | d     &g+&d &e | a  &b  -  |
 
 #maat 73
 L: God__ ||
-S: g4    ||
-A: e4    ||
+S: g     ||
+A: e     ||
 T: -     ||
-B: e3    ||
+B: e     ||
+

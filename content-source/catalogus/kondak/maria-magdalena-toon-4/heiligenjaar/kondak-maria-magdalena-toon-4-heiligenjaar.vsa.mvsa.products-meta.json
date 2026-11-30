@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "kondak-maria-magdalena-toon-4-heiligenjaar.vsa.mvsa",
   "bron_sha256": "92d2dfafedd993fcc9d93042832016cf76b6f6344f3be3b094a7c04a599e2983",
-  "generated_at": "2026-11-27T21:00:00+00:00",
+  "invoer": {
+    "bron": "92d2dfafedd993fcc9d93042832016cf76b6f6344f3be3b094a7c04a599e2983",
+    "woorden": "259f1c51a3248b9850337fa8157b908fea3b69cb83115e6859e37f2aacd342a4",
+    "template": "",
+    "recept": 1,
+    "sha256": "a61246f91cf669d46950045fde6a2d207f52e9e183a465cb396abe17087e5f9c"
+  },
+  "generated_at": "2026-11-30T10:13:05+00:00",
   "products": {
     "from-ir": {
       "file": "kondak-maria-magdalena-toon-4-heiligenjaar.vsa.mvsa.from-ir.musicxml",
@@ -11,13 +18,13 @@
     },
     "lyrics": {
       "file": "kondak-maria-magdalena-toon-4-heiligenjaar.vsa.mvsa.lyrics.txt",
-      "sha256": "587fb685d985738b12d424fb764d79a1279c3fdd1665707d6b0517fbdeb0f20e",
-      "generated_at": "2026-11-27T19:41:48+00:00"
+      "sha256": "f159eb2557b71d2ed1987329e24ceb1d6819474aaf7f7f596d5d1dbb4c8cf1fb",
+      "generated_at": "2026-11-30T10:13:02+00:00"
     },
     "mp3": {
       "file": "kondak-maria-magdalena-toon-4-heiligenjaar.vsa.mvsa.mp3",
-      "sha256": "66ecfbf0b029f0e2dc659eaffea59f8a064f6134a04914ec777bca53b46fea97",
-      "generated_at": "2026-11-27T19:41:48+00:00"
+      "sha256": "a4eadf5c3045d8b78dbf912468a80e5f16d90ba5d4982b6b95585c20a0618763",
+      "generated_at": "2026-11-30T10:13:02+00:00"
     },
     "mxl": {
       "file": "kondak-maria-magdalena-toon-4-heiligenjaar.vsa.mvsa.mxl",
@@ -36,13 +43,13 @@
     },
     "svg": {
       "file": "kondak-maria-magdalena-toon-4-heiligenjaar.vsa.mvsa.svg",
-      "sha256": "5d9110108da7a2912a0e896d742e7f4aada32afd1e06635ea8096f531e73ee4c",
-      "generated_at": "2026-11-27T21:00:00+00:00"
+      "sha256": "46e575f9d66d3e9cf034f486ac078d9f078ece122bda18c9070a528d0e6637c0",
+      "generated_at": "2026-11-30T10:13:05+00:00"
     },
     "svg-translit-ksl": {
       "file": "kondak-maria-magdalena-toon-4-heiligenjaar.vsa.mvsa.translit-ksl.svg",
-      "sha256": "954d9c010509713f5dc01e5f5395831de53f53547b53002bcb617f9129450bfa",
-      "generated_at": "2026-11-27T19:41:55+00:00"
+      "sha256": "620c52b6f4e55f87b4b316fb32b1fd1be97ee7c9e6e2a32df091ece351c1cd1d",
+      "generated_at": "2026-11-30T10:13:05+00:00"
     }
   }
 }

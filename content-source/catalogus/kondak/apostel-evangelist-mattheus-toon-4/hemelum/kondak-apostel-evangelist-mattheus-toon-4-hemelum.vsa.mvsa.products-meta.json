@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "kondak-apostel-evangelist-mattheus-toon-4-hemelum.vsa.mvsa",
   "bron_sha256": "e63526a2f31d0e092ac3d8786b5d484aa4331ac2db2871b9327afecc281f8786",
-  "generated_at": "2026-11-27T20:58:42+00:00",
+  "invoer": {
+    "bron": "e63526a2f31d0e092ac3d8786b5d484aa4331ac2db2871b9327afecc281f8786",
+    "woorden": "7eee52e5ee096fa88b11569a4ba945fe12d95d2c47bd932f166820fa4e2bd13d",
+    "template": "",
+    "recept": 1,
+    "sha256": "008bfea8cb8224602b0920cc40de7b9f52cdf14043cbe0c9799b8419b71336da"
+  },
+  "generated_at": "2026-11-30T10:11:49+00:00",
   "products": {
     "from-ir": {
       "file": "kondak-apostel-evangelist-mattheus-toon-4-hemelum.vsa.mvsa.from-ir.musicxml",
@@ -11,13 +18,13 @@
     },
     "lyrics": {
       "file": "kondak-apostel-evangelist-mattheus-toon-4-hemelum.vsa.mvsa.lyrics.txt",
-      "sha256": "20c74ceeaf75dee42087cc9d3cf357ae2e67a3c4591623b263235b690b21a3cd",
-      "generated_at": "2026-11-27T19:39:00+00:00"
+      "sha256": "2a7988534a1b7b34e90a97701fb3be280b317ec00a53288501e4beacfca0ccae",
+      "generated_at": "2026-11-30T10:11:47+00:00"
     },
     "mp3": {
       "file": "kondak-apostel-evangelist-mattheus-toon-4-hemelum.vsa.mvsa.mp3",
-      "sha256": "29a7fb21fee0a06139ddf5696b0471248b02214d8241e49b71665fb6b327f29c",
-      "generated_at": "2026-11-27T19:39:00+00:00"
+      "sha256": "c510abfe6140cda76037159b5028d2ecbec35078ff23d252d14a79783bfc079b",
+      "generated_at": "2026-11-30T10:11:47+00:00"
     },
     "mxl": {
       "file": "kondak-apostel-evangelist-mattheus-toon-4-hemelum.vsa.mvsa.mxl",
@@ -36,13 +43,13 @@
     },
     "svg": {
       "file": "kondak-apostel-evangelist-mattheus-toon-4-hemelum.vsa.mvsa.svg",
-      "sha256": "3c84949a02a4aff292e6bade0bdb5d997abfa8ee116ed8027103b1fff4230943",
-      "generated_at": "2026-11-27T20:58:42+00:00"
+      "sha256": "6bc327421844bc27e822aea2d560776bca00be59dc4e28c95b75adbeea26aedf",
+      "generated_at": "2026-11-30T10:11:49+00:00"
     },
     "svg-translit-ksl": {
       "file": "kondak-apostel-evangelist-mattheus-toon-4-hemelum.vsa.mvsa.translit-ksl.svg",
-      "sha256": "f93ec7620c9a93b3e5a75a0366d7644df60a4890f6b7aa6e79c8160c3f51d319",
-      "generated_at": "2026-11-27T19:39:05+00:00"
+      "sha256": "8b4e99a0a1e22fa93c3efb90b3acb3f944f881a6e6c8054e7e0226bd34057e3d",
+      "generated_at": "2026-11-30T10:11:49+00:00"
     }
   }
 }

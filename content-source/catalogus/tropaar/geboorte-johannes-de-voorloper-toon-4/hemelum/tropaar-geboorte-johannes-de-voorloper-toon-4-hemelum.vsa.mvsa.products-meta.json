@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "tropaar-geboorte-johannes-de-voorloper-toon-4-hemelum.vsa.mvsa",
   "bron_sha256": "eefeffe900129da221f4710e3c3886a7473fb388625cca90e297a9e528294d07",
-  "generated_at": "2026-11-27T21:03:05+00:00",
+  "invoer": {
+    "bron": "eefeffe900129da221f4710e3c3886a7473fb388625cca90e297a9e528294d07",
+    "woorden": "354e963b331a40b88fb5f651fefe99de4a59e475f86d8f53ecb6ad834e771356",
+    "template": "",
+    "recept": 1,
+    "sha256": "c7b597f38b51f1955967d6981e8092b82f25eff6cd4b3640c0cbf8f61d1a2618"
+  },
+  "generated_at": "2026-11-30T10:17:20+00:00",
   "products": {
     "from-ir": {
       "file": "tropaar-geboorte-johannes-de-voorloper-toon-4-hemelum.vsa.mvsa.from-ir.musicxml",
@@ -11,13 +18,13 @@
     },
     "lyrics": {
       "file": "tropaar-geboorte-johannes-de-voorloper-toon-4-hemelum.vsa.mvsa.lyrics.txt",
-      "sha256": "77411ca9658c618e2d513a05f5186f99fbabfc0a242b3b2a7f3d1a364d0f329f",
-      "generated_at": "2026-11-27T19:55:14+00:00"
+      "sha256": "faac7ff8286fd0bd42f885d1d90ef6c9014071a389c99a6b14919c00a50abe7b",
+      "generated_at": "2026-11-30T10:17:17+00:00"
     },
     "mp3": {
       "file": "tropaar-geboorte-johannes-de-voorloper-toon-4-hemelum.vsa.mvsa.mp3",
-      "sha256": "f85b8bc91cebe6259f229499a5cebd49e2fe1e2b6c93a04cb8883e9309387f8b",
-      "generated_at": "2026-11-27T19:55:14+00:00"
+      "sha256": "d9e974b76d8a3e5cfcbf2636676bca2a90f9899bd468b5986c9a1baca9b68988",
+      "generated_at": "2026-11-30T10:17:17+00:00"
     },
     "mxl": {
       "file": "tropaar-geboorte-johannes-de-voorloper-toon-4-hemelum.vsa.mvsa.mxl",
@@ -36,13 +43,13 @@
     },
     "svg": {
       "file": "tropaar-geboorte-johannes-de-voorloper-toon-4-hemelum.vsa.mvsa.svg",
-      "sha256": "606edf2bc42345d9a6442c8b8c688166d807e8b7baeb3adf6ed57330ed432fa4",
-      "generated_at": "2026-11-27T21:03:05+00:00"
+      "sha256": "4cc8748fb0760f6451e3bc70ecd9181b41f84a138aa973261ecc88174b010d53",
+      "generated_at": "2026-11-30T10:17:20+00:00"
     },
     "svg-translit-ksl": {
       "file": "tropaar-geboorte-johannes-de-voorloper-toon-4-hemelum.vsa.mvsa.translit-ksl.svg",
-      "sha256": "712a8572822cc731d6484aef03c538f5422c2e21b68be65dc74270c6307e9297",
-      "generated_at": "2026-11-27T19:55:19+00:00"
+      "sha256": "cdc62d402d529dc38b6962926d53cf23dd8b14306fc7ef1e2050a679fd86d4c9",
+      "generated_at": "2026-11-30T10:17:20+00:00"
     }
   }
 }

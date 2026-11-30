@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "kondak-moeder-gods-toon-6-groningen.vsa.mvsa",
   "bron_sha256": "9cfcf1ed92e222e233e9ce372e90d9d8654aa26cd3aff2be1e5eec21ab323e51",
-  "generated_at": "2026-11-27T21:00:10+00:00",
+  "invoer": {
+    "bron": "9cfcf1ed92e222e233e9ce372e90d9d8654aa26cd3aff2be1e5eec21ab323e51",
+    "woorden": "14ea2840ce0467fd7c45ebe9d0bc25f36fab5ec070663a52e83e1175f90cc03e",
+    "template": "",
+    "recept": 1,
+    "sha256": "ce43736d76a9f5807f736c294e1f18d83fc0e5e01ff8e29a52534ef1e1de63ca"
+  },
+  "generated_at": "2026-11-30T10:13:15+00:00",
   "products": {
     "from-ir": {
       "file": "kondak-moeder-gods-toon-6-groningen.vsa.mvsa.from-ir.musicxml",
@@ -11,13 +18,13 @@
     },
     "lyrics": {
       "file": "kondak-moeder-gods-toon-6-groningen.vsa.mvsa.lyrics.txt",
-      "sha256": "cc1a1584b2a37e2fb202a01d4d55993236a03ffb0331de78bf339c8f343a1967",
-      "generated_at": "2026-11-27T19:42:17+00:00"
+      "sha256": "280e2b5ed40623982f2672c1199ed4e4cdb3bd880fa29b9d390f79a09c0bc6ae",
+      "generated_at": "2026-11-30T10:13:13+00:00"
     },
     "mp3": {
       "file": "kondak-moeder-gods-toon-6-groningen.vsa.mvsa.mp3",
-      "sha256": "546b8d632fb7377576ad09fb0083dbe896db3b474fbb8763a34bdebadf75eb26",
-      "generated_at": "2026-11-27T19:42:17+00:00"
+      "sha256": "89e2434cbdb78425a55206bbd454a0c5b178be73af2ce6bb95071776e62add02",
+      "generated_at": "2026-11-30T10:13:13+00:00"
     },
     "mxl": {
       "file": "kondak-moeder-gods-toon-6-groningen.vsa.mvsa.mxl",
@@ -36,13 +43,13 @@
     },
     "svg": {
       "file": "kondak-moeder-gods-toon-6-groningen.vsa.mvsa.svg",
-      "sha256": "e2b2889f62caa8b9a58b38b057a663c9c4f606339d7b6cec3b5bfb83a2ee618a",
-      "generated_at": "2026-11-27T21:00:10+00:00"
+      "sha256": "a743f61487f9311699274f0723f436c053b537b9cec91a6a53e331aeddf19b3e",
+      "generated_at": "2026-11-30T10:13:15+00:00"
     },
     "svg-translit-ksl": {
       "file": "kondak-moeder-gods-toon-6-groningen.vsa.mvsa.translit-ksl.svg",
-      "sha256": "316f94c1fc0f6f31efd95796907a89c245e123ed06c7af0b0da51427f75d0a60",
-      "generated_at": "2026-11-27T19:42:22+00:00"
+      "sha256": "9e814367c249a36742729faeaf66de88d07d18ad66bd79b40b6bc64ce7c9b586",
+      "generated_at": "2026-11-30T10:13:15+00:00"
     }
   }
 }
