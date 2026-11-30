@@ -90,3 +90,17 @@ class LyricsMetaTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RestampIdempotentTests(unittest.TestCase):
+    def test_restamp_raakt_kloppende_stempels_niet_aan(self) -> None:
+        import street_consumer_stamps as sc
+
+        with tempfile.TemporaryDirectory() as tmp:
+            bron = _bron(tmp, "lied.mvsa")
+            lyr = sync_lyrics.product_path_for_source(bron)
+            lyr.write_text("tekst\n", encoding="utf-8")
+            self.assertTrue(sc.restamp_lyrics_sibling(bron))  # eerst: stempelen
+            voor = lyr.read_bytes()
+            self.assertFalse(sc.restamp_lyrics_sibling(bron))  # nu: niets doen
+            self.assertEqual(lyr.read_bytes(), voor)

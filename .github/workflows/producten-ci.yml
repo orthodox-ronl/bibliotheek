@@ -23,7 +23,7 @@ on:
       kinds:
         description: "Soorten (komma-lijst)"
         required: false
-        default: "mvsa,mscz,import"
+        default: "mvsa,mscz"
       force:
         description: "Ook verse MuseScore-producten (svg) opnieuw maken"
         type: boolean
@@ -45,7 +45,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       PAD: ${{ inputs.pad || (github.ref_name == 'ci-producten-alles' && 'content-source/catalogus') || 'content-source/catalogus/onze-vader/default/hemelum' }}
-      KINDS: ${{ inputs.kinds || 'mvsa,mscz,import' }}
+      KINDS: ${{ inputs.kinds || 'mvsa,mscz' }}
       FORCE: ${{ (inputs.force || github.event_name == 'push') && '--force-musescore' || '' }}
     steps:
       - uses: actions/checkout@v5
