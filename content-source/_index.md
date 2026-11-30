@@ -173,8 +173,10 @@ en tussen haakjes do-re-mi, zoals het klinkt. Een **+** of **-** achter een
 noot betekent een octaaf hoger of lager dan het octaaf van do tot en met ti.
 **♭** is een mol, **♯** een kruis.
 
-In de **download** (PDF) staat deze regel boven elk stuk in VSA-notatie, maar
-dan zoals genoteerd. Je keuzes uit het venster tellen daar niet mee.
+In de **download** (PDF) staat deze regel boven elk stuk in VSA-notatie, zoals
+genoteerd. Heb je de **toonhoogte** verschoven, dan neemt de downloadknop van de
+pagina dat over, met erachter bijvoorbeeld **(2 tonen lager)**. De andere
+keuzes tellen in de download niet mee.
 
 ### VSA of partituur kiezen {#koorleiders-weergave}
 

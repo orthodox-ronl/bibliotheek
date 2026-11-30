@@ -237,6 +237,26 @@
       });
   }
 
+  /* {id: regel} van de stukken op deze pagina met een verschoven toonhoogte. */
+  function verschovenRegels() {
+    var regels = {};
+    var werk = [];
+    stand = lees();
+    document.querySelectorAll("[data-inzet]").forEach(function (vak) {
+      var keuze = keuzeVan(vak);
+      if (!keuze.verschuiving) return;
+      werk.push(
+        gegevens(vak).then(function (uit) {
+          regels[vak.getAttribute("data-inzet-id")] = Kern.downloadRegel(uit, keuze);
+        })
+      );
+    });
+    return Promise.all(werk).then(function () {
+      return regels;
+    });
+  }
+  window.__bibliotheekInzet = { verschovenRegels: verschovenRegels };
+
   /* Knopje naast Inzet: toont de verschuiving; oranje = eigen instelling. */
   function werkKnoppenBij() {
     document.querySelectorAll("[data-inzet]").forEach(function (vak) {

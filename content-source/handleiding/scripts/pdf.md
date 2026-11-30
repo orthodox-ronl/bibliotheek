@@ -150,6 +150,10 @@ Bij een partituur staat er geen regel. De noten berekent VSA-tooling; is
 die te oud, dan meldt `pdf.cmd` dat en laat de regel weg. Werk dan je
 VSA-tooling bij en draai `pdf.cmd` met `--force`.
 
+Wie op de site de toonhoogte van Inzet verschuift, krijgt bij de downloadknop
+de verschoven regel; de browser past de PDF dan aan. Het gebouwde bestand
+verandert niet.
+
 # OPTIONS
 
 | Optie              | Betekenis                                                                          |
