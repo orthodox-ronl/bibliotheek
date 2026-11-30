@@ -189,6 +189,26 @@ def _stamp_issues(mvsa: Path, digest: str) -> list[Issue]:
     return issues
 
 
+def _append_svg_issues(issues: list[Issue], mvsa: Path, digest: str) -> None:
+    """svg en translit-svg staan niet (altijd) in de sidecar-sleutels.
+
+    Zelfde regels als ``sync_mvsa_products`` (``svg_fresh``/``translit_svgs_fresh``),
+    zodat check en plan niet uit elkaar lopen.
+    """
+    from sync_mvsa_products import svg_fresh
+    from translit_svg_products import translit_modi_for_source, translit_svgs_fresh
+
+    if not svg_fresh(mvsa, digest):
+        svg = product_svg_for_mvsa(mvsa)
+        issues.append(
+            Issue("stale_svg", _rel(svg), "SVG ouder dan bron (herkomststempel/sidecar)")
+        )
+    if translit_modi_for_source(mvsa) and not translit_svgs_fresh(mvsa, digest):
+        issues.append(
+            Issue("stale_svg", _rel(mvsa), "translit-SVG ouder dan bron of onvolledig")
+        )
+
+
 def _append_sectie_issues(
     issues: list[Issue],
     mvsa: Path,
@@ -272,6 +292,8 @@ def check_one(
         stamp_issues=lambda: _stamp_issues(mvsa, digest),
         issue_cls=Issue,
     )
+    if not issues:
+        _append_svg_issues(issues, mvsa, digest)
     _append_sectie_issues(issues, mvsa, digest, refs)
     return FolderStatus(
         dir=_bladermap_key(mvsa),
