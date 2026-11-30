@@ -284,7 +284,7 @@ CI **genereert geen** MuseScore-/audio-producten, geen product-PDF's en geen sib
 `tekstblad`, `mvsa`, `audio`, eventueel `import-mvsa`) en commit
 siblings mee. Het scherm toont standaard `{stam}.vsa.svg` of
 `{stam}.mvsa.svg`. Met actieve translit-icoonknop in de navigatie: de
-sibling `.translit-nls.svg` / `.translit-ksl.svg` / (hybride)
+sibling `.translit-latn.svg` / `.translit-cyrl.svg` / (hybride)
 `.translit.svg` (zelfde `products`-run). Zolang de kale `.vsa.svg`
 ontbreekt, vult
 `python scripts\sync_oefenhoek_index.py --svg` een legacy-plaatje onder
@@ -293,7 +293,7 @@ ontbreekt, vult
 Het blad `index.md.pdf` is geen catalogus-sibling. `products` maakt
 het niet. **Volgorde:** eerst `scripts\products.cmd` (verse
 sibling-SVG’s), daarna `scripts\pdf.cmd`. Die PDF-run schrijft ook
-`index.md.translit-nls.pdf` / `index.md.translit-ksl.pdf` waar de bron
+`index.md.translit-latn.pdf` / `index.md.translit-cyrl.pdf` waar de bron
 dat vraagt. Ontbreekt of is een sibling-SVG verouderd, dan helpt
 `pdf.cmd` lokaal bij — dat vervangt `products` niet. `check`
 controleert of de **basis**-`index.md.pdf` er is en niet ouder is dan

@@ -617,14 +617,14 @@ def test_compose_tekstblad_pagina_pdf_trims_and_titles(tmp_path: Path) -> None:
 def test_resolve_svgs_translit_uses_sibling(tmp_path, monkeypatch) -> None:
     source = tmp_path / "lied.vsa"
     source.write_text("[:] Amen. [:]\n", encoding="utf-8")
-    tsvg = tmp_path / "lied.vsa.translit-ksl.svg"
+    tsvg = tmp_path / "lied.vsa.translit-cyrl.svg"
     tsvg.write_text(
         '<?xml version="1.0"?>\n<svg xmlns="http://www.w3.org/2000/svg"/>\n',
         encoding="utf-8",
     )
     pp.stamp_sibling_svg(source, tsvg)
     monkeypatch.setattr(pp, "ROOT", tmp_path)
-    outs = pp.resolve_svgs_for_pdf(source, translit_modus="ksl")
+    outs = pp.resolve_svgs_for_pdf(source, translit_modus="cyrl")
     assert outs == [tsvg]
 
 
@@ -641,14 +641,14 @@ def test_resolve_svgs_translit_falls_back_when_modus_niet_van_toepassing(
     pp.stamp_sibling_svg(source, base)
     monkeypatch.setattr(pp, "ROOT", tmp_path)
     # nls hoort niet bij puur Latijn → kale SVG
-    outs = pp.resolve_svgs_for_pdf(source, translit_modus="nls")
+    outs = pp.resolve_svgs_for_pdf(source, translit_modus="latn")
     assert outs == [base]
 
 
 def test_pagina_translit_pdf_out_path() -> None:
     md = Path("x/index.md")
-    assert pp._pagina_translit_pdf_out_path(md, "nls").name == (
-        "index.md.translit-nls.pdf"
+    assert pp._pagina_translit_pdf_out_path(md, "latn").name == (
+        "index.md.translit-latn.pdf"
     )
     assert pp._pagina_translit_pdf_out_path(md, "beide").name == (
         "index.md.translit-beide.pdf"

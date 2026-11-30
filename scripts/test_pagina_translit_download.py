@@ -17,14 +17,14 @@ PARTIALS = REPO / "layouts" / "partials"
 class PaginaTranslitDownloadTests(unittest.TestCase):
     def test_score_registers_translit_directions(self) -> None:
         text = (PARTIALS / "bieb-score.html").read_text(encoding="utf-8")
-        for stand in ("nls", "ksl"):
+        for stand in ("latn", "cyrl"):
             self.assertIn(f'.Store.Add "translitPdf" (slice "{stand}")', text)
 
     def test_download_links_follow_page_content(self) -> None:
         text = (PARTIALS / "pagina-acties.html").read_text(encoding="utf-8")
-        self.assertIn("if or $paginaPdfNls $metNls", text)
-        self.assertIn("if or $paginaPdfKsl $metKsl", text)
-        self.assertIn("if or $paginaPdfBeide (and $metNls $metKsl)", text)
+        self.assertIn("if or $paginaPdfLatn $metLatn", text)
+        self.assertIn("if or $paginaPdfCyrl $metCyrl", text)
+        self.assertIn("if or $paginaPdfBeide (and $metLatn $metCyrl)", text)
         self.assertLess(
             text.index("$_ := .Content"), text.index('.Store.Get "translitPdf"')
         )

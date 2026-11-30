@@ -30,11 +30,11 @@ R2_ENV_DEVELOPMENT = "development"
 ALLOWED_ENVS = frozenset({R2_ENV_PRODUCTION, R2_ENV_DEVELOPMENT})
 PDF_NAMES = (
     "index.md.pdf",
-    "index.md.translit-nls.pdf",
-    "index.md.translit-ksl.pdf",
+    "index.md.translit-latn.pdf",
+    "index.md.translit-cyrl.pdf",
     "index.md.translit-beide.pdf",
 )
-# Andere weergave-keuzes (incl. translit): index.md.weergave-vp[.translit-nls].pdf
+# Andere weergave-keuzes (incl. translit): index.md.weergave-vp[.translit-latn].pdf
 PDF_VARIANT_GLOB = "index.md.weergave-*.pdf"
 
 _R2_ENV_KEYS = (

@@ -25,7 +25,7 @@ def test_soort_van_svg() -> None:
     assert weergave.soort_van_svg("a.mvsa.vsa.svg") == "vsa"
     assert weergave.soort_van_svg("a.vsa.mvsa.svg") == "partituur"
     assert weergave.soort_van_svg("a.print.mscz.svg") == "partituur"
-    assert weergave.soort_van_svg("a.vsa.translit-ksl.svg") is None
+    assert weergave.soort_van_svg("a.vsa.translit-cyrl.svg") is None
 
 
 def test_volgorde_van_voorrang(tmp_path: Path) -> None:

@@ -30,10 +30,9 @@ translit-SVG-siblings:
 
 | Broninhoud op het blad | Extra bestanden naast `index.md.pdf` |
 | ---------------------- | ------------------------------------ |
-| Puur Nederlands        | `index.md.translit-ksl.pdf`          |
-| Puur kerkslavisch      | `index.md.translit-nls.pdf`          |
-| Hybride (NL+Ksl in één bron) | nls- én ksl-PDF, plus `index.md.translit-beide.pdf` uit `.translit.svg` |
-| Hybride (nl + ksl)     | beide                                |
+| Puur Nederlands        | `index.md.translit-cyrl.pdf`          |
+| Puur kerkslavisch      | `index.md.translit-latn.pdf`          |
+| Hybride (NL+Ksl in één bron) | latn- én cyrl-PDF, plus `index.md.translit-beide.pdf` uit `.translit.svg` |
 
 **VSA of partituur.** Heeft een stuk op het blad beide, dan maakt `pdf.cmd`
 voor elke andere keuze ook `index.md.weergave-<letters>.pdf` (letters `v` /
@@ -45,8 +44,8 @@ wisselbare stukken per pagina; zie
 Ontbreekt de bijbehorende `{bron}.translit-*.svg`, dan exporteert
 `pdf.cmd` die SVG onderweg (MuseScore bij `.mvsa`). Op de site volgt
 het **download-icoon** de translit-knoppen (geen knop → basis-PDF;
-**Ксл→Latn** kiest de PDF `translit-nls`, **Nls→Кирл** de PDF
-`translit-ksl`; die bestandsnamen zijn nog de oude). `check --strict`
+**Ксл→Latn** kiest de PDF `translit-latn`, **Nls→Кирл** de PDF
+`translit-cyrl`). `check --strict`
 eist de translit-PDF’s nog niet; wél de basis-`index.md.pdf`.
 
 Dit commando hoort niet bij `products` of `products --kinds all`. Voor de
@@ -118,7 +117,7 @@ Later: tall scherm-SVG of Score-IR. Plan in VSA-tooling:
 (`index.md.pdf`, plus optioneel translit-varianten). Bron: `.mvsa` /
 `.vsa` / `.mscz` in de catalogusmap — **geen** plakken van
 catalogus-product-PDF’s. Translit-varianten gebruiken
-`*.translit-nls.svg` / `*.translit-ksl.svg`. Binnen `pdf-bijelkaar`: opnieuw
+`*.translit-latn.svg` / `*.translit-cyrl.svg`. Binnen `pdf-bijelkaar`: opnieuw
 exporteren met `mvsa svg --compact`. Vereist MuseScore 4 (bij `.mvsa`/`.mscz`)
 en `pymupdf`.
 

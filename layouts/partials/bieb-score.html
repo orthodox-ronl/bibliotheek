@@ -59,21 +59,21 @@
 {{ partial "oefenhoek-score-acties.html" (dict "score" $p "viewer" $viewer "position" .position) }}
 {{- /*
   Scherm: SVG (default) en OSMG (experimenteel, from-ir) naast elkaar.
-  Translit (§5a): sibling-SVG’s `.translit-nls.svg` / `.translit-ksl.svg`
+  Translit (§5a): sibling-SVG’s `.translit-latn.svg` / `.translit-cyrl.svg`
   in het SVG-paneel; niet via OSMG. Keuze SVG|OSMG via {}-menu →
   localStorage. Print/blad: index.md.pdf (+ translit-PDF’s) in de nav.
 */ -}}
 {{- $pdf := "" -}}
 {{- $fromIrPlain := slice -}}
 {{- $musicSvgs := slice -}}
-{{- $musicSvgsTranslitNls := slice -}}
-{{- $musicSvgsTranslitKsl := slice -}}
+{{- $musicSvgsTranslitLatn := slice -}}
+{{- $musicSvgsTranslitCyrl := slice -}}
 {{- $musicSvgsTranslitBeide := slice -}}
 {{- $tekstbladBody := "" -}}
 {{- $tekstbladScherm := "" -}}
 {{- $vsas := slice -}}
 {{- $hasMscz := false -}}
-{{- /* SVG: kale siblings vs translit-nls/ksl/beide (.translit.svg).
+{{- /* SVG: kale siblings vs translit-latn/cyrl/beide (.translit.svg).
        from-ir: alleen kale (OSMG). Met sectie: alleen ``*.mvsa@sectie.svg`` /
        ``*.mvsa@sectie.from-ir.musicxml``. */ -}}
 {{- $sectieSvgSuffix := "" -}}
@@ -90,20 +90,20 @@
       {{- $fromIrPlain = $fromIrPlain | append .RelPermalink -}}
     {{- else if and (not $kettingSvg) (strings.HasSuffix $n $sectieSvgSuffix) -}}
       {{- $musicSvgs = $musicSvgs | append .RelPermalink -}}
-    {{- else if strings.HasSuffix $n (printf ".mvsa@%s.translit-ksl.svg" $sectie) -}}
-      {{- $musicSvgsTranslitKsl = $musicSvgsTranslitKsl | append .RelPermalink -}}
-    {{- else if strings.HasSuffix $n (printf ".mvsa@%s.translit-nls.svg" $sectie) -}}
-      {{- $musicSvgsTranslitNls = $musicSvgsTranslitNls | append .RelPermalink -}}
+    {{- else if strings.HasSuffix $n (printf ".mvsa@%s.translit-cyrl.svg" $sectie) -}}
+      {{- $musicSvgsTranslitCyrl = $musicSvgsTranslitCyrl | append .RelPermalink -}}
+    {{- else if strings.HasSuffix $n (printf ".mvsa@%s.translit-latn.svg" $sectie) -}}
+      {{- $musicSvgsTranslitLatn = $musicSvgsTranslitLatn | append .RelPermalink -}}
     {{- else if strings.HasSuffix $n (printf ".mvsa@%s.translit.svg" $sectie) -}}
       {{- $musicSvgsTranslitBeide = $musicSvgsTranslitBeide | append .RelPermalink -}}
     {{- end -}}
   {{- else if and (strings.HasSuffix $n ".from-ir.musicxml") (not (strings.Contains $n ".translit")) (not (strings.Contains $n ".mvsa@")) -}}
     {{- $fromIrPlain = $fromIrPlain | append .RelPermalink -}}
   {{- else if and (not $kettingSvg) (strings.HasSuffix $n ".svg") (not (strings.Contains $n ".mvsa@")) -}}
-    {{- if strings.Contains $n ".translit-ksl.svg" -}}
-      {{- $musicSvgsTranslitKsl = $musicSvgsTranslitKsl | append .RelPermalink -}}
-    {{- else if strings.Contains $n ".translit-nls.svg" -}}
-      {{- $musicSvgsTranslitNls = $musicSvgsTranslitNls | append .RelPermalink -}}
+    {{- if strings.Contains $n ".translit-cyrl.svg" -}}
+      {{- $musicSvgsTranslitCyrl = $musicSvgsTranslitCyrl | append .RelPermalink -}}
+    {{- else if strings.Contains $n ".translit-latn.svg" -}}
+      {{- $musicSvgsTranslitLatn = $musicSvgsTranslitLatn | append .RelPermalink -}}
     {{- else if strings.HasSuffix $n ".translit.svg" -}}
       {{- $musicSvgsTranslitBeide = $musicSvgsTranslitBeide | append .RelPermalink -}}
     {{- else if and (not (strings.Contains $n ".mvsa@")) (or (strings.HasSuffix $n ".mvsa.svg") (strings.HasSuffix $n ".vsa.svg") (strings.HasSuffix $n ".mscz.svg")) -}}
@@ -141,13 +141,13 @@
             {{- if not (in $musicSvgs $url) -}}
               {{- $musicSvgs = $musicSvgs | append $url -}}
             {{- end -}}
-          {{- else if strings.HasSuffix $nameLower (printf ".mvsa@%s.translit-ksl.svg" $sectie) -}}
-            {{- if not (in $musicSvgsTranslitKsl $url) -}}
-              {{- $musicSvgsTranslitKsl = $musicSvgsTranslitKsl | append $url -}}
+          {{- else if strings.HasSuffix $nameLower (printf ".mvsa@%s.translit-cyrl.svg" $sectie) -}}
+            {{- if not (in $musicSvgsTranslitCyrl $url) -}}
+              {{- $musicSvgsTranslitCyrl = $musicSvgsTranslitCyrl | append $url -}}
             {{- end -}}
-          {{- else if strings.HasSuffix $nameLower (printf ".mvsa@%s.translit-nls.svg" $sectie) -}}
-            {{- if not (in $musicSvgsTranslitNls $url) -}}
-              {{- $musicSvgsTranslitNls = $musicSvgsTranslitNls | append $url -}}
+          {{- else if strings.HasSuffix $nameLower (printf ".mvsa@%s.translit-latn.svg" $sectie) -}}
+            {{- if not (in $musicSvgsTranslitLatn $url) -}}
+              {{- $musicSvgsTranslitLatn = $musicSvgsTranslitLatn | append $url -}}
             {{- end -}}
           {{- else if strings.HasSuffix $nameLower (printf ".mvsa@%s.translit.svg" $sectie) -}}
             {{- if not (in $musicSvgsTranslitBeide $url) -}}
@@ -161,13 +161,13 @@
             {{- end -}}
           {{- end -}}
           {{- if and (not $kettingSvg) (strings.HasSuffix $nameLower ".svg") (not (strings.Contains $nameLower ".mvsa@")) -}}
-            {{- if strings.Contains $nameLower ".translit-ksl.svg" -}}
-              {{- if not (in $musicSvgsTranslitKsl $url) -}}
-                {{- $musicSvgsTranslitKsl = $musicSvgsTranslitKsl | append $url -}}
+            {{- if strings.Contains $nameLower ".translit-cyrl.svg" -}}
+              {{- if not (in $musicSvgsTranslitCyrl $url) -}}
+                {{- $musicSvgsTranslitCyrl = $musicSvgsTranslitCyrl | append $url -}}
               {{- end -}}
-            {{- else if strings.Contains $nameLower ".translit-nls.svg" -}}
-              {{- if not (in $musicSvgsTranslitNls $url) -}}
-                {{- $musicSvgsTranslitNls = $musicSvgsTranslitNls | append $url -}}
+            {{- else if strings.Contains $nameLower ".translit-latn.svg" -}}
+              {{- if not (in $musicSvgsTranslitLatn $url) -}}
+                {{- $musicSvgsTranslitLatn = $musicSvgsTranslitLatn | append $url -}}
               {{- end -}}
             {{- else if strings.HasSuffix $nameLower ".translit.svg" -}}
               {{- if not (in $musicSvgsTranslitBeide $url) -}}
@@ -209,7 +209,7 @@
 {{- end -}}
 {{- $staticSvgs := slice -}}
 {{- $fromIrAny := $fromIrPlain -}}
-{{- $musicSvgsTranslitAny := $musicSvgsTranslitNls | append $musicSvgsTranslitKsl | append $musicSvgsTranslitBeide -}}
+{{- $musicSvgsTranslitAny := $musicSvgsTranslitLatn | append $musicSvgsTranslitCyrl | append $musicSvgsTranslitBeide -}}
 {{- if and $vsas (not $hasMscz) $dir (not $sectie) -}}
   {{- range $vsas -}}
     {{- $rel := replaceRE "\\.vsa$" ".svg" (printf "%s/%s" $dir .) -}}
@@ -273,11 +273,11 @@
 {{- /* Welke translit-blad-PDF's horen bij deze pagina (pagina-acties). Zelfde
      regel als scripts/pdf.cmd: een richting bestaat als een muziekstuk op de
      pagina daarvoor een translit-SVG heeft. */ -}}
-{{- if $musicSvgsTranslitNls -}}
-  {{- $viewer.Store.Add "translitPdf" (slice "nls") -}}
+{{- if $musicSvgsTranslitLatn -}}
+  {{- $viewer.Store.Add "translitPdf" (slice "latn") -}}
 {{- end -}}
-{{- if $musicSvgsTranslitKsl -}}
-  {{- $viewer.Store.Add "translitPdf" (slice "ksl") -}}
+{{- if $musicSvgsTranslitCyrl -}}
+  {{- $viewer.Store.Add "translitPdf" (slice "cyrl") -}}
 {{- end -}}
 {{- /* Knop Inzet (schermpartituur §2.4): vierstemmige from-ir, anders de
      partituur (.mscz.mxl), anders de beginnoot van de melodie
@@ -329,15 +329,15 @@
   {{- end -}}
   </div>
   {{- /* Translit-modus per knop, per UV (schermpartituur § Translit):
-       - nls (Ксл→Latn): .translit-nls.svg; anders kale SVG
-         (puur Nls-stuk op een gemengde koormap blijft ongemoeid).
-       - ksl (Nls→Кирл): .translit-ksl.svg; anders kale SVG.
+       - latn (Ксл→Latn): .translit-latn.svg; anders kale SVG
+         (puur Nederlands stuk op een gemengde koormap blijft ongemoeid).
+       - cyrl (Nls→Кирл): .translit-cyrl.svg; anders kale SVG.
        - beide: hybride → .translit.svg (beide richtingen); anders
-         nls- else ksl-sibling (puur UV op gemengd blad).
+         latn- else cyrl-sibling (puur UV op gemengd blad).
        «missing» alleen als er überhaupt geen SVG is. */ -}}
-  <div data-translit-view="aan" data-translit-for-modus="nls" hidden>
-  {{- if $musicSvgsTranslitNls -}}
-    {{- range $musicSvgsTranslitNls -}}
+  <div data-translit-view="aan" data-translit-for-modus="latn" hidden>
+  {{- if $musicSvgsTranslitLatn -}}
+    {{- range $musicSvgsTranslitLatn -}}
 <div class="vsa-container"><img class="vsa-notation" src="{{ . }}" alt="{{ $alt }} (transliteratie in Latijns schrift)"></div>
     {{- end -}}
   {{- else if $musicSvgs -}}
@@ -352,9 +352,9 @@
 <p class="score-scherm-missing">Geen SVG voor dit blad (ook geen transliteratie in Latijns schrift). Vernieuw met <code>scripts\products.cmd --kinds vsa</code> of <code>mvsa</code>.</p>
   {{- end -}}
   </div>
-  <div data-translit-view="aan" data-translit-for-modus="ksl" hidden>
-  {{- if $musicSvgsTranslitKsl -}}
-    {{- range $musicSvgsTranslitKsl -}}
+  <div data-translit-view="aan" data-translit-for-modus="cyrl" hidden>
+  {{- if $musicSvgsTranslitCyrl -}}
+    {{- range $musicSvgsTranslitCyrl -}}
 <div class="vsa-container"><img class="vsa-notation" src="{{ . }}" alt="{{ $alt }} (transliteratie in Cyrillisch schrift)"></div>
     {{- end -}}
   {{- else if $musicSvgs -}}
@@ -374,12 +374,12 @@
     {{- range $musicSvgsTranslitBeide -}}
 <div class="vsa-container"><img class="vsa-notation" src="{{ . }}" alt="{{ $alt }} (translit beide)"></div>
     {{- end -}}
-  {{- else if $musicSvgsTranslitNls -}}
-    {{- range $musicSvgsTranslitNls -}}
+  {{- else if $musicSvgsTranslitLatn -}}
+    {{- range $musicSvgsTranslitLatn -}}
 <div class="vsa-container"><img class="vsa-notation" src="{{ . }}" alt="{{ $alt }} (transliteratie in Latijns schrift)"></div>
     {{- end -}}
-  {{- else if $musicSvgsTranslitKsl -}}
-    {{- range $musicSvgsTranslitKsl -}}
+  {{- else if $musicSvgsTranslitCyrl -}}
+    {{- range $musicSvgsTranslitCyrl -}}
 <div class="vsa-container"><img class="vsa-notation" src="{{ . }}" alt="{{ $alt }} (transliteratie in Cyrillisch schrift)"></div>
     {{- end -}}
   {{- else if $musicSvgs -}}

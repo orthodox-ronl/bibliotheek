@@ -22,7 +22,7 @@ def _view_block(html: str, modus: str) -> str:
             flags=re.S,
         )
     else:
-        nxt = "beide" if modus == "ksl" else "ksl"
+        nxt = "beide" if modus == "cyrl" else "cyrl"
         m = re.search(
             rf'data-translit-for-modus="{modus}"[^>]*>(.*?)</div>\s*'
             rf'<div data-translit-view="aan" data-translit-for-modus="{nxt}"',
@@ -37,19 +37,19 @@ def _view_block(html: str, modus: str) -> str:
 class HybridTranslitViewTests(unittest.TestCase):
     def test_ksl_view_uses_ksl_svg_even_when_nls_sibling_exists(self) -> None:
         html = PARTIAL.read_text(encoding="utf-8")
-        block = _view_block(html, "ksl")
-        self.assertIn("$musicSvgsTranslitKsl", block)
+        block = _view_block(html, "cyrl")
+        self.assertIn("$musicSvgsTranslitCyrl", block)
         self.assertNotRegex(
             block,
-            r"and\s+\$musicSvgsTranslitKsl\s+\(not\s+\$musicSvgsTranslitNls\)",
+            r"and\s+\$musicSvgsTranslitCyrl\s+\(not\s+\$musicSvgsTranslitLatn\)",
             msg=(
-                "Hybride UV: Nls→Кирл moet .translit-ksl.svg tonen ook als "
-                ".translit-nls.svg bestaat (schermpartituur § Translit)."
+                "Hybride UV: Nls→Кирл moet .translit-cyrl.svg tonen ook als "
+                ".translit-latn.svg bestaat (schermpartituur § Translit)."
             ),
         )
         self.assertRegex(
             block,
-            r"\{\{\-\s*if\s+\$musicSvgsTranslitKsl\s*\-\}\}",
+            r"\{\{\-\s*if\s+\$musicSvgsTranslitCyrl\s*\-\}\}",
         )
 
     def test_beide_view_prefers_translit_beide_svg(self) -> None:
@@ -66,7 +66,7 @@ class HybridTranslitViewTests(unittest.TestCase):
         html = PARTIAL.read_text(encoding="utf-8")
         self.assertNotRegex(
             html,
-            r"translit-nls\.svg\"\)\s+\(strings\.HasSuffix \$n \"\.translit\.svg\"\)",
+            r"translit-latn\.svg\"\)\s+\(strings\.HasSuffix \$n \"\.translit\.svg\"\)",
         )
         self.assertIn("$musicSvgsTranslitBeide", html)
         self.assertIn('HasSuffix $n ".translit.svg"', html)
