@@ -207,6 +207,7 @@ def run_kind(
                 exists=slot.exists,
                 stamp_ok=slot.stamp_ok,
                 contract_ok=slot.contract_ok,
+                needs_musescore=slot.needs_musescore,
             )
             for slot in slots
         ]

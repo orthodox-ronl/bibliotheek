@@ -324,3 +324,12 @@ def test_resolve_root_missing(
     monkeypatch.chdir(tmp_path)
     with pytest.raises(InputPathError, match="niet gevonden"):
         resolve_root(Path("geen-map"), repo_root=tmp_path)
+
+
+def test_force_musescore_forceert_alleen_musescore_slots() -> None:
+    from product_regen import RegenPolicy, need_regen
+
+    pol = RegenPolicy(force_musescore=True)
+    assert need_regen(pol, exists=True, stamp_ok=True, needs_musescore=True)
+    assert not need_regen(pol, exists=True, stamp_ok=True, needs_musescore=False)
+    assert need_regen(pol, exists=False, stamp_ok=True, needs_musescore=False)
