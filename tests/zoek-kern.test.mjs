@@ -172,3 +172,14 @@ test("facets: toon numeriek, lege waarden niet", () => {
     ["tropaar", 1],
   ]);
 });
+
+test("gemengd stuk telt en filtert per taal", () => {
+  const e = [
+    { id: "a/b/c", title: "Een", text: "heer", soort: "a", toon: "", taal: ["nl", "ksl"] },
+    { id: "d/e/f", title: "Twee", text: "heer", soort: "d", toon: "", taal: ["nl"] },
+  ];
+  const s = createSearcher(e, {});
+  assert.deepEqual(s.facets().taal, [{ waarde: "ksl", aantal: 1 }, { waarde: "nl", aantal: 2 }]);
+  assert.equal(s.search("heer", { taal: "ksl" }).rows.length, 1);
+  assert.equal(s.search("heer", { taal: "nl" }).rows.length, 2);
+});

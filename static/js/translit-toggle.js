@@ -255,11 +255,11 @@
       if (name) a.setAttribute("download", safeDownloadName(name, "blad.pdf"));
       var title = "Pagina als PDF downloaden";
       if (aan && modus === "ksl") {
-        title = "PDF met translit Ksl downloaden";
+        title = "PDF met transliteratie in Cyrillisch schrift downloaden";
       } else if (aan && modus === "beide") {
-        title = "PDF met beide translits downloaden";
+        title = "PDF met beide transliteraties downloaden";
       } else if (aan) {
-        title = "PDF met translit Nls downloaden";
+        title = "PDF met transliteratie in Latijns schrift downloaden";
       }
       a.setAttribute("title", title);
       a.setAttribute("aria-label", title);

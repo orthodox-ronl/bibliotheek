@@ -43,7 +43,7 @@ class HybridTranslitViewTests(unittest.TestCase):
             block,
             r"and\s+\$musicSvgsTranslitKsl\s+\(not\s+\$musicSvgsTranslitNls\)",
             msg=(
-                "Hybride UV: Nls→Ксл moet .translit-ksl.svg tonen ook als "
+                "Hybride UV: Nls→Кирл moet .translit-ksl.svg tonen ook als "
                 ".translit-nls.svg bestaat (schermpartituur § Translit)."
             ),
         )

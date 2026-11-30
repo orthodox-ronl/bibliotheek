@@ -2,9 +2,10 @@
   Acties in de site-header (nav) op bladermap-pagina’s (catalogus / koormappen):
 
   - Download — icoon; index.md.pdf of translit-pagina-PDF (§5a).
-  - Translit: icoonknoppen Ксл→Nls (Nls: Latijn onder Cyrillisch) en
-    Nls→Ксл (Ksl: Cyrillisch onder Latijn/NL), onafhankelijk.
-    Ксл is Ksl in Cyrillische letters.
+  - Translit: icoonknoppen Ксл→Latn (Kerkslavisch in Latijns schrift) en
+    Nls→Кирл (Nederlands in Cyrillisch schrift), onafhankelijk.
+    Ксл en Кирл zijn «Ksl» en «Cyrl» in Cyrillische letters.
+    Interne waarden `nls`/`ksl` en bestandsnamen zijn nog de oude namen.
     Geen knop = uit; één of beide = aan (beide = modus beide).
     Scherm wisselt sibling-SVG’s; download volgt de stand.
 
@@ -15,7 +16,7 @@
   1. frontmatter pdf_bestandsnaam
   2. catalogus: afgeleide bladtitel (display-title); koormap: frontmatter title
   3. anders mapnaam van de pagina
-  Bij translit: suffix « (translit Nls)» / « (translit Ksl)» vóór .pdf.
+  Bij translit: suffix « (translit Latn)» / « (translit Cyrl)» vóór .pdf.
 */ -}}
 {{- $bladermap := in (slice "catalogus" "koormappen") .Section -}}
 {{- if and $bladermap (not .IsSection) .File -}}
@@ -95,8 +96,8 @@
   {{- $dlNameBeide := "" -}}
   {{- if $dlBase -}}
     {{- $dlName = printf "%s.pdf" $dlBase -}}
-    {{- $dlNameNls = printf "%s (translit Nls).pdf" $dlBase -}}
-    {{- $dlNameKsl = printf "%s (translit Ksl).pdf" $dlBase -}}
+    {{- $dlNameNls = printf "%s (translit Latn).pdf" $dlBase -}}
+    {{- $dlNameKsl = printf "%s (translit Cyrl).pdf" $dlBase -}}
     {{- $dlNameBeide = printf "%s (translit beide).pdf" $dlBase -}}
   {{- end -}}
   {{- /* PDF's voor andere weergave-keuzes (schermpartituur §2.1). */ -}}
@@ -180,20 +181,20 @@
             value="nls"
             class="pagina-acties-translit-modus-input"
             data-translit-modus="nls"
-            aria-label="Translit Nls: Latijnse letters onder kerkslavische tekst"
+            aria-label="Kerkslavisch ook in Latijns schrift"
           >
           <span class="pagina-acties-translit-modus-text">
-            {{- /* Ксл→Nls = kerkslavisch krijgt Latijn eronder (Nls). Ксл is Ksl in Cyrillische letters. */ -}}
+            {{- /* Ксл→Latn = Kerkslavisch krijgt een regel in Latijns schrift eronder. */ -}}
             <span class="pagina-acties-translit-glyph">
               <span class="pagina-acties-translit-glyph-letters">Ксл</span>
               <svg class="pagina-acties-translit-glyph-arrow" viewBox="0 0 16 10" aria-hidden="true" focusable="false">
                 <path d="M1 5h11M8.2 1.4 13.4 5 8.2 8.6" />
               </svg>
-              <span class="pagina-acties-translit-glyph-letters">Nls</span>
+              <span class="pagina-acties-translit-glyph-letters">Latn</span>
             </span>
           </span>
         </label>
-        {{ partial "site-chrome-tip-panel.html" (dict "text" "Transliteratie Nls: bij kerkslavische (Cyrillische) tekst dezelfde woorden in Latijnse letters eronder. Grijs = uit, blauw = aan. Mag samen met de andere knop." "end" true) }}
+        {{ partial "site-chrome-tip-panel.html" (dict "text" "Bij Kerkslavische tekst dezelfde woorden in Latijns schrift eronder. Grijs = uit, blauw = aan. Mag samen met de andere knop." "end" true) }}
         </span>
         <span class="site-chrome-tip site-chrome-tip--end">
         <label class="pagina-acties-translit-modus-opt">
@@ -202,7 +203,7 @@
             value="ksl"
             class="pagina-acties-translit-modus-input"
             data-translit-modus="ksl"
-            aria-label="Translit Ksl: Cyrillische letters onder Nederlandse tekst"
+            aria-label="Nederlands ook in Cyrillisch schrift"
           >
           <span class="pagina-acties-translit-modus-text">
             <span class="pagina-acties-translit-glyph">
@@ -210,11 +211,11 @@
               <svg class="pagina-acties-translit-glyph-arrow" viewBox="0 0 16 10" aria-hidden="true" focusable="false">
                 <path d="M1 5h11M8.2 1.4 13.4 5 8.2 8.6" />
               </svg>
-              <span class="pagina-acties-translit-glyph-letters">Ксл</span>
+              <span class="pagina-acties-translit-glyph-letters">Кирл</span>
             </span>
           </span>
         </label>
-        {{ partial "site-chrome-tip-panel.html" (dict "text" "Transliteratie Ksl: bij Nederlandse (Latijnse) tekst dezelfde woorden in Cyrillisch eronder. Grijs = uit, blauw = aan. Mag samen met de andere knop." "end" true) }}
+        {{ partial "site-chrome-tip-panel.html" (dict "text" "Bij Nederlandse tekst dezelfde woorden in Cyrillisch schrift eronder. Grijs = uit, blauw = aan. Mag samen met de andere knop." "end" true) }}
         </span>
       </div>
     </div>
