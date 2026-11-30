@@ -23,6 +23,7 @@ Catalogus-leaves zonder Markdown-titel: afgeleide leaf-titel injecteren
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import re
 import shutil
@@ -1928,6 +1929,42 @@ def _install_pdf(src: Path, dest: Path) -> None:
     atomic_replace(tmp, dest)
 
 
+def _inzet_id(source: Path) -> str | None:
+    """Zelfde id als ``data-inzet-id`` op het scherm (map t.o.v. content-source)."""
+    try:
+        return source.resolve().parent.relative_to(CONTENT.resolve()).as_posix()
+    except ValueError:
+        return None
+
+
+def _merk_inzetregel(
+    page: object, stuk_id: str, regel: str, fontfile: Path, onder: float
+) -> None:
+    """Verborgen annotatie bij de inzetregel, voor ``static/js/inzet-pdf.js``.
+
+    ``x``/``y`` = begin van de basislijn en ``b`` = breedte, in PDF-coördinaten
+    (oorsprong linksonder). *onder* = onderkant van de regel in PyMuPDF-y.
+    """
+    import pymupdf
+
+    boven = onder - _INZET_PT * 1.35
+    breed = pymupdf.Font(fontfile=str(fontfile)).text_length(
+        regel.replace("-", "\u2013"), fontsize=_INZET_PT
+    )
+    annot = page.add_rect_annot(
+        pymupdf.Rect(_MARGIN, boven, _MARGIN + breed, onder)
+    )
+    plek = {
+        "id": stuk_id,
+        "x": round(_MARGIN, 2),
+        "y": round(page.rect.height - (boven + _INZET_PT), 2),
+        "b": round(breed, 2),
+    }
+    annot.set_info(content="bibinzet " + json.dumps(plek, sort_keys=True))
+    annot.set_flags(pymupdf.PDF_ANNOT_IS_HIDDEN)
+    annot.update()
+
+
 def stitch_pdfs(sources: list[Path], dest: Path) -> None:
     try:
         from pypdf import PdfReader, PdfWriter
@@ -2889,6 +2926,8 @@ def _compose_flow_svg(
                         new_page()
                     # DejaVu kent de mol en het kruis; Arial/Liberation niet.
                     dejavu = _notation_font_file("DejaVu Sans")
+                    stuk_id = _inzet_id(item.bron())
+                    letter = dejavu or font_reg
                     _draw_lines(
                         regel,
                         fontsize=_INZET_PT,
@@ -2897,6 +2936,8 @@ def _compose_flow_svg(
                         align="links",
                         pad=2.0,
                     )
+                    if stuk_id:
+                        _merk_inzetregel(page, stuk_id, regel, letter, y - 2.0)
                 for page_i, (src, (sw, sh), cuts) in enumerate(
                     zip(docs, dims, cut_lists)
                 ):

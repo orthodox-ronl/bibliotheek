@@ -181,3 +181,9 @@ test("toonlengte in het speelschema", () => {
   const schema = Kern.speelschema([{ midi: 69 }, { midi: 69 }], 2);
   assert.deepEqual(schema.map((t) => [Number(t.start.toFixed(1)), t.duur]), [[0, 2], [2.1, 2]]);
 });
+
+test("regel voor de gedownloade PDF volgt de verschuiving, octaven zoals genoteerd", () => {
+  const uit = { noten: [{ stem: "", midi: 69, step: "A", alter: 0, octave: 4 }], dootje: { step: "F", alter: 0, octave: 4 }, mode: "majeur" };
+  assert.equal(Kern.downloadRegel(uit, { verschuiving: 0, tbHoger: true }), null);
+  assert.equal(Kern.downloadRegel(uit, { verschuiving: -4, tbHoger: true }), "D\u266d majeur; F (mi) (2 tonen lager)");
+});

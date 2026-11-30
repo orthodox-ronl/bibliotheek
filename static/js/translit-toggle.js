@@ -164,6 +164,14 @@
     }, 2000);
   }
 
+  /* Eerst de inzetregel laten volgen (js/inzet-pdf.js), dan opslaan. */
+  function bewaarPdf(blob, naam) {
+    var inzet = window.__bibliotheekInzetPdf;
+    return Promise.resolve(inzet ? inzet.pasAan(blob) : blob).then(function (uit) {
+      triggerBlobDownload(uit, naam);
+    });
+  }
+
   function fetchPdf(href) {
     return fetch(href, { method: "GET", credentials: "same-origin" }).then(
       function (res) {
@@ -199,8 +207,9 @@
       if (i >= list.length) return Promise.resolve(false);
       return fetchPdf(list[i].href)
         .then(function (blob) {
-          triggerBlobDownload(blob, list[i].name);
-          return true;
+          return bewaarPdf(blob, list[i].name).then(function () {
+            return true;
+          });
         })
         .catch(function () {
           return tryOneOf(list, i + 1);
@@ -213,10 +222,13 @@
          er al een translit gelukt is — die staat als laatste fallback. */
       return fetchPdf(list[i].href)
         .then(function (blob) {
-          triggerBlobDownload(blob, list[i].name);
-          return delay(350).then(function () {
-            return downloadAllLoose(list, i + 1, true);
-          });
+          return bewaarPdf(blob, list[i].name)
+            .then(function () {
+              return delay(350);
+            })
+            .then(function () {
+              return downloadAllLoose(list, i + 1, true);
+            });
         })
         .catch(function () {
           return downloadAllLoose(list, i + 1, any);

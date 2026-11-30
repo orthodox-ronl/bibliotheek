@@ -231,6 +231,18 @@
     );
   }
 
+  /*
+   * Regel voor de gedownloade PDF bij een verschoven toonhoogte: octaven zoals
+   * genoteerd, met erachter de verschuiving. null = niets te wijzigen.
+   */
+  function downloadRegel(uit, keuze) {
+    var n = keuze.verschuiving;
+    if (!n) return null;
+    return (
+      inzetRegel(uit, { verschuiving: n, tbHoger: false }) + " (" + verschuivingTekst(n) + ")"
+    );
+  }
+
   function grens(n) {
     n = Math.round(Number(n) || 0);
     return Math.max(-MAX_HALVE_TONEN, Math.min(MAX_HALVE_TONEN, n));
@@ -378,6 +390,7 @@
     nootnaam: nootnaam,
     notennaam: notennaam,
     inzetRegel: inzetRegel,
+    downloadRegel: downloadRegel,
     MAX_HALVE_TONEN: MAX_HALVE_TONEN,
     verschuif: verschuif,
     verschuivingTekst: verschuivingTekst,
