@@ -65,3 +65,12 @@ def test_skip_only_while_r2_still_holds_the_same_pdf() -> None:
 def test_script_closure_contains_the_pdf_builder() -> None:
     names = b.script_closure(b._SCRIPTS, "index_md_pdf")
     assert {"index_md_pdf", "inzet_regel", "weergave", "gebreken"} <= set(names)
+
+
+def test_logging_and_freshness_scripts_do_not_rebuild_everything(monkeypatch) -> None:
+    monkeypatch.setattr(b, "tooling_id", lambda: "t")
+    base = b.global_fingerprint({"scripts/index_md_pdf.py": "1"})
+    assert b.global_fingerprint(
+        {"scripts/index_md_pdf.py": "1", "scripts/product_kind.py": "x"}
+    ) == base
+    assert b.global_fingerprint({"scripts/index_md_pdf.py": "2"}) != base

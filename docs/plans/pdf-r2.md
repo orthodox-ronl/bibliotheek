@@ -38,7 +38,8 @@ Naast `index.md.pdf` en `index.md.translit-*.pdf` horen ook
 
 `scripts/pdf_bouwstaat.py` maakt per `index.md` een vingerafdruk van de
 git-inhoud van die map, de aangehaalde catalogusstukken, de `*.md`
-daarboven, de scripts van de PDF-bouwer, de VSA-tooling-commit en de
+daarboven, de scripts van de PDF-bouwer (behalve die in `GEEN_INVLOED`:
+meldingen en productversheid), de VSA-tooling-commit en de
 versies van `pymupdf` en `pypdf`. De vingerafdrukken staan op R2 in
 `<env>/_bouwstaat.json`. Een pagina wordt overgeslagen als de vingerafdruk
 gelijk is en haar PDF’s nog onveranderd op R2 staan.
