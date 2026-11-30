@@ -333,3 +333,11 @@ def test_force_musescore_forceert_alleen_musescore_slots() -> None:
     assert need_regen(pol, exists=True, stamp_ok=True, needs_musescore=True)
     assert not need_regen(pol, exists=True, stamp_ok=True, needs_musescore=False)
     assert need_regen(pol, exists=False, stamp_ok=True, needs_musescore=False)
+
+
+def test_products_geeft_force_musescore_door() -> None:
+    import inspect
+
+    import products
+
+    assert "--force-musescore" in inspect.getsource(products.main)

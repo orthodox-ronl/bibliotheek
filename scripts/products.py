@@ -175,6 +175,8 @@ def main(argv: list[str] | None = None) -> int:
         forward.append("--dry-run")
     if args.force:
         forward.append("--force")
+    if args.force_musescore:
+        forward.append("--force-musescore")
     if args.only_missing:
         forward.append("--only-missing")
     if args.only_stale:
