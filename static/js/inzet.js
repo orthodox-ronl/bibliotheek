@@ -89,21 +89,21 @@
   }
 
   /* Per toon de opname, of null als de klank door de browser wordt gemaakt. */
-  function haalOpnamen(schema) {
-    if (!Kern.OPNAMEN[stand.klank]) return null;
+  function haalOpnamen(schema, klankNaam) {
+    if (!Kern.OPNAMEN[klankNaam]) return null;
     return Promise.all(
       schema.map(function (toon) {
-        var keuze = Kern.opname(stand.klank, toon.midi);
-        return haalOpname(keuze.bestand).then(function (buffer) {
-          return { buffer: buffer, snelheid: keuze.snelheid, piek: keuze.piek };
+        var opname = Kern.opname(klankNaam, toon.midi);
+        return haalOpname(opname.bestand).then(function (buffer) {
+          return { buffer: buffer, snelheid: opname.snelheid, piek: opname.piek };
         });
       })
     );
   }
 
   /* opnamen: null = de browser maakt de klank zelf. */
-  function speel(schema, opnamen) {
-    var gekozen = KLANKEN[stand.klank];
+  function speel(schema, opnamen, keuze) {
+    var gekozen = KLANKEN[keuze.klank];
     if (!opnamen && !gekozen.sterkte) gekozen = KLANKEN.orgel;
     var klank =
       !opnamen &&
@@ -120,13 +120,13 @@
         bron = context.createBufferSource();
         bron.buffer = opnamen[i].buffer;
         bron.playbackRate.value = opnamen[i].snelheid;
-        hard = Kern.sterkte(0.5, stand.volume) / opnamen[i].piek;
+        hard = Kern.sterkte(0.5, keuze.volume) / opnamen[i].piek;
         aanzet = 0.002; /* de aanslag van de opname niet wegvegen */
       } else {
         bron = context.createOscillator();
         bron.setPeriodicWave(klank);
         bron.frequency.value = toon.frequentie;
-        hard = Kern.sterkte(gekozen.volume, stand.volume);
+        hard = Kern.sterkte(gekozen.volume, keuze.volume);
       }
       var volume = context.createGain();
       var begin = nu + toon.start;
@@ -146,16 +146,24 @@
     einde = window.setTimeout(stop, (laatste.start + laatste.duur) * 1000 + 100);
   }
 
-  /* {noten, doKlasse} van een stuk, zoals genoteerd. */
+  /* "F,0,4" uit data-inzet-*: {step, alter, octave}. */
+  function toon(tekst) {
+    var deel = String(tekst || "").split(",");
+    if (deel.length !== 3) return null;
+    return { step: deel[0], alter: Number(deel[1]), octave: Number(deel[2]) };
+  }
+
+  /* {noten, dootje, mode} van een stuk, zoals genoteerd. */
   function gegevens(vak) {
     var url = vak.getAttribute("data-inzet-src");
     if (!url) {
-      var doNaam = vak.getAttribute("data-inzet-do") || "";
-      var letter = "C D EF G A B".indexOf(doNaam.charAt(0));
-      var teken = doNaam.charAt(1) === "b" ? -1 : doNaam.charAt(1) === "#" ? 1 : 0;
+      var noot = toon(vak.getAttribute("data-inzet-noot")) || {};
+      noot.stem = "";
+      noot.midi = parseInt(vak.getAttribute("data-inzet-midi"), 10);
       return Promise.resolve({
-        noten: [{ stem: "", midi: parseInt(vak.getAttribute("data-inzet-midi"), 10) }],
-        doKlasse: letter < 0 ? null : (letter + teken + 12) % 12,
+        noten: [noot],
+        dootje: noot.step ? toon(vak.getAttribute("data-inzet-do")) : null,
+        mode: vak.getAttribute("data-inzet-mode") || null,
       });
     }
     if (!cache[url]) {
@@ -167,7 +175,7 @@
         .then(function (xml) {
           var gevonden = Kern.beginnoten(xml);
           if (!gevonden) throw new Error("geen vier beginnoten");
-          return { noten: gevonden, doKlasse: Kern.doUitKruizen(xml) };
+          return { noten: gevonden, dootje: Kern.doUitKruizen(xml), mode: "majeur" };
         });
       cache[url].catch(function () {
         delete cache[url];
@@ -176,9 +184,12 @@
     return cache[url];
   }
 
-  function klinkend(vak, uit) {
-    var id = vak.getAttribute("data-inzet-id");
-    return Kern.verschuif(uit.noten, Kern.geldend(stand, id), stand.tbHoger);
+  function keuzeVan(vak) {
+    return Kern.geldend(stand, vak.getAttribute("data-inzet-id"));
+  }
+
+  function klinkend(uit, keuze) {
+    return Kern.verschuif(uit.noten, keuze.verschuiving, keuze.tbHoger);
   }
 
   function start(button) {
@@ -202,17 +213,18 @@
     Promise.all([gegevens(vak), wakker])
       .then(function (uit) {
         if (mijnBeurt !== beurt) return;
-        var schema = Kern.speelschema(klinkend(vak, uit[0]), stand.lengte);
-        var laden = haalOpnamen(schema);
-        if (!laden) return speel(schema, null);
+        var keuze = keuzeVan(vak);
+        var schema = Kern.speelschema(klinkend(uit[0], keuze), keuze.lengte);
+        var laden = haalOpnamen(schema, keuze.klank);
+        if (!laden) return speel(schema, null, keuze);
         return laden.then(
           function (opnamen) {
-            if (mijnBeurt === beurt) speel(schema, opnamen);
+            if (mijnBeurt === beurt) speel(schema, opnamen, keuze);
           },
           function (fout) {
             /* Liever een orgeltoon dan geen inzet. */
             if (window.console) console.warn("Inzet: opname niet geladen", fout);
-            if (mijnBeurt === beurt) speel(schema, null);
+            if (mijnBeurt === beurt) speel(schema, null, keuze);
           }
         );
       })
@@ -230,7 +242,7 @@
     document.querySelectorAll("[data-inzet]").forEach(function (vak) {
       var id = vak.getAttribute("data-inzet-id");
       var eigen = Kern.heeftEigen(stand, id);
-      var n = Kern.geldend(stand, id);
+      var n = keuzeVan(vak).verschuiving;
       var kies = vak.querySelector("[data-inzet-kies]");
       vak.classList.toggle("score-inzet--eigen", eigen);
       kies.textContent = eigen ? "eigen " + Kern.kortTeken(n) : n ? Kern.kortTeken(n) : "\u00b1";
@@ -286,11 +298,32 @@
     return p;
   }
 
+  /* Regel met titel, −, waarde en +: zelfde vorm voor elke trapsgewijze keuze. */
+  function stapper(titel, veld, waarde, opMin, opMax, minTekst, plusTekst) {
+    var groep = element("div", "inzet-stapper");
+    groep.setAttribute("role", "group");
+    groep.setAttribute("aria-label", titel);
+    groep.appendChild(element("span", "inzet-titel", titel));
+    var min = keuzeknop("−", veld + ":-1");
+    min.setAttribute("aria-label", minTekst);
+    min.setAttribute("aria-disabled", String(opMin));
+    var plus = keuzeknop("+", veld + ":1");
+    plus.setAttribute("aria-label", plusTekst);
+    plus.setAttribute("aria-disabled", String(opMax));
+    var uit = element("output", "", waarde);
+    uit.setAttribute("aria-live", "polite");
+    groep.appendChild(min);
+    groep.appendChild(uit);
+    groep.appendChild(plus);
+    return groep;
+  }
+
   function tekenPaneel() {
     var vak = paneel.parentNode;
     var id = vak.getAttribute("data-inzet-id");
     var eigen = Kern.heeftEigen(stand, id);
-    var n = Kern.geldend(stand, id);
+    var keuze = Kern.geldend(stand, id);
+    var n = keuze.verschuiving;
     var vierstemmig = !!vak.getAttribute("data-inzet-src");
     var focus = paneel.contains(document.activeElement)
       ? document.activeElement.getAttribute("data-inzet-actie")
@@ -302,64 +335,35 @@
 
     if (!vierstemmig) {
       paneel.appendChild(
-        element("p", "inzet-let-op", "Alleen de melodie is bekend: je hoort \u00e9\u00e9n toon.")
+        element("p", "inzet-let-op", "Alleen de melodie is bekend: je hoort één toon.")
       );
     }
 
     var regime = element("div", "inzet-regime");
     regime.setAttribute("role", "group");
-    regime.setAttribute("aria-label", "Welke instelling geldt voor dit stuk");
+    regime.setAttribute("aria-label", "Welke instellingen gelden voor dit stuk");
     regime.appendChild(keuzeknop("Algemeen", "algemeen", !eigen));
     regime.appendChild(keuzeknop("Alleen voor dit stuk", "eigen", eigen));
     paneel.appendChild(regime);
 
-    var stapper = element("div", "inzet-stapper");
-    var lager = keuzeknop("\u2212", "lager");
-    lager.setAttribute("aria-label", "Halve toon lager");
-    var hoger = keuzeknop("+", "hoger");
-    hoger.setAttribute("aria-label", "Halve toon hoger");
-    var waarde = element("output", "", Kern.verschuivingTekst(n));
-    waarde.setAttribute("aria-live", "polite");
-    stapper.appendChild(lager);
-    stapper.appendChild(waarde);
-    stapper.appendChild(hoger);
-    paneel.appendChild(stapper);
-
     paneel.appendChild(
-      element(
-        "p",
-        "inzet-uitleg",
-        eigen
-          ? "Alleen dit stuk. Algemeen staat op: " + Kern.verschuivingTekst(stand.algemeen) + "."
-          : "Geldt voor alle stukken op Algemeen."
+      stapper(
+        "Toonhoogte",
+        "verschuiving",
+        Kern.verschuivingTekst(n),
+        n <= -Kern.MAX_HALVE_TONEN,
+        n >= Kern.MAX_HALVE_TONEN,
+        "Halve toon lager",
+        "Halve toon hoger"
       )
     );
 
-    var tonen = element("p", "inzet-tonen", "\u00a0");
+    var tonen = element("p", "inzet-tonen", " ");
     paneel.appendChild(tonen);
     var dit = paneel;
     gegevens(vak).then(
       function (uit) {
-        if (paneel !== dit) return;
-        var klank = klinkend(vak, uit);
-        var stemmen = klank
-          .map(function (noot) {
-            return noot.stem || "";
-          })
-          .join("");
-        var noten =
-          (stemmen || "Toon") +
-          ": " +
-          klank
-            .map(function (noot) {
-              return Kern.nootnaam(noot.midi);
-            })
-            .join(",");
-        var doTekst =
-          uit.doKlasse === null
-            ? ""
-            : "do klinkt als " + Kern.nootnaam(uit.doKlasse + Kern.geldend(stand, id) + 120) + "\n";
-        tonen.textContent = doTekst + noten;
+        if (paneel === dit) tonen.textContent = Kern.inzetRegel(uit, keuze);
       },
       function () {
         tonen.textContent = "De beginnoten konden niet worden geladen.";
@@ -370,49 +374,46 @@
       var label = element("label", "inzet-tb");
       var vink = element("input");
       vink.type = "checkbox";
-      vink.checked = stand.tbHoger;
+      vink.checked = keuze.tbHoger;
       vink.setAttribute("data-inzet-actie", "tb");
       label.appendChild(vink);
-      label.appendChild(
-        document.createTextNode(" TB octaaf hoger (bij alle stukken)")
-      );
+      label.appendChild(document.createTextNode(" TB octaaf hoger"));
       paneel.appendChild(label);
     }
 
-    var geluid = element("div", "inzet-geluid");
-    geluid.appendChild(
-      keuzelijst(
-        "Klank",
-        "klank",
-        Kern.KLANKEN.map(function (k) {
-          return [k, KLANKEN[k].naam];
-        }),
-        stand.klank
-      )
-    );
-    geluid.appendChild(
-      keuzelijst(
-        "Toonlengte",
-        "lengte",
-        Kern.LENGTES.map(function (l) {
-          return [l, String(l).replace(".", ",") + " s"];
-        }),
-        stand.lengte
-      )
-    );
-    geluid.appendChild(
-      keuzelijst(
+    paneel.appendChild(
+      stapper(
         "Volume",
         "volume",
-        Kern.VOLUMES.map(function (v, i) {
-          return [i + 1, v[1]];
-        }),
-        stand.volume
+        Kern.VOLUMES[keuze.volume - 1][1],
+        keuze.volume <= 1,
+        keuze.volume >= Kern.VOLUMES.length,
+        "Zachter",
+        "Harder"
       )
     );
-    geluid.appendChild(element("p", "inzet-uitleg", "Voor alle stukken."));
-    if (stand.klank === "piano") geluid.appendChild(pianoBron());
-    paneel.appendChild(geluid);
+    paneel.appendChild(
+      stapper(
+        "Toonlengte",
+        "lengte",
+        String(keuze.lengte).replace(".", ",") + " s",
+        keuze.lengte === Kern.LENGTES[0],
+        keuze.lengte === Kern.LENGTES[Kern.LENGTES.length - 1],
+        "Kortere tonen",
+        "Langere tonen"
+      )
+    );
+    var klank = keuzelijst(
+      "Klank",
+      "klank",
+      Kern.KLANKEN.map(function (k) {
+        return [k, KLANKEN[k].naam];
+      }),
+      keuze.klank
+    );
+    klank.className = "inzet-klank";
+    paneel.appendChild(klank);
+    if (keuze.klank === "piano") paneel.appendChild(pianoBron());
 
     if (focus || veld) {
       var terug = paneel.querySelector(
@@ -449,11 +450,11 @@
     var id = paneel.parentNode.getAttribute("data-inzet-id");
     stop();
     beurt++;
+    var deel = actie.split(":"); /* bijv. "volume:-1" */
     if (actie === "algemeen") Kern.zetEigen(stand, id, false);
     else if (actie === "eigen") Kern.zetEigen(stand, id, true);
-    else if (actie === "lager") Kern.stap(stand, id, -1);
-    else if (actie === "hoger") Kern.stap(stand, id, 1);
-    else if (actie === "tb") stand.tbHoger = !stand.tbHoger;
+    else if (actie === "tb") Kern.zet(stand, id, "tbHoger", !Kern.geldend(stand, id).tbHoger);
+    else Kern.stap(stand, id, deel[0], Number(deel[1]));
     bewaar();
     werkKnoppenBij();
     tekenPaneel();
@@ -464,10 +465,7 @@
     if (!veld || !paneel) return;
     stop();
     beurt++;
-    if (veld === "klank") stand.klank = event.target.value;
-    else if (veld === "volume") stand.volume = Number(event.target.value);
-    else stand.lengte = Number(event.target.value);
-    stand = Kern.instellingen(stand);
+    Kern.zet(stand, paneel.parentNode.getAttribute("data-inzet-id"), veld, event.target.value);
     bewaar();
     tekenPaneel();
   });

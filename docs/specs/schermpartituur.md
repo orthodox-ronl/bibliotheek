@@ -213,18 +213,17 @@ of lager dan genoteerd.
 | Partituur | Geen from-ir maar wel een `{stam}.mscz.mxl`: zelfde knop en keuzes. Vier delen = S, A, T, B; eerste klinkende noot van `voice` 1 per deel. De pagina leest de XML uit `static/inzet/` (`scripts/build_inzet_melodie.py` pakt de `.mxl` uit; niet in git). Gaat vóór «alleen melodie». |
 | Geen knop | Partituur zonder `.mscz.mxl` (bijv. alleen `.print.mscz` met handmatige PDF) en zonder `.vsa`. |
 | Klank | Volgorde S, A, T, B; elke toon standaard 0,5 s, 0,1 s stilte ertussen; A4 = 440 Hz. |
-| Klank en toonlengte | Klank **Orgel** (standaard), **Fluit**, **Stemfluit** (door de browser gemaakt), **Piano**, **Elektrische piano**, **Klavecimbel** of **Vibrafoon** (opnamen); toonlengte 0,3 · **0,5** · 0,8 · 1,2 · 2 s. Geldt voor alle stukken. |
+| Keuzes | Per regime (zie hieronder): **Toonhoogte** (per halve toon, hoogstens 12), **TB octaaf hoger** (standaard **aan**; alleen vierstemmig), **Volume** (Zeer zacht · Zacht · **Normaal** · Hard · Zeer hard; factor op de sterkte, nooit boven 1; het volume van het apparaat blijft de grens), **Toonlengte** (0,3 · **0,5** · 0,8 · 1,2 · 2 s) en **Klank** (**Orgel**, Fluit, Stemfluit door de browser gemaakt; Piano, Elektrische piano, Klavecimbel, Vibrafoon als opnamen). |
 | Opnamen | `static/inzet-klanken/<map>/<midi>.mp3` met per map `LICENSE.txt` (herkomst, bewerking). Alleen de nodige bestanden van de gekozen klank worden opgehaald. Dichtstbijzijnde opname, afspeelsnelheid gecorrigeerd met de gemeten afwijking (`inzet-kern.js`). Laadt een opname niet, dan klinkt Orgel. Piano is CC BY 3.0: naamsvermelding in het paneel en op de startpagina; de andere zijn CC0. |
-| Volume | Zeer zacht · Zacht · **Normaal** · Hard · Zeer hard (factor op de sterkte, nooit boven 1). Geldt voor alle stukken; het volume van het apparaat blijft de grens. |
-| Hoger/lager | Per halve toon, hoogstens 12. Eén **algemene** waarde voor alle stukken; een stuk (uitvoeringsvorm) kan een **eigen** waarde krijgen (keuze «Alleen voor dit stuk»). Wijzigen geldt voor wat bij dat stuk gekozen is. Eigen begint op de algemene waarde; terug naar Algemeen wist de eigen waarde. |
+| Algemeen of dit stuk | Eén stel **algemene** keuzes voor alle stukken; een stuk (uitvoeringsvorm) kan **eigen** keuzes krijgen («Alleen voor dit stuk»). Wijzigen geldt voor wat bij dat stuk gekozen is. Eigen begint als kopie van algemeen; terug naar Algemeen wist de eigen keuzes. |
 | Eigen zichtbaar | Knop oranje én het woord «eigen» erop. |
-| Tenor en bas | Keuze «TB octaaf hoger», geldt voor alle vierstemmige stukken, los van algemeen/eigen. |
-| Paneel | Toont de verschuiving, hoe do klinkt (majeur) en de klinkende notennamen (`SATB: F,C,A,F`). Bij openen schuift de pagina zo nodig, zodat het hele paneel (ook Klank en Volume) in beeld is. Sluit met Escape of een klik ernaast. |
-| Onthouden | `localStorage` sleutel `bibliotheek-inzet`: per apparaat en browser, niet gedeeld met het koor. |
+| Paneel | Van boven naar beneden: Algemeen / Alleen voor dit stuk, Toonhoogte, de inzetregel, TB octaaf hoger, Volume, Toonlengte, Klank. Trapsgewijze keuzes (Toonhoogte, Volume, Toonlengte) hebben dezelfde vorm: **−**, waarde, **+**, knoppen minstens 40 px hoog. Geen uitlegzinnen. Bij openen schuift de pagina zo nodig, zodat het paneel in beeld is. Sluit met Escape of een klik ernaast. |
+| Inzetregel | Zelfde vorm als op de blad-PDF (§2.5), maar zoals het klinkt: met de gekozen toonhoogte en TB. Bijv. `F majeur; SATB: A,F,C,F (mi,do,so,do)`. |
+| Onthouden | `localStorage` sleutel `bibliotheek-inzet` (`versie` 2): per apparaat en browser, niet gedeeld met het koor. Oudere opslag: toonhoogte, klank, lengte en volume blijven; TB krijgt de standaard. |
 | Bediening | Nog eens klikken op **Inzet** stopt. Een andere **Inzet** of **Inzet** tijdens Beluisteren stopt wat al klinkt. |
 
 Weergave (VSA/partituur), SVG/OSMG en translit veranderen de inzet niet.
-De verschuiving verandert alleen de inzet, niet het blad, Oefenen of
+De keuzes veranderen alleen de inzet, niet het blad, Oefenen of
 Beluisteren. Implementatie: `static/js/inzet.js` en `static/js/inzet-kern.js`;
 tests: `scripts/test_inzet_kern_js.py`, `scripts/test_build_inzet_melodie.py`.
 
@@ -238,11 +237,12 @@ tussen haakjes de laddergraden.
 
 | Eis | Toelichting |
 | --- | --- |
-| Tekst | `Inzet SATB: F majeur; A,F,C,F (mi,do,so,do)`; alleen de melodie bekend: `Inzet: F majeur; A (mi)`. |
+| Tekst | `F majeur; SATB: A,F,C-,F- (mi,do,so-,do-)`; alleen de melodie bekend: `F majeur; A (mi)`. Geen woord «Inzet». |
+| Octaaftekens | `+` of `-` achter notennaam én laddergraad: een octaaf boven of onder het do-octaaf (van do tot en met ti); twee octaven: `++`, `--`. Do-octaaf: bij vier stemmen vanaf do in het octaaf van de centrale C (C4–B4); bij alleen melodie vanaf de `do` van de `.vsa`. Kent de tooling het octaaf nog niet, dan geen teken. |
 | Toonsoort | Vooraan, vóór de notennamen (zo is de `F` van `F majeur` geen stemhoogte), uit dezelfde bron als de noten (`vsa.beginnoten`, VSA-tooling from-ir.md §Beginnoten). Kent de tooling die nog niet, dan blijft de toonsoort weg. |
 | Wanneer | Alleen als de bron op het blad een `.vsa` is (ook bij de weergavekeuze en translit). Niet bij partituur, `@sectie`, inline `::: vsa` of tekstblad. |
 | Noten | Voor VSA-stukken dezelfde bronkeuze als de knop **Inzet** (§2.4), berekend door VSA-tooling `vsa.beginnoten` ([from-ir §Beginnoten](https://github.com/orthodox-ronl/VSA-tooling/blob/main/docs/formats/from-ir.md)). |
-| Toonhoogte | Zoals genoteerd; de instellingen van de koorleider op het scherm tellen niet. |
+| Toonhoogte | Zoals genoteerd; de instellingen van de koorleider op het scherm (ook TB octaaf hoger) tellen niet. |
 | Plaats | Op dezelfde bladzijde als het eerste systeem van het stuk. |
 | Ontbreekt | Kent de gebruikte VSA-tooling `vsa.beginnoten` niet, of zijn er geen beginnoten: geen regel, wel een waarschuwing bij het eerste geval. |
 

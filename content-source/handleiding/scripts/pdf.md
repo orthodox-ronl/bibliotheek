@@ -143,9 +143,10 @@ uploaden is niet nodig. Zie
 
 Staat een stuk als **VSA-notatie** op het blad, dan komt erboven een kleine
 regel met de beginnoten zoals genoteerd, bijvoorbeeld
-`Inzet SATB: F majeur; A,F,C,F (mi,do,so,do)`: eerst de toonsoort, dan de
-notennamen en tussen haakjes do-re-mi. Is alleen de melodie bekend, dan
-bijvoorbeeld `Inzet: F majeur; A (mi)`.
+`F majeur; SATB: A,F,C-,F- (mi,do,so-,do-)`: de toonsoort, de notennamen en
+tussen haakjes do-re-mi. Een `+` of `-` betekent een octaaf boven of onder
+het do-octaaf. Is alleen de melodie bekend, dan bijvoorbeeld
+`F majeur; A (mi)`.
 Bij een partituur staat er geen regel. De noten berekent VSA-tooling; is
 die te oud, dan meldt `pdf.cmd` dat en laat de regel weg. Werk dan je
 VSA-tooling bij en draai `pdf.cmd` met `--force`.

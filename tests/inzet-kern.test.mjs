@@ -22,7 +22,7 @@ test("eerste noot per stem in de volgorde S, A, T, B; rust telt niet", () => {
     rust(1) + noot(1, "A", 4) + noot(1, "G", 4) + noot(2, "F", 4),
     noot(1, "C", 4) + noot(2, "B", 2, -1),
   );
-  assert.deepEqual(Kern.beginnoten(xml), [
+  assert.deepEqual(Kern.beginnoten(xml).map(({ stem, midi }) => ({ stem, midi })), [
     { stem: "S", midi: 69 },
     { stem: "A", midi: 65 },
     { stem: "T", midi: 60 },
@@ -85,40 +85,76 @@ test("teksten, notennamen en do", () => {
   );
   assert.deepEqual([0, 1, -2, 3].map(Kern.kortTeken), ["0", "+½", "−1", "+1½"]);
   assert.equal(Kern.nootnaam(63), "Es");
-  assert.equal(Kern.doUitKruizen("<key><fifths>-1</fifths></key>"), 5);
+  const doBij = (k) => {
+    const d = Kern.doUitKruizen(`<key><fifths>${k}</fifths></key>`);
+    return Kern.notennaam(d.step, d.alter);
+  };
+  assert.deepEqual([-7, -3, -1, 0, 1, 6].map(doBij), ["Ces", "Es", "F", "C", "G", "Fis"]);
   assert.equal(Kern.doUitKruizen("<key/>"), null);
 });
 
-test("algemeen en eigen instelling", () => {
+test("inzetregel: toonsoort, namen, laddergraden en octaaftekens", () => {
+  const n = (stem, step, octave, alter = 0) =>
+    ({ stem, step, octave, alter, midi: 12 * (octave + 1) + "C D EF G A B".indexOf(step) + alter });
+  const uit = {
+    noten: [n("S", "A", 4), n("A", "F", 4), n("T", "C", 4), n("B", "F", 3)],
+    dootje: Kern.doUitKruizen("<key><fifths>-1</fifths></key>"),
+    mode: "majeur",
+  };
+  const regel = (verschuiving, tbHoger) => Kern.inzetRegel(uit, { verschuiving, tbHoger });
+  assert.equal(regel(0, false), "F majeur; SATB: A,F,C-,F- (mi,do,so-,do-)");
+  assert.equal(regel(0, true), "F majeur; SATB: A,F,C,F (mi,do,so,do)");
+  /* hoger of lager verandert de namen, niet de graden en tekens */
+  assert.equal(regel(2, true), "G majeur; SATB: B,G,D,G (mi,do,so,do)");
+  assert.equal(regel(-1, false), "E majeur; SATB: Gis,E,B-,E- (mi,do,so-,do-)");
+  assert.equal(regel(5, true), "Bes majeur; SATB: D,Bes,F,Bes (mi,do,so,do)");
+  const hoog = { noten: [n("", "B", 5, -1)], dootje: { step: "F", alter: 0, octave: 4 }, mode: null };
+  assert.equal(Kern.inzetRegel(hoog, { verschuiving: 0, tbHoger: true }), "Bes+ (fa+)");
+  const kaal = { noten: [{ stem: "", midi: 69 }], dootje: null, mode: null };
+  assert.equal(Kern.inzetRegel(kaal, { verschuiving: 1, tbHoger: false }), "Bes");
+});
+
+const STANDAARD = { verschuiving: 0, tbHoger: true, klank: "orgel", lengte: 0.5, volume: 3 };
+
+test("algemeen en eigen: elke keuze apart", () => {
   const stand = Kern.instellingen(null);
-  Kern.stap(stand, "a", -1);
-  Kern.stap(stand, "a", -1);
-  assert.equal(Kern.geldend(stand, "b"), -2);
-  Kern.zetEigen(stand, "a", true); // begint op de algemene waarde
-  assert.equal(Kern.geldend(stand, "a"), -2);
-  Kern.stap(stand, "a", 1);
-  assert.equal(Kern.geldend(stand, "a"), -1);
-  assert.equal(Kern.geldend(stand, "b"), -2);
-  Kern.stap(stand, "b", 5); // algemeen wijzigen raakt het eigen stuk niet
-  assert.equal(Kern.geldend(stand, "a"), -1);
+  Kern.stap(stand, "a", "verschuiving", -1);
+  Kern.stap(stand, "a", "verschuiving", -1);
+  assert.equal(Kern.geldend(stand, "b").verschuiving, -2);
+  Kern.zetEigen(stand, "a", true); // kopie van algemeen
+  assert.deepEqual(Kern.geldend(stand, "a"), { ...STANDAARD, verschuiving: -2 });
+  Kern.stap(stand, "a", "volume", 1);
+  Kern.stap(stand, "a", "lengte", 1);
+  Kern.zet(stand, "a", "tbHoger", false);
+  Kern.zet(stand, "a", "klank", "piano");
+  assert.deepEqual(Kern.geldend(stand, "a"),
+    { verschuiving: -2, tbHoger: false, klank: "piano", lengte: 0.8, volume: 4 });
+  assert.deepEqual(Kern.geldend(stand, "b"), { ...STANDAARD, verschuiving: -2 });
+  Kern.zet(stand, "b", "klank", "fluit"); // algemeen wijzigen raakt het eigen stuk niet
+  assert.equal(Kern.geldend(stand, "a").klank, "piano");
   Kern.zetEigen(stand, "a", false);
-  assert.equal(Kern.geldend(stand, "a"), 3);
-  for (let i = 0; i < 30; i++) Kern.stap(stand, "a", 1);
-  assert.equal(stand.algemeen, 12);
+  assert.equal(Kern.geldend(stand, "a").klank, "fluit");
+  for (let i = 0; i < 30; i++) {
+    Kern.stap(stand, "a", "verschuiving", 1);
+    Kern.stap(stand, "a", "volume", 1);
+    Kern.stap(stand, "a", "lengte", -1);
+  }
+  assert.deepEqual([stand.algemeen.verschuiving, stand.algemeen.volume, stand.algemeen.lengte],
+    [12, 5, 0.3]);
 });
 
-test("kapotte opslag levert een geldige stand", () => {
-  assert.deepEqual(Kern.instellingen("rommel"), {
-    algemeen: 0, tbHoger: false, klank: "orgel", lengte: 0.5, volume: 3, eigen: {},
+test("opslag: kapot, oude vorm en nieuwe vorm", () => {
+  assert.deepEqual(Kern.instellingen("rommel"), { versie: 2, algemeen: STANDAARD, eigen: {} });
+  const oud = Kern.instellingen({
+    algemeen: "99", tbHoger: false, klank: "stemfluit", lengte: "1.2", volume: 9, eigen: { x: -2.4 },
   });
-  assert.deepEqual(Kern.instellingen({ algemeen: "99", tbHoger: "ja", eigen: { x: -2.4 } }), {
-    algemeen: 12, tbHoger: false, klank: "orgel", lengte: 0.5, volume: 3, eigen: { x: -2 },
-  });
+  const algemeen = { verschuiving: 12, tbHoger: true, klank: "stemfluit", lengte: 1.2, volume: 3 };
+  assert.deepEqual(oud, { versie: 2, algemeen, eigen: { x: { ...algemeen, verschuiving: -2 } } });
+  Kern.zet(oud, "y", "tbHoger", false);
+  assert.deepEqual(Kern.instellingen(JSON.parse(JSON.stringify(oud))), oud);
 });
 
-test("volume: vijf standen, standaard normaal, nooit boven 1", () => {
-  assert.equal(Kern.instellingen({ volume: "5" }).volume, 5);
-  assert.equal(Kern.instellingen({ volume: 9 }).volume, 3);
+test("volume: sterkte nooit boven 1", () => {
   assert.equal(Kern.sterkte(0.5, 3), 0.5);
   assert.equal(Kern.sterkte(0.5, 1), 0.1);
   assert.equal(Kern.sterkte(0.6, 5), 1);
@@ -139,10 +175,7 @@ test("opgenomen klanken: dichtstbijzijnde opname, op toon gecorrigeerd", () => {
   }
 });
 
-test("klank en toonlengte", () => {
-  const stand = Kern.instellingen({ klank: "stemfluit", lengte: "1.2" });
-  assert.deepEqual([stand.klank, stand.lengte], ["stemfluit", 1.2]);
-  assert.equal(Kern.instellingen({ klank: "tuba", lengte: 9 }).klank, "orgel");
+test("toonlengte in het speelschema", () => {
   const schema = Kern.speelschema([{ midi: 69 }, { midi: 69 }], 2);
   assert.deepEqual(schema.map((t) => [Number(t.start.toFixed(1)), t.duur]), [[0, 2], [2.1, 2]]);
 });

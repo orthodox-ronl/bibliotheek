@@ -95,23 +95,26 @@ donkerblauwe knopjes:
   klikken stopt het geluid. Staat er **Inzet 1 stem**, dan is alleen de
   melodie bekend en hoor je één toon. Hoor je niets, zet dan het geluid
   van je telefoon of computer harder.
-  - Met het knopje ernaast (**±**) zet je de inzet **hoger of lager**, in
-    stappen van een halve toon. Op **Algemeen** geldt dat meteen voor
-    alle stukken die op Algemeen staan.
-  - Wil je voor één stuk iets anders, kies dan **Alleen voor dit stuk**.
-    De knop wordt oranje en er staat «eigen» op. Kies weer **Algemeen**
-    om het stuk de algemene hoogte te laten volgen.
-  - In hetzelfde venster kun je **TB octaaf hoger** aanzetten: tenor en bas
-    klinken dan een octaaf hoger. Dat geldt voor alle stukken.
-  - Onderin kies je de **Klank** (**Orgel**, **Fluit**, **Stemfluit**,
-    **Piano**, **Elektrische piano**, **Klavecimbel** of **Vibrafoon**),
-    de **Toonlengte** (hoe lang elke toon klinkt) en het **Volume**. Ook dit
-    geldt voor alle stukken. Is **Zeer hard** niet genoeg, zet dan het
-    geluid van je toestel hoger.
-  - In de **download** (PDF) staat boven elk stuk in VSA-notatie een regel
-    zoals **Inzet SATB: F majeur; A,F,C,F (mi,do,so,do)**: eerst de toonsoort, dan de
-    notennamen en tussen haakjes do-re-mi, zoals genoteerd. De keuzes uit het venster tellen daar
-    niet mee.
+  - Met het knopje ernaast (**±**) open je de instellingen. Bovenaan kies
+    je **Algemeen** (geldt voor alle stukken die op Algemeen staan) of
+    **Alleen voor dit stuk** (de knop wordt oranje en er staat «eigen»
+    op). Kies weer **Algemeen** om het stuk de algemene keuzes te laten
+    volgen.
+  - Alles daaronder geldt voor wat je bovenaan koos: **Toonhoogte** (in
+    halve tonen), **TB octaaf hoger** (tenor en bas een octaaf hoger;
+    staat standaard aan), **Volume**, **Toonlengte** (hoe lang elke toon
+    klinkt) en **Klank** (**Orgel**, **Fluit**, **Stemfluit**, **Piano**,
+    **Elektrische piano**, **Klavecimbel** of **Vibrafoon**). Met **−** en
+    **+** ga je een stap omlaag of omhoog. Is **Zeer hard** niet genoeg,
+    zet dan het geluid van je toestel hoger.
+  - In het venster staat de inzetregel, bijvoorbeeld
+    **F majeur; SATB: A,F,C,F (mi,do,so,do)**: de toonsoort, de notennamen
+    en tussen haakjes do-re-mi, zoals het klinkt. Een **+** of **-** achter
+    een noot betekent een octaaf hoger of lager dan het octaaf van do tot
+    en met ti.
+  - In de **download** (PDF) staat dezelfde regel boven elk stuk in
+    VSA-notatie, maar dan zoals genoteerd. De keuzes uit het venster
+    (ook TB octaaf hoger) tellen daar niet mee.
   - De keuzes worden bewaard op jouw telefoon of computer; anderen zien
     ze niet.
   - De opgenomen klanken zijn vrij te gebruiken opnamen, voor deze site

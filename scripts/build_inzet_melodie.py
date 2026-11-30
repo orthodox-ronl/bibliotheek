@@ -61,6 +61,11 @@ def pak_musicxml(mxl: Path) -> bytes:
         return zf.read(pad)
 
 
+def _toon(pitch: object) -> str:
+    """``stam,voorteken,octaaf``, bijv. ``B,-1,3``."""
+    return f"{pitch.step},{int(pitch.alter)},{int(pitch.octave)}"
+
+
 def beginnoot(bron: Path) -> dict[str, object] | None:
     tekst = bron.read_text(encoding="utf-8-sig")
     meta, _body, _offset = parse_vsa_frontmatter_with_body_offset(tekst)
@@ -69,8 +74,14 @@ def beginnoot(bron: Path) -> dict[str, object] | None:
         return None
     # Zelfde standaard-do als VSA-tooling (PitchResolver.from_metadata).
     do = parse_pitch_string(str(meta.get("do", "F4")))
-    teken = {1: "#", -1: "b"}.get(int(do.alter), "")
-    return {"midi": midi_of(noot.pitch), "do": f"{do.step}{teken}"}
+    return {
+        "midi": midi_of(noot.pitch),
+        "noot": _toon(noot.pitch),
+        "do": _toon(do),
+        "mode": {"major": "majeur", "minor": "mineur"}.get(
+            str(meta.get("mode", "major")), ""
+        ),
+    }
 
 
 def main() -> int:

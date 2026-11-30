@@ -22,7 +22,9 @@ def test_alleen_vsa_zonder_vier_stemmen(tmp_path: Path) -> None:
     bron.write_text(VSA, encoding="utf-8")
     assert melodie_bron(tmp_path) == bron
     # [//:] begint twee tonen boven do (F): A
-    assert beginnoot(bron) == {"midi": 69, "do": "F"}
+    assert beginnoot(bron) == {
+        "midi": 69, "noot": "A,0,4", "do": "F,0,4", "mode": "majeur",
+    }
 
 
 def test_geen_melodie_bij_vier_stemmen_of_andere_bron(tmp_path: Path) -> None:

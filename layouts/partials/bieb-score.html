@@ -307,7 +307,7 @@
   {{- end -}}
 {{- end -}}
 {{- if or $inzetSrc $melodie }}
-<div class="score-inzet" data-inzet data-inzet-id="{{ $inzetId }}"{{ if $inzetSrc }} data-inzet-src="{{ $inzetSrc }}"{{ else }} data-inzet-midi="{{ $melodie.midi }}" data-inzet-do="{{ $melodie.do }}"{{ end }}><button type="button" class="score-inzet-speel" data-inzet-speel aria-pressed="false" title="{{ if $inzetSrc }}Beginnoten S, A, T, B laten horen{{ else }}Alleen de melodie: beginnoot laten horen{{ end }}">{{ if $inzetSrc }}Inzet{{ else }}Inzet 1 stem{{ end }}</button><button type="button" class="score-inzet-kies" data-inzet-kies aria-expanded="false" aria-label="Inzet instellen">±</button></div>
+<div class="score-inzet" data-inzet data-inzet-id="{{ $inzetId }}"{{ if $inzetSrc }} data-inzet-src="{{ $inzetSrc }}"{{ else }} data-inzet-midi="{{ $melodie.midi }}" data-inzet-noot="{{ $melodie.noot }}" data-inzet-do="{{ $melodie.do }}" data-inzet-mode="{{ $melodie.mode }}"{{ end }}><button type="button" class="score-inzet-speel" data-inzet-speel aria-pressed="false" title="{{ if $inzetSrc }}Beginnoten S, A, T, B laten horen{{ else }}Alleen de melodie: beginnoot laten horen{{ end }}">{{ if $inzetSrc }}Inzet{{ else }}Inzet 1 stem{{ end }}</button><button type="button" class="score-inzet-kies" data-inzet-kies aria-expanded="false" aria-label="Inzet instellen">±</button></div>
 {{- end }}
 <div class="score-partituur" data-scherm-root data-weergave="{{ $weergave }}"{{ if $wisselbaar }} data-wisselbaar{{ end }}>
 {{- $hasSvgView := or (gt (len $musicSvgs) 0) (gt (len $staticSvgs) 0) (gt (len $musicSvgsTranslitAny) 0) -}}

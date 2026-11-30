@@ -1,6 +1,6 @@
 /**
  * Inzet: beginnoten van S, A, T en B uit een from-ir MusicXML, als frequenties,
- * plus de keuzes van de koorleider (hoger/lager, algemeen of per stuk).
+ * de inzetregel, en de keuzes van de koorleider (algemeen of per stuk).
  * Zonder DOM, zodat Node de functies kan testen (tests/inzet-kern.test.mjs).
  * Opbouw van from-ir: deel 1 = S (voice 1) en A (voice 2), deel 2 = T en B.
  * Opbouw van een partituur-export (.mscz.mxl): vier delen S, A, T, B.
@@ -60,13 +60,17 @@
   var PAUZE_SECONDEN = 0.1;
   var MAX_HALVE_TONEN = 12;
   var NOOTNAMEN = ["C", "Des", "D", "Es", "E", "F", "Fis", "G", "As", "A", "Bes", "B"];
+  /* Zoals vsa.beginnoten (VSA-tooling from-ir.md §Beginnoten). */
+  var LETTERS = "CDEFGAB";
+  var STAMTONEN = [0, 2, 4, 5, 7, 9, 11];
+  var GRADEN = ["do", "re", "mi", "fa", "so", "la", "ti"];
 
   function tagText(xml, tag) {
     var m = xml.match(new RegExp("<" + tag + ">\\s*([^<]*?)\\s*</" + tag + ">"));
     return m ? m[1] : "";
   }
 
-  /** MIDI-nummer van de eerste klinkende noot van een stem, of null. */
+  /** Eerste klinkende noot van een stem: {midi, step, alter, octave}, of null. */
   function eersteNoot(part, voice) {
     var notes = part.match(/<note[\s>][\s\S]*?<\/note>/g) || [];
     for (var i = 0; i < notes.length; i++) {
@@ -77,24 +81,30 @@
       var octave = parseInt(tagText(note, "octave"), 10);
       var alter = parseInt(tagText(note, "alter") || "0", 10);
       if (!(step in HALVE_TONEN) || isNaN(octave)) return null;
-      return 12 * (octave + 1) + HALVE_TONEN[step] + alter;
+      return {
+        midi: 12 * (octave + 1) + HALVE_TONEN[step] + alter,
+        step: step,
+        alter: alter,
+        octave: octave,
+      };
     }
     return null;
   }
 
-  /** [{stem, midi}] voor S, A, T, B; null als het bestand niet zo is opgebouwd. */
+  /** [{stem, midi, step, alter, octave}] voor S, A, T, B; null bij andere opbouw. */
   function beginnoten(xml) {
     var parts = String(xml || "").match(/<part\s+id=[\s\S]*?<\/part>/g) || [];
     var plek;
     if (parts.length === 2) plek = [[0, "1"], [0, "2"], [1, "1"], [1, "2"]];
     else if (parts.length === 4) plek = [[0, "1"], [1, "1"], [2, "1"], [3, "1"]];
     else return null;
-    var midi = plek.map(function (p) {
+    var noten = plek.map(function (p) {
       return eersteNoot(parts[p[0]], p[1]);
     });
-    if (midi.indexOf(null) >= 0) return null;
-    return midi.map(function (m, i) {
-      return { stem: STEMMEN[i], midi: m };
+    if (noten.indexOf(null) >= 0) return null;
+    return noten.map(function (noot, i) {
+      noot.stem = STEMMEN[i];
+      return noot;
     });
   }
 
@@ -117,14 +127,99 @@
     });
   }
 
-  /** Toonklasse (0 = C) van do, uit de voortekens (majeur); null zonder. */
-  function doUitKruizen(xml) {
-    var kruizen = parseInt(tagText(String(xml || ""), "fifths"), 10);
-    return isNaN(kruizen) ? null : (((kruizen * 7) % 12) + 12) % 12;
+  function mod(a, b) {
+    return ((a % b) + b) % b;
   }
 
   function nootnaam(midi) {
-    return NOOTNAMEN[((midi % 12) + 12) % 12];
+    return NOOTNAMEN[mod(midi, 12)];
+  }
+
+  /** Nederlandse notennaam bij stam en voorteken: Fis, Es, As, Bes. */
+  function notennaam(step, alter) {
+    if (alter >= 0) return step + new Array(alter + 1).join("is");
+    var eerste = step + (step === "A" || step === "E" ? "s" : "es");
+    return eerste + new Array(-alter).join(step === "A" ? "as" : "es");
+  }
+
+  function laddergraad(noot, dootje) {
+    var trap = mod(LETTERS.indexOf(noot.step) - LETTERS.indexOf(dootje.step), 7);
+    var verschil =
+      mod(
+        HALVE_TONEN[noot.step] + noot.alter - HALVE_TONEN[dootje.step] - dootje.alter -
+          STAMTONEN[trap] + 6,
+        12
+      ) - 6;
+    var voor = new Array(Math.abs(verschil) + 1).join(verschil > 0 ? "#" : "b");
+    return voor + GRADEN[trap];
+  }
+
+  /*
+   * Do uit de voortekens (majeur), in het octaaf vanaf de centrale C; null
+   * zonder voortekens.
+   */
+  function doUitKruizen(xml) {
+    var kruizen = parseInt(tagText(String(xml || ""), "fifths"), 10);
+    if (isNaN(kruizen) || Math.abs(kruizen) > 7) return null;
+    var plek = 1 + kruizen; /* in de kwintenrij F C G D A E B */
+    return {
+      step: "FCGDAEB".charAt(mod(plek, 7)),
+      alter: Math.floor(plek / 7),
+      octave: 4,
+    };
+  }
+
+  /* Hoeveel octaven boven (+) of onder (-) het do-octaaf een noot staat. */
+  function octaafTeken(noot, dootje, extra) {
+    var trap = function (n) {
+      return n.octave * 7 + LETTERS.indexOf(n.step);
+    };
+    var k = Math.floor((trap(noot) - trap(dootje)) / 7) + extra;
+    return new Array(Math.abs(k) + 1).join(k > 0 ? "+" : "-");
+  }
+
+  /*
+   * Bijv. "F majeur; SATB: A,F,C-,F- (mi,do,so-,do-)": toonsoort en
+   * notennamen zoals ze klinken, tussen haakjes de laddergraden. Zelfde vorm
+   * als de regel op de blad-PDF. uit = {noten, dootje, mode}.
+   */
+  function inzetRegel(uit, keuze) {
+    var n = keuze.verschuiving;
+    var d = uit.dootje;
+    var stemmen = uit.noten
+      .map(function (noot) {
+        return noot.stem || "";
+      })
+      .join("");
+    var nieuw = d;
+    if (d && n) {
+      var naam = NOOTNAMEN[mod(HALVE_TONEN[d.step] + d.alter + n, 12)];
+      var stam = naam.charAt(0);
+      nieuw = { step: stam, alter: naam === stam ? 0 : /is$/.test(naam) ? 1 : -1 };
+    }
+    var namen = [];
+    var graden = [];
+    uit.noten.forEach(function (noot) {
+      var tb = keuze.tbHoger && (noot.stem === "T" || noot.stem === "B") ? 1 : 0;
+      if (!d) {
+        namen.push(nootnaam(noot.midi + n + 12 * tb));
+        return;
+      }
+      var trap = mod(LETTERS.indexOf(noot.step) - LETTERS.indexOf(d.step), 7);
+      var stam = LETTERS.charAt(mod(LETTERS.indexOf(nieuw.step) + trap, 7));
+      var alter = mod(noot.midi + n - HALVE_TONEN[stam] + 6, 12) - 6;
+      var teken = octaafTeken(noot, d, tb);
+      namen.push(notennaam(stam, alter) + teken);
+      graden.push(laddergraad(noot, d) + teken);
+    });
+    var voor =
+      d && uit.mode ? notennaam(nieuw.step, nieuw.alter) + " " + uit.mode + "; " : "";
+    return (
+      voor +
+      (stemmen ? stemmen + ": " : "") +
+      namen.join(",") +
+      (graden.length ? " (" + graden.join(",") + ")" : "")
+    );
   }
 
   function grens(n) {
@@ -160,24 +255,49 @@
     return (n > 0 ? "+" : "\u2212") + grootte(n);
   }
 
-  /** Instellingen uit opslag opschonen: {algemeen, tbHoger, klank, lengte, volume, eigen}. */
-  function instellingen(ruw) {
+  /* Wat per regime (algemeen of alleen dit stuk) te kiezen is. */
+  function keuzes(ruw, basis) {
     var uit = {
-      algemeen: 0,
-      tbHoger: false,
+      verschuiving: 0,
+      tbHoger: true,
       klank: KLANKEN[0],
       lengte: TOON_SECONDEN,
       volume: VOLUME_STANDAARD,
-      eigen: {},
     };
+    Object.keys(uit).forEach(function (veld) {
+      if (basis) uit[veld] = basis[veld];
+    });
     if (!ruw || typeof ruw !== "object") return uit;
-    uit.algemeen = grens(ruw.algemeen);
-    uit.tbHoger = ruw.tbHoger === true;
+    if (ruw.verschuiving !== undefined) uit.verschuiving = grens(ruw.verschuiving);
+    if (typeof ruw.tbHoger === "boolean") uit.tbHoger = ruw.tbHoger;
     if (KLANKEN.indexOf(ruw.klank) >= 0) uit.klank = ruw.klank;
     if (LENGTES.indexOf(Number(ruw.lengte)) >= 0) uit.lengte = Number(ruw.lengte);
     if (VOLUMES[Number(ruw.volume) - 1]) uit.volume = Number(ruw.volume);
+    return uit;
+  }
+
+  /*
+   * Instellingen uit opslag opschonen: {versie: 2, algemeen, eigen: {id}}.
+   * Zonder versie is het de oude vorm (alleen de hoogte per stuk): hoogte,
+   * klank, lengte en volume blijven, TB krijgt de standaard (aan).
+   */
+  function instellingen(ruw) {
+    var uit = { versie: 2, algemeen: keuzes(null), eigen: {} };
+    if (!ruw || typeof ruw !== "object") return uit;
+    var oud = ruw.versie !== 2;
+    uit.algemeen = oud
+      ? keuzes({
+          verschuiving: ruw.algemeen,
+          klank: ruw.klank,
+          lengte: ruw.lengte,
+          volume: ruw.volume,
+        })
+      : keuzes(ruw.algemeen);
     Object.keys(ruw.eigen || {}).forEach(function (id) {
-      uit.eigen[id] = grens(ruw.eigen[id]);
+      uit.eigen[id] = keuzes(
+        oud ? { verschuiving: ruw.eigen[id] } : ruw.eigen[id],
+        uit.algemeen
+      );
     });
     return uit;
   }
@@ -212,16 +332,30 @@
     return heeftEigen(stand, id) ? stand.eigen[id] : stand.algemeen;
   }
 
-  /** Eigen begint op de algemene waarde; terug naar algemeen wist de eigen. */
+  /** Eigen begint als kopie van algemeen; terug naar algemeen wist de eigen. */
   function zetEigen(stand, id, aan) {
     if (!aan) delete stand.eigen[id];
-    else if (!heeftEigen(stand, id)) stand.eigen[id] = stand.algemeen;
+    else if (!heeftEigen(stand, id)) stand.eigen[id] = keuzes(null, stand.algemeen);
   }
 
-  /** Een halve toon hoger of lager, voor het regime dat bij dit stuk geldt. */
-  function stap(stand, id, delta) {
-    if (heeftEigen(stand, id)) stand.eigen[id] = grens(stand.eigen[id] + delta);
-    else stand.algemeen = grens(stand.algemeen + delta);
+  /** Wijzig een keuze in het regime dat bij dit stuk geldt. */
+  function zet(stand, id, veld, waarde) {
+    var doel = geldend(stand, id);
+    var nieuw = {};
+    nieuw[veld] = waarde;
+    nieuw = keuzes(nieuw, doel);
+    doel[veld] = nieuw[veld];
+  }
+
+  /* Een stap omhoog of omlaag: hoogte, volume of toonlengte. */
+  function stap(stand, id, veld, delta) {
+    var nu = geldend(stand, id)[veld];
+    if (veld === "lengte") {
+      var i = LENGTES.indexOf(nu) + delta;
+      if (i >= 0 && i < LENGTES.length) zet(stand, id, veld, LENGTES[i]);
+      return;
+    }
+    zet(stand, id, veld, nu + delta);
   }
 
   var api = {
@@ -233,6 +367,9 @@
     opname: opname,
     doUitKruizen: doUitKruizen,
     nootnaam: nootnaam,
+    notennaam: notennaam,
+    inzetRegel: inzetRegel,
+    MAX_HALVE_TONEN: MAX_HALVE_TONEN,
     verschuif: verschuif,
     verschuivingTekst: verschuivingTekst,
     kortTeken: kortTeken,
@@ -240,6 +377,7 @@
     heeftEigen: heeftEigen,
     geldend: geldend,
     zetEigen: zetEigen,
+    zet: zet,
     stap: stap,
     beginnoten: beginnoten,
     frequentie: frequentie,

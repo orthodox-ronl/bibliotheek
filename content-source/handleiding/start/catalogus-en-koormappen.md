@@ -85,18 +85,20 @@ tenor en bas klinkt na elkaar. Dit werkt bij VSA-notatie en bij
 partituren. Bij een stuk met alleen een `.vsa` heet de knop
 **Inzet 1 stem** en klinkt alleen de beginnoot van de melodie.
 
-Met **±** naast **Inzet** stelt de koorleider in:
+Met **±** naast **Inzet** stelt de koorleider in, voor **Algemeen** (alle
+stukken) of **Alleen voor dit stuk** (de knop wordt dan oranje):
 
-- **hoger of lager**, per halve toon: **Algemeen** (alle stukken) of
-  **Alleen voor dit stuk** (de knop wordt dan oranje);
-- **TB octaaf hoger**: tenor en bas een octaaf hoger;
+- **Toonhoogte**, per halve toon;
+- **TB octaaf hoger** (standaard aan);
+- **Volume** en **Toonlengte**;
 - **Klank** (Orgel, Fluit, Stemfluit, Piano, Elektrische piano,
-  Klavecimbel of Vibrafoon), **Toonlengte** en **Volume**.
+  Klavecimbel of Vibrafoon).
 
-De keuzes blijven op het eigen apparaat en in die browser. In de
-pagina-PDF staat boven elk stuk in VSA-notatie een regel zoals
-`Inzet SATB: F majeur; A,F,C,F (mi,do,so,do)`, zoals genoteerd; zie
-[pdf](../scripts/pdf/).
+In het venster en in de pagina-PDF (daar boven elk stuk in VSA-notatie, en
+zoals genoteerd) staat een regel zoals
+`F majeur; SATB: A,F,C,F (mi,do,so,do)`; `+` of `-` is een octaaf boven of
+onder het do-octaaf. Zie [pdf](../scripts/pdf/). De keuzes blijven op het
+eigen apparaat en in die browser.
 Pagina-PDF bouwen: [pdf](../scripts/pdf/).
 
 **Spiekbriefje voor beheerders:** [Koormap-blad schrijven](koormap-blad/).

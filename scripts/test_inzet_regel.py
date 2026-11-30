@@ -1,4 +1,4 @@
-"""Regel "Inzet ..." op de blad-PDF (schermpartituur §2.5)."""
+"""Inzetregel op de blad-PDF (schermpartituur §2.5)."""
 
 from pathlib import Path
 
@@ -31,9 +31,13 @@ def test_regel(tmp_path: Path) -> None:
     # toonsoort alleen met VSA-tooling die die al kent
     kent = hasattr(m.beginnoten, "toonsoort_uit_vsa")
     toon = "F majeur; " if kent else ""
-    assert m.inzet_regel(vsa) == f"Inzet: {toon}F (do)"
+    assert m.inzet_regel(vsa) == f"{toon}F (do)"
     leaf = (
         Path(__file__).resolve().parents[1] / "content-source" / "catalogus"
         / "communievers" / "looft-de-heer-in-de-hemelen" / "groningen"
     )
-    assert m.inzet_regel(leaf / "x.vsa") == f"Inzet SATB: {toon}A,F,C,F (mi,do,so,do)"
+    # octaaftekens alleen met VSA-tooling die het octaaf al kent
+    min_ = "-" if "octaaf" in m.beginnoten.Beginnoot.__dataclass_fields__ else ""
+    assert m.inzet_regel(leaf / "x.vsa") == (
+        f"{toon}SATB: A,F,C{min_},F{min_} (mi,do,so{min_},do{min_})"
+    )
