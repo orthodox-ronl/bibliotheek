@@ -415,6 +415,56 @@
     });
   }
 
+  /* Uitleg-popups (§2.6): weg na een klik of Escape, zodat je ziet wat eronder
+     staat; opnieuw erheen met muis of toetsenbord toont ze weer. */
+  var UITLEG =
+    ".site-chrome-tip, .score-weergave button, .score-oefen-tip, .score-bron-tip, .score-action-menu";
+  var uitleg = document.querySelectorAll(UITLEG);
+
+  uitleg.forEach(function (el) {
+    function terug() {
+      el.classList.remove("tip-weg");
+    }
+    el.addEventListener("mouseenter", terug);
+    el.addEventListener("focusout", terug);
+    el.addEventListener("click", function (event) {
+      /* Klikken in een uitleg met links laat die staan. */
+      if (!event.target.closest(".site-chrome-tip-panel")) el.classList.add("tip-weg");
+    });
+  });
+
+  /* Na een keuze in het ♪-/{}-menu klapt het dicht. */
+  document.addEventListener("click", function (event) {
+    var keuze = event.target.closest(
+      ".score-actions--in-tip a, .score-actions--in-tip button:not(.score-action-menu-trigger)"
+    );
+    if (!keuze) return;
+    var tip = keuze.closest("details");
+    window.setTimeout(function () {
+      if (!tip) return;
+      tip.open = false;
+      /* Met het toetsenbord gekozen: focus terug op het knopje. */
+      if (event.detail) keuze.blur();
+      else tip.querySelector("summary").focus();
+    }, 0);
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key !== "Escape") return;
+    uitleg.forEach(function (el) {
+      if (el.matches(":hover") || el.contains(document.activeElement)) {
+        el.classList.add("tip-weg");
+      }
+    });
+    document
+      .querySelectorAll(
+        "details.score-oefen-tip[open], details.score-bron-tip[open], details.publicatiestatus-tip[open]"
+      )
+      .forEach(function (tip) {
+        tip.open = false;
+      });
+  });
+
   window.addEventListener("resize", placeOpenPopovers);
   window.addEventListener(
     "scroll",
