@@ -152,8 +152,9 @@ op de catalogus-leaf (zie hierboven).
 De publieke site is
 [orthodox-ronl.github.io/bibliotheek](https://orthodox-ronl.github.io/bibliotheek/).
 Die site volgt branch `main`. Lokaal groen is de drempel; daarna
-committen en pushen (of iemand vragen die git doet). Preview-branches
-komen onder `/preview/`.
+committen en pushen (of iemand vragen die git doet). Branch `development`
+verschijnt onder `/preview/`. Andere branches krijgen alleen op verzoek een
+proefsite: zie [Site bouwen](../../werktrajecten/site-build/).
 
 Je hoeft git niet uit deze handleiding te leren. Wél: nooit pushen met
 een rode `check --strict`.
