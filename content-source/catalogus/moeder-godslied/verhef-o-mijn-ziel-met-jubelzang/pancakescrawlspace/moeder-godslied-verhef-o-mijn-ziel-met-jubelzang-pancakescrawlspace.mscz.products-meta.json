@@ -1,23 +1,35 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "moeder-godslied-verhef-o-mijn-ziel-met-jubelzang-pancakescrawlspace.mscz",
   "bron_sha256": "4a9b3174a356561ca699b072ac599ab506ac1a239d478caaa5c7f1ca7aa61a0b",
-  "generated_at": "2026-11-24T13:22:18+00:00",
+  "invoer": {
+    "bron": "4a9b3174a356561ca699b072ac599ab506ac1a239d478caaa5c7f1ca7aa61a0b",
+    "woorden": "",
+    "template": "",
+    "recept": 1,
+    "sha256": "1765d060ea5dd44d55bc1679ef7db73561d5cbadbf37d472e584dd3d691c7f45"
+  },
+  "generated_at": "2026-11-30T09:06:08+00:00",
   "products": {
+    "lyrics": {
+      "file": "moeder-godslied-verhef-o-mijn-ziel-met-jubelzang-pancakescrawlspace.mscz.lyrics.txt",
+      "sha256": "42dddacabf9257f55df6c04f3045d5f385ce49727f6c228437051333f48430b1",
+      "generated_at": "2026-11-30T09:06:08+00:00"
+    },
     "mp3": {
       "file": "moeder-godslied-verhef-o-mijn-ziel-met-jubelzang-pancakescrawlspace.mscz.mp3",
-      "sha256": "996f0a6599fdcdf9c39790e0d3e30b25485ae932f2433e8c35fb44c7943608f9",
-      "generated_at": "2026-11-24T13:12:17+00:00"
+      "sha256": "84fe3fdbbc658b39d2d1811d23819c6994cbb4c7d1b93dcfe0f43ff9ed9b1209",
+      "generated_at": "2026-11-30T09:06:08+00:00"
     },
     "mxl": {
       "file": "moeder-godslied-verhef-o-mijn-ziel-met-jubelzang-pancakescrawlspace.mscz.mxl",
-      "sha256": "42606462eddf2123d81f494ebbfb9d32d8ad2c945e540620cd7bd88f99b5cc77",
-      "generated_at": "2026-11-24T13:22:18+00:00"
+      "sha256": "a88723f219e0dfd31d7a3f09bf70deaafe2b7a154dd423dc74c0073b4f896d9a",
+      "generated_at": "2026-11-30T09:06:08+00:00"
     },
     "svg": {
       "file": "moeder-godslied-verhef-o-mijn-ziel-met-jubelzang-pancakescrawlspace.mscz.svg",
-      "sha256": "5e2f8ca81df25e3f7f5eff5c2a1faf195cdfbeff9eb3e91346141bd5f89ddb1c",
-      "generated_at": "2026-11-24T12:24:01+00:00"
+      "sha256": "d2b672d6c84942a8f37f5e0283fb1d831e0578e2ed7010539d06de7f6f641d5c",
+      "generated_at": "2026-11-30T09:06:08+00:00"
     }
   }
 }

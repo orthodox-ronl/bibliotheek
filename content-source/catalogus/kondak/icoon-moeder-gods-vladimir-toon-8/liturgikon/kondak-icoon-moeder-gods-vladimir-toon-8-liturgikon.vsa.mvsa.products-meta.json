@@ -1,48 +1,55 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "kondak-icoon-moeder-gods-vladimir-toon-8-liturgikon.vsa.mvsa",
   "bron_sha256": "8e4b10cdc0beaeec35732078ee285ceaae157abcef973a14d3b4b150478ea26e",
-  "generated_at": "2026-11-27T20:59:16+00:00",
+  "invoer": {
+    "bron": "8e4b10cdc0beaeec35732078ee285ceaae157abcef973a14d3b4b150478ea26e",
+    "woorden": "bcfeef111e588721ca51cd70b06fe6338313661c76b859fb86348aa00288ac80",
+    "template": "",
+    "recept": 1,
+    "sha256": "12972af28c800095add69fdabda7b48901958f70b46e92b26d196d40cb72d778"
+  },
+  "generated_at": "2026-11-30T09:13:19+00:00",
   "products": {
     "from-ir": {
       "file": "kondak-icoon-moeder-gods-vladimir-toon-8-liturgikon.vsa.mvsa.from-ir.musicxml",
-      "sha256": "79b3bb906066dee20f7d86e71600e3222b7c1e7ac047be93bb01b95cdfd3b877",
-      "generated_at": "2026-11-27T19:40:12+00:00"
+      "sha256": "270d0b041ce475e82bdb9b13f6c581218186c1eeb7846f817e6c6d5ff250df29",
+      "generated_at": "2026-11-30T09:13:16+00:00"
     },
     "lyrics": {
       "file": "kondak-icoon-moeder-gods-vladimir-toon-8-liturgikon.vsa.mvsa.lyrics.txt",
-      "sha256": "27ee91f6ed79f39974a3d18e6866818ae3c81613aa88b5170c5edbc85966954a",
-      "generated_at": "2026-11-27T19:40:12+00:00"
+      "sha256": "8dc50defb9aee5fe5ca84a3b10d1d14319c8fda10898075bfcdf97a539e922e7",
+      "generated_at": "2026-11-30T09:13:16+00:00"
     },
     "mp3": {
       "file": "kondak-icoon-moeder-gods-vladimir-toon-8-liturgikon.vsa.mvsa.mp3",
-      "sha256": "b05a439a893c5f21762861794c2f282d951bd432697fe5f0dc1c6705b9d6ceca",
-      "generated_at": "2026-11-27T19:40:12+00:00"
+      "sha256": "c301d313c288f96b4612689093c59da3d2d63fc9bc4ce3eceffa41f351e29324",
+      "generated_at": "2026-11-30T09:13:16+00:00"
     },
     "mxl": {
       "file": "kondak-icoon-moeder-gods-vladimir-toon-8-liturgikon.vsa.mvsa.mxl",
-      "sha256": "69f3a92a5cfc012fb450b4b69558281e9f3c36f2bdc9ae2083eeb36522b38586",
-      "generated_at": "2026-11-27T19:40:17+00:00"
+      "sha256": "56ba583bd7888780c64ee4a26af77b159a0fc4f543f681aef68f410db62ef5f2",
+      "generated_at": "2026-11-30T09:13:19+00:00"
     },
     "mxl-translit": {
       "file": "kondak-icoon-moeder-gods-vladimir-toon-8-liturgikon.vsa.mvsa.translit.mxl",
-      "sha256": "d30aa3e453eda638db9de758f5deb1c08f1c494783eb1ce752b2edd3218ac761",
-      "generated_at": "2026-11-27T19:40:17+00:00"
+      "sha256": "209db10be292d78087c58939f07f60d0ae89d9e2c96dcbf061c6c8a7524863b0",
+      "generated_at": "2026-11-30T09:13:19+00:00"
     },
     "score-ir": {
       "file": "kondak-icoon-moeder-gods-vladimir-toon-8-liturgikon.vsa.mvsa.score-ir.json",
-      "sha256": "b98348855fd9ee14ec2b7ad143c877173be82cf373fc4923e7f15cbb86a05c2d",
-      "generated_at": "2026-11-27T19:40:12+00:00"
+      "sha256": "6d9cfd0bd758ec7216e8b616b8cfc6c3aabefb0fb2835fc0a7207a324dff9a91",
+      "generated_at": "2026-11-30T09:13:16+00:00"
     },
     "svg": {
       "file": "kondak-icoon-moeder-gods-vladimir-toon-8-liturgikon.vsa.mvsa.svg",
-      "sha256": "7560757ff7af9ca5c74212baca2b6169080bce7aed42aecbd510d98b7417d2ee",
-      "generated_at": "2026-11-27T20:59:16+00:00"
+      "sha256": "1865e175398e3b0174c1b44cf11fcd2c8d07bc1e042e7a56fad13eb33ca54796",
+      "generated_at": "2026-11-30T09:13:18+00:00"
     },
     "svg-translit-ksl": {
       "file": "kondak-icoon-moeder-gods-vladimir-toon-8-liturgikon.vsa.mvsa.translit-ksl.svg",
-      "sha256": "15c0403547f5aff2d3e32e29197e613b118ab20cbf9d4cd77898d5ab84b6090c",
-      "generated_at": "2026-11-27T19:40:16+00:00"
+      "sha256": "1f192ca6c0f18cb2a91efb5949c6030f409ee893ac5769747138a89e725e5f1e",
+      "generated_at": "2026-11-30T09:13:18+00:00"
     }
   }
 }

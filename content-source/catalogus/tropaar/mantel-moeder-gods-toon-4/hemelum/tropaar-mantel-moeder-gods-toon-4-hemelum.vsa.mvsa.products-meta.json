@@ -1,48 +1,55 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "tropaar-mantel-moeder-gods-toon-4-hemelum.vsa.mvsa",
   "bron_sha256": "b218e23fe4e657a1c4784f95cf58571c4b66faf924f509a43eaa9a08eda011e4",
-  "generated_at": "2026-11-27T21:04:06+00:00",
+  "invoer": {
+    "bron": "b218e23fe4e657a1c4784f95cf58571c4b66faf924f509a43eaa9a08eda011e4",
+    "woorden": "a56241d7b2cb062eba62308e7b3c57f80257da8c38477934ed3545bc10dabcc2",
+    "template": "",
+    "recept": 1,
+    "sha256": "8347c1c08b5a8c5db4600f3447af9d16e7a32f2727094aa7205286207f19c58d"
+  },
+  "generated_at": "2026-11-30T09:20:10+00:00",
   "products": {
     "from-ir": {
       "file": "tropaar-mantel-moeder-gods-toon-4-hemelum.vsa.mvsa.from-ir.musicxml",
-      "sha256": "0523f35d8df37870ca3c5ebf21e873ca33ba33500faee0cffa67ae415a71df1a",
-      "generated_at": "2026-11-27T19:57:27+00:00"
+      "sha256": "f61b78013e40201ff8ceac7cd5e3de4c45b23b3ac99305e5fd845a65c90c7763",
+      "generated_at": "2026-11-30T09:20:07+00:00"
     },
     "lyrics": {
       "file": "tropaar-mantel-moeder-gods-toon-4-hemelum.vsa.mvsa.lyrics.txt",
-      "sha256": "27de00f07e5abf912bbfe805ae51d9793f9890106c2724b0141706558a1262bf",
-      "generated_at": "2026-11-27T19:57:27+00:00"
+      "sha256": "30bd0f18f1823901b676ef6309206cd13de772e176c2d0202d2d20b58e051e09",
+      "generated_at": "2026-11-30T09:20:07+00:00"
     },
     "mp3": {
       "file": "tropaar-mantel-moeder-gods-toon-4-hemelum.vsa.mvsa.mp3",
-      "sha256": "0e62a9b360db599956023c98bb7043bffd9c1be04eddd3fa9261687a25133225",
-      "generated_at": "2026-11-27T19:57:27+00:00"
+      "sha256": "46e522be060307ec68bfadca97c98c996dc6efc9f02f9163264683871b98a69e",
+      "generated_at": "2026-11-30T09:20:07+00:00"
     },
     "mxl": {
       "file": "tropaar-mantel-moeder-gods-toon-4-hemelum.vsa.mvsa.mxl",
-      "sha256": "3095742b53911a755b4495335eef155a794ca0d07b64d44470312a40dcba1f9f",
-      "generated_at": "2026-11-27T19:57:32+00:00"
+      "sha256": "f89db46185adaba12b91df62916ad8b6575a50a10409ad80d9e4ec561baad164",
+      "generated_at": "2026-11-30T09:20:10+00:00"
     },
     "mxl-translit": {
       "file": "tropaar-mantel-moeder-gods-toon-4-hemelum.vsa.mvsa.translit.mxl",
-      "sha256": "48bc3bf49942e4f9185521d4d1470d9bb66f02829dff3560330ec6882c31da6d",
-      "generated_at": "2026-11-27T19:57:32+00:00"
+      "sha256": "c406c0c4b18778a07e8cdba29970c978e71be2cb35f64de214ee02e9a42b9d31",
+      "generated_at": "2026-11-30T09:20:10+00:00"
     },
     "score-ir": {
       "file": "tropaar-mantel-moeder-gods-toon-4-hemelum.vsa.mvsa.score-ir.json",
-      "sha256": "568f8235b5676d127fab66c517679ca6152914c20c0402e75ca000e16db696bc",
-      "generated_at": "2026-11-27T19:57:27+00:00"
+      "sha256": "9860899d7e375526d73c38af4d11fb54a87af0c7a4503c8c1adaef35b820a18d",
+      "generated_at": "2026-11-30T09:20:07+00:00"
     },
     "svg": {
       "file": "tropaar-mantel-moeder-gods-toon-4-hemelum.vsa.mvsa.svg",
-      "sha256": "408f47282c08d5b0fd404c2614ea698b0bdc5914b5bf3244ace77e38c4a172ed",
-      "generated_at": "2026-11-27T21:04:06+00:00"
+      "sha256": "8435cc7501d33ea834dbe606b4b37884c0e028a67075c72d6b35e19092050bd4",
+      "generated_at": "2026-11-30T09:20:10+00:00"
     },
     "svg-translit-ksl": {
       "file": "tropaar-mantel-moeder-gods-toon-4-hemelum.vsa.mvsa.translit-ksl.svg",
-      "sha256": "4101f67a0fd59fb480f889d67bfcf47bb0bb84528f4ae58fecef496a7101a1a3",
-      "generated_at": "2026-11-27T19:57:31+00:00"
+      "sha256": "3c02647c6527f4b7e91bcdf162aab3c88414d2bb0a07427eff9bd79cb2be6297",
+      "generated_at": "2026-11-30T09:20:10+00:00"
     }
   }
 }

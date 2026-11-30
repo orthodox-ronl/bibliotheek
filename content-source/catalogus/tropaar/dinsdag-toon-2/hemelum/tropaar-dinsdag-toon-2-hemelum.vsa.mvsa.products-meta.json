@@ -1,48 +1,55 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "tropaar-dinsdag-toon-2-hemelum.vsa.mvsa",
   "bron_sha256": "9ec686aab3f426772dd6278001999d6c39bec0e84d25bed6c2cfbc0ed50924ed",
-  "generated_at": "2026-11-27T21:02:54+00:00",
+  "invoer": {
+    "bron": "9ec686aab3f426772dd6278001999d6c39bec0e84d25bed6c2cfbc0ed50924ed",
+    "woorden": "1fcbfa3099c2b676efcbf037b92d6ab9c0cafa3f14380312e4c653ad22d3a854",
+    "template": "",
+    "recept": 1,
+    "sha256": "a161c3c24a3fc7cf40c164954b58b08ba9d0e0bee39b32e8bde969425ca42b0e"
+  },
+  "generated_at": "2026-11-30T09:18:44+00:00",
   "products": {
     "from-ir": {
       "file": "tropaar-dinsdag-toon-2-hemelum.vsa.mvsa.from-ir.musicxml",
-      "sha256": "58b67125a2f6da0376d17090bcf6d05454de7064d263bd3bf82cb1942b63dfbe",
-      "generated_at": "2026-11-27T19:54:48+00:00"
+      "sha256": "0aec4a6c2f58785a432891b51cb442dc089031a72695844b4593a40c5e596b39",
+      "generated_at": "2026-11-30T09:18:40+00:00"
     },
     "lyrics": {
       "file": "tropaar-dinsdag-toon-2-hemelum.vsa.mvsa.lyrics.txt",
-      "sha256": "f209b5bf72fe9d042d71c21bf21364e2a20fd2a6c84c7b373e31f2662d958f23",
-      "generated_at": "2026-11-27T19:54:48+00:00"
+      "sha256": "d5876940dbd6efdbb7481c551827825534fe32b816516252bdceda1ee312d586",
+      "generated_at": "2026-11-30T09:18:40+00:00"
     },
     "mp3": {
       "file": "tropaar-dinsdag-toon-2-hemelum.vsa.mvsa.mp3",
-      "sha256": "082028e42806bc4d7160c9df548371c56cfa7b1837de396f8ef75a8ddffec92d",
-      "generated_at": "2026-11-27T19:54:48+00:00"
+      "sha256": "63d137350846ec212497e80ddcf2836ae6ef70d272cc759828152bf85bcde5c6",
+      "generated_at": "2026-11-30T09:18:40+00:00"
     },
     "mxl": {
       "file": "tropaar-dinsdag-toon-2-hemelum.vsa.mvsa.mxl",
-      "sha256": "1464f26cdd3269fcd7e798ecbc7836db909fc7f86c00ca078a626786cf3bc3db",
-      "generated_at": "2026-11-27T19:54:55+00:00"
+      "sha256": "7e9c482017b8e5d9e84c631b432de8985513a49cecce7ac269fe35985887998c",
+      "generated_at": "2026-11-30T09:18:44+00:00"
     },
     "mxl-translit": {
       "file": "tropaar-dinsdag-toon-2-hemelum.vsa.mvsa.translit.mxl",
-      "sha256": "5ed29e84c7cb1f904667db882ac6f5985e835feed8661c5263e86d25b692f7d3",
-      "generated_at": "2026-11-27T19:54:55+00:00"
+      "sha256": "dc6424446daa9c41e1a55ad39eb70cffeb8a9c6e69b5dde9f37013901b42a985",
+      "generated_at": "2026-11-30T09:18:44+00:00"
     },
     "score-ir": {
       "file": "tropaar-dinsdag-toon-2-hemelum.vsa.mvsa.score-ir.json",
-      "sha256": "0d4810df81998df3fae585cbe023ce976c543b595a79ebec7d7e0efcfe8817e0",
-      "generated_at": "2026-11-27T19:54:48+00:00"
+      "sha256": "b93c349c48b15cabbfc64e659134fa7a91eb355df7c74a3bfbb76068fa401a01",
+      "generated_at": "2026-11-30T09:18:40+00:00"
     },
     "svg": {
       "file": "tropaar-dinsdag-toon-2-hemelum.vsa.mvsa.svg",
-      "sha256": "736ffe3fee1256512b47a67f5a1fa230ce5366abfc551f8cf8520008ce8b7017",
-      "generated_at": "2026-11-27T21:02:54+00:00"
+      "sha256": "0dfb315d58146aafe04b6078ec494d35d460952ea1994382ea554a4a369a0931",
+      "generated_at": "2026-11-30T09:18:43+00:00"
     },
     "svg-translit-ksl": {
       "file": "tropaar-dinsdag-toon-2-hemelum.vsa.mvsa.translit-ksl.svg",
-      "sha256": "f2fadc7fd2b40932773f1b3f2228252351bdd13452ee58dca88753508baa9580",
-      "generated_at": "2026-11-27T19:54:54+00:00"
+      "sha256": "07fa61b9f3fd8e79778fe82ae08ad54bf15f74a6f0d4bbb23280003e02fc5807",
+      "generated_at": "2026-11-30T09:18:43+00:00"
     }
   }
 }

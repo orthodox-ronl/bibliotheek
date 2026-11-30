@@ -1,48 +1,55 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "kondak-dinsdag-toon-3-hemelum.vsa.mvsa",
   "bron_sha256": "0db3fb4fbcd9f546c9bdbb281be743ed869c7bc4bae42f81fa1a9b8cfdea0f33",
-  "generated_at": "2026-11-27T20:58:54+00:00",
+  "invoer": {
+    "bron": "0db3fb4fbcd9f546c9bdbb281be743ed869c7bc4bae42f81fa1a9b8cfdea0f33",
+    "woorden": "5d5c59582f6303be9c2d4d76ab182c1292850d19c919c950e65c14a3edd7580b",
+    "template": "",
+    "recept": 1,
+    "sha256": "d590592570d6f3e76b565ef0ce012e4c8570013c67588abc1ad2401dd2e4879e"
+  },
+  "generated_at": "2026-11-30T09:12:53+00:00",
   "products": {
     "from-ir": {
       "file": "kondak-dinsdag-toon-3-hemelum.vsa.mvsa.from-ir.musicxml",
-      "sha256": "05eda4e27c1a2807d595c200534ddd52b7a7f730427e869fe782dc05a40e4eea",
-      "generated_at": "2026-11-27T19:39:24+00:00"
+      "sha256": "67660c20371dcf3239df4de90224da421f0193526d8dbf1bfade06af64b7d8cd",
+      "generated_at": "2026-11-30T09:12:50+00:00"
     },
     "lyrics": {
       "file": "kondak-dinsdag-toon-3-hemelum.vsa.mvsa.lyrics.txt",
-      "sha256": "24eeeb70a926db93fda635efe9f9596d2a13e6888c77bba2061ddaff09beaa70",
-      "generated_at": "2026-11-27T19:39:24+00:00"
+      "sha256": "f2d05287e06cd1281a173e344d5f97846fa59af041f0ab12362178775e31d16e",
+      "generated_at": "2026-11-30T09:12:50+00:00"
     },
     "mp3": {
       "file": "kondak-dinsdag-toon-3-hemelum.vsa.mvsa.mp3",
-      "sha256": "c574031c2cf9c9d2278a034f7a54a12a5f8b93e2fb6962d408df251291d0ac36",
-      "generated_at": "2026-11-27T19:39:24+00:00"
+      "sha256": "ab14f755e85fcd73ccf792d7c32c4f70a442b422c12d2abdf8cfec5f261870df",
+      "generated_at": "2026-11-30T09:12:50+00:00"
     },
     "mxl": {
       "file": "kondak-dinsdag-toon-3-hemelum.vsa.mvsa.mxl",
-      "sha256": "1bfd38d28816a2566863d60ae22783c595d4a8b20fd22e232df7bf08f6ed03b0",
-      "generated_at": "2026-11-27T19:39:30+00:00"
+      "sha256": "212259262a1f2fd58cb6df3d6828677a9b3d9a42b5213a805a7436caa878d31a",
+      "generated_at": "2026-11-30T09:12:53+00:00"
     },
     "mxl-translit": {
       "file": "kondak-dinsdag-toon-3-hemelum.vsa.mvsa.translit.mxl",
-      "sha256": "8fe2aa23146d62e0dd9f11f0547867fd61d436f25bff72b62fcbd9fa2d51452c",
-      "generated_at": "2026-11-27T19:39:30+00:00"
+      "sha256": "2a62cd9e765e002070697b2bee4d3b1901f9b428cc1a02becd7aaa83a7f881c9",
+      "generated_at": "2026-11-30T09:12:53+00:00"
     },
     "score-ir": {
       "file": "kondak-dinsdag-toon-3-hemelum.vsa.mvsa.score-ir.json",
-      "sha256": "6df8739e92681c51c27c8a9259fcd9e23c168d93166c6a4f97ceb933e17216dc",
-      "generated_at": "2026-11-27T19:39:24+00:00"
+      "sha256": "9d7d55579d85c97364085717d6537f23199666bca52ca344cbf5cc518e2b3021",
+      "generated_at": "2026-11-30T09:12:50+00:00"
     },
     "svg": {
       "file": "kondak-dinsdag-toon-3-hemelum.vsa.mvsa.svg",
-      "sha256": "0cbbf9e3d24b5323ef1ec2e08a65a68cb7f80846a7efc781e94dbf985ddb01a5",
-      "generated_at": "2026-11-27T20:58:54+00:00"
+      "sha256": "a23a32ecf93355267e54b87b131eabdc654eef41a85ee634873f6d040a97cba4",
+      "generated_at": "2026-11-30T09:12:53+00:00"
     },
     "svg-translit-ksl": {
       "file": "kondak-dinsdag-toon-3-hemelum.vsa.mvsa.translit-ksl.svg",
-      "sha256": "b73aaac7b11328cbaaec6748bd99b6d2337d14a02b5492fb74b834088ac7f79b",
-      "generated_at": "2026-11-27T19:39:29+00:00"
+      "sha256": "e90fd1051e2a320b4084243b65c664d24643f3d12c3618df559ac24e094a8ddd",
+      "generated_at": "2026-11-30T09:12:53+00:00"
     }
   }
 }

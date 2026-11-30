@@ -1,48 +1,55 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "tropaar-geboorte-mg-toon-4-meneon-i-den-haag.vsa.mvsa",
   "bron_sha256": "fd82a2266c0608f641d8b8070c310f9192b8bd6c8796d5b7a5d7164bc458b669",
-  "generated_at": "2026-11-27T21:03:11+00:00",
+  "invoer": {
+    "bron": "fd82a2266c0608f641d8b8070c310f9192b8bd6c8796d5b7a5d7164bc458b669",
+    "woorden": "bd5b207f1129f1b85713989e1e7267b94764f39accd951c2bbe99b02b0d70b8d",
+    "template": "",
+    "recept": 1,
+    "sha256": "5991e4621c152bc0455d93d3f40c9cc8ab62007c2dcc10616e19b903742013ee"
+  },
+  "generated_at": "2026-11-30T09:19:02+00:00",
   "products": {
     "from-ir": {
       "file": "tropaar-geboorte-mg-toon-4-meneon-i-den-haag.vsa.mvsa.from-ir.musicxml",
-      "sha256": "5143da0db339f692da3acdc04cfbc0e2902a36bfb61549b4769b1fb81fdac2b5",
-      "generated_at": "2026-11-27T19:55:25+00:00"
+      "sha256": "0bd0bc89647dfda6967dfb5d5a6065919c039a0f88472fa7b2a6f4fc20aea6f8",
+      "generated_at": "2026-11-30T09:18:59+00:00"
     },
     "lyrics": {
       "file": "tropaar-geboorte-mg-toon-4-meneon-i-den-haag.vsa.mvsa.lyrics.txt",
-      "sha256": "3dbaf930aaba46e28fe85d56a07e9eacf90a0576a57cf061df04aa25dca873ca",
-      "generated_at": "2026-11-27T19:55:25+00:00"
+      "sha256": "d95ab224fdb314ebbec3678a32196f8c4d573995643ffdc6df6b0b9e78a9e9c0",
+      "generated_at": "2026-11-30T09:18:59+00:00"
     },
     "mp3": {
       "file": "tropaar-geboorte-mg-toon-4-meneon-i-den-haag.vsa.mvsa.mp3",
-      "sha256": "ad2fdb2770bdc93eed3bbed0956e0f876a18bbea563897a874d09820c5565dec",
-      "generated_at": "2026-11-27T19:55:25+00:00"
+      "sha256": "9346a9c0e914010eb606077b85b4f08744cdf68fecbb279016ed4d5311b5aafe",
+      "generated_at": "2026-11-30T09:18:59+00:00"
     },
     "mxl": {
       "file": "tropaar-geboorte-mg-toon-4-meneon-i-den-haag.vsa.mvsa.mxl",
-      "sha256": "a0b51ca836716eb9144da29bf45766732db4d3c8511ff4c5fc40639a6212297b",
-      "generated_at": "2026-11-27T19:55:31+00:00"
+      "sha256": "37182d83b608d901c99c73dc0a9d3d8c5dc88ceac8d387b29bdf81900b312771",
+      "generated_at": "2026-11-30T09:19:02+00:00"
     },
     "mxl-translit": {
       "file": "tropaar-geboorte-mg-toon-4-meneon-i-den-haag.vsa.mvsa.translit.mxl",
-      "sha256": "b01a1ab623b485064249a56e62a4161e818b26b7e27f08cbaf594e8177fe1bfb",
-      "generated_at": "2026-11-27T19:55:31+00:00"
+      "sha256": "014bacd527546294416b7a855434eb9155d7f9449a9e8ae7dc91ed6c1f74adb3",
+      "generated_at": "2026-11-30T09:19:02+00:00"
     },
     "score-ir": {
       "file": "tropaar-geboorte-mg-toon-4-meneon-i-den-haag.vsa.mvsa.score-ir.json",
-      "sha256": "a75da6c57dceaee1086058af3cd0913f22695e52db7661f58d93b95dd369690c",
-      "generated_at": "2026-11-27T19:55:25+00:00"
+      "sha256": "02e09701e76a1157d0261b9ed0c4f771622cdddcb7a45c3b35a1e057ef756df9",
+      "generated_at": "2026-11-30T09:18:59+00:00"
     },
     "svg": {
       "file": "tropaar-geboorte-mg-toon-4-meneon-i-den-haag.vsa.mvsa.svg",
-      "sha256": "da0a57be8721d564d7e061f525c92fb571c74ad398b0ea342548c201d33e013a",
-      "generated_at": "2026-11-27T21:03:11+00:00"
+      "sha256": "693e0166ddc4683a736b05cc4013bbf230f88de222591751fb11bfb1c7cf0cc1",
+      "generated_at": "2026-11-30T09:19:01+00:00"
     },
     "svg-translit-ksl": {
       "file": "tropaar-geboorte-mg-toon-4-meneon-i-den-haag.vsa.mvsa.translit-ksl.svg",
-      "sha256": "52a9b14014edf8987524167f2ad1fa04ef81e009e12fd0a7528d67af2adab828",
-      "generated_at": "2026-11-27T19:55:30+00:00"
+      "sha256": "c1422c50344885c8802f1e1ed4555cbf1c59aa20643fddca29c1ea2d0d5385a9",
+      "generated_at": "2026-11-30T09:19:01+00:00"
     }
   }
 }

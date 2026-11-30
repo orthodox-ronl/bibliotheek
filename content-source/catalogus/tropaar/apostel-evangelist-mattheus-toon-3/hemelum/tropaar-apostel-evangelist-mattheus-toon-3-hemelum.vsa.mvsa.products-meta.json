@@ -1,48 +1,55 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "tropaar-apostel-evangelist-mattheus-toon-3-hemelum.vsa.mvsa",
   "bron_sha256": "a9953f864818be264236f5ac0aa2bd4de093c2425dd0d2ddcfcd1dad6a5d8645",
-  "generated_at": "2026-11-27T20:52:47+00:00",
+  "invoer": {
+    "bron": "a9953f864818be264236f5ac0aa2bd4de093c2425dd0d2ddcfcd1dad6a5d8645",
+    "woorden": "a3f3b2a0ebec68551b4a93ce59224aa8f956eee0942af3d7275bdda958937ae1",
+    "template": "",
+    "recept": 1,
+    "sha256": "27360852ca69eea9a567fc842bbd565d2ebc257c452b4e19dd13ab0947589340"
+  },
+  "generated_at": "2026-11-30T09:18:31+00:00",
   "products": {
     "from-ir": {
       "file": "tropaar-apostel-evangelist-mattheus-toon-3-hemelum.vsa.mvsa.from-ir.musicxml",
-      "sha256": "99d3257154c269fbf6150ba6a0c0f94e2fc0b05b3d45f3e9f89e70f4b2e44e07",
-      "generated_at": "2026-11-27T19:54:10+00:00"
+      "sha256": "2cc6c68cd685a1ce365f50a165d26fbff88f3530d0c0b94e40031fae3fa2441e",
+      "generated_at": "2026-11-30T09:18:28+00:00"
     },
     "lyrics": {
       "file": "tropaar-apostel-evangelist-mattheus-toon-3-hemelum.vsa.mvsa.lyrics.txt",
-      "sha256": "37ff027b8fde9dffae2014099ff39b77efd8dc5117c6106361167044b549143e",
-      "generated_at": "2026-11-27T19:54:10+00:00"
+      "sha256": "e4856d4bc2ea57cfa3af528447c00c065b424fe0f3cca91e8883533b601ab815",
+      "generated_at": "2026-11-30T09:18:28+00:00"
     },
     "mp3": {
       "file": "tropaar-apostel-evangelist-mattheus-toon-3-hemelum.vsa.mvsa.mp3",
-      "sha256": "d340803806a8f7ef29e19441c8e07e9bbef8deab7f2dec460edfada804cd9c75",
-      "generated_at": "2026-11-27T19:54:10+00:00"
+      "sha256": "99eb7f378c0667840c40097539e890cfaeea6285e30eb7f925fa87702e0f538d",
+      "generated_at": "2026-11-30T09:18:28+00:00"
     },
     "mxl": {
       "file": "tropaar-apostel-evangelist-mattheus-toon-3-hemelum.vsa.mvsa.mxl",
-      "sha256": "6be64fbc819490d638910dc6e4e6949c3c8a4fa06f00dc8b568b77da9ad015a3",
-      "generated_at": "2026-11-27T19:54:21+00:00"
+      "sha256": "95ead659d5a8b4b3e80aaa4a563fb8a3c43a2ff6721bf4d00b04cf1a91884b1f",
+      "generated_at": "2026-11-30T09:18:31+00:00"
     },
     "mxl-translit": {
       "file": "tropaar-apostel-evangelist-mattheus-toon-3-hemelum.vsa.mvsa.translit.mxl",
-      "sha256": "8c9ce1fb50d4dac213b4f1c825e3de072944dc07033646698639ca1016556093",
-      "generated_at": "2026-11-27T19:54:21+00:00"
+      "sha256": "a9adc82097ad756dbe3452e43acdf86d0562015313d76b09c66faf8d9bcd20e9",
+      "generated_at": "2026-11-30T09:18:31+00:00"
     },
     "score-ir": {
       "file": "tropaar-apostel-evangelist-mattheus-toon-3-hemelum.vsa.mvsa.score-ir.json",
-      "sha256": "e78eebafdc0c4f2d9b4d136e6a49aaa5d5dd720bbd27b6d75b37f1d600d00029",
-      "generated_at": "2026-11-27T19:54:10+00:00"
+      "sha256": "866abbc85ecdc16c426c60c15f60d5aaf982655592ec975c4e30008c3d1cf619",
+      "generated_at": "2026-11-30T09:18:28+00:00"
     },
     "svg": {
       "file": "tropaar-apostel-evangelist-mattheus-toon-3-hemelum.vsa.mvsa.svg",
-      "sha256": "7a19bf20bea6e10bf0ec56918f6dc4288370d2da4115cbff01028dc6b8cdf849",
-      "generated_at": "2026-11-27T20:52:47+00:00"
+      "sha256": "3b66cff08655e922ef8c8ac292a64ef6068fbe72706e3774815712530c6e76d4",
+      "generated_at": "2026-11-30T09:18:30+00:00"
     },
     "svg-translit-ksl": {
       "file": "tropaar-apostel-evangelist-mattheus-toon-3-hemelum.vsa.mvsa.translit-ksl.svg",
-      "sha256": "46fc938719cf122f8a57ad4425250cb90327fed1bfaceaab85a8aff160a71a1c",
-      "generated_at": "2026-11-27T19:54:20+00:00"
+      "sha256": "6185eb1f30d6f7de6dce986c49d13754191935029339c7d107551d43b0c49f7f",
+      "generated_at": "2026-11-30T09:18:30+00:00"
     }
   }
 }

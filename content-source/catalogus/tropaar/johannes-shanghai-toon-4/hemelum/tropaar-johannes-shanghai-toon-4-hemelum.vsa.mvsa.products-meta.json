@@ -1,48 +1,55 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "tropaar-johannes-shanghai-toon-4-hemelum.vsa.mvsa",
   "bron_sha256": "2f040a2655a1396812a0e5e0a0b6f9e48d73cc4afd69a59fc02ea3bf2e38b925",
-  "generated_at": "2026-11-28T20:07:41+00:00",
+  "invoer": {
+    "bron": "2f040a2655a1396812a0e5e0a0b6f9e48d73cc4afd69a59fc02ea3bf2e38b925",
+    "woorden": "a78476e305272f8c48f40f7a84f3512e23dfe8b07ff79380af1891ba62584e5e",
+    "template": "",
+    "recept": 1,
+    "sha256": "eb1ad0fb123e510474ac3a83387870448713469cad050eeb64fdbf0b752100d7"
+  },
+  "generated_at": "2026-11-30T09:19:57+00:00",
   "products": {
     "from-ir": {
       "file": "tropaar-johannes-shanghai-toon-4-hemelum.vsa.mvsa.from-ir.musicxml",
-      "sha256": "7550d376dfaf2c847d2eec77b4d044c7c2279ba86c704c3e6995f4d5848e04d8",
-      "generated_at": "2026-11-28T20:02:34+00:00"
+      "sha256": "692f989b3c6498813676ea28bc138c7f9f3b54594d754f2ce54eafd996e8825f",
+      "generated_at": "2026-11-30T09:19:54+00:00"
     },
     "lyrics": {
       "file": "tropaar-johannes-shanghai-toon-4-hemelum.vsa.mvsa.lyrics.txt",
-      "sha256": "906c56085dec146884cf489af0d2cd7fa37892c09286be5494b0c9edd234776e",
-      "generated_at": "2026-11-28T20:06:34+00:00"
+      "sha256": "572087e59b6d4bfbd315f11e0f0f27297cc2728bd865bdcfe04a91de96e506c7",
+      "generated_at": "2026-11-30T09:19:54+00:00"
     },
     "mp3": {
       "file": "tropaar-johannes-shanghai-toon-4-hemelum.vsa.mvsa.mp3",
-      "sha256": "4f97a11a32df98d8ea1da35a8e31aff9ed46ab49bcd63065d3c6a19784fdbbf0",
-      "generated_at": "2026-11-28T20:06:34+00:00"
+      "sha256": "cff9aa2762fb55aea503b4adc7085d2595ef5fd5eafb707d094198cc487ae180",
+      "generated_at": "2026-11-30T09:19:54+00:00"
     },
     "mxl": {
       "file": "tropaar-johannes-shanghai-toon-4-hemelum.vsa.mvsa.mxl",
-      "sha256": "4c05bb1a07679c7dd778d203aa574665afa1e586696c9c4cdf47f8970c509ae7",
-      "generated_at": "2026-11-28T20:02:40+00:00"
+      "sha256": "8e027a9d0621c1a20f83dc61f2b81d8c6514d531d0d123536be4f88455e992f7",
+      "generated_at": "2026-11-30T09:19:57+00:00"
     },
     "mxl-translit": {
       "file": "tropaar-johannes-shanghai-toon-4-hemelum.vsa.mvsa.translit.mxl",
-      "sha256": "e152405b0ecd53280eb66d099107e5258afc6549adfc231c994d76704064c335",
-      "generated_at": "2026-11-28T20:02:40+00:00"
+      "sha256": "c227d682ae33b6c1c6d8b5996ecbe74305f6c55ea27878bc6f1e77689b384f10",
+      "generated_at": "2026-11-30T09:19:57+00:00"
     },
     "score-ir": {
       "file": "tropaar-johannes-shanghai-toon-4-hemelum.vsa.mvsa.score-ir.json",
-      "sha256": "93e8152cd7c23f4fab75c5a23de973c4684e7400af01c498436a379abf36f9d7",
-      "generated_at": "2026-11-28T20:02:34+00:00"
+      "sha256": "404d6b7b7885d9bd31b5ad35e9276def50aaed0b1371480947afbfcdef51d6d2",
+      "generated_at": "2026-11-30T09:19:54+00:00"
     },
     "svg": {
       "file": "tropaar-johannes-shanghai-toon-4-hemelum.vsa.mvsa.svg",
-      "sha256": "aca7a404e380f6c76a890623369be41b5455e2aeb24060ca768255b08d5ba86e",
-      "generated_at": "2026-11-28T20:07:41+00:00"
+      "sha256": "f914c95628f39fdf97a9d5aaabd24fdf6f3103c0cd16595baae1b8d15f1170b8",
+      "generated_at": "2026-11-30T09:19:57+00:00"
     },
     "svg-translit-ksl": {
       "file": "tropaar-johannes-shanghai-toon-4-hemelum.vsa.mvsa.translit-ksl.svg",
-      "sha256": "b05c5692b8e90f446ed64cdb583234408732bb16f1c3089849d319a3b4bc8d23",
-      "generated_at": "2026-11-28T20:06:39+00:00"
+      "sha256": "a879d04d240f77e1b638c0ad321d089771bb17f4989738c4778ec51b8a863633",
+      "generated_at": "2026-11-30T09:19:57+00:00"
     }
   }
 }

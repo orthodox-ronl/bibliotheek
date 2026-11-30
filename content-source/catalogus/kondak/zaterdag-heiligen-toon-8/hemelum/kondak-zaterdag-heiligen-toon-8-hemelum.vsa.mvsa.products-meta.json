@@ -1,48 +1,55 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "kondak-zaterdag-heiligen-toon-8-hemelum.vsa.mvsa",
   "bron_sha256": "ae83761b44ee864ecdf977ada8d2d8dfd04edb687e174d565539614e346c93fb",
-  "generated_at": "2026-11-27T21:01:15+00:00",
+  "invoer": {
+    "bron": "ae83761b44ee864ecdf977ada8d2d8dfd04edb687e174d565539614e346c93fb",
+    "woorden": "a560a008c712e2a9a120ccd9a4838ce96ac23714751bc32625ab330e6a2b1898",
+    "template": "",
+    "recept": 1,
+    "sha256": "807430ec0525ce98bc1c9c8550600e8158f4ba4c897d6e3f0e4e7a71dc0f9d2b"
+  },
+  "generated_at": "2026-11-30T09:15:31+00:00",
   "products": {
     "from-ir": {
       "file": "kondak-zaterdag-heiligen-toon-8-hemelum.vsa.mvsa.from-ir.musicxml",
-      "sha256": "8afbbf4ee4d286b34a7732d079204a447320820a628f671940834a4c782c0f21",
-      "generated_at": "2026-11-27T19:45:05+00:00"
+      "sha256": "503fd16d193e300c471ea1f0f10133de824647b155d0626aa1934fd39d313dbb",
+      "generated_at": "2026-11-30T09:15:28+00:00"
     },
     "lyrics": {
       "file": "kondak-zaterdag-heiligen-toon-8-hemelum.vsa.mvsa.lyrics.txt",
-      "sha256": "fdbefda480928936aabc4d6fdb0772780ad783a4f2295c142ec7eb9eeb4f5d4a",
-      "generated_at": "2026-11-27T19:45:05+00:00"
+      "sha256": "6066cd60af4b4359f540732b4faaefdbcf7eba1834c30c27f2e5fb523b6f27a6",
+      "generated_at": "2026-11-30T09:15:28+00:00"
     },
     "mp3": {
       "file": "kondak-zaterdag-heiligen-toon-8-hemelum.vsa.mvsa.mp3",
-      "sha256": "8b582d4f775441e302444336da7e667f73299e3ca8313b67e16055e906ed56be",
-      "generated_at": "2026-11-27T19:45:05+00:00"
+      "sha256": "a7853963bbd33b72a7b2a97785c0d891001c9812905c92f0ef7dc68694bcc70d",
+      "generated_at": "2026-11-30T09:15:28+00:00"
     },
     "mxl": {
       "file": "kondak-zaterdag-heiligen-toon-8-hemelum.vsa.mvsa.mxl",
-      "sha256": "311e5fca3a648294e18e63a04b2013bbeb9bab9d68be102f756a30ac83b8f2a6",
-      "generated_at": "2026-11-27T19:45:15+00:00"
+      "sha256": "3c839b57b1f36276462351aed48e2e5a1e7c894db1a4aaf339ed793eca3cdc25",
+      "generated_at": "2026-11-30T09:15:31+00:00"
     },
     "mxl-translit": {
       "file": "kondak-zaterdag-heiligen-toon-8-hemelum.vsa.mvsa.translit.mxl",
-      "sha256": "524af63a62b4b185160ed4e021c0d33ba160057c10290f4c49fbf3392d950481",
-      "generated_at": "2026-11-27T19:45:15+00:00"
+      "sha256": "5553a6566e0887c2d77d667c1d9c485684fdb4cad04fb820f66007b0af3b3c71",
+      "generated_at": "2026-11-30T09:15:31+00:00"
     },
     "score-ir": {
       "file": "kondak-zaterdag-heiligen-toon-8-hemelum.vsa.mvsa.score-ir.json",
-      "sha256": "7df67279dbf0a1c0085328f39b559d70d179342ae8a04e2ab6b8d9b2fb32316d",
-      "generated_at": "2026-11-27T19:45:05+00:00"
+      "sha256": "808177282910d6b9239bd5b71fe629962fac82fc1f775660fd0eb20672ffd1ca",
+      "generated_at": "2026-11-30T09:15:28+00:00"
     },
     "svg": {
       "file": "kondak-zaterdag-heiligen-toon-8-hemelum.vsa.mvsa.svg",
-      "sha256": "7af234a453505fb2a500af62741dc750b88874e10a8499a1619b5cb62ac30087",
-      "generated_at": "2026-11-27T21:01:15+00:00"
+      "sha256": "ed0658b3e3f902a0c0fd28d06f17d0c97e9847965b612943aa9cd3539133bb16",
+      "generated_at": "2026-11-30T09:15:31+00:00"
     },
     "svg-translit-ksl": {
       "file": "kondak-zaterdag-heiligen-toon-8-hemelum.vsa.mvsa.translit-ksl.svg",
-      "sha256": "7835810303e233fc42b5c9aaba1f325fbab32c0abfc2075f5b5bd7d51b8f2382",
-      "generated_at": "2026-11-27T19:45:14+00:00"
+      "sha256": "5d67b341f76293baef571c73fd16004b534b9dd26704795e8cbb15548cdcc5aa",
+      "generated_at": "2026-11-30T09:15:31+00:00"
     }
   }
 }

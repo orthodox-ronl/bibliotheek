@@ -1,48 +1,55 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "tropaar-ontslapen-moeder-gods-toon-1-hemelum.vsa.mvsa",
   "bron_sha256": "33ead45e88e9c3d2867dcd31687e3234832aee825044dc768a9520a5777732b5",
-  "generated_at": "2026-11-27T21:04:40+00:00",
+  "invoer": {
+    "bron": "33ead45e88e9c3d2867dcd31687e3234832aee825044dc768a9520a5777732b5",
+    "woorden": "d7ba64be9275c0f94dfa9c3a21a2857daad72050610b6c6bf41213bc19245b9b",
+    "template": "",
+    "recept": 1,
+    "sha256": "f764fffce5f4b53534ef9aed727e4690375bea8ed1a63ad670128388fcdcacba"
+  },
+  "generated_at": "2026-11-30T09:20:53+00:00",
   "products": {
     "from-ir": {
       "file": "tropaar-ontslapen-moeder-gods-toon-1-hemelum.vsa.mvsa.from-ir.musicxml",
-      "sha256": "80d463281951656709253518e3cd0b8783cf55b2b0a515d80469eecd133dd0f8",
-      "generated_at": "2026-11-27T19:58:44+00:00"
+      "sha256": "111def9b4a5289975d1449e8aacc2b91bb6a357f5801e127b7618732b91bddc9",
+      "generated_at": "2026-11-30T09:20:51+00:00"
     },
     "lyrics": {
       "file": "tropaar-ontslapen-moeder-gods-toon-1-hemelum.vsa.mvsa.lyrics.txt",
-      "sha256": "2f63a679b5f2a038b468b746fc2e3361f8f7c501c1a0e174ec9fb0518e62e3b0",
-      "generated_at": "2026-11-27T19:58:44+00:00"
+      "sha256": "fa1e87e8d87b2b343c7f3fa3d1e5c87d1552bde8a87241d99d377e0335a14647",
+      "generated_at": "2026-11-30T09:20:51+00:00"
     },
     "mp3": {
       "file": "tropaar-ontslapen-moeder-gods-toon-1-hemelum.vsa.mvsa.mp3",
-      "sha256": "6d2739a7de988517f560bbb81c109bd0ad7725371e62404f3291e417ea327715",
-      "generated_at": "2026-11-27T19:58:44+00:00"
+      "sha256": "f80acb1d222167a439969904a07102c582b04f79eb86823aa40ef6474a173a7a",
+      "generated_at": "2026-11-30T09:20:51+00:00"
     },
     "mxl": {
       "file": "tropaar-ontslapen-moeder-gods-toon-1-hemelum.vsa.mvsa.mxl",
-      "sha256": "dc4a50b8ec33def99783cd738010cfa4d0bcade56dd0fd03ca22564295fb0ceb",
-      "generated_at": "2026-11-27T19:58:49+00:00"
+      "sha256": "7e41c4d212ce897ba8889a146575b32bccb6254e9f540aded2eadd098cfee902",
+      "generated_at": "2026-11-30T09:20:53+00:00"
     },
     "mxl-translit": {
       "file": "tropaar-ontslapen-moeder-gods-toon-1-hemelum.vsa.mvsa.translit.mxl",
-      "sha256": "f82ad9307e3d50595a869018f4f78d6e5c391da86cbffec1773743b85dddd82f",
-      "generated_at": "2026-11-27T19:58:49+00:00"
+      "sha256": "50b175146df06c19e05ae5af99cf475705017d0429abde3823f9495021196221",
+      "generated_at": "2026-11-30T09:20:53+00:00"
     },
     "score-ir": {
       "file": "tropaar-ontslapen-moeder-gods-toon-1-hemelum.vsa.mvsa.score-ir.json",
-      "sha256": "2a1e51d8263c4ece868da737b04550d5922ad6392bb9cff5fc65b201b6ad6848",
-      "generated_at": "2026-11-27T19:58:44+00:00"
+      "sha256": "8dd6d1459652ea0069297953a9ea654457dbc3b119b85a2c5b838594a401029e",
+      "generated_at": "2026-11-30T09:20:51+00:00"
     },
     "svg": {
       "file": "tropaar-ontslapen-moeder-gods-toon-1-hemelum.vsa.mvsa.svg",
-      "sha256": "10c28b99832b57243e61fc3d1853b29882bcd61bb1ee4109b52bd507b12f50ad",
-      "generated_at": "2026-11-27T21:04:40+00:00"
+      "sha256": "ea69758c58e9044800d4cd7295cf9c9f18bc15137666168db28ccef9cb7fef23",
+      "generated_at": "2026-11-30T09:20:53+00:00"
     },
     "svg-translit-ksl": {
       "file": "tropaar-ontslapen-moeder-gods-toon-1-hemelum.vsa.mvsa.translit-ksl.svg",
-      "sha256": "35e37af32338ebd8b09f91820b52891385ac2b9b22bfbbee3bc779528e319711",
-      "generated_at": "2026-11-27T19:58:49+00:00"
+      "sha256": "09900d9b8c3fc400d13b416db18f9a8e7bc94d626a2190614e54803a05c9afcd",
+      "generated_at": "2026-11-30T09:20:53+00:00"
     }
   }
 }

@@ -1,48 +1,55 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "prokimen-zondag-toon-8-groningen.mvsa",
   "bron_sha256": "cc306ebece2293d34b53e88f4f2fa0c910fe219e146a1a225fad1a19a28c4083",
-  "generated_at": "2026-11-27T19:54:42+00:00",
+  "invoer": {
+    "bron": "cc306ebece2293d34b53e88f4f2fa0c910fe219e146a1a225fad1a19a28c4083",
+    "woorden": "5ec3b8ff3cb7274b032d880695e878a4f9557fdd6b235a7e6fc52611bf431710",
+    "template": "",
+    "recept": 1,
+    "sha256": "e2f71e54ca18c822ae306f63cc47d9d49b02159bf7ef8841830482b8151a45a7"
+  },
+  "generated_at": "2026-11-30T09:17:27+00:00",
   "products": {
     "from-ir": {
       "file": "prokimen-zondag-toon-8-groningen.mvsa.from-ir.musicxml",
-      "sha256": "8c1242e98016b3b822b6e602d1531a588a896cb9e0e1d03a70a045cf1b9654d1",
-      "generated_at": "2026-11-27T19:51:18+00:00"
+      "sha256": "de37a0074e34db7fe47b73332f52a992ff5ff65cddc4de2bce7876b02c91ea5a",
+      "generated_at": "2026-11-30T09:17:24+00:00"
     },
     "lyrics": {
       "file": "prokimen-zondag-toon-8-groningen.mvsa.lyrics.txt",
-      "sha256": "c8e1a022a4164b10db7f825251f360affa09a05d88c33eaf98caf97e8abd59c1",
-      "generated_at": "2026-11-27T19:51:18+00:00"
+      "sha256": "4da2034831b790879e7910df71c70cac8d140579681b2ca30a2f8341112886da",
+      "generated_at": "2026-11-30T09:17:24+00:00"
     },
     "mp3": {
       "file": "prokimen-zondag-toon-8-groningen.mvsa.mp3",
-      "sha256": "b67012ec7cad336740a0be13498d7fd5eec7356596ddaf6610fd32a76a46f0ec",
-      "generated_at": "2026-11-27T19:51:18+00:00"
+      "sha256": "3f1703a3e1d00bf2e08cb274ae636570ecbf00341debf4b44ad5aa3210ba6874",
+      "generated_at": "2026-11-30T09:17:24+00:00"
     },
     "mxl": {
       "file": "prokimen-zondag-toon-8-groningen.mvsa.mxl",
-      "sha256": "89d00918718f3bdfa4bfb840312f3899a2dcc9f03ba7c019a38a45062b1e08a4",
-      "generated_at": "2026-11-27T19:51:30+00:00"
+      "sha256": "d1c7118e02ff0db26cd3a3fdd10dc5fefa4a22b6b3d75ff90d7be30637b7d88e",
+      "generated_at": "2026-11-30T09:17:27+00:00"
     },
     "mxl-translit": {
       "file": "prokimen-zondag-toon-8-groningen.mvsa.translit.mxl",
-      "sha256": "849283da341741f381665f5eb7bfc10d72f35cd8547946d8fa5d5d75d3c0e611",
-      "generated_at": "2026-11-27T19:51:30+00:00"
+      "sha256": "883591a4a9eedfa0c859c02ebf5f95717d2c9ce5a8a44c2f541ee888ad9ce6fe",
+      "generated_at": "2026-11-30T09:17:27+00:00"
     },
     "score-ir": {
       "file": "prokimen-zondag-toon-8-groningen.mvsa.score-ir.json",
-      "sha256": "0c5cacfa12d164a59105092d5452238700090e1312cdf48af07463e7253cb2a3",
-      "generated_at": "2026-11-27T19:51:18+00:00"
+      "sha256": "563bad1491e12d2eface2b5e8b6de0279375cd65702498b10b2927f7a76993d3",
+      "generated_at": "2026-11-30T09:17:24+00:00"
     },
     "svg": {
       "file": "prokimen-zondag-toon-8-groningen.mvsa.svg",
-      "sha256": "000953fcbfcfba30601cc9a77c5915de609b881642194c2677bbe9b46a5172d4",
-      "generated_at": "2026-11-27T19:54:42+00:00"
+      "sha256": "8346392d697ea6a85cc5100c53fe5771a9e1be71246ea48f04cd00d5466b3c71",
+      "generated_at": "2026-11-30T09:17:27+00:00"
     },
     "svg-translit-ksl": {
       "file": "prokimen-zondag-toon-8-groningen.mvsa.translit-ksl.svg",
-      "sha256": "faf13ed44b23c56423d84188e2a53d9904894a9344c471a088579fba24c1bd62",
-      "generated_at": "2026-11-27T19:51:29+00:00"
+      "sha256": "d401fe1ce4e59cf8f74a351f341e6ee60691a9ed294422df1d6ca32fe4e79bda",
+      "generated_at": "2026-11-30T09:17:27+00:00"
     }
   }
 }

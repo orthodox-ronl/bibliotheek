@@ -1,48 +1,55 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "tropaar-heer-red-uw-volk-rode-gebedenboek.vsa.mvsa",
   "bron_sha256": "81d6aa8b36499745cf55ed7acc5081f092b31aac60d94e0ba9055b19511daca8",
-  "generated_at": "2026-11-27T21:03:26+00:00",
+  "invoer": {
+    "bron": "81d6aa8b36499745cf55ed7acc5081f092b31aac60d94e0ba9055b19511daca8",
+    "woorden": "c927cc7b0fec35e032b3e89f998af5209d8fb8f980678a5cd7279319fce42985",
+    "template": "",
+    "recept": 1,
+    "sha256": "5ee5ed96f7f0727a4f1a3cdfd22e37114afaf35c0c3b2369cda3e1cea439d4d1"
+  },
+  "generated_at": "2026-11-30T09:19:25+00:00",
   "products": {
     "from-ir": {
       "file": "tropaar-heer-red-uw-volk-rode-gebedenboek.vsa.mvsa.from-ir.musicxml",
-      "sha256": "df3f1e6a5c155782d88cc0b86468e1011ffdd80c11412a7561971d12ff2dc4d1",
-      "generated_at": "2026-11-27T19:56:08+00:00"
+      "sha256": "c4a846b0fd363cd48de793360fd22600593bd99c30f59eabea26db9140a22574",
+      "generated_at": "2026-11-30T09:19:22+00:00"
     },
     "lyrics": {
       "file": "tropaar-heer-red-uw-volk-rode-gebedenboek.vsa.mvsa.lyrics.txt",
-      "sha256": "03ef0ff699b19c82fa3fee847d3fb3b3ae24fa50ea7be618039ae2c55130ec03",
-      "generated_at": "2026-11-27T19:56:08+00:00"
+      "sha256": "7f18e0ff4297b9ed41d96bcfc71f232398a455afc3c512c3773c30343499f746",
+      "generated_at": "2026-11-30T09:19:22+00:00"
     },
     "mp3": {
       "file": "tropaar-heer-red-uw-volk-rode-gebedenboek.vsa.mvsa.mp3",
-      "sha256": "c1d0259d1f355560ebb9ec352b69ed6b15769d59969398b6033216967a6992b8",
-      "generated_at": "2026-11-27T19:56:08+00:00"
+      "sha256": "be832540c126c09c55e7b46337d9f0cd833474cc52552a835c2a923f4249555d",
+      "generated_at": "2026-11-30T09:19:22+00:00"
     },
     "mxl": {
       "file": "tropaar-heer-red-uw-volk-rode-gebedenboek.vsa.mvsa.mxl",
-      "sha256": "13bfeff5169a7be200982e9b8220387a5ae16c085b0778c4e8eac0fdb28d23fe",
-      "generated_at": "2026-11-27T19:56:13+00:00"
+      "sha256": "886abdc1c12caa3a25a17c898a5c1e8305d7dfcde75102a34f96b22a466d13c0",
+      "generated_at": "2026-11-30T09:19:25+00:00"
     },
     "mxl-translit": {
       "file": "tropaar-heer-red-uw-volk-rode-gebedenboek.vsa.mvsa.translit.mxl",
-      "sha256": "4bb60f7962c31af43266222cddb5635a766124c6affc9d7fd15ba80f1a43c331",
-      "generated_at": "2026-11-27T19:56:13+00:00"
+      "sha256": "19fdfa600a3c4c9db7616ee7d1a0a35f5f34fa54a5c04261c31148ef20948423",
+      "generated_at": "2026-11-30T09:19:25+00:00"
     },
     "score-ir": {
       "file": "tropaar-heer-red-uw-volk-rode-gebedenboek.vsa.mvsa.score-ir.json",
-      "sha256": "c814f15bf83a297ea18a3893c725bd6846c9e3b8527754ad392824fb313a3269",
-      "generated_at": "2026-11-27T19:56:08+00:00"
+      "sha256": "fb2271d9050f387e1e4341a292074fb6d5b5bcdf93748a5eff01696b268bcc75",
+      "generated_at": "2026-11-30T09:19:22+00:00"
     },
     "svg": {
       "file": "tropaar-heer-red-uw-volk-rode-gebedenboek.vsa.mvsa.svg",
-      "sha256": "da73c36b5b0fc1db9d511fcecbb740a87fc5ffbbca9390a7d57840887aeeb933",
-      "generated_at": "2026-11-27T21:03:26+00:00"
+      "sha256": "852407f0239e270a15630da47899853f1e76bf36e11fb7bd5314ba4287df1b6f",
+      "generated_at": "2026-11-30T09:19:24+00:00"
     },
     "svg-translit-ksl": {
       "file": "tropaar-heer-red-uw-volk-rode-gebedenboek.vsa.mvsa.translit-ksl.svg",
-      "sha256": "4495a7036cc66665d352b0c2b2322502298e2fa7af28184f57fea4c03c5f6ee3",
-      "generated_at": "2026-11-27T19:56:13+00:00"
+      "sha256": "912ea8be251ad20060074728f9a1ee6d554204bc1fd65bc8005ba56d63043f50",
+      "generated_at": "2026-11-30T09:19:24+00:00"
     }
   }
 }

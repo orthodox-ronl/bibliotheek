@@ -1,48 +1,55 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "tropaar-besnijdenis-des-heren-toon-2-hemelum.vsa.mvsa",
   "bron_sha256": "3b7f75582b3a484ea934f2cb438e48f8f14ca1ae972766760c381d7dc1ef3f62",
-  "generated_at": "2026-11-27T21:02:48+00:00",
+  "invoer": {
+    "bron": "3b7f75582b3a484ea934f2cb438e48f8f14ca1ae972766760c381d7dc1ef3f62",
+    "woorden": "aba8824a42805e128c3053cb85ba9f590a59f9aabb332a95bc5932f3d79e46b9",
+    "template": "",
+    "recept": 1,
+    "sha256": "cc6a1eb2b84a882d08608b3ff8ac1cc24171d37135c19de7aff1373bff04a3d8"
+  },
+  "generated_at": "2026-11-30T09:18:37+00:00",
   "products": {
     "from-ir": {
       "file": "tropaar-besnijdenis-des-heren-toon-2-hemelum.vsa.mvsa.from-ir.musicxml",
-      "sha256": "8e81ec90af9e72565c4f68f7e946b3a2c42101673b96f25a678596c8bc1430d0",
-      "generated_at": "2026-11-27T19:54:28+00:00"
+      "sha256": "bd337d1508ae5212f7a6625e561d3186dbba2eec9f4f5e3c3d3f5c1439dc94b0",
+      "generated_at": "2026-11-30T09:18:34+00:00"
     },
     "lyrics": {
       "file": "tropaar-besnijdenis-des-heren-toon-2-hemelum.vsa.mvsa.lyrics.txt",
-      "sha256": "05be921a5bc7d20b758c5ad341fbaf8ffd23f08bf548e6757423af34953fd9b0",
-      "generated_at": "2026-11-27T19:54:28+00:00"
+      "sha256": "b792ac600f2b706610e4a17c8548da4a07c814c523dc543e35fecd94b57aaaff",
+      "generated_at": "2026-11-30T09:18:34+00:00"
     },
     "mp3": {
       "file": "tropaar-besnijdenis-des-heren-toon-2-hemelum.vsa.mvsa.mp3",
-      "sha256": "975f72b5aed8f3f7648614d145a55419d924171a1414879036984d51cdd66bd9",
-      "generated_at": "2026-11-27T19:54:28+00:00"
+      "sha256": "37eda69cddb1304e4d286a062ad3e1ec4aa8f7004052775f14949af61d73194c",
+      "generated_at": "2026-11-30T09:18:34+00:00"
     },
     "mxl": {
       "file": "tropaar-besnijdenis-des-heren-toon-2-hemelum.vsa.mvsa.mxl",
-      "sha256": "0143e0982c64002e911d42351781b2cc397e19abb508821db1b133c9585b3be4",
-      "generated_at": "2026-11-27T19:54:39+00:00"
+      "sha256": "201908f67714e02596fdbd4405b2116413d4be95eb241b8ca50df1d305dbe21e",
+      "generated_at": "2026-11-30T09:18:37+00:00"
     },
     "mxl-translit": {
       "file": "tropaar-besnijdenis-des-heren-toon-2-hemelum.vsa.mvsa.translit.mxl",
-      "sha256": "bb432ab6a3c5fc8a8162408134d0ee2060b79e40b27bb54a9de56822b4d5a85d",
-      "generated_at": "2026-11-27T19:54:39+00:00"
+      "sha256": "334939ec31e40c4bb760c6e19fd3a9db579c728506d29bfd2c98c4ce04071612",
+      "generated_at": "2026-11-30T09:18:37+00:00"
     },
     "score-ir": {
       "file": "tropaar-besnijdenis-des-heren-toon-2-hemelum.vsa.mvsa.score-ir.json",
-      "sha256": "801af533077f4cc3960e23d5145f08cbd4b3a0aeaae03771dc727696402b123c",
-      "generated_at": "2026-11-27T19:54:28+00:00"
+      "sha256": "249ef59d3af32c6eba1d39556b0004aacda7eb21964822a6968fb41d9cce16b3",
+      "generated_at": "2026-11-30T09:18:34+00:00"
     },
     "svg": {
       "file": "tropaar-besnijdenis-des-heren-toon-2-hemelum.vsa.mvsa.svg",
-      "sha256": "04d29541ea8657806dff86ad7155514466afe4bc33c98e23c1b376d2bacde162",
-      "generated_at": "2026-11-27T21:02:48+00:00"
+      "sha256": "204130d7a080d5c319e2f744de744b4a8170df2d57a0d8ca6d8378c44d3c6806",
+      "generated_at": "2026-11-30T09:18:36+00:00"
     },
     "svg-translit-ksl": {
       "file": "tropaar-besnijdenis-des-heren-toon-2-hemelum.vsa.mvsa.translit-ksl.svg",
-      "sha256": "c5f62b36bcfa301bf7bba4b4c2adc19251196cd04d04927d2729c10307261e93",
-      "generated_at": "2026-11-27T19:54:38+00:00"
+      "sha256": "d78e8f7f5a7a2304de964c5a5207c40ad1f5fe64232b0a6ad563faad776b938e",
+      "generated_at": "2026-11-30T09:18:36+00:00"
     }
   }
 }

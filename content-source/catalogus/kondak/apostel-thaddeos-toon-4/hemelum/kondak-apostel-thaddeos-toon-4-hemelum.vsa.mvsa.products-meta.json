@@ -1,48 +1,55 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "kondak-apostel-thaddeos-toon-4-hemelum.vsa.mvsa",
   "bron_sha256": "9f3131a08336f47ab35560968ed65d81ae06dcbd1fa84e101c33fc1ddbb023f9",
-  "generated_at": "2026-11-27T20:58:48+00:00",
+  "invoer": {
+    "bron": "9f3131a08336f47ab35560968ed65d81ae06dcbd1fa84e101c33fc1ddbb023f9",
+    "woorden": "f268474a8274d0dee02583308f28c50fd8657af0a8a3733ce357dea74fa9e6b5",
+    "template": "",
+    "recept": 1,
+    "sha256": "b5d972ce109b98d944a1f8ac9d80b39848ac1f7a1593ba45070e9d6f44844e14"
+  },
+  "generated_at": "2026-11-30T09:12:47+00:00",
   "products": {
     "from-ir": {
       "file": "kondak-apostel-thaddeos-toon-4-hemelum.vsa.mvsa.from-ir.musicxml",
-      "sha256": "eb408e3fe4403cc239d324b7ae0c9173a3587a7663c7f71cd8c515b24191b0db",
-      "generated_at": "2026-11-27T19:39:12+00:00"
+      "sha256": "8909bdc29b80e1bf97d9bed3255814fe32efc3cc6299d42a2322d41cf7d3d3ff",
+      "generated_at": "2026-11-30T09:12:44+00:00"
     },
     "lyrics": {
       "file": "kondak-apostel-thaddeos-toon-4-hemelum.vsa.mvsa.lyrics.txt",
-      "sha256": "5ecf37bb4a88dee4c5ec86aa65af4ffd1b48424b4968058d8091f39481c921ff",
-      "generated_at": "2026-11-27T19:39:12+00:00"
+      "sha256": "3aa52e0c15a63c956ebab8ad9027ca69adfb7b72d375d9034f35d80b4a01a6d7",
+      "generated_at": "2026-11-30T09:12:44+00:00"
     },
     "mp3": {
       "file": "kondak-apostel-thaddeos-toon-4-hemelum.vsa.mvsa.mp3",
-      "sha256": "7694644a07a8f3f5e79c1656e8b33886a09932e408ce03f8248025d2cf0d3852",
-      "generated_at": "2026-11-27T19:39:12+00:00"
+      "sha256": "705e4e59a0b2becbde5474b1cfd5b056c9c4ce32daf807d5d914f3841e82cca0",
+      "generated_at": "2026-11-30T09:12:44+00:00"
     },
     "mxl": {
       "file": "kondak-apostel-thaddeos-toon-4-hemelum.vsa.mvsa.mxl",
-      "sha256": "f6cfaca5d231b846903ae3814319f2f66e695b8c556ae64f4d8c49d3b186e5d9",
-      "generated_at": "2026-11-27T19:39:18+00:00"
+      "sha256": "6f320154e45ea9a1bec1603a714d83f3378cb2f6b42d051bb3d2cacf0e13ea28",
+      "generated_at": "2026-11-30T09:12:47+00:00"
     },
     "mxl-translit": {
       "file": "kondak-apostel-thaddeos-toon-4-hemelum.vsa.mvsa.translit.mxl",
-      "sha256": "c09bd57490673547706789288d085d652bff68c45eaf42a01234080b9f8dc7b4",
-      "generated_at": "2026-11-27T19:39:18+00:00"
+      "sha256": "d6f11971db5ebdcba4addebbc1c32dd66173d1d0dc526d4cdbea0d5782621981",
+      "generated_at": "2026-11-30T09:12:47+00:00"
     },
     "score-ir": {
       "file": "kondak-apostel-thaddeos-toon-4-hemelum.vsa.mvsa.score-ir.json",
-      "sha256": "f2e78e79f3992db33541fb0622670a5aa0d28f5d59cfad71799eb5acf49c8625",
-      "generated_at": "2026-11-27T19:39:12+00:00"
+      "sha256": "138b1b7a7812471be36b79ce3724fbb8537e989fd07a5c723cfc0174dc0a31be",
+      "generated_at": "2026-11-30T09:12:44+00:00"
     },
     "svg": {
       "file": "kondak-apostel-thaddeos-toon-4-hemelum.vsa.mvsa.svg",
-      "sha256": "4777f51207a4ebda20482d574ba62124319d0317488119c54d2ba74535376fbe",
-      "generated_at": "2026-11-27T20:58:48+00:00"
+      "sha256": "9b41ba7044edede4aad59b5255c981c0bf57e72bfaad7a38dcd1d20476023da9",
+      "generated_at": "2026-11-30T09:12:47+00:00"
     },
     "svg-translit-ksl": {
       "file": "kondak-apostel-thaddeos-toon-4-hemelum.vsa.mvsa.translit-ksl.svg",
-      "sha256": "e002ad7e69a8dbdbe750a56803d05ae3eb1cf6768344543d172e84dfc3c6e00f",
-      "generated_at": "2026-11-27T19:39:17+00:00"
+      "sha256": "b5a8f39a21880c702133c5182ad72b12c005ca045224ec973d73bfeedcd18724",
+      "generated_at": "2026-11-30T09:12:47+00:00"
     }
   }
 }

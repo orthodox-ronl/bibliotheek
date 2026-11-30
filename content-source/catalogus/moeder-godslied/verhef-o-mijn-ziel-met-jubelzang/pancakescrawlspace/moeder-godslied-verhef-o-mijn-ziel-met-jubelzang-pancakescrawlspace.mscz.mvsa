@@ -1,47 +1,41 @@
 ---
+titel: Zonder titel
 taal: nl
+zoektekst: |-
+  Verhef o mijn ziel met jubelzang verhef o mijn ziel met jubelzang de glo rierijke ge boor te van de Moeder Gods
+do: C4
+mode: major
+tempo: 131
 ---
-
 # vsa-partituur-sha256: 4a9b3174a356561ca699b072ac599ab506ac1a239d478caaa5c7f1ca7aa61a0b
 # vsa-source-kind: partituur
-# vsa-generated-at: 2026-11-13T15:52:01+00:00
-# vsa-generator: mscz-mvsa
-# Imported: Untitled score
-#  ##########################################################################  #
-#  #                                                                        #  #
-#  #   WAARSCHUWING:                                                        #  #
-#  #                                                                        #  #
-#  #   DIT BESTAND IS GEÏMPORTEERD UIT EEN PARTITUUR EN IS EEN SCHETS.      #  #
-#  #   CONTROLEER VÓÓR OPNAME IN DE CATALOGUS TEN MINSTE:                   #  #
-#  #   - woordstreepjes (te veel / te weinig / valse koppelingen)           #  #
-#  #   - lettergreepgrenzen in recite ( ... )                               #  #
-#  #   - uitlijning A/T/B t.o.v. L/S (verschoven of ontbrekende -)          #  #
-#  #   - ritme & / duren / maatstrepen t.o.v. de bronpartituur              #  #
-#  #   - ontbrekende metadata (bijv. @tempo) die niet meekwam bij import    #  #
-#  #                                                                        #  #
-#  ##########################################################################  #
+# vsa-generated-at: 2026-11-30T09:23:36+00:00
+# vsa-generator: import-mvsa
+@title "Zonder titel"
 @do C4
 @mode major
-@oct S=0 A=0 T=-1 B=-2
+@tempo 131
+@oct S=0 A=0 T=0 B=-1
 
 @sectie schets
 #maat 1
-L: Ver~&~-hef_ o  mijn ziel_ met~&~ ju-bel-zang_ |
-S: a4&/   /    \  /    \2    /&/    /  \2  /     |c5
-A: e4&/2  -    -  -    \2    /2&-   -  -   -     |g4
-T: c4&/   /    \  /    \2    /&/    /  \2  /     |e4
-B: a3&\   \4   /4 -    /     \&-    -  -   \4    |c3
+L: Ver~&~-hef_ o mijn ziel_ met~&~  ju-bel-zang_ |
+S: a   &b c+   b c+   a     b   &c+ d+ b   c+    |
+A: e   &g -    - -    e     g   &-  -  -   -     |
+T: c   &d e    d e    c     d   &e  f  d   e     |
+B: a   &g c    g -    a     g   &-  -  -   c     |
 
 #maat 2
-L: ver-hef_ o mijn ziel~&~&~ met ju-bel-zang_ |
-S: a4  /2   \ /    /&-&\     \   \  #\  /     |a4
-A: a4  -    - -    -&-&-     \2  \  -   -     |e4
-T: c4  /2   \ /    /&-&\     \   \  \   /     |c4
-B: a3  -    - -    \4&\2&/   /   /  -   /3    |a3
+L: ver-hef_ o mijn ziel~&~ &~  met ju-bel-zang_ |
+S: a   c+   b c+   d+   &- &c+ b   a  g#  a     |
+A: a   -    - -    -    &- &-  f   e  -   -     |
+T: c   e    d e    f    &- &e  d   c  b-  c     |
+B: a   -    - -    d    &b-&c  d   e  -   a     |
 
 #maat 3
-L: de glo.&.&~-rie-rij_-ke_ ge~&~-boor~&~&~-te van de Moe~&~-der~&~ Gods__ ||
-S: a4 /&/&/    \   \    -   -&/   /&/&\     \  \   \  /2&-   \&-    \      ||a4
-A: e4 /2&-&-   -   -    -   -&-   -&-&-     -  \2  -  -&/3   \3&#/2 /      ||a4
-T: c4 /&/&/    \   \    -   -&/   /&/&\     \  \   \  /2&-   \&-    \      ||c4
-B: a3 \&-&/2   /   \3   -   -&-   -&-&-     -  #-  /  \3&-   -&-    /3     ||a3
+L: de glo.&. &~  rie-rij_-ke_ ge~&~  boor~&~ &~  te van de Moe~&~-der~&~  Gods__ ||
+S: -  b   &c+&d+ c+  b    -   -  &c+ d+   &e+&d+ c+ b   a  c+  &- b   &-  a      ||
+A: -  g   &- &-  -   -    -   -  &-  -    &- &-  -  e   -  -   &a e   &g# a      ||
+T: -  d   &e &f  e   d    -   -  &e  f    &g &f  e  d   c  e   &- d   &-  c      ||
+B: -  g   &- &b  c+  g    -   -  &-  -    &- &-  -  g#  a  e   &- -   &-  a      ||
+

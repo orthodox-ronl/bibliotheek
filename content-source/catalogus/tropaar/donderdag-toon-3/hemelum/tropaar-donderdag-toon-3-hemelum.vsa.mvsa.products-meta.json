@@ -1,48 +1,55 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "tropaar-donderdag-toon-3-hemelum.vsa.mvsa",
   "bron_sha256": "2f1ca228df2c5657ed3641d4645b3a7213710f6687755a29e9b8b4c2d6401b59",
-  "generated_at": "2026-11-27T21:02:59+00:00",
+  "invoer": {
+    "bron": "2f1ca228df2c5657ed3641d4645b3a7213710f6687755a29e9b8b4c2d6401b59",
+    "woorden": "3b16657527b0470ba73cc5f9c47462141cbce6c6cc02ca0b1621dc3f31b0fae8",
+    "template": "",
+    "recept": 1,
+    "sha256": "b4b3ac29248beba7bb3ac72b7f9b9ef05608b813814472e9e61d57031e519e3a"
+  },
+  "generated_at": "2026-11-30T09:18:49+00:00",
   "products": {
     "from-ir": {
       "file": "tropaar-donderdag-toon-3-hemelum.vsa.mvsa.from-ir.musicxml",
-      "sha256": "e48bfb2fd45f41236188e639eb61f4dbcc062c9807d5c2d1bd4b843b8b4feb6f",
-      "generated_at": "2026-11-27T19:55:02+00:00"
+      "sha256": "d3d4d20a7725d9ff26c50d5dab1707f65390f5c65878010df2f44ce358dc2631",
+      "generated_at": "2026-11-30T09:18:47+00:00"
     },
     "lyrics": {
       "file": "tropaar-donderdag-toon-3-hemelum.vsa.mvsa.lyrics.txt",
-      "sha256": "cc76587c3c9d1901a67d6d319669cb5dff566648c52ed59e48812028bd5d584c",
-      "generated_at": "2026-11-27T19:55:02+00:00"
+      "sha256": "76a99f316a7b1410d5a7f0ccb87dbc3f6b2fba4aa9ef92e0242f0d808592238f",
+      "generated_at": "2026-11-30T09:18:47+00:00"
     },
     "mp3": {
       "file": "tropaar-donderdag-toon-3-hemelum.vsa.mvsa.mp3",
-      "sha256": "5151360651b8bec1e38112ca9f6baa58295eb4190ffe943fe1b730a8ad55a8fe",
-      "generated_at": "2026-11-27T19:55:02+00:00"
+      "sha256": "9b7844bc6f82ec15a71dcdab5dcca68ec3ba000ac7ccd430dfccf95e5b912da4",
+      "generated_at": "2026-11-30T09:18:47+00:00"
     },
     "mxl": {
       "file": "tropaar-donderdag-toon-3-hemelum.vsa.mvsa.mxl",
-      "sha256": "14bc4aed97c15d7b574baf5dc92cdaa8f570a7a2de59670d4ed2a4ce19e73438",
-      "generated_at": "2026-11-27T19:55:07+00:00"
+      "sha256": "9a8f25e84eda2073fbb8d91c0ca7fa33029a6d7562c065ee063fcbadad4b8e7a",
+      "generated_at": "2026-11-30T09:18:49+00:00"
     },
     "mxl-translit": {
       "file": "tropaar-donderdag-toon-3-hemelum.vsa.mvsa.translit.mxl",
-      "sha256": "8bfe915a5a93dd6faad1f452402a0d79c3b38d0829057b5c892d07e8bca95168",
-      "generated_at": "2026-11-27T19:55:07+00:00"
+      "sha256": "79157390fc2755f2d64e0b99f485bde0283021a23c83d047a72340ab4343842c",
+      "generated_at": "2026-11-30T09:18:49+00:00"
     },
     "score-ir": {
       "file": "tropaar-donderdag-toon-3-hemelum.vsa.mvsa.score-ir.json",
-      "sha256": "6b060db957f0e60c3114587a20f508a6e32d460d534fbb19e5620327a843489f",
-      "generated_at": "2026-11-27T19:55:02+00:00"
+      "sha256": "0e7dd511f22b2aa28c6e626b5c2e7206275af62c1ddb707861b59b70a3143ad7",
+      "generated_at": "2026-11-30T09:18:47+00:00"
     },
     "svg": {
       "file": "tropaar-donderdag-toon-3-hemelum.vsa.mvsa.svg",
-      "sha256": "0e6bef5de5acb14a48b53c208154564369e15c76e524004c381e11bdb838796a",
-      "generated_at": "2026-11-27T21:02:59+00:00"
+      "sha256": "036f0f6014b057d821115c1ec55ca8f857bedbc092ce50c63a8988ff1cd850d9",
+      "generated_at": "2026-11-30T09:18:49+00:00"
     },
     "svg-translit-ksl": {
       "file": "tropaar-donderdag-toon-3-hemelum.vsa.mvsa.translit-ksl.svg",
-      "sha256": "0d5f8d3aa1fb2860c8d421679c552332f476b86446fde4e1fc1c709d506bfa38",
-      "generated_at": "2026-11-27T19:55:07+00:00"
+      "sha256": "5e499ec83205b841499a9eca0a216b3a2e37af097366970871c2ada8f3b340b5",
+      "generated_at": "2026-11-30T09:18:49+00:00"
     }
   }
 }

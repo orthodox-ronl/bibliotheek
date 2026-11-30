@@ -1,48 +1,55 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "tropaar-profeet-elia-toon-4-liturgikon.vsa.mvsa",
   "bron_sha256": "82a81d79df3a5f63f5a55969446890a757ff37bdef55d1ce21898563283d231c",
-  "generated_at": "2026-11-27T21:04:57+00:00",
+  "invoer": {
+    "bron": "82a81d79df3a5f63f5a55969446890a757ff37bdef55d1ce21898563283d231c",
+    "woorden": "c5eec1f642b838a9322bccdeccdc644bcb83b078c12050b2270e83e534cafd02",
+    "template": "",
+    "recept": 1,
+    "sha256": "52070821fb09fd38bcbbd5ba89a4736367c8aae1487b6e0c7c9647cbba800656"
+  },
+  "generated_at": "2026-11-30T09:21:12+00:00",
   "products": {
     "from-ir": {
       "file": "tropaar-profeet-elia-toon-4-liturgikon.vsa.mvsa.from-ir.musicxml",
-      "sha256": "a393628f7ad996123d8f76f6904b02a3e3ad8ba818c597817af1ffd0addc882b",
-      "generated_at": "2026-11-27T19:59:17+00:00"
+      "sha256": "9392004844dc5c1326ec44de54487d6d05ac0ce5c1d13e7374e1354c3a90d55d",
+      "generated_at": "2026-11-30T09:21:09+00:00"
     },
     "lyrics": {
       "file": "tropaar-profeet-elia-toon-4-liturgikon.vsa.mvsa.lyrics.txt",
-      "sha256": "01cd133cb9aac625dd8b5edc479002759cd7133078bcf70740cf36493fb3a8c6",
-      "generated_at": "2026-11-27T19:59:17+00:00"
+      "sha256": "cafddee3a681c33eb8ac68825fd46f22d104fcf8a470197806c540af755ebe65",
+      "generated_at": "2026-11-30T09:21:09+00:00"
     },
     "mp3": {
       "file": "tropaar-profeet-elia-toon-4-liturgikon.vsa.mvsa.mp3",
-      "sha256": "0c6d8ea3ed5023fa8c1eb31fcc42ba95dd020a4ec8f39564b4227fdc3b1e985d",
-      "generated_at": "2026-11-27T19:59:17+00:00"
+      "sha256": "6227f617582d9c1689ccf5a2f2c0b4d11e7f8ca435d4b83d6dd729e1e5b48924",
+      "generated_at": "2026-11-30T09:21:09+00:00"
     },
     "mxl": {
       "file": "tropaar-profeet-elia-toon-4-liturgikon.vsa.mvsa.mxl",
-      "sha256": "7d6dfed08b9dde7e303b8052bbdf77c96437ecdaf6a458db1c42070ae73ddbf8",
-      "generated_at": "2026-11-27T19:59:22+00:00"
+      "sha256": "89b09480d89fc062a9d69dec562dd18ddeb692b4c1ffb48506282f11f53a3f59",
+      "generated_at": "2026-11-30T09:21:12+00:00"
     },
     "mxl-translit": {
       "file": "tropaar-profeet-elia-toon-4-liturgikon.vsa.mvsa.translit.mxl",
-      "sha256": "5a0cafe5958910b1cdf98481b6026c5fbcff78768e441dadd0dc22df56e3f4bc",
-      "generated_at": "2026-11-27T19:59:22+00:00"
+      "sha256": "491dfb35035b929983c7563c4445193483d9ca924968366c92a97571fe1b9c88",
+      "generated_at": "2026-11-30T09:21:12+00:00"
     },
     "score-ir": {
       "file": "tropaar-profeet-elia-toon-4-liturgikon.vsa.mvsa.score-ir.json",
-      "sha256": "5ae097ab295aae9ee049664882f478b554600baeb642c1d649e9c33656a57791",
-      "generated_at": "2026-11-27T19:59:17+00:00"
+      "sha256": "cabbfba7d78d37f4c10f8c2b1ff7fce7afa7cd7d7e6c4d6d2c723c9b1ccb03bf",
+      "generated_at": "2026-11-30T09:21:09+00:00"
     },
     "svg": {
       "file": "tropaar-profeet-elia-toon-4-liturgikon.vsa.mvsa.svg",
-      "sha256": "8d331a59459c7332faa02962f9ea2445044196c57d6a5555d16f9c534cf28e67",
-      "generated_at": "2026-11-27T21:04:57+00:00"
+      "sha256": "07aebf9ade9af9d2bd065c79c666687533c05a308f1be60f740ba3273b69f4f8",
+      "generated_at": "2026-11-30T09:21:12+00:00"
     },
     "svg-translit-ksl": {
       "file": "tropaar-profeet-elia-toon-4-liturgikon.vsa.mvsa.translit-ksl.svg",
-      "sha256": "79614e941fa059643baae5a227d3124289c2804802237c2e2381931a4c37d004",
-      "generated_at": "2026-11-27T19:59:21+00:00"
+      "sha256": "8d08579fc6221a8d8705a35af997ab5207230080f982a47e23215bdadc14d10a",
+      "generated_at": "2026-11-30T09:21:12+00:00"
     }
   }
 }

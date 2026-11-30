@@ -1,23 +1,35 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "tropaar-nikolaas-van-myra-toon-4-print.mscz",
   "bron_sha256": "85afd805028c7643e174a75ac1fbd1ab4e1fd0085658760b1eb7b37a41a6a308",
-  "generated_at": "2026-11-24T13:22:26+00:00",
+  "invoer": {
+    "bron": "85afd805028c7643e174a75ac1fbd1ab4e1fd0085658760b1eb7b37a41a6a308",
+    "woorden": "",
+    "template": "",
+    "recept": 1,
+    "sha256": "9c89bde11181413736bf77200f541f214f7781c85fa0d3af3193b517c4e36fb7"
+  },
+  "generated_at": "2026-11-30T09:06:13+00:00",
   "products": {
+    "lyrics": {
+      "file": "tropaar-nikolaas-van-myra-toon-4-print.mscz.lyrics.txt",
+      "sha256": "03d62fb6945178ab4d364192d2e18ef735f2753cce5d505f5a9c506aeee6de7a",
+      "generated_at": "2026-11-30T09:06:13+00:00"
+    },
     "mp3": {
       "file": "tropaar-nikolaas-van-myra-toon-4-print.mscz.mp3",
-      "sha256": "e715e40d3841502dee0b7fba095dcc958fdbe8537c06c76cb5cb606fad2f2366",
-      "generated_at": "2026-11-24T13:18:24+00:00"
+      "sha256": "bc0aaaf5f2dd828c5827e0594e7ffbdcf2646dee3b6e94bf22ef24dd638bc6b0",
+      "generated_at": "2026-11-30T09:06:13+00:00"
     },
     "mxl": {
       "file": "tropaar-nikolaas-van-myra-toon-4-print.mscz.mxl",
-      "sha256": "6d2c0810c3fe3bc128501aa806e70f6578a0857d4ce367ad146bb47217219430",
-      "generated_at": "2026-11-24T13:22:26+00:00"
+      "sha256": "7a43641175b4f2d14cc80c0e96ae9b6994cad05ea6e30a17cf45452ce84c5f5d",
+      "generated_at": "2026-11-30T09:06:13+00:00"
     },
     "svg": {
       "file": "tropaar-nikolaas-van-myra-toon-4-print.mscz.svg",
-      "sha256": "7c2d013d0e10ecf34dd7dc7d02679f883a6a22556970450374205df60f83489e",
-      "generated_at": "2026-11-24T12:24:12+00:00"
+      "sha256": "15186cb3f63c16ab85c2173e3b57e71db03c93f86bf02b3fbbd5fc802c8cda8f",
+      "generated_at": "2026-11-30T09:06:13+00:00"
     }
   }
 }

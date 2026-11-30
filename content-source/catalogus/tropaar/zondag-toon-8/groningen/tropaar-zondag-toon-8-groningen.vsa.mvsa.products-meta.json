@@ -1,48 +1,55 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "tropaar-zondag-toon-8-groningen.vsa.mvsa",
   "bron_sha256": "02d2f85db24a6d727e83a46264fd6b5acc030b0455342324ac951be0a0e765fa",
-  "generated_at": "2026-11-27T21:06:08+00:00",
+  "invoer": {
+    "bron": "02d2f85db24a6d727e83a46264fd6b5acc030b0455342324ac951be0a0e765fa",
+    "woorden": "1a2014a28ea8dbb404c395af055ddcdaf2de3d28fda4daaa851bd9d174de8d33",
+    "template": "",
+    "recept": 1,
+    "sha256": "eb233a02aeb1fd6847d79379d40723968c8b5647fcc129d11d4c0a95f825cce5"
+  },
+  "generated_at": "2026-11-30T09:23:01+00:00",
   "products": {
     "from-ir": {
       "file": "tropaar-zondag-toon-8-groningen.vsa.mvsa.from-ir.musicxml",
-      "sha256": "a8b00fa979bd67e60462ad7fc7a1bb62599efc9b738c2e46a803b0ff521804bc",
-      "generated_at": "2026-11-27T20:03:13+00:00"
+      "sha256": "e15b69c78c418d8bbacf4b3ab5de0bf52054eec711b6cccdff187fe3c44ccfae",
+      "generated_at": "2026-11-30T09:22:58+00:00"
     },
     "lyrics": {
       "file": "tropaar-zondag-toon-8-groningen.vsa.mvsa.lyrics.txt",
-      "sha256": "fced020d65f19328d35280affb948c426417ba1eedf08040808d3cbbae9bb490",
-      "generated_at": "2026-11-27T20:03:13+00:00"
+      "sha256": "e04597dc5856297f417801b7d55d432f5746b11a1852970ffbf89686fd76f23a",
+      "generated_at": "2026-11-30T09:22:58+00:00"
     },
     "mp3": {
       "file": "tropaar-zondag-toon-8-groningen.vsa.mvsa.mp3",
-      "sha256": "8d44fc01f7b54ad6650c5835f86416de351bb2c3f0dfa72f7166106c90cfc5d9",
-      "generated_at": "2026-11-27T20:03:13+00:00"
+      "sha256": "4a1e3c90d80aee876e9e2d1371d75c2e38edd485b3c94c35e6d2bec1bf189932",
+      "generated_at": "2026-11-30T09:22:58+00:00"
     },
     "mxl": {
       "file": "tropaar-zondag-toon-8-groningen.vsa.mvsa.mxl",
-      "sha256": "aee4b75213b98827a7c494f0444703d62e35a51e3ce7de7f7d1913cea976181c",
-      "generated_at": "2026-11-27T20:03:19+00:00"
+      "sha256": "349249be516d88924ed25548713397691a6237a6295df01157b3bfbcd3edb450",
+      "generated_at": "2026-11-30T09:23:01+00:00"
     },
     "mxl-translit": {
       "file": "tropaar-zondag-toon-8-groningen.vsa.mvsa.translit.mxl",
-      "sha256": "8d27b1dc92442f181d057079bf68da238890d385ccb5ea551b75536966931cbc",
-      "generated_at": "2026-11-27T20:03:19+00:00"
+      "sha256": "027334c43341d2e82a5c85508d579d7afde450db9533cfa01e737f797f298732",
+      "generated_at": "2026-11-30T09:23:01+00:00"
     },
     "score-ir": {
       "file": "tropaar-zondag-toon-8-groningen.vsa.mvsa.score-ir.json",
-      "sha256": "d6e35804554d75ad82391bd00402dd58512f8d2b8e8a48476a79c2b082facc01",
-      "generated_at": "2026-11-27T20:03:13+00:00"
+      "sha256": "d9d233d8984c2118a0494fc53af38f3028c1cf7da76bd8964c9c6faa71e61839",
+      "generated_at": "2026-11-30T09:22:58+00:00"
     },
     "svg": {
       "file": "tropaar-zondag-toon-8-groningen.vsa.mvsa.svg",
-      "sha256": "305e8dabaa8295b792d7f396206d7d984f6c26c39b4cd0cdb605655b1fe10d97",
-      "generated_at": "2026-11-27T21:06:08+00:00"
+      "sha256": "a20346c21a53c84ccd8ba74fcd197316a15f9b2263cf2ff747b093f3e4df4561",
+      "generated_at": "2026-11-30T09:23:01+00:00"
     },
     "svg-translit-ksl": {
       "file": "tropaar-zondag-toon-8-groningen.vsa.mvsa.translit-ksl.svg",
-      "sha256": "64286a14672b78fb5ad00fed0bf036dd977c10214f366ba13538ba53a959839a",
-      "generated_at": "2026-11-27T20:03:18+00:00"
+      "sha256": "8cf202f90f5c2bba31dde9c79474cbb3d1cc422c8796110d7e8529290647bd70",
+      "generated_at": "2026-11-30T09:23:01+00:00"
     }
   }
 }

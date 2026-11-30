@@ -1,48 +1,55 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "tropaar-tempelgang-moeder-gods-toon-4-hemelum.vsa.mvsa",
   "bron_sha256": "ab41376b42168d4bc83ba7af099e4d6f4e47c12c0e19062099b06d9d8a1c1f17",
-  "generated_at": "2026-11-28T20:07:53+00:00",
+  "invoer": {
+    "bron": "ab41376b42168d4bc83ba7af099e4d6f4e47c12c0e19062099b06d9d8a1c1f17",
+    "woorden": "17a52ab41acc1377ebda5892d5394e13954b41434526fa57fc094e549d380fe2",
+    "template": "",
+    "recept": 1,
+    "sha256": "c81bae0ba4cd5cda8970ded69cc05d24bbf29940809fa2f5fcd21d34f36efce3"
+  },
+  "generated_at": "2026-11-30T09:21:25+00:00",
   "products": {
     "from-ir": {
       "file": "tropaar-tempelgang-moeder-gods-toon-4-hemelum.vsa.mvsa.from-ir.musicxml",
-      "sha256": "244b0daf3aa52a903f241b94266ac371c043e43c8bb676b900745467226dbdd6",
-      "generated_at": "2026-11-28T20:03:11+00:00"
+      "sha256": "09da047254e923eb7b11ce3f7f516bbc26cc73ffcd7c94800aca9b1a065258dd",
+      "generated_at": "2026-11-30T09:21:22+00:00"
     },
     "lyrics": {
       "file": "tropaar-tempelgang-moeder-gods-toon-4-hemelum.vsa.mvsa.lyrics.txt",
-      "sha256": "f615a99c5fed8972d77c373130acf7393bb34acfb29cb95554e14e0316b647fa",
-      "generated_at": "2026-11-28T20:06:55+00:00"
+      "sha256": "8c56bff7afc00dad1f0173e5e8067cd231c5616c8237dd48a83174dc8f78880a",
+      "generated_at": "2026-11-30T09:21:22+00:00"
     },
     "mp3": {
       "file": "tropaar-tempelgang-moeder-gods-toon-4-hemelum.vsa.mvsa.mp3",
-      "sha256": "cc5f596f1d45a4c24a8539ebac74de36cf1cb6f6bdbc25f146fb0bb76f5bb38e",
-      "generated_at": "2026-11-28T20:06:55+00:00"
+      "sha256": "e41e3a30310ba9fb3e3764882157e27557ffafedc96b4178c65d77661ba94eac",
+      "generated_at": "2026-11-30T09:21:22+00:00"
     },
     "mxl": {
       "file": "tropaar-tempelgang-moeder-gods-toon-4-hemelum.vsa.mvsa.mxl",
-      "sha256": "60141ebae54774465da79b907f876d98ea33ee086b60bd97e6b31dcc4784b0df",
-      "generated_at": "2026-11-28T20:03:16+00:00"
+      "sha256": "2cb1193b6ebc7c7cdede69a9eab02e4d118fb959b3267ddb6526be4472104027",
+      "generated_at": "2026-11-30T09:21:25+00:00"
     },
     "mxl-translit": {
       "file": "tropaar-tempelgang-moeder-gods-toon-4-hemelum.vsa.mvsa.translit.mxl",
-      "sha256": "5c986daa68a2e523e075c6ee3e2cd53482ecca467455d03077ea9e702b78eb89",
-      "generated_at": "2026-11-28T20:03:16+00:00"
+      "sha256": "9777b678bb866a6b8c28b4ce7ee17ebebd8f31f445d8e1be34d560e37178b3dd",
+      "generated_at": "2026-11-30T09:21:25+00:00"
     },
     "score-ir": {
       "file": "tropaar-tempelgang-moeder-gods-toon-4-hemelum.vsa.mvsa.score-ir.json",
-      "sha256": "f8ac9e02e41e77f23ff65a2fdef31130f94d8440f38f9a9985e049dcc28cbf4f",
-      "generated_at": "2026-11-28T20:03:11+00:00"
+      "sha256": "b0d212e754e635bd7d02011bad8beaa88394d5c8c93c5945aa3387425ef042bf",
+      "generated_at": "2026-11-30T09:21:22+00:00"
     },
     "svg": {
       "file": "tropaar-tempelgang-moeder-gods-toon-4-hemelum.vsa.mvsa.svg",
-      "sha256": "3f1e0463413ce0d0da8450c6c0dfb3da27676f4e98d74ab9b26d46e2aaadedca",
-      "generated_at": "2026-11-28T20:07:53+00:00"
+      "sha256": "0aa6ce06cd337d8a7cb6d17ffb9388dd0399ddd3d82bf014e2abc89fe7245262",
+      "generated_at": "2026-11-30T09:21:24+00:00"
     },
     "svg-translit-ksl": {
       "file": "tropaar-tempelgang-moeder-gods-toon-4-hemelum.vsa.mvsa.translit-ksl.svg",
-      "sha256": "e9fc93654563b3a6d63b0312101a8703e14c3544630dbeeea06ba0820badb0c3",
-      "generated_at": "2026-11-28T20:07:00+00:00"
+      "sha256": "fdcbe92750cc32d94d1ccab2eeabe24b4509a62df52edd05e91422a79d5298eb",
+      "generated_at": "2026-11-30T09:21:24+00:00"
     }
   }
 }

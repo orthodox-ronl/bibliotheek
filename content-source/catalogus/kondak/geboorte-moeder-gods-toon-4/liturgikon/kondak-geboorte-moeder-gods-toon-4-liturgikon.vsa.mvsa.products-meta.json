@@ -1,48 +1,55 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "kondak-geboorte-moeder-gods-toon-4-liturgikon.vsa.mvsa",
   "bron_sha256": "46d625df35b9fabeedbe1b441906ce2465b61b2597d1910414353bba023b39f3",
-  "generated_at": "2026-11-27T20:59:05+00:00",
+  "invoer": {
+    "bron": "46d625df35b9fabeedbe1b441906ce2465b61b2597d1910414353bba023b39f3",
+    "woorden": "586dcacf059a6d71b704e15f479cb01f471c1811bd24d94a5edca023035098b5",
+    "template": "",
+    "recept": 1,
+    "sha256": "837fde5421c9e93ecd96410ad005e98e7c9c7cd669f282e144a7729d690e26cc"
+  },
+  "generated_at": "2026-11-30T09:13:06+00:00",
   "products": {
     "from-ir": {
       "file": "kondak-geboorte-moeder-gods-toon-4-liturgikon.vsa.mvsa.from-ir.musicxml",
-      "sha256": "0283c4fe75fdcf33d36e8b0dd886a7143a60f92845cace3dd774e9e2e6901242",
-      "generated_at": "2026-11-27T19:39:48+00:00"
+      "sha256": "0a1272cf9b095bd16a5d21d339e8c7eb95ac0ed05a8471af43727a787757ecd0",
+      "generated_at": "2026-11-30T09:13:03+00:00"
     },
     "lyrics": {
       "file": "kondak-geboorte-moeder-gods-toon-4-liturgikon.vsa.mvsa.lyrics.txt",
-      "sha256": "2d8d9274fdf0cd403c68935cfb3e480ed689d10574df8ace45b05a27b88e1463",
-      "generated_at": "2026-11-27T19:39:48+00:00"
+      "sha256": "19c99616cc9779d0fca4d0c3f5255931d70e9774faa30e6414ea7e0a67f40e9e",
+      "generated_at": "2026-11-30T09:13:03+00:00"
     },
     "mp3": {
       "file": "kondak-geboorte-moeder-gods-toon-4-liturgikon.vsa.mvsa.mp3",
-      "sha256": "5a33e25e63c514e22009f5c8b4bc1ff0e04e363cf2659ecae8aaea7f3bb439b6",
-      "generated_at": "2026-11-27T19:39:48+00:00"
+      "sha256": "8dbd6162d9bf552661c162588a78d911a1639d940ff020f31f61fda3b3f7059f",
+      "generated_at": "2026-11-30T09:13:03+00:00"
     },
     "mxl": {
       "file": "kondak-geboorte-moeder-gods-toon-4-liturgikon.vsa.mvsa.mxl",
-      "sha256": "e16b508abf4ab553e8c65a61a6c98ab92c4c4b9edfd1a3fbca84981a1d26461f",
-      "generated_at": "2026-11-27T19:39:54+00:00"
+      "sha256": "bd968e5e176f0ed8e313c96de704ada78c345c0284a128725012c5cdee691df7",
+      "generated_at": "2026-11-30T09:13:06+00:00"
     },
     "mxl-translit": {
       "file": "kondak-geboorte-moeder-gods-toon-4-liturgikon.vsa.mvsa.translit.mxl",
-      "sha256": "1b080af431adf409445aaf793f0a42a2a24826323ce00bfe71e7ecd7a897be24",
-      "generated_at": "2026-11-27T19:39:54+00:00"
+      "sha256": "afe9bb7d46810caf50346a31eaff189f720e3cbf31305928e0381fd6e97190e2",
+      "generated_at": "2026-11-30T09:13:06+00:00"
     },
     "score-ir": {
       "file": "kondak-geboorte-moeder-gods-toon-4-liturgikon.vsa.mvsa.score-ir.json",
-      "sha256": "670114d360c211e86facd8eca1b8a2a695bdbf05ee2006962cc48335fc667fe0",
-      "generated_at": "2026-11-27T19:39:48+00:00"
+      "sha256": "9516d8b6eba9f029f75de044b2315f83a0e0974b591e176f0d13a7678f3f3252",
+      "generated_at": "2026-11-30T09:13:03+00:00"
     },
     "svg": {
       "file": "kondak-geboorte-moeder-gods-toon-4-liturgikon.vsa.mvsa.svg",
-      "sha256": "91aa4de3072a4906647eb4d9985a83b267c80056dcccbff5d313a986e3192767",
-      "generated_at": "2026-11-27T20:59:05+00:00"
+      "sha256": "724fb245a280eabd3092d44ff4cbce31b62635df4d861e377dd64caee3e141fc",
+      "generated_at": "2026-11-30T09:13:06+00:00"
     },
     "svg-translit-ksl": {
       "file": "kondak-geboorte-moeder-gods-toon-4-liturgikon.vsa.mvsa.translit-ksl.svg",
-      "sha256": "708d2b74237584befd5e7110d5c7491794fa8e3c461bacaf9656304302de476b",
-      "generated_at": "2026-11-27T19:39:53+00:00"
+      "sha256": "dc1df9e875789b9facc9f297037a78b29344c97435f16e71fc70f1ec7e9f298e",
+      "generated_at": "2026-11-30T09:13:06+00:00"
     }
   }
 }

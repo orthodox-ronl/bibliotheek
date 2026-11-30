@@ -1,48 +1,55 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "eerste-antifoon-zondag-hemelum.mvsa",
   "bron_sha256": "458abf348a3ac318843ba981ab1d57f1757a9475557fa3eb20a2db32281d8a05",
-  "generated_at": "2026-11-27T19:48:02+00:00",
+  "invoer": {
+    "bron": "458abf348a3ac318843ba981ab1d57f1757a9475557fa3eb20a2db32281d8a05",
+    "woorden": "db03a2d49b34ec14794a8f5a35b07379ef852f813429cfb20fa9b0c5726c7768",
+    "template": "",
+    "recept": 1,
+    "sha256": "41bee1b7e24917a62f3b7810f16c8242999d82a7c4533da2f093f595defe0cb4"
+  },
+  "generated_at": "2026-11-30T09:09:23+00:00",
   "products": {
     "from-ir": {
       "file": "eerste-antifoon-zondag-hemelum.mvsa.from-ir.musicxml",
-      "sha256": "ef648bfffb3cea04969acf014f7797b2b4be9ea32e0147b056dd26bd1caafa9a",
-      "generated_at": "2026-11-27T19:31:10+00:00"
+      "sha256": "25818f3300b673bfad67ae79fc1c25c72b4ef4793a38ca372a87be33d161e222",
+      "generated_at": "2026-11-30T09:09:20+00:00"
     },
     "lyrics": {
       "file": "eerste-antifoon-zondag-hemelum.mvsa.lyrics.txt",
-      "sha256": "b596ea1abc95947e4e41d9a6a2a6e254744018f9f5da679337d965f8a4959ae3",
-      "generated_at": "2026-11-27T19:31:10+00:00"
+      "sha256": "acbd5f67455539b0d9e88da4fee1c80815f2af44c9c14cc39374222f0f8e5770",
+      "generated_at": "2026-11-30T09:09:20+00:00"
     },
     "mp3": {
       "file": "eerste-antifoon-zondag-hemelum.mvsa.mp3",
-      "sha256": "59307a56d996cbc45d9dea4e1187a53380de222730041246be635da21a995418",
-      "generated_at": "2026-11-27T19:31:10+00:00"
+      "sha256": "ffd47f6e2469a836277dea9f9c11602369213a1a7653aaa22d5e932ef2723f02",
+      "generated_at": "2026-11-30T09:09:20+00:00"
     },
     "mxl": {
       "file": "eerste-antifoon-zondag-hemelum.mvsa.mxl",
-      "sha256": "c7c9c9dc6d0e11a2d528b3550b1588827f3968606e24ce9fc8d4930244ad69a6",
-      "generated_at": "2026-11-27T19:31:16+00:00"
+      "sha256": "03a8344866e2adf5f995aa10037aa17cc37b0cbafc3bacd7b98a6163137c9dca",
+      "generated_at": "2026-11-30T09:09:23+00:00"
     },
     "mxl-translit": {
       "file": "eerste-antifoon-zondag-hemelum.mvsa.translit.mxl",
-      "sha256": "7f7154e293ceea85cad1ae0bc1fa68219848e857c7c1026a61bfbffa1e18c257",
-      "generated_at": "2026-11-27T19:31:16+00:00"
+      "sha256": "d58576de9100ed7fedbf241426731c2880ca3197e61f573f5d7dae2dcd62f451",
+      "generated_at": "2026-11-30T09:09:23+00:00"
     },
     "score-ir": {
       "file": "eerste-antifoon-zondag-hemelum.mvsa.score-ir.json",
-      "sha256": "6fa1d3a2851b7aff4d0e75e29bd9dbdae92237fbe93474bb87a0d483c3fcca6b",
-      "generated_at": "2026-11-27T19:31:10+00:00"
+      "sha256": "e21c1c20326d535d4b911aa9f25aafc7f00137c12d9748d4ee6bd2ec160fc2b3",
+      "generated_at": "2026-11-30T09:09:20+00:00"
     },
     "svg": {
       "file": "eerste-antifoon-zondag-hemelum.mvsa.svg",
-      "sha256": "45fe1947a1febb0d7e038b702aa0af2d86aa3e6e0282b7537faabd90da8b7f03",
-      "generated_at": "2026-11-27T19:48:02+00:00"
+      "sha256": "8c9d3c678be3037483076e22531d688b5b0ca8faf47b61defd532f76b604b0aa",
+      "generated_at": "2026-11-30T09:09:23+00:00"
     },
     "svg-translit-ksl": {
       "file": "eerste-antifoon-zondag-hemelum.mvsa.translit-ksl.svg",
-      "sha256": "1b1eac9db78d74da2c04b88ef32e7903db66dbe6566b9ec9e1a0fcfc2427461b",
-      "generated_at": "2026-11-27T19:31:15+00:00"
+      "sha256": "8687b65d3a2269221cb9ffb86c8af165b952b3b92816ee1f9b266e2c6864fdca",
+      "generated_at": "2026-11-30T09:09:23+00:00"
     }
   }
 }

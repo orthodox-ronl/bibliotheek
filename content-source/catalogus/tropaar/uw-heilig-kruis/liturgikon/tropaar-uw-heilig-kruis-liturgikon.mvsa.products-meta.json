@@ -1,48 +1,55 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "tropaar-uw-heilig-kruis-liturgikon.mvsa",
   "bron_sha256": "acf4e3cb51d48f14414b3353048cbada86dfd9932fd9e8dffc5a427df98e6a32",
-  "generated_at": "2026-11-27T20:04:59+00:00",
+  "invoer": {
+    "bron": "acf4e3cb51d48f14414b3353048cbada86dfd9932fd9e8dffc5a427df98e6a32",
+    "woorden": "ad908e661bf6faabc0f8dbefa33a1c03e269065a4382705ebd9e5a05cc153420",
+    "template": "",
+    "recept": 1,
+    "sha256": "6f9b970c9449ea6add995be55461c9877fe13e0e87e9976134d635a092177255"
+  },
+  "generated_at": "2026-11-30T09:21:52+00:00",
   "products": {
     "from-ir": {
       "file": "tropaar-uw-heilig-kruis-liturgikon.mvsa.from-ir.musicxml",
-      "sha256": "ee05e633b88aa9953390a04e6aa14ad81cd80d22e1e67c2d860059a212dfeb69",
-      "generated_at": "2026-11-27T20:00:38+00:00"
+      "sha256": "13d98bb979a1d80a369fbc7d50f255f0e93b6a2b3e8a9735f084a3b34c1d313e",
+      "generated_at": "2026-11-30T09:21:49+00:00"
     },
     "lyrics": {
       "file": "tropaar-uw-heilig-kruis-liturgikon.mvsa.lyrics.txt",
-      "sha256": "0bef229d06821d7a9393f9accf9b4fc20e1adbdf0a7b7ba16d2a9bed04e6138b",
-      "generated_at": "2026-11-27T20:00:38+00:00"
+      "sha256": "99d9cc0a203a7d2ad381505ede7a82d09609ccc2ee10e4c8c9ace4e81e6e210a",
+      "generated_at": "2026-11-30T09:21:49+00:00"
     },
     "mp3": {
       "file": "tropaar-uw-heilig-kruis-liturgikon.mvsa.mp3",
-      "sha256": "b858e5a17fc11b38f343ecb4ead829dd967c84e8bc0b24cb555d1b00ab3a3496",
-      "generated_at": "2026-11-27T20:00:38+00:00"
+      "sha256": "a3eb75c198d650a562d2af5ee4e1d73ff4e9b1d924a7935384039df6b56e48bc",
+      "generated_at": "2026-11-30T09:21:49+00:00"
     },
     "mxl": {
       "file": "tropaar-uw-heilig-kruis-liturgikon.mvsa.mxl",
-      "sha256": "12e52561701a1631384deac65efd0af58884d6c901958d43156b9e295f692519",
-      "generated_at": "2026-11-27T20:00:43+00:00"
+      "sha256": "fc31d7b37baa4974a9d94cf1a1f03c506925a96479b10d182977c205c417085d",
+      "generated_at": "2026-11-30T09:21:52+00:00"
     },
     "mxl-translit": {
       "file": "tropaar-uw-heilig-kruis-liturgikon.mvsa.translit.mxl",
-      "sha256": "a81369bb95436028fcc6fa374a9c0c4f3fc5d4dbaa9b017c4fe6bdf10b30e5d2",
-      "generated_at": "2026-11-27T20:00:43+00:00"
+      "sha256": "5bccb400fa8e6da4370fa3b4196b0d5df8799bde80e34c0f04e3391c532c44c9",
+      "generated_at": "2026-11-30T09:21:52+00:00"
     },
     "score-ir": {
       "file": "tropaar-uw-heilig-kruis-liturgikon.mvsa.score-ir.json",
-      "sha256": "e807a316aed4771860e968c2380312c33473129153c823154432ef5561d931d1",
-      "generated_at": "2026-11-27T20:00:38+00:00"
+      "sha256": "482a87f08df485e7fe11da78cff5e9a5903202a3bc6dc40a7f32845a1594a891",
+      "generated_at": "2026-11-30T09:21:49+00:00"
     },
     "svg": {
       "file": "tropaar-uw-heilig-kruis-liturgikon.mvsa.svg",
-      "sha256": "da92e18d27a548c40cbb9a7f28fbb454dbb720a9ab50f78710f7e50583f724e3",
-      "generated_at": "2026-11-27T20:04:59+00:00"
+      "sha256": "9d682d0e1971ceb328ff6a56c72711fea492753bec7a910aeff7ffedc36ffd6e",
+      "generated_at": "2026-11-30T09:21:52+00:00"
     },
     "svg-translit-ksl": {
       "file": "tropaar-uw-heilig-kruis-liturgikon.mvsa.translit-ksl.svg",
-      "sha256": "16caac33fae9b9b42711891a5dd72b282070645b2abf753c4252e398a8e50d3b",
-      "generated_at": "2026-11-27T20:00:43+00:00"
+      "sha256": "bb0921462b62b3f5eb8a8c46275a9817971d2b0a32fd6ccc9f4cd068d21a9f26",
+      "generated_at": "2026-11-30T09:21:52+00:00"
     }
   }
 }

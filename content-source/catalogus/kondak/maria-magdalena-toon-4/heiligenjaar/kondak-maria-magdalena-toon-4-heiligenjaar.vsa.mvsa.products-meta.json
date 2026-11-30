@@ -1,48 +1,55 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "kondak-maria-magdalena-toon-4-heiligenjaar.vsa.mvsa",
   "bron_sha256": "92d2dfafedd993fcc9d93042832016cf76b6f6344f3be3b094a7c04a599e2983",
-  "generated_at": "2026-11-27T21:00:00+00:00",
+  "invoer": {
+    "bron": "92d2dfafedd993fcc9d93042832016cf76b6f6344f3be3b094a7c04a599e2983",
+    "woorden": "259f1c51a3248b9850337fa8157b908fea3b69cb83115e6859e37f2aacd342a4",
+    "template": "",
+    "recept": 1,
+    "sha256": "a61246f91cf669d46950045fde6a2d207f52e9e183a465cb396abe17087e5f9c"
+  },
+  "generated_at": "2026-11-30T09:14:07+00:00",
   "products": {
     "from-ir": {
       "file": "kondak-maria-magdalena-toon-4-heiligenjaar.vsa.mvsa.from-ir.musicxml",
-      "sha256": "d666d0073f3f95a1aca6e46fe4014d5dbe5461ac23ecb59f84d2a0449a7b411c",
-      "generated_at": "2026-11-27T19:41:48+00:00"
+      "sha256": "d71287bd24e04050f44a4fd8c447060902e6a87de53e3018f2c343c2de038d41",
+      "generated_at": "2026-11-30T09:14:04+00:00"
     },
     "lyrics": {
       "file": "kondak-maria-magdalena-toon-4-heiligenjaar.vsa.mvsa.lyrics.txt",
-      "sha256": "587fb685d985738b12d424fb764d79a1279c3fdd1665707d6b0517fbdeb0f20e",
-      "generated_at": "2026-11-27T19:41:48+00:00"
+      "sha256": "e9753455abfde5baee48546b8dec7e723628029a8bdd448d201377284140460a",
+      "generated_at": "2026-11-30T09:14:04+00:00"
     },
     "mp3": {
       "file": "kondak-maria-magdalena-toon-4-heiligenjaar.vsa.mvsa.mp3",
-      "sha256": "66ecfbf0b029f0e2dc659eaffea59f8a064f6134a04914ec777bca53b46fea97",
-      "generated_at": "2026-11-27T19:41:48+00:00"
+      "sha256": "6d2726a225ca37a67294a6f1bd7e8dd2112a5883cc0e88de3b0171427beab187",
+      "generated_at": "2026-11-30T09:14:04+00:00"
     },
     "mxl": {
       "file": "kondak-maria-magdalena-toon-4-heiligenjaar.vsa.mvsa.mxl",
-      "sha256": "9981425dd955c3d3fd1e75c54f857ebc53ababc041f442db6aa3bd4027643f3b",
-      "generated_at": "2026-11-27T19:41:56+00:00"
+      "sha256": "0d744a1cc8b35bc775ae9fd4334b9950a9a14ecf82771d19a8265bbd7921445a",
+      "generated_at": "2026-11-30T09:14:07+00:00"
     },
     "mxl-translit": {
       "file": "kondak-maria-magdalena-toon-4-heiligenjaar.vsa.mvsa.translit.mxl",
-      "sha256": "415439cc528daca5dd4dd13c362ad4503f5629a5250e225190198a51f45f0cde",
-      "generated_at": "2026-11-27T19:41:56+00:00"
+      "sha256": "7335658ec36f20a6c1d350e2a1a55e94f5f3319551d7610a90c0017470d7470f",
+      "generated_at": "2026-11-30T09:14:07+00:00"
     },
     "score-ir": {
       "file": "kondak-maria-magdalena-toon-4-heiligenjaar.vsa.mvsa.score-ir.json",
-      "sha256": "bfcc99390cc09ade2143bb8415ae01a076eb23be4398cac65dc626b6aeeca46d",
-      "generated_at": "2026-11-27T19:41:48+00:00"
+      "sha256": "49b7da65bbb080ea17cc893e5febdeb99946822848311f90197ab0457cdafd78",
+      "generated_at": "2026-11-30T09:14:04+00:00"
     },
     "svg": {
       "file": "kondak-maria-magdalena-toon-4-heiligenjaar.vsa.mvsa.svg",
-      "sha256": "5d9110108da7a2912a0e896d742e7f4aada32afd1e06635ea8096f531e73ee4c",
-      "generated_at": "2026-11-27T21:00:00+00:00"
+      "sha256": "e0fef28a43a0a8ce71a62cb8bb274da8c8ffec628454cc8fcfec24aa71e32d89",
+      "generated_at": "2026-11-30T09:14:07+00:00"
     },
     "svg-translit-ksl": {
       "file": "kondak-maria-magdalena-toon-4-heiligenjaar.vsa.mvsa.translit-ksl.svg",
-      "sha256": "954d9c010509713f5dc01e5f5395831de53f53547b53002bcb617f9129450bfa",
-      "generated_at": "2026-11-27T19:41:55+00:00"
+      "sha256": "4b7b5b1a4ffb6ea522f6236a741fa1a2bd640c725185013163c4eaf55d7e38bd",
+      "generated_at": "2026-11-30T09:14:07+00:00"
     }
   }
 }

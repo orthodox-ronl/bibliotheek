@@ -1,48 +1,55 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "kondak-johannes-shanghai-toon-2-hemelum.vsa.mvsa",
   "bron_sha256": "8b5959261159db0d3701e7133b44ece5fc65c1fb250fbfd879a9e637bf5090a3",
-  "generated_at": "2026-11-27T20:59:32+00:00",
+  "invoer": {
+    "bron": "8b5959261159db0d3701e7133b44ece5fc65c1fb250fbfd879a9e637bf5090a3",
+    "woorden": "9ca14538bbef61bc8dd578cad7e76ea38506f71d203c50737121d8446cd2df93",
+    "template": "",
+    "recept": 1,
+    "sha256": "26da285b193dd8c889bd8b1b966c47bac402c6b43b7a7128a17b01896f19724c"
+  },
+  "generated_at": "2026-11-30T09:13:37+00:00",
   "products": {
     "from-ir": {
       "file": "kondak-johannes-shanghai-toon-2-hemelum.vsa.mvsa.from-ir.musicxml",
-      "sha256": "c8354c053e577c9316ed323c5f38e441c1abf4fda0c930a2641843651cb6de8c",
-      "generated_at": "2026-11-27T19:40:46+00:00"
+      "sha256": "94564c40a232821e6ec5159dd6ef7cf0db35e9dc215b51092541b0b9fc7007a8",
+      "generated_at": "2026-11-30T09:13:34+00:00"
     },
     "lyrics": {
       "file": "kondak-johannes-shanghai-toon-2-hemelum.vsa.mvsa.lyrics.txt",
-      "sha256": "c8ba131f5caa16f9701cb58c3cfe35904612b473386b502b604e697675c7f421",
-      "generated_at": "2026-11-27T19:40:46+00:00"
+      "sha256": "39ab76f9e3c235c71b55441e2d0c69f10d57a23954366bb0cab5d0b431545c64",
+      "generated_at": "2026-11-30T09:13:34+00:00"
     },
     "mp3": {
       "file": "kondak-johannes-shanghai-toon-2-hemelum.vsa.mvsa.mp3",
-      "sha256": "9a1d6c42aa0d57c4074cb68ad5a0cbdb604563a77e5448fd39612360496a350a",
-      "generated_at": "2026-11-27T19:40:46+00:00"
+      "sha256": "a040701aff427f918c4503441453e953c67bf27f49d826c0a799e5e5b32c0d17",
+      "generated_at": "2026-11-30T09:13:34+00:00"
     },
     "mxl": {
       "file": "kondak-johannes-shanghai-toon-2-hemelum.vsa.mvsa.mxl",
-      "sha256": "cb16d4be2503e24ad56cd61ad831beee25e987485191bfe1ac8841469ddc31a1",
-      "generated_at": "2026-11-27T19:40:52+00:00"
+      "sha256": "8d8fa208478d7b295882027e90dca59e664a6d9045bd68f770aa260f815ad9a6",
+      "generated_at": "2026-11-30T09:13:37+00:00"
     },
     "mxl-translit": {
       "file": "kondak-johannes-shanghai-toon-2-hemelum.vsa.mvsa.translit.mxl",
-      "sha256": "b30fb6ecf9a46c425f838d9a827c7925084b0a3382fcc1d5381e4a4d7b0f11ee",
-      "generated_at": "2026-11-27T19:40:52+00:00"
+      "sha256": "4cf575d960b596d74c883dd1d5b43ed09ab4e257b635c7027b77d8a8d06094bb",
+      "generated_at": "2026-11-30T09:13:37+00:00"
     },
     "score-ir": {
       "file": "kondak-johannes-shanghai-toon-2-hemelum.vsa.mvsa.score-ir.json",
-      "sha256": "97ac547b6f74573afdf1d2efff7bfbfaddf7d3825ca76a1440b02916dc577e06",
-      "generated_at": "2026-11-27T19:40:46+00:00"
+      "sha256": "31b70eb460415e835eaf62e7f063aeb44362c495f7aaa45ba83fe15638b16cc1",
+      "generated_at": "2026-11-30T09:13:34+00:00"
     },
     "svg": {
       "file": "kondak-johannes-shanghai-toon-2-hemelum.vsa.mvsa.svg",
-      "sha256": "a2f9c16d22ce241ec1637505bb65d8151abc091a01b785f81da350cc6fde57ab",
-      "generated_at": "2026-11-27T20:59:32+00:00"
+      "sha256": "1a8f5ab558cee852e2b7a011abe054cd06042e65454d15ae599b6088198770b8",
+      "generated_at": "2026-11-30T09:13:36+00:00"
     },
     "svg-translit-ksl": {
       "file": "kondak-johannes-shanghai-toon-2-hemelum.vsa.mvsa.translit-ksl.svg",
-      "sha256": "8db70c9c854feb7615be86aa05385945b4d2d1562cec6850a060e510a8946060",
-      "generated_at": "2026-11-27T19:40:51+00:00"
+      "sha256": "0697e44aa1b70cd0bbd9e2fb6cd5741f99754103d529736d7710af0f4dcbb7fa",
+      "generated_at": "2026-11-30T09:13:36+00:00"
     }
   }
 }

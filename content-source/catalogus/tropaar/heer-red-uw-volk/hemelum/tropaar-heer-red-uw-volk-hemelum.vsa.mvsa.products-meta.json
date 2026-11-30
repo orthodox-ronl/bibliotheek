@@ -1,48 +1,55 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "tropaar-heer-red-uw-volk-hemelum.vsa.mvsa",
   "bron_sha256": "644c282d1f57644e0a8510a1b210621a43c1fd4deab7bedd15486c810627f11f",
-  "generated_at": "2026-11-27T21:03:21+00:00",
+  "invoer": {
+    "bron": "644c282d1f57644e0a8510a1b210621a43c1fd4deab7bedd15486c810627f11f",
+    "woorden": "f6fd62c2c089aa1d6f650548f934206cb04eb516029daf2cfbcfb97b2f9ccd1e",
+    "template": "",
+    "recept": 1,
+    "sha256": "0803f5fc38df01995f1871327e867df5e01c65da17c04f56e36e6368f1444a4f"
+  },
+  "generated_at": "2026-11-30T09:19:14+00:00",
   "products": {
     "from-ir": {
       "file": "tropaar-heer-red-uw-volk-hemelum.vsa.mvsa.from-ir.musicxml",
-      "sha256": "2330684fe498721ed6668ad5e5c84c992d5143900931318e8b9816e7eba19192",
-      "generated_at": "2026-11-27T19:55:48+00:00"
+      "sha256": "05a6940632f514f1ce6656f76e8b82a77ded15e1e71652abe2e0ca2cc4d7e3ea",
+      "generated_at": "2026-11-30T09:19:11+00:00"
     },
     "lyrics": {
       "file": "tropaar-heer-red-uw-volk-hemelum.vsa.mvsa.lyrics.txt",
-      "sha256": "6bc59411c2a8170111c691e5ffee9092b2aa37a1ea3594fb3550ada67134ff15",
-      "generated_at": "2026-11-27T19:55:48+00:00"
+      "sha256": "0178c3893b918bb66b2373589e52764d758073c4890ef2e77e7d86144d8b85fc",
+      "generated_at": "2026-11-30T09:19:11+00:00"
     },
     "mp3": {
       "file": "tropaar-heer-red-uw-volk-hemelum.vsa.mvsa.mp3",
-      "sha256": "9d2300c09c7e4d7c2aa6ef3d7987da5e5e66cb9834f9e7f8a4d8f66b3295ec3f",
-      "generated_at": "2026-11-27T19:55:48+00:00"
+      "sha256": "5ea5125ac5b8507aff671bb3769aaf4468f26b6750eadf5dabb4809e0d3f182d",
+      "generated_at": "2026-11-30T09:19:11+00:00"
     },
     "mxl": {
       "file": "tropaar-heer-red-uw-volk-hemelum.vsa.mvsa.mxl",
-      "sha256": "fb114d35a709922de174962c5210c02e4ce59c6a6e687b442955f4676ad0a803",
-      "generated_at": "2026-11-27T19:55:53+00:00"
+      "sha256": "406d9bc59d5960e9a76e78b4a68309c90a196d70c7012205b1251162dbd16c5f",
+      "generated_at": "2026-11-30T09:19:14+00:00"
     },
     "mxl-translit": {
       "file": "tropaar-heer-red-uw-volk-hemelum.vsa.mvsa.translit.mxl",
-      "sha256": "c3b7418f1101720469ae64a2fe8fd9336433eb5b9c829d26494511eeed78e8fa",
-      "generated_at": "2026-11-27T19:55:53+00:00"
+      "sha256": "28b9e8748fbbb2c6c1e81f344a6d93ebbdc27916faf57829c3c627b6f661e196",
+      "generated_at": "2026-11-30T09:19:14+00:00"
     },
     "score-ir": {
       "file": "tropaar-heer-red-uw-volk-hemelum.vsa.mvsa.score-ir.json",
-      "sha256": "e8fcb538ea42b36ccc4a5a935c9b9a8ab1d78483d283fcc7e22f5d81375ae25e",
-      "generated_at": "2026-11-27T19:55:48+00:00"
+      "sha256": "876808cf1e0a23e0a451be2f9a88b79612ae719687f4cc82815b55578a7722e7",
+      "generated_at": "2026-11-30T09:19:11+00:00"
     },
     "svg": {
       "file": "tropaar-heer-red-uw-volk-hemelum.vsa.mvsa.svg",
-      "sha256": "c348dc5173373de9a598566387a83c2094c3cba654aeb0bf29ee87f486bbc670",
-      "generated_at": "2026-11-27T21:03:21+00:00"
+      "sha256": "016e802d6047ccc83b1ed7b8791255d1f3274a048e2854086766eef04d87c5fe",
+      "generated_at": "2026-11-30T09:19:14+00:00"
     },
     "svg-translit-ksl": {
       "file": "tropaar-heer-red-uw-volk-hemelum.vsa.mvsa.translit-ksl.svg",
-      "sha256": "d312d9e7281ae1cb0e8748556d391d23954d2bdc51a86535e9c0cb7ed0a81054",
-      "generated_at": "2026-11-27T19:55:52+00:00"
+      "sha256": "82cb6e14e57ef75ccf41f45e00e131ac7f0469d8a80d125d4a151fd613795777",
+      "generated_at": "2026-11-30T09:19:14+00:00"
     }
   }
 }

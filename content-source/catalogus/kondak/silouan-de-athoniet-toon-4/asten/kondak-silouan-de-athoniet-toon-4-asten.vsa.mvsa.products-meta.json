@@ -1,48 +1,55 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "kondak-silouan-de-athoniet-toon-4-asten.vsa.mvsa",
   "bron_sha256": "c62b40e2ec2b8d125b73f603691a36acf109a8a909335fff677255cbb2928c5f",
-  "generated_at": "2026-11-27T21:00:48+00:00",
+  "invoer": {
+    "bron": "c62b40e2ec2b8d125b73f603691a36acf109a8a909335fff677255cbb2928c5f",
+    "woorden": "c54c090de99ffa786553aca0f368aa8d4858a4ab9f58bf5b5d11a58aeaaabbbd",
+    "template": "",
+    "recept": 1,
+    "sha256": "ed793d3831c43911fff393975cc2c46f39c9a4837db9515a6628790063542616"
+  },
+  "generated_at": "2026-11-30T09:15:01+00:00",
   "products": {
     "from-ir": {
       "file": "kondak-silouan-de-athoniet-toon-4-asten.vsa.mvsa.from-ir.musicxml",
-      "sha256": "334e4e0fa59887c2057e12e80e2115e9faed6da7b9386b14f32fa9a763a00406",
-      "generated_at": "2026-11-27T19:43:45+00:00"
+      "sha256": "46730b8ad4050369bc352e8b013f6a11e80084935cc240cb7f07bc967a5b3090",
+      "generated_at": "2026-11-30T09:14:58+00:00"
     },
     "lyrics": {
       "file": "kondak-silouan-de-athoniet-toon-4-asten.vsa.mvsa.lyrics.txt",
-      "sha256": "1a2b68a620018a5035a050fdd03f05e47f5b0e5f049eef922e6a2575372e3f60",
-      "generated_at": "2026-11-27T19:43:46+00:00"
+      "sha256": "d7c162e14f25dacb3f4352543300b945d9cd47e354faf90f3b0e6ecda9479202",
+      "generated_at": "2026-11-30T09:14:58+00:00"
     },
     "mp3": {
       "file": "kondak-silouan-de-athoniet-toon-4-asten.vsa.mvsa.mp3",
-      "sha256": "a89f5e47ff61e80d85ef7a43152162bef8a0f41560951e4f50bcad9df3c31f3d",
-      "generated_at": "2026-11-27T19:43:46+00:00"
+      "sha256": "ed7197c745d0dc1fe154634550865e37441568e8ce019b01a6cefec45249d4b2",
+      "generated_at": "2026-11-30T09:14:58+00:00"
     },
     "mxl": {
       "file": "kondak-silouan-de-athoniet-toon-4-asten.vsa.mvsa.mxl",
-      "sha256": "be1706a4e20b0bf94eb751229460ee8092b3cdcf746272c3321e5354a49ad0d5",
-      "generated_at": "2026-11-27T19:43:52+00:00"
+      "sha256": "83a34909ae0e111946e62d642b25c6babc79994e8890a5cedb7969f45be72606",
+      "generated_at": "2026-11-30T09:15:01+00:00"
     },
     "mxl-translit": {
       "file": "kondak-silouan-de-athoniet-toon-4-asten.vsa.mvsa.translit.mxl",
-      "sha256": "7bd4c82122b8540509fe7c6f479654c71cd1756157288d6e1ee5bdeb8844a51a",
-      "generated_at": "2026-11-27T19:43:52+00:00"
+      "sha256": "cd5ee46c5035487c883c75b60c7495013bffeb359e53ff0a83a0b7f1884a4f51",
+      "generated_at": "2026-11-30T09:15:01+00:00"
     },
     "score-ir": {
       "file": "kondak-silouan-de-athoniet-toon-4-asten.vsa.mvsa.score-ir.json",
-      "sha256": "25efbe32c41f88637ce6d53384679276f25bd1ba99098e3d25b8653b4df5bb75",
-      "generated_at": "2026-11-27T19:43:45+00:00"
+      "sha256": "4a8a3faf66fe7470cff4cb397da95e3ac870ed4d2bdb3e50894ade53694df4b0",
+      "generated_at": "2026-11-30T09:14:58+00:00"
     },
     "svg": {
       "file": "kondak-silouan-de-athoniet-toon-4-asten.vsa.mvsa.svg",
-      "sha256": "2538d958ed2e6c617782110aff80d856575117b340d2ce93db7db3a881251004",
-      "generated_at": "2026-11-27T21:00:48+00:00"
+      "sha256": "5018203aa97f1b0ef26c340417d8c52946910e20eae7916c6deca7e075abdbb1",
+      "generated_at": "2026-11-30T09:15:01+00:00"
     },
     "svg-translit-ksl": {
       "file": "kondak-silouan-de-athoniet-toon-4-asten.vsa.mvsa.translit-ksl.svg",
-      "sha256": "31fd8b737b3b50fc345abb2c2af7f4ba94e8de7f023c9ade46b033d600d2da42",
-      "generated_at": "2026-11-27T19:43:51+00:00"
+      "sha256": "8c3e1b89089596ccab5939fcac817eeb699bbc411d6ca1b4f41ba26d1f7115ac",
+      "generated_at": "2026-11-30T09:15:01+00:00"
     }
   }
 }
