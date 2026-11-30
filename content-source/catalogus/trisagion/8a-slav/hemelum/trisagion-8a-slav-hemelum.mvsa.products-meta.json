@@ -1,58 +1,65 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "trisagion-8a-slav-hemelum.mvsa",
-  "bron_sha256": "a8ae265fcacbdf97b174eb7f01e902fd180396b3a32d3bc8a51b02174e2c9eab",
-  "generated_at": "2026-11-27T20:04:30+00:00",
+  "bron_sha256": "40b130273f98b2e856c052e91f9babf0742fcb7dabd7b2bed5658a905748eed6",
+  "invoer": {
+    "bron": "40b130273f98b2e856c052e91f9babf0742fcb7dabd7b2bed5658a905748eed6",
+    "woorden": "4fb5f596fd90b760578db48ece0fbb03d6ef3f03723f19d6a4eb102780ca3c98",
+    "template": "",
+    "recept": 1,
+    "sha256": "90cfa16b7ccdb8ed24d1ea70909e86edccebca508755487da65a2a539455d94e"
+  },
+  "generated_at": "2026-11-29T22:06:23+00:00",
   "products": {
     "from-ir": {
       "file": "trisagion-8a-slav-hemelum.mvsa.from-ir.musicxml",
       "sha256": "1838df5a398d0d3c0127478481315a808aeeb52e35a87e07a81743b62a82d08c",
-      "generated_at": "2026-11-27T19:53:20+00:00"
+      "generated_at": "2026-11-29T22:06:08+00:00"
     },
     "lyrics": {
       "file": "trisagion-8a-slav-hemelum.mvsa.lyrics.txt",
-      "sha256": "1af61eb190657cd08c874816f0a28eb2f87e630307b5c395f55e3e08b4f6a168",
-      "generated_at": "2026-11-27T19:53:20+00:00"
+      "sha256": "834a8b77920c272cd91b2cee92301427cae33c0cb8fafab64d90a938765fc90a",
+      "generated_at": "2026-11-29T22:06:08+00:00"
     },
     "mp3": {
       "file": "trisagion-8a-slav-hemelum.mvsa.mp3",
-      "sha256": "5f44c172ce25a58ade9602a81995d587a2899ebb06b7edd1849878aea193c085",
-      "generated_at": "2026-11-27T19:53:20+00:00"
+      "sha256": "0e0c9274e7d333729b836f18bfdbece3c1c30dde133d3e2026697947c7f3ff1c",
+      "generated_at": "2026-11-29T22:06:08+00:00"
     },
     "mxl": {
       "file": "trisagion-8a-slav-hemelum.mvsa.mxl",
-      "sha256": "055a3fc0794f3f73230c0af4c0939ad043d09813a761ed762eb7c24e52da8c67",
-      "generated_at": "2026-11-27T19:53:42+00:00"
+      "sha256": "b5717ffd5c9b3186a1ea433d7f503636631300c4fc71519e24780ae5073297de",
+      "generated_at": "2026-11-29T22:06:23+00:00"
     },
     "mxl-translit": {
       "file": "trisagion-8a-slav-hemelum.mvsa.translit.mxl",
-      "sha256": "3f6c94061fa9117852fcf793a2c32da0e4b8db566eb43345eebeddc055ee5647",
-      "generated_at": "2026-11-27T19:53:42+00:00"
+      "sha256": "7d79590e296aa7696b2151a9635292761078ff1eeb8915bdf5b3cd8389acf55e",
+      "generated_at": "2026-11-29T22:06:23+00:00"
     },
     "score-ir": {
       "file": "trisagion-8a-slav-hemelum.mvsa.score-ir.json",
       "sha256": "c7d2debf8521f16c20adb1393db96a77e9e2dbc8d75756eaff2713e40658ae8c",
-      "generated_at": "2026-11-27T19:53:20+00:00"
+      "generated_at": "2026-11-29T22:06:08+00:00"
     },
     "svg": {
       "file": "trisagion-8a-slav-hemelum.mvsa.svg",
-      "sha256": "7b2374535ccffae99e00e3d5cc0435fa419767ae55effc4352b485ec79524ae8",
-      "generated_at": "2026-11-27T20:04:30+00:00"
+      "sha256": "91a9f2e890ca59554ae314d41938dea5ae456f1ffc3c07bfb0c8a3666d9da06d",
+      "generated_at": "2026-11-29T22:06:22+00:00"
     },
     "svg-translit-beide": {
       "file": "trisagion-8a-slav-hemelum.mvsa.translit.svg",
-      "sha256": "5a5735af8d2315109b7c0fb836b9fe92bf8dbe425643e187a21f13a411b67aa9",
-      "generated_at": "2026-11-27T19:53:41+00:00"
+      "sha256": "cd06e55b8a150d091c6bc12f64ff13a8d53350243910b119a284ceaefcfc4425",
+      "generated_at": "2026-11-29T22:06:22+00:00"
     },
     "svg-translit-ksl": {
       "file": "trisagion-8a-slav-hemelum.mvsa.translit-ksl.svg",
-      "sha256": "aa9b386ed6232449c6a8dd014d1bac5535fc397dd630e2e364e1a2d106edca75",
-      "generated_at": "2026-11-27T19:53:41+00:00"
+      "sha256": "a1f4e7491ad31bf21454a4b95824ae1ac84b025586476ff324c848d049c1e1b5",
+      "generated_at": "2026-11-29T22:06:22+00:00"
     },
     "svg-translit-nls": {
       "file": "trisagion-8a-slav-hemelum.mvsa.translit-nls.svg",
-      "sha256": "c8fd32ce3d884946a0dc3abfe6b41f2e5ca0d1b037ad9541332f7cbfb32be401",
-      "generated_at": "2026-11-27T19:53:41+00:00"
+      "sha256": "601a44832671731782c05c28c586610176c3f4d583915eb76411a2ca4ec52a0b",
+      "generated_at": "2026-11-29T22:06:22+00:00"
     }
   }
 }

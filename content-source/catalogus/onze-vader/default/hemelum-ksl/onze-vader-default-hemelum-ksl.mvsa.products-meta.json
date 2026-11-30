@@ -1,48 +1,55 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "onze-vader-default-hemelum-ksl.mvsa",
-  "bron_sha256": "06ddfe74993262cc433bce838841c626e2453cd81c94fb52d8303574a7bc2057",
-  "generated_at": "2026-11-28T20:10:09+00:00",
+  "bron_sha256": "d93a39329067b35d9f62dbc0932486ee13b466c25a34b5ac4d3d5b654586e622",
+  "invoer": {
+    "bron": "d93a39329067b35d9f62dbc0932486ee13b466c25a34b5ac4d3d5b654586e622",
+    "woorden": "761a40f6897b6d2a9403746a5007ad9a62b959508117828f8d49535a834b3290",
+    "template": "",
+    "recept": 1,
+    "sha256": "18337355ae7480745973f063418eac19ef03cdaf46f63631e6112c8e92936568"
+  },
+  "generated_at": "2026-11-29T22:05:26+00:00",
   "products": {
     "from-ir": {
       "file": "onze-vader-default-hemelum-ksl.mvsa.from-ir.musicxml",
       "sha256": "b2ba4ef415ec36acafee810b328b982bb5345ea6be9fba987a491e1befd82016",
-      "generated_at": "2026-11-28T20:09:29+00:00"
+      "generated_at": "2026-11-29T22:05:25+00:00"
     },
     "lyrics": {
       "file": "onze-vader-default-hemelum-ksl.mvsa.lyrics.txt",
-      "sha256": "46b9d091b9a061fa9352b61b626232c53bffc8c66d81d42076a6cdcc2f17fdf8",
-      "generated_at": "2026-11-28T20:09:29+00:00"
+      "sha256": "cf45f5bbd44a89e98e225c40937311bc99457b73ded6a4977c7a02e7fa2bb9a0",
+      "generated_at": "2026-11-29T22:05:25+00:00"
     },
     "mp3": {
       "file": "onze-vader-default-hemelum-ksl.mvsa.mp3",
-      "sha256": "1a9219b4369322ee0d9cfd7208770e5253b7f13806cbe2b7d725cee317d16826",
-      "generated_at": "2026-11-28T20:09:29+00:00"
+      "sha256": "5bb7e4f8cb46323fab38ac4df9f08a0b1ad53ff6c6d94cdccab3ec324299f4f6",
+      "generated_at": "2026-11-29T22:05:25+00:00"
     },
     "mxl": {
       "file": "onze-vader-default-hemelum-ksl.mvsa.mxl",
-      "sha256": "4239f48f4f10a3f8b913d8e7c73bcf1a523c26a3d204662a2daac7211f0ba9b0",
-      "generated_at": "2026-11-28T20:09:44+00:00"
+      "sha256": "3afeac4bd5eea8382558520e7a34e057af459356877fce35b9f62f91c4d20687",
+      "generated_at": "2026-11-29T22:05:26+00:00"
     },
     "mxl-translit": {
       "file": "onze-vader-default-hemelum-ksl.mvsa.translit.mxl",
-      "sha256": "9bd773017f1e2d8b6190112a1e04eaf80ceff246a0f17f9cd31cdb6d553fc3ba",
-      "generated_at": "2026-11-28T20:09:44+00:00"
+      "sha256": "33820c6a900a613175301bbdbbd559895faae16b5ba6e8c018c0b6c9fc014ece",
+      "generated_at": "2026-11-29T22:05:26+00:00"
     },
     "score-ir": {
       "file": "onze-vader-default-hemelum-ksl.mvsa.score-ir.json",
       "sha256": "6920e3706c5821ac9919165847a8c8d17cb1555ce8f13a6e4c8d82652c2d7f74",
-      "generated_at": "2026-11-28T20:09:29+00:00"
+      "generated_at": "2026-11-29T22:05:25+00:00"
     },
     "svg": {
       "file": "onze-vader-default-hemelum-ksl.mvsa.svg",
-      "sha256": "30048b4c6e7ffc8a211da410d05ca53754ab26df5994404aba91e021096803eb",
-      "generated_at": "2026-11-28T20:10:09+00:00"
+      "sha256": "f7d6e3c71aa27434cfd29a97f1e698173cfbf7c6990fc718247caffe6dc89ee9",
+      "generated_at": "2026-11-29T22:05:25+00:00"
     },
     "svg-translit-nls": {
       "file": "onze-vader-default-hemelum-ksl.mvsa.translit-nls.svg",
-      "sha256": "60159479f9130f0e93aa636ebc1ffdfe0652d02fd775078a0fbaba4c1bb6818e",
-      "generated_at": "2026-11-28T20:09:43+00:00"
+      "sha256": "1913ebeb0dc3ca1c5c45157b05378b019228424a10b1fb416524c1cc70e6cdf4",
+      "generated_at": "2026-11-29T22:05:25+00:00"
     }
   }
 }

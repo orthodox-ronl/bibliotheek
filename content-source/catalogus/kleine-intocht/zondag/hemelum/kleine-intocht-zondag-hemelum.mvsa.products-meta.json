@@ -1,48 +1,55 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "kleine-intocht-zondag-hemelum.mvsa",
-  "bron_sha256": "aa050e0113f7522267e54ad79f7f32db4f4249fa3c294204e7b94ef55be77bed",
-  "generated_at": "2026-11-27T19:52:37+00:00",
+  "bron_sha256": "6432773fbd5c35533751d3ac5d8bcaae96381673a228a38bf8d754bb1c47d9a6",
+  "invoer": {
+    "bron": "6432773fbd5c35533751d3ac5d8bcaae96381673a228a38bf8d754bb1c47d9a6",
+    "woorden": "10fd9d091249f64b5bcaa4761c77320cab77a8f25a2397d312e7bb677f56cd14",
+    "template": "",
+    "recept": 1,
+    "sha256": "eb1e5a24567286ae26d1217b4332f8553e381e795ae26af95c17a01b3027f3bf"
+  },
+  "generated_at": "2026-11-29T22:05:12+00:00",
   "products": {
     "from-ir": {
       "file": "kleine-intocht-zondag-hemelum.mvsa.from-ir.musicxml",
       "sha256": "3ce7d2980017ec10ec8920db4358928e1691aa34885c2c9175c6f86420ad2ad7",
-      "generated_at": "2026-11-27T19:38:36+00:00"
+      "generated_at": "2026-11-29T22:05:07+00:00"
     },
     "lyrics": {
       "file": "kleine-intocht-zondag-hemelum.mvsa.lyrics.txt",
-      "sha256": "0809e7888aafb2f8041e656f14fd3a97466c189cce26d014aea895cfa6234bb4",
-      "generated_at": "2026-11-27T19:38:36+00:00"
+      "sha256": "85ed9d910d7b59ad2f91c76fab65791d906182fc32775402243e7472a292c849",
+      "generated_at": "2026-11-29T22:05:07+00:00"
     },
     "mp3": {
       "file": "kleine-intocht-zondag-hemelum.mvsa.mp3",
-      "sha256": "d0c29fbecbfecd9e647c39f1659f0bce58c96218c2bbb09e85235c26ee6e5959",
-      "generated_at": "2026-11-27T19:38:36+00:00"
+      "sha256": "8b004a43b444e5fe314f9fd75fa18dfbb737316e06569fd39a57353da0d30242",
+      "generated_at": "2026-11-29T22:05:07+00:00"
     },
     "mxl": {
       "file": "kleine-intocht-zondag-hemelum.mvsa.mxl",
-      "sha256": "7a1af20636f83930c1ca1e4f82beff33092e7ecab96fc16f9543d0b7187ec6d1",
-      "generated_at": "2026-11-27T19:38:42+00:00"
+      "sha256": "3f997b8f3565528c17ec196a1fb3d44b25a9d681791bdbf985f9b93044ef1e62",
+      "generated_at": "2026-11-29T22:05:12+00:00"
     },
     "mxl-translit": {
       "file": "kleine-intocht-zondag-hemelum.mvsa.translit.mxl",
-      "sha256": "fe2e7604522d67a85dde73208c6643d13da30f7a6e68eb8133530bd1d91774e4",
-      "generated_at": "2026-11-27T19:38:42+00:00"
+      "sha256": "4fe4b402e98b9fdd4e09f5594a70e21ec5351324df096832e36a639ac5fe17a6",
+      "generated_at": "2026-11-29T22:05:12+00:00"
     },
     "score-ir": {
       "file": "kleine-intocht-zondag-hemelum.mvsa.score-ir.json",
       "sha256": "540def0c12798390e86732be9823be19b49e111530e1675c6dfc6387ef8ca730",
-      "generated_at": "2026-11-27T19:38:36+00:00"
+      "generated_at": "2026-11-29T22:05:07+00:00"
     },
     "svg": {
       "file": "kleine-intocht-zondag-hemelum.mvsa.svg",
-      "sha256": "cddb93de477bed7d2d441f5b70201aae2619ce2978e9ccb14eeab875760756ad",
-      "generated_at": "2026-11-27T19:52:37+00:00"
+      "sha256": "c1a232e9b209b82158ee00e47e3a9ef99b00679bb84390a4c70f6ca925814869",
+      "generated_at": "2026-11-29T22:05:12+00:00"
     },
     "svg-translit-ksl": {
       "file": "kleine-intocht-zondag-hemelum.mvsa.translit-ksl.svg",
-      "sha256": "8b33c13d8646878b5b9563088d2de0cca52757bb9f7e50612bb32e0ece0fbc54",
-      "generated_at": "2026-11-27T19:38:41+00:00"
+      "sha256": "b7424cf0d65d605b9ffe235f048af0d64739a58160dc2c6c006295bd9e927496",
+      "generated_at": "2026-11-29T22:05:12+00:00"
     }
   }
 }

@@ -1,48 +1,55 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "geloofsbelijdenis-default-groningen.mvsa",
-  "bron_sha256": "a03cbf6cbd616a4c88481869efe0df424835b7e3fede2e21bbe94200fad3c29c",
-  "generated_at": "2026-11-27T19:51:37+00:00",
+  "bron_sha256": "8b77da0be7688f04569588858de23cf0b2057260ea7e365b4e19db906288a9e4",
+  "invoer": {
+    "bron": "8b77da0be7688f04569588858de23cf0b2057260ea7e365b4e19db906288a9e4",
+    "woorden": "0b0c1c20fee741944b9b49c1d74c5560c5c8d97cbf83ab3900fdd61389e40bb1",
+    "template": "",
+    "recept": 1,
+    "sha256": "a6f1b3ace4e2cfd731959131a702c2aa1242cfe005a4108fd2e68b6bbd104fdb"
+  },
+  "generated_at": "2026-11-29T22:04:03+00:00",
   "products": {
     "from-ir": {
       "file": "geloofsbelijdenis-default-groningen.mvsa.from-ir.musicxml",
       "sha256": "b54919d6269a78aee9806424651768a14ca5a22cf0cd1d8dfc56db49ae8ae656",
-      "generated_at": "2026-11-27T19:37:19+00:00"
+      "generated_at": "2026-11-29T22:03:55+00:00"
     },
     "lyrics": {
       "file": "geloofsbelijdenis-default-groningen.mvsa.lyrics.txt",
-      "sha256": "edf849b3e2df236a6ac2e0168f3faff21d31471d376055b1e552ab9a24427512",
-      "generated_at": "2026-11-27T19:37:19+00:00"
+      "sha256": "097a59e14d1fff9ab81e366f685e7f35f7bbc287090e36d1041b18b90d5500b0",
+      "generated_at": "2026-11-29T22:03:55+00:00"
     },
     "mp3": {
       "file": "geloofsbelijdenis-default-groningen.mvsa.mp3",
-      "sha256": "660d95ef78fcdcfea1705838002bcc44557604e367c7c0c2e5cf4ddb1c0a9f95",
-      "generated_at": "2026-11-27T19:37:19+00:00"
+      "sha256": "512ad7dd75ff272089c8c07df6d9f60b15b2dd84146fb49816ca8a98371429ea",
+      "generated_at": "2026-11-29T22:03:55+00:00"
     },
     "mxl": {
       "file": "geloofsbelijdenis-default-groningen.mvsa.mxl",
-      "sha256": "9927781cb38297d410e98240630cb1aa9210e568ce89e9c801b9e2cc599224bd",
-      "generated_at": "2026-11-27T19:37:27+00:00"
+      "sha256": "a950703a6a0265ff47164beef43ce4bd71b388aa15540ea3b6514577499c15f8",
+      "generated_at": "2026-11-29T22:04:03+00:00"
     },
     "mxl-translit": {
       "file": "geloofsbelijdenis-default-groningen.mvsa.translit.mxl",
-      "sha256": "11c0f9ef1d4b6b42fd8b71853cbe2b6fef0fe11c33fe8da5f7f081f9af7eddb5",
-      "generated_at": "2026-11-27T19:37:27+00:00"
+      "sha256": "01fc9a34b64503ce786278aea7a443fb221c065f9c0734de0a83db2443dab466",
+      "generated_at": "2026-11-29T22:04:03+00:00"
     },
     "score-ir": {
       "file": "geloofsbelijdenis-default-groningen.mvsa.score-ir.json",
       "sha256": "d26b2e65b7dfaa94eeeedb57495562cd1496edb75c63bc2220fe2493791f6bd9",
-      "generated_at": "2026-11-27T19:37:19+00:00"
+      "generated_at": "2026-11-29T22:03:55+00:00"
     },
     "svg": {
       "file": "geloofsbelijdenis-default-groningen.mvsa.svg",
-      "sha256": "c583c59bf52db774bfea2faa96be1913499cd7c3cef0d2dd72226c44293e7b16",
-      "generated_at": "2026-11-27T19:51:37+00:00"
+      "sha256": "3972a3206b8c42bd4f8b9b2a654a85fd8087a129c5db243bd0eb89cb63ebcfc4",
+      "generated_at": "2026-11-29T22:04:01+00:00"
     },
     "svg-translit-ksl": {
       "file": "geloofsbelijdenis-default-groningen.mvsa.translit-ksl.svg",
-      "sha256": "10c339b5fdaeb61a5219ffe7120cd27b00cc709913b84c408a65d30b622f44ec",
-      "generated_at": "2026-11-27T19:37:26+00:00"
+      "sha256": "846c5ef3766f5ac33930f7b0697bcca00be0bf14e9b0ba75ae56860eea901a49",
+      "generated_at": "2026-11-29T22:04:01+00:00"
     }
   }
 }

@@ -1,48 +1,55 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "evangelielezing-default-hemelum.mvsa",
-  "bron_sha256": "4d06ed823a96995e8f93a28fa15a15971ef7215db642d6c7de51b8d65c018fc2",
-  "generated_at": "2026-11-27T19:51:20+00:00",
+  "bron_sha256": "fd7e4e412a4f24b70b171022d91000a1ae506898d4890d749b8a8429212ebb40",
+  "invoer": {
+    "bron": "fd7e4e412a4f24b70b171022d91000a1ae506898d4890d749b8a8429212ebb40",
+    "woorden": "1bea83a9b30b76c97c5b63c5cb328882fc2a67d7286b7c3b4b91d02e8898dc94",
+    "template": "",
+    "recept": 1,
+    "sha256": "cd2fdf8226d547145135f5f3a455612e2e8460173fed339eaf45f6a25b527c0a"
+  },
+  "generated_at": "2026-11-29T22:03:46+00:00",
   "products": {
     "from-ir": {
       "file": "evangelielezing-default-hemelum.mvsa.from-ir.musicxml",
       "sha256": "5cc1de9aa6e72b5d7a1086d2307cf6a4f1291b33985c58c207bd05dfcdee5bbf",
-      "generated_at": "2026-11-27T19:36:47+00:00"
+      "generated_at": "2026-11-29T22:03:41+00:00"
     },
     "lyrics": {
       "file": "evangelielezing-default-hemelum.mvsa.lyrics.txt",
-      "sha256": "93e271b6307ba0020c9bcd43c093b6e52abc131070487496aba831da5f30b706",
-      "generated_at": "2026-11-27T19:36:47+00:00"
+      "sha256": "0e611a92a6d05f6dfbf44686599fc66c66e6dfb3797e22f36aa7a786c3254455",
+      "generated_at": "2026-11-29T22:03:41+00:00"
     },
     "mp3": {
       "file": "evangelielezing-default-hemelum.mvsa.mp3",
-      "sha256": "5681d14a21d6fd3e4c95f143b075dcfc35b9417aec5205b61bb09a74b04f6403",
-      "generated_at": "2026-11-27T19:36:47+00:00"
+      "sha256": "b6eb52d6550669bb32c2309183e6e31fbd062a4ad0262905070902a74de36cb7",
+      "generated_at": "2026-11-29T22:03:41+00:00"
     },
     "mxl": {
       "file": "evangelielezing-default-hemelum.mvsa.mxl",
-      "sha256": "0b9efcb6211b5cd4ebe69dc2827423d268f71db8db9c01f9f38f7522e7323c19",
-      "generated_at": "2026-11-27T19:36:52+00:00"
+      "sha256": "7ae3e43770a477ed1c671f424fc4ad700d56a8eeec46304ba4db32522f3ddfa5",
+      "generated_at": "2026-11-29T22:03:46+00:00"
     },
     "mxl-translit": {
       "file": "evangelielezing-default-hemelum.mvsa.translit.mxl",
-      "sha256": "90971a57d28ac76729fa51b910895398ed4e447cc3653f4433d87d1d572437c8",
-      "generated_at": "2026-11-27T19:36:52+00:00"
+      "sha256": "fc0390b3197f7a504739941ec82480f678a4f11f4f8add9aa5957da984bfd171",
+      "generated_at": "2026-11-29T22:03:46+00:00"
     },
     "score-ir": {
       "file": "evangelielezing-default-hemelum.mvsa.score-ir.json",
       "sha256": "54d88e539ffe5b182378dac5ccbfce92cb65bec8c645d242e34e03a9d17d3502",
-      "generated_at": "2026-11-27T19:36:47+00:00"
+      "generated_at": "2026-11-29T22:03:41+00:00"
     },
     "svg": {
       "file": "evangelielezing-default-hemelum.mvsa.svg",
-      "sha256": "1171e2f38e827e38e329b8aa241f0f508f2654ea83def64483a509cd72d67e4a",
-      "generated_at": "2026-11-27T19:51:20+00:00"
+      "sha256": "cecb84d67be389d0b61994d17187fcd7ead8d10c945e1422cdb1ed05d84c3e36",
+      "generated_at": "2026-11-29T22:03:45+00:00"
     },
     "svg-translit-ksl": {
       "file": "evangelielezing-default-hemelum.mvsa.translit-ksl.svg",
-      "sha256": "de8b91e50ed65636c744a4f415b38b49a9812645859d6ccc80e5a3a07e20a4b7",
-      "generated_at": "2026-11-27T19:36:51+00:00"
+      "sha256": "2f870901622951bf1c7a80bb2aa25cec71b0620e48f697289dbef9d78f067c7f",
+      "generated_at": "2026-11-29T22:03:45+00:00"
     }
   }
 }

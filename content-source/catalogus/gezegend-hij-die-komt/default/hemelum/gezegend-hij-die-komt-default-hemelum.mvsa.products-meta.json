@@ -1,48 +1,55 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "gezegend-hij-die-komt-default-hemelum.mvsa",
-  "bron_sha256": "787c50cf204bfa843e29a571d1eb3a4b794b32a7bd1c4f616197b0cb83a80913",
-  "generated_at": "2026-11-27T19:51:55+00:00",
+  "bron_sha256": "b04a7a4b72c9cd763962c5c3e36c73062576e133df504ff647ffee8be33ee325",
+  "invoer": {
+    "bron": "b04a7a4b72c9cd763962c5c3e36c73062576e133df504ff647ffee8be33ee325",
+    "woorden": "bc9d8ac5eed544102e0b86176aceb6e9095ba87e3f811d9831132e3af3d6ad33",
+    "template": "",
+    "recept": 1,
+    "sha256": "768d789bc9d73fc90abc5e60b09e3ce49c2f71ff9cd568fdffd30b60e6f86442"
+  },
+  "generated_at": "2026-11-29T22:04:16+00:00",
   "products": {
     "from-ir": {
       "file": "gezegend-hij-die-komt-default-hemelum.mvsa.from-ir.musicxml",
       "sha256": "5bdee21d2442562a0cd575dff37372a91936c54ef05a66b6af57f6a9342e93ab",
-      "generated_at": "2026-11-27T19:37:43+00:00"
+      "generated_at": "2026-11-29T22:04:11+00:00"
     },
     "lyrics": {
       "file": "gezegend-hij-die-komt-default-hemelum.mvsa.lyrics.txt",
-      "sha256": "4294167e4ade14ac81fdc69256a5ef95a6b44242a45c7451268601bb2fee565d",
-      "generated_at": "2026-11-27T19:37:43+00:00"
+      "sha256": "f742d163bf5317333810a6a0261521c2225c1a427c266d62773da5da5b441727",
+      "generated_at": "2026-11-29T22:04:11+00:00"
     },
     "mp3": {
       "file": "gezegend-hij-die-komt-default-hemelum.mvsa.mp3",
-      "sha256": "d1c7d4931be8666119c41f2ffea6b1ef40c097f8457e3a19eb0ea51a63467307",
-      "generated_at": "2026-11-27T19:37:43+00:00"
+      "sha256": "1ad737e71ad86ef957376d5995b15beaf55296c903e69058bb59f83bdbb65c91",
+      "generated_at": "2026-11-29T22:04:11+00:00"
     },
     "mxl": {
       "file": "gezegend-hij-die-komt-default-hemelum.mvsa.mxl",
-      "sha256": "51444fbbfae28e0bb35d34ed49f5e1033f099e5c360caefc08131e487d0b016d",
-      "generated_at": "2026-11-27T19:37:48+00:00"
+      "sha256": "a4e4f8fd0255dacd5a35019ce7009597d4624099dbbfc6226f625d49ab4b3e6d",
+      "generated_at": "2026-11-29T22:04:16+00:00"
     },
     "mxl-translit": {
       "file": "gezegend-hij-die-komt-default-hemelum.mvsa.translit.mxl",
-      "sha256": "8243f0433059eda17b7d306bc6b5dbd7a20a95a5966362f0719328a9a9ab61f7",
-      "generated_at": "2026-11-27T19:37:48+00:00"
+      "sha256": "84186f9c296aba2980d2983e94a0792abf4151827316dc9913cd7e54817f9138",
+      "generated_at": "2026-11-29T22:04:16+00:00"
     },
     "score-ir": {
       "file": "gezegend-hij-die-komt-default-hemelum.mvsa.score-ir.json",
       "sha256": "49fe22d7402c565721da40092349331be1afc80a4a9d100ca8b3d33433df0bda",
-      "generated_at": "2026-11-27T19:37:43+00:00"
+      "generated_at": "2026-11-29T22:04:11+00:00"
     },
     "svg": {
       "file": "gezegend-hij-die-komt-default-hemelum.mvsa.svg",
-      "sha256": "a96527114ff46ece513cd3052a814094d45d7c4cc40333820d3634d3ec3828f7",
-      "generated_at": "2026-11-27T19:51:55+00:00"
+      "sha256": "105e261782e780a4e80ef597073020bed05b20f48c3f75630b4c0c323b78968b",
+      "generated_at": "2026-11-29T22:04:16+00:00"
     },
     "svg-translit-ksl": {
       "file": "gezegend-hij-die-komt-default-hemelum.mvsa.translit-ksl.svg",
-      "sha256": "caf727a2a7f5d4f549f23c79aae2634f010689af93d9145f2b44ea20115befac",
-      "generated_at": "2026-11-27T19:37:47+00:00"
+      "sha256": "53a038b751e91aaef5ee5d390f1d9e5c4737d3325882d103e364c564d1fd58c5",
+      "generated_at": "2026-11-29T22:04:16+00:00"
     }
   }
 }

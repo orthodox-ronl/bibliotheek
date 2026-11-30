@@ -1,48 +1,55 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "ektinia-vrede-hemelum.mvsa",
-  "bron_sha256": "2ed3fd6d326f6a441c135844e472068c2a55fc52b813b6ab02eb44e2582551f0",
-  "generated_at": "2026-11-27T19:50:39+00:00",
+  "bron_sha256": "8b01c61706be63f3426f8f9921d1b60ebce782db48705325737238a79eb11347",
+  "invoer": {
+    "bron": "8b01c61706be63f3426f8f9921d1b60ebce782db48705325737238a79eb11347",
+    "woorden": "accf37031cc9dda433e8313c03c5bcc7c706e7559daf4a5e7ac9fbaefb12de64",
+    "template": "",
+    "recept": 1,
+    "sha256": "4cfb66feb126267625debe515763f5b1f553ac8f12466e22eeff454c16c305f8"
+  },
+  "generated_at": "2026-11-29T22:02:50+00:00",
   "products": {
     "from-ir": {
       "file": "ektinia-vrede-hemelum.mvsa.from-ir.musicxml",
       "sha256": "215178d5924bb748dc359460916f0df270066467bfda085bc3ce13f6a0a63dbf",
-      "generated_at": "2026-11-27T19:35:37+00:00"
+      "generated_at": "2026-11-29T22:02:45+00:00"
     },
     "lyrics": {
       "file": "ektinia-vrede-hemelum.mvsa.lyrics.txt",
-      "sha256": "d5ed5cd9a8a125a60492776e0a8cea280b2a4d50984f5d42490a22e2f1a3349f",
-      "generated_at": "2026-11-27T19:35:38+00:00"
+      "sha256": "ff3804117e171e0f03aa7c3013186a65bad6977238ae45f5d8f150b65ce20961",
+      "generated_at": "2026-11-29T22:02:45+00:00"
     },
     "mp3": {
       "file": "ektinia-vrede-hemelum.mvsa.mp3",
-      "sha256": "9c653e320887443b3eced92f455efee586a5373e414c3021309ae5621aaf26b7",
-      "generated_at": "2026-11-27T19:35:38+00:00"
+      "sha256": "332b784dfb275e3fe9520093d9416ecc168fc4adcf39e243c8267f991a9fd265",
+      "generated_at": "2026-11-29T22:02:45+00:00"
     },
     "mxl": {
       "file": "ektinia-vrede-hemelum.mvsa.mxl",
-      "sha256": "3dbc79c63527a4513c72148b151bdc7159c6fa6065c30bc3d100a286bb99b7e0",
-      "generated_at": "2026-11-27T19:35:42+00:00"
+      "sha256": "3e2f07ebc3e520fdfddfcd6baecc083854761e79d82c10b4f6790cfb9f35dc69",
+      "generated_at": "2026-11-29T22:02:50+00:00"
     },
     "mxl-translit": {
       "file": "ektinia-vrede-hemelum.mvsa.translit.mxl",
-      "sha256": "ab84468ee50483c42b70ebe84e0951960e6fdc581e523d00874c92ee506a5ab8",
-      "generated_at": "2026-11-27T19:35:42+00:00"
+      "sha256": "ccff20f9edd9fe610c39a74642c406fd2e9042476d057030138b392e0d82af25",
+      "generated_at": "2026-11-29T22:02:50+00:00"
     },
     "score-ir": {
       "file": "ektinia-vrede-hemelum.mvsa.score-ir.json",
       "sha256": "71123b7d2c9d6fcdf9f8e5690d5bc3b82201b11e9a97fa7d81311c66bc0fca4c",
-      "generated_at": "2026-11-27T19:35:37+00:00"
+      "generated_at": "2026-11-29T22:02:45+00:00"
     },
     "svg": {
       "file": "ektinia-vrede-hemelum.mvsa.svg",
-      "sha256": "07a46ae4f0fbed4ba554cfb08ce8a9c6e825b6dd92b293690a2c953f5b91598c",
-      "generated_at": "2026-11-27T19:50:39+00:00"
+      "sha256": "f5e886954dd50f967ebe5273821e9bcbf5bf8e5a2212cf6135925d50f378e637",
+      "generated_at": "2026-11-29T22:02:49+00:00"
     },
     "svg-translit-ksl": {
       "file": "ektinia-vrede-hemelum.mvsa.translit-ksl.svg",
-      "sha256": "23d84e8e722331b350d33a578aaf8aa990e8139bee4a6d4ed86b3f8317c83edb",
-      "generated_at": "2026-11-27T19:35:42+00:00"
+      "sha256": "a26194eb0f90a1000df10c6a46aef939d91830a5d16a9305a5aec2502666bfd8",
+      "generated_at": "2026-11-29T22:02:49+00:00"
     }
   }
 }

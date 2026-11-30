@@ -1,48 +1,55 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "kleine-intocht-transfiguratie-hemelum.mvsa",
-  "bron_sha256": "74a3a996b66bf3c16d4294cf94bfd9f9a59794a2921d4be58662a2f86f990c27",
-  "generated_at": "2026-11-27T19:52:20+00:00",
+  "bron_sha256": "2c050ce0d5c31981ba0a31e01f717398ae56b43fb8214337a60d833ccba07a54",
+  "invoer": {
+    "bron": "2c050ce0d5c31981ba0a31e01f717398ae56b43fb8214337a60d833ccba07a54",
+    "woorden": "5020331ceafbf79e05b8bcfd5a138024306c77c38e197ca4a39026f0d6d02956",
+    "template": "",
+    "recept": 1,
+    "sha256": "74c80998cc6038c1c77a87090ad51365673f343ccd1df8d6bbc49056e0a0bc3a"
+  },
+  "generated_at": "2026-11-29T22:04:50+00:00",
   "products": {
     "from-ir": {
       "file": "kleine-intocht-transfiguratie-hemelum.mvsa.from-ir.musicxml",
       "sha256": "41ee74e83eddcc7c8c6701b94ceee9484b9fffe8a13fc02f566f53727d9afe5c",
-      "generated_at": "2026-11-27T19:38:14+00:00"
+      "generated_at": "2026-11-29T22:04:45+00:00"
     },
     "lyrics": {
       "file": "kleine-intocht-transfiguratie-hemelum.mvsa.lyrics.txt",
-      "sha256": "c7d86b83993c16f151fdb4e54dd0362fd7f97be34c30d394a43faa79b0a73cdb",
-      "generated_at": "2026-11-27T19:38:14+00:00"
+      "sha256": "de4059f926c5259133df75e70e0390d3b5bb9734c573db1eafa952aafcb5def8",
+      "generated_at": "2026-11-29T22:04:45+00:00"
     },
     "mp3": {
       "file": "kleine-intocht-transfiguratie-hemelum.mvsa.mp3",
-      "sha256": "0b1e2f81e409d3bcc19bdd81bbda1297d777ae92cf21605c857813c4613fb3d2",
-      "generated_at": "2026-11-27T19:38:14+00:00"
+      "sha256": "e00e9dbaa8a033525ea0860f3dcb2320b96a007bde8cee73cbd006faba70deb0",
+      "generated_at": "2026-11-29T22:04:45+00:00"
     },
     "mxl": {
       "file": "kleine-intocht-transfiguratie-hemelum.mvsa.mxl",
-      "sha256": "f792bfb33d2a849728c8d7e25a43d5e3d125e10a17603372c4977d0f90286977",
-      "generated_at": "2026-11-27T19:38:20+00:00"
+      "sha256": "db3e5756d035cdb206ad03b4c91494790a3d7669b8c14467be0044d12484e6b9",
+      "generated_at": "2026-11-29T22:04:50+00:00"
     },
     "mxl-translit": {
       "file": "kleine-intocht-transfiguratie-hemelum.mvsa.translit.mxl",
-      "sha256": "79a9a3cfbb47d57adb7652786f1765d4ebc1a2491f4ebd10ff95926791c1474d",
-      "generated_at": "2026-11-27T19:38:20+00:00"
+      "sha256": "ec191b3228db42962c48e7c6469d6006f13176eaf66407fa8d7dc856d11728ec",
+      "generated_at": "2026-11-29T22:04:50+00:00"
     },
     "score-ir": {
       "file": "kleine-intocht-transfiguratie-hemelum.mvsa.score-ir.json",
       "sha256": "17ef26c7e0733cf68dad5b4b240744ab43a1830a02b68acb79f4d40d937be038",
-      "generated_at": "2026-11-27T19:38:14+00:00"
+      "generated_at": "2026-11-29T22:04:45+00:00"
     },
     "svg": {
       "file": "kleine-intocht-transfiguratie-hemelum.mvsa.svg",
-      "sha256": "f844c0aecb22616b7e2ff24d0d2d6d56938b48235e989b20b33310f04db869e0",
-      "generated_at": "2026-11-27T19:52:20+00:00"
+      "sha256": "8f4cb071ae60e596a765d5f4260dac87ce00a84f023dc3d383d7e98db0e2259f",
+      "generated_at": "2026-11-29T22:04:50+00:00"
     },
     "svg-translit-ksl": {
       "file": "kleine-intocht-transfiguratie-hemelum.mvsa.translit-ksl.svg",
-      "sha256": "8e5840708e1b848e95165c04c71aa7156c03d5ff36ce9ddcff512b2bb339e6ae",
-      "generated_at": "2026-11-27T19:38:19+00:00"
+      "sha256": "0fb675b1bce6c27b02be57aec9303f2fb2798f5fa8e6bda6eb77f27d5bb62d4d",
+      "generated_at": "2026-11-29T22:04:50+00:00"
     }
   }
 }

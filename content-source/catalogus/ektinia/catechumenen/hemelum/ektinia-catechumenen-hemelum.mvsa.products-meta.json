@@ -1,48 +1,55 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "ektinia-catechumenen-hemelum.mvsa",
-  "bron_sha256": "80d88d1fefe13a5b0ca354a36f9e02f4f4ca8751b823ea665319161c710daee7",
-  "generated_at": "2026-11-27T19:48:10+00:00",
+  "bron_sha256": "6b3648f1aba3a58fa99e28e17d09d2c1ddb582794a385f84b3d32b7aef2ebd2a",
+  "invoer": {
+    "bron": "6b3648f1aba3a58fa99e28e17d09d2c1ddb582794a385f84b3d32b7aef2ebd2a",
+    "woorden": "accf37031cc9dda433e8313c03c5bcc7c706e7559daf4a5e7ac9fbaefb12de64",
+    "template": "",
+    "recept": 1,
+    "sha256": "43d47e38e092942ee22c7ce0465bd9ffff1e77012440d2e6080e5e5354e01179"
+  },
+  "generated_at": "2026-11-29T21:58:47+00:00",
   "products": {
     "from-ir": {
       "file": "ektinia-catechumenen-hemelum.mvsa.from-ir.musicxml",
       "sha256": "c02c7343d903c077462f65c031c2bda63b740cd823260d91003d796656143b31",
-      "generated_at": "2026-11-27T19:31:20+00:00"
+      "generated_at": "2026-11-29T21:58:42+00:00"
     },
     "lyrics": {
       "file": "ektinia-catechumenen-hemelum.mvsa.lyrics.txt",
-      "sha256": "a5f3f06b495d07d922779964deef2577883bd6d56254a8ca159565e636408e03",
-      "generated_at": "2026-11-27T19:31:20+00:00"
+      "sha256": "7100162d8a6a151a0939e61db220a6e8081167818a7a5d5ef902830b81084e64",
+      "generated_at": "2026-11-29T21:58:42+00:00"
     },
     "mp3": {
       "file": "ektinia-catechumenen-hemelum.mvsa.mp3",
-      "sha256": "e80b7252130fce1f3740a378af4af8a49c381a7a3c115f7747325ab29e6d179d",
-      "generated_at": "2026-11-27T19:31:20+00:00"
+      "sha256": "b18785575765b9ff1185ee44137a004886965b0fe0750cceb4676f827fff3615",
+      "generated_at": "2026-11-29T21:58:42+00:00"
     },
     "mxl": {
       "file": "ektinia-catechumenen-hemelum.mvsa.mxl",
-      "sha256": "7df5aa7c5120c0c475ec3544d70fdfd5e8da5cb3df57387ab8e0cc53d9c34a7e",
-      "generated_at": "2026-11-27T19:31:24+00:00"
+      "sha256": "8e5b47eabf16a8b4151dacad72145136cbe5f657b621dcb517a8a3e94fc24689",
+      "generated_at": "2026-11-29T21:58:47+00:00"
     },
     "mxl-translit": {
       "file": "ektinia-catechumenen-hemelum.mvsa.translit.mxl",
-      "sha256": "403d17459d3712590663d9d26dff572dcdf10ffdaa24c2dde2ee54b65e6dbcbe",
-      "generated_at": "2026-11-27T19:31:24+00:00"
+      "sha256": "5567723c2cdc78cc4c7e94bfd943ea9b75895a566b208114b590b95f5382013b",
+      "generated_at": "2026-11-29T21:58:47+00:00"
     },
     "score-ir": {
       "file": "ektinia-catechumenen-hemelum.mvsa.score-ir.json",
       "sha256": "8f9e38216e71cf626871dd3d505d1dc570b4c8dd8eaaa448f4b0c6615667bfad",
-      "generated_at": "2026-11-27T19:31:20+00:00"
+      "generated_at": "2026-11-29T21:58:42+00:00"
     },
     "svg": {
       "file": "ektinia-catechumenen-hemelum.mvsa.svg",
-      "sha256": "7b16e1db4f2de8a39412ab67649788fe5c392ad8d55d9e6d4d2281487b9632e6",
-      "generated_at": "2026-11-27T19:48:10+00:00"
+      "sha256": "e26f692637d78e1e150440944a7f22576ffa1ba5e161cb7dda844d795fea26be",
+      "generated_at": "2026-11-29T21:58:46+00:00"
     },
     "svg-translit-ksl": {
       "file": "ektinia-catechumenen-hemelum.mvsa.translit-ksl.svg",
-      "sha256": "7dcf8b13fad32262ccee054cd6ddcb297f2b11cbc91f79709695ba8fd64a306e",
-      "generated_at": "2026-11-27T19:31:24+00:00"
+      "sha256": "372d867309bbdcc8f62aff2ab03b4a83a50c46823e05fb031c3eacad021b9ec1",
+      "generated_at": "2026-11-29T21:58:46+00:00"
     }
   }
 }

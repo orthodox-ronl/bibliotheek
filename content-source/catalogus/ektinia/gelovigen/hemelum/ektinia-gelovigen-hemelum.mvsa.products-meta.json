@@ -1,48 +1,55 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "ektinia-gelovigen-hemelum.mvsa",
-  "bron_sha256": "545b071824c29ce610ed3b7f8fbe6eadda2ef0648315c8d2051e8ad7cd50f7e2",
-  "generated_at": "2026-11-28T14:16:44+00:00",
+  "bron_sha256": "a0eaa4b6f4e8fad1675b1aae1ddf4facdd8530b90da99b71ab47a4efbdeed0bf",
+  "invoer": {
+    "bron": "a0eaa4b6f4e8fad1675b1aae1ddf4facdd8530b90da99b71ab47a4efbdeed0bf",
+    "woorden": "f7dcef1c315deb91b34d72c54703af21da84b9663398c49d9b7c7ee416e9cde5",
+    "template": "",
+    "recept": 1,
+    "sha256": "6f4873e1c4ff31603a7426e21dea50ebf19d79be75741163360381a3ac693639"
+  },
+  "generated_at": "2026-11-29T22:00:49+00:00",
   "products": {
     "from-ir": {
       "file": "ektinia-gelovigen-hemelum.mvsa.from-ir.musicxml",
       "sha256": "d6fb0ea759b4a3e3151a4a2eaf24e1384e76b04d0da2546e17b420703e7b30fa",
-      "generated_at": "2026-11-28T14:16:43+00:00"
+      "generated_at": "2026-11-29T22:00:49+00:00"
     },
     "lyrics": {
       "file": "ektinia-gelovigen-hemelum.mvsa.lyrics.txt",
-      "sha256": "5f48c4772eb171e844f449375a79932733ebcfa4c80a4d6dca29579eaf415410",
-      "generated_at": "2026-11-27T19:33:07+00:00"
+      "sha256": "d82a1403f372db6bfc83e869ccefc3e42025201160fb0cd9cb5cd3d4c3e451cf",
+      "generated_at": "2026-11-29T22:00:26+00:00"
     },
     "mp3": {
       "file": "ektinia-gelovigen-hemelum.mvsa.mp3",
-      "sha256": "546c9cb2e972f71a04585593c3e54cc6d007162efa31c301b63f232d6f594044",
-      "generated_at": "2026-11-27T19:33:07+00:00"
+      "sha256": "fb7a58aeb39f95b096c3390307b314c3653f10799f0452bf9bd098ba51127cde",
+      "generated_at": "2026-11-29T22:00:26+00:00"
     },
     "mxl": {
       "file": "ektinia-gelovigen-hemelum.mvsa.mxl",
-      "sha256": "2842b4bf4c0a7cb929af2c0e2bf9992f1e07c9b028848aa03c959b94574972b2",
-      "generated_at": "2026-11-27T19:33:12+00:00"
+      "sha256": "e0c1965fc4a7b98bee2f10e135a2ca8d63d2502688ea2eb3be78e45f4da6c22b",
+      "generated_at": "2026-11-29T22:00:31+00:00"
     },
     "mxl-translit": {
       "file": "ektinia-gelovigen-hemelum.mvsa.translit.mxl",
-      "sha256": "795b523359511d08a591bb0fb92c34b12583829b3258810479e3910fa783ad02",
-      "generated_at": "2026-11-27T19:33:12+00:00"
+      "sha256": "63a7119f4d8fc22449937b63ec63f2fa15970558f2cfe05852004d49814b13c5",
+      "generated_at": "2026-11-29T22:00:31+00:00"
     },
     "score-ir": {
       "file": "ektinia-gelovigen-hemelum.mvsa.score-ir.json",
       "sha256": "053c0efe13c99d87457ab6c88cccb9367f79ebbbff3abe4ef009d963f0d07228",
-      "generated_at": "2026-11-28T14:16:43+00:00"
+      "generated_at": "2026-11-29T22:00:49+00:00"
     },
     "svg": {
       "file": "ektinia-gelovigen-hemelum.mvsa.svg",
-      "sha256": "f73e66e0df8e46cf95161f86cd40ca8ca349d7e967aaee9a5e41eb1c7db7fd29",
-      "generated_at": "2026-11-28T14:16:44+00:00"
+      "sha256": "f7edb0a7622212f926ff0b76e5b1d63d4df544e2f377543d12ff54a7146bed6e",
+      "generated_at": "2026-11-29T22:00:49+00:00"
     },
     "svg-translit-ksl": {
       "file": "ektinia-gelovigen-hemelum.mvsa.translit-ksl.svg",
-      "sha256": "ea1c72bb496de67675fbe13432d8c856722e3ee7d45f09ad1e5e45e02cfaadbc",
-      "generated_at": "2026-11-28T14:16:44+00:00"
+      "sha256": "e961a406fd66e743a76c0d77ec817cfd85fc1f7f4b8f5928de609d3cfe819596",
+      "generated_at": "2026-11-29T22:00:49+00:00"
     }
   }
 }
