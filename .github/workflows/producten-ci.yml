@@ -153,3 +153,6 @@ jobs:
           # Een push/PR door GITHUB_TOKEN start geen workflows; zonder de vereiste check
           # blijft de PR geblokkeerd. Handmatig starten (workflow_dispatch) mag wel.
           gh workflow run pages.yml --ref "$branch" || echo "::warning::vereiste check niet gestart"
+          # Daarna vanzelf mergen zodra de vereiste check groen is (geen handwerk).
+          gh pr merge "$branch" --auto --merge \
+            || echo "::warning::auto-merge niet aangezet; de PR moet met de hand gemerged worden."

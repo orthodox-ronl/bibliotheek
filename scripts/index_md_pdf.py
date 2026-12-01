@@ -2132,10 +2132,13 @@ def export_blad_svgs(
     *section*: alleen ``mvsa`` — ``--section`` naar ``dest`` (``.mvsa@id.svg``).
     """
     dest.parent.mkdir(parents=True, exist_ok=True)
-    if dest.exists():
-        dest.unlink()
-    for stale in dest.parent.glob(f"{dest.stem}-*.svg"):
-        stale.unlink(missing_ok=True)
+    # Oude bestanden pas kwijt als de export slaagt (zonder MuseScore mislukt hij;
+    # dan mag het bestaande product niet verdwenen zijn).
+    oud: dict[Path, bytes] = {}
+    for stale in [dest, *dest.parent.glob(f"{dest.stem}-*.svg")]:
+        if stale.is_file():
+            oud[stale] = stale.read_bytes()
+            stale.unlink()
 
     suffix = source.suffix.lower()
     if suffix == ".mvsa":
@@ -2167,16 +2170,22 @@ def export_blad_svgs(
         raise RuntimeError(f"SVG-export: onverwacht brontype {source.name}")
 
     detail(f"  {label} {source.name}")
-    subprocess.check_call(cmd, cwd=str(ROOT))
-    if dest.is_file():
-        return [dest]
-    pages = sorted(
-        dest.parent.glob(f"{dest.stem}-*.svg"),
-        key=_svg_page_index,
-    )
-    if pages:
-        return pages
-    raise RuntimeError(f"SVG ontbreekt na export: {dest}")
+    try:
+        subprocess.check_call(cmd, cwd=str(ROOT))
+        if dest.is_file():
+            return [dest]
+        pages = sorted(
+            dest.parent.glob(f"{dest.stem}-*.svg"),
+            key=_svg_page_index,
+        )
+        if pages:
+            return pages
+        raise RuntimeError(f"SVG ontbreekt na export: {dest}")
+    except BaseException:
+        for pad, inhoud in oud.items():
+            if not pad.exists():
+                pad.write_bytes(inhoud)
+        raise
 
 
 def export_inline_vsa_svg(body: str, dest: Path) -> list[Path]:
