@@ -10,11 +10,11 @@ volgorde, de titels en de uitleg. Muziek haal je uit de catalogus met
 met `pdf-…`. Titels op het blad zet je met `kop` — geen HTML.
 
 Lees eerst het model catalogus versus koormap in
-[Catalogus en koormappen](catalogus-en-koormappen/). Normatieve details:
+[Catalogus en koormappen](../catalogus-en-koormappen/). Normatieve details:
 `docs\specs\koormap-paginataal.md` in de repository (shortcodes en
 paginacontract). Hoe de **partituur op het scherm** eruit moet zien
 (OSMD, SVG, titels): `docs\specs\schermpartituur.md`. Pagina-PDF bouwen:
-[pdf](../scripts/pdf/).
+[pdf](../../scripts/pdf/).
 
 ## Spiekbriefje
 
@@ -171,7 +171,7 @@ Compositie met rubrieken (zoals alleluia-tonen):
 ```
 
 Na wijzigingen aan shortcodes of volgorde: draai
-[pdf](../scripts/pdf/) opnieuw voor die slot-pagina, anders
+[pdf](../../scripts/pdf/) opnieuw voor die slot-pagina, anders
 blijft de oude download staan.
 
 ### Niet gebruiken op een koormap-blad
@@ -186,8 +186,8 @@ blijft de oude download staan.
 
 Proefslots die deze taal al gebruiken:
 
-- [Vredeslitanie (zondag)](/koormappen/hemelum/liturgie-zondag/vredeslitanie/)
-- [Eerste kleine litanie (zondag)](/koormappen/hemelum/liturgie-zondag/eerste-kleine-litanie/)
-- [Alleluia (zondag)](/koormappen/hemelum/liturgie-zondag/alleluia/)
+- [Vredeslitanie (zondag)](/koormappen/hemelum/liturgie-zondag/01-vredeslitanie/)
+- [Eerste kleine litanie (zondag)](/koormappen/hemelum/liturgie-zondag/03-eerste-kleine-litanie/)
+- [Alleluia (zondag)](/koormappen/hemelum/liturgie-zondag/09-prokimen-alleluia/)
 
 {{< navbuttons "Catalogus en koormappen|/handleiding/start/catalogus-en-koormappen/" "pdf|/handleiding/scripts/pdf/" >}}

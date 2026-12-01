@@ -173,7 +173,7 @@ een MuseScore-partituur nooit op dezelfde korte naam.
 (`….mvsa.mscz.mp3`, `….mscz.mscz…`). Score-IR en from-ir MusicXML horen
 alleen bij een canonieke `.mvsa` (scherm via OSMD); bij alleen een
 basis-`.mscz` is het schermbeeld de `.mscz.svg` (of `-1.svg`, `-2.svg`,
-…). Zie [cleanup-chained-products](../scripts/cleanup-chained-products/).
+…). Zie [cleanup-chained-products](../../scripts/cleanup-chained-products/).
 
 Deze regel sluit aan bij VSA-tooling (`stem.brontype.doeltype`). In de
 bibliotheek is die vorm **normatief voor nieuwe en vernieuwde producten**.
@@ -195,7 +195,7 @@ verplichte product-`.tekstblad.pdf` meer; geen Coria uit dit spoor.
   (wel als je dat bestand expliciet als pad doorgeeft).
 - `{stam}.mscz.score-ir.json` / `{stam}.mscz.from-ir.musicxml` — horen
   niet bij basis-`.mscz`; opruimen met
-  [cleanup-chained-products](../scripts/cleanup-chained-products/).
+  [cleanup-chained-products](../../scripts/cleanup-chained-products/).
 - Bestanden onder `content-source\input\` — werkvoorraad, geen publicatiebron.
 
 ## Publicatiesporen en publicatiecontroles
@@ -385,9 +385,9 @@ manueel: true
 
 ## Zie ook
 
-- [Werktrajecten](../werktrajecten/) — pijplijnen per spoor
-- [check](../scripts/check/) · [products (vsa)](../scripts/vsa-products/) · [validate](../scripts/validate/)
-- [Woorden](woorden/)
+- [Werktrajecten](../../werktrajecten/) — pijplijnen per spoor
+- [check](../../scripts/check/) · [products (vsa)](../../scripts/vsa-products/) · [validate](../../scripts/validate/)
+- [Woorden](../woorden/)
 - Repo-contract (kort): [docs/publicatiecontrole.md](https://github.com/orthodox-ronl/bibliotheek/blob/development/docs/publicatiecontrole.md)
 - Tooling-conventie: [bestandsnaamgeving](https://orthodox-ronl.github.io/VSA-tooling/formats/canonical-checklists/#bestandsnaamgeving-conventie)
 

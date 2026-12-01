@@ -14,13 +14,13 @@ weight: 20
   `liturgie-weekdagen\` — sectie-`_index.md` of slot-`index.md` + `bieb`
   (geen basispartituur-bestanden)
 - Register: `content-source\input\werkvoorraad.md`; bestaand id via catalogus/[Zoeken](/overzichten/zoeken/); Hemelum-naslag: [Id-register](/overzichten/id-register/)
-- Lifecycle: [Levenscyclus](levenscyclus/) — Werkbank vs Catalogus
+- Lifecycle: [Levenscyclus](../levenscyclus/) — Werkbank vs Catalogus
 {{< /cue >}}
 
 **Wat je nu doet:** vier soorten plekken uit elkaar houden. Anders verdwijnt
 het origineel, of komt een half af bestand op de publieke site. In de
-[Werkbank](werkbank/) horen input en `_werk`; in de
-[Catalogus](catalogus/) de canonieke bron onder `catalogus\`.
+[Werkbank](../werkbank/) horen input en `_werk`; in de
+[Catalogus](../catalogus/) de canonieke bron onder `catalogus\`.
 
 Een **catalogus-uitvoeringsvorm** is één map in de catalogus met
 `index.md` en de bestanden die koorleden oefenen (basispartituur, PDF, Coria, VSA of
@@ -76,7 +76,7 @@ niet. Zoeken: [Zoeken](/overzichten/zoeken/). Hemelum-naslag:
 ## Klaar als
 
 Voor een willekeurig bestand kun je zeggen: input, tussenwerk, catalogus,
-of koormap — en of je in de [Werkbank](werkbank/) of
-[Catalogus](catalogus/) zit.
+of koormap — en of je in de [Werkbank](../werkbank/) of
+[Catalogus](../catalogus/) zit.
 
 {{< navbuttons "Wat heb je nodig|/handleiding/start/wat-heb-je-nodig/" "Levenscyclus|/handleiding/start/levenscyclus/" >}}
