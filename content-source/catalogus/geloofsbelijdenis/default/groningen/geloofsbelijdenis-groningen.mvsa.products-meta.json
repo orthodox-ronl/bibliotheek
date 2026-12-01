@@ -1,0 +1,55 @@
+{
+  "schema": 3,
+  "bron": "geloofsbelijdenis-groningen.mvsa",
+  "bron_sha256": "8b77da0be7688f04569588858de23cf0b2057260ea7e365b4e19db906288a9e4",
+  "invoer": {
+    "bron": "8b77da0be7688f04569588858de23cf0b2057260ea7e365b4e19db906288a9e4",
+    "woorden": "0b0c1c20fee741944b9b49c1d74c5560c5c8d97cbf83ab3900fdd61389e40bb1",
+    "template": "",
+    "recept": 1,
+    "sha256": "a6f1b3ace4e2cfd731959131a702c2aa1242cfe005a4108fd2e68b6bbd104fdb"
+  },
+  "generated_at": "2026-11-30T13:46:29+00:00",
+  "products": {
+    "from-ir": {
+      "file": "geloofsbelijdenis-groningen.mvsa.from-ir.musicxml",
+      "sha256": "b54919d6269a78aee9806424651768a14ca5a22cf0cd1d8dfc56db49ae8ae656",
+      "generated_at": "2026-11-29T22:03:55+00:00"
+    },
+    "lyrics": {
+      "file": "geloofsbelijdenis-groningen.mvsa.lyrics.txt",
+      "sha256": "097a59e14d1fff9ab81e366f685e7f35f7bbc287090e36d1041b18b90d5500b0",
+      "generated_at": "2026-11-29T22:03:55+00:00"
+    },
+    "mp3": {
+      "file": "geloofsbelijdenis-groningen.mvsa.mp3",
+      "sha256": "512ad7dd75ff272089c8c07df6d9f60b15b2dd84146fb49816ca8a98371429ea",
+      "generated_at": "2026-11-29T22:03:55+00:00"
+    },
+    "mxl": {
+      "file": "geloofsbelijdenis-groningen.mvsa.mxl",
+      "sha256": "a950703a6a0265ff47164beef43ce4bd71b388aa15540ea3b6514577499c15f8",
+      "generated_at": "2026-11-29T22:04:03+00:00"
+    },
+    "mxl-translit": {
+      "file": "geloofsbelijdenis-groningen.mvsa.translit.mxl",
+      "sha256": "01fc9a34b64503ce786278aea7a443fb221c065f9c0734de0a83db2443dab466",
+      "generated_at": "2026-11-29T22:04:03+00:00"
+    },
+    "score-ir": {
+      "file": "geloofsbelijdenis-groningen.mvsa.score-ir.json",
+      "sha256": "d26b2e65b7dfaa94eeeedb57495562cd1496edb75c63bc2220fe2493791f6bd9",
+      "generated_at": "2026-11-29T22:03:55+00:00"
+    },
+    "svg": {
+      "file": "geloofsbelijdenis-groningen.mvsa.svg",
+      "sha256": "673e13ccfa85fcdf394620617ec81f6806b334cd72278f905c9c5a05c7c0fd85",
+      "generated_at": "2026-11-30T13:46:29+00:00"
+    },
+    "svg-translit-cyrl": {
+      "file": "geloofsbelijdenis-groningen.mvsa.translit-cyrl.svg",
+      "sha256": "86e65a7e64411e351a3c5adf1c68da54f9cfe73137aaa265b431236acf86bac3",
+      "generated_at": "2026-11-30T13:46:29+00:00"
+    }
+  }
+}

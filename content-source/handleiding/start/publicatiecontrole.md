@@ -154,7 +154,8 @@ De **publicatiestam** is de bestandsnaam zonder extensies:
 `{zangstuk-id}-{variant-id}-{uitvoeringsvorm-id}`
 
 Alleen kleine letters, cijfers, `_` en `-` — **geen spaties**.
-Voorbeeld: `trisagion-8a-nederlands-hemelum`.
+Voorbeeld: `trisagion-8a-nederlands-hemelum`. Is het variant-id `default`,
+dan valt dat uit de stam weg: `onze-vader-hemelum`.
 
 ### Bron versus afgeleide
 

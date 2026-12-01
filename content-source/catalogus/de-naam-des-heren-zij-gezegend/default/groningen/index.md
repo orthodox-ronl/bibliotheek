@@ -1,4 +1,5 @@
 ---
+url: /catalogus/de-naam-des-heren-zij-gezegend/groningen/
 publicatiestatus: reviewable
 automatische_inhoud: false
 ---

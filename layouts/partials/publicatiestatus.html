@@ -29,7 +29,7 @@
     {{- $rel := strings.TrimPrefix "catalogus/" $dir -}}
     {{- $segs := split $rel "/" -}}
     {{- if eq (len $segs) 3 -}}
-      {{- $biebId = partial "catalogus-canonical-id.html" (delimit $segs "/") -}}
+      {{- $biebId = partial "catalogus-uiterlijk-id.html" (partial "catalogus-canonical-id.html" (delimit $segs "/")) -}}
     {{- end -}}
   {{- end -}}
 {{- end -}}

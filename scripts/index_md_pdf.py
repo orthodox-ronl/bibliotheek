@@ -41,6 +41,7 @@ if str(_SCRIPTS) not in sys.path:
 
 import weergave  # noqa: E402
 import weergave  # noqa: E402
+from catalogus import inwendig_id, uiterlijk_pad  # noqa: E402
 from inzet_regel import inzet_bron, inzet_regel  # noqa: E402
 from cli_style import (  # noqa: E402
     add_verbose_argument,
@@ -1119,7 +1120,7 @@ def parse_page_flows(text: str) -> list[PageFlow]:
             continue
 
         id_m = _ID.search(params)
-        uv_id = id_m.group(1).strip() if id_m else None
+        uv_id = inwendig_id(id_m.group(1).strip()) if id_m else None
         onderdeel = _parse_onderdeel(params)
         self_closing = params.rstrip().endswith("/")
 
@@ -1932,7 +1933,9 @@ def _install_pdf(src: Path, dest: Path) -> None:
 def _inzet_id(source: Path) -> str | None:
     """Zelfde id als ``data-inzet-id`` op het scherm (map t.o.v. content-source)."""
     try:
-        return source.resolve().parent.relative_to(CONTENT.resolve()).as_posix()
+        return uiterlijk_pad(
+            source.resolve().parent.relative_to(CONTENT.resolve()).as_posix()
+        )
     except ValueError:
         return None
 

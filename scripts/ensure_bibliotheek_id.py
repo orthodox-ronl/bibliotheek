@@ -14,6 +14,7 @@ import sys
 import zipfile
 from pathlib import Path
 
+from catalogus import uiterlijk_id
 from sync_mscz_products import collect_mscz, is_print_mscz
 from sync_vsa_products import folder_is_handmatig
 
@@ -93,7 +94,8 @@ def collect_basispartituren(root: Path) -> list[tuple[Path, str]]:
         ident = id_from_catalogus_path(mscz)
         if not ident:
             continue
-        out.append((mscz, ident))
+        # In het bestand (colofon) staat de openbare vorm, zonder default.
+        out.append((mscz, uiterlijk_id(ident)))
     out.sort(key=lambda item: item[1])
     return out
 

@@ -30,6 +30,8 @@ from catalogus import (  # noqa: E402
     complete_new_ref,
     interactive_disambiguate,
     publication_stem_dest_name,
+    zet_leaf_url,
+    id_from_path,
     ref_folder,
     resolve_existing_ref,
     slash_to_stem,
@@ -503,6 +505,17 @@ def hernoem(old_raw: str, new_raw: str, *, dry_run: bool) -> int:
         if not dry_run:
             bieb_fs.write_text(path, updated)
     print(f"  tekstbestanden bijgewerkt: {n_files} (~{n_hits} treffers)", flush=True)
+
+    if not dry_run:
+        # Openbaar adres (url:) volgt het nieuwe id.
+        for index in sorted(ref_folder(new_slash).rglob("index.md")):
+            leaf = id_from_path(index)
+            if not leaf:
+                continue
+            text = index.read_text(encoding="utf-8")
+            nieuw = zet_leaf_url(text, leaf)
+            if nieuw != text:
+                bieb_fs.write_text(index, nieuw)
 
     if all_doubt:
         print(

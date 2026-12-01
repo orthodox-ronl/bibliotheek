@@ -291,7 +291,7 @@
 {{- end -}}
 {{- $inzetId := "" -}}
 {{- with $p.File -}}
-  {{- $inzetId = strings.TrimSuffix "/" (replace .Dir "\\" "/") -}}
+  {{- $inzetId = partial "catalogus-uiterlijk-pad.html" (strings.TrimSuffix "/" (replace .Dir "\\" "/")) -}}
 {{- end -}}
 {{- $melodie := false -}}
 {{- if and (not $inzetSrc) (not $sectie) $inzetId -}}
