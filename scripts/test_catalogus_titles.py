@@ -13,7 +13,7 @@ from catalogus import (
     title_hint_from_source,
     words_title,
 )
-from check_catalogus_leaf_titles import find_issues
+from check_catalogus_leaf_titles import find_issues, naam_issues
 
 
 def test_words_and_section_title() -> None:
@@ -92,3 +92,8 @@ def test_uiterlijke_vorm_zonder_default():
     tekst = zet_leaf_url("---\ntitle: x\n---\nbody\n", "onze-vader/default/hemelum")
     assert tekst == "---\nurl: /catalogus/onze-vader/hemelum/\ntitle: x\n---\nbody\n"
     assert zet_leaf_url(tekst, "a/gewoon/b") == "---\ntitle: x\n---\nbody\n"
+
+
+def test_bewaking_bestandsnaam_met_default() -> None:
+    assert naam_issues(["content-source/catalogus/z/default/uv/z-uv.mscz"]) == []
+    assert len(naam_issues(["content-source/catalogus/z/default/uv/z-default-uv.mscz"])) == 1
