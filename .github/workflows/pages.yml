@@ -1,9 +1,10 @@
 # Deploy bibliotheek to GitHub Pages.
 # - push main         -> productie (gh-pages root); VSA-tooling PINNED
-# - push development  -> preview (gh-pages:/preview/); VSA-tooling FLOAT @main
+# - push development  -> preview (gh-pages:/preview/); VSA-tooling PINNED
 # - andere branch     -> alleen controle en bouw; een proefsite (branch-preview)
 #                        verschijnt alleen op verzoek: Run workflow op die
-#                        branch met het vakje «proefsite». VSA-tooling FLOAT.
+#                        branch met het vakje «proefsite». VSA-tooling FLOAT
+#                        (tooling-development).
 # URL prod:        https://orthodox-ronl.github.io/bibliotheek/
 # URL development: https://orthodox-ronl.github.io/bibliotheek/preview/
 # Branch-previews van gemergede of verwijderde takken: opgeruimd bij de
@@ -107,7 +108,7 @@ jobs:
             echo "keep_files=false" >> "$GITHUB_OUTPUT"
             # WIP-PDF lokaal-eerst; anders R2 production/ (docs/plans/pdf-r2.md).
             echo "hugo_config=hugo.toml,hugo.pdf-assets.preview.toml" >> "$GITHUB_OUTPUT"
-            # products-meta nog niet op tooling main (PR VSA-tooling#58): pin.
+            # Zelfde tooling-versie als productie (vsa-tooling.pin).
             echo "tooling_mode=pin" >> "$GITHUB_OUTPUT"
             ref="$(tr -d '[:space:]' < vsa-tooling.pin | head -n1)"
             if [[ -z "$ref" ]]; then

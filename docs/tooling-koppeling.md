@@ -57,12 +57,12 @@ naar tooling voor S8/melisma; voegt geen tweede checklist toe.
    dupliceren die logica niet.
 
 3. **Float vs pin**
-   - Branch **`development`** (preview-CI): **float** op
-     `orthodox-ronl/VSA-tooling@development` — nieuwe tools op tooling-development
-     worden hier meteen meegenomen (tooling-`main` volgt pas na akkoord).
-   - Branch **`main`** (productie): **pin** via [`vsa-tooling.pin`](../vsa-tooling.pin)
-     (commit-SHA of tag). Bump het pin-bestand bewust als productie een
-     nieuwere tooling mag gebruiken.
+   - Branches **`main`** (productie) en **`development`** (preview): **pin** via
+     [`vsa-tooling.pin`](../vsa-tooling.pin) (commit-SHA of tag). Preview en
+     productie gebruiken dus dezelfde tooling. Bump het pin-bestand bewust
+     (`scripts\bump-vsa-tooling-pin.cmd`) als een nieuwere tooling-versie mag.
+   - Overige branches (proefsite op verzoek): **float** op
+     `orthodox-ronl/VSA-tooling@development`.
 
 ## Installatie
 
@@ -119,8 +119,8 @@ Workflow Pages bepaalt de ref:
 
 | Trigger-branch                      | Mode  | Ref                         |
 | ----------------------------------- | ----- | --------------------------- |
-| `development` (en feature-branches) | float | `development`               |
-| `main`                              | pin   | regel uit `vsa-tooling.pin` |
+| `main` en `development`             | pin   | regel uit `vsa-tooling.pin` |
+| overige branches (proefsite)        | float | `development`               |
 
 ## Pin bumpen
 
