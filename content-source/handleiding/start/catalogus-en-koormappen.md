@@ -48,7 +48,7 @@ een map (feest, collectie, parochiekeuze) komen daarna.
 ## Bouwstenen in een koormap
 
 Een koormap is geen platte lijst “één zangstuk = één pagina”. De
-[liturgiemappen Hemelum](/koormappen/hemelum/liturgie/) (zondag /
+[liturgiemappen Hemelum](/koormappen/hemelum/liturgie-zondag/) (zondag /
 weekdagen) zijn een
 **inhoudsopgave van liturgische plekken**. Een titel in die inhoudsopgave
 kan naar één zangstuk wijzen, of naar een **hoofdstuk** met meerdere
@@ -97,11 +97,11 @@ stukken) of **Alleen voor dit stuk** (de knop wordt dan oranje):
 In het venster en in de pagina-PDF (daar boven elk stuk in VSA-notatie, en
 zoals genoteerd) staat een regel zoals
 `F majeur; SATB: A,F,C,F (mi,do,so,do)`; `+` of `-` is een octaaf boven of
-onder het do-octaaf. Zie [pdf](../scripts/pdf/). De keuzes blijven op het
+onder het do-octaaf. Zie [pdf](../../scripts/pdf/). De keuzes blijven op het
 eigen apparaat en in die browser.
-Pagina-PDF bouwen: [pdf](../scripts/pdf/).
+Pagina-PDF bouwen: [pdf](../../scripts/pdf/).
 
-**Spiekbriefje voor beheerders:** [Koormap-blad schrijven](koormap-blad/).
+**Spiekbriefje voor beheerders:** [Koormap-blad schrijven](../koormap-blad/).
 Normatieve specificatie in de repository:
 [koormap-paginataal](https://github.com/orthodox-ronl/bibliotheek/blob/development/docs/specs/koormap-paginataal.md).
 
@@ -172,7 +172,7 @@ Elke catalogus-pagina (`_index.md` of leaf-`index.md`) heeft minstens:
 | ---------------------- | --------------------------------------------------------------------------------------------------------------- |
 | `publicatiestatus`     | Wat koorleden mogen verwachten (`voorzien` / `concept` / `reviewable` / `productie`)                            |
 | `automatische_inhoud`  | Sectie: meestal `true` (kindlijst). Leaf: altijd `false` (score via `bieb`)                                     |
-| `gebreken`             | Optioneel op leaf, variant- of zangstuk-`_index`: ernstige gebreken; overerft naar leaves ([Status en check](../publiceren/2-status-en-check/)) |
+| `gebreken`             | Optioneel op leaf, variant- of zangstuk-`_index`: ernstige gebreken; overerft naar leaves ([Status en check](../../publiceren/2-status-en-check/)) |
 | `gebreken_toelichting` | Optioneel bij `gebreken`: korte uitleg; dichtstbijzijnde wint                                                   |
 
 Ids komen uit het **pad** (`zangstuk/variant/uitvoeringsvorm`). Tooling en
@@ -184,7 +184,7 @@ hoofdtitel (`# …`): de site toont al één titel boven de partituur. De body
 is meestal alleen de regel met `bieb`. De PDF achter het **download-icoon**
 (`index.md.pdf`) volgt dezelfde bladintentie; zie het plan
 `docs/plans/catalogus-index-md-pdf.md` en het script
-[pdf](../scripts/pdf/).
+[pdf](../../scripts/pdf/).
 
 ### Afleiding per laag
 
@@ -386,7 +386,7 @@ In **elke** leaf-map liggen bron en afgeleiden naast elkaar (siblings):
 Formaat is **geen** id-laag: geen aparte map `pdf/` of `mxl/` onder de
 leaf. PDF, MusicXML en audio blijven siblings van de bron in dezelfde
 uitvoeringsvorm-map. Detail:
-[Publicatiecontrole](publicatiecontrole/).
+[Publicatiecontrole](../publicatiecontrole/).
 
 ### Koormap: alleen `bieb`
 
@@ -399,7 +399,7 @@ wanneer dat in de leaf-naam zit:
 {{</* bieb id="prijslied/bisschop-gregorios/hemelum-ksl" */>}}
 ```
 
-Korte woordenlijst: [Woorden](woorden/) (regel **Taal-suffix**).
+Korte woordenlijst: [Woorden](../woorden/) (regel **Taal-suffix**).
 Bestaande ids: [Zoeken](/overzichten/zoeken/) of de catalogus.
 Hemelum-reserveringen: [Id-register](/overzichten/id-register/).
 

@@ -88,7 +88,7 @@ scripts\products.cmd --verbose
 # SEE ALSO
 
 - [products-changed](../products-changed/) — alleen git-gewijzigde bronnen
-- [all-products](../all-products/)
+- [all-products](../products/)
 - [cleanup-chained-products](../cleanup-chained-products/)
 - [check](../check/)
 - [Publicatiecontrole](../../start/publicatiecontrole/)

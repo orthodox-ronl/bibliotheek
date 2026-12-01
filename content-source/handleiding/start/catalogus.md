@@ -11,7 +11,7 @@ De **catalogus** is de lifecycle-fase waarin de uitvoeringsvorm een
 `content-source\catalogus\<zangstuk>\<variant>\<uitvoeringsvorm>\`.
 Afgeleide producten (PDF, Coria-`.mxl`, audio, …) horen bij die bron via
 de bestaande productscripts en publicatiecontrole. Overzicht:
-[Levenscyclus](levenscyclus/).
+[Levenscyclus](../levenscyclus/).
 
 {{< cue >}}
 1. Canonieke bron bewerken in de catalogusmap (niet opnieuw vanuit
@@ -31,11 +31,11 @@ de bestaande productscripts en publicatiecontrole. Overzicht:
 | Zelfde map: `{stam}.mscz.mxl`, `.vsa.svg`, `.mp3`, … | **Afgeleiden** (siblings); vernieuwen via products |
 | `koormappen\…\index.md` | View: verwijst met `bieb`, bevat geen partituurbestanden |
 
-Namen: [Publicatiecontrole](publicatiecontrole/). Model:
-[Catalogus en koormappen](catalogus-en-koormappen/). Taalvarianten
+Namen: [Publicatiecontrole](../publicatiecontrole/). Model:
+[Catalogus en koormappen](../catalogus-en-koormappen/). Taalvarianten
 (NL / kerkslavisch): geen suffix = Nederlands; andere talen als suffix
 (`-ksl`, …) —
-[Taalvarianten](catalogus-en-koormappen/#taalvarianten-op-de-uitvoeringsvorm).
+[Taalvarianten](../catalogus-en-koormappen/#taalvarianten-op-de-uitvoeringsvorm).
 
 ## Wat je mag wijzigen vs. regenereren
 
@@ -47,7 +47,7 @@ Namen: [Publicatiecontrole](publicatiecontrole/). Model:
 
 Bij `manueel: true` houd je PDF/MXL zelf bij; de
 automatische productcontrole slaat die map over. Zie
-[Print-vel](../werktrajecten/print-vel/).
+[Print-vel](../../werktrajecten/print-vel/).
 
 ## Pijplijnen en scripts in deze fase
 
@@ -76,7 +76,7 @@ verwijst alleen:
 {{</* bieb id="zangstuk/variant/uitvoeringsvorm" */>}}
 ```
 
-Zie [Catalogus en koormap](../publiceren/1-bladermap/). Een
+Zie [Catalogus en koormap](../../publiceren/1-bladermap/). Een
 uitvoeringsvorm mag in de catalogus staan zonder koormap (special page
 [Ongerefereerd](/overzichten/speciaal/ongerefereerd/)).
 
@@ -85,7 +85,7 @@ uitvoeringsvorm mag in de catalogus staan zonder koormap (special page
 Op `index.md` (bibliotheek én koormap): `voorzien`, `concept`,
 `reviewable`, `productie`. Na `bieb accepteer` staat meestal
 `reviewable`. `productie` alleen bewust. Detail:
-[Status en check](../publiceren/2-status-en-check/).
+[Status en check](../../publiceren/2-status-en-check/).
 
 ## Kopieerbaar blok (na bronwijziging)
 

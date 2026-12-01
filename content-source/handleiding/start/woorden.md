@@ -10,7 +10,7 @@ weight: 30
 - **basispartituur** / basispartituur-`.mscz` = canonieke MuseScore-partituur (hier bewerk je; daarna normaliseren). Bronextensie `.mscz`; afgeleiden `{stam}.mscz.mxl` / `{stam}.mscz.svg`
 - **handmatig MuseScore-blad** = gewone `{stam}.mscz` in een map met `manueel: true` (vervangt het oude `.print.mscz`)
 - **versheidscontrole** = sibling bestaat + herkomststempel past bij bron; meet/meldt alleen
-- **publicatiecontrole** = versheidscontrole op site-producten; zie [Publicatiecontrole](publicatiecontrole/)
+- **publicatiecontrole** = versheidscontrole op site-producten; zie [Publicatiecontrole](../publicatiecontrole/)
 - **importcontrole** = versheidscontrole op bewerk-/importvorm (bijv. `.mscz.mvsa`); zie [import-mvsa](/handleiding/scripts/import-mvsa/)
 - **geldigheidscontrole** = `vsa validate` / `mvsa validate` / …
 - **manueel** / **manual** = frontmatter op catalogus-`index.md` (`manueel: true` of `manual: true`): PDF/MXL niet auto-bijwerken
@@ -45,14 +45,14 @@ commando’s en mappen kloppen.
 | Extensie | In het kort | Wat jij ermee doet |
 | --- | --- | --- |
 | basispartituur-`.mscz` | MuseScore 4-bestand; bron voor Coria en scherm-SVG | Openen, nakijken, opslaan; daarna `scripts\layout.cmd`; afgeleiden `{stam}.mscz.mxl` / `{stam}.mscz.svg` |
-| handmatig `.mscz` | Zelfde soort MuseScore-bestand, map met `manueel: true` | Alleen in MuseScore bewerken; PDF handmatig; geen automatische publicatiecontrole — zie [Publicatiecontrole](publicatiecontrole/) |
+| handmatig `.mscz` | Zelfde soort MuseScore-bestand, map met `manueel: true` | Alleen in MuseScore bewerken; PDF handmatig; geen automatische publicatiecontrole — zie [Publicatiecontrole](../publicatiecontrole/) |
 | `.mxl` / `.mvsa.mxl` / `.mscz.mxl` | Samengeperste MusicXML (**afgeleide**) | Naar Coria; of (na opkuisen) als start voor een nieuwe basispartituur. Nooit roundtrip: `.mscz` → `.mxl` → weer `.mscz` gooit de layout weg. |
 | `index.md.pdf` | Blad-PDF | **Download-icoon** in de nav; zie [pdf](/handleiding/scripts/pdf/) |
 | `.mp3` / `.mvsa.mp3` e.d. | Preview-audio (afgeleide) | Beluisteren op de site; maken met `products --kinds audio` |
 | `.vsa` | VSA-notatie | Schrijven in een editor; `products --kinds vsa` maakt `.vsa.svg` (scherm) en met zetting `.vsa.mvsa`; `check` controleert die — zie [.vsa schrijven](/handleiding/vsa/1-vsa-schrijven/) |
 | `.mvsa` | Meerstemmige tekstbron | Schrijven/valideren met `mvsa`; producten via `products --kinds mvsa` (Coria-`.mxl`, koormap-SVG, Score-IR + OSMD-MusicXML) — zie [mvsa](/handleiding/werktrajecten/mvsa/) |
 
-**Namen en publicatiecontrole:** [Publicatiecontrole](publicatiecontrole/) (bron vs afgeleide,
+**Namen en publicatiecontrole:** [Publicatiecontrole](../publicatiecontrole/) (bron vs afgeleide,
 sha-stamps, wat CI controleert). Repo-kort: `docs/publicatiecontrole.md`.
 
 **Opkuisen** = inhoudelijke opschoning: stemmen en notenbalken goed zetten,
@@ -73,7 +73,7 @@ lettergrepen synchroon met noten. MusicXML: `scripts\opkuisen.cmd`. Bij een
 | **Catalogus** (sectie) | Hugo-sectie onder `catalogus\`: alle oefenbestanden per uitvoeringsvorm; mag stukken bevatten zonder koormap |
 | **Catalogus-id** | Drie segmenten `[a-z0-9_-]+`, bijv. `trisagion/8a-nederlands/hemelum` (colofon in `.mscz`: regel `Bibliotheek-id:`) |
 | **Variant-id `default`** | Middelste laag als er maar één variant is (bijv. `eniggeboren-zoon/default/hemelum`) |
-| **Taal-suffix** | Op **uitvoeringsvorm-id** (leaf): geen suffix = Nederlands; andere talen als suffix (`-ksl`, later `-en`, …); `-nl-ksl` = mengvorm (zeldzaam). Geen losse `-nl`. Legacy: taal in variant (`8a-nederlands`). Zie [Catalogus en koormappen](catalogus-en-koormappen/#taalvarianten-op-de-uitvoeringsvorm) |
+| **Taal-suffix** | Op **uitvoeringsvorm-id** (leaf): geen suffix = Nederlands; andere talen als suffix (`-ksl`, later `-en`, …); `-nl-ksl` = mengvorm (zeldzaam). Geen losse `-nl`. Legacy: taal in variant (`8a-nederlands`). Zie [Catalogus en koormappen](../catalogus-en-koormappen/#taalvarianten-op-de-uitvoeringsvorm) |
 | **Koormap** | Geordende view (navigatieboom) voor een gelegenheid; geen basispartituur-bestanden in de slotmappen |
 | **Koormap-sectie** | Map met `_index.md` in de koormap: liturgische plek / hoofdstuk (kindlijst of eigen TOC) |
 | **Slot-pagina** | Map met `index.md` in de koormap: markdown plus `bieb` (geen catalogus-include in de oefenhoek) |

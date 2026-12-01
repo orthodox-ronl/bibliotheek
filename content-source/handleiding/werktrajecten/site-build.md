@@ -23,7 +23,7 @@ Koorleden en jij zien markdown, SVG’s, PDF’s en knoppen pas nadat de
 site is gebouwd. Productpipelines (`products --kinds vsa`, `products --kinds mscz`, …)
 draai je lokaal vóór `check`; CI controleert versheid maar schrijft die
 producten niet. Lifecycle van een uitvoeringsvorm:
-[Levenscyclus](../start/levenscyclus/).
+[Levenscyclus](../../start/levenscyclus/).
 
 ## Eindresultaat
 

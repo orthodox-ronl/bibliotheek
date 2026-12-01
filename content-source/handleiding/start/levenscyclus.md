@@ -22,7 +22,7 @@ lifecycle is voor beheerders die het materiaal maken.
   `content-source\catalogus\<zangstuk>\<variant>\<uitvoeringsvorm>\`;
   producten via `*-products`; `check --strict` groen.
 - Overgang Werkbank → Catalogus: `bieb accepteer` als de
-  [overgangscriteria](werkbank/#overgangscriteria) kloppen.
+  [overgangscriteria](../werkbank/#overgangscriteria) kloppen.
 - Overzicht open werk: `scripts\werkbank-status.cmd` en special page
   [Werkbank](/overzichten/speciaal/werkbank/).
 {{< /cue >}}
@@ -31,8 +31,8 @@ lifecycle is voor beheerders die het materiaal maken.
 
 | Fase | Waar bestanden horen | Kernvraag |
 | --- | --- | --- |
-| [Werkbank](werkbank/) | `input\<herkomst>\`, `_inbox\`, `_werk\<stam>\`; optioneel stub in de catalogus | “Waar werk ik dit stuk af?” |
-| [Catalogus](catalogus/) | `catalogus\<zangstuk>\<variant>\<uitvoeringsvorm>\` | “Wat is de canonieke bron, en zijn de producten vers?” |
+| [Werkbank](../werkbank/) | `input\<herkomst>\`, `_inbox\`, `_werk\<stam>\`; optioneel stub in de catalogus | “Waar werk ik dit stuk af?” |
+| [Catalogus](../catalogus/) | `catalogus\<zangstuk>\<variant>\<uitvoeringsvorm>\` | “Wat is de canonieke bron, en zijn de producten vers?” |
 
 Later kunnen er fases bij (bijvoorbeeld review of archief). Het model
 blijft hetzelfde: status per uitvoeringsvorm, fase-eigen pijplijnen,
@@ -70,9 +70,9 @@ bron leidt. Andere inputs blijven herkomst in `input\`, niet een tweede
 | Producten voor één map | `scripts\products.cmd --kinds all content-source\catalogus\…` |
 | Alles controleren | `scripts\check.cmd --strict` |
 
-Detail per fase: [Werkbank](werkbank/), [Catalogus](catalogus/).
-Productsporen: [Werktrajecten](../werktrajecten/). Mappen:
-[Waar ligt wat](waar-ligt-wat/).
+Detail per fase: [Werkbank](../werkbank/), [Catalogus](../catalogus/).
+Productsporen: [Werktrajecten](../../werktrajecten/). Mappen:
+[Waar ligt wat](../waar-ligt-wat/).
 
 ## Special pages
 

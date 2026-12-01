@@ -9,10 +9,10 @@ weight: 15
 Dit werktraject wijzigt een **catalogus-id** op zangstuk-, variant- of
 uitvoeringsvorm-niveau en houdt producten, tekstverwijzingen en
 passende koormap-slots in de pas. HOW-detail:
-[bieb hernoem](../scripts/bieb-hernoem/).
+[bieb hernoem](../../scripts/bieb-hernoem/).
 
 {{< cue >}}
-1. Bepaal oud en nieuw id (slash, dash, pad, of korte nieuw-vorm — zie [bieb hernoem](../scripts/bieb-hernoem/)).
+1. Bepaal oud en nieuw id (slash, dash, pad, of korte nieuw-vorm — zie [bieb hernoem](../../scripts/bieb-hernoem/)).
 2. Dry-run: `scripts\bieb.cmd hernoem <oud> <nieuw> --dry-run` (alias: `rename`)
 3. Uitvoeren zonder `--dry-run`.
 4. Zoekindex: `python scripts\build_zoek_index.py`
@@ -49,7 +49,7 @@ nieuwe naam.
 
 ## Volgorde
 
-1. Lees [Zangstuk-soorten](../start/zangstuk-soorten/). Controleer via
+1. Lees [Zangstuk-soorten](../../start/zangstuk-soorten/). Controleer via
    [Zoeken](/overzichten/zoeken/) of de catalogus of het nieuwe id al
    bestaat; Hemelum-reserveringen in het
    [Id-register](/overzichten/id-register/) — nieuw id mag niet botsen.
@@ -87,11 +87,11 @@ opnieuw gegenereerd; die horen vóór de push al kloppend te zijn.
 
 ## Zie ook
 
-- [bieb hernoem](../scripts/bieb-hernoem/)
-- [bieb verwijder](../scripts/bieb-verwijder/)
-- [bieb kopieer](../scripts/bieb-kopieer/)
-- [check](../scripts/check/)
-- [Opnemen in de catalogus](opnemen-in-catalogus/)
-- [Catalogus en koormappen](../start/catalogus-en-koormappen/)
+- [bieb hernoem](../../scripts/bieb-hernoem/)
+- [bieb verwijder](../../scripts/bieb-verwijder/)
+- [bieb kopieer](../../scripts/bieb-kopieer/)
+- [check](../../scripts/check/)
+- [Opnemen in de catalogus](../opnemen-in-catalogus/)
+- [Catalogus en koormappen](../../start/catalogus-en-koormappen/)
 
 {{< navbuttons "Opnemen|/handleiding/werktrajecten/opnemen-in-catalogus/" "Site-build|/handleiding/werktrajecten/site-build/" >}}

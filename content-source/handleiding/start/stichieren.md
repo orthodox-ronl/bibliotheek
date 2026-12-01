@@ -33,7 +33,7 @@ Navigatielabels: *Groningen 1*, *Groningen 2*, *Groningen*
 (`data/uitvoeringsvorm-link-titles.yaml`).
 
 Per leaf geldt **één** canonieke notatiebron (hier `.vsa`). Geen `.mvsa`
-ernaast in dezelfde map — zie [Publicatiecontrole](publicatiecontrole/).
+ernaast in dezelfde map — zie [Publicatiecontrole](../publicatiecontrole/).
 
 ## Wat in welke map zit
 

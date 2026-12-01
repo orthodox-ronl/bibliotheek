@@ -41,7 +41,7 @@ De canonieke `.vsa` (en het SVG) blijven zonder orthografische `-`.
 ## Bestanden en scripts
 
 - Lokaal maken: [products (audio)](/handleiding/scripts/audio-products/)
-- Alles tegelijk: [products](../products/)
+- Alles tegelijk: [products](../../scripts/products/)
 - Controle: [check](/handleiding/scripts/check/)
 - Namen: [Publicatiecontrole](/handleiding/start/publicatiecontrole/)
 
