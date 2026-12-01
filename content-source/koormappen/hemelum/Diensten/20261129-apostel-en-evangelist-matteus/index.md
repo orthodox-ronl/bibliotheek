@@ -22,7 +22,7 @@ Daar-om {/roe_}{/pen_} {\\de} he-mel-se mach{/ten} {/U} {/toe:_} *
 {\Gij} e-nig Mens{\lie_}{ven_}{\de_} [:]
 :::
 {{< witruimte klein >}}
-
+ 
 ## Tropaar H. Nicolaas van Myra (t.4)  ***Nls en Ksl***
 
 {{< bieb id="tropaar/nikolaas-van-myra-toon-4/hemelum" />}}
