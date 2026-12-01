@@ -114,6 +114,11 @@ def check_job(job: PaginaPdfJob) -> FolderStatus:
                 "niet. Eerst opnieuw overleggen (schermpartituur.md §2.1).",
             )
         )
+    from ci_producten import WACHT_OP_CI, splits_issues
+
+    issues, wacht = splits_issues("pdf", issues)
+    if wacht:
+        WACHT_OP_CI.append(_rel(job.md_path))
     return FolderStatus(
         dir=_bladermap_key(job.md_path),
         source=_rel(job.md_path),
@@ -199,6 +204,13 @@ def main(argv: list[str] | None = None) -> int:
     bad = [s for s in statuses if not s.ok]
     n_ok = len(statuses) - len(bad)
     from check_report import print_check_findings
+    from ci_producten import WACHT_OP_CI
+
+    if WACHT_OP_CI:
+        print(
+            f"Blad-PDF: {len(WACHT_OP_CI)} blad/bladen ontbreken of zijn verouderd; "
+            "de Pages-bouw maakt ze, de lokale site haalt ze van R2 (geen lokale fout)."
+        )
 
     print_check_findings(
         headline=(

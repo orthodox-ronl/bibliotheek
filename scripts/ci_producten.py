@@ -53,6 +53,8 @@ def lokaal_toegestaan() -> bool:
 
 def ci_maakt(kind_id: str, *, force: bool = False) -> bool:
     """True als dit soort lokaal zijn MuseScore-slots overslaat (CI maakt ze)."""
+    if kind_id == "pdf":
+        return pdf_door_ci()
     if kind_id not in CI_KINDS:
         return False
     if _in_ci() or force or lokaal_toegestaan():
@@ -63,11 +65,32 @@ def ci_maakt(kind_id: str, *, force: bool = False) -> bool:
 WACHT_OP_CI: list[str] = []  # bronpaden met producten die op de CI wachten
 
 
+def pdf_door_ci() -> bool:
+    """True als blad-PDF's lokaal niet gebouwd worden (Pages-bouw/R2 doet dat).
+
+    Lokaal bestaat een blad-PDF alleen om te bekijken; de lokale site haalt
+    ontbrekende PDF's van R2. Toch lokaal bouwen: ``BIEB_PDF_LOKAAL=1`` of
+    ``scripts\\pdf.cmd`` rechtstreeks.
+    """
+    if _in_ci():
+        return False
+    return os.environ.get("BIEB_PDF_LOKAAL", "").strip().lower() not in {
+        "1",
+        "true",
+        "yes",
+    }
+
+
+_PDF_CI_ISSUE_KINDS = frozenset({"missing_pdf", "stale_pdf"})
+
+
 def is_ci_issue(kind_id: str, issue_kind: str) -> bool:
     if kind_id == "mscz":
         return True
     if kind_id == "mvsa":
         return issue_kind in _MVSA_CI_ISSUE_KINDS
+    if kind_id == "pdf":
+        return issue_kind in _PDF_CI_ISSUE_KINDS
     return False
 
 

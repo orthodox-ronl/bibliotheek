@@ -374,3 +374,21 @@ class TestCiMaaktMuseScore:
         with mock.patch.dict("os.environ", {"CI": "true"}):
             blijft, wacht = cp.splits_issues("mscz", iss)
             assert (len(blijft), len(wacht)) == (3, 0)
+
+
+class TestPdfDoorCi:
+    def test_lokaal_door_ci_en_override(self) -> None:
+        import ci_producten as cp
+        from types import SimpleNamespace as NS
+        from unittest import mock
+
+        with mock.patch.dict("os.environ", {"CI": "", "BIEB_PDF_LOKAAL": ""}):
+            assert cp.pdf_door_ci()
+            iss = [NS(kind="missing_pdf"), NS(kind="stale_pdf"), NS(kind="grens_weergave")]
+            blijft, wacht = cp.splits_issues("pdf", iss)
+            assert [i.kind for i in blijft] == ["grens_weergave"]
+            assert len(wacht) == 2
+        with mock.patch.dict("os.environ", {"CI": "", "BIEB_PDF_LOKAAL": "1"}):
+            assert not cp.pdf_door_ci()
+        with mock.patch.dict("os.environ", {"CI": "true"}):
+            assert not cp.pdf_door_ci()
