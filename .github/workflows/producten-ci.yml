@@ -5,11 +5,12 @@
 # maakt CI deze producten; de uitvoer komt als branch + pull request, nooit
 # rechtstreeks in development.
 #
-# Starten: Actions -> «Producten in CI» -> Run workflow (veld «pad» leeg =
-# alles; «force» = ook wat al vers is opnieuw maken). Actions-menu kent de
-# workflow pas als hij op main staat; tot dan: push een tak met de naam
-#   ci-producten-proef  -> één stuk opnieuw maken, alleen een artifact;
-#   ci-producten-alles  -> de hele catalogus opnieuw maken, branch + PR.
+# Start: automatisch bij een push naar development waarin een bron (.mscz,
+# .mvsa, .vsa) verandert; of handmatig (Actions -> «Producten in CI» -> Run
+# workflow; «pad» leeg = hele catalogus, «force» = ook wat vers is opnieuw
+# maken). De CI maakt alleen wat ontbreekt of verouderd is en zet het in een
+# pull request (branch ci/producten-<run>). Push op de tak ci-producten-proef
+# maakt één stuk opnieuw en bewaart het alleen als artifact (proef).
 
 name: Producten in CI
 
@@ -29,7 +30,13 @@ on:
         type: boolean
         default: false
   push:
-    branches: [ci-producten-proef, ci-producten-alles]
+    branches: [development, ci-producten-proef]
+    # Alleen als een bron verandert (niet bij de svg's van de CI zelf: geen lus).
+    paths:
+      - 'content-source/catalogus/**/*.mscz'
+      - 'content-source/catalogus/**/*.mvsa'
+      - 'content-source/catalogus/**/*.vsa'
+      - '.github/workflows/producten-ci.yml'
 
 permissions:
   contents: write
@@ -45,9 +52,11 @@ jobs:
     name: Producten maken
     runs-on: ubuntu-latest
     env:
-      PAD: ${{ inputs.pad || (github.ref_name == 'ci-producten-alles' && 'content-source/catalogus') || 'content-source/catalogus/onze-vader/default/hemelum' }}
+      # Standaard de hele catalogus (maakt alleen wat ontbreekt of verouderd is);
+      # push op de proefbranch: één stuk, alleen een artifact.
+      PAD: ${{ inputs.pad || (github.ref_name == 'ci-producten-proef' && 'content-source/catalogus/onze-vader/default/hemelum') || 'content-source/catalogus' }}
       KINDS: ${{ inputs.kinds || 'mvsa,mscz' }}
-      FORCE: ${{ (inputs.force || github.event_name == 'push') && '--force-musescore' || '' }}
+      FORCE: ${{ inputs.force && '--force-musescore' || '' }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -127,7 +136,7 @@ jobs:
           retention-days: 7
 
       - name: Branch + pull request (alleen bij handmatig starten)
-        if: (github.event_name == 'workflow_dispatch' || github.ref_name == 'ci-producten-alles') && steps.wijz.outputs.aantal != '0'
+        if: github.ref_name != 'ci-producten-proef' && steps.wijz.outputs.aantal != '0'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
