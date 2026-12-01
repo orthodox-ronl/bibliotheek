@@ -28,6 +28,6 @@
 <p>Bron: {{ . }}</p>
 {{- end -}}
 {{- with $id -}}
-<p>Bibliotheek-id: {{ . }}</p>
+<p>Bibliotheek-id: {{ partial "catalogus-uiterlijk-id.html" . }}</p>
 {{- end -}}
 </div>

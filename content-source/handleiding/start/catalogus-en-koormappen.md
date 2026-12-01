@@ -356,6 +356,7 @@ bronbestand is er geen knop **pad**.
 | Cataloguspad          | `catalogus\<zangstuk>\<variant>\<uitvoeringsvorm>\` | `catalogus\prijslied\bisschop-gregorios\hemelum\` |
 | Catalogus-id (`bieb`) | `zangstuk/variant/uitvoeringsvorm`                  | `prijslied/bisschop-gregorios/hemelum`            |
 | Publicatiestam        | `{zangstuk}-{variant}-{uitvoeringsvorm}`            | `prijslied-bisschop-gregorios-hemelum`            |
+| Stam bij één variant  | `{zangstuk}-{uitvoeringsvorm}` (`default` valt weg) | `onze-vader-hemelum`                              |
 
 Voorbeeld-paar (nog niet per se in de catalogus; richting voor nieuw werk):
 

@@ -30,6 +30,8 @@
 {{- if and (ne $base "") $page.File -}}
   {{- $dir := strings.TrimSuffix "/" (replace $page.File.Dir "\\" "/") -}}
   {{- $rel := "" -}}
+  {{- /* Intern variant-id default niet in het openbare adres (r2_pdf_upload). */ -}}
+  {{- $dir = partial "catalogus-uiterlijk-pad.html" $dir -}}
   {{- if $dir -}}
     {{- $rel = printf "%s/%s" $dir $filename -}}
   {{- else -}}

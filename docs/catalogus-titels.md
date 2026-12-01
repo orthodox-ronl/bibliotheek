@@ -55,12 +55,14 @@ zoals «Standaard».
   menu's en broodkruimels slaan de laag over
   (`layouts/partials/catalogus-intern-sectie.html`).
 - Bronbestanden krijgen geen `titel:` / `@title` met `default` erin.
-- Besloten, nog niet gebouwd: ook adressen, bestandsnamen en getoonde
-  id's gebruiken naar buiten de korte vorm `zangstuk/uitvoeringsvorm`.
-  Oude adressen verwijzen dan niet door. Intern (map, `bieb id=`) blijft
-  de vorm `zangstuk/default/uitvoeringsvorm` bestaan. De regel «geen
-  weggelaten variant-id» geldt voor opslag en `bieb id=`, niet voor wat
-  de lezer ziet.
+- Bestandsnamen (publicatiestam) laten `default` weg:
+  `onze-vader-hemelum.mvsa` (`catalogus.slash_to_stem`).
+- Naar buiten geldt de korte vorm `zangstuk/uitvoeringsvorm`: adres
+  (`url:` in de leaf-`index.md`, gezet door `bieb accepteer`, bewaakt door
+  `check_catalogus_leaf_titles.py`), getoonde id's, zoekindex, inzet en
+  PDF-adres op R2. Oude adressen verwijzen niet door.
+- Opslag blijft `zangstuk/default/uitvoeringsvorm`. `bieb id=` en de
+  `bieb`-commando's accepteren ook de korte vorm (`catalogus.inwendig_id`).
 
 ### Overzichtsbomen (vast)
 

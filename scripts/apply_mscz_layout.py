@@ -40,7 +40,10 @@ def _resolve_id(explicit: str | None, path: Path) -> str | None:
 
     if explicit is not None:
         return normalize_bibliotheek_id(explicit)
-    return id_from_catalogus_path(path)
+    ident = id_from_catalogus_path(path)
+    from catalogus import uiterlijk_id
+
+    return uiterlijk_id(ident) if ident else None
 
 
 def _mxl_to_mscz(src: Path, out: Path) -> None:
