@@ -50,7 +50,7 @@ concurrency:
 jobs:
   maak:
     name: Producten maken
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # vast: libs voor MuseScore verschillen per Ubuntu-versie
     env:
       # Standaard de hele catalogus (maakt alleen wat ontbreekt of verouderd is);
       # push op de proefbranch: één stuk, alleen een artifact.
@@ -87,8 +87,15 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          sudo apt-get update -q
-          sudo apt-get install -y -q xvfb libfuse2t64 libnss3 libasound2t64 libxkbcommon-x11-0 libxcb-cursor0 fluidsynth ffmpeg || true
+          # Alleen wat MuseScore voor svg/mxl nodig heeft (geen ffmpeg/fluidsynth: geen audio in CI).
+          # Een mislukte installatie moet de stap laten falen (eerder verborg '|| true' dat).
+          for poging in 1 2 3; do
+            sudo apt-get update -q \
+              && sudo apt-get install -y -q --fix-missing xvfb libnss3 libasound2t64 \
+                   libxkbcommon-x11-0 libxcb-cursor0 libegl1 libopengl0 libglx0 \
+                && break
+            echo "apt poging $poging mislukt"; sleep 20
+          done
           tag=$(gh release list -R musescore/MuseScore --limit 30 --json tagName,isPrerelease --jq '[.[]|select(.isPrerelease|not)|select(.tagName|startswith("v4"))][0].tagName')
           echo "MuseScore release: $tag"
           gh release download "$tag" -R musescore/MuseScore -p '*x86_64.AppImage' -D /tmp/ms
