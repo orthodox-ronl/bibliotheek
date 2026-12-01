@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -63,6 +64,26 @@ def url_issues() -> list[str]:
     return issues
 
 
+def naam_issues(namen: list[str] | None = None) -> list[str]:
+    """Intern ``default`` mag niet in een gevolgde bestandsnaam komen."""
+    if namen is None:
+        try:
+            uit = subprocess.run(
+                ["git", "ls-files", "-z", "content-source/catalogus", "content-source/koormappen"],
+                cwd=REPO_ROOT,
+                capture_output=True,
+                check=True,
+            ).stdout.decode("utf-8")
+        except (OSError, subprocess.CalledProcessError):
+            return []
+        namen = [n for n in uit.split("\0") if n]
+    return [
+        f"{n}: bestandsnaam bevat het interne variant-id (haal '-default' uit de naam)"
+        for n in namen
+        if "-default-" in n.rsplit("/", 1)[-1]
+    ]
+
+
 def find_issues() -> list[str]:
     issues: list[str] = []
     data = _load_data_labels()
@@ -103,7 +124,7 @@ def main(argv: list[str] | None = None) -> int:
         help="Exit 1 bij problemen (standaard: waarschuwen, exit 0)",
     )
     args = parser.parse_args(argv)
-    issues = find_issues() + url_issues()
+    issues = find_issues() + url_issues() + naam_issues()
     if not issues:
         print("catalogus-titels: OK")
         return 0

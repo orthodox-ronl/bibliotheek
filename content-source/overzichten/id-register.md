@@ -178,12 +178,12 @@ of Speciaal.
 | `tweede-antifoon/zondag/` | `tweede-antifoon/zondag/hemelum` | `tweede-antifoon-zondag-hemelum` | mscz, mxl, pdf | |
 | `derde-antifoon/weekdagen/` | `derde-antifoon/weekdagen/hemelum` | `derde-antifoon-weekdagen-hemelum` | vsa, vsa.mxl | |
 | `derde-antifoon/zondag/` | `derde-antifoon/zondag/hemelum` | `derde-antifoon-zondag-hemelum` | mscz, mxl, pdf | Variant-id = koormap-mapnaam |
-| `eniggeboren-zoon/` | `eniggeboren-zoon/hemelum` | `eniggeboren-zoon-default-hemelum` | mscz, mxl, pdf | `default` = enige variant |
+| `eniggeboren-zoon/` | `eniggeboren-zoon/hemelum` | `eniggeboren-zoon-hemelum` | mscz, mxl, pdf | |
 | `kleine-intocht/zondag/` | `kleine-intocht/zondag/hemelum` | `kleine-intocht-zondag-hemelum` | mscz, mxl, pdf, mvsa | |
 | `kleine-intocht/weekdagen/` | `kleine-intocht/weekdagen/hemelum` | `kleine-intocht-weekdagen-hemelum` | mscz, mxl, pdf | |
 | `kleine-intocht/moeder-gods/` | `kleine-intocht/moeder-gods/hemelum` | `kleine-intocht-moeder-gods-hemelum` | mscz, mxl, pdf | |
-| `wij-hebben-het-ware-licht/` | `wij-hebben-het-ware-licht/hemelum` | `wij-hebben-het-ware-licht-default-hemelum` | mscz, mxl, pdf | |
-| `de-naam-des-heren-zij-gezegend/` | `de-naam-des-heren-zij-gezegend/groningen` | `de-naam-des-heren-zij-gezegend-default-groningen` | mscz, mxl, pdf | |
+| `wij-hebben-het-ware-licht/` | `wij-hebben-het-ware-licht/hemelum` | `wij-hebben-het-ware-licht-hemelum` | mscz, mxl, pdf | |
+| `de-naam-des-heren-zij-gezegend/` | `de-naam-des-heren-zij-gezegend/groningen` | `de-naam-des-heren-zij-gezegend-groningen` | mscz, mxl, pdf | |
 
 ### PRINT — koormap-vel (geen basispartituur-pijplijn)
 
