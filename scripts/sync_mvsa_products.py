@@ -624,9 +624,10 @@ class MvsaKind:
         )
         svg_outs = mvsa_svg_outputs(source)
         svg_exists = bool(svg_outs)
-        # Ontbrekende SVG mag als from-ir scherm dekt (OSMD); anders verplicht.
-        svg_covered = svg_exists or from_ir_ok
-        svg_stamp_ok = svg_fresh(source, digest) if svg_exists else from_ir_ok
+        # De SVG is verplicht: de blad-PDF's (Pages-bouw, zonder MuseScore) gebruiken
+        # hem altijd. Ontbreekt hij, dan maakt de CI hem (besluit 2026-12-01).
+        svg_covered = svg_exists
+        svg_stamp_ok = svg_fresh(source, digest) if svg_exists else False
         slots = [
             ProductSlot(
                 path=mxl,

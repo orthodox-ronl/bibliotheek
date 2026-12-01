@@ -198,7 +198,17 @@ def _append_svg_issues(issues: list[Issue], mvsa: Path, digest: str) -> None:
     from sync_mvsa_products import svg_fresh
     from translit_svg_products import translit_modi_for_source, translit_svgs_fresh
 
-    if not svg_fresh(mvsa, digest):
+    from sync_mvsa_products import mvsa_svg_outputs
+
+    if not mvsa_svg_outputs(mvsa):
+        issues.append(
+            Issue(
+                "missing_svg",
+                _rel(product_svg_for_mvsa(mvsa)),
+                "SVG ontbreekt (nodig voor de blad-PDF's; de CI maakt hem)",
+            )
+        )
+    elif not svg_fresh(mvsa, digest):
         svg = product_svg_for_mvsa(mvsa)
         issues.append(
             Issue("stale_svg", _rel(svg), "SVG ouder dan bron (herkomststempel/sidecar)")
