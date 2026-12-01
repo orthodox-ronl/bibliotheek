@@ -1,33 +1,40 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "kondak-zondag-toon-3-groningen.vsa",
-  "bron_sha256": "44736fcb5c67040eca8f685af82bafa5317f64051fe3431c7a81ccdb9a6121d4",
-  "generated_at": "2026-11-27T15:28:43+00:00",
+  "bron_sha256": "c2b9cc034f42d3af5b32bff603adcd5cfe735d75b298fd18470f0d274d142200",
+  "invoer": {
+    "bron": "c2b9cc034f42d3af5b32bff603adcd5cfe735d75b298fd18470f0d274d142200",
+    "woorden": "26f55204177a36a98d611be269a84ea2206f1e6fa0822b8d018ad7ce810a4890",
+    "template": "69f98c25e7c20610db7410b6f421b8332f7f3172626e6da5fa8a632d4c9aec73",
+    "recept": 1,
+    "sha256": "5f137b7de3c97a917966dda4a581f1b8aebb521e719921134e34e0ef7db4f0b2"
+  },
+  "generated_at": "2026-12-01T13:21:24+00:00",
   "products": {
     "lyrics": {
       "file": "kondak-zondag-toon-3-groningen.vsa.lyrics.txt",
-      "sha256": "777c17f59e787ec46d03193c269fea7ee6ce3c0a9fa5f945adab650dc0d9eaba",
-      "generated_at": "2026-11-27T15:21:30+00:00"
+      "sha256": "d2da6a3e3e3101db6e1665d7d028a4c61787a22f1dc9f5c95498bfb8b09a04a1",
+      "generated_at": "2026-12-01T13:21:23+00:00"
     },
     "mp3": {
       "file": "kondak-zondag-toon-3-groningen.vsa.mp3",
-      "sha256": "c4b390083412da37d992e0cb3ff96f76d8de76af98da83c57a56ae16c2bb291b",
-      "generated_at": "2026-11-27T15:21:30+00:00"
+      "sha256": "2b4083f26f667fa8535586f6a90bec858b6a42d23976d7771265110948770641",
+      "generated_at": "2026-12-01T13:21:23+00:00"
     },
     "mvsa": {
       "file": "kondak-zondag-toon-3-groningen.vsa.mvsa",
-      "sha256": "5cac94bfd6b9985266d1644cabfa0867fe850f86de497ce49d5bd0ca270f2474",
-      "generated_at": "2026-11-24T12:08:01+00:00"
+      "sha256": "1288337570265a8ece41b7ee6dd4064ba625cabf7fe63657865b67c03577f122",
+      "generated_at": "2026-12-01T13:21:23+00:00"
     },
     "svg": {
       "file": "kondak-zondag-toon-3-groningen.vsa.svg",
-      "sha256": "5d2951474b29e321444ce0dfa5ff7b41b43f860274e4766a354662a6742cc658",
-      "generated_at": "2026-11-27T15:28:43+00:00"
+      "sha256": "c5a6f9ddd1a133aa7bccf36e9befd2d2a99b8c80fc71a681456dd740408a6bee",
+      "generated_at": "2026-12-01T13:21:24+00:00"
     },
     "svg-translit-cyrl": {
       "file": "kondak-zondag-toon-3-groningen.vsa.translit-cyrl.svg",
-      "sha256": "32b10ed69636b2f52a160b372f2f9b358362a646080d615e2850787810750d2c",
-      "generated_at": "2026-11-27T15:21:31+00:00"
+      "sha256": "d2985a4acefa213de506307e06c003af8a4a9c0ae237f4052b76bb58dc5647a4",
+      "generated_at": "2026-12-01T13:21:24+00:00"
     }
   }
 }
