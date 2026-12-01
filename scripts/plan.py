@@ -26,7 +26,7 @@ import sys
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
-from ci_producten import ci_maakt
+from ci_producten import ci_maakt, pdf_door_ci
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_ROOT = REPO_ROOT / "content-source" / "catalogus"
@@ -221,6 +221,7 @@ def beoordeel_pdfs(plan: Plan, jobs: list, root: Path) -> None:
     ``deps``). Een PDF is verouderd als een afhankelijkheid nieuwer is, of
     (nieuw) als een afhankelijkheid in deze run opnieuw gemaakt wordt.
     """
+    door_ci = pdf_door_ci()
     vers: dict[Path, Product] = {}
     for p in plan.producten:
         if p.te_maken:
@@ -237,11 +238,16 @@ def beoordeel_pdfs(plan: Plan, jobs: list, root: Path) -> None:
             naam = _rel(out, REPO_ROOT)
             md = _rel(Path(getattr(job, "md_path", out.parent / "index.md")), REPO_ROOT)
             if not out.is_file():
-                plan.pdfs.append(PdfItem(naam, "ontbreekt", md=md))
+                reden = "ci" if door_ci else "ontbreekt"
+                plan.pdfs.append(PdfItem(naam, reden, md=md))
             elif dep_mtime and out.stat().st_mtime < dep_mtime:
-                plan.pdfs.append(PdfItem(naam, "verouderd", md=md))
+                reden = "ci" if door_ci else "verouderd"
+                plan.pdfs.append(PdfItem(naam, reden, md=md))
             elif via is not None:
-                plan.pdfs.append(PdfItem(naam, "gevolg", via.pad, md=md))
+                if door_ci:
+                    plan.pdfs.append(PdfItem(naam, "ok", md=md))
+                else:
+                    plan.pdfs.append(PdfItem(naam, "gevolg", via.pad, md=md))
             else:
                 plan.pdfs.append(PdfItem(naam, "ok", md=md))
 
@@ -339,7 +345,7 @@ def vergelijk_met_check(plan: Plan, fixlist_bronnen: list[str]) -> tuple[list[st
         for p in plan.producten
         if p.te_maken and not p.gevolg
     }
-    in_plan |= {_map_van(x.md or x.pdf) for x in plan.pdfs if x.reden not in ("ok", "gevolg")}
+    in_plan |= {_map_van(x.md or x.pdf) for x in plan.pdfs if x.reden not in ("ok", "gevolg", "ci")}
     in_check = {_map_van(b) for b in fixlist_bronnen}
     in_plan.discard("")
     in_check.discard("")
@@ -366,11 +372,13 @@ def samenvatting(plan: Plan) -> list[str]:
             regel += f" + {wacht} wachten op CI"
         regels.append(regel)
     if plan.pdfs:
-        te_pdf = [x for x in plan.pdfs if x.reden != "ok"]
+        te_pdf = [x for x in plan.pdfs if x.reden not in ("ok", "ci")]
         gevolg = sum(1 for x in te_pdf if x.reden == "gevolg")
+        wacht_pdf = sum(1 for x in plan.pdfs if x.reden == "ci")
         regels.append(
             f"{'pdf':10} {len(plan.pdfs):4} bestanden {'':20}"
             f"{len(te_pdf):4} te maken ({gevolg} als gevolg van producten)"
+            + (f" + {wacht_pdf} door Pages/R2" if wacht_pdf else "")
         )
     afgeleid: dict[str, int] = {}
     for _b, kind, _pad, kind_van_pad in plan.randen:
@@ -416,7 +424,7 @@ def main(argv: list[str] | None = None) -> int:
                 extra = " [alleen lokaal]" if p.alleen_lokaal else ""
                 print(f"  {p.reden:9} {p.kind:9} {p.pad}{extra}")
         for x in plan.pdfs:
-            if x.reden != "ok":
+            if x.reden not in ("ok", "ci"):
                 via = f"  (via {x.via})" if x.via else ""
                 print(f"  {x.reden:9} {'pdf':9} {x.pdf}{via}")
     if args.vergelijk:

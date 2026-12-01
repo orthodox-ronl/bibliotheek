@@ -69,6 +69,7 @@ def test_combinaties_en_grens(tmp_path: Path) -> None:
 
 
 def test_check_meldt_ontbrekende_variant_en_grens(tmp_path: Path, monkeypatch) -> None:
+    monkeypatch.setenv("BIEB_PDF_LOKAAL", "1")
     monkeypatch.setattr(check, "_rel", lambda p: p.name)
     monkeypatch.setattr(check, "_bladermap_key", lambda p: p.parent.name)
     md = tmp_path / "index.md"

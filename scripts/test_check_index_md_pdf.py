@@ -106,7 +106,8 @@ def test_resolve_tekstblad_title_prefers_kop(
     )
 
 
-def test_check_job_missing_and_stale(tmp_path: Path) -> None:
+def test_check_job_missing_and_stale(tmp_path: Path, monkeypatch) -> None:
+    monkeypatch.setenv("BIEB_PDF_LOKAAL", "1")  # lokaal bouwt de PDF nu niet
     md = tmp_path / "index.md"
     md.write_text("x", encoding="utf-8")
     pdf = tmp_path / "index.md.pdf"

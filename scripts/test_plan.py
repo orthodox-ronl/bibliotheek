@@ -73,7 +73,8 @@ def test_sluit_af_markeert_afgeleiden_van_een_vernieuwde_bron():
     assert plan.producten[1].te_maken
 
 
-def test_pdf_wordt_gevolg_als_een_afhankelijkheid_vernieuwd_wordt(tmp_path):
+def test_pdf_wordt_gevolg_als_een_afhankelijkheid_vernieuwd_wordt(tmp_path, monkeypatch):
+    monkeypatch.setenv("BIEB_PDF_LOKAAL", "1")
     svg = tmp_path / "a.vsa.svg"
     svg.write_text("x")
     pdf = tmp_path / "index.md.pdf"
@@ -93,7 +94,8 @@ def test_pdf_wordt_gevolg_als_een_afhankelijkheid_vernieuwd_wordt(tmp_path):
     assert [(x.reden, x.via) for x in plan.pdfs] == [("gevolg", "a.vsa.svg")]
 
 
-def test_pdf_ontbreekt_en_verouderd(tmp_path):
+def test_pdf_ontbreekt_en_verouderd(tmp_path, monkeypatch):
+    monkeypatch.setenv("BIEB_PDF_LOKAAL", "1")
     import os
 
     dep = tmp_path / "index.md"
@@ -142,3 +144,14 @@ def test_vergelijk_met_check_toont_gaten() -> None:
     )
     assert alleen_plan == ["catalogus/c"]
     assert alleen_check == ["catalogus/d"]
+
+
+def test_pdf_lokaal_door_ci_telt_niet_als_te_maken(tmp_path, monkeypatch):
+    monkeypatch.setenv("CI", "")
+    monkeypatch.setenv("BIEB_PDF_LOKAAL", "")
+    plan = pl.Plan()
+    job = type("J", (), {"out_path": tmp_path / "index.md.pdf", "variants": [], "deps": [], "md_path": tmp_path / "index.md"})()
+    pl.beoordeel_pdfs(plan, [job], tmp_path)
+    assert [x.reden for x in plan.pdfs] == ["ci"]
+    assert pl.aanvullend_werk(plan) == []
+    assert not any("te maken" in r and " 1 te maken" in r for r in pl.samenvatting(plan))
