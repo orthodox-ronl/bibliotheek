@@ -1,0 +1,8 @@
+# Overlay: lokale serve (standaard). Lokale PDF's winnen; anders R2 production/.
+# data/pdf-r2-development.json wordt genegeerd en hoeft er niet te zijn.
+# Voor R2 development/: scripts\serve.cmd --r2 development (gebruikt alleen hugo.toml).
+# Gebruik: hugo --config hugo.toml,hugo.pdf-assets.local-production.toml ...
+
+[params.pdfAssets]
+  preferLocal = true
+  allowDevelopmentOverrides = false
