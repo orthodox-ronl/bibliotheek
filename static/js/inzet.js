@@ -189,7 +189,7 @@
   }
 
   function klinkend(uit, keuze) {
-    return Kern.verschuif(uit.noten, keuze.verschuiving, keuze.tbHoger);
+    return Kern.verschuif(uit.noten, keuze.verschuiving, keuze.octaaf);
   }
 
   function start(button) {
@@ -379,14 +379,18 @@
     );
 
     if (vierstemmig) {
-      var label = element("label", "inzet-tb");
-      var vink = element("input");
-      vink.type = "checkbox";
-      vink.checked = keuze.tbHoger;
-      vink.setAttribute("data-inzet-actie", "tb");
-      label.appendChild(vink);
-      label.appendChild(document.createTextNode(" TB octaaf hoger"));
-      paneel.appendChild(label);
+      var octaaf = keuzelijst(
+        "Octaaf",
+        "octaaf",
+        [
+          ["geen", "Zoals in het zangstuk (SATB)"],
+          ["tb", "Tenor en bas een octaaf hoger"],
+          ["b", "Alleen de bas een octaaf hoger"],
+        ],
+        keuze.octaaf
+      );
+      octaaf.className = "inzet-klank";
+      paneel.appendChild(octaaf);
     }
 
     paneel.appendChild(
@@ -472,7 +476,6 @@
     var deel = actie.split(":"); /* bijv. "volume:-1" */
     if (actie === "algemeen") Kern.zetEigen(stand, id, false);
     else if (actie === "eigen") Kern.zetEigen(stand, id, true);
-    else if (actie === "tb") Kern.zet(stand, id, "tbHoger", !Kern.geldend(stand, id).tbHoger);
     else Kern.stap(stand, id, deel[0], Number(deel[1]));
     bewaar();
     werkKnoppenBij();

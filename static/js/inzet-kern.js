@@ -47,6 +47,8 @@
     },
   };
   /* de eerste is standaard */
+  /* Octaafkeuze: zoals in het zangstuk, tenor en bas, of alleen de bas hoger. */
+  var OCTAVEN = ["geen", "tb", "b"];
   var KLANKEN = ["orgel", "fluit", "stemfluit", "piano", "fmpiano", "klavecimbel", "vibrafoon"];
   /* [factor op de sterkte, naam]; de derde is standaard. */
   var VOLUMES = [
@@ -209,7 +211,7 @@
     var namen = [];
     var graden = [];
     uit.noten.forEach(function (noot) {
-      var tb = keuze.tbHoger && (noot.stem === "T" || noot.stem === "B") ? 1 : 0;
+      var tb = octaafHoger(keuze, noot.stem) ? 1 : 0;
       if (!d) {
         namen.push(metTekens(nootnaam(noot.midi + n + 12 * tb)));
         return;
@@ -239,7 +241,7 @@
     var n = keuze.verschuiving;
     if (!n) return null;
     return (
-      inzetRegel(uit, { verschuiving: n, tbHoger: false }) + " (" + verschuivingTekst(n) + ")"
+      inzetRegel(uit, { verschuiving: n, octaaf: "geen" }) + " (" + verschuivingTekst(n) + ")"
     );
   }
 
@@ -248,10 +250,28 @@
     return Math.max(-MAX_HALVE_TONEN, Math.min(MAX_HALVE_TONEN, n));
   }
 
-  /** Verschuif alle noten; optioneel tenor en bas een octaaf extra omhoog. */
-  function verschuif(noten, halveTonen, tbHoger) {
+  /*
+   * De octaafkeuze van een instelling: "geen" (zoals genoteerd), "tb" (tenor
+   * en bas een octaaf hoger) of "b" (alleen de bas). Een oude keuze met
+   * alleen tbHoger (waar/onwaar) telt als "tb" of "geen".
+   */
+  function octaafModus(keuze) {
+    if (typeof keuze === "boolean") return keuze ? "tb" : "geen";
+    if (typeof keuze === "string") return OCTAVEN.indexOf(keuze) >= 0 ? keuze : "geen";
+    if (keuze && OCTAVEN.indexOf(keuze.octaaf) >= 0) return keuze.octaaf;
+    return keuze && keuze.tbHoger ? "tb" : "geen";
+  }
+
+  /** Moet deze stem (S, A, T of B) een octaaf hoger klinken? */
+  function octaafHoger(keuze, stem) {
+    var modus = octaafModus(keuze);
+    return (modus === "tb" && (stem === "T" || stem === "B")) || (modus === "b" && stem === "B");
+  }
+
+  /** Verschuif alle noten; optioneel tenor en bas (of alleen de bas) een octaaf omhoog. */
+  function verschuif(noten, halveTonen, octaafKeuze) {
     return noten.map(function (noot) {
-      var octaaf = tbHoger && (noot.stem === "T" || noot.stem === "B") ? 12 : 0;
+      var octaaf = octaafHoger(octaafKeuze, noot.stem) ? 12 : 0;
       return { stem: noot.stem, midi: noot.midi + halveTonen + octaaf };
     });
   }
@@ -280,7 +300,7 @@
   function keuzes(ruw, basis) {
     var uit = {
       verschuiving: 0,
-      tbHoger: true,
+      octaaf: "tb",
       klank: KLANKEN[0],
       lengte: TOON_SECONDEN,
       volume: VOLUME_STANDAARD,
@@ -290,7 +310,8 @@
     });
     if (!ruw || typeof ruw !== "object") return uit;
     if (ruw.verschuiving !== undefined) uit.verschuiving = grens(ruw.verschuiving);
-    if (typeof ruw.tbHoger === "boolean") uit.tbHoger = ruw.tbHoger;
+    if (OCTAVEN.indexOf(ruw.octaaf) >= 0) uit.octaaf = ruw.octaaf;
+    else if (typeof ruw.tbHoger === "boolean") uit.octaaf = ruw.tbHoger ? "tb" : "geen";
     if (KLANKEN.indexOf(ruw.klank) >= 0) uit.klank = ruw.klank;
     if (LENGTES.indexOf(Number(ruw.lengte)) >= 0) uit.lengte = Number(ruw.lengte);
     if (VOLUMES[Number(ruw.volume) - 1]) uit.volume = Number(ruw.volume);
@@ -300,7 +321,7 @@
   /*
    * Instellingen uit opslag opschonen: {versie: 2, algemeen, eigen: {id}}.
    * Zonder versie is het de oude vorm (alleen de hoogte per stuk): hoogte,
-   * klank, lengte en volume blijven, TB krijgt de standaard (aan).
+   * klank, lengte en volume blijven, de octaafkeuze krijgt de standaard (TB hoger).
    */
   function instellingen(ruw) {
     var uit = { versie: 2, algemeen: keuzes(null), eigen: {} };
@@ -393,6 +414,8 @@
     downloadRegel: downloadRegel,
     MAX_HALVE_TONEN: MAX_HALVE_TONEN,
     verschuif: verschuif,
+    octaafHoger: octaafHoger,
+    OCTAVEN: OCTAVEN,
     verschuivingTekst: verschuivingTekst,
     kortTeken: kortTeken,
     instellingen: instellingen,

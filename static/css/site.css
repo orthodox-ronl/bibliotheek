@@ -2299,14 +2299,6 @@ body.score-audio-bar-open {
   min-height: 40px;
 }
 
-.inzet-tb {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  min-height: 32px;
-  margin: 0.45rem 0 0;
-}
-
 /* Smal scherm met VSA | Partituur: Inzet op een eigen regel er direct onder. */
 @media (max-width: 480px) {
   .score-bundle:has(> .score-weergave:not([hidden])):has(> .score-inzet) > .score-inzet {

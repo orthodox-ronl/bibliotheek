@@ -88,7 +88,8 @@ partituren. Bij een stuk met alleen een `.vsa` heet de knop
 Met **±** naast **Inzet** stelt de koorleider in, voor **Algemeen** (alle
 stukken) of **Alleen voor dit stuk** (de knop wordt dan oranje):
 
-- **TB octaaf hoger** (standaard aan);
+- **Octaaf**: *Zoals in het zangstuk* (de echte SATB-hoogtes), *Tenor en bas
+  een octaaf hoger* (standaard) of *Alleen de bas een octaaf hoger*;
 - **Toonhoogte**, per halve toon;
 - **Volume** en **Toonlengte**;
 - **Klank** (Orgel, Fluit, Stemfluit, Piano, Elektrische piano,
