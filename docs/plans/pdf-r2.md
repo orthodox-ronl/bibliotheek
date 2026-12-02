@@ -9,8 +9,8 @@ Status: **lokaal bewaren; git negeert blad-PDF’s; `production/` = main;
    blijven op schijf voor `serve`. Niet in git (`.gitignore`).
 2. **Downloadknop:** lokaal bestand in de build wint; anders R2.
    Op preview: als het pad in
-   [`data/pdf-r2-development.json`](../../data/pdf-r2-development.json)
-   staat → `development/…`, anders → `production/…`.
+   `data/pdf-r2-development.json` (niet in git; de CI en
+   `serve --r2 development` maken het per run) staat → `development/…`, anders → `production/…`.
    Op main-build: altijd `production/…`.
 3. **R2 `production/`:** volledige stabiele set (main).
 4. **R2 `development/`:** alleen PDF’s waarvan de lokale SHA-256 afwijkt
@@ -55,6 +55,7 @@ opnieuw afdwingen: GitHub, **Actions**, **Deploy site to GitHub Pages**,
 | `scripts\pdf.cmd` | Blad-PDF lokaal maken |
 | `scripts\r2-pdf-upload.cmd --env production` | Naar R2 `production/` (+ `sha256`) |
 | `scripts\r2-pdf-upload.cmd --env development` | Alleen diff → `development/` + manifest |
+| `scripts\serve.cmd [--r2 production\|development]` | Lokale site; kiest waar ontbrekende PDF's vandaan komen |
 | `scripts\r2-pdf-promote.cmd` | Diff promoveren + `development/` legen |
 | `scripts\r2-pdf-opschonen.cmd [--apply]` | Optioneel: lokale PDF wissen als gelijk aan `production/` |
 
@@ -65,7 +66,8 @@ EU-bucket: `R2_JURISDICTION=eu`.
 
 | Overlay | Gedrag |
 | ------- | ------ |
-| `hugo.toml` + lokaal serve | `preferLocal=true`; overrides uit manifest |
+| `hugo.pdf-assets.local-production.toml` (standaard bij `serve`) | `preferLocal=true`; geen overrides: ontbrekende PDF → `production/` |
+| `hugo.toml` (`serve --r2 development`) | `preferLocal=true`; overrides uit het manifest, dat `serve` eerst uit R2 haalt |
 | `hugo.pdf-assets.preview.toml` | idem + preview-banier bij niet-lege overrides |
 | `hugo.pdf-assets.production.toml` | negeert `*.pdf` in build; alleen `production/` |
 
