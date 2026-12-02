@@ -141,8 +141,9 @@ blad-`index.md.pdf`): `scripts\fix.cmd --check --dry-run` toont de
 lijst; `scripts\fix.cmd --check` werkt hem af. Man-page:
 [fix](../../scripts/fix/).
 
-Contract-ongeldigheid geldt voor **`.mscz.mxl` / `.mvsa.mxl` / `.vsa.mxl`**
-(profiel satb of mono). PDF, mp3, lyrics en tekstblad kennen geen aparte
+Contract-ongeldigheid geldt voor **`.mscz.mxl` / `.mvsa.mxl`** (ook
+`.vsa.mvsa.mxl`; profiel satb). Een oude `.vsa.mxl` wordt niet meer gemaakt;
+ligt er nog een, dan wordt die als mono gecontroleerd. PDF, mp3, lyrics en tekstblad kennen geen aparte
 contract-gate in deze stap — daar tellen missing/stale (en `--force`).
 
 ## Bestandsnamen (doelvorm)
@@ -219,7 +220,7 @@ Vervangen MuseScore-bron bewaren in
 | **mvsa**                  | `{stam}.mvsa` of afgeleide `{stam}.vsa.mvsa`     | `{stam}.mvsa.mxl`, `{stam}.mvsa.score-ir.json`, `{stam}.mvsa.from-ir.musicxml`; `{stam}.mvsa.svg` optioneel bij geldige from-ir; optioneel translit-SVG’s (zelfde matrix als vsa; check eist die nog niet; geen verplichte `.mvsa.pdf`) | `vsa-source-sha256` van die `.mvsa`                                     | `scripts\products.cmd --kinds mvsa` (of cascade vanuit vsa) | **Actief:** `check_mvsa_products`                                 |
 | **audio** (preview)       | `{stam}.mvsa` / `.mscz` / `.vsa` (incl. `.vsa.mvsa`) | `{stam}.mvsa.mp3` / `.mscz.mp3` / `.vsa.mp3` / `.vsa.mvsa.mp3`                                                                                            | hash van die bron in het mp3                                            | `scripts\products.cmd --kinds audio` (of cascade vanuit vsa) | **Actief:** `check_audio_products`                               |
 | **tekstblad**             | `{stam}.tekstblad.md`                            | geen verplichte product-PDF; blad = `index.md.pdf`                                                                                                            | —                                                                       | `scripts\pdf.cmd`                                           | **Actief:** `check_tekstblad_products` (bron)                     |
-| **Coria-contract**        | bestaande `.mscz.mxl` / `.mvsa.mxl` (incl. `….vsa.mvsa.mxl`; legacy `….vsa.mxl` nog mono) | (geen nieuw bestand; checklist op de sibling)                                                                                            | —                                                                       | `scripts\products.cmd --kinds mscz,mvsa,vsa --only-invalid` | **Actief:** `check_mxl_playback_contract`                         |
+| **Coria-contract**        | bestaande `.mscz.mxl` / `.mvsa.mxl` (incl. `….vsa.mvsa.mxl`; een oude `….vsa.mxl` wordt niet meer gemaakt) | (geen nieuw bestand; checklist op de sibling)                                                                                            | —                                                                       | `scripts\products.cmd --kinds mscz,mvsa,vsa --only-invalid` | **Actief:** `check_mxl_playback_contract`                         |
 
 **Catalogus-id** (`zangstuk/variant/uitvoeringsvorm`) hoort op elk
 menselijk leesbaar blad (PDF / MuseScore-colofon). Scripts geven dat
@@ -331,7 +332,7 @@ producten gebruiken de doelvorm hierboven.
 | `{stam}.partituur.mxl` / `{stam}.partituur.pdf` | Oude representatie-id in de naam → zelfde doelvorm met `.mscz.`  |
 | `{stam}.print.mscz`                             | → `{stam}.mscz` + `manueel: true`                                |
 | `{stam}.print.pdf`                              | → `{stam}.mscz.pdf` (handmatig)                                  |
-| `{stam}.vsa.mxl`                                | **Al doelvorm** — geen hernoem nodig                             |
+| `{stam}.vsa.mxl`                                | **Wordt niet meer gemaakt** — Coria-MXL van een `.vsa` is `{stam}.vsa.mvsa.mxl` |
 
 Zodra twee producten van hetzelfde type in één map moeten, is de
 expliciete `{stam}.{bron-extensie}.{doel-extensie}`-vorm **verplicht**
@@ -344,8 +345,6 @@ Alleen `.vsa` (actieve publicatiecontrole):
 ```text
 content-source\catalogus\tropaar\zondag-toon-1\groningen\
   tropaar-zondag-toon-1-groningen.vsa
-  tropaar-zondag-toon-1-groningen.vsa.mxl
-  tropaar-zondag-toon-1-groningen.vsa.pdf
   tropaar-zondag-toon-1-groningen.vsa.svg
   index.md
 ```
