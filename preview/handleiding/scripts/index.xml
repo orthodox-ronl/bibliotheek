@@ -678,9 +678,8 @@ per ongeluk als catalogus-bron geldt:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;bestandsnamen &lt;strong&gt;met spaties&lt;/strong&gt;;&lt;/li&gt;
 &lt;li&gt;ruwe formats (&lt;code&gt;.cap&lt;/code&gt;, &lt;code&gt;.capx&lt;/code&gt;, &lt;code&gt;.musicxml&lt;/code&gt;, &lt;code&gt;.xml&lt;/code&gt;);&lt;/li&gt;
-&lt;li&gt;een kale &lt;code&gt;.mxl&lt;/code&gt; die geen product-sibling is (&lt;code&gt;.mscz.mxl&lt;/code&gt; / &lt;code&gt;.vsa.mxl&lt;/code&gt; /
-&lt;code&gt;.mvsa.mxl&lt;/code&gt;), of een &lt;strong&gt;verouderde&lt;/strong&gt; &lt;code&gt;{stam}.mxl&lt;/code&gt; naast een &lt;code&gt;.vsa&lt;/code&gt;/&lt;code&gt;.mscz&lt;/code&gt;
-(hoort &lt;code&gt;{stam}.vsa.mxl&lt;/code&gt; / &lt;code&gt;{stam}.mscz.mxl&lt;/code&gt;).&lt;/li&gt;
+&lt;li&gt;een kale &lt;code&gt;.mxl&lt;/code&gt; die geen product-sibling is (&lt;code&gt;.mscz.mxl&lt;/code&gt; / &lt;code&gt;.mvsa.mxl&lt;/code&gt;), of een &lt;strong&gt;verouderde&lt;/strong&gt; &lt;code&gt;{stam}.mxl&lt;/code&gt; naast een &lt;code&gt;.vsa&lt;/code&gt;/&lt;code&gt;.mscz&lt;/code&gt;
+(hoort &lt;code&gt;{stam}.mscz.mxl&lt;/code&gt;; bij een &lt;code&gt;.vsa&lt;/code&gt; is dat &lt;code&gt;{stam}.vsa.mvsa.mxl&lt;/code&gt;).&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;Default: print problemen en eindigt met exitcode 0. Met &lt;code&gt;--fail&lt;/code&gt;: exitcode
 1 als er minstens één probleem is (handig vóór een strenge commit).&lt;/p&gt;</description></item><item><title>bieb accepteer</title><link>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/scripts/bieb-accepteer/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/scripts/bieb-accepteer/</guid><description>&lt;h1 id="name"&gt;NAME&lt;/h1&gt;
