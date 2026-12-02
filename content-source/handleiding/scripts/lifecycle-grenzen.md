@@ -21,9 +21,8 @@ per ongeluk als catalogus-bron geldt:
 
 - bestandsnamen **met spaties**;
 - ruwe formats (`.cap`, `.capx`, `.musicxml`, `.xml`);
-- een kale `.mxl` die geen product-sibling is (`.mscz.mxl` / `.vsa.mxl` /
-  `.mvsa.mxl`), of een **verouderde** `{stam}.mxl` naast een `.vsa`/`.mscz`
-  (hoort `{stam}.vsa.mxl` / `{stam}.mscz.mxl`).
+- een kale `.mxl` die geen product-sibling is (`.mscz.mxl` / `.mvsa.mxl`), of een **verouderde** `{stam}.mxl` naast een `.vsa`/`.mscz`
+  (hoort `{stam}.mscz.mxl`; bij een `.vsa` is dat `{stam}.vsa.mvsa.mxl`).
 
 Default: print problemen en eindigt met exitcode 0. Met `--fail`: exitcode
 1 als er minstens één probleem is (handig vóór een strenge commit).

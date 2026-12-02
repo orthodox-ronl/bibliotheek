@@ -57,7 +57,7 @@ of een eenduidige slash-vorm typen. `?` toont de hulptekst.
 
 1. Verplaatst de catalogusmap.
 2. Hernoemt bestanden met de oude publicatiestam
-   (`.vsa`, `.vsa.mxl`, `.lyrics.txt`, `.mp3`, …).
+   (`.vsa`, `.vsa.svg`, `.lyrics.txt`, `.mp3`, …).
 3. Verplaatst bladermap-SVG’s onder `static\vsa\bladermap\catalogus\`.
 4. Hernoemt **koormap-mappen** waarvan de naam gelijk is aan het oude
    zangstuk-id (bij zangstuk-hernoem) of aan de oude stam (bij
