@@ -186,7 +186,7 @@ geen catalogus-siblings en geen &lt;code&gt;index.md.pdf&lt;/code&gt;. Commit &l
 en &lt;code&gt;static\mxl\&lt;/code&gt; niet (gitignore).&lt;/p&gt;</description></item><item><title>serve</title><link>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/scripts/serve/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/scripts/serve/</guid><description>&lt;h1 id="name"&gt;NAME&lt;/h1&gt;
 &lt;p&gt;&lt;code&gt;scripts\serve.cmd&lt;/code&gt; — lokale website-preview in de browser&lt;/p&gt;
 &lt;h1 id="synopsis"&gt;SYNOPSIS&lt;/h1&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-cmd" data-lang="cmd"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;serve
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-cmd" data-lang="cmd"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;serve [--r2 production|development]
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h1 id="description"&gt;DESCRIPTION&lt;/h1&gt;
 &lt;p&gt;Maakt Coria-fingerprints, doet een Coria-fetch-probe (waarschuwing als beide
 hosts falen), ververst het legacy bladermap-plaatje uit
@@ -196,12 +196,15 @@ Open daarna &lt;strong&gt;http://127.0.0.1:18732/&lt;/strong&gt;. Niet poort &lt
 gereserveerd), niet &lt;strong&gt;18731&lt;/strong&gt; (VSA-demo). &lt;code&gt;serve&lt;/code&gt; maakt geen
 catalogus-siblings en geen &lt;code&gt;index.md.pdf&lt;/code&gt;, en controleert die
 bestanden niet.&lt;/p&gt;
-&lt;h1 id="examples"&gt;EXAMPLES&lt;/h1&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-cmd" data-lang="cmd"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#66d9ef"&gt;cd&lt;/span&gt; /d C:\Git\orthodox-ronl\bibliotheek
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;serve
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h1 id="when"&gt;WHEN&lt;/h1&gt;
-&lt;p&gt;Als je in de browser wilt zien hoe bibliotheek, koormappen en handleiding
-eruitzien tijdens beheerwerk.&lt;/p&gt;</description></item><item><title>pdf</title><link>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/scripts/pdf/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/scripts/pdf/</guid><description>&lt;h1 id="name"&gt;NAME&lt;/h1&gt;
+&lt;p&gt;Blad-PDF&amp;rsquo;s: een PDF die lokaal is gemaakt wint altijd. Ontbreekt hij lokaal,
+dan komt hij van R2. &lt;code&gt;--r2 production&lt;/code&gt; (standaard) neemt &lt;code&gt;production/&lt;/code&gt;, de
+stabiele set van &lt;code&gt;main&lt;/code&gt;. &lt;code&gt;--r2 development&lt;/code&gt; neemt de PDF&amp;rsquo;s die op
+&lt;code&gt;development/&lt;/code&gt; staan (de testsite) van daar en de rest van &lt;code&gt;production/&lt;/code&gt;;
+daarvoor haalt &lt;code&gt;serve&lt;/code&gt; eerst de lijst uit R2 en heeft het de
+R2-gegevens in &lt;code&gt;scripts\r2-env.cmd&lt;/code&gt; nodig (zie
+&lt;a href="../r2-pdf-upload/"&gt;r2-pdf-upload&lt;/a&gt;
+). Die lijst (&lt;code&gt;data\pdf-r2-development.json&lt;/code&gt;)
+staat niet in git.&lt;/p&gt;</description></item><item><title>pdf</title><link>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/scripts/pdf/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/scripts/pdf/</guid><description>&lt;h1 id="name"&gt;NAME&lt;/h1&gt;
 &lt;p&gt;&lt;code&gt;scripts\pdf.cmd&lt;/code&gt; — PDF van een koormap- of cataloguspagina
 samenstellen uit kale blad-SVG’s en Markdown-koppen (geen
 catalogus-product-PDF’s plakken)&lt;/p&gt;
