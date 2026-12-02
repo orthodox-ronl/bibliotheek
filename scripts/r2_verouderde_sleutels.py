@@ -18,6 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 MIN_IN_GEBRUIK = 500  # minder dan dit: waarschijnlijk iets mis, niet wissen
+OUDE_NAAM = re.compile(r"translit-(ksl|nls)\.pdf$|/default/|na-communievers-f-majeur")
 SLEUTEL = re.compile(rb"r2\.dev/(production/[^\"'<> ?#]+\.pdf)")
 
 
@@ -61,10 +62,15 @@ def main(argv: list[str] | None = None) -> int:
     alle = r2.list_keys(client, bucket, "production/")
     oud = verouderd(alle, gebruik)
     print(f"{len(alle)} objecten onder production/; {len(oud)} verouderd")
-    for k in oud[:40]:
-        print(("WIS  " if args.apply else "DRY  ") + k)
-    if len(oud) > 40:
-        print(f"... +{len(oud) - 40} meer")
+    lijst = ROOT / "r2-verouderd.txt"
+    lijst.write_text("\n".join(oud) + "\n", encoding="utf-8")
+    print(f"Volledige lijst: {lijst}")
+    oud_naam = [k for k in oud if OUDE_NAAM.search(k)]
+    rest = [k for k in oud if not OUDE_NAAM.search(k)]
+    print(f"  oude naam/adres (translit-ksl/nls, /default/, na-communievers-f-majeur): {len(oud_naam)}")
+    print(f"  ANDERS (controleer deze): {len(rest)}")
+    for k in rest:
+        print("  ANDERS  " + k)
     if not args.apply:
         print("Voeg --apply toe om te wissen.")
         return 0
