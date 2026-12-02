@@ -10,11 +10,11 @@ volgorde, de titels en de uitleg. Muziek haal je uit de catalogus met
 met `pdf-…`. Titels op het blad zet je met `kop` — geen HTML.
 
 Lees eerst het model catalogus versus koormap in
-[Catalogus en koormappen](catalogus-en-koormappen/). Normatieve details:
+[Catalogus en koormappen](../catalogus-en-koormappen/). Normatieve details:
 `docs\specs\koormap-paginataal.md` in de repository (shortcodes en
 paginacontract). Hoe de **partituur op het scherm** eruit moet zien
 (OSMD, SVG, titels): `docs\specs\schermpartituur.md`. Pagina-PDF bouwen:
-[pdf](../scripts/pdf/).
+[pdf](../../scripts/pdf/).
 
 ## Spiekbriefje
 
@@ -55,6 +55,24 @@ Het id is altijd `zangstuk/variant/uitvoeringsvorm` (drie lagen, met
 schuine strepen). Zonder onderdeelnaam betekent de korte `bieb` hetzelfde
 als muziek. Binnen een `bieb`-blok mag je `muziek` en `titel` zonder
 telkens het id te herhalen.
+
+### Streepjesnotatie of partituur
+
+Sommige muziekstukken hebben twee weergaven: VSA (Vereenvoudigde Slavische
+Accentnotatie, de streepjesnotatie) en de partituur met notenbalken. Zonder
+extra woord toont de koormap de weergave uit de `index.md` van het
+muziekstuk, en anders VSA. Wil je op jouw koormap de andere, zet het erbij:
+
+```markdown
+{{</* bieb id="tropaar/zondag-toon-4/hemelum" weergave="partituur" />}}
+```
+
+De zanger kan op de website zelf wisselen met de knop **VSA | Partituur**.
+Het download-icoon volgt die keuze: `pdf.cmd` maakt daarvoor naast
+`index.md.pdf` voor elke andere keuze een bestand
+`index.md.weergave-….pdf`. Zet niet meer dan **4** wisselbare stukken op één
+pagina; bij meer meldt `check` een probleem en moet er eerst opnieuw over
+nagedacht worden.
 
 ### Kopjes op het blad
 
@@ -153,7 +171,7 @@ Compositie met rubrieken (zoals alleluia-tonen):
 ```
 
 Na wijzigingen aan shortcodes of volgorde: draai
-[pdf](../scripts/pdf/) opnieuw voor die slot-pagina, anders
+[pdf](../../scripts/pdf/) opnieuw voor die slot-pagina, anders
 blijft de oude download staan.
 
 ### Niet gebruiken op een koormap-blad
@@ -168,8 +186,8 @@ blijft de oude download staan.
 
 Proefslots die deze taal al gebruiken:
 
-- [Vredeslitanie (zondag)](/koormappen/hemelum/liturgie-zondag/vredeslitanie/)
-- [Eerste kleine litanie (zondag)](/koormappen/hemelum/liturgie-zondag/eerste-kleine-litanie/)
-- [Alleluia (zondag)](/koormappen/hemelum/liturgie-zondag/alleluia/)
+- [Vredeslitanie (zondag)](/koormappen/hemelum/liturgie-zondag/01-vredeslitanie/)
+- [Eerste kleine litanie (zondag)](/koormappen/hemelum/liturgie-zondag/03-eerste-kleine-litanie/)
+- [Alleluia (zondag)](/koormappen/hemelum/liturgie-zondag/09-prokimen-alleluia/)
 
 {{< navbuttons "Catalogus en koormappen|/handleiding/start/catalogus-en-koormappen/" "pdf|/handleiding/scripts/pdf/" >}}

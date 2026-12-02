@@ -48,7 +48,7 @@ een map (feest, collectie, parochiekeuze) komen daarna.
 ## Bouwstenen in een koormap
 
 Een koormap is geen platte lijst “één zangstuk = één pagina”. De
-[liturgiemappen Hemelum](/koormappen/hemelum/liturgie/) (zondag /
+[liturgiemappen Hemelum](/koormappen/hemelum/liturgie-zondag/) (zondag /
 weekdagen) zijn een
 **inhoudsopgave van liturgische plekken**. Een titel in die inhoudsopgave
 kan naar één zangstuk wijzen, of naar een **hoofdstuk** met meerdere
@@ -72,7 +72,7 @@ uitleg zet je zelf; `bieb` haalt muziek (en desgewenst titel/bron) uit de
 catalogus; bladtitels met `kop`; bladindeling in de download met
 `pdf-pagina` / `pdf-bijelkaar`. Bovenaan de pagina: **download-icoon**
 (pijl omlaag) als `index.md.pdf` bestaat (niet de browserafdruk van de
-HTML), plus translit-icoonknoppen **Ксл→Nls** / **Nls→Ксл**. De
+HTML), plus translit-icoonknoppen **Ксл→Latn** / **Nls→Кирл**. De
 voorgestelde bestandsnaam bij downloaden komt uit frontmatter
 `pdf_bestandsnaam`; anders op een
 **koormap** uit `title` en op een **catalogus**-blad uit de afgeleide
@@ -80,9 +80,29 @@ bladtitel; anders uit de mapnaam. Bij elk muziekblok: tip-icoon **♪** voor
 **Oefenen** / **Beluisteren** van **dat** stuk. **Oefenen** opent Coria
 met de gewone of de translit-MusicXML, automatisch volgens de
 translit-knoppen (geen keuze «gewoon / translit» in het ♪-menu).
-Pagina-PDF bouwen: [pdf](../scripts/pdf/).
+Boven de muziek, naast **VSA | Partituur**, staat de knop **Inzet**: de eerste noot van sopraan, alt,
+tenor en bas klinkt na elkaar. Dit werkt bij VSA-notatie en bij
+partituren. Bij een stuk met alleen een `.vsa` heet de knop
+**Inzet 1 stem** en klinkt alleen de beginnoot van de melodie.
 
-**Spiekbriefje voor beheerders:** [Koormap-blad schrijven](koormap-blad/).
+Met **±** naast **Inzet** stelt de koorleider in, voor **Algemeen** (alle
+stukken) of **Alleen voor dit stuk** (de knop wordt dan oranje):
+
+- **Octaaf**: *Zoals in het zangstuk* (de echte SATB-hoogtes), *Tenor en bas
+  een octaaf hoger* (standaard) of *Alleen de bas een octaaf hoger*;
+- **Toonhoogte**, per halve toon;
+- **Volume** en **Toonlengte**;
+- **Klank** (Orgel, Fluit, Stemfluit, Piano, Elektrische piano,
+  Klavecimbel of Vibrafoon).
+
+In het venster en in de pagina-PDF (daar boven elk stuk in VSA-notatie, en
+zoals genoteerd) staat een regel zoals
+`F majeur; SATB: A,F,C,F (mi,do,so,do)`; `+` of `-` is een octaaf boven of
+onder het do-octaaf. Zie [pdf](../../scripts/pdf/). De keuzes blijven op het
+eigen apparaat en in die browser.
+Pagina-PDF bouwen: [pdf](../../scripts/pdf/).
+
+**Spiekbriefje voor beheerders:** [Koormap-blad schrijven](../koormap-blad/).
 Normatieve specificatie in de repository:
 [koormap-paginataal](https://github.com/orthodox-ronl/bibliotheek/blob/development/docs/specs/koormap-paginataal.md).
 
@@ -94,7 +114,7 @@ tonen —zelfde mechaniek, andere leeservaring:
 | Patroon            | Wanneer                                           | Voorbeeld                                                                |
 | ------------------ | ------------------------------------------------- | ------------------------------------------------------------------------ |
 | **Boom**           | De zanger kiest één variant (of bladert per kind) | Cherubijnenhymne: sectie → 15b, 15c, …; antifoon: weekdagen / zondag     |
-| **Compositieblad** | Eén pagina bundelt een set (proza + scores)       | Prokimens voor de hele week op één `index.md`, met shortcode per weekdag |
+| **Compositieblad** | Eén pagina bundelt een set (proza + scores)       | Prokimens per weekdag; geloofsbelijdenis deel-1+2; stichier couplet 1+2 — [Stichieren](/handleiding/start/stichieren/) |
 
 Voorbeeld compositieblad (schets):
 
@@ -149,10 +169,12 @@ bron (VSA/mvsa-`titel:`). Handmatige redactionele titels horen in
 
 Elke catalogus-pagina (`_index.md` of leaf-`index.md`) heeft minstens:
 
-| Veld                  | Rol                                                                                  |
-| --------------------- | ------------------------------------------------------------------------------------ |
-| `publicatiestatus`    | Wat koorleden mogen verwachten (`voorzien` / `concept` / `reviewable` / `productie`) |
-| `automatische_inhoud` | Sectie: meestal `true` (kindlijst). Leaf: altijd `false` (score via `bieb`)          |
+| Veld                   | Rol                                                                                                             |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `publicatiestatus`     | Wat koorleden mogen verwachten (`voorzien` / `concept` / `reviewable` / `productie`)                            |
+| `automatische_inhoud`  | Sectie: meestal `true` (kindlijst). Leaf: altijd `false` (score via `bieb`)                                     |
+| `gebreken`             | Optioneel op leaf, variant- of zangstuk-`_index`: ernstige gebreken; overerft naar leaves ([Status en check](../../publiceren/2-status-en-check/)) |
+| `gebreken_toelichting` | Optioneel bij `gebreken`: korte uitleg; dichtstbijzijnde wint                                                   |
 
 Ids komen uit het **pad** (`zangstuk/variant/uitvoeringsvorm`). Tooling en
 shortcode `bieb` gebruiken het pad. Op id-pagina’s zet je geen frontmatter
@@ -163,20 +185,23 @@ hoofdtitel (`# …`): de site toont al één titel boven de partituur. De body
 is meestal alleen de regel met `bieb`. De PDF achter het **download-icoon**
 (`index.md.pdf`) volgt dezelfde bladintentie; zie het plan
 `docs/plans/catalogus-index-md-pdf.md` en het script
-[pdf](../scripts/pdf/).
+[pdf](../../scripts/pdf/).
 
 ### Afleiding per laag
 
 | Laag                       | Korte naam (navigatie)                                   | Paginatitel / zoek                                                      |
 | -------------------------- | -------------------------------------------------------- | ----------------------------------------------------------------------- |
 | **Zangstuk**               | Uit mapnaam (streepjes → spaties)                        | Zelfde                                                                  |
-| **Variant**                | Uit mapnaam (`default` → Standaard)                      | Zelfde                                                                  |
+| **Variant**                | Uit mapnaam (`default`: geen naam en geen pagina)        | Zelfde                                                                  |
 | **Uitvoeringsvorm (leaf)** | Label uit uitvoeringsvorm-id (`Hemelum`, `Groningen`, …) | Uit bron-titel als die er is, anders uit id: `Zangstuk Variant (Label)` |
 
 ### Variant-id `default`
 
-Als er nog maar één variant is, heet de map vaak `default`. Op de
-**variant-pagina** in de catalogus is de getoonde naam dan **Standaard**.
+Als er nog maar één variant is, heet de map vaak `default`. De naam
+`default` is alleen voor de beheerder bedoeld. De site toont geen
+variantpagina voor `default` en ook geen woord als «Standaard»: de
+uitvoeringsvormen staan direct onder het zangstuk, en de titel is
+bijvoorbeeld `Geloofsbelijdenis (Hemelum)`.
 Zodra er een tweede variant komt, geef je de map een echte id (hernoemen);
 `default` mag **niet** naast andere variant-ids onder hetzelfde zangstuk
 blijven staan.
@@ -195,8 +220,9 @@ bij `default`).
 
 Extra bij (enige) `default`/`standaard`:
 
-1. De bladtitel in de boom is `Zangstuk (uitvoeringsvorm)` — zonder het
-   woord «Standaard» (het id `…/default/…` blijft in de code zichtbaar).
+1. De bladtitel in de boom is `Zangstuk (uitvoeringsvorm)`. Het id
+   `…/default/…` is nu nog zichtbaar in adressen, bestandsnamen en het
+   colofon.
 2. De sitebuild (`catalogus-referentie`) **faalt** als iemand
    `default`/`standaard` combineert met een andere variant onder
    hetzelfde zangstuk.
@@ -268,7 +294,7 @@ Andere talen krijgen een suffix achter de leaf-naam (`-ksl`, later
 | -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
 | Nederlands (alleen of naast een andere taal) | Geen taalsuffix: leaf `hemelum`                                                                                         |
 | Zelfde herkomst in **beide** talen           | Twee leaves: `hemelum` en `hemelum-ksl` (in het overzicht *Per herkomst* onder dezelfde herkomst-tak, Nederlands eerst) |
-| Alleen kerkslavisch (Cyrillisch)             | Suffix `-ksl` op de uitvoeringsvorm-id                                                                                  |
+| Alleen Kerkslavisch                          | Suffix `-ksl` op de uitvoeringsvorm-id                                                                                  |
 | Mengvorm NL + kerkslavisch in één partituur  | Suffix `-nl-ksl` (zeldzaam)                                                                                             |
 
 **Voorkeursconventie** voor nieuw werk: Nederlands zonder suffix; andere
@@ -282,22 +308,23 @@ migratie; voor **nieuwe** ids volg je de suffix-regel hierboven.
 
 **Transliteratie (hulpregel)** is géén extra leaf en geen aparte
 uitvoeringsvorm-id. Op de site staan in de navigatie twee icoonknoppen:
-**Ксл→Nls** (Nls: Latijn onder kerkslavisch) en **Nls→Ксл** (Ksl:
-Cyrillisch onder Nederlands). **Ксл** is Ksl in Cyrillische letters. De knoppen werken onafhankelijk; beide
+**Ксл→Latn** (Kerkslavisch in Latijns schrift) en **Nls→Кирл**
+(Nederlands in Cyrillisch schrift). De bestandsnamen noemen het schrift
+van de transliteratie: `latn` (Latijns) en `cyrl` (Cyrillisch). De knoppen werken onafhankelijk; beide
 indrukken = beide richtingen. Geen knop = uit. Bij actieve knop(pen)
-toont het scherm sibling-SVG’s met die meeleesregel (vorm A); het
-download-icoon volgt die stand. Handig op een koormap met NL én ksl
+toont het scherm sibling-SVG’s met die transliteratie (vorm A); het
+download-icoon volgt die stand. Handig op een koormap met Nederlands én Kerkslavisch
 naast elkaar. Bestandsnamen naast de bron:
 
 | Stand          | Scherm-SVG (afhankelijk van bron) | Pagina-PDF |
 | -------------- | ----------------------------------- | ---------- |
 | uit            | kale `{stam}.….svg` | `index.md.pdf` |
-| alleen Ксл→Nls | puur Ksl of hybride: `.translit-nls.svg`; puur Nls: kale | `index.md.translit-nls.pdf` (als die er is) |
-| alleen Nls→Ксл | puur Nls of hybride: `.translit-ksl.svg`; puur Ksl: kale | `index.md.translit-ksl.pdf` (als die er is) |
+| alleen Ксл→Latn | puur Kerkslavisch of hybride: `.translit-latn.svg`; puur Nederlands: kale | `index.md.translit-latn.pdf` (als die er is) |
+| alleen Nls→Кирл | puur Nederlands of hybride: `.translit-cyrl.svg`; puur Kerkslavisch: kale | `index.md.translit-cyrl.pdf` (als die er is) |
 | beide knoppen  | hybride: `.translit.svg` (beide richtingen); puur: de ene zinvolle sibling | `index.md.translit-beide.pdf` op gemengd/hybride blad |
 
-Puur Nls bouwt **geen** `.translit-nls.svg`; puur Ksl **geen**
-`.translit-ksl.svg`; alleen hybride bouwt `.translit.svg`. Normatief:
+Puur Nederlands bouwt **geen** `.translit-latn.svg`; puur Kerkslavisch **geen**
+`.translit-cyrl.svg`; alleen hybride bouwt `.translit.svg`. Normatief:
 `docs/specs/schermpartituur.md` in deze repository.
 
 Die siblings maak je lokaal met `scripts\products.cmd --kinds vsa` of
@@ -306,8 +333,22 @@ products, dan pdf; zie [pdf](/handleiding/scripts/pdf/) en
 [Publicatiecontrole](/handleiding/start/publicatiecontrole/)).
 `check --strict` eist de translit-bestanden nog niet. Ontbreekt de
 translit-SVG voor de gekozen modus bij een uitvoeringsvorm (bijv.
-Nederlandse litanie bij Nls), dan toont het scherm de gewone SVG van
+Nederlandse litanie bij Nederlands), dan toont het scherm de gewone SVG van
 die uitvoeringsvorm.
+
+### Id, bieb-statement en pad kopiëren
+
+Op de pagina van een stuk in de catalogus staan achter **Catalogus-id** drie
+knopjes. Een klik zet de tekst op het klembord:
+
+| Knop | Wat je kunt plakken |
+| ---- | ------------------- |
+| id | de kale catalogus-id |
+| bieb | het hele `bieb`-statement voor een koormap |
+| pad | het pad van het bronbestand, vanaf de map `bibliotheek` |
+
+Bij meer dan een bronbestand krijg je elk pad op een eigen regel. Zonder
+bronbestand is er geen knop **pad**.
 
 ### Pad, catalogus-id en bestandsstam
 
@@ -316,6 +357,7 @@ die uitvoeringsvorm.
 | Cataloguspad          | `catalogus\<zangstuk>\<variant>\<uitvoeringsvorm>\` | `catalogus\prijslied\bisschop-gregorios\hemelum\` |
 | Catalogus-id (`bieb`) | `zangstuk/variant/uitvoeringsvorm`                  | `prijslied/bisschop-gregorios/hemelum`            |
 | Publicatiestam        | `{zangstuk}-{variant}-{uitvoeringsvorm}`            | `prijslied-bisschop-gregorios-hemelum`            |
+| Stam bij één variant  | `{zangstuk}-{uitvoeringsvorm}` (`default` valt weg) | `onze-vader-hemelum`                              |
 
 Voorbeeld-paar (nog niet per se in de catalogus; richting voor nieuw werk):
 
@@ -331,7 +373,7 @@ Nederlandse leaf:
 
 Precedent in het [Id-register](/overzichten/id-register/): o.a.
 `cherubijnenhymne/15c-kastorski/hemelum-ksl` (stub) en bestaande
-`-ksl`-leaves zoals `tropaar/uw-heilig-kruis/groningen-ksl`.
+`-ksl`-leaves zoals `tropaar/uw-heilig-kruis/hemelum-ksl`.
 
 ### Canonieke bron vs afgeleiden
 
@@ -340,12 +382,12 @@ In **elke** leaf-map liggen bron en afgeleiden naast elkaar (siblings):
 | Soort              | Voorbeelden                                                            | Rol                            |
 | ------------------ | ---------------------------------------------------------------------- | ------------------------------ |
 | **Canonieke bron** | `{stam}.vsa`, `{stam}.mscz`, `{stam}.mvsa`, `{stam}.tekstblad.md`      | Hier bewerk je                 |
-| **Afgeleiden**     | `{stam}.vsa.mxl`, `{stam}.vsa.pdf`, `{stam}.mp3`, `{stam}.mscz.pdf`, … | Regenereren met productscripts |
+| **Afgeleiden**     | `{stam}.vsa.svg`, `{stam}.vsa.mvsa`, `{stam}.vsa.mp3`, `{stam}.mscz.mxl`, … | Regenereren met productscripts |
 
 Formaat is **geen** id-laag: geen aparte map `pdf/` of `mxl/` onder de
 leaf. PDF, MusicXML en audio blijven siblings van de bron in dezelfde
 uitvoeringsvorm-map. Detail:
-[Publicatiecontrole](publicatiecontrole/).
+[Publicatiecontrole](../publicatiecontrole/).
 
 ### Koormap: alleen `bieb`
 
@@ -358,7 +400,7 @@ wanneer dat in de leaf-naam zit:
 {{</* bieb id="prijslied/bisschop-gregorios/hemelum-ksl" */>}}
 ```
 
-Korte woordenlijst: [Woorden](woorden/) (regel **Taal-suffix**).
+Korte woordenlijst: [Woorden](../woorden/) (regel **Taal-suffix**).
 Bestaande ids: [Zoeken](/overzichten/zoeken/) of de catalogus.
 Hemelum-reserveringen: [Id-register](/overzichten/id-register/).
 

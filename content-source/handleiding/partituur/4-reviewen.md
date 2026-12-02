@@ -14,7 +14,7 @@ weight: 40
 scripts\layout.cmd pad\naar\bestand.mscz
 ```
 3. Open de `.mscz` opnieuw in MuseScore 4. Herhaal 1–2 zo nodig.
-4. Daarna pas [PDF en Coria](../5-pdf-en-coria/).
+4. Daarna pas [Coria en SVG](../5-pdf-en-coria/).
 {{< /cue >}}
 
 **Wat je nu doet:** de basispartituur-`.mscz` inhoudelijk controleren en corrigeren, en
@@ -126,6 +126,6 @@ Je hebt de basispartituur-`.mscz` beluisterd of doorgelopen, opgeslagen, opnieuw
 genormaliseerd, en in MuseScore 4 gecontroleerd dat inhoud én A4-basispartituurvorm
 aanvaardbaar zijn voor het koor om te reviewen.
 
-Volgende stap: [PDF en Coria-.mxl maken](../5-pdf-en-coria/).
+Volgende stap: [Coria-.mxl en SVG maken](../5-pdf-en-coria/).
 
-{{< navbuttons "Volgende: PDF en Coria|/handleiding/partituur/5-pdf-en-coria/" >}}
+{{< navbuttons "Volgende: Coria en SVG|/handleiding/partituur/5-pdf-en-coria/" >}}

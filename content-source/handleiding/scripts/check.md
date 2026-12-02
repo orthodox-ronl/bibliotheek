@@ -21,22 +21,23 @@ Of: `scripts\check.cmd` vanuit de repo-root.
 
 `check` is de preflight voor deze repo (CI-spiegel):
 
-1. `validate` — `vsa validate` op `content-source\catalogus` (en
-   `mvsa validate` als daar `.mvsa`-bestanden staan)
+1. `validate` — `.vsa` → `vsa validate`, `.mvsa` → `mvsa validate`
+   (map: beide waar nodig)
 2. VSA-publicatiecontrole — of elke catalogus-`.vsa` (behalve
-   `manueel` / `manual`) passende siblings `{stam}.vsa.mxl`,
-   `{stam}.vsa.pdf` en `{stam}.vsa.svg` heeft met `vsa-source-sha256`
+   `manueel` / `manual`) passende `{stam}.vsa.svg` heeft, en — als T1
+   een formule kiest — ook `{stam}.vsa.mvsa` (geen `.vsa.mxl` meer)
 3. MSCZ-publicatiecontrole — of elke basispartituur-`.mscz` (behalve
-   handmatig/print) passende siblings `{stam}.mscz.pdf` en
-   `{stam}.mscz.mxl` heeft met `vsa-partituur-sha256`
+   handmatig/print) passende siblings `{stam}.mscz.mxl` en
+   `{stam}.mscz.svg` heeft
 4. Tekstblad-publicatiecontrole — of elke `{stam}.tekstblad.md` een
-   passende `{stam}.tekstblad.pdf` heeft met `vsa-source-sha256`
+   passende `{stam}.tekstblad.scherm.html` heeft
 5. Importcontrole — of elke **bestaande** `{stam}.mscz.mvsa` bij de
    bijbehorende basispartituur-`.mscz` past (`vsa-partituur-sha256`);
    ontbrekende import-siblings zijn geen fout
-6. MVSA-publicatiecontrole — of elke canonieke catalogus-`.mvsa`
-   (geen `.mscz.mvsa`) passende siblings `{stam}.mvsa.mxl`,
-   `{stam}.mvsa.pdf` en `{stam}.mvsa.svg` heeft met `vsa-source-sha256`
+6. MVSA-publicatiecontrole — of elke catalogus-`.mvsa` (inclusief
+   afgeleide `.vsa.mvsa`, geen `.mscz.mvsa`) passende siblings
+   (o.a. `{stam}.mvsa.mxl`, score-ir/from-ir; svg optioneel bij from-ir)
+   heeft met herkomststempel / products-meta
 7. Audio-publicatiecontrole — of elke canonieke `.mvsa` / basis-`.mscz` /
    `.vsa` een passende preview-`.mp3` heeft met herkomststempel
 8. Lyrics-publicatiecontrole — of elke catalogus-`.vsa` / `.mvsa` /
@@ -51,21 +52,34 @@ Of: `scripts\check.cmd` vanuit de repo-root.
 11. Catalogus-leaf-titels (`check_catalogus_leaf_titles`) — of leaf-`title`
     niet alleen het zangstuk-id is en `linkTitle` een leesbaar
     uitvoeringsvorm-label is (waarschuwing; met `--strict` fout)
-12. Coria-fingerprints (`python scripts\fingerprint_coria_mxl.py`)
-13. Coria-fetch-probe (`python scripts\probe_coria_fetch.py`) — of Coria
+12. Gebreken-markering (`python scripts\check_gebreken.py`) — geen
+    `publicatiestatus: productie` samen met *effectieve* `gebreken`
+    (leaf/variant/zangstuk, met overerving); waarschuwing als SVG of
+    `index.md.pdf` de stempel mist terwijl de markering aan staat (fout
+    met `--strict`). Handleiding:
+    [Status en check](../../publiceren/2-status-en-check/)
+    Stempel- en watermerkproblemen komen ook in `data\check-fixlist.json`
+    (via `python scripts\check_gebreken.py --write-status`, vóór de
+    fixlist-stap) en worden door `fix` afgewerkt: SVG-stempels met
+    `python scripts\gebreken.py <map>`, een PDF zonder watermerk met
+    `scripts\pdf.cmd <map>\index.md --force`. De stempelstap staat in de
+    afwerkvolgorde vóór de pdf.
+13. Coria-fingerprints (`python scripts\fingerprint_coria_mxl.py`)
+14. Coria-fetch-probe (`python scripts\probe_coria_fetch.py`) — of Coria
     een steekproef (mscz/mvsa/vsa) vanaf **github.io** kan ophalen (geen
     `raw.githubusercontent.com`); zet `base` in
     `data\coria-public-base.json`. Zonder `--strict` alleen waarschuwen bij
     falen; met `--strict` exit 1
-14. Legacy bladermap-SVG (`python scripts\sync_oefenhoek_index.py --svg`) — plaatje onder
+15. Legacy bladermap-SVG (`python scripts\sync_oefenhoek_index.py --svg`) — plaatje onder
    `static\vsa\bladermap\` uit `.vsa`, zonder stempel. Het scherm
    gebruikt sibling `{stam}.vsa.svg` (stap 2) zodra die er is; dit
    plaatje is alleen de fallback
-15. Zoekindex (`python scripts\build_zoek_index.py` → `static\zoek\index.json`)
-16. Bouwtijd-stempel (`python scripts\write_build_stamp.py` →
+16. Zoekindex (`python scripts\build_zoek_index.py` → `static\zoek\index.json`;
+    zie [zoek-index](../zoek-index/))
+17. Bouwtijd-stempel (`python scripts\write_build_stamp.py` →
     `data\build.yaml`; footer «Gegenereerd» op de homepage; niet
     committen)
-17. Hugo-build naar `generated\site` (footer «Bijgewerkt» via
+18. Hugo-build naar `generated\site` (footer «Bijgewerkt» via
     Git-geschiedenis van het contentbestand)
 
 De Pages-deploy (productie, `/preview/`, branch-previews) bouwt de
@@ -84,16 +98,19 @@ of met [products (vsa)](../vsa-products/),
 [products (mvsa)](../mvsa-products/),
 [products (audio)](../audio-products/) of
 [products (lyrics)](../lyrics-products/); vernieuw
-import-siblings met [import-mvsa](../import-mvsa/); herstel id’s met
+import-siblings met [import-mvsa](../import-mvsa/); vul een ontbrekende `taal` in
+de kop in met [taal](../taal/) (`check` meldt die ook); herstel id’s met
 [ensure-bibliotheek-id](../ensure-bibliotheek-id/) of
-[layout](../layout/). CI genereert geen MuseScore-/PDF-/audio-/lyrics-producten en geen
+[layout](../layout/). CI genereert geen MuseScore-/audio-/lyrics-producten, geen product-PDF’s en geen
 sibling-SVG (`.vsa.svg` / `.mvsa.svg`); wel de zoekindex en de legacy
 bladermap-SVG bij elke site-deploy.
 
-`pdf.cmd` genereert CI niet. `check` controleert lokale `index.md.pdf`
+GitHub bouwt de blad-PDF's zelf (op `development` en `main`, zie
+[Blad-PDF op R2](../../publiceren/blad-pdf-op-r2/)) en controleert je
+lokale PDF's niet. `check` op je computer controleert lokale `index.md.pdf`
 versheid waar die bestaat (`check_index_md_pdf.py`). Ontbreekt of
 verouderd: waarschuwing; fout met `--strict`. Op **main** mag geen
-blad-PDF getrackt zijn (guard). Stabiele PDF’s: R2 +
+blad-PDF getrackt zijn (guard). Lokale PDF's opruimen kan met
 [r2-pdf-opschonen](../r2-pdf-opschonen/).
 
 Per productcontrole zie je eerst wat er getest wordt, dan tellingen
@@ -130,6 +147,7 @@ genoeg (die runt fingerprints + Hugo-server, zonder validate/publicatiecontrole)
 - [products (mscz)](../mscz-products/)
 - [products (tekstblad)](../tekstblad-products/)
 - [import-mvsa](../import-mvsa/)
+- [taal](../taal/)
 - [products (mvsa)](../mvsa-products/)
 - [products (audio)](../audio-products/)
 - [products](../products/)

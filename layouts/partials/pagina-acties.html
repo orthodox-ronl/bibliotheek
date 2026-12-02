@@ -2,9 +2,9 @@
   Acties in de site-header (nav) op bladermap-pagina’s (catalogus / koormappen):
 
   - Download — icoon; index.md.pdf of translit-pagina-PDF (§5a).
-  - Translit: icoonknoppen Ксл→Nls (Nls: Latijn onder Cyrillisch) en
-    Nls→Ксл (Ksl: Cyrillisch onder Latijn/NL), onafhankelijk.
-    Ксл is Ksl in Cyrillische letters.
+  - Translit: icoonknoppen Ксл→Latn (Kerkslavisch in Latijns schrift) en
+    Nls→Кирл (Nederlands in Cyrillisch schrift), onafhankelijk.
+    Ксл en Кирл zijn «Ksl» en «Cyrl» in Cyrillische letters.
     Geen knop = uit; één of beide = aan (beide = modus beide).
     Scherm wisselt sibling-SVG’s; download volgt de stand.
 
@@ -15,22 +15,22 @@
   1. frontmatter pdf_bestandsnaam
   2. catalogus: afgeleide bladtitel (display-title); koormap: frontmatter title
   3. anders mapnaam van de pagina
-  Bij translit: suffix « (translit Nls)» / « (translit Ksl)» vóór .pdf.
+  Bij translit: suffix « (translit Latn)» / « (translit Cyrl)» vóór .pdf.
 */ -}}
 {{- $bladermap := in (slice "catalogus" "koormappen") .Section -}}
 {{- if and $bladermap (not .IsSection) .File -}}
   {{- $paginaPdf := "" -}}
-  {{- $paginaPdfNls := "" -}}
-  {{- $paginaPdfKsl := "" -}}
+  {{- $paginaPdfLatn := "" -}}
+  {{- $paginaPdfCyrl := "" -}}
   {{- $paginaPdfBeide := "" -}}
   {{- range .Resources.Match "index.md.pdf" -}}
     {{- $paginaPdf = .RelPermalink -}}
   {{- end -}}
-  {{- range .Resources.Match "index.md.translit-nls.pdf" -}}
-    {{- $paginaPdfNls = .RelPermalink -}}
+  {{- range .Resources.Match "index.md.translit-latn.pdf" -}}
+    {{- $paginaPdfLatn = .RelPermalink -}}
   {{- end -}}
-  {{- range .Resources.Match "index.md.translit-ksl.pdf" -}}
-    {{- $paginaPdfKsl = .RelPermalink -}}
+  {{- range .Resources.Match "index.md.translit-cyrl.pdf" -}}
+    {{- $paginaPdfCyrl = .RelPermalink -}}
   {{- end -}}
   {{- range .Resources.Match "index.md.translit-beide.pdf" -}}
     {{- $paginaPdfBeide = .RelPermalink -}}
@@ -41,32 +41,40 @@
     {{- if and (not $paginaPdf) (fileExists (printf "%s/index.md.pdf" $srcDir)) -}}
       {{- $paginaPdf = printf "%sindex.md.pdf" .RelPermalink -}}
     {{- end -}}
-    {{- if and (not $paginaPdfNls) (fileExists (printf "%s/index.md.translit-nls.pdf" $srcDir)) -}}
-      {{- $paginaPdfNls = printf "%sindex.md.translit-nls.pdf" .RelPermalink -}}
+    {{- if and (not $paginaPdfLatn) (fileExists (printf "%s/index.md.translit-latn.pdf" $srcDir)) -}}
+      {{- $paginaPdfLatn = printf "%sindex.md.translit-latn.pdf" .RelPermalink -}}
     {{- end -}}
-    {{- if and (not $paginaPdfKsl) (fileExists (printf "%s/index.md.translit-ksl.pdf" $srcDir)) -}}
-      {{- $paginaPdfKsl = printf "%sindex.md.translit-ksl.pdf" .RelPermalink -}}
+    {{- if and (not $paginaPdfCyrl) (fileExists (printf "%s/index.md.translit-cyrl.pdf" $srcDir)) -}}
+      {{- $paginaPdfCyrl = printf "%sindex.md.translit-cyrl.pdf" .RelPermalink -}}
     {{- end -}}
     {{- if and (not $paginaPdfBeide) (fileExists (printf "%s/index.md.translit-beide.pdf" $srcDir)) -}}
       {{- $paginaPdfBeide = printf "%sindex.md.translit-beide.pdf" .RelPermalink -}}
     {{- end -}}
   {{- end -}}
-  {{- /* Lokaal-eerst, anders R2 production/ (docs/plans/pdf-r2.md). */ -}}
+  {{- /* Lokaal-eerst, anders R2 development-override of production/ (docs/plans/pdf-r2.md). */ -}}
   {{- $pdfCfg := site.Params.pdfAssets | default dict -}}
   {{- $preferLocal := true -}}
-  {{- if isset $pdfCfg "preferLocal" -}}{{- $preferLocal = $pdfCfg.preferLocal -}}{{- end -}}
+  {{- if isset $pdfCfg "preferlocal" -}}{{- $preferLocal = $pdfCfg.preferlocal -}}{{- end -}}
   {{- $paginaPdf = partial "pdf-asset-url.html" (dict "page" . "local" $paginaPdf "filename" "index.md.pdf") -}}
-  {{- if or $paginaPdfNls (not $preferLocal) -}}
-    {{- $paginaPdfNls = partial "pdf-asset-url.html" (dict "page" . "local" $paginaPdfNls "filename" "index.md.translit-nls.pdf") -}}
+  {{- /* .Content eerst: dan heeft bieb-score de translit-richtingen en de
+       wisselbare stukken van deze pagina geteld. Welke translit-PDF's er horen
+       te zijn volgt uit de pagina, niet uit lokale bestanden: op de gebouwde
+       site staan de blad-PDF's alleen op R2 (docs/plans/pdf-r2.md). */ -}}
+  {{- $_ := .Content -}}
+  {{- $translit := .Store.Get "translitPdf" | default slice -}}
+  {{- $metLatn := in $translit "latn" -}}
+  {{- $metCyrl := in $translit "cyrl" -}}
+  {{- if or $paginaPdfLatn $metLatn -}}
+    {{- $paginaPdfLatn = partial "pdf-asset-url.html" (dict "page" . "local" $paginaPdfLatn "filename" "index.md.translit-latn.pdf") -}}
   {{- end -}}
-  {{- if or $paginaPdfKsl (not $preferLocal) -}}
-    {{- $paginaPdfKsl = partial "pdf-asset-url.html" (dict "page" . "local" $paginaPdfKsl "filename" "index.md.translit-ksl.pdf") -}}
+  {{- if or $paginaPdfCyrl $metCyrl -}}
+    {{- $paginaPdfCyrl = partial "pdf-asset-url.html" (dict "page" . "local" $paginaPdfCyrl "filename" "index.md.translit-cyrl.pdf") -}}
   {{- end -}}
-  {{- if or $paginaPdfBeide (not $preferLocal) -}}
+  {{- if or $paginaPdfBeide (and $metLatn $metCyrl) -}}
     {{- $paginaPdfBeide = partial "pdf-asset-url.html" (dict "page" . "local" $paginaPdfBeide "filename" "index.md.translit-beide.pdf") -}}
   {{- end -}}
   {{- $dlBase := "" -}}
-  {{- if or $paginaPdf $paginaPdfNls $paginaPdfKsl $paginaPdfBeide -}}
+  {{- if or $paginaPdf $paginaPdfLatn $paginaPdfCyrl $paginaPdfBeide -}}
     {{- if .Params.pdf_bestandsnaam -}}
       {{- $dlBase = .Params.pdf_bestandsnaam -}}
     {{- else if eq .Section "catalogus" -}}
@@ -82,27 +90,67 @@
     {{- end -}}
   {{- end -}}
   {{- $dlName := "" -}}
-  {{- $dlNameNls := "" -}}
-  {{- $dlNameKsl := "" -}}
+  {{- $dlNameLatn := "" -}}
+  {{- $dlNameCyrl := "" -}}
   {{- $dlNameBeide := "" -}}
   {{- if $dlBase -}}
     {{- $dlName = printf "%s.pdf" $dlBase -}}
-    {{- $dlNameNls = printf "%s (translit Nls).pdf" $dlBase -}}
-    {{- $dlNameKsl = printf "%s (translit Ksl).pdf" $dlBase -}}
+    {{- $dlNameLatn = printf "%s (translit Latn).pdf" $dlBase -}}
+    {{- $dlNameCyrl = printf "%s (translit Cyrl).pdf" $dlBase -}}
     {{- $dlNameBeide = printf "%s (translit beide).pdf" $dlBase -}}
   {{- end -}}
+  {{- /* PDF's voor andere weergave-keuzes (schermpartituur §2.1). */ -}}
+  {{- $letters := .Store.Get "weergaveWissel" | default slice -}}
+  {{- $aantal := len $letters -}}
+  {{- $standaard := delimit $letters "" -}}
+  {{- $varianten := dict -}}
+  {{- if gt $aantal 4 -}}
+    {{- warnf "%s: %d wisselbare stukken (vsa/partituur) op één blad; de grens is 4. De download volgt de keuze hier niet. Eerst opnieuw overleggen (docs/specs/schermpartituur.md §2.1)." .File.Path $aantal -}}
+  {{- else if and (gt $aantal 0) $paginaPdf -}}
+    {{- $codes := slice "" -}}
+    {{- range $letters -}}
+      {{- $next := slice -}}
+      {{- range $codes -}}
+        {{- $next = $next | append (printf "%sv" .) (printf "%sp" .) -}}
+      {{- end -}}
+      {{- $codes = $next -}}
+    {{- end -}}
+    {{- range $code := $codes -}}
+      {{- if ne $code $standaard -}}
+        {{- $set := dict -}}
+        {{- range $stand := slice "uit" "latn" "cyrl" "beide" -}}
+          {{- $naam := printf "index.md.weergave-%s.pdf" $code -}}
+          {{- if ne $stand "uit" -}}
+            {{- $naam = printf "index.md.weergave-%s.translit-%s.pdf" $code $stand -}}
+          {{- end -}}
+          {{- $lokaal := "" -}}
+          {{- if and $preferLocal (fileExists (printf "content-source/%s%s" (replace $.File.Dir "\\" "/") $naam)) -}}
+            {{- $lokaal = printf "%s%s" $.RelPermalink $naam -}}
+          {{- end -}}
+          {{- /* Translit alleen als de standaard die stand ook heeft. */ -}}
+          {{- $heeft := dict "uit" $paginaPdf "latn" $paginaPdfLatn "cyrl" $paginaPdfCyrl "beide" $paginaPdfBeide -}}
+          {{- if index $heeft $stand -}}
+            {{- $url := partial "pdf-asset-url.html" (dict "page" $ "local" $lokaal "filename" $naam) -}}
+            {{- $set = merge $set (dict $stand $url) -}}
+          {{- end -}}
+        {{- end -}}
+        {{- $varianten = merge $varianten (dict $code $set) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
   <div class="pagina-acties" role="group" aria-label="Pagina-acties">
-    {{- if or $paginaPdf $paginaPdfNls $paginaPdfKsl $paginaPdfBeide -}}
+    {{- if or $paginaPdf $paginaPdfLatn $paginaPdfCyrl $paginaPdfBeide -}}
     <span class="site-chrome-tip site-chrome-tip--end">
     <a
       class="btn pagina-acties-btn pagina-acties-btn--icon"
-      href="{{ or $paginaPdf $paginaPdfNls $paginaPdfKsl $paginaPdfBeide }}"
-      download="{{ or $dlName $dlNameNls $dlNameKsl $dlNameBeide }}"
+      href="{{ or $paginaPdf $paginaPdfLatn $paginaPdfCyrl $paginaPdfBeide }}"
+      download="{{ or $dlName $dlNameLatn $dlNameCyrl $dlNameBeide }}"
       aria-label="Pagina als PDF downloaden"
       data-pagina-pdf-download
+      {{- if $varianten }} data-weergave-standaard="{{ $standaard }}" data-weergave-pdfs="{{ jsonify $varianten }}"{{ end }}
       {{- if $paginaPdf }} data-pdf-uit="{{ $paginaPdf }}" data-pdf-name-uit="{{ $dlName }}"{{- end }}
-      {{- if $paginaPdfNls }} data-pdf-nls="{{ $paginaPdfNls }}" data-pdf-name-nls="{{ $dlNameNls }}"{{- end }}
-      {{- if $paginaPdfKsl }} data-pdf-ksl="{{ $paginaPdfKsl }}" data-pdf-name-ksl="{{ $dlNameKsl }}"{{- end }}
+      {{- if $paginaPdfLatn }} data-pdf-latn="{{ $paginaPdfLatn }}" data-pdf-name-latn="{{ $dlNameLatn }}"{{- end }}
+      {{- if $paginaPdfCyrl }} data-pdf-cyrl="{{ $paginaPdfCyrl }}" data-pdf-name-cyrl="{{ $dlNameCyrl }}"{{- end }}
       {{- if $paginaPdfBeide }} data-pdf-beide="{{ $paginaPdfBeide }}" data-pdf-name-beide="{{ $dlNameBeide }}"{{- end }}
     >
       <svg class="pagina-acties-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -112,7 +160,7 @@
         />
       </svg>
     </a>
-    {{ partial "site-chrome-tip-panel.html" (dict "text" "Download de PDF van deze pagina. Staat transliteratie aan, dan volgt de PDF die stand (één richting, of beide richtingen als beide knoppen aan staan)." "end" true) }}
+    {{ partial "site-chrome-tip-panel.html" (dict "text" "Download de PDF van deze pagina. Staat transliteratie aan, dan volgt de PDF die stand (één richting, of beide richtingen als beide knoppen aan staan). Boven stukken in VSA-notatie staat de inzet (de beginnoten)." "end" true) }}
     </span>
     {{- end -}}
     <div
@@ -129,32 +177,32 @@
         <label class="pagina-acties-translit-modus-opt">
           <input
             type="checkbox"
-            value="nls"
+            value="latn"
             class="pagina-acties-translit-modus-input"
-            data-translit-modus="nls"
-            aria-label="Translit Nls: Latijnse letters onder kerkslavische tekst"
+            data-translit-modus="latn"
+            aria-label="Kerkslavisch ook in Latijns schrift"
           >
           <span class="pagina-acties-translit-modus-text">
-            {{- /* Ксл→Nls = kerkslavisch krijgt Latijn eronder (Nls). Ксл is Ksl in Cyrillische letters. */ -}}
+            {{- /* Ксл→Latn = Kerkslavisch krijgt een regel in Latijns schrift eronder. */ -}}
             <span class="pagina-acties-translit-glyph">
               <span class="pagina-acties-translit-glyph-letters">Ксл</span>
               <svg class="pagina-acties-translit-glyph-arrow" viewBox="0 0 16 10" aria-hidden="true" focusable="false">
                 <path d="M1 5h11M8.2 1.4 13.4 5 8.2 8.6" />
               </svg>
-              <span class="pagina-acties-translit-glyph-letters">Nls</span>
+              <span class="pagina-acties-translit-glyph-letters">Latn</span>
             </span>
           </span>
         </label>
-        {{ partial "site-chrome-tip-panel.html" (dict "text" "Transliteratie Nls: bij kerkslavische (Cyrillische) tekst dezelfde woorden in Latijnse letters eronder. Grijs = uit, blauw = aan. Mag samen met de andere knop." "end" true) }}
+        {{ partial "site-chrome-tip-panel.html" (dict "text" "Bij Kerkslavische tekst dezelfde woorden in Latijns schrift eronder. Grijs = uit, blauw = aan. Mag samen met de andere knop." "end" true) }}
         </span>
         <span class="site-chrome-tip site-chrome-tip--end">
         <label class="pagina-acties-translit-modus-opt">
           <input
             type="checkbox"
-            value="ksl"
+            value="cyrl"
             class="pagina-acties-translit-modus-input"
-            data-translit-modus="ksl"
-            aria-label="Translit Ksl: Cyrillische letters onder Nederlandse tekst"
+            data-translit-modus="cyrl"
+            aria-label="Nederlands ook in Cyrillisch schrift"
           >
           <span class="pagina-acties-translit-modus-text">
             <span class="pagina-acties-translit-glyph">
@@ -162,11 +210,11 @@
               <svg class="pagina-acties-translit-glyph-arrow" viewBox="0 0 16 10" aria-hidden="true" focusable="false">
                 <path d="M1 5h11M8.2 1.4 13.4 5 8.2 8.6" />
               </svg>
-              <span class="pagina-acties-translit-glyph-letters">Ксл</span>
+              <span class="pagina-acties-translit-glyph-letters">Кирл</span>
             </span>
           </span>
         </label>
-        {{ partial "site-chrome-tip-panel.html" (dict "text" "Transliteratie Ksl: bij Nederlandse (Latijnse) tekst dezelfde woorden in Cyrillisch eronder. Grijs = uit, blauw = aan. Mag samen met de andere knop." "end" true) }}
+        {{ partial "site-chrome-tip-panel.html" (dict "text" "Bij Nederlandse tekst dezelfde woorden in Cyrillisch schrift eronder. Grijs = uit, blauw = aan. Mag samen met de andere knop." "end" true) }}
         </span>
       </div>
     </div>

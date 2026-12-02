@@ -39,6 +39,8 @@ from product_meta import (
 )
 from product_regen import RegenPolicy, list_source_paths
 from score_filenames import is_derived_mscz, is_print_mscz
+import street_meta
+from street_meta import stamp_ok_or_meta
 from sync_mscz_products import legacy_mxl_for_mscz, product_mxl_for_mscz
 from sync_vsa_products import folder_is_handmatig
 
@@ -185,6 +187,8 @@ def sync_one(source: Path, *, dry_run: bool) -> None:
     from cli_style import atomic_write_text
 
     atomic_write_text(lyrics, header + body, newline="\n")
+    if source.suffix.lower() != ".mscz":
+        street_meta.write_products_meta(source, {"lyrics": lyrics}, merge=True)
 
 
 class LyricsKind:
@@ -201,6 +205,11 @@ class LyricsKind:
         lyrics = product_path_for_source(source)
         exists = lyrics.is_file()
         stamp_ok = (not is_stale(source, lyrics)) if exists else False
+        if exists and source.suffix.lower() != ".mscz":
+            # vsa/mvsa: versheid uit products-meta (zoals de andere sporen).
+            stamp_ok = stamp_ok_or_meta(
+                source, required_keys={"lyrics"}, stamp_ok=stamp_ok
+            )
         return [
             ProductSlot(
                 path=lyrics,

@@ -1,7 +1,8 @@
 """Catalogus-root: catalogus-id (zangstuk/variant/uitvoeringsvorm) <-> pad.
 
 Id: ``zangstuk/variant/uitvoeringsvorm`` (``[a-z0-9_-]+``, drie lagen).
-Publicatiestam: ``zangstuk-variant-uitvoeringsvorm``.
+Publicatiestam: ``zangstuk-variant-uitvoeringsvorm``; zonder het interne
+variant-id ``default``: ``zangstuk-uitvoeringsvorm``.
 Colofon in ``.mscz`` blijft de tooling-regel ``Bibliotheek-id:``.
 """
 
@@ -15,8 +16,56 @@ CATALOGUS_ROOT = REPO_ROOT / "content-source" / "catalogus"
 _ID_PART = re.compile(r"^[a-z0-9_-]+$")
 
 
+def uiterlijk_id(ident: str) -> str:
+    """Id zoals de lezer het ziet: ``z/default/uv`` → ``z/uv``."""
+    base, at, sectie = ident.partition("@")
+    parts = base.split("/")
+    if len(parts) == 3 and parts[1] == "default":
+        del parts[1]
+    return "/".join(parts) + at + sectie
+
+
+def uiterlijk_pad(pad: str) -> str:
+    """``catalogus/z/default/uv/…`` → ``catalogus/z/uv/…`` (openbare sleutel)."""
+    parts = pad.split("/")
+    if len(parts) > 3 and parts[0] == "catalogus" and parts[2] == "default":
+        del parts[2]
+    return "/".join(parts)
+
+
+def inwendig_id(ref: str) -> str:
+    """Korte vorm ``z/uv`` → ``z/default/uv`` als die map bestaat."""
+    base, at, sectie = ref.strip().partition("@")
+    parts = base.strip("/").split("/")
+    if (
+        len(parts) == 2
+        and all(_ID_PART.fullmatch(p) for p in parts)
+        and not (CATALOGUS_ROOT / parts[0] / parts[1]).is_dir()
+        and (CATALOGUS_ROOT / parts[0] / "default" / parts[1]).is_dir()
+    ):
+        return f"{parts[0]}/default/{parts[1]}" + at + sectie
+    return ref
+
+
+def leaf_url_regel(ident: str) -> str:
+    """Frontmatterregel ``url:`` voor een leaf; leeg als het pad al goed is."""
+    kort = uiterlijk_id(ident)
+    return f"url: /catalogus/{kort}/\n" if kort != ident else ""
+
+
+def zet_leaf_url(text: str, ident: str) -> str:
+    """Zet, vervang of verwijder ``url:`` in de frontmatter van een leaf."""
+    m = re.match(r"\A---\r?\n.*?^---", text, re.S | re.M)
+    if not m:
+        return text
+    nl = "\r\n" if "\r\n" in m.group(0) else "\n"
+    fm = re.sub(r"(?m)^url:[^\n]*\n", "", m.group(0))
+    regel = leaf_url_regel(ident).replace("\n", nl)
+    return fm.replace(f"---{nl}", f"---{nl}{regel}", 1) + text[m.end() :]
+
+
 def parse_id(value: str) -> tuple[str, str, str]:
-    parts = value.strip().strip("/").split("/")
+    parts = inwendig_id(value).strip().strip("/").split("/")
     if len(parts) != 3:
         raise ValueError(
             f"verwacht zangstuk/variant/uitvoeringsvorm, kreeg {value!r}"
@@ -48,13 +97,20 @@ def variant_folder(value: str) -> Path:
 
 
 def stem(value: str) -> str:
-    zangstuk, variant, uitvoeringsvorm = parse_id(value)
-    return f"{zangstuk}-{variant}-{uitvoeringsvorm}"
+    """Publicatiestam van een leaf-id (zonder intern ``default``)."""
+    return slash_to_stem("/".join(parse_id(value)))
 
 
 def slash_to_stem(slash_id: str) -> str:
-    """``a/b/c`` → ``a-b-c`` (ook voor 1 of 2 segmenten)."""
-    return slash_id.strip().strip("/").replace("/", "-")
+    """``a/b/c`` → ``a-b-c`` (ook voor 1 of 2 segmenten).
+
+    Bij een leaf-id valt het interne variant-id ``default`` weg:
+    ``a/default/c`` → ``a-c``. Dit is de enige plek die die regel kent.
+    """
+    parts = slash_id.strip().strip("/").split("/")
+    if len(parts) == 3 and parts[1] == INTERN_ID:
+        del parts[1]
+    return "-".join(parts)
 
 
 def ref_folder(slash_id: str) -> Path:
@@ -253,7 +309,7 @@ def resolve_existing_ref(value: str) -> tuple[str, str]:
     - unieke suffix ``variant/uv`` of ``variant-uv``
     - unieke uitvoeringsvorm alleen (``uv``) als die nergens anders voorkomt
     """
-    raw = normalize_ref_input(value)
+    raw = inwendig_id(normalize_ref_input(value))
     if not raw:
         raise ValueError("leeg id")
 
@@ -459,11 +515,12 @@ UITVOERINGSVORM_LINK_TITLES: dict[str, str] = {
     "liturgikon-ksl": "Liturgikon (ksl)",
     "heiligenjaar": "Heiligenjaar",
     "groningen": "Groningen",
+    "groningen-1": "Groningen 1",
+    "groningen-2": "Groningen 2",
     "groningen-ksl": "Groningen (ksl)",
     "meneon-1": "Meneon I",
     "meneon-i-den-haag": "Meneon I Den Haag",
     "vokn-25": "VOKN-25",
-    "default": "Standaard",
     "asten": "Asten",
     "rode-gebedenboek": "Rode gebedenboek",
 }
@@ -481,8 +538,15 @@ _PUBLICATION_SUFFIXES = (
 )
 
 
+# Intern id voor «er is maar één»: krijgt nergens een zichtbaar label
+# (docs/catalogus-titels.md, § Intern id ``default``).
+INTERN_ID = "default"
+
+
 def uitvoeringsvorm_link_title(uitvoeringsvorm: str) -> str:
-    """Korte navigatienaam voor een uitvoeringsvorm-id."""
+    """Korte navigatienaam voor een uitvoeringsvorm-id (``default``: leeg)."""
+    if uitvoeringsvorm == INTERN_ID:
+        return ""
     known = UITVOERINGSVORM_LINK_TITLES.get(uitvoeringsvorm)
     if known:
         return known
@@ -501,16 +565,31 @@ def words_title(slug: str) -> str:
 
 
 def section_title(slug: str) -> str:
-    """Titel/linkTitle voor zangstuk- of variant-sectie uit mapnaam."""
-    if slug == "default":
-        return "Standaard"
+    """Titel/linkTitle voor zangstuk- of variant-sectie (``default``: leeg)."""
+    if slug == INTERN_ID:
+        return ""
     return words_title(slug)
 
 
 def derived_leaf_link_title(ident: str) -> str:
-    """Leaf-linkTitle uit uitvoeringsvorm-id."""
-    _z, _v, uv = parse_id(ident)
-    return uitvoeringsvorm_link_title(uv)
+    """Leaf-linkTitle uit uitvoeringsvorm-id.
+
+    Heet de uitvoeringsvorm zelf ``default``, dan telt de naam van de
+    variant (of van het zangstuk), zodat een link nooit leeg is.
+    """
+    zangstuk, variant, uv = parse_id(ident)
+    return (
+        uitvoeringsvorm_link_title(uv)
+        or section_title(variant)
+        or section_title(zangstuk)
+    )
+
+
+def _with_label(title: str, label: str) -> str:
+    """``Titel (Label)``; zonder label (of als het er al in staat) alleen titel."""
+    if not label or label.lower() in title.lower():
+        return title
+    return f"{title} ({label})"
 
 
 def title_hint_from_source(path: Path) -> str | None:
@@ -549,10 +628,10 @@ def title_hint_from_source(path: Path) -> str | None:
 def derived_leaf_title_from_id(ident: str) -> str:
     """Leaf-title uitsluitend uit id: ``Kondak Variant (Hemelum)``."""
     zangstuk, variant, uv = parse_id(ident)
-    return (
-        f"{section_title(zangstuk)} {section_title(variant)} "
-        f"({uitvoeringsvorm_link_title(uv)})"
+    name = " ".join(
+        part for part in (section_title(zangstuk), section_title(variant)) if part
     )
+    return _with_label(name, uitvoeringsvorm_link_title(uv))
 
 
 def derived_leaf_title(
@@ -579,9 +658,7 @@ def derived_leaf_title(
         hint = title_hint_from_source(path)
         if not hint:
             continue
-        if uv_label.lower() not in hint.lower():
-            return f"{hint} ({uv_label})"
-        return hint
+        return _with_label(hint, uv_label)
     return derived_leaf_title_from_id(ident)
 
 
@@ -667,6 +744,12 @@ def id_from_publication_stem(stam: str) -> str | None:
             uv = rest[len(vprefix) :]
             if uv and _ID_PART.fullmatch(uv):
                 return f"{zangstuk}/{variant}/{uv}"
+        # Eén variant (intern ``default``): de stam is ``{zangstuk}-{uv}``.
+        if (
+            INTERN_ID in _known_variant_ids(zangstuk)
+            and (CATALOGUS_ROOT / zangstuk / INTERN_ID / rest).is_dir()
+        ):
+            return f"{zangstuk}/{INTERN_ID}/{rest}"
         # Nieuw variant-id: rest = ``{variant}-{uv}`` met bekende uv-suffix.
         for uv in sorted(UITVOERINGSVORM_LINK_TITLES, key=len, reverse=True):
             usuf = f"-{uv}"

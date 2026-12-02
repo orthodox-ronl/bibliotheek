@@ -63,6 +63,11 @@ echo   products
 echo     afgeleide producten ^(MXL/SVG/mp3/...^); --kinds vsa^|mvsa^|mscz^|audio^|lyrics^|...
 echo   products-changed
 echo     alleen producten/pdf voor git-gewijzigde bronnen ^(missing+stale^)
+echo   commit
+echo     commit alleen gewijzigde bronnen ^(catalogus/koormappen; geen afgeleiden^)
+echo   stage
+echo     stage alleen gewijzigde bronnen ^(zelfde selectie als commit; geen -m^)
+echo   taal
 echo   import-mvsa
 echo     bewerkvorm .mscz.mvsa naast basis-.mscz
 echo   layout
@@ -75,6 +80,8 @@ echo   opkuisen
 echo     herkomstanalyse + inhoudsopkuis
 echo   cleanup-chained-products
 echo     ketting-afgeleiden + verkeerde score-ir/from-ir wissen ^(dry-run zonder --apply^)
+echo   wis-producten
+echo     alle gegenereerde bestanden wissen ^(dry-run zonder --apply^)
 echo   seed-repo
 echo     kale kopie naar externe map ^(optioneel configure / git / ensure^)
 echo   bieb
@@ -88,7 +95,9 @@ echo     grenzen werkbank vs catalogus
 echo   pdf
 echo     PDF van een koormap- of catalogusblad ^(index.md.pdf^)
 echo   r2-pdf-upload
-echo     blad-PDF's naar Cloudflare R2 ^(alleen production/^)
+echo     noodmiddel: blad-PDF's naar Cloudflare R2 ^(GitHub doet dit zelf^)
+echo   r2-pdf-promote
+echo     noodmiddel: R2 development/ naar production/
 echo   r2-pdf-opschonen
 echo     wis lokale PDF's die gelijk zijn aan R2
 echo.

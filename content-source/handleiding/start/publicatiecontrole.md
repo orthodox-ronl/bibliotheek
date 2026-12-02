@@ -21,9 +21,15 @@ Naamgevingsconventie voor conversies (tooling):
 {{< cue >}}
 - **Bron** = één echte extensie: `{stam}.vsa`, `{stam}.mscz`, `{stam}.mvsa`
 - **Afgeleide** = `{stam}.{bron-extensie}.{doel-extensie}` —
-  bijv. `{stam}.vsa.mxl`, `{stam}.mscz.pdf`, `{stam}.vsa.lyrics.txt`
+  bijv. `{stam}.vsa.svg`, `{stam}.vsa.mvsa`, `{stam}.mscz.mxl`,
+  `{stam}.vsa.lyrics.txt`
 - **Publicatiecontrole** = versheidscontrole op site-producten (sibling +
-  herkomststempel); CI genereert niet, jij wel lokaal
+  herkomststempel); CI genereert die niet, jij wel lokaal (de blad-PDF's bouwt
+  GitHub wel zelf)
+- **Gebreken** = `gebreken: true` op catalogus-leaf of variant-/zangstuk-`_index`
+  (overerving; rode stempel op scherm/SVG/PDF) — zie
+  [Status en check](/handleiding/publiceren/2-status-en-check/); niet hetzelfde
+  als publicatiestatus of manueel
 - **Handmatig** = `manueel: true` op `index.md` (vervangt het
   oude `.print.mscz`-spoor)
 {{< /cue >}}
@@ -148,14 +154,15 @@ De **publicatiestam** is de bestandsnaam zonder extensies:
 `{zangstuk-id}-{variant-id}-{uitvoeringsvorm-id}`
 
 Alleen kleine letters, cijfers, `_` en `-` — **geen spaties**.
-Voorbeeld: `trisagion-8a-nederlands-hemelum`.
+Voorbeeld: `trisagion-8a-nederlands-hemelum`. Is het variant-id `default`,
+dan valt dat uit de stam weg: `onze-vader-hemelum`.
 
 ### Bron versus afgeleide
 
 | Rol           | Patroon                                  | Voorbeelden                                                                |
 | ------------- | ---------------------------------------- | -------------------------------------------------------------------------- |
 | **Bron**      | `{stam}` + **één** echte extensie        | `….vsa`, `….mscz`, `….mvsa`                                                |
-| **Afgeleide** | `{stam}.{bron-extensie}.{doel-extensie}` | `….vsa.mxl`, `….mscz.pdf`, `….mscz.mxl`, `….mvsa.mscz`, `….vsa.lyrics.txt` |
+| **Afgeleide** | `{stam}.{bron-extensie}.{doel-extensie}` | `….vsa.svg`, `….mscz.svg`, `….mscz.mxl`, `….mvsa.mscz`, `….vsa.lyrics.txt` |
 
 Het **laatste** segment is wat programma’s als bestandstype zien (`.mxl`,
 `.pdf`, `.mscz`, …). Het middelste segment zegt **uit welke bron** het
@@ -166,7 +173,7 @@ een MuseScore-partituur nooit op dezelfde korte naam.
 (`….mvsa.mscz.mp3`, `….mscz.mscz…`). Score-IR en from-ir MusicXML horen
 alleen bij een canonieke `.mvsa` (scherm via OSMD); bij alleen een
 basis-`.mscz` is het schermbeeld de `.mscz.svg` (of `-1.svg`, `-2.svg`,
-…). Zie [cleanup-chained-products](../scripts/cleanup-chained-products/).
+…). Zie [cleanup-chained-products](../../scripts/cleanup-chained-products/).
 
 Deze regel sluit aan bij VSA-tooling (`stem.brontype.doeltype`). In de
 bibliotheek is die vorm **normatief voor nieuwe en vernieuwde producten**.
@@ -181,14 +188,14 @@ verplichte product-`.tekstblad.pdf` meer; geen Coria uit dit spoor.
 
 ### Wat geen bron is
 
-- `{stam}.vsa.mxl`, `{stam}.mscz.pdf`, … — altijd **afgeleide**; niet
+- `{stam}.vsa.svg`, `{stam}.mscz.mxl`, … — altijd **afgeleide**; niet
   terug importeren om te “layouten”.
 - `{stam}.mvsa.mscz` / `{stam}.vsa.mscz` — optioneel *één* product naast
   `.mvsa`/`.vsa`, maar **geen** bron voor een map-brede `products`-run
   (wel als je dat bestand expliciet als pad doorgeeft).
 - `{stam}.mscz.score-ir.json` / `{stam}.mscz.from-ir.musicxml` — horen
   niet bij basis-`.mscz`; opruimen met
-  [cleanup-chained-products](../scripts/cleanup-chained-products/).
+  [cleanup-chained-products](../../scripts/cleanup-chained-products/).
 - Bestanden onder `content-source\input\` — werkvoorraad, geen publicatiebron.
 
 ## Publicatiesporen en publicatiecontroles
@@ -205,14 +212,14 @@ Vervangen MuseScore-bron bewaren in
 
 | Spoor (brontype)          | Canonieke bron                                   | Verwachte afgeleiden (doelvorm)                                                                                                                               | Stamp in afgeleide                                                      | Lokaal maken                                                | Publicatiecontrole                                                |
 | ------------------------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- | ----------------------------------------------------------- | ----------------------------------------------------------------- |
-| **vsa**                   | `{stam}.vsa`                                     | `{stam}.vsa.mxl` (Coria), `{stam}.vsa.svg` (scherm); optioneel translit-SVG’s (puur ksl → `.translit-nls.svg`; puur nls → `.translit-ksl.svg`; hybride → beide + `.translit.svg`; check eist die nog niet; geen verplichte `.vsa.pdf`) | `vsa-source-sha256` van de `.vsa`                                       | `scripts\products.cmd --kinds vsa`                          | **Actief:** `check_vsa_products`                                  |
+| **vsa**                   | `{stam}.vsa`                                     | `{stam}.vsa.svg` (scherm); schets-`{stam}.vsa.mvsa` via T1 (`formule:` / soort+toon; geen default → soft skip; check eist `.vsa.mvsa` alleen bij gekozen template); optioneel translit-SVG’s; **geen** `{stam}.vsa.mxl` / geen verplichte `.vsa.pdf`. Cascade: producten op de schets alsof die `.mvsa` de bron is | `vsa-source-sha256` / products-meta van de `.vsa`                       | `scripts\products.cmd --kinds vsa`                          | **Actief:** `check_vsa_products`                                  |
 | **lyrics** (zoektekst)    | `{stam}.vsa` / `.mvsa` / `.mscz`                 | `{stam}.vsa.lyrics.txt` / `.mvsa.lyrics.txt` / `.mscz.lyrics.txt`                                                                                             | `vsa-source-sha256` van de bron (`kind` = `vsa` / `mvsa` / `partituur`) | `scripts\products.cmd --kinds lyrics`                       | **Actief:** `check_lyrics_products`                               |
 | **mscz** (basispartituur) | `{stam}.mscz`                                    | `{stam}.mscz.mxl`, `{stam}.mscz.svg` (scherm; geen verplichte `.mscz.pdf`; geen translit-SVG via bibliotheek-products)                                        | `vsa-partituur-sha256` van de `.mscz`                                   | `scripts\products.cmd --kinds mscz`                         | **Actief:** `check_mscz_products`                                 |
 | **import** (bewerkvorm)   | `{stam}.mscz`                                    | `{stam}.mscz.mvsa` (optioneel)                                                                                                                                | `vsa-partituur-sha256` in commentaren                                   | `scripts\import-mvsa.cmd`                                   | **Actief:** `check_import_mvsa` (alleen bestaande siblings)       |
-| **mvsa**                  | `{stam}.mvsa`                                    | `{stam}.mvsa.mxl`, `{stam}.mvsa.score-ir.json`, `{stam}.mvsa.from-ir.musicxml`; `{stam}.mvsa.svg` optioneel bij geldige from-ir; optioneel translit-SVG’s (zelfde matrix als vsa; check eist die nog niet; geen verplichte `.mvsa.pdf`) | `vsa-source-sha256` van de `.mvsa`                                      | `scripts\products.cmd --kinds mvsa`                         | **Actief:** `check_mvsa_products`                                 |
-| **audio** (preview)       | `{stam}.mvsa` / `.mscz` / `.vsa`                 | `{stam}.mvsa.mp3` / `.mscz.mp3` / `.vsa.mp3`                                                                                                                  | hash van die bron in het mp3                                            | `scripts\products.cmd --kinds audio` (of `products`)        | **Actief:** `check_audio_products` (zelfde bronnen als Coria-MXL) |
+| **mvsa**                  | `{stam}.mvsa` of afgeleide `{stam}.vsa.mvsa`     | `{stam}.mvsa.mxl`, `{stam}.mvsa.score-ir.json`, `{stam}.mvsa.from-ir.musicxml`; `{stam}.mvsa.svg` optioneel bij geldige from-ir; optioneel translit-SVG’s (zelfde matrix als vsa; check eist die nog niet; geen verplichte `.mvsa.pdf`) | `vsa-source-sha256` van die `.mvsa`                                     | `scripts\products.cmd --kinds mvsa` (of cascade vanuit vsa) | **Actief:** `check_mvsa_products`                                 |
+| **audio** (preview)       | `{stam}.mvsa` / `.mscz` / `.vsa` (incl. `.vsa.mvsa`) | `{stam}.mvsa.mp3` / `.mscz.mp3` / `.vsa.mp3` / `.vsa.mvsa.mp3`                                                                                            | hash van die bron in het mp3                                            | `scripts\products.cmd --kinds audio` (of cascade vanuit vsa) | **Actief:** `check_audio_products`                               |
 | **tekstblad**             | `{stam}.tekstblad.md`                            | geen verplichte product-PDF; blad = `index.md.pdf`                                                                                                            | —                                                                       | `scripts\pdf.cmd`                                           | **Actief:** `check_tekstblad_products` (bron)                     |
-| **Coria-contract**        | bestaande `.vsa.mxl` / `.mscz.mxl` / `.mvsa.mxl` | (geen nieuw bestand; checklist op de sibling)                                                                                                                 | —                                                                       | `scripts\products.cmd --kinds mscz,mvsa,vsa --only-invalid` | **Actief:** `check_mxl_playback_contract`                         |
+| **Coria-contract**        | bestaande `.mscz.mxl` / `.mvsa.mxl` (incl. `….vsa.mvsa.mxl`; legacy `….vsa.mxl` nog mono) | (geen nieuw bestand; checklist op de sibling)                                                                                            | —                                                                       | `scripts\products.cmd --kinds mscz,mvsa,vsa --only-invalid` | **Actief:** `check_mxl_playback_contract`                         |
 
 **Catalogus-id** (`zangstuk/variant/uitvoeringsvorm`) hoort op elk
 menselijk leesbaar blad (PDF / MuseScore-colofon). Scripts geven dat
@@ -263,7 +270,7 @@ of **stale**. Ontbreekt het sibling-bestand → **missing**.
 | ---------------------------------------------------------- | ------------------------------------ | ---------------------------- |
 | Geldigheidscontrole (`vsa validate`) op bibliotheek        | ja                                   | ja                           |
 | Publicatiecontrole VSA (`.vsa` ↔ MXL/PDF/SVG)              | waarschuwing; met `--strict` fout    | fout (`--fail`)              |
-| Publicatiecontrole partituur (`.mscz` ↔ PDF/MXL)           | waarschuwing; met `--strict` fout    | fout (`--fail`)              |
+| Publicatiecontrole partituur (`.mscz` ↔ MXL/SVG)           | waarschuwing; met `--strict` fout    | fout (`--fail`)              |
 | Publicatiecontrole tekstblad (`.tekstblad.md` ↔ PDF)       | waarschuwing; met `--strict` fout    | fout (`--fail`)              |
 | Importcontrole (bestaande `.mscz.mvsa` ↔ `.mscz`)          | waarschuwing; met `--strict` fout    | fout (`--fail`)              |
 | Publicatiecontrole mvsa (`.mvsa` ↔ MXL/PDF/SVG)            | waarschuwing; met `--strict` fout    | fout (`--fail`)              |
@@ -272,13 +279,13 @@ of **stale**. Ontbreekt het sibling-bestand → **missing**.
 | Koormap-/catalogus-blad `index.md.pdf`                     | waarschuwing; met `--strict` fout    | fout (`--fail`)              |
 | Coria-fingerprints + Hugo                                  | ja                                   | ja                           |
 
-CI **genereert geen** MuseScore-/PDF-/audio-producten en geen sibling-SVG
+CI **genereert geen** MuseScore-/audio-producten, geen product-PDF's en geen sibling-SVG
 (`.vsa.svg` / `.mvsa.svg` / translit-SVG). Vernieuw die lokaal
 (`products --kinds all`, of apart `products --kinds vsa`, `mscz`,
 `tekstblad`, `mvsa`, `audio`, eventueel `import-mvsa`) en commit
 siblings mee. Het scherm toont standaard `{stam}.vsa.svg` of
 `{stam}.mvsa.svg`. Met actieve translit-icoonknop in de navigatie: de
-sibling `.translit-nls.svg` / `.translit-ksl.svg` / (hybride)
+sibling `.translit-latn.svg` / `.translit-cyrl.svg` / (hybride)
 `.translit.svg` (zelfde `products`-run). Zolang de kale `.vsa.svg`
 ontbreekt, vult
 `python scripts\sync_oefenhoek_index.py --svg` een legacy-plaatje onder
@@ -287,7 +294,7 @@ ontbreekt, vult
 Het blad `index.md.pdf` is geen catalogus-sibling. `products` maakt
 het niet. **Volgorde:** eerst `scripts\products.cmd` (verse
 sibling-SVG’s), daarna `scripts\pdf.cmd`. Die PDF-run schrijft ook
-`index.md.translit-nls.pdf` / `index.md.translit-ksl.pdf` waar de bron
+`index.md.translit-latn.pdf` / `index.md.translit-cyrl.pdf` waar de bron
 dat vraagt. Ontbreekt of is een sibling-SVG verouderd, dan helpt
 `pdf.cmd` lokaal bij — dat vervangt `products` niet. `check`
 controleert of de **basis**-`index.md.pdf` er is en niet ouder is dan
@@ -300,14 +307,17 @@ translit-variant) en faalt `check --strict` zonder basis-PDF.
 Op bibliotheek-bladermappen: icoon **♪** (linksboven op de partituur)
 opent **Oefenen** en **Beluisteren** (Beluisteren bij elke bron met
 passende `.mp3`). **Oefenen** volgt dezelfde translit-stand als de
-navigatieknoppen: uit → gewone Coria-`.mxl`; Nls, Ksl of beide aan →
-sibling `…translit.mxl` (geen aparte keuzelijst daarvoor). Alleen in de
-catalogus: icoon **{}** (rechtsboven) opent **Bronnen** als er een
-`.vsa` of `.mvsa` is; dat toont de feitelijke brontekst in plaats van
-de gerenderde partituur. In de navigatie: **download-icoon** (volgt
-translit-stand) en icoonknoppen **Ксл→Nls** (Nls) / **Nls→Ксл** (Ksl).
-**Ксл** is Ksl in Cyrillische letters. Bij alleen een `.mscz` (geen
-VSA-tekst) ontbreekt het icoon **Bronnen**.
+navigatieknoppen: uit → gewone Coria-`.mxl`; Ксл→Latn, Nls→Кирл of beide aan →
+sibling `…translit.mxl` (geen aparte keuzelijst daarvoor). Heeft een muziekstuk twee weergaven, dan staat naast **♪** de knop
+**VSA | Partituur** (VSA is de streepjesnotatie). Welke weergave eerst
+zichtbaar is, staat in `weergave: vsa` of `weergave: partituur` bovenin de
+`index.md` van de uitvoeringsvorm (zonder die regel: `vsa`). Alleen in de
+catalogus: icoon **{}** (rechtsboven) opent **Bronnen** (het echte
+`.vsa`- en `.mvsa`-/`.vsa.mvsa`-bestand als tekst) en eventueel **SVG** /
+**OSMG**. In de navigatie:
+**download-icoon** (volgt translit-stand) en icoonknoppen **Ксл→Latn**
+en **Nls→Кирл**. Bij
+alleen een `.mscz` (geen VSA-tekst) ontbreekt **Bronnen** in **{}**.
 
 ## Legacy-namen (nog toegestaan tot migratie)
 
@@ -375,9 +385,9 @@ manueel: true
 
 ## Zie ook
 
-- [Werktrajecten](../werktrajecten/) — pijplijnen per spoor
-- [check](../scripts/check/) · [products (vsa)](../scripts/vsa-products/) · [validate](../scripts/validate/)
-- [Woorden](woorden/)
+- [Werktrajecten](../../werktrajecten/) — pijplijnen per spoor
+- [check](../../scripts/check/) · [products (vsa)](../../scripts/vsa-products/) · [validate](../../scripts/validate/)
+- [Woorden](../woorden/)
 - Repo-contract (kort): [docs/publicatiecontrole.md](https://github.com/orthodox-ronl/bibliotheek/blob/development/docs/publicatiecontrole.md)
 - Tooling-conventie: [bestandsnaamgeving](https://orthodox-ronl.github.io/VSA-tooling/formats/canonical-checklists/#bestandsnaamgeving-conventie)
 

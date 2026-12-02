@@ -110,15 +110,21 @@
       "issues": []
     },
     "catalogus/geloofsbelijdenis/default/hemelum-deel-2": {
-      "vsa": "catalogus/geloofsbelijdenis/default/hemelum-deel-2/geloofsbelijdenis-default-hemelum-deel-2.vsa",
+      "vsa": "catalogus/geloofsbelijdenis/default/hemelum-deel-2/geloofsbelijdenis-hemelum-deel-2.vsa",
       "ok": true,
-      "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\geloofsbelijdenis\\default\\hemelum-deel-2\\geloofsbelijdenis-default-hemelum-deel-2.vsa",
+      "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\geloofsbelijdenis\\default\\hemelum-deel-2\\geloofsbelijdenis-hemelum-deel-2.vsa",
       "issues": []
     },
     "catalogus/kondak/apostel-andreas-toon-2/hemelum": {
       "vsa": "catalogus/kondak/apostel-andreas-toon-2/hemelum/kondak-apostel-andreas-toon-2-hemelum.vsa",
       "ok": true,
       "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\kondak\\apostel-andreas-toon-2\\hemelum\\kondak-apostel-andreas-toon-2-hemelum.vsa",
+      "issues": []
+    },
+    "catalogus/kondak/apostel-evangelist-mattheus-toon-4/hemelum": {
+      "vsa": "catalogus/kondak/apostel-evangelist-mattheus-toon-4/hemelum/kondak-apostel-evangelist-mattheus-toon-4-hemelum.vsa",
+      "ok": true,
+      "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\kondak\\apostel-evangelist-mattheus-toon-4\\hemelum\\kondak-apostel-evangelist-mattheus-toon-4-hemelum.vsa",
       "issues": []
     },
     "catalogus/kondak/apostel-thaddeos-toon-4/hemelum": {
@@ -155,6 +161,12 @@
       "vsa": "catalogus/kondak/icoon-moeder-gods-vladimir-toon-8/liturgikon/kondak-icoon-moeder-gods-vladimir-toon-8-liturgikon.vsa",
       "ok": true,
       "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\kondak\\icoon-moeder-gods-vladimir-toon-8\\liturgikon\\kondak-icoon-moeder-gods-vladimir-toon-8-liturgikon.vsa",
+      "issues": []
+    },
+    "catalogus/kondak/johannes-de-barmhartige-toon-2/hemelum": {
+      "vsa": "catalogus/kondak/johannes-de-barmhartige-toon-2/hemelum/kondak-johannes-de-barmhartige-toon-2-hemelum.vsa",
+      "ok": true,
+      "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\kondak\\johannes-de-barmhartige-toon-2\\hemelum\\kondak-johannes-de-barmhartige-toon-2-hemelum.vsa",
       "issues": []
     },
     "catalogus/kondak/johannes-de-theoloog-toon-2/liturgikon": {
@@ -235,6 +247,12 @@
       "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\kondak\\ontslapen-moeder-gods-toon-2\\liturgikon\\kondak-ontslapen-moeder-gods-toon-2-liturgikon.vsa",
       "issues": []
     },
+    "catalogus/kondak/ontvangenis-moeder-gods-toon-4/hemelum": {
+      "vsa": "catalogus/kondak/ontvangenis-moeder-gods-toon-4/hemelum/kondak-ontvangenis-moeder-gods-toon-4-hemelum.vsa",
+      "ok": true,
+      "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\kondak\\ontvangenis-moeder-gods-toon-4\\hemelum\\kondak-ontvangenis-moeder-gods-toon-4-hemelum.vsa",
+      "issues": []
+    },
     "catalogus/kondak/profeet-elia-toon-2/liturgikon": {
       "vsa": "catalogus/kondak/profeet-elia-toon-2/liturgikon/kondak-profeet-elia-toon-2-liturgikon.vsa",
       "ok": true,
@@ -299,6 +317,12 @@
       "vsa": "catalogus/kondak/zondag-toon-4/groningen/kondak-zondag-toon-4-groningen.vsa",
       "ok": true,
       "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\kondak\\zondag-toon-4\\groningen\\kondak-zondag-toon-4-groningen.vsa",
+      "issues": []
+    },
+    "catalogus/kondak/zondag-toon-4/hemelum": {
+      "vsa": "catalogus/kondak/zondag-toon-4/hemelum/kondak-zondag-toon-4-hemelum.vsa",
+      "ok": true,
+      "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\kondak\\zondag-toon-4\\hemelum\\kondak-zondag-toon-4-hemelum.vsa",
       "issues": []
     },
     "catalogus/kondak/zondag-toon-5/groningen": {
@@ -409,10 +433,46 @@
       "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\prokimen\\transfiguratie-toon-4\\hemelum\\prokimen-transfiguratie-toon-4-hemelum.vsa",
       "issues": []
     },
+    "catalogus/stichier/heer-ik-roep-toon-1/groningen-1": {
+      "vsa": "catalogus/stichier/heer-ik-roep-toon-1/groningen-1/stichier-heer-ik-roep-toon-1-groningen-1.vsa",
+      "ok": true,
+      "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\stichier\\heer-ik-roep-toon-1\\groningen-1\\stichier-heer-ik-roep-toon-1-groningen-1.vsa",
+      "issues": []
+    },
+    "catalogus/stichier/heer-ik-roep-toon-1/groningen-2": {
+      "vsa": "catalogus/stichier/heer-ik-roep-toon-1/groningen-2/stichier-heer-ik-roep-toon-1-groningen-2.vsa",
+      "ok": true,
+      "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\stichier\\heer-ik-roep-toon-1\\groningen-2\\stichier-heer-ik-roep-toon-1-groningen-2.vsa",
+      "issues": []
+    },
+    "catalogus/stichier/heer-ik-roep-toon-6/groningen": {
+      "vsa": "catalogus/stichier/heer-ik-roep-toon-6/groningen/stichier-heer-ik-roep-toon-6-groningen.vsa",
+      "ok": true,
+      "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\stichier\\heer-ik-roep-toon-6\\groningen\\stichier-heer-ik-roep-toon-6-groningen.vsa",
+      "issues": []
+    },
+    "catalogus/stichier/heer-ik-roep-toon-6/groningen-1": {
+      "vsa": "catalogus/stichier/heer-ik-roep-toon-6/groningen-1/stichier-heer-ik-roep-toon-6-groningen-1.vsa",
+      "ok": true,
+      "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\stichier\\heer-ik-roep-toon-6\\groningen-1\\stichier-heer-ik-roep-toon-6-groningen-1.vsa",
+      "issues": []
+    },
+    "catalogus/stichier/heer-ik-roep-toon-6/groningen-2": {
+      "vsa": "catalogus/stichier/heer-ik-roep-toon-6/groningen-2/stichier-heer-ik-roep-toon-6-groningen-2.vsa",
+      "ok": true,
+      "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\stichier\\heer-ik-roep-toon-6\\groningen-2\\stichier-heer-ik-roep-toon-6-groningen-2.vsa",
+      "issues": []
+    },
     "catalogus/tropaar/apostel-andreas-toon-4/hemelum": {
       "vsa": "catalogus/tropaar/apostel-andreas-toon-4/hemelum/tropaar-apostel-andreas-toon-4-hemelum.vsa",
       "ok": true,
       "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\tropaar\\apostel-andreas-toon-4\\hemelum\\tropaar-apostel-andreas-toon-4-hemelum.vsa",
+      "issues": []
+    },
+    "catalogus/tropaar/apostel-evangelist-mattheus-toon-3/hemelum": {
+      "vsa": "catalogus/tropaar/apostel-evangelist-mattheus-toon-3/hemelum/tropaar-apostel-evangelist-mattheus-toon-3-hemelum.vsa",
+      "ok": true,
+      "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\tropaar\\apostel-evangelist-mattheus-toon-3\\hemelum\\tropaar-apostel-evangelist-mattheus-toon-3-hemelum.vsa",
       "issues": []
     },
     "catalogus/tropaar/besnijdenis-des-heren-toon-2/hemelum": {
@@ -457,12 +517,6 @@
       "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\tropaar\\heer-red-uw-volk\\hemelum\\tropaar-heer-red-uw-volk-hemelum.vsa",
       "issues": []
     },
-    "catalogus/tropaar/heer-red-uw-volk/liturgikon": {
-      "vsa": "catalogus/tropaar/heer-red-uw-volk/liturgikon/tropaar-heer-red-uw-volk-liturgikon.vsa",
-      "ok": true,
-      "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\tropaar\\heer-red-uw-volk\\liturgikon\\tropaar-heer-red-uw-volk-liturgikon.vsa",
-      "issues": []
-    },
     "catalogus/tropaar/heer-red-uw-volk/rode-gebedenboek": {
       "vsa": "catalogus/tropaar/heer-red-uw-volk/rode-gebedenboek/tropaar-heer-red-uw-volk-rode-gebedenboek.vsa",
       "ok": true,
@@ -493,10 +547,10 @@
       "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\tropaar\\johannes-de-theoloog-toon-2\\liturgikon\\tropaar-johannes-de-theoloog-toon-2-liturgikon.vsa",
       "issues": []
     },
-    "catalogus/tropaar/johannes-van-shanghai-en-san-francisco/hemelum": {
-      "vsa": "catalogus/tropaar/johannes-van-shanghai-en-san-francisco/hemelum/tropaar-johannes-van-shanghai-en-san-francisco-hemelum.vsa",
+    "catalogus/tropaar/johannes-shanghai-toon-4/hemelum": {
+      "vsa": "catalogus/tropaar/johannes-shanghai-toon-4/hemelum/tropaar-johannes-shanghai-toon-4-hemelum.vsa",
       "ok": true,
-      "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\tropaar\\johannes-van-shanghai-en-san-francisco\\hemelum\\tropaar-johannes-van-shanghai-en-san-francisco-hemelum.vsa",
+      "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\tropaar\\johannes-shanghai-toon-4\\hemelum\\tropaar-johannes-shanghai-toon-4-hemelum.vsa",
       "issues": []
     },
     "catalogus/tropaar/maandag-toon-4/hemelum": {
@@ -553,6 +607,18 @@
       "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\tropaar\\ontslapen-moeder-gods-toon-1\\hemelum\\tropaar-ontslapen-moeder-gods-toon-1-hemelum.vsa",
       "issues": []
     },
+    "catalogus/tropaar/ontvangenis-moeder-gods-toon-4/hemelum": {
+      "vsa": "catalogus/tropaar/ontvangenis-moeder-gods-toon-4/hemelum/tropaar-ontvangenis-moeder-gods-toon-4-hemelum.vsa",
+      "ok": true,
+      "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\tropaar\\ontvangenis-moeder-gods-toon-4\\hemelum\\tropaar-ontvangenis-moeder-gods-toon-4-hemelum.vsa",
+      "issues": []
+    },
+    "catalogus/tropaar/ontvangenis-moeder-gods-toon-4/meneon-1": {
+      "vsa": "catalogus/tropaar/ontvangenis-moeder-gods-toon-4/meneon-1/tropaar-ontvangenis-moeder-gods-toon-4-meneon-1.vsa",
+      "ok": true,
+      "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\tropaar\\ontvangenis-moeder-gods-toon-4\\meneon-1\\tropaar-ontvangenis-moeder-gods-toon-4-meneon-1.vsa",
+      "issues": []
+    },
     "catalogus/tropaar/profeet-elia-toon-4/liturgikon": {
       "vsa": "catalogus/tropaar/profeet-elia-toon-4/liturgikon/tropaar-profeet-elia-toon-4-liturgikon.vsa",
       "ok": true,
@@ -577,30 +643,6 @@
       "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\tropaar\\transfiguratie-toon-7\\hemelum\\tropaar-transfiguratie-toon-7-hemelum.vsa",
       "issues": []
     },
-    "catalogus/tropaar/uw-heilig-kruis/groningen": {
-      "vsa": "catalogus/tropaar/uw-heilig-kruis/groningen/tropaar-uw-heilig-kruis-groningen.vsa",
-      "ok": true,
-      "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\tropaar\\uw-heilig-kruis\\groningen\\tropaar-uw-heilig-kruis-groningen.vsa",
-      "issues": []
-    },
-    "catalogus/tropaar/uw-heilig-kruis/groningen-ksl": {
-      "vsa": "catalogus/tropaar/uw-heilig-kruis/groningen-ksl/tropaar-uw-heilig-kruis-groningen-ksl.vsa",
-      "ok": true,
-      "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\tropaar\\uw-heilig-kruis\\groningen-ksl\\tropaar-uw-heilig-kruis-groningen-ksl.vsa",
-      "issues": []
-    },
-    "catalogus/tropaar/uw-heilig-kruis/liturgikon": {
-      "vsa": "catalogus/tropaar/uw-heilig-kruis/liturgikon/tropaar-uw-heilig-kruis-liturgikon.vsa",
-      "ok": true,
-      "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\tropaar\\uw-heilig-kruis\\liturgikon\\tropaar-uw-heilig-kruis-liturgikon.vsa",
-      "issues": []
-    },
-    "catalogus/tropaar/uw-heilig-kruis/liturgikon-ksl": {
-      "vsa": "catalogus/tropaar/uw-heilig-kruis/liturgikon-ksl/tropaar-uw-heilig-kruis-liturgikon-ksl.vsa",
-      "ok": true,
-      "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\tropaar\\uw-heilig-kruis\\liturgikon-ksl\\tropaar-uw-heilig-kruis-liturgikon-ksl.vsa",
-      "issues": []
-    },
     "catalogus/tropaar/zaterdag-gestorvenen-toon-2/hemelum": {
       "vsa": "catalogus/tropaar/zaterdag-gestorvenen-toon-2/hemelum/tropaar-zaterdag-gestorvenen-toon-2-hemelum.vsa",
       "ok": true,
@@ -611,12 +653,6 @@
       "vsa": "catalogus/tropaar/zaterdag-heiligen-toon-2/hemelum/tropaar-zaterdag-heiligen-toon-2-hemelum.vsa",
       "ok": true,
       "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\tropaar\\zaterdag-heiligen-toon-2\\hemelum\\tropaar-zaterdag-heiligen-toon-2-hemelum.vsa",
-      "issues": []
-    },
-    "catalogus/tropaar/zondag-toon-1/groningen": {
-      "vsa": "catalogus/tropaar/zondag-toon-1/groningen/tropaar-zondag-toon-1-groningen.vsa",
-      "ok": true,
-      "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\tropaar\\zondag-toon-1\\groningen\\tropaar-zondag-toon-1-groningen.vsa",
       "issues": []
     },
     "catalogus/tropaar/zondag-toon-2/groningen": {
@@ -635,6 +671,12 @@
       "vsa": "catalogus/tropaar/zondag-toon-4/groningen/tropaar-zondag-toon-4-groningen.vsa",
       "ok": true,
       "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\tropaar\\zondag-toon-4\\groningen\\tropaar-zondag-toon-4-groningen.vsa",
+      "issues": []
+    },
+    "catalogus/tropaar/zondag-toon-4/hemelum": {
+      "vsa": "catalogus/tropaar/zondag-toon-4/hemelum/tropaar-zondag-toon-4-hemelum.vsa",
+      "ok": true,
+      "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\tropaar\\zondag-toon-4\\hemelum\\tropaar-zondag-toon-4-hemelum.vsa",
       "issues": []
     },
     "catalogus/tropaar/zondag-toon-5/groningen": {

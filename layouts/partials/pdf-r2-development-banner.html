@@ -1,0 +1,20 @@
+{{- /*
+  Preview-waarschuwing als er blad-PDF-overrides op R2 development/ staan.
+  Alleen tonen als params.pdfAssets.allowDevelopmentOverrides true is.
+*/ -}}
+{{- $cfg := site.Params.pdfAssets | default dict -}}
+{{- $allow := false -}}
+{{- if isset $cfg "allowdevelopmentoverrides" -}}
+  {{- $allow = $cfg.allowdevelopmentoverrides -}}
+{{- end -}}
+{{- if $allow -}}
+  {{- $man := index hugo.Data "pdf-r2-development" | default dict -}}
+  {{- $overrides := $man.overrides | default slice -}}
+  {{- $n := len $overrides -}}
+  {{- if gt $n 0 -}}
+<aside class="pdf-r2-development-banner" role="status">
+  <p class="pdf-r2-development-banner-title">{{ $n }} preview-PDF{{ if ne $n 1 }}’s{{ end }} op Cloudflare R2</p>
+  <p>Na merge naar main zet GitHub de PDF’s vanzelf klaar.</p>
+</aside>
+  {{- end -}}
+{{- end -}}

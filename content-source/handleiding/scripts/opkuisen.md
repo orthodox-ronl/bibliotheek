@@ -180,7 +180,8 @@ MuseScore 4).
 
 De **publicatiestam** is het catalogus-id met `-` tussen de drie lagen,
 zonder spaties (voorbeeld: id `trisagion/8a-nederlands/hemelum` → stam
-`trisagion-8a-nederlands-hemelum`). Schrijf opgekuiste Capella-uitvoer
+`trisagion-8a-nederlands-hemelum`). Het variant-id `default` valt uit de
+stam weg: `onze-vader/default/hemelum` → `onze-vader-hemelum`. Schrijf opgekuiste Capella-uitvoer
 bij voorkeur naar
 `content-source\input\_werk\<stam>\<stam>.mxl`.
 

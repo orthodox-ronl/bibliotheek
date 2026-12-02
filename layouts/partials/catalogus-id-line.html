@@ -2,6 +2,9 @@
   Toon catalogus-id op een leaf onder catalogus/.
   Id = drie padsegmenten na catalogus/; alias via canonical-id.
   Colofon in .mscz blijft de tooling-regel Bibliotheek-id:.
+  Kopieerknopjes (static/js/kopieer.js): kale id, bieb-statement en pad van de
+  bron(nen) vanaf de wortel van de repository. Bron = <naam>.vsa/.mvsa/.mscz
+  (een tweede punt in de naam betekent: afgeleid product).
 */ -}}
 {{- $marker := "catalogus/" -}}
 {{- if and .File (not .IsSection) (strings.Contains .RelPermalink (printf "/%s" $marker)) -}}
@@ -12,7 +15,24 @@
     {{- if eq (len $segs) 3 -}}
       {{- $id := delimit $segs "/" -}}
       {{- $id = partial "catalogus-canonical-id.html" $id -}}
-<p class="catalogus-id-line">Catalogus-id: <code class="catalogus-id">{{ $id }}</code></p>
+      {{- $id = partial "catalogus-uiterlijk-id.html" $id -}}
+{{- $bieb := printf `{{< bieb id=%q />}}` $id -}}
+      {{- $bronnen := slice -}}
+      {{- range os.ReadDir (printf "content-source/%s" $dir) -}}
+        {{- if and (not .IsDir) (findRE `^[^.]+\.(vsa|mvsa|mscz)$` .Name) -}}
+          {{- $bronnen = $bronnen | append (printf "content-source/%s/%s" $dir .Name) -}}
+        {{- end -}}
+      {{- end -}}
+<p class="catalogus-id-line">Catalogus-id: <code class="catalogus-id">{{ $id }}</code>
+  <span class="kopieer-knoppen">
+    <button type="button" class="kopieer-knop" data-kopieer="{{ $id }}" title="Kopieer de id">id</button>
+    <button type="button" class="kopieer-knop" data-kopieer="{{ $bieb }}" title="Kopieer het bieb-statement">bieb</button>
+    {{- with $bronnen }}
+    <button type="button" class="kopieer-knop" data-kopieer="{{ delimit . "\n" }}" title="Kopieer het pad van het bronbestand">pad</button>
+    {{- end }}
+    <span class="kopieer-melding" role="status"></span>
+  </span>
+</p>
     {{- end -}}
   {{- end -}}
 {{- end -}}

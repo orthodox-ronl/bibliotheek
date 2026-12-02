@@ -1,6 +1,5 @@
 <footer class="site-footer">
   <div class="site-footer-row">
-    {{ partial "site-jumps.html" . }}
     <div class="site-meta">
       {{- $bijgewerkt := "" -}}
       {{- with .Params.git_date -}}
@@ -25,5 +24,6 @@
         {{- end }}
       {{- end }}
     </div>
+    {{ partial "site-jumps.html" . }}
   </div>
 </footer>

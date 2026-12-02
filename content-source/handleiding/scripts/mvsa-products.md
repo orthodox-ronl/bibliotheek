@@ -23,7 +23,6 @@ koorleden en de site gebruiken:
 | Product | Bestand | Waartoe |
 | --- | --- | --- |
 | Coria-MXL | `{stam}.mvsa.mxl` | Afspelen / Coria-contract |
-| A4-PDF | `{stam}.mvsa.pdf` | Nog productketen; blad printen = **Download/Print pagina** |
 | Koormap-SVG | `{stam}.mvsa.svg` | Scherm-fallback zonder OSMD; `check` eist dit niet als from-ir er is |
 | Score-IR | `{stam}.mvsa.score-ir.json` | Brug naar scherm/CoriB |
 | OSMD-MusicXML | `{stam}.mvsa.from-ir.musicxml` | Schermpartituur via OSMD |
@@ -36,7 +35,7 @@ Het zoekt `.mvsa` onder het opgegeven pad (of, zonder pad, onder
 `.mscz.mvsa`, bestanden in `input\`, en mappen met
 `manueel: true` worden overgeslagen. Geen passende `.mvsa`
 op het pad = overslaan (geen fout; zelfde schil als
-[products](../all-products/)).
+[products](../products/)).
 
 Onder de motorkap: tooling `mvsa products` (Coria-`.mxl` + Score-IR +
 from-ir; SVG alleen als dat slot nodig is, anders `--skip-svg`) schrijft
@@ -69,9 +68,9 @@ scripts\products.cmd --kinds mvsa content-source\catalogus\ektinia\vrede\hemelum
 
 # WHEN
 
-Als een catalogus-`.mvsa` klaar is voor Coria, print-PDF, schermpartituur
+Als een catalogus-`.mvsa` klaar is voor Coria, schermpartituur
 (OSMD) en eventueel koormap-SVG, of als `check --strict` meldt dat
-`.mvsa.mxl` / `.mvsa.pdf` / `.score-ir.json` / `.from-ir.musicxml`
+`.mvsa.mxl` / `.score-ir.json` / `.from-ir.musicxml`
 ontbreekt of verouderd is. Ontbrekende `.mvsa.svg` is geen fout zolang
 from-ir geldig is.
 

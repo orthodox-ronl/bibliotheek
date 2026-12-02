@@ -12,6 +12,7 @@ import argparse
 import json
 import re
 import sys
+import unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -29,6 +30,8 @@ from sync_lyrics_products import (
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from catalogus import (  # noqa: E402
+    INTERN_ID,
+    uiterlijk_id,
     derived_leaf_link_title,
     derived_leaf_title,
     section_title,
@@ -40,6 +43,23 @@ OUT_PATH = REPO_ROOT / "static" / "zoek" / "index.json"
 SYNONYM_PATH = REPO_ROOT / "data" / "zoek-synoniemen.yaml"
 _PUNCT_RE = re.compile(r"[^\w\s]+", re.UNICODE)
 _SPACE_RE = re.compile(r"\s+")
+# Samengesteld woord met harde streepjes: "Drie-eenheid", "God-sprekende".
+_COMPOUND_RE = re.compile(r"\w+(?:-\w+)+", re.UNICODE)
+
+
+def strip_accents(text: str) -> str:
+    """Kleine letters zonder accenten of trema's (``mysteriën`` -> ``mysterien``).
+
+    Zelfde regel als ``stripAccents`` in ``static/js/catalogus-zoek-kern.js``.
+    """
+    decomposed = unicodedata.normalize("NFD", text.casefold())
+    return "".join(c for c in decomposed if not unicodedata.combining(c))
+
+
+def _expand_compound(match: re.Match[str]) -> str:
+    """``drie-eenheid`` -> ``drie eenheid drieeenheid`` (los én aaneen)."""
+    parts = match.group(0).split("-")
+    return " ".join(parts) + " " + "".join(parts)
 
 
 def _fm(path: Path) -> dict[str, str]:
@@ -84,14 +104,21 @@ def _load_synonyms() -> dict[str, str]:
     for key, val in data.items():
         if key is None or val is None:
             continue
-        canon = str(val).strip().lower()
-        mapping[str(key).strip().lower()] = canon
+        canon = strip_accents(str(val).strip())
+        mapping[strip_accents(str(key).strip())] = canon
         mapping[canon] = canon
     return mapping
 
 
 def normalize_text(text: str, synonyms: dict[str, str]) -> str:
-    lowered = text.casefold()
+    """Zoekblob-normalisatie; spiegel: ``norm`` in ``catalogus-zoek-kern.js``.
+
+    Kleine letters, zonder accenten; ``_`` weg; harde streepjes binnen een
+    woord geven zowel de losse delen als het aaneengeschreven woord;
+    leestekens weg; synoniemen per woord.
+    """
+    # ``_`` (melisma-streepje, bv. ``verhoor_``) hoort niet bij het woord.
+    lowered = _COMPOUND_RE.sub(_expand_compound, strip_accents(text).replace("_", ""))
     stripped = _PUNCT_RE.sub(" ", lowered)
     parts: list[str] = []
     for token in _SPACE_RE.split(stripped.strip()):
@@ -99,11 +126,6 @@ def normalize_text(text: str, synonyms: dict[str, str]) -> str:
             continue
         parts.append(synonyms.get(token, token))
     return " ".join(parts)
-
-
-def token_sort_key(normalized: str) -> str:
-    toks = sorted(set(normalized.split()))
-    return " ".join(toks)
 
 
 def _catalogus_id_for_leaf_dir(leaf_dir: Path) -> str | None:
@@ -151,7 +173,9 @@ def _lyric_sources_in_dir(leaf_dir: Path) -> list[Path]:
         name = path.name.lower()
         if name.endswith(".syl.vsa"):
             continue
-        if name.endswith(".mscz.mvsa"):
+        # Afgeleide notatie is geen tekstbron: ``{stam}.vsa.mvsa`` (schets uit .vsa)
+        # en ``{stam}.mscz.mvsa`` (importvorm). Zie docs/catalogus-notatiebron.md.
+        if name.endswith((".vsa.mvsa", ".mscz.mvsa")):
             continue
         if suf == ".mscz" and is_print_mscz(path):
             continue
@@ -217,7 +241,7 @@ def preferred_audio_url(leaf_dir: Path, ident: str) -> str:
     if not mp3s:
         return ""
     best = sorted(mp3s, key=lambda p: (_audio_rank(p.name), p.name.lower()))[0]
-    return f"/catalogus/{ident}/{best.name}"
+    return f"/catalogus/{uiterlijk_id(ident)}/{best.name}"
 
 
 def _plain_for_source(source: Path) -> str:
@@ -245,6 +269,45 @@ def _plain_for_source(source: Path) -> str:
         return ""
 
 
+_TOON_IN_ID_RE = re.compile(r"(?:^|-)toon-([1-8])(?:-|$)")
+
+
+def _canonical_source_fm(leaf_dir: Path) -> dict[str, str]:
+    """Frontmatter van de canonieke ``.mvsa``/``.vsa`` (bron van soort/toon/taal)."""
+    best: tuple[int, Path] | None = None
+    for source in _lyric_sources_in_dir(leaf_dir):
+        rank = _plain_source_rank(source)
+        if source.suffix.lower() == ".mscz":
+            continue
+        if best is None or rank < best[0]:
+            best = (rank, source)
+    return _fm(best[1]) if best else {}
+
+
+def talen(waarde: str) -> list[str]:
+    """``nl`` of ``[nl, ksl]`` uit de frontmatter als lijst taalcodes."""
+    kaal = (waarde or "").strip().strip("[]")
+    delen = (d.strip().strip("\"'").lower() for d in kaal.split(","))
+    return list(dict.fromkeys(d for d in delen if d))
+
+
+def soort_toon_taal(ident: str, fm: dict[str, str]) -> tuple[str, str, list[str]]:
+    """``(soort, toon, taal)`` voor de zoekindex.
+
+    ``soort`` = frontmatter ``soort`` (anders het zangstuk-id: tropaar, ektinia, ...).
+    ``toon`` is een eigenschap, geen soort: frontmatter ``toon``, anders ``toon-N``
+    in het variant-id; leeg als het stuk geen toon heeft (bv. cherubijnenhymne).
+    """
+    zangstuk, variant, _uv = ident.split("/")
+    soort = (fm.get("soort") or fm.get("genre") or zangstuk).strip().lower()
+    toon = (fm.get("toon") or fm.get("tone") or "").strip()
+    if not re.fullmatch(r"[1-8]", toon):
+        m = _TOON_IN_ID_RE.search(variant)
+        toon = m.group(1) if m else ""
+    taal = talen(fm.get("taal") or "")
+    return soort, toon, taal
+
+
 def _entry_for_leaf(leaf: Path, synonyms: dict[str, str]) -> dict | None:
     leaf_dir = leaf.parent
     ident = _catalogus_id_for_leaf_dir(leaf_dir)
@@ -264,23 +327,31 @@ def _entry_for_leaf(leaf: Path, synonyms: dict[str, str]) -> dict | None:
                 link,
                 zs_title,
                 var_title,
-                ident.replace("/", " ").replace("-", " "),
+                " ".join(p for p in ident.split("/") if p != INTERN_ID).replace(
+                    "-", " "
+                ),
                 plain,
             ]
         ),
         synonyms,
     )
+    soort, toon, taal = soort_toon_taal(ident, _canonical_source_fm(leaf_dir))
     return {
-        "id": ident,
-        "url": f"/catalogus/{ident}/",
+        "id": uiterlijk_id(ident),
+        "variant": zangstuk if variant == INTERN_ID else f"{zangstuk}/{variant}",
+        "soort": soort,
+        "toon": toon,
+        "taal": taal,
+        "url": f"/catalogus/{uiterlijk_id(ident)}/",
         "title": title,
         "linkTitle": link,
         "zangstukTitle": zs_title,
         "variantTitle": var_title,
         "status": leaf_fm.get("publicatiestatus") or "",
         "text": norm,
-        "tokens": token_sort_key(norm),
         "incipit": " ".join(plain.split()[:12]),
+        # Volledige gezongen tekst (regels zoals in .lyrics.txt) voor "Toon tekst".
+        "tekst": plain,
         "audio": preferred_audio_url(leaf_dir, ident),
     }
 

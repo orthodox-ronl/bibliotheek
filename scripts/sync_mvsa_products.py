@@ -2,8 +2,8 @@
 
 Export per slot: ``mvsa mxl``, ``mvsa svg``, ``mvsa score-ir``
 (+ ``--musicxml`` voor from-ir) — geen atomair ``mvsa products`` (dat zou
-ook mp3/pdf/mscz meenemen). Translit-SVG’s (``.translit-nls.svg`` /
-``.translit-ksl.svg`` / hybride ``.translit.svg``) via ``mvsa svg
+ook mp3/pdf/mscz meenemen). Translit-SVG’s (``.translit-latn.svg`` /
+``.translit-cyrl.svg`` / hybride ``.translit.svg``) via ``mvsa svg
 --translit-modus`` / ``--translit``; Coria ``{bron}.translit.mxl`` via
 ``mvsa mxl --translit-as-parts`` (§5a).
 Bibliotheek merget die keys in products-meta. Geen in-file
@@ -17,6 +17,7 @@ over. CI genereert niet — alleen ``check_mvsa_products``; vernieuw lokaal met
 
 from __future__ import annotations
 
+import json
 import re
 import sys
 from pathlib import Path
@@ -27,13 +28,16 @@ from cli_style import check_call, detail
 _SVG_PAGE_RE = re.compile(r"-(\d+)\.svg$", re.IGNORECASE)
 
 from coria_mxl import require_no_spaces
+from catalogus import uiterlijk_id
 from ensure_bibliotheek_id import id_from_catalogus_path
+from input_paths import InputPathError
 from product_kind import (
     DEFAULT_ROOT,
     REPO_ROOT,
     ProductSlot,
     catalog_eligible,
     main_for_kind,
+    resolve_root,
 )
 from product_meta import (
     FIELD_SOURCE_KIND,
@@ -54,10 +58,17 @@ from product_meta import (
 )
 from product_regen import RegenPolicy, list_source_paths, mxl_contract_ok
 from street_consumer_stamps import restamp_after_street_products
-from street_meta import stamp_ok_or_meta, write_products_meta
+from street_meta import (
+    meta_has_svg_product,
+    meta_ok,
+    stamp_ok_or_meta,
+    write_products_meta,
+)
 from sync_import_mvsa import is_import_mvsa
 from sync_vsa_products import folder_is_handmatig
 from translit_svg_products import (
+    export_one_translit_svg,
+    restore_whole_piece_svg_meta,
     expects_translit_mxl,
     product_translit_mxl,
     product_translit_svg,
@@ -296,7 +307,11 @@ def _run_mvsa_score_ir_section(mvsa: Path, section: str) -> None:
 def sync_referenced_sectie_products(
     root: Path, *, dry_run: bool = False
 ) -> int:
-    """Exporteer ``.mvsa@sectie.svg`` (+ score-ir/from-ir) alleen bij bieb-refs."""
+    """Exporteer ``.mvsa@sectie.svg`` (+ score-ir/from-ir) alleen bij bieb-refs.
+
+    Alleen uitvoeringsvormen onder *root* (map of bronbestand), net als de
+    rest van ``products``.
+    """
     from catalogus_sectie import (
         collect_sectie_refs,
         mvsa_in_uv_dir,
@@ -307,18 +322,23 @@ def sync_referenced_sectie_products(
     from input_paths import rel_for_log
 
     content = REPO_ROOT / "content-source"
-    catalogus = root if root.name == "catalogus" else root / "catalogus"
-    if not catalogus.is_dir():
-        catalogus = REPO_ROOT / "content-source" / "catalogus"
+    catalogus = content / "catalogus"
+    scope = root.resolve()
+    if scope.is_file():
+        scope = scope.parent
     refs = collect_sectie_refs(content)
     n = 0
     for uv_id, secties in sorted(refs.items()):
         leaf = catalogus.joinpath(*uv_id.split("/"))
+        leaf_r = leaf.resolve()
+        if not (leaf_r.is_relative_to(scope) or scope.is_relative_to(leaf_r)):
+            continue
         mvsa = mvsa_in_uv_dir(leaf)
         if mvsa is None:
             detail(f"  SKIP sectie-ref {uv_id}: geen .mvsa")
             continue
         digest = source_sha256(mvsa)
+        geexporteerd = False
         for sectie in sorted(secties):
             svg = product_svg_for_sectie(mvsa, sectie)
             score_ir = product_score_ir_for_sectie(mvsa, sectie)
@@ -328,16 +348,34 @@ def sync_referenced_sectie_products(
                 _stamp_ok_score_ir(score_ir, digest)
                 and _stamp_ok_from_ir(from_ir, digest)
             )
-            if not need_svg and not need_ir:
+            need_translit = [
+                m
+                for m in translit_modi_for_source(mvsa)
+                if not _stamp_ok_svg(product_translit_svg(mvsa, m, sectie), digest)
+            ]
+            if not need_svg and not need_ir and not need_translit:
                 continue
             rel = rel_for_log(mvsa, repo_root=REPO_ROOT)
             if need_svg:
                 detail(f"  EXP  {rel} --section {sectie} -> svg")
             if need_ir:
                 detail(f"  EXP  {rel} --section {sectie} -> score-ir")
+            for modus in need_translit:
+                dest = product_translit_svg(mvsa, modus, sectie)
+                detail(f"  EXP  {rel} --section {sectie} -> {dest.name}")
             n += 1
             if dry_run:
                 continue
+            geexporteerd = True
+            for modus in need_translit:
+                dest = export_one_translit_svg(mvsa, modus, sectie)
+                stamp_svg(
+                    dest,
+                    source_hash=digest,
+                    source_kind=SOURCE_KIND_MVSA,
+                    generated_at=utc_now_iso(),
+                    generator=GENERATOR_MVSA,
+                )
             if need_svg:
                 _run_mvsa_svg(mvsa, section=sectie)
                 if svg.is_file() and not _stamp_ok_svg(svg, digest):
@@ -354,11 +392,24 @@ def sync_referenced_sectie_products(
                 # Tooling schrijft geen bibliotheek-stempels; sectie-IR zit
                 # niet in products-meta → hier stempelen (zelfde als SVG).
                 _ensure_sectie_ir_stamps(digest, score_ir=score_ir, from_ir=from_ir)
-        if not dry_run:
+        # Niet herschrijven als er niets gemaakt is: anders verandert elke
+        # run de tijdstippen in products-meta.
+        if not dry_run and (geexporteerd or _meta_wijst_naar_sectie(mvsa)):
             # ``score-ir --section`` overschrijft meta-keys from-ir/score-ir
             # met @sectie-paden; check verwacht de hele-stuk-siblings.
             _restore_whole_piece_ir_meta(mvsa)
+            restore_whole_piece_svg_meta(mvsa)
     return n
+
+
+def _meta_wijst_naar_sectie(mvsa: Path) -> bool:
+    """True als products-meta (na een afgebroken run) een @sectie-bestand noemt."""
+    meta = mvsa.with_name(f"{mvsa.name}.products-meta.json")
+    try:
+        products = json.loads(meta.read_text(encoding="utf-8"))["products"]
+        return any("@" in str(info.get("file", "")) for info in products.values())
+    except (OSError, ValueError, KeyError, AttributeError):
+        return False
 
 
 def _ensure_sectie_ir_stamps(
@@ -492,6 +543,15 @@ def sync_one(
             meta_products["from-ir"] = from_ir
     if need_svg:
         _run_mvsa_svg(mvsa)
+        if svg.is_file() and not _stamp_ok_svg(svg, digest):
+            # Tooling stampt niet altijd; zelfde herkomststempel als bij @sectie.
+            stamp_svg(
+                svg,
+                source_hash=digest,
+                source_kind=SOURCE_KIND_MVSA,
+                generated_at=utc_now_iso(),
+                generator=GENERATOR_MVSA,
+            )
         meta_products["svg"] = svg
     if meta_products:
         write_products_meta(mvsa, meta_products, merge=True)
@@ -506,7 +566,7 @@ def sync_one(
 
     if need_pdf:
         require_no_spaces(pdf)
-        _run_mvsa_pdf(mvsa, pdf, bibliotheek_id=bib)
+        _run_mvsa_pdf(mvsa, pdf, bibliotheek_id=uiterlijk_id(bib) if bib else None)
         if not pdf.is_file():
             raise RuntimeError(f"PDF ontbreekt na mvsa pdf: {pdf}")
         stamp_pdf(
@@ -516,6 +576,24 @@ def sync_one(
             generated_at=generated_at,
             generator=GENERATOR_MVSA,
         )
+
+
+def svg_fresh(source: Path, digest: str | None = None) -> bool:
+    """True als de bestaande ``.mvsa.svg``-uitvoer bij deze bron past.
+
+    Eén regel voor plan, sync en check: de stempel in het bestand klopt, of de
+    sidecar vermeldt de svg en klopt voor deze bron (zoals bij de andere
+    producten). Zonder svg-bestand: ``True`` (niets om te vergelijken).
+    """
+    outs = mvsa_svg_outputs(source)
+    if not outs:
+        return True
+    digest = digest or source_sha256(source)
+    if all(_stamp_ok_svg(p, digest) for p in outs):
+        return True
+    return meta_has_svg_product(source) and meta_ok(
+        source, required_keys=_MVSA_META_KEYS
+    )
 
 
 class MvsaKind:
@@ -546,13 +624,10 @@ class MvsaKind:
         )
         svg_outs = mvsa_svg_outputs(source)
         svg_exists = bool(svg_outs)
-        # Ontbrekende SVG mag als from-ir scherm dekt (OSMD); anders verplicht.
-        svg_covered = svg_exists or from_ir_ok
-        svg_stamp_ok = (
-            all(_stamp_ok_svg(p, digest) for p in svg_outs)
-            if svg_exists
-            else from_ir_ok
-        )
+        # De SVG is verplicht: de blad-PDF's (Pages-bouw, zonder MuseScore) gebruiken
+        # hem altijd. Ontbreekt hij, dan maakt de CI hem (besluit 2026-12-01).
+        svg_covered = svg_exists
+        svg_stamp_ok = svg_fresh(source, digest) if svg_exists else False
         slots = [
             ProductSlot(
                 path=mxl,
@@ -662,10 +737,11 @@ KIND = MvsaKind()
 
 
 def main(argv: list[str] | None = None) -> int:
-    state: dict[str, bool] = {"dry_run": False}
+    state: dict[str, object] = {"dry_run": False, "root": None}
 
     def _remember(ns: object) -> None:
         state["dry_run"] = bool(getattr(ns, "dry_run", False))
+        state["root"] = getattr(ns, "root", None)
 
     rc = main_for_kind(
         KIND,
@@ -679,9 +755,11 @@ def main(argv: list[str] | None = None) -> int:
         default_root=DEFAULT_ROOT,
         after_parse=_remember,
     )
-    sync_referenced_sectie_products(
-        DEFAULT_ROOT, dry_run=state["dry_run"]
-    )
+    try:
+        root = resolve_root(state["root"], repo_root=REPO_ROOT)
+    except InputPathError:
+        return rc  # al gemeld door main_for_kind
+    sync_referenced_sectie_products(root, dry_run=bool(state["dry_run"]))
     return rc
 
 

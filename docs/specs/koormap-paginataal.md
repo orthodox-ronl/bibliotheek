@@ -38,9 +38,9 @@ volgorde, bladindeling).
 | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Download / print | Altijd de **getoonde pagina** (koormap-slot of catalogus-blad).                                                                                                                                                                                                   |
 | Inhoud           | Een koormap-pagina mag **meerdere** zangstukken, varianten en/of uitvoeringsvormen bevatten. Daar legt het systeem geen limiet op.                                                                                                                                |
-| Catalogus-blad   | Bevat per definitie **één** uitvoeringsvorm; download/print van het blad = die pagina (`index.md.pdf`, of bij actieve translit-knop `index.md.translit-nls.pdf` / `index.md.translit-ksl.pdf`; beide knoppen: `index.md.translit-beide.pdf` — hybride UV uit `.translit.svg`, anders per UV de enkelvoudige sibling). |
+| Catalogus-blad   | Bevat per definitie **één** uitvoeringsvorm; download/print van het blad = die pagina (`index.md.pdf`, of bij actieve translit-knop `index.md.translit-latn.pdf` / `index.md.translit-cyrl.pdf`; beide knoppen: `index.md.translit-beide.pdf` — hybride UV uit `.translit.svg`, anders per UV de enkelvoudige sibling). |
 | Layout           | Bladtitels en rubrieken tussen partituren: shortcode `kop` (§6). Uitleg en gewone structuur: Markdown. Catalogusmuziek: `bieb`. Geen HTML voor uitlijning of kopgrootte.                                                                                          |
-| Navbalk          | **Download-icoon** (pijl omlaag) en translit-icoonknoppen **Ксл→Nls** (Nls) / **Nls→Ксл** (Ksl) horen bij de pagina (niet per `bieb`-blok). **Ксл** is Ksl in Cyrillische letters. Bij elk muziekblok: tip-icoon **♪** voor oefenen/beluisteren.                  |
+| Navbalk          | **Download-icoon** (pijl omlaag) en translit-icoonknoppen **Ксл→Latn** / **Nls→Кирл** horen bij de pagina (niet per `bieb`-blok). **Ксл** is Ksl in Cyrillische letters. Bij elk muziekblok: tip-icoon **♪** voor oefenen/beluisteren.                  |
 
 Plaatsing van download en translit in de navigatie is onderdeel van dit contract.
 
@@ -51,13 +51,13 @@ Plaatsing van download en translit in de navigatie is onderdeel van dit contract
 | Onderdeel   | Afspraak                                                                                                                                                                                                                                         |
 | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Bestand     | Koormap-slot: `…/index.md` (of sectie-`_index.md` waar dat al de conventie is).                                                                                                                                                                  |
-| Frontmatter | Blijft zoals nu (`title`, `linkTitle`, `weight`, `publicatiestatus`, `automatische_inhoud`, …). Dat is **pagina**-metadata van de koormap, niet de catalogus-frontmatter van een uitvoeringsvorm. Optioneel: `pdf_bestandsnaam` (zie hieronder). |
+| Frontmatter | Blijft zoals nu (`title`, `linkTitle`, `weight`, `publicatiestatus`, `automatische_inhoud`, …). Dat is **pagina**-metadata van de koormap, niet de catalogus-frontmatter van een uitvoeringsvorm. Optioneel: `pdf_bestandsnaam` (zie hieronder). Gebreken-markering (`gebreken`) hoort op de **catalogus**-leaf/variant/zangstuk; op het koormap-slot verschijnt de banner via `bieb`. |
 | Body        | Gewone Markdown (koppen, alinea’s, lijsten, tabellen, …) plus de shortcodes in dit document.                                                                                                                                                     |
 
 ### Voorgestelde naam bij het download-icoon
 
 Het bestand naast de Markdown blijft `index.md.pdf` (of
-`index.md.translit-nls.pdf` / `index.md.translit-ksl.pdf` als een
+`index.md.translit-latn.pdf` / `index.md.translit-cyrl.pdf` als een
 translit-knop aan staat). Bij het **download-icoon** stelt de site een
 bestandsnaam voor volgens deze volgorde (koormap-slot):
 
@@ -177,7 +177,7 @@ Twee schrijfwijzen zijn **gelijkwaardig** wanneer er een openstaande
 | Onderdeel   | Aliassen | Betekenis                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | ----------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `titel`     | `title`  | Catalogustitel van de uitvoeringsvorm, als platte tekst (geschikt in een Markdown-kop of binnen `kop`).                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| `muziek`    | —        | Partituurweergave (+ tip-icoon **♪** bij dat blok). Geen paginatitel forceren. **Schermketen en look:** [schermpartituur.md](schermpartituur.md) (normatief). Kort: default tall SVG (``.mvsa.svg`` / ``.vsa.svg`` / ``.mscz.svg``; bij actieve translit-knop: ``.translit-nls.svg`` / ``.translit-ksl.svg``); OSMG/from-ir experimenteel via {}; tekstblad-md of PDF alleen als nood-fallback. Blad download: nav **download-icoon** volgt translit-knoppen. Artifact Score-IR: `vsa mvsa score-ir … --musicxml` in VSA-tooling. |
+| `muziek`    | —        | Partituurweergave (+ tip-icoon **♪** bij dat blok). Geen paginatitel forceren. **Schermketen en look:** [schermpartituur.md](schermpartituur.md) (normatief). Kort: default tall SVG (``.mvsa.svg`` / ``.vsa.svg`` / ``.mscz.svg``; bij actieve translit-knop: ``.translit-latn.svg`` / ``.translit-cyrl.svg``); OSMG/from-ir experimenteel via {}; tekstblad-md of PDF alleen als nood-fallback. Blad download: nav **download-icoon** volgt translit-knoppen. Artifact Score-IR: `vsa mvsa score-ir … --musicxml` in VSA-tooling. |
 | `bron`      | —        | Korte bronvermelding van de uitvoeringsvorm.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | `copyright` | —        | Korte copyright-/licentieregel (footer-achtig), alleen als de beheerder dit zet. Verwijst vaak naar het colofon («zie colofon»).                                                                                                                                                                                                                                                                                                                                                                                                  |
 | `colofon`   | —        | Volledige colofontekst: uit MuseScore-colofon-VBox indien aanwezig; anders opgebouwd uit copyright-notice, eredienst-kopieertoestemming, Bron en Bibliotheek-id. Scherm én `index.md.pdf`.                                                                                                                                                                                                                                                                                                                                        |
@@ -199,9 +199,36 @@ Een `@sectie` in de catalogusbron is adresseerbaar via het id:
 | Vorm         | `zangstuk/variant/uitvoeringsvorm@sectie-id` — sectie-id zoals in MVSA (`[a-z][a-z0-9_-]*`).                            |
 | Geen `@blok` | Speelblokken horen alleen bij `@speelplan`; niet in een bieb-id.                                                        |
 | Producten    | `scripts\products.cmd --kinds mvsa` maakt `*.mvsa@sectie.svg` (en from-ir) **alleen** als ergens zo’n verwijzing staat. |
+| Translit     | Per sectie `*.mvsa@sectie.translit-*.svg`, met dezelfde richtingen als de hele bron. Scherm en pagina-download gebruiken alleen die sectie. |
 | Web + PDF    | Shortcode en `index.md.pdf` tonen die sibling, niet het hele stuk.                                                      |
 
 Zie VSA-tooling [keywords `@sectie`](https://github.com/orthodox-ronl/VSA-tooling/blob/main/docs/specification-mvsa/keywords.md).
+
+#### `weergave` — VSA of partituur
+
+Op `bieb` (met `id`) of `muziek` mag `weergave="vsa"` of
+`weergave="partituur"` staan. De waarde is de eerste keuze op deze pagina en
+gaat vóór `weergave:` in de blad-`index.md` van de uitvoeringsvorm. Op een
+openend `bieb`-blok geldt de waarde voor alle `muziek` erin, tenzij `muziek`
+een eigen waarde heeft. De waarde geldt voor het scherm en voor de standaard
+blad-PDF (`index.md.pdf`); voor de andere keuzes maakt `pdf.cmd` aparte
+PDF's. Zie
+[schermpartituur.md §2.1](schermpartituur.md#21-weergave-vsa-of-partituur).
+
+#### `uitlijning` — muziek links, midden of rechts
+
+Op `bieb` (met `id`) of `muziek` mag `uitlijning="links"`, `"midden"` of
+`"rechts"` staan. Standaard is **links** (ook op de website). Het effect zit in `scripts\pdf.cmd`:
+een SVG die na schaling smaller is dan de paginabreedte (bijvoorbeeld een kort
+tropaar) staat links, midden of rechts; een SVG over de volle breedte
+verandert niet. Een ongeldige waarde is een fout. Op een openend `bieb`-blok
+geldt de waarde voor alle `muziek` erin, tenzij `muziek` een eigen waarde heeft.
+Op de website geldt dezelfde waarde (CSS-klasse `score-uitlijning-…` op de
+muziek-bundel); standaard staat de muziek daar ook links.
+
+```markdown
+{{< bieb id="kondak/johannes-de-barmhartige-toon-2/hemelum" uitlijning="links" />}}
+```
 
 #### `muziek` — latere parameters (gereserveerd)
 
@@ -362,6 +389,12 @@ exporteren (en stempelen). Versheid van `index.md.pdf` hangt ook van die
 sibling-SVG af. Zie
 [VSA-tooling — kale-muziek-svg-en-uitgaven](https://github.com/orthodox-ronl/VSA-tooling/blob/main/docs/plans/kale-muziek-svg-en-uitgaven.md)
 §4 en [partituur-ir §7](https://github.com/orthodox-ronl/VSA-tooling/blob/main/docs/plans/partituur-ir.md).
+
+**Op het scherm** staan dezelfde blokken in een `index.md` onder
+`koormappen/` of `catalogus/` ook als plaatje (SVG). Het script
+`scripts/sync_inline_vsa.py` maakt de plaatjes vlak voor Hugo; `serve`,
+`build`, `check` en de GitHub-publicatie starten dat script zelf. De plaatjes
+staan niet in git. Wie tijdens `serve` een blok wijzigt, start `serve` opnieuw.
 
 **Catalogus-leaves** (één uitvoeringsvorm per `index.md`): body zonder
 dubbele Markdown-H1; PDF-titel uit afgeleide catalogustitel wanneer de

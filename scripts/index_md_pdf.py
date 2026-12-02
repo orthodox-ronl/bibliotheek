@@ -11,9 +11,9 @@ hangt ook van die sibling-SVG’s af. Compose snijdt op systeembrenzen
 (MuseScore ``StaffLines``, anders VSA ``vsa-line``) zodat rest-ruimte na
 titel/proza op A4 wél gevuld wordt.
 
-Naast de basis-PDF: optioneel ``index.md.translit-nls.pdf`` /
-``index.md.translit-ksl.pdf`` (§5a) uit translit-SVG-siblings
-(``.translit-nls.svg`` / ``.translit-ksl.svg``); bij gemengd blad
+Naast de basis-PDF: optioneel ``index.md.translit-latn.pdf`` /
+``index.md.translit-cyrl.pdf`` (§5a) uit translit-SVG-siblings
+(``.translit-latn.svg`` / ``.translit-cyrl.svg``); bij gemengd blad
 ook ``index.md.translit-beide.pdf`` (per bron de passende richting).
 
 Catalogus-leaves zonder Markdown-titel: afgeleide leaf-titel injecteren
@@ -23,13 +23,15 @@ Catalogus-leaves zonder Markdown-titel: afgeleide leaf-titel injecteren
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import re
 import shutil
 import subprocess
 import sys
 import tempfile
-from dataclasses import dataclass, field
+import xml.etree.ElementTree as ET
+from dataclasses import dataclass, field, replace
 from functools import lru_cache
 from pathlib import Path
 
@@ -37,6 +39,10 @@ _SCRIPTS = Path(__file__).resolve().parent
 if str(_SCRIPTS) not in sys.path:
     sys.path.insert(0, str(_SCRIPTS))
 
+import weergave  # noqa: E402
+import weergave  # noqa: E402
+from catalogus import inwendig_id, uiterlijk_pad  # noqa: E402
+from inzet_regel import inzet_bron, inzet_regel  # noqa: E402
 from cli_style import (  # noqa: E402
     add_verbose_argument,
     atomic_replace,
@@ -60,6 +66,8 @@ CATALOGUS = CONTENT / "catalogus"
 _A4_W = 595.28
 _A4_H = 841.89
 _MARGIN = 28.0  # ~10 mm; tooling --compact zet Style-marges al strakker
+_INZET_PT = 9.0  # regel "Inzet ..." boven een stuk in VSA-notatie
+_INZET_H = _INZET_PT * 1.35 + 2.0
 # Minimale gap (SVG user space) tussen staflijn-clusters = nieuw systeem
 _SYSTEM_GAP_MIN = 200.0
 
@@ -69,6 +77,8 @@ _SC = re.compile(
 )
 _ID = re.compile(r'\bid\s*=\s*"([^"]+)"', re.IGNORECASE)
 _VELD_PAD = re.compile(r'\bveld\s+"([^"]+)"', re.IGNORECASE)
+_UITLIJNING = re.compile(r'\buitlijning\s*=\s*"([^"]*)"', re.IGNORECASE)
+_UITLIJNINGEN = ("links", "midden", "rechts")
 _H1_HTML = re.compile(
     r"<h1\b[^>]*>(.*?)</h1>",
     re.IGNORECASE | re.DOTALL,
@@ -136,6 +146,16 @@ class TextItem:
 class MusicItem:
     uv_id: str
     compact: bool
+    align: str = "links"  # links | midden | rechts (alleen bij smallere SVG)
+    weergave: str | None = None  # weergave= op bieb/muziek
+    source: Path | None = None  # gekozen bron bij een wisselbaar stuk
+
+    @property
+    def key(self) -> str:
+        return str(self.source) if self.source else self.uv_id
+
+    def bron(self) -> Path:
+        return self.source or find_notation_source(self.uv_id)
 
 
 @dataclass
@@ -183,6 +203,24 @@ class PageFlow:
             isinstance(i, (MusicItem, InlineVsaItem)) and i.compact
             for i in self.items
         )
+
+
+def _parse_uitlijning(params: str) -> str | None:
+    """``uitlijning="links|midden|rechts"`` op ``bieb``/``muziek`` (of ``None``)."""
+    m = _UITLIJNING.search(params)
+    if not m:
+        return None
+    value = m.group(1).strip().lower()
+    if value not in _UITLIJNINGEN:
+        raise ValueError(
+            f'uitlijning="{m.group(1)}" onbekend; kies links, midden of rechts'
+        )
+    return value
+
+
+def _parse_weergave(params: str) -> str | None:
+    m = re.search(r"""\bweergave\s*=\s*["'`]([^"'`]*)["'`]""", params)
+    return weergave.controleer(m.group(1), "bieb/muziek") if m else None
 
 
 def _parse_onderdeel(params: str) -> str | None:
@@ -262,20 +300,22 @@ def _title_font_files() -> tuple[Path, Path]:
 
     Terug: (regular, bold). Helvetica mist Cyrillisch → vraagtekens in de PDF.
     """
+    # Buiten Windows eerst Liberation Sans: zelfde letterbreedtes als Arial, dus
+    # dezelfde regelafbreking en paginering als op de Windows-pc (CI-build).
     windir = Path(os.environ.get("WINDIR", r"C:\Windows"))
     candidates_reg = [
         windir / "Fonts" / "arial.ttf",
         windir / "Fonts" / "calibri.ttf",
-        Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"),
         Path("/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"),
+        Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"),
         Path("/Library/Fonts/Arial.ttf"),
         Path("/System/Library/Fonts/Supplemental/Arial.ttf"),
     ]
     candidates_bold = [
         windir / "Fonts" / "arialbd.ttf",
         windir / "Fonts" / "calibrib.ttf",
-        Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"),
         Path("/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"),
+        Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"),
         Path("/Library/Fonts/Arial Bold.ttf"),
         Path("/System/Library/Fonts/Supplemental/Arial Bold.ttf"),
     ]
@@ -300,16 +340,16 @@ def _emphasis_font_files() -> tuple[Path, Path, Path, Path]:
     candidates_italic = [
         windir / "Fonts" / "ariali.ttf",
         windir / "Fonts" / "calibrii.ttf",
-        Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Oblique.ttf"),
         Path("/usr/share/fonts/truetype/liberation/LiberationSans-Italic.ttf"),
+        Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Oblique.ttf"),
         Path("/Library/Fonts/Arial Italic.ttf"),
         Path("/System/Library/Fonts/Supplemental/Arial Italic.ttf"),
     ]
     candidates_bi = [
         windir / "Fonts" / "arialbi.ttf",
         windir / "Fonts" / "calibriz.ttf",
-        Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-BoldOblique.ttf"),
         Path("/usr/share/fonts/truetype/liberation/LiberationSans-BoldItalic.ttf"),
+        Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-BoldOblique.ttf"),
         Path("/Library/Fonts/Arial Bold Italic.ttf"),
         Path("/System/Library/Fonts/Supplemental/Arial Bold Italic.ttf"),
     ]
@@ -399,44 +439,88 @@ _SVG_ATTR_RE = re.compile(
 )
 
 
+_SVG_TRANSFORM_RE = re.compile(r"([a-zA-Z]+)\s*\(([^)]*)\)")
+_Matrix = tuple[float, float, float, float, float, float]
+_IDENTITY: _Matrix = (1.0, 0.0, 0.0, 1.0, 0.0, 0.0)
+
+
+def _svg_matrix(transform: str) -> _Matrix:
+    """SVG-``transform`` (translate / scale / matrix) als (a b c d e f)."""
+    out = _IDENTITY
+    for name, args in _SVG_TRANSFORM_RE.findall(transform):
+        v = [float(x) for x in re.split(r"[\s,]+", args.strip()) if x]
+        if name == "translate":
+            step = (1.0, 0.0, 0.0, 1.0, v[0], v[1] if len(v) > 1 else 0.0)
+        elif name == "scale":
+            step = (v[0], 0.0, 0.0, v[1] if len(v) > 1 else v[0], 0.0, 0.0)
+        elif name == "matrix" and len(v) == 6:
+            step = (v[0], v[1], v[2], v[3], v[4], v[5])
+        else:
+            raise RuntimeError(f"SVG-transform niet ondersteund in blad-PDF: {name}")
+        out = _matrix_mul(out, step)
+    return out
+
+
+def _matrix_mul(m: _Matrix, n: _Matrix) -> _Matrix:
+    a, b, c, d, e, f = m
+    g, h, i, j, k, l = n
+    return (
+        a * g + c * h,
+        b * g + d * h,
+        a * i + c * j,
+        b * i + d * j,
+        a * k + c * l + e,
+        b * k + d * l + f,
+    )
+
+
+def _walk_svg(svg: str):
+    """(element, tag, matrix, vsa-regel) in documentvolgorde.
+
+    *matrix* telt alle ``transform``s van het element en zijn ouders mee,
+    net als de browser (schermpartituur.md §2.3).
+    """
+    root = ET.fromstring(svg.encode("utf-8"))
+    stack = [(root, _IDENTITY, None)]
+    while stack:
+        el, parent, line = stack.pop()
+        transform = el.get("transform")
+        matrix = _matrix_mul(parent, _svg_matrix(transform)) if transform else parent
+        if "vsa-line" in (el.get("class") or "").split():
+            line = el
+        yield el, el.tag.rsplit("}", 1)[-1], matrix, line
+        stack.extend((child, matrix, line) for child in reversed(list(el)))
+
+
 def _parse_svg_text_nodes(svg: str) -> list[dict[str, object]]:
-    """Haal ``<text>``-nodes uit een VSA/MuseScore-SVG (x/y/baseline)."""
+    """``<text>``-nodes uit een VSA/MuseScore-SVG, op hun uiteindelijke plaats."""
     nodes: list[dict[str, object]] = []
-    for match in _SVG_TEXT_RE.finditer(svg):
-        attrs = {
-            m.group(1): m.group(2) for m in _SVG_ATTR_RE.finditer(match.group(1))
-        }
-        if "x" not in attrs or "y" not in attrs:
+    if "<text" not in svg:
+        return nodes
+    for el, tag, (a, b, c, d, e, f), _line in _walk_svg(svg):
+        if tag != "text" or el.get("x") is None or el.get("y") is None:
             continue
-        family = attrs.get("font-family", "")
+        family = el.get("font-family", "")
         fontfile = _notation_font_file(family)
         if fontfile is None:
             continue
-        raw = match.group(2)
-        # Geen geneste tags in VSA-tekst; HTML-entities normaal zeldzaam.
-        text = (
-            raw.replace("&amp;", "&")
-            .replace("&lt;", "<")
-            .replace("&gt;", ">")
-            .replace("&quot;", '"')
-            .replace("&#39;", "'")
-        )
-        fill = attrs.get("fill", "black").strip().lower()
+        if abs(b) > 1e-9 or abs(c) > 1e-9:
+            raise RuntimeError("SVG-transform niet ondersteund in blad-PDF: schuine tekst")
+        x, y = float(el.get("x")), float(el.get("y"))
+        fill = el.get("fill", "black").strip().lower()
         color = (0.0, 0.0, 0.0)
         if fill in {"red", "#f00", "#ff0000"}:
             color = (1.0, 0.0, 0.0)
-        elif fill not in {"", "black", "#000", "#000000", "currentcolor"}:
-            # Onbekende kleur: toch zwart tekenen (beter leesbaar dan skip).
-            color = (0.0, 0.0, 0.0)
+        # Onbekende kleur: toch zwart tekenen (beter leesbaar dan skip).
         nodes.append(
             {
-                "x": float(attrs["x"]),
-                "y": float(attrs["y"]),
-                "size": float(attrs.get("font-size", "20")),
+                "x": a * x + e,
+                "y": d * y + f,
+                "size": float(el.get("font-size", "20")) * d,
                 "family": family,
                 "fontfile": fontfile,
-                "text": text,
-                "anchor": attrs.get("text-anchor", "start"),
+                "text": "".join(el.itertext()),
+                "anchor": el.get("text-anchor", "start"),
                 "color": color,
             }
         )
@@ -605,11 +689,9 @@ def _leaf_source_text(uv_id: str) -> str:
     leaf = CATALOGUS.joinpath(*uv_id.split("/"))
     if not leaf.is_dir():
         return ""
-    preferred = sorted(
-        p
-        for p in leaf.glob("*.mvsa")
-        if not p.name.lower().endswith(".mscz.mvsa")
-    )
+    from score_filenames import is_canonical_mvsa
+
+    preferred = sorted(p for p in leaf.glob("*.mvsa") if is_canonical_mvsa(p))
     if not preferred:
         preferred = sorted(leaf.glob("*.vsa"))
     if not preferred:
@@ -897,6 +979,8 @@ def parse_page_flows(text: str) -> list[PageFlow]:
     finished: list[PageFlow] = []
     current = PageFlow()
     stack: list[str] = []
+    align_stack: list[str | None] = []  # uitlijning van het openstaande bieb-blok
+    weergave_stack: list[str | None] = []  # idem voor weergave=
     bijelkaar = 0
     inline_vsa_n = 0
     # Alleen groot-koppen die nog vóór enige andere inhoud / bijelkaar staan.
@@ -950,9 +1034,18 @@ def parse_page_flows(text: str) -> list[PageFlow]:
                     current.items.append(item)
         pos = end
 
-    def add_music(uv_id: str) -> None:
+    def add_music(
+        uv_id: str, align: str | None = None, keuze: str | None = None
+    ) -> None:
         drain_pending()
-        current.items.append(MusicItem(uv_id, compact=bijelkaar > 0))
+        current.items.append(
+            MusicItem(
+                uv_id,
+                compact=bijelkaar > 0,
+                align=align or "links",
+                weergave=keuze,
+            )
+        )
 
     def add_bieb_text(uv_id: str, onderdeel: str, *, veld_pad: str = "") -> None:
         value = resolve_bieb_onderdeel(uv_id, onderdeel, veld_pad=veld_pad)
@@ -975,6 +1068,9 @@ def parse_page_flows(text: str) -> list[PageFlow]:
                     add_title(TitleItem(label, size=size, align=align))
             elif name == "bieb" and stack:
                 stack.pop()
+                if align_stack:
+                    align_stack.pop()
+                    weergave_stack.pop()
             elif name == "pdf-bijelkaar" and bijelkaar:
                 bijelkaar -= 1
             continue
@@ -1011,19 +1107,27 @@ def parse_page_flows(text: str) -> list[PageFlow]:
                 raise ValueError(
                     "shortcode muziek buiten een bieb-blok (geen id-context)"
                 )
-            add_music(stack[-1])
+            add_music(
+                stack[-1],
+                _parse_uitlijning(params)
+                or (align_stack[-1] if align_stack else None),
+                _parse_weergave(params)
+                or next((w for w in reversed(weergave_stack) if w), None),
+            )
             continue
 
         if name != "bieb":
             continue
 
         id_m = _ID.search(params)
-        uv_id = id_m.group(1).strip() if id_m else None
+        uv_id = inwendig_id(id_m.group(1).strip()) if id_m else None
         onderdeel = _parse_onderdeel(params)
         self_closing = params.rstrip().endswith("/")
 
         if not self_closing and uv_id and onderdeel is None:
             stack.append(uv_id)
+            align_stack.append(_parse_uitlijning(params))
+            weergave_stack.append(_parse_weergave(params))
             continue
 
         if not uv_id:
@@ -1036,7 +1140,13 @@ def parse_page_flows(text: str) -> list[PageFlow]:
         if onderdeel is None:
             onderdeel = "muziek"
         if onderdeel == "muziek":
-            add_music(uv_id)
+            add_music(
+                uv_id,
+                _parse_uitlijning(params)
+                or (align_stack[-1] if align_stack and not id_m else None),
+                _parse_weergave(params)
+                or next((w for w in reversed(weergave_stack) if w), None),
+            )
         elif onderdeel in _TEXT_ONDERDELEN:
             add_bieb_text(
                 uv_id,
@@ -1132,7 +1242,7 @@ def find_mvsa(uv_id: str) -> Path:
 
 
 def try_find_notation_source(uv_id: str) -> Path | None:
-    """``.mvsa`` / ``.vsa`` / ``.mscz`` in de catalogusmap, of ``None``.
+    """``.mvsa`` (bron) / ``.vsa`` / ``.mscz`` in de catalogusmap, of ``None``.
 
     Ontbrekende map → ``FileNotFoundError``.
     ``uv_id`` mag ``…@sectie`` bevatten (sectie wordt genegeerd voor de map).
@@ -1141,10 +1251,20 @@ def try_find_notation_source(uv_id: str) -> Path | None:
     leaf = CATALOGUS.joinpath(*base.split("/"))
     if not leaf.is_dir():
         raise FileNotFoundError(f"catalogusmap ontbreekt: {leaf}")
+    from score_filenames import is_canonical_mvsa
+
+    # ``{stam}.vsa.mvsa`` is uit de .vsa afgeleid: de .vsa blijft de bron (en
+    # dus ``.vsa.svg`` in de pdf). Alleen bij een ``@sectie``-verwijzing telt
+    # die afgeleide schets mee, omdat secties alleen in MVSA bestaan.
+    sectie = _ref_sectie(uv_id)
     mvsas = sorted(
         p
         for p in leaf.glob("*.mvsa")
-        if not p.name.lower().endswith(".mscz.mvsa")
+        if is_canonical_mvsa(p)
+        or (
+            sectie
+            and p.name.lower().endswith(".vsa.mvsa")
+        )
     )
     if mvsas:
         return mvsas[0]
@@ -1248,13 +1368,110 @@ def prose_notes_from_catalogus_md(text: str) -> list[str]:
     return notes
 
 
+def _leaf_dir(uv_id: str) -> Path:
+    return CATALOGUS.joinpath(*_uv_base(uv_id).split("/"))
+
+
+def wisselbare_stukken(flows: list[PageFlow]) -> list[weergave.Wisselbaar]:
+    """Wisselbare muziekstukken in documentvolgorde (nooit een ``@sectie``)."""
+    out: list[weergave.Wisselbaar] = []
+    for flow in flows:
+        for item in flow.items:
+            if isinstance(item, MusicItem) and not _ref_sectie(item.uv_id):
+                stuk = weergave.wisselbaar(_leaf_dir(item.uv_id), item.weergave)
+                if stuk:
+                    out.append(stuk)
+    return out
+
+
+def flows_met_keuzes(flows: list[PageFlow], keuzes: list[str]) -> list[PageFlow]:
+    """Kopie van *flows* met per wisselbaar stuk de gekozen bron."""
+    volgende = iter(keuzes)
+    out: list[PageFlow] = []
+    for flow in flows:
+        items: list[FlowItem] = []
+        for item in flow.items:
+            if isinstance(item, MusicItem) and not _ref_sectie(item.uv_id):
+                stuk = weergave.wisselbaar(_leaf_dir(item.uv_id), item.weergave)
+                if stuk:
+                    item = replace(item, source=stuk.bronnen[next(volgende)])
+            items.append(item)
+        out.append(PageFlow(items=items))
+    return out
+
+
+def _wissel_deps(stukken: list[weergave.Wisselbaar]) -> list[Path]:
+    """Alles waarvan een wisselbaar blad ook afhangt (versheid)."""
+    deps: list[Path] = []
+    for stuk in stukken:
+        deps.append(stuk.leaf / "index.md")
+        for src in stuk.bronnen.values():
+            deps += [src, product_svg_path(src)]
+            noten = inzet_bron(src)
+            if noten and noten != src:
+                deps.append(noten)
+    return deps
+
+
+def _flow_sources(flows: list[PageFlow]) -> list[Path]:
+    return [
+        item.bron()
+        for flow in flows
+        for item in flow.items
+        if isinstance(item, MusicItem)
+    ]
+
+
+def _flow_muziek(flows: list[PageFlow]) -> list[tuple[Path, str | None]]:
+    """(notatiebron, ``@sectie`` of None) per muziekstuk, documentvolgorde."""
+    return [
+        (item.bron(), _ref_sectie(item.uv_id))
+        for flow in flows
+        for item in flow.items
+        if isinstance(item, MusicItem)
+    ]
+
+
+def _sectie_translit_svgs(flows: list[PageFlow]) -> list[tuple[Path, str, Path]]:
+    """(bron, modus, SVG) voor elke translit-SVG van een ``@sectie`` op het blad."""
+    from translit_svg_products import product_translit_svg, translit_modi_for_source
+
+    out: list[tuple[Path, str, Path]] = []
+    for src, sectie in _flow_muziek(flows):
+        if not sectie:
+            continue
+        for modus in translit_modi_for_source(src):
+            entry = (src, modus, product_translit_svg(src, modus, sectie))
+            if entry not in out:
+                out.append(entry)
+    return out
+
+
 def _pagina_pdf_out_path(md_path: Path) -> Path:
     """Sibling PDF: ``index.md`` → ``index.md.pdf`` (zelfde conventie als tooling)."""
     return md_path.with_name(md_path.name + ".pdf")
 
 
+def _apply_gebreken_watermark_if_needed(md_path: Path, pdf_path: Path) -> None:
+    """Watermark op pagina-PDF als leaf (of bieb-doel) ``gebreken: true`` heeft."""
+    from gebreken import (
+        apply_pdf_gebreken_watermark,
+        pdf_has_gebreken_stempel,
+        resolve_gebreken_for_md,
+    )
+
+    if not pdf_path.is_file():
+        return
+    actief, toelichting = resolve_gebreken_for_md(md_path)
+    if not actief:
+        return
+    if pdf_has_gebreken_stempel(pdf_path):
+        return
+    apply_pdf_gebreken_watermark(pdf_path, toelichting=toelichting)
+
+
 def _pagina_translit_pdf_out_path(md_path: Path, modus: str) -> Path:
-    """``index.md`` + ``nls`` → ``index.md.translit-nls.pdf``."""
+    """``index.md`` + ``latn`` → ``index.md.translit-latn.pdf``."""
     from translit_svg_products import pagina_translit_pdf_path
 
     return pagina_translit_pdf_path(md_path, modus)
@@ -1267,6 +1484,8 @@ class PaginaPdfJob:
     md_path: Path
     out_path: Path
     deps: tuple[Path, ...]
+    variants: tuple[Path, ...] = ()  # andere weergave-keuzes van hetzelfde blad
+    wisselbaar: int = 0  # aantal wisselbare muziekstukken
 
 
 def pagina_pdf_job(md_path: Path) -> PaginaPdfJob | None:
@@ -1296,15 +1515,25 @@ def pagina_pdf_job(md_path: Path) -> PaginaPdfJob | None:
         return None
 
     deps: list[Path] = [md_path]
+    stukken = wisselbare_stukken(flows)
     try:
-        for flow in flows:
-            for mid in flow.music_ids:
-                src = find_notation_source(mid)
-                deps.append(src)
-                deps.append(product_svg_path(src))
+        for src in _flow_sources(
+            flows_met_keuzes(flows, [s.standaard for s in stukken])
+        ):
+            deps.append(src)
+            deps.append(product_svg_path(src))
+            noten = inzet_bron(src)
+            if noten and noten != src:
+                deps.append(noten)
+        deps += [svg for _src, _modus, svg in _sectie_translit_svgs(flows)]
     except FileNotFoundError:
         return None
-    return PaginaPdfJob(md_path, out, tuple(deps))
+    deps += _wissel_deps(stukken)
+    variants = tuple(
+        weergave.variant_pad(md_path, c)
+        for c in weergave.andere_combinaties(stukken)
+    )
+    return PaginaPdfJob(md_path, out, tuple(deps), variants, len(stukken))
 
 
 def iter_bladermap_index_md() -> list[Path]:
@@ -1508,7 +1737,7 @@ def compose_tekstblad_pagina_pdf_from_body(
 
         dest.parent.mkdir(parents=True, exist_ok=True)
         tmp = dest.with_suffix(dest.suffix + ".tmp")
-        doc.save(tmp)
+        doc.save(tmp, no_new_id=True)
         doc.close()
         atomic_replace(tmp, dest)
     finally:
@@ -1555,7 +1784,7 @@ def compose_voorzien_pdf(dest: Path, *, title: str) -> None:
     )
     dest.parent.mkdir(parents=True, exist_ok=True)
     tmp = dest.with_suffix(dest.suffix + ".tmp")
-    doc.save(tmp)
+    doc.save(tmp, no_new_id=True)
     doc.close()
     atomic_replace(tmp, dest)
 
@@ -1699,6 +1928,44 @@ def _install_pdf(src: Path, dest: Path) -> None:
     if src.resolve() != tmp.resolve():
         shutil.copy2(src, tmp)
     atomic_replace(tmp, dest)
+
+
+def _inzet_id(source: Path) -> str | None:
+    """Zelfde id als ``data-inzet-id`` op het scherm (map t.o.v. content-source)."""
+    try:
+        return uiterlijk_pad(
+            source.resolve().parent.relative_to(CONTENT.resolve()).as_posix()
+        )
+    except ValueError:
+        return None
+
+
+def _merk_inzetregel(
+    page: object, stuk_id: str, regel: str, fontfile: Path, onder: float
+) -> None:
+    """Verborgen annotatie bij de inzetregel, voor ``static/js/inzet-pdf.js``.
+
+    ``x``/``y`` = begin van de basislijn en ``b`` = breedte, in PDF-coördinaten
+    (oorsprong linksonder). *onder* = onderkant van de regel in PyMuPDF-y.
+    """
+    import pymupdf
+
+    boven = onder - _INZET_PT * 1.35
+    breed = pymupdf.Font(fontfile=str(fontfile)).text_length(
+        regel.replace("-", "\u2013"), fontsize=_INZET_PT
+    )
+    annot = page.add_rect_annot(
+        pymupdf.Rect(_MARGIN, boven, _MARGIN + breed, onder)
+    )
+    plek = {
+        "id": stuk_id,
+        "x": round(_MARGIN, 2),
+        "y": round(page.rect.height - (boven + _INZET_PT), 2),
+        "b": round(breed, 2),
+    }
+    annot.set_info(content="bibinzet " + json.dumps(plek, sort_keys=True))
+    annot.set_flags(pymupdf.PDF_ANNOT_IS_HIDDEN)
+    annot.update()
 
 
 def stitch_pdfs(sources: list[Path], dest: Path) -> None:
@@ -1865,10 +2132,13 @@ def export_blad_svgs(
     *section*: alleen ``mvsa`` — ``--section`` naar ``dest`` (``.mvsa@id.svg``).
     """
     dest.parent.mkdir(parents=True, exist_ok=True)
-    if dest.exists():
-        dest.unlink()
-    for stale in dest.parent.glob(f"{dest.stem}-*.svg"):
-        stale.unlink(missing_ok=True)
+    # Oude bestanden pas kwijt als de export slaagt (zonder MuseScore mislukt hij;
+    # dan mag het bestaande product niet verdwenen zijn).
+    oud: dict[Path, bytes] = {}
+    for stale in [dest, *dest.parent.glob(f"{dest.stem}-*.svg")]:
+        if stale.is_file():
+            oud[stale] = stale.read_bytes()
+            stale.unlink()
 
     suffix = source.suffix.lower()
     if suffix == ".mvsa":
@@ -1900,16 +2170,22 @@ def export_blad_svgs(
         raise RuntimeError(f"SVG-export: onverwacht brontype {source.name}")
 
     detail(f"  {label} {source.name}")
-    subprocess.check_call(cmd, cwd=str(ROOT))
-    if dest.is_file():
-        return [dest]
-    pages = sorted(
-        dest.parent.glob(f"{dest.stem}-*.svg"),
-        key=_svg_page_index,
-    )
-    if pages:
-        return pages
-    raise RuntimeError(f"SVG ontbreekt na export: {dest}")
+    try:
+        subprocess.check_call(cmd, cwd=str(ROOT))
+        if dest.is_file():
+            return [dest]
+        pages = sorted(
+            dest.parent.glob(f"{dest.stem}-*.svg"),
+            key=_svg_page_index,
+        )
+        if pages:
+            return pages
+        raise RuntimeError(f"SVG ontbreekt na export: {dest}")
+    except BaseException:
+        for pad, inhoud in oud.items():
+            if not pad.exists():
+                pad.write_bytes(inhoud)
+        raise
 
 
 def export_inline_vsa_svg(body: str, dest: Path) -> list[Path]:
@@ -1935,7 +2211,19 @@ def _export_product_svg_for_pdf(
     for path in paths:
         stamp_sibling_svg(source, path)
     refresh_svg_products_meta(source, paths)
+    _gebreken_stempel_na_export(source)
     return paths
+
+
+def _gebreken_stempel_na_export(source: Path) -> None:
+    """Gebreken-stempel meteen na een SVG-export, vóór de PDF.
+
+    Stempelt de nabewerking pas daarna, dan is de SVG nieuwer dan de PDF en
+    meldt de volgende controle die PDF weer als verouderd.
+    """
+    from gebreken import sync_leaf_svg_stempels
+
+    sync_leaf_svg_stempels(source.parent)
 
 
 def resolve_svgs_for_pdf(
@@ -1948,9 +2236,9 @@ def resolve_svgs_for_pdf(
 ) -> list[Path]:
     """Kies SVG voor compose: verse product → legacy bladreeks → lokaal exporteren.
 
-    Met ``translit_modus`` (``nls``/``ksl``/``beide``): translit-sibling als
+    Met ``translit_modus`` (``latn``/``cyrl``/``beide``): translit-sibling als
     die modus bij de bron hoort (``beide`` = per bron: hybride →
-    ``.translit.svg`` / both; puur Ksl → nls; puur Nls → ksl); anders de
+    ``.translit.svg`` / both; puur Kerkslavisch → latn; puur Nederlands → cyrl); anders de
     kale bron-SVG. Ontbrekende of verouderde translit-SVG wordt lokaal
     geëxporteerd (``vsa``/``mvsa svg --translit`` / ``--translit-modus``).
 
@@ -1978,7 +2266,8 @@ def resolve_svgs_for_pdf(
             return resolve_svgs_for_pdf(
                 source, work, uv_id=uv_id, compact=compact, translit_modus=None
             )
-        tpath = product_translit_svg(source, pick)
+        sectie = _ref_sectie(uv_id) if uv_id else None
+        tpath = product_translit_svg(source, pick, sectie)
         translit_modus = pick
         if tpath.is_file() and product_svg_stamp_ok(source, tpath):
             from input_paths import rel_for_log
@@ -1997,11 +2286,18 @@ def resolve_svgs_for_pdf(
         detail(
             f"  translit-SVG {reason} ({tpath.name}); exporteren ({flag})…"
         )
-        export_one_translit_svg(source, translit_modus)
+        export_one_translit_svg(source, translit_modus, sectie)
         if not tpath.is_file():
             raise RuntimeError(f"translit-SVG ontbreekt na export: {tpath}")
         stamp_sibling_svg(source, tpath)
-        refresh_svg_products_meta(source, [tpath])
+        if sectie:
+            # Sectie-producten staan niet in products-meta.
+            from translit_svg_products import restore_whole_piece_svg_meta
+
+            restore_whole_piece_svg_meta(source)
+        else:
+            refresh_svg_products_meta(source, [tpath])
+        _gebreken_stempel_na_export(source)
         return [tpath]
 
     sectie = _ref_sectie(uv_id) if uv_id else None
@@ -2264,23 +2560,6 @@ def _group_staves_by_brackets(
     return systems
 
 
-_VSA_LINE_OPEN = re.compile(
-    r'<g\b(?=[^>]*\bclass="[^"]*\bvsa-line\b)[^>]*>',
-    re.IGNORECASE,
-)
-_VSA_TRANSLATE_Y = re.compile(
-    r'transform="[^"]*translate\(\s*[-\d.]+[,\s]+([-\d.]+)\s*\)',
-    re.IGNORECASE,
-)
-_VSA_Y_ATTR = re.compile(r'\by[12]?="([-\d.]+)"', re.IGNORECASE)
-
-
-_VSA_TEXT_Y = re.compile(
-    r"<text\b[^>]*\by=\"([-\d.]+)\"",
-    re.IGNORECASE,
-)
-
-
 def _vsa_line_systems(svg_text: str) -> list[tuple[float, float]]:
     """Per VSA-regel (``vsa-line``) (top, bottom) in SVG-y.
 
@@ -2291,22 +2570,13 @@ def _vsa_line_systems(svg_text: str) -> list[tuple[float, float]]:
     overlappen vaak in y met de volgende regel; die meenemen gaf negatieve
     gaps en sneden midden door letters in ``index.md.translit-*.pdf``.
     """
-    opens = list(_VSA_LINE_OPEN.finditer(svg_text))
-    if not opens:
+    if "vsa-line" not in svg_text:
         return []
-    systems: list[tuple[float, float]] = []
-    for i, m in enumerate(opens):
-        end = opens[i + 1].start() if i + 1 < len(opens) else len(svg_text)
-        chunk = svg_text[m.start() : end]
-        ty = 0.0
-        tm = _VSA_TRANSLATE_Y.search(m.group(0))
-        if tm:
-            ty = float(tm.group(1))
-        ys = [float(y) + ty for y in _VSA_TEXT_Y.findall(chunk)]
-        if not ys:
-            continue
-        systems.append((min(ys), max(ys)))
-    return systems
+    lines: dict[object, list[float]] = {}
+    for el, tag, (_a, _b, _c, d, _e, f), line in _walk_svg(svg_text):
+        if line is not None and tag == "text" and el.get("y") is not None:
+            lines.setdefault(line, []).append(d * float(el.get("y")) + f)
+    return [(min(ys), max(ys)) for ys in lines.values()]
 
 
 def _score_systems(svg_text: str) -> list[tuple[float, float]]:
@@ -2394,15 +2664,19 @@ def _compose_flow_svg(
         ) from exc
 
     svg_series: dict[str, list[Path]] = {}
+    inzetten: dict[str, str] = {}  # stuk-key → regel "Inzet ..."
     # Documentvolgorde (inclusief herhaalde ids) voor schaal/hoogte-som.
     music_keys: list[str] = []
     for item in flow.items:
         if isinstance(item, MusicItem):
-            key = item.uv_id
+            key = item.key
             music_keys.append(key)
             if key in svg_series:
                 continue
-            source = find_notation_source(item.uv_id)
+            source = item.bron()
+            regel = None if _ref_sectie(item.uv_id) else inzet_regel(source)
+            if regel:
+                inzetten[key] = regel
             from input_paths import rel_for_log
 
             detail(f"  bron {rel_for_log(source, repo_root=ROOT)}")
@@ -2478,6 +2752,7 @@ def _compose_flow_svg(
             + n_text * max(36.0, _PROSE_PT * 2.4)
             + (n_gaps + n_page_gaps) * gap
             + space_pts
+            + sum(_INZET_H for key in music_keys if key in inzetten)
         )
         s_h = ((avail - fixed) / sum_sh) if sum_sh > 1e-6 else 1.0
         s_w = content_w / max_sw if max_sw > 0 else 1.0
@@ -2557,15 +2832,18 @@ def _compose_flow_svg(
             cuts: list[float],
             *,
             use_cuts: bool,
+            align: str = "links",
         ) -> None:
             """Plaats één SVG-strip; bij ``use_cuts`` pack op systeembrenzen."""
             nonlocal y
             draw_w = sw * scale
+            spare = max(0.0, content_w - draw_w)
+            x_off = 0.0 if align == "links" else spare if align == "rechts" else spare / 2
             if not use_cuts or len(cuts) <= 1:
                 draw_h = sh * scale
                 if y + draw_h > _A4_H - _MARGIN and y > _MARGIN + 1:
                     new_page()
-                x0 = _MARGIN + max(0.0, (content_w - draw_w) / 2)
+                x0 = _MARGIN + x_off
                 dest_rect = pymupdf.Rect(x0, y, x0 + draw_w, y + draw_h)
                 page.show_pdf_page(dest_rect, src, 0)
                 y += draw_h
@@ -2596,7 +2874,7 @@ def _compose_flow_svg(
                 band_h = (chosen - src_y) * scale
                 if band_h > 1e-6:
                     clip = pymupdf.Rect(0, src_y, sw, chosen)
-                    x0 = _MARGIN + max(0.0, (content_w - draw_w) / 2)
+                    x0 = _MARGIN + x_off
                     dest_rect = pymupdf.Rect(
                         x0, y, x0 + draw_w, y + band_h
                     )
@@ -2642,7 +2920,7 @@ def _compose_flow_svg(
                 y += item.points
             elif isinstance(item, (MusicItem, InlineVsaItem)):
                 key = (
-                    item.uv_id
+                    item.key
                     if isinstance(item, MusicItem)
                     else item.key
                 )
@@ -2650,11 +2928,38 @@ def _compose_flow_svg(
                 dims = sizes[key]
                 cut_lists = cuts_map[key]
                 use_cuts = not item.compact
+                regel = inzetten.get(key)
+                if regel:
+                    # Samen met het eerste systeem op dezelfde bladzijde.
+                    sh0 = dims[0][1]
+                    eerste = cut_lists[0][0] if use_cuts and len(cut_lists[0]) > 1 else sh0
+                    nodig = _INZET_H + eerste * scale
+                    if y + nodig > _A4_H - _MARGIN and y > _MARGIN + 1:
+                        new_page()
+                    # DejaVu kent de mol en het kruis; Arial/Liberation niet.
+                    dejavu = _notation_font_file("DejaVu Sans")
+                    stuk_id = _inzet_id(item.bron())
+                    letter = dejavu or font_reg
+                    _draw_lines(
+                        regel,
+                        fontsize=_INZET_PT,
+                        fontfile=dejavu or font_reg,
+                        fontname="inzet-regel" if dejavu else "koormap-prose",
+                        align="links",
+                        pad=2.0,
+                    )
+                    if stuk_id:
+                        _merk_inzetregel(page, stuk_id, regel, letter, y - 2.0)
                 for page_i, (src, (sw, sh), cuts) in enumerate(
                     zip(docs, dims, cut_lists)
                 ):
                     _place_music_strip(
-                        src, sw, sh, cuts, use_cuts=use_cuts
+                        src,
+                        sw,
+                        sh,
+                        cuts,
+                        use_cuts=use_cuts,
+                        align=getattr(item, "align", "links"),
                     )
                     if page_i < len(docs) - 1:
                         y += gap
@@ -2663,7 +2968,7 @@ def _compose_flow_svg(
 
         dest.parent.mkdir(parents=True, exist_ok=True)
         tmp = dest.with_suffix(dest.suffix + ".tmp")
-        doc.save(tmp)
+        doc.save(tmp, no_new_id=True)
         doc.close()
         atomic_replace(tmp, dest)
     finally:
@@ -2681,10 +2986,12 @@ def build_one(md_path: Path, *, force: bool = False) -> Path | None:
     if voorzien_id is not None:
         if out.is_file() and not force:
             if out.stat().st_mtime >= md_path.stat().st_mtime:
+                _apply_gebreken_watermark_if_needed(md_path, out)
                 return out
         title = _catalogus_voorzien_title(md_path, voorzien_id)
         detail(f"  voorzien-placeholder {voorzien_id}")
         compose_voorzien_pdf(out, title=title)
+        _apply_gebreken_watermark_if_needed(md_path, out)
         return out
 
     tekstblad_job = resolve_tekstblad_pagina_job(md_path)
@@ -2694,6 +3001,7 @@ def build_one(md_path: Path, *, force: bool = False) -> Path | None:
         if out.is_file() and not force:
             newest = max(p.stat().st_mtime for p in deps if p.is_file())
             if out.stat().st_mtime >= newest:
+                _apply_gebreken_watermark_if_needed(md_path, out)
                 return out
         title = _tekstblad_pagina_title(md_path, text, leaf_id)
         notes = prose_notes_from_catalogus_md(text)
@@ -2701,6 +3009,7 @@ def build_one(md_path: Path, *, force: bool = False) -> Path | None:
         compose_tekstblad_pagina_pdf(
             out, title=title, notes=notes, tekstblad_md=tb_md
         )
+        _apply_gebreken_watermark_if_needed(md_path, out)
         return out
 
     if not _markdown_has_pagina_music(text):
@@ -2715,44 +3024,117 @@ def build_one(md_path: Path, *, force: bool = False) -> Path | None:
 
     # Bronnen + product-SVG’s voor versheid (geen catalogus-PDF).
     # Inline ::: vsa zit in de Markdown: mtime van index.md dekt die al.
-    deps = [md_path]
-    sources: list[Path] = []
-    for flow in flows:
-        for mid in flow.music_ids:
-            src = find_notation_source(mid)
-            deps.append(src)
-            sources.append(src)
-            deps.append(product_svg_path(src))
+    stukken = wisselbare_stukken(flows)
+    standaard = [s.standaard for s in stukken]
+    eerste = flows_met_keuzes(flows, standaard)
+    combinaties = weergave.andere_combinaties(stukken)
+    if len(stukken) > weergave.MAX_WISSELBAAR:
+        info(
+            f"  GRENS: {len(stukken)} wisselbare stukken op {md_path.parent.name} "
+            f"(grens {weergave.MAX_WISSELBAAR}); alleen de standaard-PDF. "
+            "Eerst opnieuw overleggen (schermpartituur.md §2.1)."
+        )
 
-    skip_base = False
+    # Translit-standen: over alle weergaven samen, zodat elke combinatie
+    # dezelfde set bestanden heeft.
+    alle_bronnen = _flow_sources(eerste)
+    for stuk in stukken:
+        alle_bronnen += [p for p in stuk.bronnen.values() if p not in alle_bronnen]
+
+    deps = [md_path, *_wissel_deps(stukken)]
+    for src in _flow_sources(eerste):
+        deps += [src, product_svg_path(src)]
+        noten = inzet_bron(src)
+        if noten and noten != src:
+            deps.append(noten)
+    deps += [svg for _src, _modus, svg in _sectie_translit_svgs(eerste)]
+
+    # Verouderde combinaties (andere standaard of andere stukken) opruimen.
+    stems = {weergave.variant_pad(md_path, c).name[: -len(".pdf")] for c in combinaties}
+    for oud in md_path.parent.glob(weergave.VARIANT_GLOB):
+        if oud.name[: -len(".pdf")].split(".translit-")[0] not in stems:
+            oud.unlink()
+
+    if stukken:
+        # Eerst alle product-SVG's op orde, dan pas PDF's schrijven: anders
+        # maakt een latere variant een eerdere PDF meteen weer verouderd.
+        _ververs_svgs(alle_bronnen)
+    # Zelfde reden voor de translit-SVG's per @sectie: eerst SVG, dan PDF.
+    _ververs_sectie_translit_svgs(eerste)
+
+    bladen = [(out, eerste)] + [
+        (weergave.variant_pad(md_path, c), flows_met_keuzes(flows, c))
+        for c in combinaties
+    ]
+    for dest, blad in bladen:
+        if not _build_pagina_pdf(dest, blad, deps=deps, force=force):
+            return None
+        _apply_gebreken_watermark_if_needed(md_path, dest)
+        _build_translit_pagina_pdfs(
+            md_path,
+            blad,
+            _flow_sources(blad),
+            force=force,
+            base=dest,
+            modus_sources=alle_bronnen,
+            deps=deps,
+        )
+    return out if out.is_file() else None
+
+
+def _ververs_svgs(sources: list[Path]) -> None:
+    """Exporteer ontbrekende of verouderde (translit-)SVG's van *sources*."""
+    from translit_svg_products import translit_modi_for_source
+
+    with tempfile.TemporaryDirectory(prefix="pagina-svg-") as tmp:
+        for src in sources:
+            resolve_svgs_for_pdf(src, Path(tmp))
+            for modus in translit_modi_for_source(src):
+                resolve_svgs_for_pdf(src, Path(tmp), translit_modus=modus)
+
+
+def _ververs_sectie_translit_svgs(flows: list[PageFlow]) -> None:
+    """Exporteer ontbrekende of verouderde translit-SVG's per ``@sectie``."""
+    from translit_svg_products import translit_modi_for_source
+
+    for flow in flows:
+        for item in flow.items:
+            if isinstance(item, MusicItem) and _ref_sectie(item.uv_id):
+                src = item.bron()
+                for modus in translit_modi_for_source(src):
+                    resolve_svgs_for_pdf(src, uv_id=item.uv_id, translit_modus=modus)
+
+
+def _build_pagina_pdf(
+    out: Path, flows: list[PageFlow], *, deps: list[Path], force: bool
+) -> bool:
+    """Eén blad-PDF (zonder translit); sla over als nieuwer dan alle *deps*."""
     if out.is_file() and not force:
         svgs_fresh = all(
-            product_svg_stamp_ok(src, product_svg_path(src)) for src in sources
+            product_svg_stamp_ok(src, product_svg_path(src))
+            for src in _flow_sources(flows)
         )
         if svgs_fresh:
             newest = max(p.stat().st_mtime for p in deps if p.is_file())
             if out.stat().st_mtime >= newest:
-                skip_base = True
+                return True
 
-    if not skip_base:
-        with tempfile.TemporaryDirectory(prefix="pagina-pdf-") as tmp:
-            work = Path(tmp)
-            parts: list[Path] = []
-            for i, flow in enumerate(flows):
-                if not flow.items:
-                    continue
-                part = work / f"flow-{i}.pdf"
-                _compose_flow_svg(flow, part, work=work / f"svg-{i}")
-                parts.append(part)
-            if not parts:
-                return None
-            if len(parts) == 1:
-                _install_pdf(parts[0], out)
-            else:
-                stitch_pdfs(parts, out)
-
-    _build_translit_pagina_pdfs(md_path, flows, sources, force=force)
-    return out if out.is_file() else None
+    with tempfile.TemporaryDirectory(prefix="pagina-pdf-") as tmp:
+        work = Path(tmp)
+        parts: list[Path] = []
+        for i, flow in enumerate(flows):
+            if not flow.items:
+                continue
+            part = work / f"flow-{i}.pdf"
+            _compose_flow_svg(flow, part, work=work / f"svg-{i}")
+            parts.append(part)
+        if not parts:
+            return False
+        if len(parts) == 1:
+            _install_pdf(parts[0], out)
+        else:
+            stitch_pdfs(parts, out)
+    return True
 
 
 def _build_translit_pagina_pdfs(
@@ -2761,12 +3143,15 @@ def _build_translit_pagina_pdfs(
     sources: list[Path],
     *,
     force: bool,
+    base: Path | None = None,
+    modus_sources: list[Path] | None = None,
+    deps: list[Path] | None = None,
 ) -> list[Path]:
     """Schrijf ``index.md.translit-*.pdf`` waar §5a dat vraagt.
 
-    Bij gemengd/hybride blad (Nls én Ksl nodig): ook
+    Bij gemengd/hybride blad (latn én cyrl nodig): ook
     ``index.md.translit-beide.pdf``, per bron de passende SVG (hybride:
-    ``.translit.svg``; puur: enkelvoudige nls- of ksl-sibling) — zoals
+    ``.translit.svg``; puur: enkelvoudige latn- of cyrl-sibling) — zoals
     beide knoppen op het scherm.
     """
     from translit_svg_products import (
@@ -2778,22 +3163,25 @@ def _build_translit_pagina_pdfs(
         translit_modi_for_source,
     )
 
-    modi = list(page_translit_modi(sources))
-    if page_needs_beide_pdf(sources):
+    modus_sources = modus_sources or sources
+    modi = list(page_translit_modi(modus_sources))
+    if page_needs_beide_pdf(modus_sources):
         modi.append(MODUS_BEIDE)
     written: list[Path] = []
     for modus in modi:
         dest = _pagina_translit_pdf_out_path(md_path, modus)
-        tdeps: list[Path] = [md_path, *sources]
+        if base is not None and base != _pagina_pdf_out_path(md_path):
+            dest = base.with_name(f"{base.name[: -len('.pdf')]}.translit-{modus}.pdf")
+        tdeps: list[Path] = [md_path, *sources, *(deps or [])]
         tsvgs: list[tuple[Path, Path]] = []
-        for src in sources:
+        for src, sectie in _flow_muziek(flows):
             if modus == MODUS_BEIDE:
                 pick = beide_modus_for_source(src)
                 if not pick:
                     continue
-                tsvg = product_translit_svg(src, pick)
+                tsvg = product_translit_svg(src, pick, sectie)
             elif modus in translit_modi_for_source(src):
-                tsvg = product_translit_svg(src, modus)
+                tsvg = product_translit_svg(src, modus, sectie)
             else:
                 continue
             tdeps.append(tsvg)
@@ -2808,6 +3196,7 @@ def _build_translit_pagina_pdfs(
                     default=0.0,
                 )
                 if newest and dest.stat().st_mtime >= newest:
+                    _apply_gebreken_watermark_if_needed(md_path, dest)
                     written.append(dest)
                     continue
         detail(f"  pagina translit-{modus} → {dest.name}")
@@ -2831,6 +3220,7 @@ def _build_translit_pagina_pdfs(
                 _install_pdf(parts[0], dest)
             else:
                 stitch_pdfs(parts, dest)
+        _apply_gebreken_watermark_if_needed(md_path, dest)
         written.append(dest)
         from input_paths import rel_for_log
 
@@ -2881,13 +3271,16 @@ def iter_targets(explicit: list[Path], all_koormappen: bool) -> list[Path]:
 
 
 def main(argv: list[str] | None = None) -> int:
+    from cli_help import CliHelpFormatter
+
     ap = argparse.ArgumentParser(
         description=(
-            "Bouw index.md.pdf (+ optioneel index.md.translit-nls.pdf / "
-            "index.md.translit-ksl.pdf) uit kale blad-SVG's + Markdown-koppen "
+            "Bouw index.md.pdf (+ optioneel index.md.translit-latn.pdf / "
+            "index.md.translit-cyrl.pdf) uit kale blad-SVG's + Markdown-koppen "
             "(pdf-bijelkaar → --compact). Pad = één .md of een map "
             "(recursief index.md)."
-        )
+        ),
+        formatter_class=CliHelpFormatter,
     )
     ap.add_argument(
         "paths",
@@ -2908,6 +3301,11 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Overschrijf ook als de PDF nieuwer lijkt dan de bronnen",
     )
+    ap.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Toon welke index.md-PDF’s gebouwd zouden worden; schrijf niets",
+    )
     from batch_guard import SKIP, add_yes_argument, run_timed_batch
 
     add_verbose_argument(ap)
@@ -2923,6 +3321,13 @@ def main(argv: list[str] | None = None) -> int:
     note(
         f"--force={'ja' if args.force else 'nee (sla over als PDF nieuwer lijkt)'}"
     )
+    if args.dry_run:
+        note("(dry-run — geen PDF schrijven)")
+        for md in targets:
+            from input_paths import rel_for_log
+
+            print(f"  zou bouwen: {rel_for_log(md, repo_root=ROOT)}", flush=True)
+        return 0
 
     failed_paths: list[str] = []
 

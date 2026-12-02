@@ -1,33 +1,35 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "derde-antifoon-transfiguratie-liturgikon.vsa",
-  "bron_sha256": "e91cd8c9278dfd8d7a6849aff655dbecde95ff9f12d964d33361c96fe10d40dc",
-  "generated_at": "2026-11-02T15:05:02+00:00",
+  "bron_sha256": "87d52ab6a41b597b8b04d729ca218bb70e9758a9f6e8d9436868403f33404040",
+  "invoer": {
+    "bron": "87d52ab6a41b597b8b04d729ca218bb70e9758a9f6e8d9436868403f33404040",
+    "woorden": "b853d8a54e442f065c5b7ff4ffa7a5eef27b07a36a0ffb00f01af04cc19dab8f",
+    "template": "onbekend",
+    "recept": 1,
+    "sha256": "b30528ee685669017c4888f28cd57fa2df42994636ab5681ff17f96e9bd306ed"
+  },
+  "generated_at": "2026-12-01T10:11:14+00:00",
   "products": {
     "lyrics": {
       "file": "derde-antifoon-transfiguratie-liturgikon.vsa.lyrics.txt",
-      "sha256": "6b594bf87fef46cbc4b8a89452653c080808c51f7e984b949b320552bcebfb01",
-      "generated_at": "2026-11-02T11:39:47+00:00"
+      "sha256": "c63caae526d140ae53b18ed3444201b9f0330c7e86b0338a2b79d7fa6d3c7393",
+      "generated_at": "2026-12-01T10:11:14+00:00"
     },
     "mp3": {
       "file": "derde-antifoon-transfiguratie-liturgikon.vsa.mp3",
-      "sha256": "85d847354b647ab0ad97d8ee1ef7727ee8b7615bb9235495ddd19782249520b2",
-      "generated_at": "2026-11-02T11:39:47+00:00"
-    },
-    "mxl": {
-      "file": "derde-antifoon-transfiguratie-liturgikon.vsa.mxl",
-      "sha256": "c7e0c752048874a62cdf18d024c3d4196b5b99b8eb1658faa2381b75cb25c8b8",
-      "generated_at": "2026-11-02T11:39:47+00:00"
+      "sha256": "9dea814a609bbbd266e3d2a1df416e3f57f6bdd5abeddf2fef9b1984355077a4",
+      "generated_at": "2026-12-01T10:11:14+00:00"
     },
     "svg": {
       "file": "derde-antifoon-transfiguratie-liturgikon.vsa.svg",
-      "sha256": "a7ea7282144c804d3c26573d6fd2bdd9121330f0769ed07075127fcdfb34cf09",
-      "generated_at": "2026-11-02T15:05:02+00:00"
+      "sha256": "41d84d76ff7e1e0b10261569def3d071dd93f2ca7d3e01d803c3a5dad136f1f8",
+      "generated_at": "2026-12-01T10:11:14+00:00"
     },
-    "svg-translit-ksl": {
-      "file": "derde-antifoon-transfiguratie-liturgikon.vsa.translit-ksl.svg",
-      "sha256": "87482e24991d984dc08cce3177264401913a90a627b7978981587f1013fd33c4",
-      "generated_at": "2026-11-02T11:39:47+00:00"
+    "svg-translit-cyrl": {
+      "file": "derde-antifoon-transfiguratie-liturgikon.vsa.translit-cyrl.svg",
+      "sha256": "c85cd8f65d6f66ccc925bbdcddd6ca772355c43fc12694bd52f6c44533e2c120",
+      "generated_at": "2026-12-01T10:11:14+00:00"
     }
   }
 }

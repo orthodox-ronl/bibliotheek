@@ -9,10 +9,12 @@ import argparse
 import sys
 from pathlib import Path
 
+from cli_help import CliHelpFormatter
 from cli_style import (
     add_verbose_argument,
     count,
     detail,
+    error,
     error_block,
     hard,
     info,
@@ -89,7 +91,7 @@ def main(argv: list[str] | None = None) -> int:
             "(bijv. geen .mscz bij een .mvsa-pad), dan wordt dat kind "
             "overgeslagen — dat is geen fout."
         ),
-        formatter_class=argparse.RawDescriptionHelpFormatter,
+        formatter_class=CliHelpFormatter,
         epilog=(
             "kinds (default: all — inclusief audio en lyrics):\n"
             + "\n".join(f"  {k:10} {KIND_HELP[k]}" for k in KIND_ORDER)
@@ -173,6 +175,8 @@ def main(argv: list[str] | None = None) -> int:
         forward.append("--dry-run")
     if args.force:
         forward.append("--force")
+    if args.force_musescore:
+        forward.append("--force-musescore")
     if args.only_missing:
         forward.append("--only-missing")
     if args.only_stale:
@@ -275,6 +279,16 @@ def main(argv: list[str] | None = None) -> int:
                 ]
             )
             return 1
+
+        # Gebreken-stempel op sibling-SVG’s (bibliotheek-laag ná kale export).
+        info(">>> nabewerking (gebreken-stempels)")
+        from gebreken import sync_gebreken_stempels_under
+
+        _touched, changed, seen = sync_gebreken_stempels_under(root)
+        detail(
+            f"gebreken-stempels: {changed} SVG gewijzigd "
+            f"({seen} bekeken onder root)"
+        )
 
     ok(f"OK  products klaar ({len(kinds)} kinds)")
     return 0

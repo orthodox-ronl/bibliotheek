@@ -30,6 +30,7 @@ from catalogus import (  # noqa: E402
     derived_leaf_title,
     interactive_disambiguate,
     parse_id,
+    leaf_url_regel,
     publication_stem_dest_name,
     ref_folder,
     resolve_existing_ref,
@@ -186,7 +187,8 @@ def _leaf_index_text(
     link = derived_leaf_link_title(ident)
     handmatig = "manueel: true\n" if manueel else ""
     return (
-        f"---\ntitle: \"{title}\"\nlinkTitle: \"{link}\"\n"
+        f"---\n{leaf_url_regel(ident)}"
+        f"title: \"{title}\"\nlinkTitle: \"{link}\"\n"
         f"publicatiestatus: {status}\n"
         f"{handmatig}"
         "automatische_inhoud: false\n---\n\n"
@@ -362,7 +364,9 @@ def kopieer(bron_raw: str, nieuw_raw: str, *, dry_run: bool) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(
+    from cli_help import make_parser
+
+    parser = make_parser(
         prog="bieb kopieer",
         description="Kopieer een uitvoeringsvorm naar een nieuw catalogus-id.",
     )

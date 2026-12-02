@@ -18,6 +18,7 @@ if str(SCRIPT_DIR) not in sys.path:
 from apply_mscz_layout import main as layout_main  # noqa: E402
 from cleanup_capella_mxl import cleanup, cleanup_generic  # noqa: E402
 from mscz_content_cleanup import content_cleanup_mscx  # noqa: E402
+import lyric_word_check  # noqa: E402
 from opkuis_detect import (  # noqa: E402
     HOEK_CAPELLA,
     HOEK_MUSICXML_GENERIC,
@@ -49,6 +50,7 @@ from score_filenames import (  # noqa: E402
 EXIT_OK = 0
 EXIT_ERROR = 1
 EXIT_REFUSED = 2
+REPO_ROOT = SCRIPT_DIR.parent
 
 
 def expand_opkuis_paths(paths: list[Path]) -> list[Path]:
@@ -207,6 +209,9 @@ def apply_content(path: Path, det: DetectResult, dest: Path) -> list[str]:
             )
         root, xml_name, extras = load_musicxml(path)
         if hoek == HOEK_CAPELLA:
+            lyric_word_check.require_known_words(
+                lyric_word_check.musicxml_items(root), source=path.name
+            )
             cleanup(root)
             notes.append("capella-musicxml (lagen 1-3)")
         else:
@@ -226,6 +231,9 @@ def apply_content(path: Path, det: DetectResult, dest: Path) -> list[str]:
                     f"print-.mscz hoort niet in content-opkuis: {path.name}\n"
                     r"Zie handleiding partituur/7-print-mscz."
                 )
+            lyric_word_check.require_known_words(
+                lyric_word_check.mscx_items(read_mscz(path)[0]), source=path.name
+            )
             if dest != path:
                 from cli_style import atomic_write_bytes
 
@@ -241,6 +249,9 @@ def apply_content(path: Path, det: DetectResult, dest: Path) -> list[str]:
             return notes
         if suf == ".mscx":
             text = read_mscx_file(path)
+            lyric_word_check.require_known_words(
+                lyric_word_check.mscx_items(text), source=path.name
+            )
             new_text, cnotes = content_cleanup_mscx(text)
             notes.extend(cnotes)
             write_mscx_file(dest if dest != path else path, new_text)
@@ -382,24 +393,44 @@ def process_one(
     return EXIT_OK
 
 
+_OPKUISEN_EPILOG = """\
+Invoer: .mxl / .musicxml / .xml / .mscz / .mscx (map = recursief).
+Optioneel .vsa/.mvsa alleen met --analyze/--dry-run.
+
+Default-diepte: content (inhoudsfixes). Geen A4/PDF/Coria zonder --layout;
+PDF/Coria hoort bij mscz-products. Ruwe input\\capella\\ nooit stil
+overschrijven: gebruik -o of --in-place.
+
+Handleiding: content-source\\handleiding\\scripts\\opkuisen.md
+"""
+
+
 def build_parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(
+    from cli_help import make_parser
+
+    p = make_parser(
+        prog="opkuisen",
         description=(
-            "Opkuisen: herkomstanalyse en inhoudelijke opschoning van "
-            "MusicXML/MuseScore (optioneel layout). Zie h.cmd opkuisen."
-        )
+            "Herkomstanalyse en inhoudelijke opschoning van MusicXML/MuseScore "
+            "(optioneel daarna layout)."
+        ),
+        epilog=_OPKUISEN_EPILOG,
     )
     p.add_argument(
         "paths",
         nargs="+",
         type=Path,
-        help="Bestand of map (recursief; ondersteunde score-extensies)",
+        help=(
+            "Bestand of map (recursief; ondersteunde score-extensies). "
+            "Korte paden: t.o.v. content-source, catalogus of koormappen."
+        ),
     )
     p.add_argument(
         "-o",
         "--output",
         type=Path,
-        help="Doelbestand of doelmap",
+        default=None,
+        help="Doelbestand of doelmap (standaard: naast bron / gepubliceerde stam)",
     )
     p.add_argument(
         "--in-place",
@@ -408,7 +439,8 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p.add_argument(
         "--ext",
-        help="Doel-extensie (bijv. .mxl of .mscz)",
+        default=None,
+        help="Doel-extensie (bijv. .mxl of .mscz; standaard: afgeleid van bron)",
     )
     p.add_argument(
         "--analyze",
@@ -430,7 +462,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument(
         "--assume",
         choices=sorted(KNOWN_HOEKEN),
-        help="Overschrijf herkomstdetectie",
+        default=None,
+        help="Overschrijf herkomstdetectie (standaard: automatisch)",
     )
     p.add_argument(
         "--force",
@@ -438,10 +471,19 @@ def build_parser() -> argparse.ArgumentParser:
         help="Ga door bij lage confidence (zonder --assume)",
     )
     p.add_argument(
+        "--allow-unknown-words",
+        action="store_true",
+        dest="allow_unknown_words",
+        help=(
+            "Kuis ook als woorden niet in de lettergreeplijst staan "
+            "(die woorden blijven ongewijzigd; standaard stopt het opkuisen)"
+        ),
+    )
+    p.add_argument(
         "--id",
         dest="bibliotheek_id",
-        default="",
-        help="Bibliotheek-id voor layout-diepte (optioneel)",
+        default=None,
+        help="Bibliotheek-id voor layout-diepte (standaard: geen)",
     )
     from batch_guard import add_yes_argument
 
@@ -452,8 +494,28 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     from batch_guard import SKIP, confirm_batch, run_timed_batch
 
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if not argv or argv[0] in {"-h", "--help"}:
+        build_parser().print_help()
+        return 0 if argv else 2
+
     args = build_parser().parse_args(argv)
-    files = expand_opkuis_paths(args.paths)
+    lyric_word_check.ALLOW_UNKNOWN = bool(args.allow_unknown_words)
+    from input_paths import InputPathError, resolve_user_path
+
+    resolved: list[Path] = []
+    for raw in args.paths:
+        try:
+            resolved.append(resolve_user_path(raw, repo_root=REPO_ROOT))
+        except InputPathError as exc:
+            print(f"FAIL: {exc}", flush=True)
+            print(
+                "Oplossing: geef een bestaande map of scorebestand "
+                "(kort: t.o.v. content-source, catalogus of koormappen).",
+                flush=True,
+            )
+            return EXIT_ERROR
+    files = expand_opkuis_paths(resolved)
     if not files:
         print("Geen ondersteunde score-bestanden gevonden.", flush=True)
         return EXIT_ERROR

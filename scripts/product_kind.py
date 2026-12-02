@@ -33,6 +33,7 @@ from cli_style import (
 # Na de eerste ronde: vergrendelde items nog zo vaak proberen.
 LOCK_RETRY_PASSES = 2
 LOCK_RETRY_PAUSE_S = 1.5
+from ci_producten import ci_maakt
 from product_regen import (
     RegenPolicy,
     add_regen_arguments,
@@ -198,6 +199,7 @@ def run_kind(
             )
         return 0
 
+    wacht_op_ci = 0
     todo: list[tuple[Path, list[bool], list[ProductSlot]]] = []
     for source in sources:
         slots = kind.slots_for(source, policy)
@@ -207,12 +209,23 @@ def run_kind(
                 exists=slot.exists,
                 stamp_ok=slot.stamp_ok,
                 contract_ok=slot.contract_ok,
+                needs_musescore=slot.needs_musescore,
             )
             for slot in slots
         ]
+        if ci_maakt(kind.id, force=policy.force or policy.force_musescore):
+            for i, slot in enumerate(slots):
+                if need[i] and slot.needs_musescore:
+                    need[i] = False
+                    wacht_op_ci += 1
         if any(need):
             todo.append((source, need, slots))
 
+    if wacht_op_ci:
+        detail(
+            f"{kind.label}: {wacht_op_ci} MuseScore-product(en) maakt de CI "
+            "(lokaal overgeslagen; --force-musescore om toch lokaal te maken)"
+        )
     if not todo:
         detail(
             f"{kind.label} up-to-date ({len(sources)}{kind.source_noun})",

@@ -1,7 +1,7 @@
 """Maak sibling preview-``.mp3`` bij bibliotheek-``.mvsa`` / ``.mscz`` / ``.vsa``.
 
 Per brontype een eigen product: ``{stam}.mvsa.mp3``, ``{stam}.mscz.mp3``,
-``{stam}.vsa.mp3``. Straat-puur: ``mvsa mp3`` / ``mscz mp3`` / ``vsa audio``
+``{stam}.vsa.mp3``. Straat-puur: ``mvsa mp3`` / ``mscz mp3`` / ``vsa mp3``
 (MuseScore). Bij ``.vsa`` eerst tijdelijk syllabifyen (zelfde als
 ``products --kinds vsa`` / Coria-``.vsa.mxl``), zodat preview-audio dezelfde
 lettergreep-notatie krijgt. Zet herkomststempel in ID3
@@ -45,6 +45,7 @@ from product_meta import (
 )
 from product_regen import RegenPolicy, list_source_paths
 from score_filenames import is_derived_mscz
+from street_meta import stamp_ok_or_meta, write_products_meta
 from sync_import_mvsa import is_import_mvsa
 from sync_mscz_products import is_print_mscz
 from sync_vsa_products import folder_is_handmatig, playback_vsa_for_export
@@ -133,12 +134,12 @@ def is_stale(job: AudioJob) -> bool:
 
 
 def _audio_cli_cmd(job: AudioJob, mp3: Path) -> list[str]:
-    """Canonieke street-CLI per brontype (``vsa audio`` weigert .mscz/.mvsa)."""
+    """Canonieke street-CLI per brontype (``vsa mp3`` weigert .mscz/.mvsa)."""
     if job.kind == SOURCE_KIND_PARTITUUR:
         return ["mscz", "mp3", str(job.source), "-o", str(mp3)]
     if job.kind == SOURCE_KIND_MVSA:
         return ["mvsa", "mp3", str(job.source), "-o", str(mp3)]
-    return ["vsa", "audio", str(job.source), str(mp3), "--format", "mp3"]
+    return ["vsa", "mp3", str(job.source), "-o", str(mp3)]
 
 
 def _run_audio(job: AudioJob, mp3: Path) -> None:
@@ -182,6 +183,7 @@ def sync_one(job: AudioJob, *, dry_run: bool) -> None:
             generated_at=generated_at,
             generator=GENERATOR_AUDIO,
         )
+        write_products_meta(job.source, {"mp3": mp3}, merge=True)
 
 
 class AudioKind:
@@ -198,6 +200,12 @@ class AudioKind:
         job = _job_for(source)
         exists = job.product.is_file()
         stamp_ok = _stamp_ok(job) if exists else False
+        if exists and job.kind != SOURCE_KIND_PARTITUUR:
+            # vsa/mvsa: versheid uit products-meta (zoals de andere sporen).
+            # Een .mscz houdt de partituur-hash-stempel (inhoud, niet bestandsbytes).
+            stamp_ok = stamp_ok_or_meta(
+                source, required_keys={"mp3"}, stamp_ok=stamp_ok
+            )
         return [
             ProductSlot(
                 path=job.product,

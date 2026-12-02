@@ -23,7 +23,7 @@ Koorleden en jij zien markdown, SVG’s, PDF’s en knoppen pas nadat de
 site is gebouwd. Productpipelines (`products --kinds vsa`, `products --kinds mscz`, …)
 draai je lokaal vóór `check`; CI controleert versheid maar schrijft die
 producten niet. Lifecycle van een uitvoeringsvorm:
-[Levenscyclus](../start/levenscyclus/).
+[Levenscyclus](../../start/levenscyclus/).
 
 ## Eindresultaat
 
@@ -40,7 +40,23 @@ juiste Pages-URL bijgewerkt.
 | --- | --- |
 | `main` | https://orthodox-ronl.github.io/bibliotheek/ |
 | `development` | https://orthodox-ronl.github.io/bibliotheek/preview/ |
-| andere | https://orthodox-ronl.github.io/bibliotheek/{slug}/ |
+| andere | https://orthodox-ronl.github.io/bibliotheek/{slug}/ (alleen op verzoek) |
+
+Een push op `development` of `main` zet de site vanzelf online. Voor een
+andere branch controleert GitHub alleen. Wil je die branch toch online
+bekijken (een proefsite), doe dan dit op GitHub, in de repository
+**bibliotheek**:
+
+1. Klik bovenaan op **Actions**.
+2. Klik links op **Deploy site to GitHub Pages**.
+3. Klik rechts op **Run workflow**.
+4. Kies bij **Use workflow from** jouw branch.
+5. Vink het vakje voor de proefsite aan.
+6. Klik op de groene knop **Run workflow**.
+
+Na een nieuwe push op die branch verandert de proefsite pas als je deze
+stappen opnieuw doet. Is de branch opgenomen in `development`, dan ruimt
+GitHub de proefsite op.
 
 ## Volgorde
 

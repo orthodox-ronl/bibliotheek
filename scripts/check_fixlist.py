@@ -23,6 +23,7 @@ FIXLIST_PATH = DATA / "check-fixlist.json"
 
 # (checker-id, relatief pad onder data/, container-key of None voor list-root)
 STATUS_SOURCES: tuple[tuple[str, str, str | None], ...] = (
+    ("taal", "taal-status.json", "files"),
     ("vsa", "vsa-product-status.json", "folders"),
     ("mscz", "mscz-product-status.json", "folders"),
     ("tekstblad", "tekstblad-product-status.json", "folders"),
@@ -32,7 +33,34 @@ STATUS_SOURCES: tuple[tuple[str, str, str | None], ...] = (
     ("lyrics", "lyrics-product-status.json", None),
     ("pdf", "pdf-status.json", "folders"),
     ("mxl-contract", "mxl-playback-contract-status.json", "files"),
+    ("gebreken", "gebreken-status.json", "folders"),
 )
+
+
+# Afwerkvolgorde = afhankelijkheid: bronproducten eerst, afgeleide laatste.
+# De pdf leunt op product-SVG's/notatie; draait hij vóór de producten, dan
+# maakt een latere product-fix de pdf direct weer "stale" (nieuwere SVG).
+FIX_ORDER: tuple[str, ...] = (
+    "taal",  # wijzigt de bron zelf: vóór alles wat eruit voortkomt
+    "vsa",
+    "mscz",
+    "tekstblad",
+    "import",
+    "mvsa",
+    "audio",
+    "lyrics",
+    "mxl-contract",
+    "gebreken",  # SVG-stempels vóór de pdf (pdf leunt op de SVG)
+    "pdf",
+)
+
+
+def fix_sort_key(item: "FixItem") -> tuple[int, str, str]:
+    try:
+        rank = FIX_ORDER.index(item.checker)
+    except ValueError:
+        rank = len(FIX_ORDER)
+    return (rank, item.checker, item.id)
 
 
 @dataclass(frozen=True)
@@ -135,7 +163,7 @@ def collect_items(data_dir: Path = DATA) -> list[FixItem]:
             seen.add(item.id)
             items.append(item)
 
-    items.sort(key=lambda x: (x.checker, x.id))
+    items.sort(key=fix_sort_key)
     return items
 
 

@@ -9,7 +9,7 @@ weight: 30
 {{< cue >}}
 Spaties in de publicatiestam? Hernoemen. Layout kwijt? Niet via MusicXML;
 wel `scripts\layout.cmd` op de basispartituur-`.mscz`. Coria rood bij `check`? Gebruik
-de `.mxl` in het **bibliotheek** (partituur-product of `{stam}.vsa.mxl`), niet een
+de `.mxl` in het **bibliotheek** (`.mscz.mxl` of `.mvsa.mxl`), niet een
 `.mxl` onder `input\`. MuseScore niet gevonden? Versie **4**, pad
 `C:\Program Files\MuseScore 4\bin\MuseScore4.exe`.
 {{< /cue >}}
@@ -142,8 +142,8 @@ Of producten opnieuw: `scripts\products.cmd --kinds mscz,mvsa,vsa`
 
 | Banner | Oorzaak | Actie |
 | --- | --- | --- |
-| Basispartituur-afgeleiden | PDF/MXL passen niet bij de basispartituur-`.mscz` | [Afgeleiden](../../partituur/6-afgeleiden/) — layout + `products --kinds mscz` |
-| VSA-afgeleiden | `{stam}.vsa.mxl`, `.vsa.pdf` of `.vsa.svg` ontbreekt of past niet bij de `.vsa` | `scripts\products.cmd --kinds vsa`, commit bron en siblings |
+| Basispartituur-afgeleiden | MXL/SVG passen niet bij de basispartituur-`.mscz` | [Afgeleiden](../../partituur/6-afgeleiden/) — layout + `products --kinds mscz` |
+| VSA-afgeleiden | `{stam}.vsa.svg` of `.vsa.mvsa` ontbreekt of past niet bij de `.vsa` | `scripts\products.cmd --kinds vsa`, commit bron en siblings |
 
 Op `main` faalt de build bij dezelfde situaties.
 
@@ -190,6 +190,22 @@ regel `publicatiestatus` in de `---` hebben. Handleiding-pagina’s niet.
 `check` faalt hier (nog) niet op. Op **leaves** (concrete stukken /
 koormap-slots) verschijnt een `?` naast de titel met uitleg en
 feedbacklinks; op map-overzichten en hulppagina’s (zoals zoeken) niet.
+
+## `check` klaagt over gebreken + productie
+
+Op de leaf staat `publicatiestatus: productie`, terwijl `gebreken: true`
+op die leaf, de variant-`_index` of het zangstuk-`_index` effectief aan
+staat. Kies één: haal `gebreken` weg (of zet `gebreken: false` op de
+leaf), of zet de status op `reviewable` / `concept`. Uitleg:
+[Status en check](../2-status-en-check/) (sectie *Gebreken*).
+
+## Banner of stempel ontbreekt na `gebreken: true`
+
+De frontmatter staat goed, maar scherm/SVG/PDF tonen geen waarschuwing.
+Draai eerst `scripts\products.cmd` op de zangstuk- of variantmap (SVG),
+daarna `scripts\pdf.cmd` op dezelfde map (watermark op `index.md.pdf`).
+Op een koormap-slot komt de banner via het `bieb`-doel in de catalogus —
+controleer dat id.
 
 ## Preview op de verkeerde poort
 

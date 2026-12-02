@@ -1,33 +1,40 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "tropaar-maria-hulp-der-christenen-pokrof-toon-4-liturgikon.vsa",
-  "bron_sha256": "6a822644a35c52f0636365f3704b71b563d3d66ec37efbbb7a5d84c93092af14",
-  "generated_at": "2026-11-02T15:10:52+00:00",
+  "bron_sha256": "1be58928a303f337bc93a3b1841574a5deb8d528af29a13dc3f3cfb4de266770",
+  "invoer": {
+    "bron": "1be58928a303f337bc93a3b1841574a5deb8d528af29a13dc3f3cfb4de266770",
+    "woorden": "904033cc1073e2222144b0f9d83a4fa3401b52d9098e220bfd5254015e52d689",
+    "template": "c06117ddd5b1914d95f210d5fb6f272e544f6d3cb5bd548929d6fdf7305a2bd4",
+    "recept": 1,
+    "sha256": "4997ee0448858e2f97faae92cf6e2fe429e204dc06070033fcdde471ac73193b"
+  },
+  "generated_at": "2026-12-01T13:22:06+00:00",
   "products": {
     "lyrics": {
       "file": "tropaar-maria-hulp-der-christenen-pokrof-toon-4-liturgikon.vsa.lyrics.txt",
-      "sha256": "af3937b18628ca87fbca04ad11067f80090a78635c7e45ff7a72d3a5355cc869",
-      "generated_at": "2026-11-02T11:41:51+00:00"
+      "sha256": "0f26905186e56a067f1ab97f64dfa308931bae1ce5576132f550441c6999ff14",
+      "generated_at": "2026-12-01T13:22:05+00:00"
     },
     "mp3": {
       "file": "tropaar-maria-hulp-der-christenen-pokrof-toon-4-liturgikon.vsa.mp3",
-      "sha256": "c6d7155f7b0dd1da713c30ebb761b15235f31058edad51e41044b66d78674beb",
-      "generated_at": "2026-11-02T11:41:51+00:00"
+      "sha256": "6d267b954b9a2b4ea289fb395c417bd41829b14cf5f229b15b75c71b663b6709",
+      "generated_at": "2026-12-01T13:22:05+00:00"
     },
-    "mxl": {
-      "file": "tropaar-maria-hulp-der-christenen-pokrof-toon-4-liturgikon.vsa.mxl",
-      "sha256": "dca893954accb0946497812fe21167e314d794402fc2d9e4f8edeab33a2b1465",
-      "generated_at": "2026-11-02T11:41:51+00:00"
+    "mvsa": {
+      "file": "tropaar-maria-hulp-der-christenen-pokrof-toon-4-liturgikon.vsa.mvsa",
+      "sha256": "774c8b3cceee4bc3975a5b3d2d643dedc85b98335b6a4978383a52074ba88964",
+      "generated_at": "2026-12-01T13:22:05+00:00"
     },
     "svg": {
       "file": "tropaar-maria-hulp-der-christenen-pokrof-toon-4-liturgikon.vsa.svg",
-      "sha256": "25a62501d7c0c4f43b32403ad0ff8aceb72af21786081d6c9e270209301a92eb",
-      "generated_at": "2026-11-02T15:10:52+00:00"
+      "sha256": "b24433d4547714f0c3af970805c1d4e60fea8861e7b624f9709b29e1322296f9",
+      "generated_at": "2026-12-01T13:22:06+00:00"
     },
-    "svg-translit-ksl": {
-      "file": "tropaar-maria-hulp-der-christenen-pokrof-toon-4-liturgikon.vsa.translit-ksl.svg",
-      "sha256": "5d53b689ac50bdd3a2bbcd887a8c4aa33e482b77197bde8b886c0b200023e81e",
-      "generated_at": "2026-11-02T11:41:51+00:00"
+    "svg-translit-cyrl": {
+      "file": "tropaar-maria-hulp-der-christenen-pokrof-toon-4-liturgikon.vsa.translit-cyrl.svg",
+      "sha256": "d4f07e253ced3c6d251aeb17bdc0a26dc76c44626f6f580e24276410b499d732",
+      "generated_at": "2026-12-01T13:22:06+00:00"
     }
   }
 }

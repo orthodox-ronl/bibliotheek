@@ -12,6 +12,12 @@ import product_meta as pm
 import sync_mvsa_products as sync
 
 
+def _fake_translit_svg(source, modus, sectie=None):
+    dest = source.with_name(f"{source.name}@{sectie}.translit-{modus}.svg")
+    dest.write_text('<svg xmlns="http://www.w3.org/2000/svg"/>\n', encoding="utf-8")
+    return dest
+
+
 class CollectTests(unittest.TestCase):
     def test_skips_import_sibling(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -137,6 +143,8 @@ class SyncCallsToolingProductsTests(unittest.TestCase):
             write_meta.assert_called_once_with(mvsa, {"svg": svg}, merge=True)
             sync_translit_svg.assert_called_once_with(mvsa, dry_run=False, force=True)
             sync_translit_mxl.assert_not_called()
+            # hele-stuk-svg krijgt een herkomststempel (anders blijft dry-run hem melden)
+            self.assertTrue(sync._stamp_ok_svg(svg, sync.source_sha256(mvsa)))
 
 
 class StampOkTests(unittest.TestCase):
@@ -282,6 +290,9 @@ class StampOkTests(unittest.TestCase):
                     sync, "_run_mvsa_score_ir_section", side_effect=fake_ir
                 ),
                 mock.patch.object(sync, "_run_mvsa_svg", side_effect=fake_svg),
+                mock.patch.object(
+                    sync, "export_one_translit_svg", side_effect=_fake_translit_svg
+                ),
             ):
                 n = sync.sync_referenced_sectie_products(
                     content / "catalogus", dry_run=False
@@ -351,6 +362,9 @@ class StampOkTests(unittest.TestCase):
                     sync, "_run_mvsa_score_ir_section", side_effect=fake_ir
                 ),
                 mock.patch.object(sync, "_run_mvsa_svg", side_effect=fake_svg),
+                mock.patch.object(
+                    sync, "export_one_translit_svg", side_effect=_fake_translit_svg
+                ),
             ):
                 sync.sync_referenced_sectie_products(
                     content / "catalogus", dry_run=False
@@ -362,6 +376,96 @@ class StampOkTests(unittest.TestCase):
             self.assertEqual(meta["products"]["score-ir"]["file"], whole_ir.name)
             self.assertEqual(meta["products"]["from-ir"]["file"], whole_from.name)
 
+    def test_sectie_sync_blijft_binnen_map_en_herschrijft_niets(self) -> None:
+        """Buiten de opgegeven map niets doen; zonder export meta niet aanraken."""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            content = root / "content-source"
+            leaf = content / "catalogus" / "z" / "v" / "u"
+            anders = content / "catalogus" / "tropaar" / "x"
+            leaf.mkdir(parents=True)
+            anders.mkdir(parents=True)
+            (leaf / "lied.mvsa").write_text("@sectie a\n", encoding="utf-8")
+            (content / "koormappen").mkdir(parents=True)
+            (content / "koormappen" / "blad.md").write_text(
+                '{{< bieb id="z/v/u@a" >}}\n', encoding="utf-8"
+            )
+            with (
+                mock.patch.object(sync, "REPO_ROOT", root),
+                mock.patch.object(sync, "_restore_whole_piece_ir_meta") as ir,
+                mock.patch.object(sync, "restore_whole_piece_svg_meta") as svg,
+            ):
+                self.assertEqual(
+                    sync.sync_referenced_sectie_products(anders, dry_run=False), 0
+                )
+                # Wel in bereik, maar alles al vers: niets schrijven.
+                with (
+                    mock.patch.object(sync, "_stamp_ok_svg", return_value=True),
+                    mock.patch.object(sync, "_stamp_ok_score_ir", return_value=True),
+                    mock.patch.object(sync, "_stamp_ok_from_ir", return_value=True),
+                ):
+                    for scope in (leaf, leaf / "lied.mvsa", content / "catalogus"):
+                        self.assertEqual(
+                            sync.sync_referenced_sectie_products(scope), 0
+                        )
+            ir.assert_not_called()
+            svg.assert_not_called()
+
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SvgViaMetaTests(unittest.TestCase):
+    def test_svg_zonder_stempel_is_vers_als_sidecar_klopt(self) -> None:
+        from product_regen import RegenPolicy
+        from street_meta import write_products_meta
+
+        with tempfile.TemporaryDirectory() as tmp:
+            mvsa = Path(tmp) / "lied.mvsa"
+            mvsa.write_text("L: a\n", encoding="utf-8")
+            producten = {
+                "mxl": sync.product_mxl_for_mvsa(mvsa),
+                "score-ir": sync.product_score_ir_for_mvsa(mvsa),
+                "from-ir": sync.product_from_ir_musicxml_for_mvsa(mvsa),
+                "svg": sync.product_svg_for_mvsa(mvsa),
+            }
+            for pad in producten.values():
+                pad.write_text("x", encoding="utf-8")  # geen stempel
+            import zipfile
+
+            with zipfile.ZipFile(producten["mxl"], "w") as z:
+                z.writestr("score.musicxml", "<score-partwise/>")
+            kind = sync.MvsaKind()
+            svg_slot = lambda: kind.slots_for(mvsa, RegenPolicy())[1]  # noqa: E731
+            self.assertFalse(svg_slot().stamp_ok)  # geen sidecar, geen stempel
+            write_products_meta(mvsa, producten)
+            self.assertTrue(svg_slot().stamp_ok)
+            mvsa.write_text("L: b\n", encoding="utf-8")
+            self.assertFalse(svg_slot().stamp_ok)
+
+
+class CheckSvgBuitenSidecarTests(unittest.TestCase):
+    @mock.patch.dict("os.environ", {"CI": "true"})
+    def test_check_meldt_verouderde_svg_die_niet_in_sidecar_staat(self) -> None:
+        import zipfile
+
+        import check_mvsa_products as check
+        from street_meta import write_products_meta
+
+        with tempfile.TemporaryDirectory() as tmp:
+            mvsa = Path(tmp) / "lied.mvsa"
+            mvsa.write_text("L: a\n", encoding="utf-8")
+            sidecar = {
+                "mxl": sync.product_mxl_for_mvsa(mvsa),
+                "score-ir": sync.product_score_ir_for_mvsa(mvsa),
+                "from-ir": sync.product_from_ir_musicxml_for_mvsa(mvsa),
+            }
+            for pad in sidecar.values():
+                pad.write_text("x", encoding="utf-8")
+            with zipfile.ZipFile(sidecar["mxl"], "w") as z:
+                z.writestr("score.musicxml", "<score-partwise/>")
+            write_products_meta(mvsa, sidecar)
+            sync.product_svg_for_mvsa(mvsa).write_text("<svg/>", encoding="utf-8")
+            kinds = [i.kind for i in check.check_one(mvsa).issues]
+            self.assertEqual(kinds, ["stale_svg"])

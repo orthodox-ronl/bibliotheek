@@ -324,3 +324,71 @@ def test_resolve_root_missing(
     monkeypatch.chdir(tmp_path)
     with pytest.raises(InputPathError, match="niet gevonden"):
         resolve_root(Path("geen-map"), repo_root=tmp_path)
+
+
+def test_force_musescore_forceert_alleen_musescore_slots() -> None:
+    from product_regen import RegenPolicy, need_regen
+
+    pol = RegenPolicy(force_musescore=True)
+    assert need_regen(pol, exists=True, stamp_ok=True, needs_musescore=True)
+    assert not need_regen(pol, exists=True, stamp_ok=True, needs_musescore=False)
+    assert need_regen(pol, exists=False, stamp_ok=True, needs_musescore=False)
+
+
+def test_products_geeft_force_musescore_door() -> None:
+    import inspect
+
+    import products
+
+    assert "--force-musescore" in inspect.getsource(products.main)
+
+
+class TestCiMaaktMuseScore:
+    def test_lokaal_slaat_mscz_en_mvsa_over_import_en_audio_niet(self) -> None:
+        import ci_producten as cp
+        from unittest import mock
+
+        with mock.patch.dict("os.environ", {"CI": "", "BIEB_MUSESCORE_LOKAAL": ""}):
+            assert cp.ci_maakt("mscz")
+            assert cp.ci_maakt("mvsa")
+            assert not cp.ci_maakt("audio")
+            assert not cp.ci_maakt("import")
+            assert not cp.ci_maakt("mvsa", force=True)
+        with mock.patch.dict("os.environ", {"CI": "true"}):
+            assert not cp.ci_maakt("mscz")
+        with mock.patch.dict("os.environ", {"CI": "", "BIEB_MUSESCORE_LOKAAL": "1"}):
+            assert not cp.ci_maakt("mscz")
+
+    def test_splits_issues_alleen_ci_issues(self) -> None:
+        import ci_producten as cp
+        from unittest import mock
+        from types import SimpleNamespace as NS
+
+        iss = [NS(kind="stale_svg"), NS(kind="stale_mxl"), NS(kind="meta_stale")]
+        with mock.patch.dict("os.environ", {"CI": ""}):
+            blijft, wacht = cp.splits_issues("mvsa", iss)
+            assert [i.kind for i in wacht] == ["stale_svg"]
+            assert len(blijft) == 2
+            blijft, wacht = cp.splits_issues("mscz", iss)
+            assert len(wacht) == 3
+        with mock.patch.dict("os.environ", {"CI": "true"}):
+            blijft, wacht = cp.splits_issues("mscz", iss)
+            assert (len(blijft), len(wacht)) == (3, 0)
+
+
+class TestPdfDoorCi:
+    def test_lokaal_door_ci_en_override(self) -> None:
+        import ci_producten as cp
+        from types import SimpleNamespace as NS
+        from unittest import mock
+
+        with mock.patch.dict("os.environ", {"CI": "", "BIEB_PDF_LOKAAL": ""}):
+            assert cp.pdf_door_ci()
+            iss = [NS(kind="missing_pdf"), NS(kind="stale_pdf"), NS(kind="grens_weergave")]
+            blijft, wacht = cp.splits_issues("pdf", iss)
+            assert [i.kind for i in blijft] == ["grens_weergave"]
+            assert len(wacht) == 2
+        with mock.patch.dict("os.environ", {"CI": "", "BIEB_PDF_LOKAAL": "1"}):
+            assert not cp.pdf_door_ci()
+        with mock.patch.dict("os.environ", {"CI": "true"}):
+            assert not cp.pdf_door_ci()

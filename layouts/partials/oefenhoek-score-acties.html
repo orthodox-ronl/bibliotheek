@@ -4,11 +4,11 @@
   de shortcode staat — bepaalt knopset), optioneel "position".
 
   Oefenen / Beluisteren: compact ♪-menu linksboven op de partituur
-  (catalogus én koormap). {}-menu alleen catalogus: brontekst .mvsa/.vsa
-  + knop SVG/OSMG. Schermstand zelf (localStorage) geldt sitebreed, ook
-  op koormap-pagina’s — daar geen wisselknop.
+  (catalogus én koormap). Ernaast: knop VSA | Partituur als beide
+  schermproducten er zijn. {}-menu: op catalogus brontekst + SVG/OSMG.
+  Schermstand SVG|OSMG (localStorage) geldt sitebreed.
   Download blad: nav download-icoon (index.md.pdf / translit-PDF).
-  Transliteratie: icoonknoppen Ксл→Nls (Nls) / Nls→Ксл (Ksl) in de nav.
+  Transliteratie: icoonknoppen Ксл→Latn / Nls→Кирл in de nav.
 */ -}}
 {{- $score := .score -}}
 {{- $viewer := or .viewer $score -}}
@@ -56,7 +56,7 @@
 {{- end -}}
 {{- /* Coria-MXL’s: gewone + optioneel sibling …translit.mxl.
      Oefenen toont géén keuze tussen die twee — JS wisselt de URL mee
-     met de translit-knoppen (uit → gewoon; Nls/Ksl/beide → translit). */ -}}
+     met de translit-knoppen (uit → gewoon; latn/cyrl/beide → translit). */ -}}
 {{- $coriaItems := slice -}}
 {{- $scoreDir := "" -}}
 {{- with $score.File -}}
@@ -242,15 +242,23 @@
   {{- end -}}
   {{- $bronMenu = $bronPreferred | append $bronOther -}}
 {{- end -}}
-{{- /* Schermstand-knop alleen catalogus; stand zelf geldt sitebreed (JS). */ -}}
+{{- /* Schermstand-knop (SVG|OSMG) alleen catalogus; Notatie|Partituur
+     ook op koormap als beide schermproducten bestaan. */ -}}
 {{- $hasSchermSvg := false -}}
 {{- $hasSchermOsmg := false -}}
-{{- if $inCatalogus -}}
+{{- $hasNotatieSvg := false -}}
+{{- $hasPartituurScherm := false -}}
 {{- range $score.Resources -}}
   {{- $n := lower .Name -}}
   {{- $kettingSvg := or (strings.Contains $n ".mvsa.mscz.") (strings.Contains $n ".vsa.mscz.") (strings.Contains $n ".mscz.mscz.") -}}
   {{- if and (not $kettingSvg) (or (strings.HasSuffix $n ".mvsa.svg") (strings.HasSuffix $n ".vsa.svg") (strings.HasSuffix $n ".mscz.svg")) -}}
     {{- $hasSchermSvg = true -}}
+  {{- end -}}
+  {{- if and (not $kettingSvg) (strings.HasSuffix $n ".vsa.svg") (not (strings.Contains $n ".vsa.mvsa.")) -}}
+    {{- $hasNotatieSvg = true -}}
+  {{- end -}}
+  {{- if or (strings.HasSuffix $n ".from-ir.musicxml") (and (not $kettingSvg) (or (strings.HasSuffix $n ".mvsa.svg") (strings.HasSuffix $n ".mscz.svg") (strings.Contains $n ".vsa.mvsa."))) -}}
+    {{- $hasPartituurScherm = true -}}
   {{- end -}}
   {{- if strings.HasSuffix $n ".from-ir.musicxml" -}}
     {{- $hasSchermOsmg = true -}}
@@ -266,6 +274,12 @@
         {{- if and (not $kettingSvg) (or (strings.HasSuffix $nl ".mvsa.svg") (strings.HasSuffix $nl ".vsa.svg") (strings.HasSuffix $nl ".mscz.svg")) -}}
           {{- $hasSchermSvg = true -}}
         {{- end -}}
+        {{- if and (not $kettingSvg) (strings.HasSuffix $nl ".vsa.svg") (not (strings.Contains $nl ".vsa.mvsa.")) -}}
+          {{- $hasNotatieSvg = true -}}
+        {{- end -}}
+        {{- if or (strings.HasSuffix $nl ".from-ir.musicxml") (and (not $kettingSvg) (or (strings.HasSuffix $nl ".mvsa.svg") (strings.HasSuffix $nl ".mscz.svg") (strings.Contains $nl ".vsa.mvsa."))) -}}
+          {{- $hasPartituurScherm = true -}}
+        {{- end -}}
         {{- if strings.HasSuffix $nl ".from-ir.musicxml" -}}
           {{- $hasSchermOsmg = true -}}
         {{- end -}}
@@ -273,13 +287,13 @@
     {{- end -}}
   {{- end -}}
 {{- end -}}
-{{- end -}}
 {{- $showSchermstandKnop := and $inCatalogus $hasSchermSvg $hasSchermOsmg -}}
+{{- $showScorebronKnop := and $hasNotatieSvg $hasPartituurScherm -}}
 {{- $hasOefenen := gt (len $oefenMenu) 0 -}}
 {{- $hasAudio := gt (len $audioMenu) 0 -}}
 {{- $hasBron := and $inCatalogus (gt (len $bronMenu) 0) -}}
 {{- $hasBronTip := or $hasBron $showSchermstandKnop -}}
-{{- if or $hasOefenen $hasAudio $hasBronTip -}}
+{{- if or $hasOefenen $hasAudio $hasBronTip $showScorebronKnop -}}
 {{- /* Geen indentatie/newlines: bieb-Inner gaat door markdownify; 4 spaties → codeblok.
      Native details: open/dicht zonder JS (voorkomt dubbele handlers bij livereload). */ -}}
 {{- $wrapClass := "score-actions oefenhoek-acties score-actions--in-tip" -}}
@@ -305,6 +319,9 @@
 {{- end -}}
 {{- if or $hasOefenen $hasAudio -}}
 <details class="score-oefen-tip"><summary class="score-oefen-tip-trigger" aria-label="Oefenen en beluisteren">♪</summary><div class="score-oefen-tip-panel"><div class="{{ $wrapClass }}">{{ partial "score-action-menu.html" (dict "title" "Oefenen" "items" $oefenMenu "btnClass" "btn" "hint" $oefenHint "role" "oefenen") }}{{ partial "score-action-menu.html" (dict "title" "Beluisteren" "items" $audioMenu "btnClass" "btn" "hint" $audioHint "role" "beluisteren") }}</div></div></details>
+{{- end -}}
+{{- if $showScorebronKnop -}}
+<div class="score-weergave{{ if not (or $hasOefenen $hasAudio) }} score-weergave--zonder-oefenen{{ end }}" role="group" aria-label="Weergave van de muziek" hidden><button type="button" data-weergave-kies="vsa" aria-pressed="false" aria-label="VSA: Vereenvoudigde Slavische Accentnotatie (streepjesnotatie)" data-tip="Vereenvoudigde Slavische Accentnotatie (streepjesnotatie)">VSA</button><button type="button" data-weergave-kies="partituur" aria-pressed="false" aria-label="Partituur met notenbalken" data-tip="Partituur met notenbalken">Partituur</button></div>
 {{- end -}}
 {{- if $hasBronTip -}}
 <details class="score-bron-tip"><summary class="score-bron-tip-trigger" aria-label="Bronnen en scherm">{}</summary><div class="score-bron-tip-panel"><div class="{{ $wrapClass }}">{{- if $hasBron -}}<div class="score-action-menu score-action-menu--bron-mode" data-score-role="bron-download" hidden><a class="btn" data-bron-download href="#" download>Downloaden</a></div><div class="score-action-menu score-action-menu--bron-mode" data-score-role="bron-print" hidden><button type="button" class="btn" data-bron-print>Printen</button></div>{{ partial "score-action-menu.html" (dict "title" "Bronnen" "items" $bronMenu "btnClass" "btn" "hint" $bronHint "role" "bronnen") }}{{- end -}}{{- if $showSchermstandKnop -}}<div class="score-action-menu" data-score-role="schermstand"><button type="button" class="btn" data-schermstand-switch data-schermstand="osmg">OSMG</button></div>{{- end -}}</div></div></details>

@@ -1,48 +1,55 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "ektinia-tweede-kleine-hemelum.mvsa",
-  "bron_sha256": "4e6979108ce48dc4ac72dbb01fa7d067a76153b423ce68f56588fe1a07261e4a",
-  "generated_at": "2026-11-06T11:41:10+00:00",
+  "bron_sha256": "a95dcb1940106ef2520c433318ed13de621b7c4a78143e924ace175e03376805",
+  "invoer": {
+    "bron": "a95dcb1940106ef2520c433318ed13de621b7c4a78143e924ace175e03376805",
+    "woorden": "accf37031cc9dda433e8313c03c5bcc7c706e7559daf4a5e7ac9fbaefb12de64",
+    "template": "",
+    "recept": 1,
+    "sha256": "d35f0097472255fae0ca8ff105e4e624711b5b65ffe4ede8b070f970d30db70d"
+  },
+  "generated_at": "2026-11-30T13:45:33+00:00",
   "products": {
     "from-ir": {
       "file": "ektinia-tweede-kleine-hemelum.mvsa.from-ir.musicxml",
       "sha256": "e1d9c293cb109c22e6cb60aaf54ffc6ea3501b4961c15d8dd797f6c9dd1695a7",
-      "generated_at": "2026-11-06T11:35:27+00:00"
+      "generated_at": "2026-11-29T22:01:39+00:00"
     },
     "lyrics": {
       "file": "ektinia-tweede-kleine-hemelum.mvsa.lyrics.txt",
-      "sha256": "86325296020c1a729d2dcf81082656ccce409afd07c9628f8fd3aa33a8350a63",
-      "generated_at": "2026-11-06T11:35:27+00:00"
+      "sha256": "3c7d67c2e975ec4f50ee00fcf9e6da5b78fbbae18c0890b3d5860d346ac07214",
+      "generated_at": "2026-11-29T22:01:39+00:00"
     },
     "mp3": {
       "file": "ektinia-tweede-kleine-hemelum.mvsa.mp3",
-      "sha256": "2903b614d3aad1796e2d20e3d8412f77c90327fc2f573f3ff68aa9bc4efcf340",
-      "generated_at": "2026-11-06T11:35:27+00:00"
+      "sha256": "9f673725c36ac659b72639678363e5db93ba4018d2e8e7a75ad534a1441f0de1",
+      "generated_at": "2026-11-29T22:01:39+00:00"
     },
     "mxl": {
       "file": "ektinia-tweede-kleine-hemelum.mvsa.mxl",
-      "sha256": "d991be2d0e1c26b2cd7b4815ceb084db7f925eb7c6f7b9df787a57252ec09616",
-      "generated_at": "2026-11-06T11:35:33+00:00"
+      "sha256": "21610b372c6b41e9fe89e273feb428e6c302029eb8567ca8750b80708c9ca69e",
+      "generated_at": "2026-11-29T22:01:44+00:00"
     },
     "mxl-translit": {
       "file": "ektinia-tweede-kleine-hemelum.mvsa.translit.mxl",
-      "sha256": "6bb1fe46fbef552781677d8c0bd9cf43aa3b53cc4d5f03c62383f1a7b82a602d",
-      "generated_at": "2026-11-06T11:35:33+00:00"
+      "sha256": "32bcf67a8d9afaab1f30a0e16d2d2f9a652b833673765fb8e012850bfb408965",
+      "generated_at": "2026-11-29T22:01:44+00:00"
     },
     "score-ir": {
       "file": "ektinia-tweede-kleine-hemelum.mvsa.score-ir.json",
       "sha256": "57bde264dcbb288fb1df3dc6177a3f46df5ae61e8b7f0eaedf24f073f0036fb6",
-      "generated_at": "2026-11-06T11:35:27+00:00"
+      "generated_at": "2026-11-29T22:01:39+00:00"
     },
     "svg": {
       "file": "ektinia-tweede-kleine-hemelum.mvsa.svg",
-      "sha256": "0a2cfe371dd3e049609cdb9bda635460264c83017e7cc2ab57a920cab46defa2",
-      "generated_at": "2026-11-06T11:41:10+00:00"
+      "sha256": "2aff2216ca9282daebf29a5c12c278c2a2656e60e36acdcd5712f74eb6593a94",
+      "generated_at": "2026-11-30T13:45:33+00:00"
     },
-    "svg-translit-ksl": {
-      "file": "ektinia-tweede-kleine-hemelum.mvsa.translit-ksl.svg",
-      "sha256": "24599cf7358aa00aa4574cd823df5eb36eb6ece7ccd3e451a53ea7c3b032f029",
-      "generated_at": "2026-11-06T11:35:32+00:00"
+    "svg-translit-cyrl": {
+      "file": "ektinia-tweede-kleine-hemelum.mvsa.translit-cyrl.svg",
+      "sha256": "15e1ec1df895921dde59c17fb466ae05fd668b45a81b1a8a65ceb1b283b354e4",
+      "generated_at": "2026-11-30T13:45:33+00:00"
     }
   }
 }

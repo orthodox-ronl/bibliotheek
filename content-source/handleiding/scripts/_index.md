@@ -31,18 +31,24 @@ tonen paden onder `content-source` zonder die prefix. Zie
 | `serve` | Lokale preview op http://127.0.0.1:18732/ (niet 1313, niet 18731). | [serve](serve/) |
 | `products` | Catalogus-afgeleiden bouwen (`--kinds vsa,mvsa,mscz,audio,lyrics,…` of `all`). | [products](products/) |
 | `products-changed` | Alleen producten (+ koormap-`index.md.pdf`) voor git-gewijzigde bronnen onder `content-source` (missing+stale). | [products-changed](products-changed/) |
-| `products --kinds vsa` | `{stam}.vsa.mxl` + `{stam}.vsa.svg` bij catalogus-`.vsa`. | [products (vsa)](vsa-products/) |
+| `commit` | Commit gewijzigde bronnen onder catalogus + koormappen (geen afgeleiden); optioneel `--vsa` / `--mvsa` / `--mscz` / `--md` / `--tekstblad`, of `--all` (hele repo minus afgeleiden/product-JSON). | [commit](commit/) |
+| `stage` | Zelfde selectie als `commit`, maar alleen `git add` (geen `-m`). | [stage](stage/) |
+| `products --kinds vsa` | `{stam}.vsa.svg` + (met zetting) `{stam}.vsa.mvsa` bij catalogus-`.vsa`. | [products (vsa)](vsa-products/) |
 | `products --kinds mscz` | `{stam}.mscz.mxl` + `{stam}.mscz.svg` bij basispartituur-`.mscz`. | [products (mscz)](mscz-products/) |
 | `products --kinds tekstblad` | Tekstblad-kind (blad-PDF via [pdf](pdf/)). | [products (tekstblad)](tekstblad-products/) |
+| `taal` | Ontbrekende `taal` in de kop van `.vsa` / `.mvsa` invullen; ook via `check` en `fix`. | [taal](taal/) |
 | `import-mvsa` | Maakt/vernieuwt bewerkvorm `{stam}.mscz.mvsa` naast een basispartituur-`.mscz` (alleen bestaande siblings, tenzij pad/`--create`). | [import-mvsa](import-mvsa/) |
 | `products --kinds mvsa` | MXL, Score-IR, from-ir (+ optioneel SVG) bij catalogus-`.mvsa`. | [products (mvsa)](mvsa-products/) |
 | `products --kinds audio` | Preview-`{stam}.{bron}.mp3` (Beluisteren). | [products (audio)](audio-products/) |
 | `products --kinds lyrics` | `{stam}.….lyrics.txt` (zoektekst). | [products (lyrics)](lyrics-products/) |
+| `build_zoek_index.py` | Bouwt `static\zoek\index.json`, de index achter [Zoeken](/overzichten/zoeken/) op de site (draait ook in `check`, `products` en bij elke Pages-deploy). | [zoek-index](zoek-index/) |
+| `build_inzet_melodie.py` | Zet de gegevens klaar voor de knop **Inzet** bij partituren en bij stukken met alleen een melodie (draait in `check`, `build`, `serve` en bij elke Pages-deploy). | [inzet-melodie](inzet-melodie/) |
 | `layout` | Past de basispartituur-standaard toe op `.mscz` of `.mxl` (tooling-layoutprofiel `partituur`). | [layout](layout/) |
 | `ensure-bibliotheek-id` | Zet of controleert de colofonregel `Bibliotheek-id:` op basispartituur-`.mscz`. | [ensure-bibliotheek-id](ensure-bibliotheek-id/) |
 | `bump-vsa-tooling-pin` | Zet `vsa-tooling.pin` op de tip van VSA-tooling (productie-pin); commit/PR zelf. | [bump-vsa-tooling-pin](bump-vsa-tooling-pin/) |
 | `opkuisen` | Herkomstanalyse + inhoudelijke opkuis (Capella/MusicXML/MuseScore); optioneel `--layout`. | [opkuisen](opkuisen/) |
 | `cleanup-chained-products` | Verwijdert ketting-afgeleiden (`*.mvsa.mscz.mp3`, `*.mscz.mscz…`) en score-ir/from-ir op `.mscz`/`.vsa`; dry-run zonder `--apply`. | [cleanup-chained-products](cleanup-chained-products/) |
+| `wis-producten` | Wist alle gegenereerde bestanden (products, meta, `index.md.pdf`) uit catalogus en koormappen; laat bronnen, `formules` en handmatige mappen staan; dry-run zonder `--apply`. | [wis-producten](wis-producten/) |
 | `bieb accepteer` (`accept`) | Partituur/tekstblad opnemen onder een catalogus-id (Werkbank → Catalogus). | [bieb accepteer](bieb-accepteer/) |
 | `bieb hernoem` (`rename`) | Catalogus-id hernoemen (zangstuk/variant/uitvoeringsvorm; map, stam, refs, koormap-slots). Id-vormen: slash, dash, pad, unieke suffix. | [bieb hernoem](bieb-hernoem/) |
 | `bieb verwijder` (`delete`) | Catalogus-id wissen; dangling refs en koormap-slots rapporteren. | [bieb verwijder](bieb-verwijder/) |
@@ -51,8 +57,9 @@ tonen paden onder `content-source` zonder die prefix. Zie
 | `werkbank-status` | Overzicht open werkbank-cases; schrijft `data\werkbank-status.json`. | [werkbank-status](werkbank-status/) |
 | `lifecycle-grenzen` | Spaties/ruwe formats in catalogusmappen melden (optioneel `--fail`). | [lifecycle-grenzen](lifecycle-grenzen/) |
 | `pdf.cmd` | Maakt `index.md.pdf` (+ translit-PDF’s) voor het download-icoon uit kale blad-SVG’s + Markdown-koppen (`pdf-bijelkaar` → compact). | [pdf](pdf/) |
-| `r2-pdf-upload` | Blad-PDF’s naar R2 `production/` (+ SHA-256); laadt `r2-env`. | [r2-pdf-upload](r2-pdf-upload/) |
-| `r2-pdf-opschonen` | Wis lokale blad-PDF’s die gelijk zijn aan R2 (`--apply`). | [r2-pdf-opschonen](r2-pdf-opschonen/) |
+| `r2-pdf-upload` | Blad-PDF’s naar R2: `production/` of `development/` (alleen diff); laadt `r2-env`. | [r2-pdf-upload](r2-pdf-upload/) |
+| `r2-pdf-promote` | Noodmiddel: `development/` → `production/`, legen + leeg manifest. | [r2-pdf-promote](r2-pdf-promote/) |
+| `r2-pdf-opschonen` | Optioneel: wis lokale blad-PDF’s die gelijk zijn aan `production/` (`--apply`). | [r2-pdf-opschonen](r2-pdf-opschonen/) |
 
 Intern (geen apart gebruikerscommando): `python scripts\fingerprint_coria_mxl.py`
 maakt `/mxl/c/<hash>.musicxml` en `data/coria-fp.json` voor **Oefenen** (♪).
@@ -62,11 +69,14 @@ Coria via **github.io** (geen raw); schrijft `base` in
 `python scripts\sync_oefenhoek_index.py --svg`. Dit alles wordt al door
 `check` / `build` / `serve` aangeroepen.
 `check_koormap_slot_links.py` controleert relatieve links in koormappen
-(onderdeel van `check` / CI). `check_vsa_products.py`,
-`check_mscz_products.py`, `check_tekstblad_products.py`,
-`check_import_mvsa.py`, `check_mvsa_products.py`,
-`check_audio_products.py` en `check_lyrics_products.py` schrijven
-status-JSON (versheid / importcontrole).
+(onderdeel van `check` / CI). `check_gebreken.py` controleert
+gebreken-markering versus stempels op SVG/PDF (onderdeel van `check` /
+CI). `check_vsa_products.py`, `check_mscz_products.py`,
+`check_tekstblad_products.py`, `check_import_mvsa.py`,
+`check_mvsa_products.py`, `check_audio_products.py` en
+`check_lyrics_products.py` schrijven status-JSON (versheid /
+importcontrole). `gebreken.py` zet of verwijdert SVG-stempels (ook als
+nabewerking van `products`).
 
 Detail: [scripts/README.md](https://github.com/orthodox-ronl/bibliotheek/blob/development/scripts/README.md)
 in de repo.

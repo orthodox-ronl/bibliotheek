@@ -26,6 +26,10 @@ voor één verouderde uitvoeringsvorm (niet de hele catalogus). Die paden
 zijn kort (zonder `content-source\`), zodat je ze ook handmatig kunt
 plakken — zie [bestand of map](../invoer-bestand-of-map/).
 
+Ontbreekt de `taal` in een bron, dan staat [taal](../taal/) vooraan in de
+lijst. Dat wijzigt de bron, dus daarna maakt `fix --strict` in dezelfde run de
+afgeleide bestanden opnieuw.
+
 Product-herstelregels gebruiken `--reasons missing,stale` en
 `--skip-post`. Zo blijft `fix` bij een handvol wijzigingen klein.
 Zoekindex en Coria-fingerprints draait `fix` daarna één keer.
@@ -33,9 +37,15 @@ Identieke `fix_cmd`-regels worden maar één keer uitgevoerd.
 
 **Uitvoer (dry-run / lijst):** tellingen (`  N  fixlist-items`) plus per
 item een korte regel en fix-sjabloon met `{file}`. Tijdens afwerken:
-`>>>` per regel; aan het eind `ok` / `mislukt` / `rest` onder elkaar.
-Ruwe herstel-uitvoer alleen bij `--verbose`, of als het mislukt.
-Bewuste afbraak (geen bevestiging): magenta `WEIGERT`.
+`>>>` per regel. Bij mislukken: **één** korte redenregel (geen banner-dump
+van `products`/`pdf`). Aan het eind: `ok` / `mislukt` / `rest`, en bij
+restfouten een **gegroepeerde** lijst (bijv. hoogte-mismatch, meerdere
+templates) met **bronbestand** + reden. Bij VSA-templatefouten bevat de
+reden idealiter `bestand:regel:kolom:` (waar de mismatch zit). Met
+`--verbose` blijft het **scherm** die samenvatting; de volledige
+kind-uitvoer gaat naar `data\fix-last.log` (pad staat aan begin en eind
+van de run), en herstelhints zijn uitgebreider. Bewuste afbraak (geen
+bevestiging): magenta `WEIGERT`.
 
 Dit commando:
 
@@ -58,6 +68,11 @@ vernieuwen, daarna printen.
 Zonder `--check` moet `data\check-fixlist.json` al bestaan (na een
 eerdere `check` of `fix --check`). Ontbreekt het bestand: duidelijke
 foutmelding.
+
+**Notenplaatjes maakt de CI.** `fix` slaat de MuseScore-producten (svg's van
+`.mscz` en `.mvsa`) lokaal over; die maakt GitHub («Producten in CI»). `check`
+meldt ze als «wacht op CI», niet als fout. Zie
+[Wat doet je pc, wat doet GitHub](../../start/producten-pc-en-github/).
 
 Niet op de lijst: validate- of Hugo-fouten zonder `fix_cmd` — die blijven
 handwerk.

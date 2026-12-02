@@ -1,53 +1,65 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "cherubijnenhymne-15e-bortnjanski-hemelum.mvsa",
-  "bron_sha256": "49ac249b60f7498052aa79a6d446c34976048433ea82b3d0f49466dcff9e5f2e",
-  "generated_at": "2026-11-02T15:04:18+00:00",
+  "bron_sha256": "aee2bdc42cc75952942346b929c0514c42422e31a889f35c6acbbdff03d8037b",
+  "invoer": {
+    "bron": "aee2bdc42cc75952942346b929c0514c42422e31a889f35c6acbbdff03d8037b",
+    "woorden": "ce058ac381536084f7c308cd185ad3e1a75adb84c6176e841ba638e46c408afa",
+    "template": "",
+    "recept": 1,
+    "sha256": "7c866fae56c21be234666592344a2c560aeb14c927062c48a2b580aea61faa42"
+  },
+  "generated_at": "2026-11-30T13:43:54+00:00",
   "products": {
     "from-ir": {
       "file": "cherubijnenhymne-15e-bortnjanski-hemelum.mvsa.from-ir.musicxml",
-      "sha256": "b9703ee89afefcc2559f9dee913351ebeda9cd70497a235a3b5e931926ab0dd9",
-      "generated_at": "2026-11-02T14:51:34+00:00"
+      "sha256": "34c4954e49fc96e929a7363d9c994d9416cff87faa4ed94affe972f737eb3988",
+      "generated_at": "2026-11-27T19:29:23+00:00"
     },
     "lyrics": {
       "file": "cherubijnenhymne-15e-bortnjanski-hemelum.mvsa.lyrics.txt",
-      "sha256": "9ccddf4ed0e8de44cc4b51a27f373cf4740d7d9ddd07c4ef942a0d4a16997f1c",
-      "generated_at": "2026-11-02T14:51:34+00:00"
+      "sha256": "4999070e2183ba885bfaa154dfd65f47ec3bc99861a3cd46afe551e3408ff3b1",
+      "generated_at": "2026-11-27T19:29:23+00:00"
     },
     "mp3": {
       "file": "cherubijnenhymne-15e-bortnjanski-hemelum.mvsa.mp3",
-      "sha256": "2b173c8cef28ab58f7c6d99f344c5e0fd6311312718228e129bfdff97285173e",
-      "generated_at": "2026-11-02T14:51:34+00:00"
+      "sha256": "714210f743a89560616d5742ede2ad2ab5c92c423ff2b56781b7a4d691603841",
+      "generated_at": "2026-11-27T19:29:23+00:00"
     },
     "mxl": {
       "file": "cherubijnenhymne-15e-bortnjanski-hemelum.mvsa.mxl",
-      "sha256": "86b6f4975fa67687a478d399e701a4bfe6b2010885f061a1d8ddbfdf67218c43",
-      "generated_at": "2026-11-02T14:51:49+00:00"
+      "sha256": "b857b7d0936c3269f09614ff51c24517faa210f9c8205be60142f436c204aaf0",
+      "generated_at": "2026-11-27T19:29:42+00:00"
     },
     "mxl-translit": {
       "file": "cherubijnenhymne-15e-bortnjanski-hemelum.mvsa.translit.mxl",
-      "sha256": "429e2412dae8aff8f4b91e6de3450e6842f478cf88da1d4cf7dc4189e710fff2",
-      "generated_at": "2026-11-02T14:51:49+00:00"
+      "sha256": "a65cb688c7a373509db3b8562e035a8a774945d5ffa229cd7f5ff9d378c18ebd",
+      "generated_at": "2026-11-27T19:29:42+00:00"
     },
     "score-ir": {
       "file": "cherubijnenhymne-15e-bortnjanski-hemelum.mvsa.score-ir.json",
-      "sha256": "d34abd369befa668d9e57d99435cb2a744b3a103f2f19d481843c05b70012472",
-      "generated_at": "2026-11-02T14:51:34+00:00"
+      "sha256": "f5519dbc6d78002c30c9cdf8ad76c55c68f00ede9e0f473bb94a7afa5ee5651f",
+      "generated_at": "2026-11-27T19:29:23+00:00"
     },
     "svg": {
       "file": "cherubijnenhymne-15e-bortnjanski-hemelum.mvsa.svg",
-      "sha256": "9aa68699780407746ef34a54cd344bcd6cc9e06bf11bf3af651d737391d5e169",
-      "generated_at": "2026-11-02T15:04:18+00:00"
+      "sha256": "17abff7edda8084c21c2207dfb942d9578a2671a16acf8d2af78bca02dc68bb1",
+      "generated_at": "2026-11-30T13:43:54+00:00"
     },
-    "svg-translit-ksl": {
-      "file": "cherubijnenhymne-15e-bortnjanski-hemelum.mvsa.translit-ksl.svg",
-      "sha256": "e049b3d73494aee9389402ad7b845e39044798453a5d61bdc003650bbd34b579",
-      "generated_at": "2026-11-02T14:51:48+00:00"
+    "svg-translit-beide": {
+      "file": "cherubijnenhymne-15e-bortnjanski-hemelum.mvsa.translit.svg",
+      "sha256": "aa5441df12d9013a6dbe06441c6f86efb97a41cf7287941df4dac2db39465fbc",
+      "generated_at": "2026-11-30T13:43:54+00:00"
     },
-    "svg-translit-nls": {
-      "file": "cherubijnenhymne-15e-bortnjanski-hemelum.mvsa.translit-nls.svg",
-      "sha256": "37d01d0f31ba8b1aec3ed38b18d3304e4dcd5dd96450d0c48864935bea8e7d2d",
-      "generated_at": "2026-11-02T14:51:48+00:00"
+    "svg-translit-cyrl": {
+      "file": "cherubijnenhymne-15e-bortnjanski-hemelum.mvsa.translit-cyrl.svg",
+      "sha256": "2168e42749c722040534ffe4d327805848dda910beb6454f74f0fd78c369ed44",
+      "generated_at": "2026-11-30T13:43:54+00:00"
+    },
+    "svg-translit-latn": {
+      "file": "cherubijnenhymne-15e-bortnjanski-hemelum.mvsa.translit-latn.svg",
+      "sha256": "e7737f49b100665f91511c31a30eb78855617fcdcef5da9e3b02ebc7c1057b90",
+      "generated_at": "2026-11-30T13:43:54+00:00"
     }
   }
 }

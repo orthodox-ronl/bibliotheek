@@ -144,7 +144,7 @@ body {
   box-sizing: border-box;
 }
 
-/* Nls / Ksl: icoonknoppen Ксл↔Nls (beide aan = beide richtingen) */
+/* Transliteratie: icoonknoppen Ксл→Latn en Nls→Кирл (beide mag) */
 .pagina-acties-translit-modus {
   display: inline-flex;
   align-items: stretch;
@@ -676,6 +676,32 @@ code.catalogus-id {
   margin-left: 0.25rem;
 }
 
+.kopieer-knoppen {
+  margin-left: 0.5rem;
+}
+
+.kopieer-knop {
+  margin-right: 0.25rem;
+  padding: 0.05rem 0.45rem;
+  font: inherit;
+  font-size: 0.8rem;
+  color: #555;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.kopieer-knop:hover {
+  color: #003366;
+  border-color: #003366;
+}
+
+.kopieer-melding {
+  font-size: 0.8rem;
+  color: #2e6b2e;
+}
+
 .catalogus-overzicht,
 .catalogus-special,
 .catalogus-referentie {
@@ -864,6 +890,51 @@ code.catalogus-id {
   position: fixed;
   z-index: 200;
   margin: 0;
+}
+
+/* Tekstpopovers: bij fixed-plaatsing is "100%" de breedte van het VENSTER, dus de
+   breedte uit de gewone regels (max(12rem,100%) e.d.) zou het hele venster vullen.
+   Hier: precies zo breed als de inhoud, begrensd door max-width (CSS) en het venster. */
+body .site-chrome-tip-panel.is-popover-placed,
+body .publicatiestatus-tip-panel.is-popover-placed,
+body .catalogus-zoek-tip-panel.is-popover-placed,
+body .catalogus-zoek-rate-panel.is-popover-placed,
+body .score-action-help.is-popover-placed,
+body .score-action-menu-panel.is-popover-placed {
+  width: max-content;
+  min-width: 0;
+  max-height: calc(100vh - 16px);
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+body .score-action-menu-panel.is-popover-placed {
+  min-width: min(17rem, calc(100vw - 16px));
+}
+
+/* Smalle schermen (telefoon): een submenu in het ♪-/{}-menu klapt open in de lijst
+   zelf, zodat het de andere keuzes niet bedekt. */
+@media (max-width: 640px) {
+  .score-oefen-tip-panel.is-popover-placed,
+  .score-bron-tip-panel.is-popover-placed {
+    width: min(16rem, calc(100vw - 16px)) !important;
+    max-height: calc(100vh - 16px);
+    overflow-y: auto;
+  }
+
+  body .score-actions--in-tip .score-action-menu-panel.is-popover-placed {
+    position: static !important;
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+    bottom: auto !important;
+    width: auto !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    max-height: none;
+    margin: 0.2rem 0 0.3rem;
+    box-shadow: none;
+  }
 }
 
 .site-chrome-tip-panel::before {
@@ -1086,12 +1157,13 @@ body.site-zoek-open {
 }
 
 .site-footer .site-jumps {
-  margin: 0;
+  width: auto;
+  margin: 0 0 0 auto;
 }
 
 .site-footer .site-meta {
   margin: 0;
-  text-align: right;
+  text-align: left;
 }
 
 .site-meta {
@@ -1217,6 +1289,11 @@ svg:not(.site-jump-icon),
   padding: 0.75rem;
   background: #ffffff;
 }
+
+/* Uitlijning van muziek (bieb/muziek uitlijning="…"); standaard links. */
+.score-uitlijning-links .vsa-container { text-align: left; }
+.score-uitlijning-midden .vsa-container { text-align: center; }
+.score-uitlijning-rechts .vsa-container { text-align: right; }
 
 .oefenhoek-page .vsa-container {
   overflow-x: hidden;
@@ -1437,7 +1514,7 @@ a.btn.coria-play:focus,
 }
 
 .score-action-menu:hover > .score-action-help,
-.score-action-menu:focus-within > .score-action-help {
+.score-action-menu:has(:focus-visible) > .score-action-help {
   display: block;
 }
 
@@ -1955,6 +2032,293 @@ body.score-audio-bar-open {
   font-size: 0.7rem;
   font-family: Consolas, "Courier New", monospace;
   letter-spacing: -0.04em;
+}
+
+/* Knop VSA | Partituur, rechts naast ♪. */
+.score-bundle:has(> .score-weergave) {
+  position: relative;
+}
+
+/* Ruimte boven de muziek, zodat de knop geen regel afdekt. */
+.score-bundle:has(> .score-weergave:not([hidden])) > .score-partituur {
+  padding-top: 2.4rem;
+}
+
+.score-weergave {
+  position: absolute;
+  top: 0.45rem;
+  left: calc(0.45rem + 30px + 0.4rem);
+  z-index: 5;
+  display: inline-flex;
+  box-sizing: border-box;
+  width: 8.4rem; /* vast: de plaats van Inzet rekent hiermee */
+  height: 30px;
+  border: 1.5px solid #003366;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+}
+
+.score-weergave[hidden] {
+  display: none;
+}
+
+.score-weergave--zonder-oefenen {
+  left: 0.45rem;
+}
+
+.score-weergave button {
+  flex: 1 1 auto;
+  position: relative;
+  padding: 0 0.6rem;
+  border: 0;
+  background: transparent;
+  color: #003366;
+  font: 600 0.75rem/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.score-weergave button:first-child {
+  border-radius: 999px 0 0 999px;
+}
+
+.score-weergave button:last-child {
+  border-radius: 0 999px 999px 0;
+}
+
+.score-weergave button[aria-pressed="true"] {
+  background: #003366;
+  color: #fff;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .score-weergave button:hover::after,
+  .score-weergave button:focus-visible::after {
+    content: attr(data-tip);
+    position: absolute;
+    top: calc(100% + 0.4rem);
+    left: 0;
+    z-index: 50;
+    padding: 0.28rem 0.5rem;
+    border-radius: 4px;
+    background: #1a1a1a;
+    color: #fff;
+    font-weight: 500;
+    line-height: 1.25;
+    width: max-content;
+    max-width: min(16rem, 60vw);
+    text-align: left;
+    pointer-events: none;
+  }
+}
+
+@media print {
+  .score-weergave {
+    display: none;
+  }
+
+  .score-bundle:has(> .score-weergave) > .score-partituur {
+    padding-top: 0;
+  }
+}
+
+/* Inzet + instelknopje, direct naast VSA | Partituur (anders naast ♪). */
+.score-bundle:has(> .score-inzet) {
+  position: relative;
+}
+
+.score-bundle:has(> .score-inzet) > .score-partituur {
+  padding-top: 2.4rem;
+}
+
+.score-inzet {
+  --inzet-kleur: #003366;
+  position: absolute;
+  top: 0.45rem;
+  left: 0.45rem;
+  z-index: 7;
+  display: inline-flex;
+  height: 30px;
+  border: 1.5px solid var(--inzet-kleur);
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+}
+
+.score-bundle:has(> .score-oefen-tip) > .score-inzet {
+  left: calc(0.45rem + 30px + 0.4rem);
+}
+
+.score-bundle:has(> .score-weergave:not([hidden])) > .score-inzet {
+  left: calc(0.45rem + 30px + 0.4rem + 8.4rem + 0.4rem);
+}
+
+.score-bundle:has(> .score-weergave--zonder-oefenen:not([hidden])) > .score-inzet {
+  left: calc(0.45rem + 8.4rem + 0.4rem);
+}
+
+/* Eigen instelling voor dit stuk: oranje, en het woord «eigen» op de knop. */
+.score-inzet--eigen {
+  --inzet-kleur: #a84300;
+  background: #a84300;
+}
+
+.score-inzet > button {
+  padding: 0 0.55rem;
+  border: 0;
+  background: transparent;
+  color: var(--inzet-kleur);
+  font: 600 0.75rem/1 system-ui, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.score-inzet--eigen > button {
+  color: #fff;
+}
+
+.score-inzet > .score-inzet-speel {
+  border-radius: 999px 0 0 999px;
+}
+
+.score-inzet > .score-inzet-kies {
+  min-width: 30px;
+  border-left: 1px solid currentColor;
+  border-radius: 0 999px 999px 0;
+}
+
+.score-inzet > .score-inzet-speel[aria-pressed="true"] {
+  background: var(--inzet-kleur);
+  color: #fff;
+}
+
+.score-inzet--eigen > .score-inzet-speel[aria-pressed="true"] {
+  background: #5c2500;
+}
+
+.inzet-paneel {
+  scroll-margin: 0.5rem;
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  left: 0;
+  width: min(18rem, calc(100vw - 2.5rem));
+  box-sizing: border-box;
+  padding: 0.7rem;
+  border: 1.5px solid var(--inzet-kleur);
+  border-radius: 8px;
+  background: #fff;
+  color: #1a1a1a;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  font: 400 0.8rem/1.35 system-ui, sans-serif;
+  text-align: left;
+}
+
+.inzet-paneel p {
+  margin: 0.45rem 0 0;
+  font-size: inherit;
+}
+
+.inzet-paneel .inzet-let-op {
+  margin: 0 0 0.5rem;
+  font-weight: 600;
+}
+
+.inzet-paneel button {
+  min-height: 32px;
+  border: 1.5px solid var(--inzet-kleur);
+  background: #fff;
+  color: var(--inzet-kleur);
+  font: 600 0.78rem/1.2 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.inzet-regime {
+  display: flex;
+}
+
+.inzet-regime button {
+  flex: 1;
+}
+
+.inzet-regime button:first-child {
+  border-radius: 6px 0 0 6px;
+}
+
+.inzet-regime button:last-child {
+  border-radius: 0 6px 6px 0;
+}
+
+.inzet-paneel .inzet-regime button[aria-pressed="true"] {
+  background: var(--inzet-kleur);
+  color: #fff;
+}
+
+.inzet-stapper {
+  display: grid;
+  grid-template-columns: 4.8rem 40px minmax(0, 1fr) 40px;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.55rem;
+}
+
+.inzet-paneel .inzet-stapper button {
+  min-height: 40px;
+  border-radius: 6px;
+  font-size: 1.1rem;
+  touch-action: manipulation; /* snel twee keer tikken zoomt niet */
+}
+
+.inzet-paneel .inzet-stapper button[aria-disabled="true"] {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.inzet-stapper output {
+  text-align: center;
+  font-weight: 600;
+}
+
+.inzet-tonen {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.inzet-uitleg {
+  color: #555;
+}
+
+.inzet-klank {
+  display: grid;
+  grid-template-columns: 4.8rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.55rem 0 0;
+}
+
+.inzet-klank select {
+  min-height: 40px;
+}
+
+/* Smal scherm met VSA | Partituur: Inzet op een eigen regel er direct onder. */
+@media (max-width: 480px) {
+  .score-bundle:has(> .score-weergave:not([hidden])):has(> .score-inzet) > .score-inzet {
+    top: 2.9rem;
+    left: 0.45rem;
+  }
+
+  .score-bundle:has(> .score-weergave:not([hidden])):has(> .score-inzet) > .score-partituur {
+    padding-top: 4.9rem;
+  }
+}
+
+@media print {
+  .score-inzet {
+    display: none;
+  }
+
+  .score-bundle:has(> .score-inzet) > .score-partituur {
+    padding-top: 0;
+  }
 }
 
 /* Geen browser-driehoek naast ♪ / {} */
@@ -2526,6 +2890,42 @@ body.score-audio-bar-open {
   border-color: #9bbb9f;
 }
 
+.pdf-r2-development-banner {
+  width: fit-content;
+  max-width: calc(100% - 2 * var(--page-padding));
+  box-sizing: border-box;
+  /* Linkerrand gelijk met de tekst in .page. */
+  margin: 0.75rem var(--page-padding) 1rem;
+  padding: 0.65rem 0.9rem;
+  border: 2px solid #6d4c00;
+  background: #fff6e0;
+  color: #3b2a00;
+  font-size: 0.95rem;
+}
+
+/* Breed scherm: gelijk met de gecentreerde kolom (smal is --page-max-width none). */
+@media (min-width: 901px) {
+  .pdf-r2-development-banner {
+    margin-left: max(
+      var(--page-padding),
+      calc((100% - var(--page-max-width)) / 2 + var(--page-padding))
+    );
+  }
+}
+
+.pdf-r2-development-banner-title {
+  margin: 0 0 0.35rem;
+  font-weight: 700;
+}
+
+.pdf-r2-development-banner p {
+  margin: 0;
+}
+
+.pdf-r2-development-banner code {
+  font-size: 0.88em;
+}
+
 .hub-product-banner,
 .partituur-product-banner {
   margin: 0 0 1.25rem;
@@ -2573,6 +2973,25 @@ body.score-audio-bar-open {
 }
 
 .artefacten-handmatig-banner p {
+  margin: 0.35rem 0 0;
+}
+
+.gebreken-banner {
+  margin: 0 0 1.25rem;
+  padding: 0.75rem 0.9rem;
+  border: 2px solid #b00020;
+  background: #fde8eb;
+  color: #3b0008;
+  font-size: 0.95rem;
+}
+
+.gebreken-banner-title {
+  margin: 0 0 0.4rem;
+  font-weight: 700;
+}
+
+.gebreken-banner-toelichting,
+.gebreken-banner p {
   margin: 0.35rem 0 0;
 }
 
@@ -2702,6 +3121,105 @@ body.score-audio-bar-open {
 .catalogus-zoek-lijst li {
   padding: 0.65rem 0;
   border-top: 1px solid var(--border-color);
+}
+
+.catalogus-zoek-lijst li.catalogus-zoek-scheiding {
+  padding: 0.75rem 0 0.35rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #555;
+  border-top: 2px solid var(--border-color);
+}
+
+.catalogus-zoek-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin: 0.6rem 0 0;
+}
+
+.catalogus-zoek-filters[hidden],
+.catalogus-zoek-filter[hidden] {
+  display: none;
+}
+
+.catalogus-zoek-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.95rem;
+}
+
+.catalogus-zoek-filter select {
+  max-width: 14rem;
+}
+
+.catalogus-zoek-badges {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-left: 0.4rem;
+  vertical-align: baseline;
+}
+
+.catalogus-zoek-badge {
+  font-size: 0.8rem;
+  padding: 0 0.4rem;
+  border: 1px solid var(--border-color);
+  border-radius: 0.7rem;
+  color: #444;
+  white-space: nowrap;
+}
+
+.catalogus-zoek-badge--toon {
+  font-weight: 600;
+}
+
+.catalogus-zoek-groep-kop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem;
+}
+
+.catalogus-zoek-groep-aantal {
+  margin-left: auto;
+  font-size: 0.85rem;
+  color: #555;
+}
+
+.catalogus-zoek-groep-lijst {
+  list-style: none;
+  margin: 0.4rem 0 0;
+  padding: 0 0 0 0.9rem;
+  border-left: 3px solid var(--border-color);
+}
+
+.catalogus-zoek-lijst .catalogus-zoek-groep-lijst li {
+  padding: 0.45rem 0;
+  border-top: 1px dotted var(--border-color);
+}
+
+.catalogus-zoek-lijst .catalogus-zoek-groep-lijst li:first-child {
+  border-top: 0;
+}
+
+.catalogus-zoek-tekst {
+  margin-top: 0.25rem;
+  font-size: 0.95rem;
+}
+
+.catalogus-zoek-tekst summary {
+  cursor: pointer;
+  color: #0b5394;
+}
+
+.catalogus-zoek-tekst p {
+  margin: 0.2rem 0;
+}
+
+.catalogus-zoek-meer-rij {
+  margin: 0.75rem 0 0;
 }
 
 .catalogus-zoek-id-rij {
@@ -2836,7 +3354,7 @@ body.score-audio-bar-open {
 }
 
 .catalogus-zoek-rate.is-open .catalogus-zoek-rate-panel,
-.catalogus-zoek-rate:focus-within .catalogus-zoek-rate-panel {
+.catalogus-zoek-rate:has(:focus-visible) .catalogus-zoek-rate-panel {
   display: block;
 }
 
@@ -2972,7 +3490,7 @@ body.score-audio-bar-open {
 }
 
 .catalogus-zoek-tip.is-open .catalogus-zoek-tip-panel,
-.catalogus-zoek-tip:focus-within .catalogus-zoek-tip-panel {
+.catalogus-zoek-tip:has(:focus-visible) .catalogus-zoek-tip-panel {
   display: block;
 }
 
@@ -2985,4 +3503,152 @@ body.score-audio-bar-open {
 .catalogus-zoek-leeg {
   margin: 0.75rem 0;
   color: #555;
+}
+
+/* Tabbladen op de homepagina (shortcodes tabs/tab, js/tabs.js). */
+.paginatabs {
+  margin-top: 1.5rem;
+}
+
+.paginatabs-lijst {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  border-bottom: 2px solid #2f5d8a;
+}
+
+.paginatabs-lijst button {
+  font: inherit;
+  font-weight: 600;
+  color: #003366;
+  background: #eef5fb;
+  border: 1px solid #b7cadc;
+  border-bottom: 0;
+  border-radius: 6px 6px 0 0;
+  padding: 0.4rem 0.9rem;
+  cursor: pointer;
+}
+
+.paginatabs-lijst button:hover {
+  background: #dfeaf5;
+}
+
+.paginatabs-lijst button[aria-selected="true"] {
+  color: #fff;
+  background: #2f5d8a;
+  border-color: #2f5d8a;
+}
+
+.paginatabs--actief .paginatab-titel {
+  display: none;
+}
+
+.paginatab table {
+  width: 100%;
+}
+
+.paginatab th,
+.paginatab td {
+  vertical-align: top;
+}
+
+.paginatab kbd {
+  display: inline-block;
+  font: inherit;
+  font-size: 0.85em;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  padding: 0 0.4em;
+  border: 1px solid #b7cadc;
+  border-radius: 4px;
+  background: #eef5fb;
+  color: #003366;
+}
+
+@media (max-width: 520px) {
+  .paginatabs-lijst button {
+    font-size: 0.85rem;
+    padding: 0.3rem 0.6rem;
+  }
+}
+
+@media print {
+  .paginatabs-lijst {
+    display: none;
+  }
+
+  .paginatab[hidden] {
+    display: block !important;
+  }
+
+  .paginatabs--actief .paginatab-titel {
+    display: block;
+  }
+}
+
+/* Popups (docs/specs/schermpartituur.md §2.6).
+   De knop met een zichtbare popup komt boven alle andere knoppen en boven de kop;
+   z-index op het paneel zelf helpt niet, want de knop vormt een eigen laag. */
+.score-oefen-tip[open],
+.score-bron-tip[open],
+.score-inzet:has(> .inzet-paneel) {
+  z-index: 130;
+}
+
+.score-oefen-tip:hover,
+.score-oefen-tip:has(:focus-visible),
+.score-bron-tip:hover,
+.score-bron-tip:has(:focus-visible),
+.score-weergave:hover,
+.score-weergave:has(:focus-visible) {
+  z-index: 140;
+}
+
+.site-chrome:has(.site-chrome-tip:hover),
+.site-chrome:has(.site-chrome-tip :focus-visible),
+.site-chrome:has(.site-nav-group[open]) {
+  z-index: 150;
+}
+
+/* Grote uitleg pas na even wachten: bij langs bewegen blijft de tekst leesbaar. */
+.site-chrome-tip:hover > .site-chrome-tip-panel,
+.score-action-menu:hover > .score-action-help {
+  animation: popup-wacht 0s linear 0.4s backwards;
+}
+
+@keyframes popup-wacht {
+  from {
+    visibility: hidden;
+  }
+}
+
+/* Na een klik of Escape: uitleg weg tot de muis of focus opnieuw komt. */
+.site-chrome-tip.tip-weg > .site-chrome-tip-panel,
+.score-action-menu.tip-weg > .score-action-help {
+  display: none !important;
+}
+
+.score-weergave button.tip-weg::after {
+  display: none !important;
+}
+
+.score-oefen-tip.tip-weg > summary::before,
+.score-bron-tip.tip-weg > summary::before {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+/* Muis weg na een klik: het keuzemenu niet laten hangen op de focus. */
+@media (hover: hover) and (pointer: fine) {
+  .score-action-menu:not(:hover):not(:has(:focus-visible)) > .score-action-menu-panel {
+    display: none;
+  }
+}
+
+/* Aanraakscherm: "hover" blijft na een tik hangen, dus daar geen hover-uitleg. */
+@media (hover: none) {
+  .site-chrome-tip:hover > .site-chrome-tip-panel {
+    display: none;
+  }
 }

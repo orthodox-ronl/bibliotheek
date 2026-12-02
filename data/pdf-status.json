@@ -1,10 +1,10 @@
 {
   "fix_page": "/handleiding/scripts/pdf/",
   "folders": {
-    "catalogus/alleluia/na-communievers-f-majeur/default": {
-      "source": "catalogus/alleluia/na-communievers-f-majeur/default/index.md",
+    "catalogus/alleluia/na-communievers/groningen": {
+      "source": "catalogus/alleluia/na-communievers/groningen/index.md",
       "ok": true,
-      "fix_cmd": "scripts\\pdf.cmd catalogus\\alleluia\\na-communievers-f-majeur\\default\\index.md --force",
+      "fix_cmd": "scripts\\pdf.cmd catalogus\\alleluia\\na-communievers\\groningen\\index.md --force",
       "issues": []
     },
     "catalogus/alleluia/toon-1-kiev/groningen": {
@@ -523,6 +523,12 @@
       "fix_cmd": "scripts\\pdf.cmd catalogus\\kondak\\apostel-andreas-toon-2\\hemelum\\index.md --force",
       "issues": []
     },
+    "catalogus/kondak/apostel-evangelist-mattheus-toon-4/hemelum": {
+      "source": "catalogus/kondak/apostel-evangelist-mattheus-toon-4/hemelum/index.md",
+      "ok": true,
+      "fix_cmd": "scripts\\pdf.cmd catalogus\\kondak\\apostel-evangelist-mattheus-toon-4\\hemelum\\index.md --force",
+      "issues": []
+    },
     "catalogus/kondak/apostel-thaddeos-toon-4/hemelum": {
       "source": "catalogus/kondak/apostel-thaddeos-toon-4/hemelum/index.md",
       "ok": true,
@@ -557,6 +563,12 @@
       "source": "catalogus/kondak/icoon-moeder-gods-vladimir-toon-8/liturgikon/index.md",
       "ok": true,
       "fix_cmd": "scripts\\pdf.cmd catalogus\\kondak\\icoon-moeder-gods-vladimir-toon-8\\liturgikon\\index.md --force",
+      "issues": []
+    },
+    "catalogus/kondak/johannes-de-barmhartige-toon-2/hemelum": {
+      "source": "catalogus/kondak/johannes-de-barmhartige-toon-2/hemelum/index.md",
+      "ok": true,
+      "fix_cmd": "scripts\\pdf.cmd catalogus\\kondak\\johannes-de-barmhartige-toon-2\\hemelum\\index.md --force",
       "issues": []
     },
     "catalogus/kondak/johannes-de-theoloog-toon-2/liturgikon": {
@@ -637,6 +649,12 @@
       "fix_cmd": "scripts\\pdf.cmd catalogus\\kondak\\ontslapen-moeder-gods-toon-2\\liturgikon\\index.md --force",
       "issues": []
     },
+    "catalogus/kondak/ontvangenis-moeder-gods-toon-4/hemelum": {
+      "source": "catalogus/kondak/ontvangenis-moeder-gods-toon-4/hemelum/index.md",
+      "ok": true,
+      "fix_cmd": "scripts\\pdf.cmd catalogus\\kondak\\ontvangenis-moeder-gods-toon-4\\hemelum\\index.md --force",
+      "issues": []
+    },
     "catalogus/kondak/profeet-elia-toon-2/liturgikon": {
       "source": "catalogus/kondak/profeet-elia-toon-2/liturgikon/index.md",
       "ok": true,
@@ -703,6 +721,12 @@
       "fix_cmd": "scripts\\pdf.cmd catalogus\\kondak\\zondag-toon-4\\groningen\\index.md --force",
       "issues": []
     },
+    "catalogus/kondak/zondag-toon-4/hemelum": {
+      "source": "catalogus/kondak/zondag-toon-4/hemelum/index.md",
+      "ok": true,
+      "fix_cmd": "scripts\\pdf.cmd catalogus\\kondak\\zondag-toon-4\\hemelum\\index.md --force",
+      "issues": []
+    },
     "catalogus/kondak/zondag-toon-5/groningen": {
       "source": "catalogus/kondak/zondag-toon-5/groningen/index.md",
       "ok": true,
@@ -761,6 +785,12 @@
       "source": "catalogus/onze-vader/default/hemelum/index.md",
       "ok": true,
       "fix_cmd": "scripts\\pdf.cmd catalogus\\onze-vader\\default\\hemelum\\index.md --force",
+      "issues": []
+    },
+    "catalogus/onze-vader/default/hemelum-ksl": {
+      "source": "catalogus/onze-vader/default/hemelum-ksl/index.md",
+      "ok": true,
+      "fix_cmd": "scripts\\pdf.cmd catalogus\\onze-vader\\default\\hemelum-ksl\\index.md --force",
       "issues": []
     },
     "catalogus/prijslied/geboorte-moeder-gods/meneon-1": {
@@ -889,6 +919,42 @@
       "fix_cmd": "scripts\\pdf.cmd catalogus\\prokimen\\zondag-toon-8\\groningen\\index.md --force",
       "issues": []
     },
+    "catalogus/stichier/heer-ik-roep-toon-1/groningen": {
+      "source": "catalogus/stichier/heer-ik-roep-toon-1/groningen/index.md",
+      "ok": true,
+      "fix_cmd": "scripts\\pdf.cmd catalogus\\stichier\\heer-ik-roep-toon-1\\groningen\\index.md --force",
+      "issues": []
+    },
+    "catalogus/stichier/heer-ik-roep-toon-1/groningen-1": {
+      "source": "catalogus/stichier/heer-ik-roep-toon-1/groningen-1/index.md",
+      "ok": true,
+      "fix_cmd": "scripts\\pdf.cmd catalogus\\stichier\\heer-ik-roep-toon-1\\groningen-1\\index.md --force",
+      "issues": []
+    },
+    "catalogus/stichier/heer-ik-roep-toon-1/groningen-2": {
+      "source": "catalogus/stichier/heer-ik-roep-toon-1/groningen-2/index.md",
+      "ok": true,
+      "fix_cmd": "scripts\\pdf.cmd catalogus\\stichier\\heer-ik-roep-toon-1\\groningen-2\\index.md --force",
+      "issues": []
+    },
+    "catalogus/stichier/heer-ik-roep-toon-6/groningen": {
+      "source": "catalogus/stichier/heer-ik-roep-toon-6/groningen/index.md",
+      "ok": true,
+      "fix_cmd": "scripts\\pdf.cmd catalogus\\stichier\\heer-ik-roep-toon-6\\groningen\\index.md --force",
+      "issues": []
+    },
+    "catalogus/stichier/heer-ik-roep-toon-6/groningen-1": {
+      "source": "catalogus/stichier/heer-ik-roep-toon-6/groningen-1/index.md",
+      "ok": true,
+      "fix_cmd": "scripts\\pdf.cmd catalogus\\stichier\\heer-ik-roep-toon-6\\groningen-1\\index.md --force",
+      "issues": []
+    },
+    "catalogus/stichier/heer-ik-roep-toon-6/groningen-2": {
+      "source": "catalogus/stichier/heer-ik-roep-toon-6/groningen-2/index.md",
+      "ok": true,
+      "fix_cmd": "scripts\\pdf.cmd catalogus\\stichier\\heer-ik-roep-toon-6\\groningen-2\\index.md --force",
+      "issues": []
+    },
     "catalogus/trisagion/8a-nederlands/hemelum": {
       "source": "catalogus/trisagion/8a-nederlands/hemelum/index.md",
       "ok": true,
@@ -905,6 +971,12 @@
       "source": "catalogus/tropaar/apostel-andreas-toon-4/hemelum/index.md",
       "ok": true,
       "fix_cmd": "scripts\\pdf.cmd catalogus\\tropaar\\apostel-andreas-toon-4\\hemelum\\index.md --force",
+      "issues": []
+    },
+    "catalogus/tropaar/apostel-evangelist-mattheus-toon-3/hemelum": {
+      "source": "catalogus/tropaar/apostel-evangelist-mattheus-toon-3/hemelum/index.md",
+      "ok": true,
+      "fix_cmd": "scripts\\pdf.cmd catalogus\\tropaar\\apostel-evangelist-mattheus-toon-3\\hemelum\\index.md --force",
       "issues": []
     },
     "catalogus/tropaar/besnijdenis-des-heren-toon-2/hemelum": {
@@ -985,10 +1057,10 @@
       "fix_cmd": "scripts\\pdf.cmd catalogus\\tropaar\\johannes-de-theoloog-toon-2\\liturgikon\\index.md --force",
       "issues": []
     },
-    "catalogus/tropaar/johannes-van-shanghai-en-san-francisco/hemelum": {
-      "source": "catalogus/tropaar/johannes-van-shanghai-en-san-francisco/hemelum/index.md",
+    "catalogus/tropaar/johannes-shanghai-toon-4/hemelum": {
+      "source": "catalogus/tropaar/johannes-shanghai-toon-4/hemelum/index.md",
       "ok": true,
-      "fix_cmd": "scripts\\pdf.cmd catalogus\\tropaar\\johannes-van-shanghai-en-san-francisco\\hemelum\\index.md --force",
+      "fix_cmd": "scripts\\pdf.cmd catalogus\\tropaar\\johannes-shanghai-toon-4\\hemelum\\index.md --force",
       "issues": []
     },
     "catalogus/tropaar/maandag-toon-4/hemelum": {
@@ -1051,6 +1123,18 @@
       "fix_cmd": "scripts\\pdf.cmd catalogus\\tropaar\\ontslapen-moeder-gods-toon-1\\hemelum\\index.md --force",
       "issues": []
     },
+    "catalogus/tropaar/ontvangenis-moeder-gods-toon-4/hemelum": {
+      "source": "catalogus/tropaar/ontvangenis-moeder-gods-toon-4/hemelum/index.md",
+      "ok": true,
+      "fix_cmd": "scripts\\pdf.cmd catalogus\\tropaar\\ontvangenis-moeder-gods-toon-4\\hemelum\\index.md --force",
+      "issues": []
+    },
+    "catalogus/tropaar/ontvangenis-moeder-gods-toon-4/meneon-1": {
+      "source": "catalogus/tropaar/ontvangenis-moeder-gods-toon-4/meneon-1/index.md",
+      "ok": true,
+      "fix_cmd": "scripts\\pdf.cmd catalogus\\tropaar\\ontvangenis-moeder-gods-toon-4\\meneon-1\\index.md --force",
+      "issues": []
+    },
     "catalogus/tropaar/profeet-elia-toon-4/liturgikon": {
       "source": "catalogus/tropaar/profeet-elia-toon-4/liturgikon/index.md",
       "ok": true,
@@ -1075,28 +1159,22 @@
       "fix_cmd": "scripts\\pdf.cmd catalogus\\tropaar\\transfiguratie-toon-7\\hemelum\\index.md --force",
       "issues": []
     },
-    "catalogus/tropaar/uw-heilig-kruis/groningen": {
-      "source": "catalogus/tropaar/uw-heilig-kruis/groningen/index.md",
+    "catalogus/tropaar/uw-heilig-kruis/hemelum": {
+      "source": "catalogus/tropaar/uw-heilig-kruis/hemelum/index.md",
       "ok": true,
-      "fix_cmd": "scripts\\pdf.cmd catalogus\\tropaar\\uw-heilig-kruis\\groningen\\index.md --force",
+      "fix_cmd": "scripts\\pdf.cmd catalogus\\tropaar\\uw-heilig-kruis\\hemelum\\index.md --force",
       "issues": []
     },
-    "catalogus/tropaar/uw-heilig-kruis/groningen-ksl": {
-      "source": "catalogus/tropaar/uw-heilig-kruis/groningen-ksl/index.md",
+    "catalogus/tropaar/uw-heilig-kruis/hemelum-ksl": {
+      "source": "catalogus/tropaar/uw-heilig-kruis/hemelum-ksl/index.md",
       "ok": true,
-      "fix_cmd": "scripts\\pdf.cmd catalogus\\tropaar\\uw-heilig-kruis\\groningen-ksl\\index.md --force",
+      "fix_cmd": "scripts\\pdf.cmd catalogus\\tropaar\\uw-heilig-kruis\\hemelum-ksl\\index.md --force",
       "issues": []
     },
     "catalogus/tropaar/uw-heilig-kruis/liturgikon": {
       "source": "catalogus/tropaar/uw-heilig-kruis/liturgikon/index.md",
       "ok": true,
       "fix_cmd": "scripts\\pdf.cmd catalogus\\tropaar\\uw-heilig-kruis\\liturgikon\\index.md --force",
-      "issues": []
-    },
-    "catalogus/tropaar/uw-heilig-kruis/liturgikon-ksl": {
-      "source": "catalogus/tropaar/uw-heilig-kruis/liturgikon-ksl/index.md",
-      "ok": true,
-      "fix_cmd": "scripts\\pdf.cmd catalogus\\tropaar\\uw-heilig-kruis\\liturgikon-ksl\\index.md --force",
       "issues": []
     },
     "catalogus/tropaar/zaterdag-gestorvenen-toon-2/hemelum": {
@@ -1133,6 +1211,12 @@
       "source": "catalogus/tropaar/zondag-toon-4/groningen/index.md",
       "ok": true,
       "fix_cmd": "scripts\\pdf.cmd catalogus\\tropaar\\zondag-toon-4\\groningen\\index.md --force",
+      "issues": []
+    },
+    "catalogus/tropaar/zondag-toon-4/hemelum": {
+      "source": "catalogus/tropaar/zondag-toon-4/hemelum/index.md",
+      "ok": true,
+      "fix_cmd": "scripts\\pdf.cmd catalogus\\tropaar\\zondag-toon-4\\hemelum\\index.md --force",
       "issues": []
     },
     "catalogus/tropaar/zondag-toon-5/groningen": {
@@ -1229,6 +1313,18 @@
       "source": "koormappen/groningen/oefenmap/vriendelijk-licht/index.md",
       "ok": true,
       "fix_cmd": "scripts\\pdf.cmd koormappen\\groningen\\oefenmap\\vriendelijk-licht\\index.md --force",
+      "issues": []
+    },
+    "koormappen/hemelum/Diensten/20261125-johannes-de-barmhartige": {
+      "source": "koormappen/hemelum/Diensten/20261125-johannes-de-barmhartige/index.md",
+      "ok": true,
+      "fix_cmd": "scripts\\pdf.cmd koormappen\\hemelum\\Diensten\\20261125-johannes-de-barmhartige\\index.md --force",
+      "issues": []
+    },
+    "koormappen/hemelum/Diensten/20261129-apostel-en-evangelist-matteus": {
+      "source": "koormappen/hemelum/Diensten/20261129-apostel-en-evangelist-matteus/index.md",
+      "ok": true,
+      "fix_cmd": "scripts\\pdf.cmd koormappen\\hemelum\\Diensten\\20261129-apostel-en-evangelist-matteus\\index.md --force",
       "issues": []
     },
     "koormappen/hemelum/liturgie-weekdagen/01-vredeslitanie": {

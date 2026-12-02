@@ -10,4 +10,4 @@ automatische_inhoud: false
 
 {{< bieb id="communievers/moeder-gods/pancakescrawlspace" />}}
 
-{{< bieb id="alleluia/na-communievers-f-majeur/default" />}}
+{{< bieb id="alleluia/na-communievers/groningen" />}}

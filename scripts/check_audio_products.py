@@ -31,6 +31,7 @@ from product_meta import (
     stamp_sha_from_dict,
 )
 from score_filenames import is_chained_product_name, is_derived_mscz
+from street_meta import issues_from_meta_or
 from sync_audio_products import (
     DEFAULT_ROOT,
     AudioJob,
@@ -126,33 +127,9 @@ def collect_existing_mp3(root: Path) -> list[Path]:
     return out
 
 
-def check_one(job: AudioJob) -> FolderStatus:
+def _stamp_issues(job: AudioJob, mp3: Path, digest: str) -> list[Issue]:
+    """Controle op de stempel in de .mp3 zelf (partituur-hash of bron-hash)."""
     issues: list[Issue] = []
-    mp3 = job.product
-    fix = products_fix_cmd("audio", job.source)
-    digest = (
-        partituur_sha256(job.source)
-        if job.kind == SOURCE_KIND_PARTITUUR
-        else source_sha256(job.source)
-    )
-
-    if not mp3.is_file():
-        issues.append(
-            Issue(
-                "missing_mp3",
-                _rel(mp3),
-                "Preview-.mp3 ontbreekt naast de bron (Beluisteren)",
-            )
-        )
-        return FolderStatus(
-            dir=_bladermap_key(job.source),
-            source=_rel(job.source),
-            product=_rel(mp3),
-            ok=False,
-            issues=issues,
-            fix_cmd=fix,
-        )
-
     stamp = read_audio_stamp(mp3)
     kind = stamp.get(FIELD_SOURCE_KIND, "")
     if job.kind == SOURCE_KIND_PARTITUUR:
@@ -209,6 +186,52 @@ def check_one(job: AudioJob) -> FolderStatus:
                     f"MP3-source-hash wijkt af (gegenereerd {when}); bron is gewijzigd",
                 )
             )
+    return issues
+
+
+def check_one(job: AudioJob) -> FolderStatus:
+    issues: list[Issue] = []
+    mp3 = job.product
+    fix = products_fix_cmd("audio", job.source)
+    digest = (
+        partituur_sha256(job.source)
+        if job.kind == SOURCE_KIND_PARTITUUR
+        else source_sha256(job.source)
+    )
+
+    if not mp3.is_file():
+        issues.append(
+            Issue(
+                "missing_mp3",
+                _rel(mp3),
+                "Preview-.mp3 ontbreekt naast de bron (Beluisteren)",
+            )
+        )
+        return FolderStatus(
+            dir=_bladermap_key(job.source),
+            source=_rel(job.source),
+            product=_rel(mp3),
+            ok=False,
+            issues=issues,
+            fix_cmd=fix,
+        )
+
+    def _stamps() -> list[Issue]:
+        return _stamp_issues(job, mp3, digest)
+
+    if job.kind == SOURCE_KIND_PARTITUUR:
+        # .mscz: partituur-hash in de stempel (inhoud, niet bestandsbytes).
+        issues.extend(_stamps())
+    else:
+        issues.extend(
+            issues_from_meta_or(
+                job.source,
+                required_keys={"mp3"},
+                rel=_rel,
+                stamp_issues=_stamps,
+                issue_cls=Issue,
+            )
+        )
 
     return FolderStatus(
         dir=_bladermap_key(job.source),

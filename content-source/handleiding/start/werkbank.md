@@ -9,7 +9,7 @@ weight: 16
 De **werkbank** is de lifecycle-fase waarin een uitvoeringsvorm nog
 **niet** (of alleen als lege stub) als canonieke bron in de catalogus
 staat. Hier reserveer je een id, haal je materiaal binnen, kuis je op,
-layout je, en proefdraai je. Overzicht: [Levenscyclus](levenscyclus/).
+layout je, en proefdraai je. Overzicht: [Levenscyclus](../levenscyclus/).
 
 {{< cue >}}
 1. Bestand in `content-source\input\<herkomst>\` (of eerst `_inbox\`).
@@ -17,7 +17,7 @@ layout je, en proefdraai je. Overzicht: [Levenscyclus](levenscyclus/).
 3. Tussenwerk in `input\_werk\<publicatiestam>\` (niet in git).
 4. Opkuisen / layout / review volgens Partituur of VSA.
 5. Klaar? → [overgangscriteria](#overgangscriteria) → `bieb accepteer`
-   → fase [Catalogus](catalogus/).
+   → fase [Catalogus](../catalogus/).
 {{< /cue >}}
 
 ## Waar bestanden liggen
@@ -30,7 +30,7 @@ layout je, en proefdraai je. Overzicht: [Levenscyclus](levenscyclus/).
 | `catalogus\…\` met `--stub` | Ja | Alleen gereserveerd id / lege pagina (`voorzien`) |
 
 Geen canonieke oefenbron onder `catalogus\` in deze fase — behalve een
-bewuste stub. Zie [Waar ligt wat](waar-ligt-wat/).
+bewuste stub. Zie [Waar ligt wat](../waar-ligt-wat/).
 
 ## Toegestane bestanden (werkbank)
 
@@ -52,8 +52,8 @@ bewuste stub. Zie [Waar ligt wat](waar-ligt-wat/).
 | Grenzen | `scripts\lifecycle-grenzen.cmd` | Waarschuwt als werkbank/catalogus door elkaar lopen |
 | Opkuisen (zwaar) | `scripts\opkuisen.cmd` | Herkomstanalyse + inhoudsfixes; uitvoer naar `_werk\` |
 | Layout | `scripts\layout.cmd` | Basispartituur-standaard → `_werk\<stam>\…mscz` |
-| Review | MuseScore + [Reviewen](../partituur/4-reviewen/) | Menselijke check |
-| VSA schrijven | [VSA](../vsa/) | Mag in `_werk` of klaar bestand klaarzetten voor acceptatie |
+| Review | MuseScore + [Reviewen](../../partituur/4-reviewen/) | Menselijke check |
+| VSA schrijven | [VSA](../../vsa/) | Mag in `_werk` of klaar bestand klaarzetten voor acceptatie |
 | Proefproducten | Optioneel `products --kinds mscz` / `products --kinds vsa` op een **proefpad** | Alleen om te kijken; catalogus-producten horen ná acceptatie |
 
 ### Zelfde naam, andere zwaarte: `opkuisen`
@@ -61,7 +61,7 @@ bewuste stub. Zie [Waar ligt wat](waar-ligt-wat/).
 In de **werkbank** is `opkuisen` het zware werk: Capella-heuristieken,
 inhoud opschonen, vaak met `-o` naar `_werk\`. In de **catalogus** gebruik
 je `opkuisen` alleen gericht voor herstel op een al canonieke bron — niet
-als “alles opnieuw uit de dump”. Detail: [opkuisen](../scripts/opkuisen/).
+als “alles opnieuw uit de dump”. Detail: [opkuisen](../../scripts/opkuisen/).
 
 ## Eén leidend spoor
 
@@ -79,7 +79,7 @@ Je mag overgaan als **alle** punten kloppen:
    [Id-register](/overzichten/id-register/) — niet verzinnen.
    Taal in het derde segment: geen suffix = Nederlands; andere talen
    als uitgang (`-ksl`, …) — zie
-   [Taalvarianten](catalogus-en-koormappen/#taalvarianten-op-de-uitvoeringsvorm).
+   [Taalvarianten](../catalogus-en-koormappen/#taalvarianten-op-de-uitvoeringsvorm).
    Gebruik geen losse `-nl`.
 2. Er is een **bruikbaar bronbestand**: basispartituur-`.mscz`, `.vsa`,
    `.mvsa`, handmatig `.mscz` (later `manueel` / `manual`), of
@@ -97,11 +97,11 @@ cd /d C:\Git\orthodox-ronl\bibliotheek
 bieb accepteer
 ```
 
-Daarna fase [Catalogus](catalogus/): producten maken en
+Daarna fase [Catalogus](../catalogus/): producten maken en
 `scripts\check.cmd --strict`.
 
-HOW: [Opnemen in de catalogus](../publiceren/1-opnemen-in-catalogus/).
-Werktraject: [Opnemen](../werktrajecten/opnemen-in-catalogus/).
+HOW: [Opnemen in de catalogus](../../publiceren/1-opnemen-in-catalogus/).
+Werktraject: [Opnemen](../../werktrajecten/opnemen-in-catalogus/).
 
 ## Overzicht op de site
 

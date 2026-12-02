@@ -30,20 +30,27 @@ translit-SVG-siblings:
 
 | Broninhoud op het blad | Extra bestanden naast `index.md.pdf` |
 | ---------------------- | ------------------------------------ |
-| Puur Nederlands        | `index.md.translit-ksl.pdf`          |
-| Puur kerkslavisch      | `index.md.translit-nls.pdf`          |
-| Hybride (NL+Ksl in één bron) | nls- én ksl-PDF, plus `index.md.translit-beide.pdf` uit `.translit.svg` |
-| Hybride (nl + ksl)     | beide                                |
+| Puur Nederlands        | `index.md.translit-cyrl.pdf`          |
+| Puur kerkslavisch      | `index.md.translit-latn.pdf`          |
+| Hybride (Nederlands + Kerkslavisch in één bron) | latn- én cyrl-PDF, plus `index.md.translit-beide.pdf` uit `.translit.svg` |
+
+**VSA of partituur.** Heeft een stuk op het blad beide, dan maakt `pdf.cmd`
+voor elke andere keuze ook `index.md.weergave-<letters>.pdf` (letters `v` /
+`p`, één per wisselbaar stuk, van boven naar beneden). Het download-icoon
+kiest vanzelf het juiste bestand. `check` eist deze bestanden ook. Grens: 4
+wisselbare stukken per pagina; zie
+`docs\specs\schermpartituur.md` §2.1.
 
 Ontbreekt de bijbehorende `{bron}.translit-*.svg`, dan exporteert
 `pdf.cmd` die SVG onderweg (MuseScore bij `.mvsa`). Op de site volgt
 het **download-icoon** de translit-knoppen (geen knop → basis-PDF;
-**Ксл→Nls** kiest de Nls-PDF, **Nls→Ксл** de Ksl-PDF). **Ксл** is Ksl
-in Cyrillische letters. `check --strict`
+**Ксл→Latn** kiest de PDF `translit-latn`, **Nls→Кирл** de PDF
+`translit-cyrl`). `check --strict`
 eist de translit-PDF’s nog niet; wél de basis-`index.md.pdf`.
 
-Dit commando hoort niet bij `products`, `products --kinds all` of de
-Pages-build. **Volgorde:** eerst catalogus-siblings vernieuwen met
+Dit commando hoort niet bij `products` of `products --kinds all`. Voor de
+site hoef je het niet zelf te draaien: GitHub bouwt de blad-PDF's met
+dezelfde code (zie [Op de site](#op-de-site)). **Volgorde:** eerst catalogus-siblings vernieuwen met
 [products](../products/) (`.mvsa.svg` / `.vsa.svg` / `.mscz.svg` en
 eventuele translit-SVG’s), daarna pas `pdf.cmd`. Zo gebruikt de
 pagina-PDF de verse product-SVG’s. Ontbreekt of is een sibling-SVG
@@ -52,10 +59,7 @@ verouderd (herkomststempel past niet bij de bron), dan exporteert
 van `products`. Gewijzigde koormap-`index.md` meenemen na een git-edit:
 [products-changed](../products-changed/). De pagina-PDF maak je lokaal
 uit de **notatiebronnen**, de sibling-SVG’s en de Markdown-layout.
-Op de site: lokale PDF als die in de build zit (WIP), anders R2
-`production/`. Op `main` geen blad-PDF’s in git; na stabiele upload:
-[r2-pdf-upload](../r2-pdf-upload/) en [r2-pdf-opschonen](../r2-pdf-opschonen/)
-`--apply`. Op development mag een WIP-PDF wél in git. MuseScore 4 is
+MuseScore 4 is
 nodig voor `.mvsa`/`.mscz`-SVG-export (en dus zodra de pagina zulke
 bronnen of `pdf-bijelkaar` gebruikt).
 
@@ -66,17 +70,25 @@ tussenstappen alleen met `--verbose`. Bewuste skips: magenta `SKIP`.
 Catalogus-leaves: ontwerp en restmijlpalen in
 `docs/plans/catalogus-index-md-pdf.md`.
 
+**Gebreken:** als de catalogus-leaf (of via overerving de variant- of
+zangstuk-`_index`, of via `bieb` op een koormap) effectief `gebreken`
+heeft, zet `pdf.cmd` op elke pagina van `index.md.pdf` en van de
+translit-PDF’s een kopstrook plus watermark met de vaste tekst
+«Gebreken - niet als definitief gebruiken». Eerst sibling-SVG’s via
+[products](../products/) vernieuwen, dan pas `pdf.cmd`. Handleiding:
+[Status en check](../../publiceren/2-status-en-check/).
+
 Het **download-icoon** gebruikt die PDF’s. De site stelt een bestandsnaam voor:
 frontmatter `pdf_bestandsnaam`; anders op een koormap `title`, op een catalogus-blad
 de afgeleide bladtitel; anders de mapnaam — zie
 `docs\specs\koormap-paginataal.md`. Bij actieve translit-knop krijgt de
-voorgestelde naam het achtervoegsel « (translit Nls)» of « (translit Ksl)»;
+voorgestelde naam het achtervoegsel « (translit Latn)» of « (translit Cyrl)»;
 op schijf blijven de namen `index.md.pdf` / `index.md.translit-*.pdf`.
 Zonder basis-`index.md.pdf` (en zonder enige translit-PDF) blijft het
 download-icoon weg. Er is geen aparte browser-HTML-afdruk meer via de
 navigatie (dat was hetzelfde als Ctrl+P).
 
-Lange bladen (ook met translit: bronregel + Cyrillisch/Latijn eronder)
+Lange bladen (ook met translit: bronregel + transliteratie eronder)
 worden op A4 **geschaald** op de breedte en zo nodig over meerdere
 bladzijden gesneden. De snede valt tussen VSA-regels (of notenbalken),
 niet door de letters van een regel heen.
@@ -105,7 +117,7 @@ Later: tall scherm-SVG of Score-IR. Plan in VSA-tooling:
 (`index.md.pdf`, plus optioneel translit-varianten). Bron: `.mvsa` /
 `.vsa` / `.mscz` in de catalogusmap — **geen** plakken van
 catalogus-product-PDF’s. Translit-varianten gebruiken
-`*.translit-nls.svg` / `*.translit-ksl.svg`. Binnen `pdf-bijelkaar`: opnieuw
+`*.translit-latn.svg` / `*.translit-cyrl.svg`. Binnen `pdf-bijelkaar`: opnieuw
 exporteren met `mvsa svg --compact`. Vereist MuseScore 4 (bij `.mvsa`/`.mscz`)
 en `pymupdf`.
 
@@ -118,6 +130,29 @@ Catalogus-leaf met alleen een **tekstblad** (`.tekstblad.pdf`): titel uit
 het tekstblad-frontmatter, toelichting uit gewone alinea’s in de leaf-`index.md`,
 daarna de getrimde inhoud van het tekstblad-PDF (onderste witruimte weg),
 idealiter op één A4.
+
+## Op de site
+
+Blad-PDF's staan niet in git. Na een wijziging op `development` of een
+samenvoeging naar `main` bouwt GitHub ze en zet ze op Cloudflare R2; zelf
+uploaden is niet nodig. Zie
+[Blad-PDF op R2](../../publiceren/blad-pdf-op-r2/).
+
+## Inzetregel boven VSA-stukken
+
+Staat een stuk als **VSA-notatie** op het blad, dan komt erboven een kleine
+regel met de beginnoten zoals genoteerd, bijvoorbeeld
+`F majeur; SATB: A,F,C-,F- (mi,do,so-,do-)`: de toonsoort, de notennamen en
+tussen haakjes do-re-mi. Een `+` of `-` betekent een octaaf boven of onder
+het do-octaaf; mol en kruis staan als `♭` en `♯` (`B♭`, `F♯`). Is alleen de melodie bekend, dan bijvoorbeeld
+`F majeur; A (mi)`.
+Bij een partituur staat er geen regel. De noten berekent VSA-tooling; is
+die te oud, dan meldt `pdf.cmd` dat en laat de regel weg. Werk dan je
+VSA-tooling bij en draai `pdf.cmd` met `--force`.
+
+Wie op de site de toonhoogte van Inzet verschuift, krijgt bij de downloadknop
+de verschoven regel; de browser past de PDF dan aan. Het gebouwde bestand
+verandert niet.
 
 # OPTIONS
 
@@ -151,9 +186,10 @@ scripts\pdf.cmd tweede-antifoon\weekdagen\hemelum
 # WHEN
 
 Je hebt de shortcodes op een slot-pagina gezet of gewijzigd en wilt de
-**download-icoon** een actuele pagina-PDF geven. Ook vóór
-push/PR: `check` (en CI) eist die PDF bij bladen met `bieb`/`muziek`
-waar een notatiebron bestaat — zie [check](../check/). Na een
+**download-icoon** lokaal (`serve`) een actuele pagina-PDF geven, of het
+blad vooraf wilt bekijken. Ook vóór
+push/PR: `check --strict` eist lokaal die PDF bij bladen met
+`bieb`/`muziek` waar een notatiebron bestaat — zie [check](../check/). Na een
 notatiewijziging: eerst [products](../products/) voor die bronnen, dan
 `pdf.cmd` voor de bladermap-pagina’s die ernaar verwijzen.
 

@@ -2,15 +2,16 @@
 
 SVG (vorm A), namen gelijk aan VSA-tooling ``derived_svg_output_path``:
 
-- ``{bron}.translit-nls.svg`` — hulpregel Latijn (ksl→nls)
-- ``{bron}.translit-ksl.svg`` — hulpregel Cyrillisch (nl→ksl)
+- ``{bron}.translit-latn.svg`` — regel in Latijns schrift (bij Kerkslavisch)
+- ``{bron}.translit-cyrl.svg`` — regel in Cyrillisch schrift (bij Nederlands)
 - ``{bron}.translit.svg`` — beide richtingen in één partituur (alleen hybride)
 
 Coria-MXL (alleen ``.mvsa``): ``{bron}.translit.mxl`` via
-``mvsa mxl --translit-as-parts`` (extra Nls-/Ksl-parts; één bestand).
+``mvsa mxl --translit-as-parts`` (extra parts per schrift; één bestand).
 Kale ``{bron}.mxl`` blijft zonder hulp-parts.
 
-Welke SVG’s: puur ksl → nls; puur nl → ksl; hybride → nls + ksl + both.
+Welke SVG’s: puur Cyrillisch → latn; puur Latijns → cyrl; hybride → latn +
+cyrl + both.
 Geen Latin/Cyrillisch → geen translit-producten. Geen both voor niet-hybride.
 ``.mscz`` als notatiebron: geen translit-SVG via bibliotheek-products
 (bewust; zie publicatiecontrole). Translit-MXL volgt «er is iets te
@@ -22,6 +23,7 @@ niet via OSMG.
 
 from __future__ import annotations
 
+import re
 import sys
 from pathlib import Path
 
@@ -38,32 +40,38 @@ from product_meta import (
 )
 from street_meta import write_products_meta
 
-MODUS_NLS = "nls"
-MODUS_KSL = "ksl"
+MODUS_LATN = "latn"
+MODUS_CYRL = "cyrl"
 MODUS_BOTH = "both"
 MODUS_BEIDE = "beide"  # pagina-PDF / UI-stand (niet export-CLI)
-META_KEY_NLS = "svg-translit-nls"
-META_KEY_KSL = "svg-translit-ksl"
+META_KEY_LATN = "svg-translit-latn"
+META_KEY_CYRL = "svg-translit-cyrl"
 META_KEY_BOTH = "svg-translit-beide"
 META_KEY_MXL = "mxl-translit"
 
 _META_KEYS = {
-    MODUS_NLS: META_KEY_NLS,
-    MODUS_KSL: META_KEY_KSL,
+    MODUS_LATN: META_KEY_LATN,
+    MODUS_CYRL: META_KEY_CYRL,
     MODUS_BOTH: META_KEY_BOTH,
 }
 
-_EXPORT_MODI = {MODUS_NLS, MODUS_KSL, MODUS_BOTH}
+_EXPORT_MODI = {MODUS_LATN, MODUS_CYRL, MODUS_BOTH}
 
 
-def product_translit_svg(source: Path, modus: str) -> Path:
-    """``lied.vsa`` + ``nls`` → ``lied.vsa.translit-nls.svg``; ``both`` → ``.translit.svg``."""
+def product_translit_svg(
+    source: Path, modus: str, sectie: str | None = None
+) -> Path:
+    """``lied.vsa`` + ``latn`` → ``lied.vsa.translit-latn.svg``; ``both`` → ``.translit.svg``.
+
+    Met *sectie* (alleen ``.mvsa``): ``lied.mvsa@sectie.translit-latn.svg``.
+    """
+    stam = f"{source.name}@{sectie}" if sectie else source.name
     m = (modus or "").casefold()
     if m in {MODUS_BOTH, MODUS_BEIDE}:
-        return source.with_name(f"{source.name}.translit.svg")
-    if m not in {MODUS_NLS, MODUS_KSL}:
-        raise ValueError(f"onbekende translit-modus {modus!r} (nls|ksl|both)")
-    return source.with_name(f"{source.name}.translit-{m}.svg")
+        return source.with_name(f"{stam}.translit.svg")
+    if m not in {MODUS_LATN, MODUS_CYRL}:
+        raise ValueError(f"onbekende translit-modus {modus!r} (latn|cyrl|both)")
+    return source.with_name(f"{stam}.translit-{m}.svg")
 
 
 def product_translit_mxl(source: Path) -> Path:
@@ -89,85 +97,80 @@ def meta_key_for_modus(modus: str) -> str:
     return _META_KEYS[m]
 
 
-def read_source_body(source: Path) -> str:
-    """Tekst voor schriftdetectie (``.vsa``: body zonder YAML-frontmatter)."""
-    raw = source.read_text(encoding="utf-8")
-    if source.suffix.lower() != ".vsa":
-        return raw
-    try:
-        from vsa.yaml_frontmatter import parse_vsa_frontmatter
-
-        _meta, body = parse_vsa_frontmatter(raw)
-        return body
-    except Exception:
-        return raw
-
-
 def translit_modi_for_text(text: str) -> tuple[str, ...]:
     """Welke translit-SVG-modi bij deze brontekst horen (§5a).
 
-    Puur Cyrillisch → ``nls``; puur Latijn → ``ksl``; hybride →
-    ``nls``, ``ksl`` én ``both`` (``.translit.svg``). Nooit both zonder hybride.
+    Puur Cyrillisch → ``latn``; puur Latijns → ``cyrl``; hybride →
+    ``latn``, ``cyrl`` én ``both`` (``.translit.svg``). Nooit both zonder hybride.
     """
     from vsa.transliterate import has_cyrillic, has_latin_letter
 
     cyr = has_cyrillic(text)
     lat = has_latin_letter(text)
     if cyr and lat:
-        return (MODUS_NLS, MODUS_KSL, MODUS_BOTH)
+        return (MODUS_LATN, MODUS_CYRL, MODUS_BOTH)
     if cyr:
-        return (MODUS_NLS,)
+        return (MODUS_LATN,)
     if lat:
-        return (MODUS_KSL,)
+        return (MODUS_CYRL,)
     return ()
 
 
 def translit_modi_for_source(source: Path) -> tuple[str, ...]:
+    """Modi uit de gezongen tekst van een ``.vsa``/``.mvsa``.
+
+    Welke tekst telt (geen stemregels, frontmatter, commentaar of andere talen)
+    bepaalt VSA-tooling; hier komt alleen ``both`` erbij voor hybride stukken.
+    """
     if source.suffix.lower() not in {".vsa", ".mvsa"}:
         return ()
+    from vsa.transliterate import translit_schriften_for_source as sung_modi
+
     try:
-        text = read_source_body(source)
+        modi = sung_modi(source)
     except OSError:
         return ()
-    return translit_modi_for_text(text)
+    if MODUS_LATN in modi and MODUS_CYRL in modi:
+        return (MODUS_LATN, MODUS_CYRL, MODUS_BOTH)
+    return modi
 
 
 def page_translit_modi(sources: list[Path] | tuple[Path, ...]) -> tuple[str, ...]:
-    """Unie van enkelvoudige modi (nls/ksl) over notatiebronnen op één blad."""
+    """Unie van enkelvoudige modi (latn/cyrl) over notatiebronnen op één blad."""
     needed: set[str] = set()
     for source in sources:
         for m in translit_modi_for_source(source):
-            if m in {MODUS_NLS, MODUS_KSL}:
+            if m in {MODUS_LATN, MODUS_CYRL}:
                 needed.add(m)
-    return tuple(m for m in (MODUS_NLS, MODUS_KSL) if m in needed)
+    return tuple(m for m in (MODUS_LATN, MODUS_CYRL) if m in needed)
 
 
 def page_needs_beide_pdf(sources: list[Path] | tuple[Path, ...]) -> bool:
-    """True als het blad zowel Nls- als Ksl-translit nodig heeft (gemengd/hybride)."""
+    """True als het blad zowel latn- als cyrl-translit nodig heeft (gemengd/hybride)."""
     modi = page_translit_modi(sources)
-    return MODUS_NLS in modi and MODUS_KSL in modi
+    return MODUS_LATN in modi and MODUS_CYRL in modi
 
 
 def beide_modus_for_source(source: Path) -> str | None:
     """Welke translit-SVG past bij «beide knoppen» voor deze bron.
 
-    Hybride → ``both`` (``.translit.svg``); puur Ksl → nls; puur Nls → ksl.
+    Hybride → ``both`` (``.translit.svg``); puur Kerkslavisch → latn; puur Nederlands → cyrl.
     ``None`` = kale SVG.
     """
     modi = translit_modi_for_source(source)
     if MODUS_BOTH in modi:
         return MODUS_BOTH
-    if MODUS_NLS in modi:
-        return MODUS_NLS
-    if MODUS_KSL in modi:
-        return MODUS_KSL
+    if MODUS_LATN in modi:
+        return MODUS_LATN
+    if MODUS_CYRL in modi:
+        return MODUS_CYRL
     return None
 
 
 def pagina_translit_pdf_path(md_path: Path, modus: str) -> Path:
-    """``index.md`` + ``nls`` → ``index.md.translit-nls.pdf``."""
+    """``index.md`` + ``latn`` → ``index.md.translit-latn.pdf``."""
     m = (modus or "").casefold()
-    if m not in {MODUS_NLS, MODUS_KSL, MODUS_BEIDE}:
+    if m not in {MODUS_LATN, MODUS_CYRL, MODUS_BEIDE}:
         raise ValueError(f"onbekende translit-modus {modus!r}")
     return md_path.with_name(f"{md_path.name}.translit-{m}.pdf")
 
@@ -189,15 +192,19 @@ def _source_kind_and_generator(source: Path) -> tuple[str, str]:
     return SOURCE_KIND_VSA, GENERATOR_VSA_PDF
 
 
-def export_one_translit_svg(source: Path, modus: str) -> Path:
+def export_one_translit_svg(
+    source: Path, modus: str, sectie: str | None = None
+) -> Path:
     """Roep tooling ``svg --translit`` / ``--translit-modus`` aan; retourneer pad."""
     m = (modus or "").casefold()
     if m == MODUS_BEIDE:
         m = MODUS_BOTH
     if m not in _EXPORT_MODI:
-        raise ValueError(f"onbekende translit-modus {modus!r} (nls|ksl|both)")
-    dest = product_translit_svg(source, m)
+        raise ValueError(f"onbekende translit-modus {modus!r} (latn|cyrl|both)")
+    dest = product_translit_svg(source, m, sectie)
     cmd = [*_cli_for_source(source), str(source), "-o", str(dest)]
+    if sectie:
+        cmd.extend(["--section", sectie])
     if m == MODUS_BOTH:
         # Zonder --translit-modus = beide hulprichtingen (.translit.svg).
         cmd.append("--translit")
@@ -245,6 +252,43 @@ def _stamp_ok_translit_svg(
     return stamp.get(FIELD_SOURCE_SHA, "") == source_hash
 
 
+def remove_obsolete_translit(source: Path) -> list[Path]:
+    """Wis translit-siblings (ook ``@sectie``) die niet meer bij de bron horen.
+
+    Bijv. na een taalcorrectie van hybride naar puur Kerkslavisch.
+    """
+    modi = translit_modi_for_source(source)
+    pattern = re.compile(
+        re.escape(source.name) + r"(@[^/]*?)?\.translit(-latn|-cyrl|-nls|-ksl)?\.(svg|mxl)"
+    )
+    removed: list[Path] = []
+    drop_keys: set[str] = set()
+    for path in sorted(source.parent.iterdir()):
+        match = pattern.fullmatch(path.name)
+        if not match:
+            continue
+        modus = (match[2] or f"-{MODUS_BOTH}")[1:]
+        if match[3] == "mxl":
+            if modi:
+                continue
+            key = META_KEY_MXL
+        else:
+            if modus in modi:
+                continue
+            # Ook oude namen (nls/ksl) horen niet meer bij de bron.
+            key = _META_KEYS.get(modus, f"svg-translit-{modus}")
+        detail(f"  DEL  {path.name} (hoort niet meer bij de bron)")
+        path.unlink()
+        removed.append(path)
+        if not match[1]:
+            drop_keys.add(key)
+    if drop_keys:
+        from vsa.products_meta import drop_product_keys
+
+        drop_product_keys(source, drop_keys)
+    return removed
+
+
 def sync_translit_svgs(
     source: Path,
     *,
@@ -256,6 +300,8 @@ def sync_translit_svgs(
     ``force``: altijd opnieuw exporteren (bijv. na kale bron-SVG-export).
     Retourneert meta-key → pad voor geschreven (of al verse) bestanden.
     """
+    if not dry_run:
+        remove_obsolete_translit(source)
     modi = translit_modi_for_source(source)
     if not modi:
         return {}
@@ -299,6 +345,23 @@ def sync_translit_svgs(
             written["svg"] = main_svg
         write_products_meta(source, written, merge=True)
     return written
+
+
+def restore_whole_piece_svg_meta(source: Path) -> None:
+    """Zet products-meta ``svg``/``svg-translit-*`` terug op hele-stuk-bestanden.
+
+    Een ``--section``-export laat tooling die keys naar het sectiebestand wijzen.
+    """
+    products: dict[str, Path] = {}
+    main_svg = source.with_name(f"{source.name}.svg")
+    if main_svg.is_file():
+        products["svg"] = main_svg
+    for modus in translit_modi_for_source(source):
+        path = product_translit_svg(source, modus)
+        if path.is_file():
+            products[meta_key_for_modus(modus)] = path
+    if products:
+        write_products_meta(source, products, merge=True)
 
 
 def _stamp_ok_translit_mxl(mxl: Path, source_hash: str) -> bool:

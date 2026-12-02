@@ -1,48 +1,55 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "cherubijnenhymne-15c-kastorski-hemelum.mvsa",
-  "bron_sha256": "356d45a18583afdc15c2628f52a4417374730be33d36292f20def3557da4d00f",
-  "generated_at": "2026-11-06T11:39:10+00:00",
+  "bron_sha256": "31a56b1b6f79bab817d67bcb54a110655d4b3868733fe006d035abeaedb7077e",
+  "invoer": {
+    "bron": "31a56b1b6f79bab817d67bcb54a110655d4b3868733fe006d035abeaedb7077e",
+    "woorden": "c80736b8fba70562c056f5b9cde6a8cd3d82e336779135d692214cc3dbb32458",
+    "template": "",
+    "recept": 1,
+    "sha256": "0881a189e596601329eb6d31062f5d1455c870e2f32094635d4d65588bdf05f1"
+  },
+  "generated_at": "2026-11-30T13:43:43+00:00",
   "products": {
     "from-ir": {
       "file": "cherubijnenhymne-15c-kastorski-hemelum.mvsa.from-ir.musicxml",
-      "sha256": "daa408e4f10e8515f53d97fd2d5038d65eb52869a6509783df759393d19e8234",
-      "generated_at": "2026-11-06T11:30:45+00:00"
+      "sha256": "544861e55e7469873742ed768b14b2cb4a0496bbdb11b6b1216baffda6c259ee",
+      "generated_at": "2026-11-29T21:57:14+00:00"
     },
     "lyrics": {
       "file": "cherubijnenhymne-15c-kastorski-hemelum.mvsa.lyrics.txt",
-      "sha256": "5f772559567e49f2b821050480a8f13c22227d23e44fe2205e34ce7ad488bcc0",
-      "generated_at": "2026-11-06T11:30:45+00:00"
+      "sha256": "40cd761c9812cbbdf71cf36828ec983aa52e8ab2155d659fc03d4dff5ec40761",
+      "generated_at": "2026-11-29T21:57:14+00:00"
     },
     "mp3": {
       "file": "cherubijnenhymne-15c-kastorski-hemelum.mvsa.mp3",
-      "sha256": "510eb99033e61e241b52911265a61bc9c2327d40e4d8419d18a921b6e0d1f49d",
-      "generated_at": "2026-11-06T11:30:45+00:00"
+      "sha256": "fad7bb2d8c47c84088ae4f1831692a7490348518a579da22228c6b014a6b0a79",
+      "generated_at": "2026-11-29T21:57:14+00:00"
     },
     "mxl": {
       "file": "cherubijnenhymne-15c-kastorski-hemelum.mvsa.mxl",
-      "sha256": "889a22dd68237c3285354f22f67feb1e6edfc1e0a84080a890106078781f80fe",
-      "generated_at": "2026-11-06T11:30:55+00:00"
+      "sha256": "c8fce005d459bf3afff737ce4ca14e9190b2c4b5e73746cef2490f89db06aa68",
+      "generated_at": "2026-11-29T21:57:22+00:00"
     },
     "mxl-translit": {
       "file": "cherubijnenhymne-15c-kastorski-hemelum.mvsa.translit.mxl",
-      "sha256": "ed4a4bad09a005ef98fdf119643ba0b5418170480a9ba08819ba3e931d63f81a",
-      "generated_at": "2026-11-06T11:30:55+00:00"
+      "sha256": "123edf96491d1dd57ae22ea38858ea926ed35b889487ae873cafcb0f8372817f",
+      "generated_at": "2026-11-29T21:57:22+00:00"
     },
     "score-ir": {
       "file": "cherubijnenhymne-15c-kastorski-hemelum.mvsa.score-ir.json",
-      "sha256": "bfbc772845b95558f7dd6dd6c12cd926db25aaa2580ee52a3be38eb463aa95b0",
-      "generated_at": "2026-11-06T11:30:45+00:00"
+      "sha256": "4cd7ae931fb0ad5e489210f2845531409e8e07276eb4d0c9d565efd729602a04",
+      "generated_at": "2026-11-29T21:57:14+00:00"
     },
     "svg": {
       "file": "cherubijnenhymne-15c-kastorski-hemelum.mvsa.svg",
-      "sha256": "02c04a052e14f7c215d4b13df6f0c1b51fbfa35c0ff72fb6cd31d25690d00065",
-      "generated_at": "2026-11-06T11:39:10+00:00"
+      "sha256": "efb9cf6ae53cf886609b3eb442d7ea63ae81254cc2f1b1387f472cb474896021",
+      "generated_at": "2026-11-30T13:43:43+00:00"
     },
-    "svg-translit-ksl": {
-      "file": "cherubijnenhymne-15c-kastorski-hemelum.mvsa.translit-ksl.svg",
-      "sha256": "56b038b0362208d7ace46747f153eac99460912ce81a656a66c9de08ebcc0352",
-      "generated_at": "2026-11-06T11:30:54+00:00"
+    "svg-translit-cyrl": {
+      "file": "cherubijnenhymne-15c-kastorski-hemelum.mvsa.translit-cyrl.svg",
+      "sha256": "5653901fadc6c33aae2161f866ed36c7b4fa9a6adf15af8986ffbc25717f1ae9",
+      "generated_at": "2026-11-30T13:43:43+00:00"
     }
   }
 }

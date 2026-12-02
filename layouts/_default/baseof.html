@@ -21,16 +21,23 @@
   <link rel="icon" type="image/png" sizes="32x32" href="{{ "images/favicon-32x32.png" | relURL }}">
   <link rel="apple-touch-icon" sizes="180x180" href="{{ "images/apple-touch-icon.png" | relURL }}">
   <link rel="manifest" href="{{ "images/site.webmanifest" | relURL }}">
-  <link rel="stylesheet" href="{{ "css/site.css" | relURL }}">
-  <script src="{{ "js/site-nav.js" | relURL }}" defer></script>
+  <link rel="stylesheet" href="{{ "css/site.css" | relURL }}?v=20261130-popups">
+  <script src="{{ "js/site-nav.js" | relURL }}?v=20261130-popups" defer></script>
   <script src="{{ "js/vsa-size.js" | relURL }}" defer></script>
-  <script src="{{ "js/translit-toggle.js" | relURL }}?v=20261103-pdf-fetch" defer></script>
+  <script src="{{ "js/translit-toggle.js" | relURL }}?v=20261130-pdfinzet" defer></script>
   <script src="{{ "js/score-audio.js" | relURL }}" defer></script>
   <script src="{{ "js/score-bron.js" | relURL }}" defer></script>
+  <script src="{{ "js/inzet-kern.js" | relURL }}?v=20261130-pdfinzet" defer></script>
+  <script src="{{ "js/inzet.js" | relURL }}?v=20261130-pdfinzet" defer></script>
+  <script src="{{ "js/inzet-pdf.js" | relURL }}?v=20261130-pdfinzet" defer></script>
   {{/* OSMD vóór schermstand: ensureOsmd moet bestaan als schermstand panels toont. */}}
   <script src="{{ "js/score-osmd.js" | relURL }}?v=20261030-scherm-load" defer></script>
-  <script src="{{ "js/score-schermstand.js" | relURL }}?v=20261101-no-osmg-force" defer></script>
-  <script src="{{ "js/catalogus-zoek.js" | relURL }}" defer></script>
+  <script src="{{ "js/score-schermstand.js" | relURL }}?v=20261127-weergave" defer></script>
+  <script src="{{ "js/score-scorebron.js" | relURL }}?v=20261127-weergave" defer></script>
+  <script src="{{ "js/catalogus-zoek-kern.js" | relURL }}?v=20261127-zoekdeel2" defer></script>
+  <script src="{{ "js/catalogus-zoek.js" | relURL }}?v=20261127-zoekdeel2" defer></script>
+  <script src="{{ "js/kopieer.js" | relURL }}?v=20261130" defer></script>
+  <script src="{{ "js/tabs.js" | relURL }}?v=20261130" defer></script>
   <script type="module" src="{{ "js/pdf-sheet.js" | relURL }}"></script>
 </head>
 
@@ -44,7 +51,7 @@
               <img src="{{ "images/favicon-32x32.png" | relURL }}" width="26" height="26" alt="">
               <span class="site-logo-text">{{ site.Title }}</span>
             </a>
-            {{ partial "site-chrome-tip-panel.html" (dict "text" "Startpagina van de bibliotheek: uitleg over oefenen, de navigatiebalk en de partituur.") }}
+            {{ partial "site-chrome-tip-panel.html" (dict "text" "Startpagina van de bibliotheek: uitleg voor zangers, koorleiders, beheerders en andere parochies.") }}
           </span>
           {{ partial "site-nav.html" . }}
         </div>
@@ -55,6 +62,8 @@
 
     {{ partial "section-subnav.html" . }}
   </div>
+
+  {{ partial "pdf-r2-development-banner.html" . }}
 
   {{ partial "oefenhoek-header.html" . }}
 

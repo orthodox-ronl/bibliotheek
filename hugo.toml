@@ -8,24 +8,62 @@ enableGitInfo = true
 
 disableKinds = ["taxonomy", "term"]
 
+# Variant «default» is alleen een interne mapnaam: geen eigen pagina. De
+# uitvoeringsvormen hangen op de site direct onder het zangstuk
+# (docs/catalogus-titels.md, § Intern id default).
+[[cascade]]
+  [cascade.build]
+    render = "never"
+    list = "local"
+  [cascade.target]
+    kind = "section"
+    path = "/catalogus/*/default"
+
 # Ruwe inputs + tekstblad-bronnen: geen Hugo-pagina's.
 ignoreFiles = [
   '(?i)[/\\\\]input[/\\\\]',
   '(?i)\\.tekstblad\\.md$',
 ]
 
+# Woordenlijsten (.txt) in data/ zijn voor de tooling, niet voor Hugo: Hugo leest
+# data/ als gegevens en kan .txt niet inlezen. De standaard-mounts staan hier
+# daarom expliciet, met alleen data/ ontdaan van .txt.
+[module]
+  [[module.mounts]]
+    source = "content-source"
+    target = "content"
+  [[module.mounts]]
+    source = "data"
+    target = "data"
+    files = ["! **.txt"]
+  [[module.mounts]]
+    source = "layouts"
+    target = "layouts"
+  [[module.mounts]]
+    source = "static"
+    target = "static"
+  [[module.mounts]]
+    source = "i18n"
+    target = "i18n"
+  [[module.mounts]]
+    source = "archetypes"
+    target = "archetypes"
+  [[module.mounts]]
+    source = "assets"
+    target = "assets"
+
 [params]
-  linksBron = "https://orthodox-ronl.github.io/bron/"
   linksVsaTooling = "https://orthodox-ronl.github.io/VSA-tooling/"
   linksGithub = "https://github.com/orthodox-ronl/bibliotheek"
   feedback_email = "orthodoxronl@duck.com"
 
-  # Blad-PDF: lokaal-eerst, anders R2 production/ (docs/plans/pdf-r2.md).
+  # Blad-PDF: lokaal-eerst, anders R2 (docs/plans/pdf-r2.md).
   # Overlays: hugo.pdf-assets.production.toml / hugo.pdf-assets.preview.toml
   [params.pdfAssets]
     enabled = true
     base = "https://pub-16acc8d1bd9b47b684ae5c7aa3215f1d.r2.dev/"
     preferLocal = true
+    allowDevelopmentOverrides = true
 
 [markup]
   [markup.goldmark]

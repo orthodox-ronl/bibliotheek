@@ -1,13 +1,9 @@
 """Bestand-of-map-invoer voor bibliotheek-CLI's.
 
-**Afspraak** (spiegel VSA-tooling ``vsa.input_paths``): een ``path``-argument
-is óf één bronbestand met de juiste extensie, óf een map waarvan (standaard
-recursief) alle passende bestanden worden verzameld.
-
-CLI-paden: :func:`resolve_user_path` (as-is → ``content-source`` →
-``catalogus`` → ``koormappen``). Logs: :func:`rel_for_log`.
-
-Enkelvoudige uitvoerpaden (``-o`` / ``--output``) alleen bij precies één bron.
+**Norm:** VSA-tooling ``docs/reference/cli/input-pad.md`` (G2).
+Padresolutie delegeert naar ``vsa.input_paths.resolve_cli_path``.
+Lokale ``collect_*`` blijft voor samengestelde suffixes (``.tekstblad.md``)
+en ``names=`` (bijv. ``index.md``). Logs: :func:`rel_for_log`.
 """
 
 from __future__ import annotations
@@ -15,54 +11,16 @@ from __future__ import annotations
 from collections.abc import Iterable, Sequence
 from pathlib import Path
 
-
-class InputPathError(ValueError):
-    """Pad ontbreekt, is geen bestand/map, of past niet bij de extensies."""
+from vsa.input_paths import (  # noqa: F401 — re-export
+    InputPathError,
+    resolve_cli_path,
+    strip_cli_location_suffix,
+)
 
 
 def resolve_user_path(raw: Path | str, *, repo_root: Path) -> Path:
-    """Bestaand bestand of map zoeken voor een CLI-padargument.
-
-    Volgorde (eerste bestaande kandidaat wint):
-
-    1. pad zoals opgegeven (absoluut, of relatief t.o.v. de cwd; bij een
-       relatief pad ook ``repo_root / pad`` als dat iets anders is);
-    2. ``content-source/<pad>`` onder ``repo_root``;
-    3. ``content-source/catalogus/<pad>``;
-    4. ``content-source/koormappen/<pad>``.
-
-    Raises
-    ------
-    InputPathError
-        Geen kandidaat bestaat.
-    """
-    raw_path = Path(raw)
-    root = Path(repo_root)
-    content = root / "content-source"
-    if raw_path.is_absolute():
-        candidates = [raw_path]
-    else:
-        candidates = [
-            raw_path,
-            root / raw_path,
-            content / raw_path,
-            content / "catalogus" / raw_path,
-            content / "koormappen" / raw_path,
-        ]
-
-    seen: set[str] = set()
-    for cand in candidates:
-        try:
-            key = str(cand.resolve())
-        except OSError:
-            key = str(cand)
-        if key in seen:
-            continue
-        seen.add(key)
-        if cand.exists():
-            return cand.resolve()
-
-    raise InputPathError(f"Pad niet gevonden: {raw_path}")
+    """Bestaand bestand of map zoeken (G2 stappen 1–2; canonieke tooling-API)."""
+    return resolve_cli_path(raw, repo_root=repo_root)
 
 
 def rel_for_log(path: Path | str, *, repo_root: Path) -> str:

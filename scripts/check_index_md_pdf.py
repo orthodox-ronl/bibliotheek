@@ -14,6 +14,7 @@ import sys
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
+import weergave
 from index_md_pdf import (
     ROOT,
     PaginaPdfJob,
@@ -28,7 +29,7 @@ FIX_PAGE = "/handleiding/scripts/pdf/"
 
 @dataclass
 class Issue:
-    kind: str  # missing_pdf | stale_pdf | parse_error
+    kind: str  # missing_pdf | stale_pdf | parse_error | grens_weergave
     file: str
     detail: str
 
@@ -83,6 +84,41 @@ def check_job(job: PaginaPdfJob) -> FolderStatus:
                     "index.md.pdf is ouder dan Markdown, notatiebron of product-SVG",
                 )
             )
+    deps_mtime = max(
+        (p.stat().st_mtime for p in job.deps if p.is_file()), default=0.0
+    )
+    for variant in job.variants:
+        if not variant.is_file():
+            issues.append(
+                Issue(
+                    "missing_pdf",
+                    _rel(variant),
+                    "PDF voor een andere weergave-keuze ontbreekt",
+                )
+            )
+        elif variant.stat().st_mtime < deps_mtime:
+            issues.append(
+                Issue(
+                    "stale_pdf",
+                    _rel(variant),
+                    "PDF voor een andere weergave-keuze is verouderd",
+                )
+            )
+    if job.wisselbaar > weergave.MAX_WISSELBAAR:
+        issues.append(
+            Issue(
+                "grens_weergave",
+                _rel(job.md_path),
+                f"{job.wisselbaar} wisselbare stukken (vsa/partituur) op één blad; "
+                f"grens is {weergave.MAX_WISSELBAAR}. Download volgt de keuze "
+                "niet. Eerst opnieuw overleggen (schermpartituur.md §2.1).",
+            )
+        )
+    from ci_producten import WACHT_OP_CI, splits_issues
+
+    issues, wacht = splits_issues("pdf", issues)
+    if wacht:
+        WACHT_OP_CI.append(_rel(job.md_path))
     return FolderStatus(
         dir=_bladermap_key(job.md_path),
         source=_rel(job.md_path),
@@ -168,6 +204,13 @@ def main(argv: list[str] | None = None) -> int:
     bad = [s for s in statuses if not s.ok]
     n_ok = len(statuses) - len(bad)
     from check_report import print_check_findings
+    from ci_producten import WACHT_OP_CI
+
+    if WACHT_OP_CI:
+        print(
+            f"Blad-PDF: {len(WACHT_OP_CI)} blad/bladen ontbreken of zijn verouderd; "
+            "de Pages-bouw maakt ze, de lokale site haalt ze van R2 (geen lokale fout)."
+        )
 
     print_check_findings(
         headline=(

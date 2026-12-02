@@ -330,10 +330,16 @@ class MsczKind:
         svg_stamp_ok = _svg_stamps_ok(source, digest)
         meta_keys = {"mxl", "svg"} if len(svg_outs) <= 1 else {"mxl", "svg-1"}
         mxl_stamp_ok = stamp_ok_or_meta(
-            source, required_keys=meta_keys, stamp_ok=mxl_stamp_ok
+            source,
+            required_keys=meta_keys,
+            stamp_ok=mxl_stamp_ok,
+            stamp_fallback=True,
         )
         svg_stamp_ok = stamp_ok_or_meta(
-            source, required_keys=meta_keys, stamp_ok=svg_stamp_ok
+            source,
+            required_keys=meta_keys,
+            stamp_ok=svg_stamp_ok,
+            stamp_fallback=True,
         )
         mxl_path = mxl if mxl.is_file() else legacy_mxl_for_mscz(source)
         contract = None

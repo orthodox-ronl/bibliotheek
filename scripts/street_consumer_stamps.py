@@ -14,6 +14,7 @@ from pathlib import Path
 from product_meta import (
     FIELD_GENERATED_AT,
     FIELD_GENERATOR,
+    FIELD_PARTITUUR_SHA,
     FIELD_SOURCE_KIND,
     FIELD_SOURCE_SHA,
     GENERATOR_AUDIO,
@@ -21,6 +22,8 @@ from product_meta import (
     SOURCE_KIND_MVSA,
     SOURCE_KIND_PARTITUUR,
     SOURCE_KIND_VSA,
+    read_audio_stamp,
+    read_mvsa_stamp,
     stamp_audio,
     utc_now_iso,
 )
@@ -49,8 +52,14 @@ def restamp_lyrics_sibling(source: Path) -> bool:
         return False
     body = lyrics_body(lyrics)
     src_hash = digest_for_source(source)
-    generated_at = utc_now_iso()
     kind = source_kind_for(source)
+    stempel = read_mvsa_stamp(lyrics)
+    if (
+        stempel.get(FIELD_SOURCE_SHA) == src_hash
+        and stempel.get(FIELD_SOURCE_KIND) == kind
+    ):
+        return False  # stempel klopt al: bestand niet aanraken (geen nieuwe tijd)
+    generated_at = utc_now_iso()
     header = "\n".join(
         [
             f"# {FIELD_SOURCE_SHA}: {src_hash}",
@@ -77,6 +86,10 @@ def restamp_mp3_sibling(source: Path) -> bool:
         return False
     digest = digest_for_source(source)
     kind = _source_kind(source)
+    stempel = read_audio_stamp(mp3)
+    veld = FIELD_PARTITUUR_SHA if kind == SOURCE_KIND_PARTITUUR else FIELD_SOURCE_SHA
+    if stempel.get(veld) == digest and stempel.get(FIELD_SOURCE_KIND) == kind:
+        return False  # stempel klopt al: bestand niet aanraken
     generated_at = utc_now_iso()
     if kind == SOURCE_KIND_PARTITUUR:
         stamp_audio(

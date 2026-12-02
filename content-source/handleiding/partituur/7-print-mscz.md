@@ -27,7 +27,7 @@ template-SATB-blad dat jij handmatig bijhoudt. Het koormap-slot verwijst met
 **Wanneer:** als je bewust **buiten** de basispartituur-spoor werkt. Voor gewoon
 oefenmateriaal (één tekst, automatische Coria, standaardlayout) gebruik je een
 gewone basispartituur-`.mscz` via [standaard-.mscz](../3-standaard-mscz/) en
-[PDF en Coria](../5-pdf-en-coria/), of een eenstemmige `.vsa` via
+[Coria en SVG](../5-pdf-en-coria/), of een eenstemmige `.vsa` via
 [.vsa schrijven](../../vsa/1-vsa-schrijven/).
 
 Voorbeelden in de catalogus:

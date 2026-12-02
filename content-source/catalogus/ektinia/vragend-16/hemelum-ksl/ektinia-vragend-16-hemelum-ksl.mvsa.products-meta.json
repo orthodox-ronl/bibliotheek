@@ -1,43 +1,55 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "ektinia-vragend-16-hemelum-ksl.mvsa",
-  "bron_sha256": "dcdaf94192c4930fb61d382f4b9323627bb751b7c952ef3acc100383ebaa4042",
-  "generated_at": "2026-11-02T15:06:56+00:00",
+  "bron_sha256": "85ac26637578042798d045a416e5f03f9bbe01f8cc662455d2e7a2596c614191",
+  "invoer": {
+    "bron": "85ac26637578042798d045a416e5f03f9bbe01f8cc662455d2e7a2596c614191",
+    "woorden": "483d97f6bfc3d58b20e2786617c9bff30c0c457c84aeb4ab4f746c604f0709ab",
+    "template": "",
+    "recept": 1,
+    "sha256": "890dcd2ab1a2a53883d231ea0c04afb81987f3c02b7faa7bf5fd2aee17003146"
+  },
+  "generated_at": "2026-11-30T13:45:45+00:00",
   "products": {
     "from-ir": {
       "file": "ektinia-vragend-16-hemelum-ksl.mvsa.from-ir.musicxml",
       "sha256": "8ce00f2ac90fd6b1e20ff6b1304d21937c17cb22c68012e916344e5732e8a900",
-      "generated_at": "2026-11-02T14:18:34+00:00"
+      "generated_at": "2026-11-29T22:01:50+00:00"
     },
     "lyrics": {
       "file": "ektinia-vragend-16-hemelum-ksl.mvsa.lyrics.txt",
-      "sha256": "5d5faae2bb31e17bc114fd179eb24a0c36cee7c8ae47a072b7cf274673f23fe6",
-      "generated_at": "2026-11-02T14:18:34+00:00"
+      "sha256": "07aa031f2f329251bfb6d22a1927b492dab673cbf0270f94a88805c817591d89",
+      "generated_at": "2026-11-29T22:01:50+00:00"
     },
     "mp3": {
       "file": "ektinia-vragend-16-hemelum-ksl.mvsa.mp3",
-      "sha256": "44c280e639cd581bb12026d16e6418121f3fc6f1ddc9de67cac76d5d92da8f72",
-      "generated_at": "2026-11-02T14:18:34+00:00"
+      "sha256": "6ae9601c1626c94b04ee9c1a4611d33a374cfbfdba22aa9c7a521692b351fed5",
+      "generated_at": "2026-11-29T22:01:50+00:00"
     },
     "mxl": {
       "file": "ektinia-vragend-16-hemelum-ksl.mvsa.mxl",
-      "sha256": "76aec930dca7eb4e18dce2628be6354a87ffde8b769fbdc9c32efb644f5d912d",
-      "generated_at": "2026-11-02T14:18:34+00:00"
+      "sha256": "d5adfdf22c47c744870d5aa08b9481ae159285241cab372fcc7654998aabb23a",
+      "generated_at": "2026-11-29T22:01:55+00:00"
     },
     "mxl-translit": {
       "file": "ektinia-vragend-16-hemelum-ksl.mvsa.translit.mxl",
-      "sha256": "23b852ad729634f4cc715dab27588936e69efb98340ffa51ea4c51c0d272ae34",
-      "generated_at": "2026-11-02T13:44:38+00:00"
+      "sha256": "5436d50d27761b4f636734af6b4eccfc127df5dbda124606015278b62cf98eae",
+      "generated_at": "2026-11-29T22:01:55+00:00"
     },
     "score-ir": {
       "file": "ektinia-vragend-16-hemelum-ksl.mvsa.score-ir.json",
       "sha256": "16d338910f2214a477f7c866b5131d364c0f52a32f2889c7cf2cdafc7c8a4fd9",
-      "generated_at": "2026-11-02T14:18:34+00:00"
+      "generated_at": "2026-11-29T22:01:50+00:00"
     },
     "svg": {
       "file": "ektinia-vragend-16-hemelum-ksl.mvsa.svg",
-      "sha256": "c17a8546d641e298d4ba4730ffa2c61ff5283627e791b58225cfefc947db3fb5",
-      "generated_at": "2026-11-02T15:06:56+00:00"
+      "sha256": "8f5bda644a211ba44e760d912e7bf4a1373bf8072882d397808aff832f88e3c6",
+      "generated_at": "2026-11-30T13:45:45+00:00"
+    },
+    "svg-translit-latn": {
+      "file": "ektinia-vragend-16-hemelum-ksl.mvsa.translit-latn.svg",
+      "sha256": "f7a45e6f51a3c9ef4c028c748098958ead38660bc31aee1ff5923a6e14afa76c",
+      "generated_at": "2026-11-30T13:45:45+00:00"
     }
   }
 }

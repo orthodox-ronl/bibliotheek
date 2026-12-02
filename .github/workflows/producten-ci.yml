@@ -1,0 +1,165 @@
+# Producten die MuseScore nodig hebben (svg, mscz-afgeleiden, import) maken in CI.
+#
+# Besluit Riek (2026-11-30): MuseScore op Linux geeft net andere notenplaatjes
+# dan op Windows (paginahoogte, lettertype). Om geen wisselspel te krijgen
+# maakt CI deze producten; de uitvoer komt als branch + pull request, nooit
+# rechtstreeks in development.
+#
+# Start: automatisch bij een push naar development waarin een bron (.mscz,
+# .mvsa, .vsa) verandert; of handmatig (Actions -> «Producten in CI» -> Run
+# workflow; «pad» leeg = hele catalogus, «force» = ook wat vers is opnieuw
+# maken). De CI maakt alleen wat ontbreekt of verouderd is en zet het in een
+# pull request (branch ci/producten-<run>). Push op de tak ci-producten-proef
+# maakt één stuk opnieuw en bewaart het alleen als artifact (proef).
+
+name: Producten in CI
+
+on:
+  workflow_dispatch:
+    inputs:
+      pad:
+        description: "Map of bronbestand (leeg = hele catalogus)"
+        required: false
+        default: ""
+      kinds:
+        description: "Soorten (komma-lijst)"
+        required: false
+        default: "mvsa,mscz"
+      force:
+        description: "Ook verse MuseScore-producten (svg) opnieuw maken"
+        type: boolean
+        default: false
+  push:
+    branches: [development, ci-producten-proef]
+    # Alleen als een bron verandert (niet bij de svg's van de CI zelf: geen lus).
+    paths:
+      - 'content-source/catalogus/**/*.mscz'
+      - 'content-source/catalogus/**/*.mvsa'
+      - 'content-source/catalogus/**/*.vsa'
+      - '.github/workflows/producten-ci.yml'
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: producten-ci
+  cancel-in-progress: false
+
+jobs:
+  maak:
+    name: Producten maken
+    runs-on: ubuntu-24.04  # vast: libs voor MuseScore verschillen per Ubuntu-versie
+    env:
+      # Standaard de hele catalogus (maakt alleen wat ontbreekt of verouderd is);
+      # push op de proefbranch: één stuk, alleen een artifact.
+      PAD: ${{ inputs.pad || (github.ref_name == 'ci-producten-proef' && 'content-source/catalogus/onze-vader/default/hemelum') || 'content-source/catalogus' }}
+      KINDS: ${{ inputs.kinds || 'mvsa,mscz' }}
+      FORCE: ${{ inputs.force && '--force-musescore' || '' }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Checkout VSA-tooling (gepind)
+        shell: bash
+        run: |
+          ref="$(tr -d '[:space:]' < vsa-tooling.pin | head -n1)"
+          echo "TOOLING_REF=$ref" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v5
+        with:
+          repository: orthodox-ronl/VSA-tooling
+          path: vendor/VSA-tooling
+          ref: ${{ env.TOOLING_REF }}
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+
+      - name: Installeer vsa-tool
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e "vendor/VSA-tooling[rendering]" "pypdf>=5.0"
+          vsa --version
+
+      - name: Installeer MuseScore (AppImage)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Alleen wat MuseScore voor svg/mxl nodig heeft (geen ffmpeg/fluidsynth: geen audio in CI).
+          # Een mislukte installatie moet de stap laten falen (eerder verborg '|| true' dat).
+          for poging in 1 2 3; do
+            sudo apt-get update -q \
+              && sudo apt-get install -y -q --fix-missing xvfb libnss3 libasound2t64 \
+                   libxkbcommon-x11-0 libxcb-cursor0 libegl1 libopengl0 libglx0 \
+                && break
+            echo "apt poging $poging mislukt"; sleep 20
+          done
+          tag=$(gh release list -R musescore/MuseScore --limit 30 --json tagName,isPrerelease --jq '[.[]|select(.isPrerelease|not)|select(.tagName|startswith("v4"))][0].tagName')
+          echo "MuseScore release: $tag"
+          gh release download "$tag" -R musescore/MuseScore -p '*x86_64.AppImage' -D /tmp/ms
+          chmod +x /tmp/ms/*.AppImage
+          printf '%s\n' '#!/bin/bash' 'export QT_QPA_PLATFORM=offscreen' 'exec xvfb-run -a "$(ls /tmp/ms/*.AppImage | head -1)" --appimage-extract-and-run "$@"' | sudo tee /usr/local/bin/mscore >/dev/null
+          sudo chmod +x /usr/local/bin/mscore
+          mscore --version
+
+      - name: Installeer lettertype Source Sans 3 (zoals in de partituren)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # De partituren gebruiken Source Sans 3. Zonder dit lettertype kiest MuseScore
+          # op Linux een ander lettertype met andere letterbreedtes (lyrics te dicht op elkaar).
+          mkdir -p /tmp/ssp ~/.local/share/fonts
+          gh release download -R adobe-fonts/source-sans -p 'OTF-*.zip' -D /tmp/ssp
+          unzip -q -o /tmp/ssp/*.zip -d /tmp/ssp/uit
+          find /tmp/ssp/uit -name '*.otf' -path '*OTF*' ! -name '*Italic*' -exec cp {} ~/.local/share/fonts/ \;
+          fc-cache -f
+          fc-list | grep -i "Source Sans 3" | head -3
+          fc-list | grep -qi "Source Sans 3" || { echo "Source Sans 3 niet gevonden"; exit 1; }
+
+      - name: Maak producten
+        run: |
+          python scripts/products.py "$PAD" --kinds "$KINDS" --reasons missing,stale $FORCE --skip-post -y
+
+      - name: Wat is er veranderd?
+        id: wijz
+        run: |
+          git add -A content-source
+          git status --short | head -50
+          n=$(git status --short | wc -l)
+          echo "aantal=$n" >> "$GITHUB_OUTPUT"
+          mkdir -p /tmp/uit
+          git diff --cached --stat | tail -5 | tee /tmp/uit/samenvatting.txt
+
+      - name: Bewaar resultaat (artifact)
+        if: steps.wijz.outputs.aantal != '0'
+        uses: actions/upload-artifact@v4
+        with:
+          name: producten
+          path: |
+            content-source/**/*.svg
+            content-source/**/*.products-meta.json
+          retention-days: 7
+
+      - name: Branch + pull request (alleen bij handmatig starten)
+        if: github.ref_name != 'ci-producten-proef' && steps.wijz.outputs.aantal != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          branch="ci/producten-${GITHUB_RUN_ID}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git commit -m "producten: opnieuw gemaakt in CI (MuseScore op Linux)"
+          git push origin "$branch"
+          gh pr create --base development --head "$branch" \
+            --title "Producten opnieuw gemaakt in CI (run ${GITHUB_RUN_ID})" \
+            --body "Automatisch gemaakt door de workflow «Producten in CI». Pad: \`$PAD\`, soorten: \`$KINDS\`." \
+            || echo "::warning::PR maken lukte niet; de branch $branch staat er wel (Settings -> Actions -> 'Allow GitHub Actions to create pull requests')."
+          # Een push/PR door GITHUB_TOKEN start geen workflows; zonder de vereiste check
+          # blijft de PR geblokkeerd. Handmatig starten (workflow_dispatch) mag wel.
+          gh workflow run pages.yml --ref "$branch" || echo "::warning::vereiste check niet gestart"
+          # Daarna vanzelf mergen zodra de vereiste check groen is (geen handwerk).
+          gh pr merge "$branch" --auto --merge \
+            || echo "::warning::auto-merge niet aangezet; de PR moet met de hand gemerged worden."

@@ -19,6 +19,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bieb_fs  # noqa: E402
 from catalogus import (  # noqa: E402
+    leaf_url_regel,
     CATALOGUS_ROOT,
     REPO_ROOT,
     derived_leaf_link_title,
@@ -200,8 +201,10 @@ def write_tekstblad_source(
 
 
 def section_index_text(title: str) -> str:
+    # Lege titel (variant ``default``): dan geen title/linkTitle schrijven.
+    titles = f"title: \"{title}\"\nlinkTitle: \"{title}\"\n" if title else ""
     return (
-        f"---\ntitle: \"{title}\"\nlinkTitle: \"{title}\"\n"
+        f"---\n{titles}"
         "nav_sort: weight\npublicatiestatus: concept\n"
         "automatische_inhoud: true\n---\n"
     )
@@ -220,7 +223,8 @@ def leaf_index_text(
     link = link_title or default_link_title(ident)
     # Geen Markdown-``#``: catalogus toont al template-H1 (catalogus-titels).
     return (
-        f"---\ntitle: \"{title}\"\nlinkTitle: \"{link}\"\n"
+        f"---\n{leaf_url_regel(ident)}"
+        f"title: \"{title}\"\nlinkTitle: \"{link}\"\n"
         f"publicatiestatus: {status}\n"
         f"{handmatig}"
         "automatische_inhoud: false\n---\n\n"
@@ -964,14 +968,17 @@ def resolve_bestanden_en_stub(
 
 
 def build_parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(
+    from cli_help import make_parser
+
+    p = make_parser(
+        prog="bieb accepteer",
         description=(
             "Neem .mscz / .vsa / .mvsa / .tekstblad.md (en optioneel PDF/MXL) op in "
             "content-source/catalogus onder een catalogus-id. "
             "Pad: één bestand óf een map (recursief primaire bronnen → batch). "
             "Zonder argumenten: eerst bestand (validatie + id uit stam), daarna id. "
             "Typ ? voor uitleg."
-        )
+        ),
     )
     p.add_argument(
         "ident",

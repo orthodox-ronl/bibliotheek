@@ -1,48 +1,55 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "communievers-looft-de-heer-in-de-hemelen-hemelum.mvsa",
-  "bron_sha256": "a8a79bd759d22cd4cbc3ffaeb8a6e4399c963865cfdfdf3ea8d33150a3078d33",
-  "generated_at": "2026-11-06T11:39:25+00:00",
+  "bron_sha256": "7652a6e4bead6b4c3fce00a9bba43e68aa501410d06a7d97ce28d470a7445610",
+  "invoer": {
+    "bron": "7652a6e4bead6b4c3fce00a9bba43e68aa501410d06a7d97ce28d470a7445610",
+    "woorden": "de61f89a83b725da5e5e9a565aeaa9cb57dcdf97c43ef7eb4d48cde8554f8fdb",
+    "template": "",
+    "recept": 1,
+    "sha256": "d9dc8772927ddc5034551e387a51626ebe5990732315b30c553d3d0cc3ee83ae"
+  },
+  "generated_at": "2026-11-30T13:44:03+00:00",
   "products": {
     "from-ir": {
       "file": "communievers-looft-de-heer-in-de-hemelen-hemelum.mvsa.from-ir.musicxml",
       "sha256": "adddf566e11b6f20daf3dc5e0080dc0fe6858197eb9bf68264da729fb13c319b",
-      "generated_at": "2026-11-06T11:31:17+00:00"
+      "generated_at": "2026-11-29T21:57:42+00:00"
     },
     "lyrics": {
       "file": "communievers-looft-de-heer-in-de-hemelen-hemelum.mvsa.lyrics.txt",
-      "sha256": "c565422ed9c7c64dd0abf27a45fe08b1e179c1d7e7e65a295b19ffd7005fdb53",
-      "generated_at": "2026-11-06T11:31:17+00:00"
+      "sha256": "d1feb0f097cadfb2a21ff8944dda586278e4f20cd97bb10b0f054cacb26a6ea6",
+      "generated_at": "2026-11-29T21:57:42+00:00"
     },
     "mp3": {
       "file": "communievers-looft-de-heer-in-de-hemelen-hemelum.mvsa.mp3",
-      "sha256": "540ce221d205d159d8f71ff9be0689e71f42af48c2266523a41ebc2cb31d72f2",
-      "generated_at": "2026-11-06T11:31:17+00:00"
+      "sha256": "5304147dbc27083f53f9538de878c915bfa9c8e0f08680fd9a1c63ed265c6670",
+      "generated_at": "2026-11-29T21:57:42+00:00"
     },
     "mxl": {
       "file": "communievers-looft-de-heer-in-de-hemelen-hemelum.mvsa.mxl",
-      "sha256": "7be6345c32ddf29c03ad87886b39fc1d800346a3bc435216d893a45f51f7a858",
-      "generated_at": "2026-11-06T11:31:23+00:00"
+      "sha256": "c6e220ef6429d41da9a736245014c9aac0cf413c84f134bd4e6c8113fb3b0d03",
+      "generated_at": "2026-11-29T21:57:47+00:00"
     },
     "mxl-translit": {
       "file": "communievers-looft-de-heer-in-de-hemelen-hemelum.mvsa.translit.mxl",
-      "sha256": "4bc256d4e4df34e3bb1ba6266cf07149e5d29867d5c4d8dd1511f9eedfc24d04",
-      "generated_at": "2026-11-06T11:31:23+00:00"
+      "sha256": "b82a926465918c67d3020cc9cb775b07088fbd5050c66e895d1aacf0b22e478f",
+      "generated_at": "2026-11-29T21:57:47+00:00"
     },
     "score-ir": {
       "file": "communievers-looft-de-heer-in-de-hemelen-hemelum.mvsa.score-ir.json",
       "sha256": "76a7f4a2c43c8b0b136569961450719a66e1210d216cdc7f72a649afa30a18e1",
-      "generated_at": "2026-11-06T11:31:17+00:00"
+      "generated_at": "2026-11-29T21:57:42+00:00"
     },
     "svg": {
       "file": "communievers-looft-de-heer-in-de-hemelen-hemelum.mvsa.svg",
-      "sha256": "8dc9ba1cdc56bd56198c3ef81d7e02f865237d4690466f5af83a2bb849c79aac",
-      "generated_at": "2026-11-06T11:39:25+00:00"
+      "sha256": "a6e17070daa83e4b6842fcf116424e4b4d2bf1799fd726caaca4925f70944e33",
+      "generated_at": "2026-11-30T13:44:03+00:00"
     },
-    "svg-translit-ksl": {
-      "file": "communievers-looft-de-heer-in-de-hemelen-hemelum.mvsa.translit-ksl.svg",
-      "sha256": "779cd8940d564908bbf64aaa7f9fb1559b0e1c87426d25f6a2c10c4dc073ecfc",
-      "generated_at": "2026-11-06T11:31:23+00:00"
+    "svg-translit-cyrl": {
+      "file": "communievers-looft-de-heer-in-de-hemelen-hemelum.mvsa.translit-cyrl.svg",
+      "sha256": "0b07dc44b3b9ba82993f26a399d35045ccc83e253c7851949b2bf64db9d17471",
+      "generated_at": "2026-11-30T13:44:03+00:00"
     }
   }
 }

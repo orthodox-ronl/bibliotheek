@@ -189,6 +189,36 @@ def _stamp_issues(mvsa: Path, digest: str) -> list[Issue]:
     return issues
 
 
+def _append_svg_issues(issues: list[Issue], mvsa: Path, digest: str) -> None:
+    """svg en translit-svg staan niet (altijd) in de sidecar-sleutels.
+
+    Zelfde regels als ``sync_mvsa_products`` (``svg_fresh``/``translit_svgs_fresh``),
+    zodat check en plan niet uit elkaar lopen.
+    """
+    from sync_mvsa_products import svg_fresh
+    from translit_svg_products import translit_modi_for_source, translit_svgs_fresh
+
+    from sync_mvsa_products import mvsa_svg_outputs
+
+    if not mvsa_svg_outputs(mvsa):
+        issues.append(
+            Issue(
+                "missing_svg",
+                _rel(product_svg_for_mvsa(mvsa)),
+                "SVG ontbreekt (nodig voor de blad-PDF's; de CI maakt hem)",
+            )
+        )
+    elif not svg_fresh(mvsa, digest):
+        svg = product_svg_for_mvsa(mvsa)
+        issues.append(
+            Issue("stale_svg", _rel(svg), "SVG ouder dan bron (herkomststempel/sidecar)")
+        )
+    if translit_modi_for_source(mvsa) and not translit_svgs_fresh(mvsa, digest):
+        issues.append(
+            Issue("stale_svg", _rel(mvsa), "translit-SVG ouder dan bron of onvolledig")
+        )
+
+
 def _append_sectie_issues(
     issues: list[Issue],
     mvsa: Path,
@@ -201,6 +231,10 @@ def _append_sectie_issues(
         product_svg_for_sectie,
     )
     from ensure_bibliotheek_id import id_from_catalogus_path
+    from translit_svg_products import (
+        product_translit_svg,
+        translit_modi_for_source,
+    )
 
     bib = id_from_catalogus_path(mvsa)
     if not bib:
@@ -234,6 +268,22 @@ def _append_sectie_issues(
             label=f"from-ir @{sectie}",
             read_stamp=read_from_ir_musicxml_stamp,
         )
+        for modus in translit_modi_for_source(mvsa):
+            path = product_translit_svg(mvsa, modus, sectie)
+            _check_stamped_product(
+                issues,
+                path=path,
+                digest=digest,
+                missing_kind="missing_sectie_translit_svg",
+                missing_detail=(
+                    f"Sectie-translit-SVG ({path.name}) ontbreekt "
+                    f"(gerefereerd in bieb-id)"
+                ),
+                unstamped_kind="unstamped_sectie_translit_svg",
+                stale_kind="stale_sectie_translit_svg",
+                label=f"translit-{modus} @{sectie}",
+                read_stamp=read_svg_stamp,
+            )
 
 
 def check_one(
@@ -252,7 +302,14 @@ def check_one(
         stamp_issues=lambda: _stamp_issues(mvsa, digest),
         issue_cls=Issue,
     )
+    if not issues:
+        _append_svg_issues(issues, mvsa, digest)
     _append_sectie_issues(issues, mvsa, digest, refs)
+    from ci_producten import WACHT_OP_CI, splits_issues
+
+    issues, wacht = splits_issues("mvsa", issues)
+    if wacht:
+        WACHT_OP_CI.append(_rel(mvsa))
     return FolderStatus(
         dir=_bladermap_key(mvsa),
         source=_rel(mvsa),
@@ -316,6 +373,13 @@ def main() -> int:
     write_status_json(statuses)
     bad = [s for s in statuses if not s.ok]
     from check_report import print_check_findings
+    from ci_producten import WACHT_OP_CI
+
+    if WACHT_OP_CI:
+        print(
+            f"MVSA-producten: {len(WACHT_OP_CI)} bron(nen) met MuseScore-producten "
+            "die de CI maakt (geen lokale fout)."
+        )
 
     print_check_findings(
         headline=(

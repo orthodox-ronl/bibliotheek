@@ -1,33 +1,40 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "tropaar-gregorios-van-utrecht-toon-4-hemelum.vsa",
-  "bron_sha256": "cd1dbb80b1a2018bfd42afd2e6b1cf715f0722f064c8921559557761f0cdd18a",
-  "generated_at": "2026-11-02T15:10:38+00:00",
+  "bron_sha256": "88b9988ed202e88e377d5e4be6a26cd65e70687c9f800258232ab29c012d6763",
+  "invoer": {
+    "bron": "88b9988ed202e88e377d5e4be6a26cd65e70687c9f800258232ab29c012d6763",
+    "woorden": "2fb311e69236c4c4424f771f034b6acddae4f7db0bbd1715b7da7500a42c07fa",
+    "template": "c06117ddd5b1914d95f210d5fb6f272e544f6d3cb5bd548929d6fdf7305a2bd4",
+    "recept": 1,
+    "sha256": "5b73580c827013a126970323f38e1498f1eda281ee497f411caf75564524a57c"
+  },
+  "generated_at": "2026-12-01T10:12:01+00:00",
   "products": {
     "lyrics": {
       "file": "tropaar-gregorios-van-utrecht-toon-4-hemelum.vsa.lyrics.txt",
-      "sha256": "5689b8e6f568f4b02b00be044282409116ac1212ba093a6e057edefcc05390de",
-      "generated_at": "2026-11-02T11:41:33+00:00"
+      "sha256": "09bde0c79ab13daed2f2eccc9f8588494e91c373c7fd56bfa9d13668559cdede",
+      "generated_at": "2026-12-01T10:12:00+00:00"
     },
     "mp3": {
       "file": "tropaar-gregorios-van-utrecht-toon-4-hemelum.vsa.mp3",
-      "sha256": "f1a8bdee45c216f9804d7a7d26133db5da6589371a941e5cab588ef23114dde7",
-      "generated_at": "2026-11-02T11:41:33+00:00"
+      "sha256": "908eaf253210f569ad35a4cc2ef3f8f4a49c17763e0c6b4d38b97f68b751ce75",
+      "generated_at": "2026-12-01T10:12:00+00:00"
     },
-    "mxl": {
-      "file": "tropaar-gregorios-van-utrecht-toon-4-hemelum.vsa.mxl",
-      "sha256": "1232445e60b31adf67fccbdf243b9427f4614fe3b36391da20399d5bb7b7328c",
-      "generated_at": "2026-11-02T11:41:33+00:00"
+    "mvsa": {
+      "file": "tropaar-gregorios-van-utrecht-toon-4-hemelum.vsa.mvsa",
+      "sha256": "ef0b79349e5e648825886701577befc904179ccca02de11851b20a5acfb85798",
+      "generated_at": "2026-12-01T10:12:00+00:00"
     },
     "svg": {
       "file": "tropaar-gregorios-van-utrecht-toon-4-hemelum.vsa.svg",
-      "sha256": "001df48b4a2d7456f5e3447b1d05d1c30e4bea8235688c477d60f7ee6cac0e12",
-      "generated_at": "2026-11-02T15:10:38+00:00"
+      "sha256": "52a48c7797c10831b30a072f441752117465a5bbb17eb95b0f6a9dd4a7c447e4",
+      "generated_at": "2026-12-01T10:12:01+00:00"
     },
-    "svg-translit-ksl": {
-      "file": "tropaar-gregorios-van-utrecht-toon-4-hemelum.vsa.translit-ksl.svg",
-      "sha256": "64acb8f29231af71b874f7ffad345e290809ba88c62828eb3e47c35f386c66c9",
-      "generated_at": "2026-11-02T11:41:33+00:00"
+    "svg-translit-cyrl": {
+      "file": "tropaar-gregorios-van-utrecht-toon-4-hemelum.vsa.translit-cyrl.svg",
+      "sha256": "3a7e101c2718dd6e599fedda5e7ec712f1c27495d4b81b7ff8230f66756d23ef",
+      "generated_at": "2026-12-01T10:12:01+00:00"
     }
   }
 }

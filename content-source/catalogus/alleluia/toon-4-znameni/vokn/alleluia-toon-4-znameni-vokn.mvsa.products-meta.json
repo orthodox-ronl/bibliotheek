@@ -1,48 +1,55 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "alleluia-toon-4-znameni-vokn.mvsa",
-  "bron_sha256": "355d971551719899bfbf6bf13958007a31fbe2835928f8656ec9864a1ddc9b1e",
-  "generated_at": "2026-11-02T15:03:34+00:00",
+  "bron_sha256": "e828103808215e7991b0651eb365783b380ffea3a62ad8824feb4c9ece5607a8",
+  "invoer": {
+    "bron": "e828103808215e7991b0651eb365783b380ffea3a62ad8824feb4c9ece5607a8",
+    "woorden": "8daa2a877b3dd2750bd4d7109310e789902255bfd57b6d377674b69e128efc7a",
+    "template": "",
+    "recept": 1,
+    "sha256": "1b17a325db3b7902c9258ac4d36a094d1f3d7241d3af7c16683569e48e6ff788"
+  },
+  "generated_at": "2026-11-30T13:43:07+00:00",
   "products": {
     "from-ir": {
       "file": "alleluia-toon-4-znameni-vokn.mvsa.from-ir.musicxml",
       "sha256": "9288bfd6da2fb3d8100e812519902714787ecaaafb750beda083e5925b3a1a9d",
-      "generated_at": "2026-11-02T14:50:03+00:00"
+      "generated_at": "2026-11-29T21:55:24+00:00"
     },
     "lyrics": {
       "file": "alleluia-toon-4-znameni-vokn.mvsa.lyrics.txt",
-      "sha256": "32015c8363883738eb265a6e3a245f9971a9ebcfb8ac0ba061d7ba240014327c",
-      "generated_at": "2026-11-02T14:50:03+00:00"
+      "sha256": "cb8006edf927e7d1126bfbf51df9e39998a684b9a7f3bbc47c3b2d114c137d41",
+      "generated_at": "2026-11-29T21:55:24+00:00"
     },
     "mp3": {
       "file": "alleluia-toon-4-znameni-vokn.mvsa.mp3",
-      "sha256": "7c6a63fad8cf4148a1fe4f7a3417a0a1d775705890c754ed7c0be09e6768478f",
-      "generated_at": "2026-11-02T14:50:03+00:00"
+      "sha256": "c12dc9478ea864bfc79bb76813f323aec8d0d4bad4a43aee017b53dd0d33fb32",
+      "generated_at": "2026-11-29T21:55:24+00:00"
     },
     "mxl": {
       "file": "alleluia-toon-4-znameni-vokn.mvsa.mxl",
-      "sha256": "2ff5ab419c0865354bfc83ee7409a8709bbf05969cde04a2b872ba9aa97b4f8a",
-      "generated_at": "2026-11-02T14:50:09+00:00"
+      "sha256": "87499923b9076526ba0f4443daaa335279ee81bdc7c030e3b35c8e5556ed452e",
+      "generated_at": "2026-11-29T21:55:29+00:00"
     },
     "mxl-translit": {
       "file": "alleluia-toon-4-znameni-vokn.mvsa.translit.mxl",
-      "sha256": "0f5f819d679badc81dee4e859dd5344537cb5192a92d34d184fdcb2c5cae34c8",
-      "generated_at": "2026-11-02T14:50:09+00:00"
+      "sha256": "78f641e3f916111e516f7940c4ac40fdea96a314c6df0ecf2523b6a416be6a59",
+      "generated_at": "2026-11-29T21:55:29+00:00"
     },
     "score-ir": {
       "file": "alleluia-toon-4-znameni-vokn.mvsa.score-ir.json",
       "sha256": "ffe09675a6682ef6a81308426130c1d701a3dd5c444f8d163df73340b3a80c89",
-      "generated_at": "2026-11-02T14:50:03+00:00"
+      "generated_at": "2026-11-29T21:55:24+00:00"
     },
     "svg": {
       "file": "alleluia-toon-4-znameni-vokn.mvsa.svg",
-      "sha256": "dd64f05290665058fc3daaa45a7d945b6516ba83aa4ffc107d15880919a9616f",
-      "generated_at": "2026-11-02T15:03:34+00:00"
+      "sha256": "e68c82cf79085bb184aabf736dddea0b0b124798b1d7c0c86dc5e786783e7f87",
+      "generated_at": "2026-11-30T13:43:07+00:00"
     },
-    "svg-translit-ksl": {
-      "file": "alleluia-toon-4-znameni-vokn.mvsa.translit-ksl.svg",
-      "sha256": "32135319307737701345ea71fa926526e6b0b5ba600693feac000bc14abe6209",
-      "generated_at": "2026-11-02T14:50:08+00:00"
+    "svg-translit-cyrl": {
+      "file": "alleluia-toon-4-znameni-vokn.mvsa.translit-cyrl.svg",
+      "sha256": "9151fb6ddadcdee7874125159575b4cd62f19e7d472a8ac2bfa75206aed63442",
+      "generated_at": "2026-11-30T13:43:07+00:00"
     }
   }
 }

@@ -1,48 +1,55 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "alleluia-toon-4-kiev-groningen.mvsa",
-  "bron_sha256": "95d5b60299f3b5c93407cf5937245d150df6bab50cc60e7485817a5a7f3b3503",
-  "generated_at": "2026-11-02T15:02:48+00:00",
+  "bron_sha256": "1620c268aafab1f04a2ca2b82f2633100c8e645c20a53edc0f971b68e5f87f25",
+  "invoer": {
+    "bron": "1620c268aafab1f04a2ca2b82f2633100c8e645c20a53edc0f971b68e5f87f25",
+    "woorden": "8daa2a877b3dd2750bd4d7109310e789902255bfd57b6d377674b69e128efc7a",
+    "template": "",
+    "recept": 1,
+    "sha256": "d54d715c5d4d8b4615d52fa52dc0b150ac384115698c040b56a709e28c48043c"
+  },
+  "generated_at": "2026-11-30T13:43:04+00:00",
   "products": {
     "from-ir": {
       "file": "alleluia-toon-4-kiev-groningen.mvsa.from-ir.musicxml",
       "sha256": "102381b4929f44525e899f406ce55fe17dec77a3656a63110ab678857b385961",
-      "generated_at": "2026-11-02T14:40:40+00:00"
+      "generated_at": "2026-11-29T21:55:13+00:00"
     },
     "lyrics": {
       "file": "alleluia-toon-4-kiev-groningen.mvsa.lyrics.txt",
-      "sha256": "6967a632396a3082c619992ea58b2c93d1cbab96d7b2f6f0cb8030850f22d47d",
-      "generated_at": "2026-11-02T14:40:40+00:00"
+      "sha256": "2102b9fa8700f2f4535903b489f70786deeb0da7f87d0af83e486b72ba84208b",
+      "generated_at": "2026-11-29T21:55:13+00:00"
     },
     "mp3": {
       "file": "alleluia-toon-4-kiev-groningen.mvsa.mp3",
-      "sha256": "76ed8f742c39ed2d35ac1d92f16631e732a23203e9c3ed0f0658e05a2dc9cfa3",
-      "generated_at": "2026-11-02T14:40:40+00:00"
+      "sha256": "577d52c995678c1b5af970a19a51d124c40457882d6e54cd8b4c52ee0766dfa0",
+      "generated_at": "2026-11-29T21:55:13+00:00"
     },
     "mxl": {
       "file": "alleluia-toon-4-kiev-groningen.mvsa.mxl",
-      "sha256": "a31131944292cf8f927e49442a4049f676012e6499ff7f5dcd3982a24d462b94",
-      "generated_at": "2026-11-02T14:40:40+00:00"
+      "sha256": "de4d98fd1dfdd753687cd38d3a58e3a47ab52ab740a996a27c7904f0b9acf01a",
+      "generated_at": "2026-11-29T21:55:18+00:00"
     },
     "mxl-translit": {
       "file": "alleluia-toon-4-kiev-groningen.mvsa.translit.mxl",
-      "sha256": "1e92081b633285cdc3a7ceb6436d65497d1de7b288a299fcad09da55368f93f2",
-      "generated_at": "2026-11-02T14:06:51+00:00"
+      "sha256": "57c8ba78835df951f98bbea57d55a58b5c010f6fb2e41669b6e908687625ebe7",
+      "generated_at": "2026-11-29T21:55:18+00:00"
     },
     "score-ir": {
       "file": "alleluia-toon-4-kiev-groningen.mvsa.score-ir.json",
       "sha256": "41b89006f0c2b7cf5301cb2cbb7543d205f11e321875a563ffbed83c8a15005e",
-      "generated_at": "2026-11-02T14:40:40+00:00"
+      "generated_at": "2026-11-29T21:55:13+00:00"
     },
     "svg": {
       "file": "alleluia-toon-4-kiev-groningen.mvsa.svg",
-      "sha256": "c4d09440432dcdf9fc7d8d252e5229a803563ed04060a8d0ae43fcc4a39431f2",
-      "generated_at": "2026-11-02T15:02:48+00:00"
+      "sha256": "8e93dbf1cae8b5f0b2f91a8211674f972252ac752871f5b43ad7087e08baa406",
+      "generated_at": "2026-11-30T13:43:04+00:00"
     },
-    "svg-translit-ksl": {
-      "file": "alleluia-toon-4-kiev-groningen.mvsa.translit-ksl.svg",
-      "sha256": "e3b4a01d570ef167709821894cda898410a212a9ac0ea8b5a550f422a49063af",
-      "generated_at": "2026-11-02T14:06:50+00:00"
+    "svg-translit-cyrl": {
+      "file": "alleluia-toon-4-kiev-groningen.mvsa.translit-cyrl.svg",
+      "sha256": "09176cff8d6519442c819513976316ce788f2cb0bcb5872cb449990574be4b8e",
+      "generated_at": "2026-11-30T13:43:04+00:00"
     }
   }
 }
