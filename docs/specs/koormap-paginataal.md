@@ -72,6 +72,9 @@ Zonder `.pdf` in die waarde wordt die extensie toegevoegd. Tekens die in
 bestandsnamen niet mogen (`\ / : * ? " < > |`) worden door een streepje
 vervangen.
 
+Optioneel veld `pdf_inzetregel: true|false`: of de inzetregel standaard in de
+download komt ([schermpartituur §2.5](schermpartituur.md)).
+
 Voorbeeld (expliciete downloadnaam, anders dan de paginatitel):
 
 ```yaml
