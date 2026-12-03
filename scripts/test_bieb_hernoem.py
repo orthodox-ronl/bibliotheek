@@ -4,8 +4,33 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pytest
+
 import bieb_hernoem as bh
 import catalogus as cat
+
+# Kleine eigen catalogus, zodat deze tests niet afhangen van de echte inhoud
+# van content-source/catalogus (die verandert bij hernoemen en nieuwe stukken).
+_MINI_LEAVES = (
+    "tropaar/zondag-toon-1/hemelum",
+    "kondak/johannes-de-theoloog-toon-2/liturgikon",
+    "kondak/johannes-de-theoloog-toon-2/hemelum",
+    "cherubijnenhymne/15c-kastorski/hemelum-ksl",
+    "cherubijnenhymne/15c-kastorski/groningen",
+)
+
+
+@pytest.fixture(autouse=True)
+def _mini_catalogus(tmp_path: Path, monkeypatch) -> None:
+    root = tmp_path / "mini-repo"
+    cat_root = root / "content-source" / "catalogus"
+    for leaf in _MINI_LEAVES:
+        folder = cat_root / leaf
+        folder.mkdir(parents=True)
+        (folder / "index.md").write_text("---\ntitle: x\n---\n", encoding="utf-8")
+    monkeypatch.setattr(cat, "CATALOGUS_ROOT", cat_root)
+    monkeypatch.setattr(cat, "REPO_ROOT", root)
+    monkeypatch.setattr(bh, "REPO_ROOT", root)
 
 
 def test_resolve_existing_zangstuk() -> None:
