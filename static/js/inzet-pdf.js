@@ -1,8 +1,9 @@
 /**
- * Inzetregel in de gedownloade blad-PDF laten meeschuiven met de toonhoogte.
- * De PDF merkt elke inzetregel met een verborgen annotatie (index_md_pdf.py);
- * hier wordt die regel in de browser overschreven. Zonder verschuiving, of
- * als er iets misgaat, blijft de PDF zoals gebouwd.
+ * Inzetregel in de gedownloade blad-PDF: weglaten (knop Inzetregel uit) of
+ * laten meeschuiven met de toonhoogte. De PDF merkt elke inzetregel met een
+ * verborgen annotatie (index_md_pdf.py); hier wordt die regel in de browser
+ * afgedekt of overschreven. Anders, of als er iets misgaat, blijft de PDF
+ * zoals gebouwd.
  * Contract: docs/specs/schermpartituur.md §2.5.
  */
 (function () {
@@ -13,6 +14,39 @@
   ];
   var FONT = new URL("../fonts/inzet-dejavu.ttf", document.currentScript.src).href;
   var geladen = null;
+  /* {paginapad: true|false}, alleen waar de keuze afwijkt van het blad. */
+  var OPSLAG = "bibliotheek-inzetregel";
+
+  function vink() {
+    return document.querySelector("[data-inzetregel-keuze]");
+  }
+
+  function keuzes() {
+    try {
+      return JSON.parse(window.localStorage.getItem(OPSLAG)) || {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function bindKeuze() {
+    var vak = vink();
+    if (!vak) return;
+    var pad = window.location.pathname;
+    var standaard = vak.getAttribute("data-standaard") !== "uit";
+    var eigen = keuzes()[pad];
+    vak.checked = typeof eigen === "boolean" ? eigen : standaard;
+    vak.addEventListener("change", function () {
+      var alle = keuzes();
+      if (vak.checked === standaard) delete alle[pad];
+      else alle[pad] = vak.checked;
+      try {
+        window.localStorage.setItem(OPSLAG, JSON.stringify(alle));
+      } catch (e) {
+        /* Zonder opslag geldt de keuze tot de pagina opnieuw geladen wordt. */
+      }
+    });
+  }
 
   function script(src) {
     return new Promise(function (klaar, fout) {
@@ -67,7 +101,8 @@
     return lijst;
   }
 
-  /* regels: {id: nieuwe tekst}. Geeft de aangepaste PDF, of null. */
+  /* regels: {id: nieuwe tekst}, of null om elke inzetregel weg te laten.
+     Geeft de aangepaste PDF, of null. */
   function herschrijf(bytes, regels, fontBytes) {
     var P = window.PDFLib;
     var doc;
@@ -76,22 +111,30 @@
       .then(function (d) {
         doc = d;
         gevonden = plekken(doc, P).filter(function (plek) {
-          return regels[plek.id];
+          return !regels || regels[plek.id];
         });
         if (!gevonden.length) return null;
+        function dek(plek, breed) {
+          plek.pagina.drawRectangle({
+            x: plek.x - 1,
+            y: plek.y - 2.6,
+            width: breed + 2,
+            height: 11.4,
+            color: P.rgb(1, 1, 1),
+          });
+        }
+        if (!regels) {
+          gevonden.forEach(function (plek) {
+            dek(plek, plek.b);
+          });
+          return doc.save();
+        }
         doc.registerFontkit(window.fontkit);
         return doc.embedFont(fontBytes, { subset: false }).then(function (font) {
           gevonden.forEach(function (plek) {
             /* Zelfde streepje als de PDF-bouw (en-dash). */
             var tekst = regels[plek.id].replace(/-/g, "–");
-            var breed = font.widthOfTextAtSize(tekst, 9);
-            plek.pagina.drawRectangle({
-              x: plek.x - 1,
-              y: plek.y - 2.6,
-              width: Math.max(plek.b, breed) + 2,
-              height: 11.4,
-              color: P.rgb(1, 1, 1),
-            });
+            dek(plek, Math.max(plek.b, font.widthOfTextAtSize(tekst, 9)));
             plek.pagina.drawText(tekst, { x: plek.x, y: plek.y, size: 9, font: font });
           });
           return doc.save();
@@ -104,12 +147,13 @@
 
   /* Altijd een PDF terug: de aangepaste, anders het origineel. */
   function pasAan(blob) {
+    var vak = vink();
+    var zonder = !!vak && !vak.checked;
     var inzet = window.__bibliotheekInzet;
-    if (!inzet) return Promise.resolve(blob);
-    return inzet
-      .verschovenRegels()
+    if (!zonder && !inzet) return Promise.resolve(blob);
+    return Promise.resolve(zonder ? null : inzet.verschovenRegels())
       .then(function (regels) {
-        if (!Object.keys(regels).length) return blob;
+        if (regels && !Object.keys(regels).length) return blob;
         return Promise.all([blob.arrayBuffer(), benodigd()])
           .then(function (uit) {
             return herschrijf(uit[0], regels, uit[1]);
@@ -121,11 +165,14 @@
       .catch(function (fout) {
         if (window.console) console.warn("Inzet in PDF:", fout);
         window.alert(
-          "De inzetregel kon niet worden aangepast. Je krijgt de PDF met de tonen zoals genoteerd."
+          zonder
+            ? "De inzetregel kon niet worden weggelaten. Je krijgt de PDF met inzetregel."
+            : "De inzetregel kon niet worden aangepast. Je krijgt de PDF met de tonen zoals genoteerd."
         );
         return blob;
       });
   }
 
+  bindKeuze();
   window.__bibliotheekInzetPdf = { pasAan: pasAan };
 })();

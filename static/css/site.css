@@ -250,6 +250,11 @@ body {
   border-color: #9aabbc;
 }
 
+/* Keuze Inzetregel: één knop, dus rondom dezelfde hoeken. */
+.pagina-acties-inzetregel .pagina-acties-translit-modus > .site-chrome-tip .pagina-acties-translit-modus-text {
+  border-radius: 2px;
+}
+
 .score-scherm-translit-hint {
   margin: 0.75rem 0 0;
   font-size: 0.9rem;
