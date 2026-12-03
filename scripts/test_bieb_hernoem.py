@@ -47,30 +47,30 @@ def test_normalize_backslash_and_repo_prefix() -> None:
 
 def test_resolve_existing_backslash_path() -> None:
     level, slash = cat.resolve_existing_ref(
-        r"cherubijnenhymne\15c-kastorski\hemelum-ksl-trlat"
+        r"cherubijnenhymne\15c-kastorski\hemelum-ksl"
     )
     assert level == "leaf"
-    assert slash == "cherubijnenhymne/15c-kastorski/hemelum-ksl-trlat"
+    assert slash == "cherubijnenhymne/15c-kastorski/hemelum-ksl"
 
 
 def test_resolve_existing_repo_relative_path() -> None:
     level, slash = cat.resolve_existing_ref(
-        r"content-source\catalogus\cherubijnenhymne\15c-kastorski\hemelum-ksl-trlat"
+        r"content-source\catalogus\cherubijnenhymne\15c-kastorski\hemelum-ksl"
     )
     assert (level, slash) == (
         "leaf",
-        "cherubijnenhymne/15c-kastorski/hemelum-ksl-trlat",
+        "cherubijnenhymne/15c-kastorski/hemelum-ksl",
     )
 
 
 def test_resolve_existing_unique_variant_uv_suffix() -> None:
     level, slash = cat.resolve_existing_ref(
-        r"15c-kastorski\hemelum-ksl-trlat"
+        r"15c-kastorski\hemelum-ksl"
     )
     assert level == "leaf"
-    assert slash == "cherubijnenhymne/15c-kastorski/hemelum-ksl-trlat"
+    assert slash == "cherubijnenhymne/15c-kastorski/hemelum-ksl"
     level2, slash2 = cat.resolve_existing_ref(
-        "15c-kastorski-hemelum-ksl-trlat"
+        "15c-kastorski-hemelum-ksl"
     )
     assert (level2, slash2) == (level, slash)
 

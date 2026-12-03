@@ -743,7 +743,9 @@ def test_resolve_svgs_exports_when_missing(tmp_path, monkeypatch) -> None:
     exported: list[Path] = []
     meta_calls: list[tuple] = []
 
-    def fake_export(src: Path, dest: Path, *, compact: bool = False):
+    def fake_export(
+        src: Path, dest: Path, *, compact: bool = False, section: str | None = None
+    ):
         exported.append(dest)
         dest.write_text("<svg/>", encoding="utf-8")
         return [dest]
@@ -777,7 +779,9 @@ def test_resolve_svgs_exports_when_stale(tmp_path, monkeypatch) -> None:
     )
     exported: list[Path] = []
 
-    def fake_export(src: Path, dest: Path, *, compact: bool = False):
+    def fake_export(
+        src: Path, dest: Path, *, compact: bool = False, section: str | None = None
+    ):
         exported.append(dest)
         dest.write_text("<svg>nieuw</svg>", encoding="utf-8")
         return [dest]
