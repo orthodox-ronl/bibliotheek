@@ -3,7 +3,8 @@
 
   Context: dict "score" (Page), optioneel "viewer" (pagina van de shortcode),
   optioneel "position" (shortcode-Position), optioneel "sectie" (@sectie-id),
-  optioneel "weergave" (vsa|partituur van bieb/muziek).
+  optioneel "weergave" (vsa|partituur van bieb/muziek), optioneel "schrift"
+  (latn|cyrl van bieb/muziek: alleen de .vsa, vast in dat schrift).
 */ -}}
 {{- $p := .score -}}
 {{- $viewer := or .viewer $p -}}
@@ -253,8 +254,42 @@
 {{- end -}}
 {{- /* Wisselbaar: beide schermplaatjes (zelfde regel als scripts/weergave.py).
      De pagina-download telt de stukken in documentvolgorde. */ -}}
+{{- /* Vast schrift (koormap-paginataal `schrift=`): alleen het .vsa-plaatje.
+     Het translit-plaatje van een .vsa vervangt de brontekst; staat het stuk al
+     in dat schrift, dan bestaat het niet en telt het gewone .vsa-plaatje. */ -}}
+{{- $schrift := .schrift | default "" -}}
+{{- $vastSvgs := slice -}}
+{{- if $schrift -}}
+  {{- if $sectie -}}
+    {{- errorf "%s: schrift=%q kan niet bij een @sectie (dat is een partituur). Oplossing: laat schrift weg." $loc $schrift -}}
+  {{- end -}}
+  {{- if eq $vanPlek "partituur" -}}
+    {{- errorf "%s: schrift=%q kan niet samen met weergave=\"partituur\". Oplossing: laat een van beide weg." $loc $schrift -}}
+  {{- end -}}
+  {{- $translitSvgs := $musicSvgsTranslitLatn -}}
+  {{- if eq $schrift "cyrl" -}}
+    {{- $translitSvgs = $musicSvgsTranslitCyrl -}}
+  {{- end -}}
+  {{- range $translitSvgs -}}
+    {{- $n := lower . -}}
+    {{- if and (strings.HasSuffix $n (printf ".vsa.translit-%s.svg" $schrift)) (not (strings.Contains $n ".vsa.mvsa.")) -}}
+      {{- $vastSvgs = $vastSvgs | append . -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if not $vastSvgs -}}
+    {{- range $musicSvgs -}}
+      {{- $n := lower . -}}
+      {{- if and (strings.HasSuffix $n ".vsa.svg") (not (strings.Contains $n ".vsa.mvsa.")) -}}
+        {{- $vastSvgs = $vastSvgs | append . -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if not $vastSvgs -}}
+    {{- errorf "%s: schrift=%q gevraagd, maar %s heeft geen .vsa-plaatje. Oplossing: laat schrift weg." $loc $schrift $p.RelPermalink -}}
+  {{- end -}}
+{{- end -}}
 {{- $wisselbaar := false -}}
-{{- if not $sectie -}}
+{{- if and (not $sectie) (not $schrift) -}}
   {{- $heeftVsaSvg := false -}}
   {{- $heeftPartSvg := false -}}
   {{- range $musicSvgs -}}
@@ -273,10 +308,10 @@
 {{- /* Welke translit-blad-PDF's horen bij deze pagina (pagina-acties). Zelfde
      regel als scripts/pdf.cmd: een richting bestaat als een muziekstuk op de
      pagina daarvoor een translit-SVG heeft. */ -}}
-{{- if $musicSvgsTranslitLatn -}}
+{{- if and $musicSvgsTranslitLatn (not $schrift) -}}
   {{- $viewer.Store.Add "translitPdf" (slice "latn") -}}
 {{- end -}}
-{{- if $musicSvgsTranslitCyrl -}}
+{{- if and $musicSvgsTranslitCyrl (not $schrift) -}}
   {{- $viewer.Store.Add "translitPdf" (slice "cyrl") -}}
 {{- end -}}
 {{- /* Knop Inzet (schermpartituur §2.4): vierstemmige from-ir, anders de
@@ -314,6 +349,13 @@
 {{- if or $inzetSrc $melodie }}
 <div class="score-inzet" data-inzet data-inzet-id="{{ $inzetId }}"{{ if $inzetSrc }} data-inzet-src="{{ $inzetSrc }}"{{ else }} data-inzet-midi="{{ $melodie.midi }}" data-inzet-noot="{{ $melodie.noot }}" data-inzet-do="{{ $melodie.do }}" data-inzet-mode="{{ $melodie.mode }}"{{ end }}><button type="button" class="score-inzet-speel" data-inzet-speel aria-pressed="false" title="{{ if $inzetSrc }}Beginnoten S, A, T, B laten horen{{ else }}Alleen de melodie: beginnoot laten horen{{ end }}">{{ if $inzetSrc }}Inzet{{ else }}Inzet 1 stem{{ end }}</button><button type="button" class="score-inzet-kies" data-inzet-kies aria-expanded="false" aria-label="Inzet instellen">±</button></div>
 {{- end }}
+{{- if $schrift }}
+<div class="score-partituur" data-schrift="{{ $schrift }}">
+  {{- range $vastSvgs -}}
+<div class="vsa-container"><img class="vsa-notation" src="{{ . }}" alt="{{ $alt }} ({{ if eq $schrift "cyrl" }}Cyrillisch{{ else }}Latijns{{ end }} schrift)"></div>
+  {{- end -}}
+</div>
+{{- else }}
 <div class="score-partituur" data-scherm-root data-weergave="{{ $weergave }}"{{ if $wisselbaar }} data-wisselbaar{{ end }}>
 {{- $hasSvgView := or (gt (len $musicSvgs) 0) (gt (len $staticSvgs) 0) (gt (len $musicSvgsTranslitAny) 0) -}}
 {{- $hasOsmgView := gt (len $fromIrAny) 0 -}}
@@ -429,6 +471,7 @@
 </div>
 {{- end -}}
 </div>
+{{- end }}
 {{- range $bronPanels -}}
 <div class="score-bron-panel" data-bron-panel="{{ .key }}" data-bron-href="{{ .href }}" hidden>
   <pre class="score-bron-text">{{ .text }}</pre>

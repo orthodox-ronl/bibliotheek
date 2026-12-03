@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "kondak-johannes-shanghai-toon-2-hemelum.vsa",
   "bron_sha256": "6519b692cacb0ded0dd7d9595e37979212aca0d632a11059a9976ab0e554294a",
-  "generated_at": "2026-11-27T15:28:18+00:00",
+  "invoer": {
+    "bron": "6519b692cacb0ded0dd7d9595e37979212aca0d632a11059a9976ab0e554294a",
+    "woorden": "9ca14538bbef61bc8dd578cad7e76ea38506f71d203c50737121d8446cd2df93",
+    "template": "d618d1fcba915095cebb2bde36afcaccc1735d994bec8a03e3555eef2e08790f",
+    "recept": 2,
+    "sha256": "21dce2f88f775f63adee31cc343ea1373f68abaa19b27b5b71e1016c670922d6"
+  },
+  "generated_at": "2026-12-03T21:43:44+00:00",
   "products": {
     "lyrics": {
       "file": "kondak-johannes-shanghai-toon-2-hemelum.vsa.lyrics.txt",
@@ -22,12 +29,12 @@
     "svg": {
       "file": "kondak-johannes-shanghai-toon-2-hemelum.vsa.svg",
       "sha256": "c6db126590ca1a97deaf5e0c421895a91e1911c070de726b31c372f7fb625d5d",
-      "generated_at": "2026-11-27T15:28:18+00:00"
+      "generated_at": "2026-12-03T21:43:44+00:00"
     },
     "svg-translit-cyrl": {
       "file": "kondak-johannes-shanghai-toon-2-hemelum.vsa.translit-cyrl.svg",
-      "sha256": "6a5ca67b2dab30c7c71fe13cb0126744f7bdecee1bec2ac758d65518b0cb9e67",
-      "generated_at": "2026-11-27T15:20:53+00:00"
+      "sha256": "cdc0acd1046a584dbcbc3b50a5b234bd7039c3c00497d75d18f0ede5380b9027",
+      "generated_at": "2026-12-03T21:43:44+00:00"
     }
   }
 }

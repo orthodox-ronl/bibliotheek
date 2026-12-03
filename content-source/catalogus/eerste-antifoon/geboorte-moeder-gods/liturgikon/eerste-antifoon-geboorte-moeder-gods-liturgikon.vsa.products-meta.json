@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "eerste-antifoon-geboorte-moeder-gods-liturgikon.vsa",
   "bron_sha256": "fc209760b6757073fe27cba1bd1eb2179fdcd2950fdca7044276c589d077664d",
-  "generated_at": "2026-11-27T19:47:45+00:00",
+  "invoer": {
+    "bron": "fc209760b6757073fe27cba1bd1eb2179fdcd2950fdca7044276c589d077664d",
+    "woorden": "bc03f5c53aad44c71ec473d25c35857ef5c0246ae6bd427a64724362f4f2ea59",
+    "template": "onbekend",
+    "recept": 2,
+    "sha256": "62552b43290d8955d5d7be123d401e605d48bbb56439c517d044eb3c4b02e785"
+  },
+  "generated_at": "2026-12-03T21:43:40+00:00",
   "products": {
     "lyrics": {
       "file": "eerste-antifoon-geboorte-moeder-gods-liturgikon.vsa.lyrics.txt",
@@ -17,12 +24,12 @@
     "svg": {
       "file": "eerste-antifoon-geboorte-moeder-gods-liturgikon.vsa.svg",
       "sha256": "5899b40b43c0df21f0e148065200a8fb392cd520b656e3c621a608415713bd0e",
-      "generated_at": "2026-11-27T19:47:45+00:00"
+      "generated_at": "2026-12-03T21:43:40+00:00"
     },
     "svg-translit-cyrl": {
       "file": "eerste-antifoon-geboorte-moeder-gods-liturgikon.vsa.translit-cyrl.svg",
-      "sha256": "b2fac6633bacd39179326102fde03df3bc7996d6093077f8e19c9a81c7cf36da",
-      "generated_at": "2026-11-27T19:43:38+00:00"
+      "sha256": "a735199eb5694afbb0afcc2d75dec36253788cc20824d541f179e241315a7583",
+      "generated_at": "2026-12-03T21:43:40+00:00"
     }
   }
 }

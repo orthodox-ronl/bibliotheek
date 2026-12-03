@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "tropaar-tempelgang-moeder-gods-toon-4-hemelum.vsa",
   "bron_sha256": "41fa1b3a051b1591790a774e362b162438227f8879eb5671c5d90519c94f0f3f",
-  "generated_at": "2026-11-28T20:07:49+00:00",
+  "invoer": {
+    "bron": "41fa1b3a051b1591790a774e362b162438227f8879eb5671c5d90519c94f0f3f",
+    "woorden": "17a52ab41acc1377ebda5892d5394e13954b41434526fa57fc094e549d380fe2",
+    "template": "c06117ddd5b1914d95f210d5fb6f272e544f6d3cb5bd548929d6fdf7305a2bd4",
+    "recept": 2,
+    "sha256": "310d1c1102a477e59f33eabb0d2f3a256a788a714806cc9294deb32487ed49a9"
+  },
+  "generated_at": "2026-12-03T21:44:10+00:00",
   "products": {
     "lyrics": {
       "file": "tropaar-tempelgang-moeder-gods-toon-4-hemelum.vsa.lyrics.txt",
@@ -22,12 +29,12 @@
     "svg": {
       "file": "tropaar-tempelgang-moeder-gods-toon-4-hemelum.vsa.svg",
       "sha256": "65876b81ad0685dbe2b2d6082c08562809ab7a65dc8aad6fd8a8ffacd4effc16",
-      "generated_at": "2026-11-28T20:07:49+00:00"
+      "generated_at": "2026-12-03T21:44:10+00:00"
     },
     "svg-translit-cyrl": {
       "file": "tropaar-tempelgang-moeder-gods-toon-4-hemelum.vsa.translit-cyrl.svg",
-      "sha256": "d7a127da75bfeacbe3018b119932da2a185fa58f24aac230becab6cd878777c5",
-      "generated_at": "2026-11-28T20:03:05+00:00"
+      "sha256": "33d03c34bc8c1de393243b8d5a385f5100e87d23af200b2714739e4c0360f3c6",
+      "generated_at": "2026-12-03T21:44:10+00:00"
     }
   }
 }

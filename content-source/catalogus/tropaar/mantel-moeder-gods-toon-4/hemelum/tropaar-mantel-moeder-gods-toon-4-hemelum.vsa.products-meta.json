@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "tropaar-mantel-moeder-gods-toon-4-hemelum.vsa",
   "bron_sha256": "f304baae401657008ac9be4083d27fbb6883991f367afd3e8f4afce5b1c96e8c",
-  "generated_at": "2026-11-27T15:29:29+00:00",
+  "invoer": {
+    "bron": "f304baae401657008ac9be4083d27fbb6883991f367afd3e8f4afce5b1c96e8c",
+    "woorden": "a56241d7b2cb062eba62308e7b3c57f80257da8c38477934ed3545bc10dabcc2",
+    "template": "c06117ddd5b1914d95f210d5fb6f272e544f6d3cb5bd548929d6fdf7305a2bd4",
+    "recept": 2,
+    "sha256": "9681a4c86afa1d25242c6044ff3c579ba0f8b46d75aee140e10a46f40b3f0cfa"
+  },
+  "generated_at": "2026-12-03T21:44:06+00:00",
   "products": {
     "lyrics": {
       "file": "tropaar-mantel-moeder-gods-toon-4-hemelum.vsa.lyrics.txt",
@@ -22,12 +29,12 @@
     "svg": {
       "file": "tropaar-mantel-moeder-gods-toon-4-hemelum.vsa.svg",
       "sha256": "4598b3583bb8f9290e8c60e2ba3f5f960a3d9fd16605976ae2f8e78dfe10bcea",
-      "generated_at": "2026-11-27T15:29:29+00:00"
+      "generated_at": "2026-12-03T21:44:06+00:00"
     },
     "svg-translit-cyrl": {
       "file": "tropaar-mantel-moeder-gods-toon-4-hemelum.vsa.translit-cyrl.svg",
-      "sha256": "48c5f93c04f6bb116feb5ea9c92609dffab157c4d19abe0143ccf2443df45958",
-      "generated_at": "2026-11-27T15:22:55+00:00"
+      "sha256": "ef5dba2224c0fa0f328793f13f341d20cf666f12848cfea02e00d9526b4c54d2",
+      "generated_at": "2026-12-03T21:44:06+00:00"
     }
   }
 }

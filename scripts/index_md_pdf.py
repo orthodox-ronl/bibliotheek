@@ -149,13 +149,19 @@ class MusicItem:
     align: str = "links"  # links | midden | rechts (alleen bij smallere SVG)
     weergave: str | None = None  # weergave= op bieb/muziek
     source: Path | None = None  # gekozen bron bij een wisselbaar stuk
+    schrift: str | None = None  # schrift= op bieb/muziek: .vsa vast in dat schrift
 
     @property
     def key(self) -> str:
-        return str(self.source) if self.source else self.uv_id
+        key = str(self.source) if self.source else self.uv_id
+        return f"{key}#{self.schrift}" if self.schrift else key
 
     def bron(self) -> Path:
-        return self.source or find_notation_source(self.uv_id)
+        if self.source:
+            return self.source
+        if self.schrift:
+            return _vsa_bron(self.uv_id, self.schrift)
+        return find_notation_source(self.uv_id)
 
 
 @dataclass
@@ -221,6 +227,29 @@ def _parse_uitlijning(params: str) -> str | None:
 def _parse_weergave(params: str) -> str | None:
     m = re.search(r"""\bweergave\s*=\s*["'`]([^"'`]*)["'`]""", params)
     return weergave.controleer(m.group(1), "bieb/muziek") if m else None
+
+
+def _parse_schrift(params: str) -> str | None:
+    """``schrift="latn|cyrl"`` op ``bieb``/``muziek`` (of ``None``)."""
+    m = re.search(r"""\bschrift\s*=\s*["'`]([^"'`]*)["'`]""", params)
+    if not m:
+        return None
+    value = m.group(1).strip().lower()
+    if value not in ("latn", "cyrl"):
+        raise ValueError(f'schrift="{m.group(1)}" onbekend; kies latn of cyrl')
+    return value
+
+
+def _vsa_bron(uv_id: str, schrift: str) -> Path:
+    """Bron van het .vsa-plaatje, voor een stuk met ``schrift=``."""
+    if _ref_sectie(uv_id):
+        raise ValueError(f'schrift="{schrift}" kan niet bij een @sectie: {uv_id}')
+    bron = weergave.bronnen_per_weergave(_leaf_dir(uv_id)).get(weergave.VSA)
+    if bron is None or bron.suffix.lower() != ".vsa":
+        raise ValueError(
+            f'schrift="{schrift}" gevraagd, maar {uv_id} heeft geen .vsa-plaatje'
+        )
+    return bron
 
 
 def _parse_onderdeel(params: str) -> str | None:
@@ -981,6 +1010,7 @@ def parse_page_flows(text: str) -> list[PageFlow]:
     stack: list[str] = []
     align_stack: list[str | None] = []  # uitlijning van het openstaande bieb-blok
     weergave_stack: list[str | None] = []  # idem voor weergave=
+    schrift_stack: list[str | None] = []  # idem voor schrift=
     bijelkaar = 0
     inline_vsa_n = 0
     # Alleen groot-koppen die nog vóór enige andere inhoud / bijelkaar staan.
@@ -1035,8 +1065,15 @@ def parse_page_flows(text: str) -> list[PageFlow]:
         pos = end
 
     def add_music(
-        uv_id: str, align: str | None = None, keuze: str | None = None
+        uv_id: str,
+        align: str | None = None,
+        keuze: str | None = None,
+        schrift: str | None = None,
     ) -> None:
+        if schrift and keuze == weergave.PARTITUUR:
+            raise ValueError(
+                f'schrift="{schrift}" kan niet samen met weergave="partituur": {uv_id}'
+            )
         drain_pending()
         current.items.append(
             MusicItem(
@@ -1044,6 +1081,7 @@ def parse_page_flows(text: str) -> list[PageFlow]:
                 compact=bijelkaar > 0,
                 align=align or "links",
                 weergave=keuze,
+                schrift=schrift,
             )
         )
 
@@ -1071,6 +1109,7 @@ def parse_page_flows(text: str) -> list[PageFlow]:
                 if align_stack:
                     align_stack.pop()
                     weergave_stack.pop()
+                    schrift_stack.pop()
             elif name == "pdf-bijelkaar" and bijelkaar:
                 bijelkaar -= 1
             continue
@@ -1113,6 +1152,8 @@ def parse_page_flows(text: str) -> list[PageFlow]:
                 or (align_stack[-1] if align_stack else None),
                 _parse_weergave(params)
                 or next((w for w in reversed(weergave_stack) if w), None),
+                _parse_schrift(params)
+                or next((w for w in reversed(schrift_stack) if w), None),
             )
             continue
 
@@ -1128,6 +1169,7 @@ def parse_page_flows(text: str) -> list[PageFlow]:
             stack.append(uv_id)
             align_stack.append(_parse_uitlijning(params))
             weergave_stack.append(_parse_weergave(params))
+            schrift_stack.append(_parse_schrift(params))
             continue
 
         if not uv_id:
@@ -1146,6 +1188,8 @@ def parse_page_flows(text: str) -> list[PageFlow]:
                 or (align_stack[-1] if align_stack and not id_m else None),
                 _parse_weergave(params)
                 or next((w for w in reversed(weergave_stack) if w), None),
+                _parse_schrift(params)
+                or next((w for w in reversed(schrift_stack) if w), None),
             )
         elif onderdeel in _TEXT_ONDERDELEN:
             add_bieb_text(
@@ -1377,7 +1421,11 @@ def wisselbare_stukken(flows: list[PageFlow]) -> list[weergave.Wisselbaar]:
     out: list[weergave.Wisselbaar] = []
     for flow in flows:
         for item in flow.items:
-            if isinstance(item, MusicItem) and not _ref_sectie(item.uv_id):
+            if (
+                isinstance(item, MusicItem)
+                and not item.schrift
+                and not _ref_sectie(item.uv_id)
+            ):
                 stuk = weergave.wisselbaar(_leaf_dir(item.uv_id), item.weergave)
                 if stuk:
                     out.append(stuk)
@@ -1391,7 +1439,11 @@ def flows_met_keuzes(flows: list[PageFlow], keuzes: list[str]) -> list[PageFlow]
     for flow in flows:
         items: list[FlowItem] = []
         for item in flow.items:
-            if isinstance(item, MusicItem) and not _ref_sectie(item.uv_id):
+            if (
+                isinstance(item, MusicItem)
+                and not item.schrift
+                and not _ref_sectie(item.uv_id)
+            ):
                 stuk = weergave.wisselbaar(_leaf_dir(item.uv_id), item.weergave)
                 if stuk:
                     item = replace(item, source=stuk.bronnen[next(volgende)])
@@ -1420,6 +1472,30 @@ def _flow_sources(flows: list[PageFlow]) -> list[Path]:
         for item in flow.items
         if isinstance(item, MusicItem)
     ]
+
+
+def _knoppen_bronnen(flows: list[PageFlow]) -> list[Path]:
+    """Bronnen die meedoen met de translit-knoppen (dus zonder ``schrift=``)."""
+    return [
+        item.bron()
+        for flow in flows
+        for item in flow.items
+        if isinstance(item, MusicItem) and not item.schrift
+    ]
+
+
+def _vaste_schrift_svgs(flows: list[PageFlow]) -> list[Path]:
+    """Translit-SVG's die een stuk met ``schrift=`` gebruikt."""
+    from translit_svg_products import product_translit_svg, translit_modi_for_source
+
+    out: list[Path] = []
+    for flow in flows:
+        for item in flow.items:
+            if isinstance(item, MusicItem) and item.schrift:
+                src = item.bron()
+                if item.schrift in translit_modi_for_source(src):
+                    out.append(product_translit_svg(src, item.schrift))
+    return out
 
 
 def _flow_muziek(flows: list[PageFlow]) -> list[tuple[Path, str | None]]:
@@ -1526,6 +1602,7 @@ def pagina_pdf_job(md_path: Path) -> PaginaPdfJob | None:
             if noten and noten != src:
                 deps.append(noten)
         deps += [svg for _src, _modus, svg in _sectie_translit_svgs(flows)]
+        deps += _vaste_schrift_svgs(flows)
     except FileNotFoundError:
         return None
     deps += _wissel_deps(stukken)
@@ -2685,7 +2762,7 @@ def _compose_flow_svg(
                 work,
                 uv_id=item.uv_id,
                 compact=item.compact,
-                translit_modus=translit_modus,
+                translit_modus=item.schrift or translit_modus,
             )
         elif isinstance(item, InlineVsaItem):
             music_keys.append(item.key)
@@ -3037,7 +3114,7 @@ def build_one(md_path: Path, *, force: bool = False) -> Path | None:
 
     # Translit-standen: over alle weergaven samen, zodat elke combinatie
     # dezelfde set bestanden heeft.
-    alle_bronnen = _flow_sources(eerste)
+    alle_bronnen = _knoppen_bronnen(eerste)
     for stuk in stukken:
         alle_bronnen += [p for p in stuk.bronnen.values() if p not in alle_bronnen]
 
@@ -3048,6 +3125,7 @@ def build_one(md_path: Path, *, force: bool = False) -> Path | None:
         if noten and noten != src:
             deps.append(noten)
     deps += [svg for _src, _modus, svg in _sectie_translit_svgs(eerste)]
+    deps += _vaste_schrift_svgs(eerste)
 
     # Verouderde combinaties (andere standaard of andere stukken) opruimen.
     stems = {weergave.variant_pad(md_path, c).name[: -len(".pdf")] for c in combinaties}
@@ -3055,6 +3133,15 @@ def build_one(md_path: Path, *, force: bool = False) -> Path | None:
         if oud.name[: -len(".pdf")].split(".translit-")[0] not in stems:
             oud.unlink()
 
+    # Stukken met schrift=: hun plaatjes eerst op orde.
+    _ververs_svgs(
+        [
+            i.bron()
+            for f in eerste
+            for i in f.items
+            if isinstance(i, MusicItem) and i.schrift
+        ]
+    )
     if stukken:
         # Eerst alle product-SVG's op orde, dan pas PDF's schrijven: anders
         # maakt een latere variant een eerdere PDF meteen weer verouderd.
@@ -3073,7 +3160,7 @@ def build_one(md_path: Path, *, force: bool = False) -> Path | None:
         _build_translit_pagina_pdfs(
             md_path,
             blad,
-            _flow_sources(blad),
+            _knoppen_bronnen(blad),
             force=force,
             base=dest,
             modus_sources=alle_bronnen,
@@ -3163,7 +3250,8 @@ def _build_translit_pagina_pdfs(
         translit_modi_for_source,
     )
 
-    modus_sources = modus_sources or sources
+    if modus_sources is None:
+        modus_sources = sources
     modi = list(page_translit_modi(modus_sources))
     if page_needs_beide_pdf(modus_sources):
         modi.append(MODUS_BEIDE)

@@ -138,6 +138,13 @@ Latijns schrift, `cyrl` = Cyrillisch schrift). Bouwen: `products --kinds vsa` /
 `mvsa` + `pdf.cmd`. (``.mscz`` als notatiebron krijgt via
 bibliotheek-products **geen** translit-SVG-siblings.)
 
+**Vorm per bronsoort:** bij `.vsa` vervangt de transliteratie in
+`.translit-latn.svg` / `.translit-cyrl.svg` de brontekst (geen tweede regel;
+`vsa svg --translit-alleen`). Bij `.mvsa` staat ze onder de brontekst. De
+hybride `.translit.svg` houdt bij beide twee regels. Een vast schrift op één
+plek (los van de knoppen): `schrift=` in
+[koormap-paginataal](koormap-paginataal.md).
+
 **Productmatrix per bron** (``.vsa`` / ``.mvsa``). Of een bron Nederlands, Kerkslavisch of
 hybride is, volgt alleen uit de **gezongen tekst**: stemregels, frontmatter,
 commentaar en passages in een andere taal (`@taal ro`) tellen niet mee

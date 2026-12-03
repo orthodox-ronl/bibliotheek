@@ -1,13 +1,25 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "moeder-godslied-ontslapen-moeder-gods-hemelum.vsa",
   "bron_sha256": "25d499fef07f68d3164be137f50c11d1fb95409677f7a030b504a9175c0cee7f",
-  "generated_at": "2026-11-24T13:40:46+00:00",
+  "invoer": {
+    "bron": "25d499fef07f68d3164be137f50c11d1fb95409677f7a030b504a9175c0cee7f",
+    "woorden": "32e53f2991dcb7e01542b73d0c8403e566145f355a1690e1b9662167705d3b22",
+    "template": "onbekend",
+    "recept": 2,
+    "sha256": "5939a1027bd523e8abe2e465a6d85f4fb9a663eea0ab234d550b03783e16d8f9"
+  },
+  "generated_at": "2026-12-03T21:43:54+00:00",
   "products": {
     "svg": {
+      "file": "moeder-godslied-ontslapen-moeder-gods-hemelum.vsa.svg",
+      "sha256": "300550224a570243e8cafe0b6879014c4eab3399dcf8b5234bcaa7fa80f19e25",
+      "generated_at": "2026-12-03T21:43:54+00:00"
+    },
+    "svg-translit-cyrl": {
       "file": "moeder-godslied-ontslapen-moeder-gods-hemelum.vsa.translit-cyrl.svg",
-      "sha256": "b88f8c344c1063ae020f513d738c040eb41d37540f1780cb9d6e0a71ebc95f5c",
-      "generated_at": "2026-11-24T13:40:46+00:00"
+      "sha256": "5a405647840e0efdb10920a75536b0dcaf36b56dd26c3132cc4ff6f6496f8582",
+      "generated_at": "2026-12-03T21:43:54+00:00"
     }
   }
 }
