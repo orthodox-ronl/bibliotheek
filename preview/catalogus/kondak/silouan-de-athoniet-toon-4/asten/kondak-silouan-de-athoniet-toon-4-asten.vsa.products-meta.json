@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "kondak-silouan-de-athoniet-toon-4-asten.vsa",
   "bron_sha256": "502504516c0d51e4989ad81b9d5bf360496ca5c7a28efbfd54e015258ac9dfb7",
-  "generated_at": "2026-11-27T15:28:34+00:00",
+  "invoer": {
+    "bron": "502504516c0d51e4989ad81b9d5bf360496ca5c7a28efbfd54e015258ac9dfb7",
+    "woorden": "c54c090de99ffa786553aca0f368aa8d4858a4ab9f58bf5b5d11a58aeaaabbbd",
+    "template": "f7d7bc97c2b5b56e8a049bdaf0aea27965b22912d69111ca06c4ae204c6dec26",
+    "recept": 2,
+    "sha256": "c3a909789c931e13ce160cdd55d218cbb7dce441b78e46c5420bbf2f216d8e92"
+  },
+  "generated_at": "2026-12-03T21:43:49+00:00",
   "products": {
     "lyrics": {
       "file": "kondak-silouan-de-athoniet-toon-4-asten.vsa.lyrics.txt",
@@ -22,12 +29,12 @@
     "svg": {
       "file": "kondak-silouan-de-athoniet-toon-4-asten.vsa.svg",
       "sha256": "635fdaf9dfbb689af83ee8ec382043334995636a99ce51cc154cc305b05ff274",
-      "generated_at": "2026-11-27T15:28:34+00:00"
+      "generated_at": "2026-12-03T21:43:49+00:00"
     },
     "svg-translit-cyrl": {
       "file": "kondak-silouan-de-athoniet-toon-4-asten.vsa.translit-cyrl.svg",
-      "sha256": "c7d3f91f7cb5361b9c4f527c1aa980ca045083449bfae8ddead15aa85834bfd6",
-      "generated_at": "2026-11-27T15:21:18+00:00"
+      "sha256": "cf7a6656ce08b6f6771a405b4ed46331e052891e0ef73e6785b79623ba56d380",
+      "generated_at": "2026-12-03T21:43:49+00:00"
     }
   }
 }

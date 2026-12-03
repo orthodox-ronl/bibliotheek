@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "eerste-antifoon-kruisverheffing-liturgikon.vsa",
   "bron_sha256": "ce5c0dbc0f3f39e48a4f325c1f523cb0255aba62214d9c480eb740cc9afc8b1d",
-  "generated_at": "2026-11-27T19:47:47+00:00",
+  "invoer": {
+    "bron": "ce5c0dbc0f3f39e48a4f325c1f523cb0255aba62214d9c480eb740cc9afc8b1d",
+    "woorden": "b42e2c066e9979e9edc2a98a92228e5fe30379e46bdcff0a6f907477b47d70f4",
+    "template": "onbekend",
+    "recept": 2,
+    "sha256": "20fa198a10c37ae75beb985663ed88ec4e694329e77c9dc71e577c4705f05b99"
+  },
+  "generated_at": "2026-12-03T21:43:40+00:00",
   "products": {
     "lyrics": {
       "file": "eerste-antifoon-kruisverheffing-liturgikon.vsa.lyrics.txt",
@@ -17,12 +24,12 @@
     "svg": {
       "file": "eerste-antifoon-kruisverheffing-liturgikon.vsa.svg",
       "sha256": "09122ed8f58f75c23be6f0e970b3d61a32d9cb2b6174a3d4d5b53692ce512e28",
-      "generated_at": "2026-11-27T19:47:47+00:00"
+      "generated_at": "2026-12-03T21:43:40+00:00"
     },
     "svg-translit-cyrl": {
       "file": "eerste-antifoon-kruisverheffing-liturgikon.vsa.translit-cyrl.svg",
-      "sha256": "ebc5fc3041c66639d5de45a60c3ce600a0154abf86483af41277d5701decf384",
-      "generated_at": "2026-11-27T19:43:41+00:00"
+      "sha256": "8e7992d51b9e84e81596d1c9b1ccb325a5df335f709053f1be3e633162722b81",
+      "generated_at": "2026-12-03T21:43:40+00:00"
     }
   }
 }

@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "eerste-antifoon-weekdagen-liturgikon.vsa",
   "bron_sha256": "bfed8f56d6b2c69bb7ab512be943cec1c4e7830afac983679bab13a4f9bc3164",
-  "generated_at": "2026-11-27T19:47:52+00:00",
+  "invoer": {
+    "bron": "bfed8f56d6b2c69bb7ab512be943cec1c4e7830afac983679bab13a4f9bc3164",
+    "woorden": "b3a886dbf62a78f92249a8ba28c14ed329e64a9a261ed5bb4f5f74569c4eda7f",
+    "template": "onbekend",
+    "recept": 2,
+    "sha256": "d8be0ab41eb6832d312fad5a5263dfd6eadc7cb8005113e1973fa018459356d0"
+  },
+  "generated_at": "2026-12-03T21:43:41+00:00",
   "products": {
     "lyrics": {
       "file": "eerste-antifoon-weekdagen-liturgikon.vsa.lyrics.txt",
@@ -17,12 +24,12 @@
     "svg": {
       "file": "eerste-antifoon-weekdagen-liturgikon.vsa.svg",
       "sha256": "a0dc62f12032803cf29d6e9e3ea2281d711785b97b7137e5290d5fa6ac7554aa",
-      "generated_at": "2026-11-27T19:47:52+00:00"
+      "generated_at": "2026-12-03T21:43:41+00:00"
     },
     "svg-translit-cyrl": {
       "file": "eerste-antifoon-weekdagen-liturgikon.vsa.translit-cyrl.svg",
-      "sha256": "13f33f573a3907b1935cb835e2912e5e19a1a55b52adb5358323af42208a3081",
-      "generated_at": "2026-11-27T19:43:47+00:00"
+      "sha256": "88bb5a25935fecf0df32f81b01a6bd4089697bbf73f7d74d85da13afa2814c19",
+      "generated_at": "2026-12-03T21:43:41+00:00"
     }
   }
 }

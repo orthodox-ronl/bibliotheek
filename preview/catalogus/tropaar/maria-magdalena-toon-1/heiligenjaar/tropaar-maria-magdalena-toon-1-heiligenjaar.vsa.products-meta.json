@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "tropaar-maria-magdalena-toon-1-heiligenjaar.vsa",
   "bron_sha256": "6d37ab37db540afcf6cd3e5d18de721b2ddd306c64b9f04a350403c7396ceee0",
-  "generated_at": "2026-11-27T15:29:31+00:00",
+  "invoer": {
+    "bron": "6d37ab37db540afcf6cd3e5d18de721b2ddd306c64b9f04a350403c7396ceee0",
+    "woorden": "9cd9f8caf9bbd5bdd5247ade30875e96b55b1c85af57aa646009519f21e4fb48",
+    "template": "4ac64b2452f2bbcc0dfdeca89af7b1701c5e257b0939741a567aa9ba6497bf2d",
+    "recept": 2,
+    "sha256": "9ad2709cd904fe8b38a10f3774cf0b6eaf8e13f58b3e500599fac675a7cd4d17"
+  },
+  "generated_at": "2026-12-03T21:44:07+00:00",
   "products": {
     "lyrics": {
       "file": "tropaar-maria-magdalena-toon-1-heiligenjaar.vsa.lyrics.txt",
@@ -22,12 +29,12 @@
     "svg": {
       "file": "tropaar-maria-magdalena-toon-1-heiligenjaar.vsa.svg",
       "sha256": "c9b36f22f9c90c4c0633b00277b848d10d7c9468a1e1fb6f6466ede71a174afc",
-      "generated_at": "2026-11-27T15:29:31+00:00"
+      "generated_at": "2026-12-03T21:44:07+00:00"
     },
     "svg-translit-cyrl": {
       "file": "tropaar-maria-magdalena-toon-1-heiligenjaar.vsa.translit-cyrl.svg",
-      "sha256": "ea958aef266480905f376aabacf2e364b6ce3bd558a17b7bd39bb5a93a654d0e",
-      "generated_at": "2026-11-27T15:22:59+00:00"
+      "sha256": "bda1b9a18c77c676d99ced8d9ee0f8eab33a1f89a20b4599a2dca3199944f72c",
+      "generated_at": "2026-12-03T21:44:07+00:00"
     }
   }
 }

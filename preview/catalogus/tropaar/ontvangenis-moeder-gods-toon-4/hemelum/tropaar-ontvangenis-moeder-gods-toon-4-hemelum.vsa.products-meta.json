@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "tropaar-ontvangenis-moeder-gods-toon-4-hemelum.vsa",
   "bron_sha256": "819ad810718c0d653927a064fbf8bd41c7be44d56c0b2b47b1106e662f1455a4",
-  "generated_at": "2026-11-27T15:29:38+00:00",
+  "invoer": {
+    "bron": "819ad810718c0d653927a064fbf8bd41c7be44d56c0b2b47b1106e662f1455a4",
+    "woorden": "284b5ce9fb995b7ae41df2a8eb4a4a4ee7f33ba35282c98ff862f7bdbcf1aa4b",
+    "template": "c06117ddd5b1914d95f210d5fb6f272e544f6d3cb5bd548929d6fdf7305a2bd4",
+    "recept": 2,
+    "sha256": "bcefba3315aeac7d4a264a9124bea88b22394c51d2d2c976bfd4374d3fb0b911"
+  },
+  "generated_at": "2026-12-03T21:44:08+00:00",
   "products": {
     "lyrics": {
       "file": "tropaar-ontvangenis-moeder-gods-toon-4-hemelum.vsa.lyrics.txt",
@@ -22,12 +29,12 @@
     "svg": {
       "file": "tropaar-ontvangenis-moeder-gods-toon-4-hemelum.vsa.svg",
       "sha256": "c4942a661f2f74be05a33e59e0f15cdede1d3da2719b3d2c62fab0fdd94c3ce9",
-      "generated_at": "2026-11-27T15:29:38+00:00"
+      "generated_at": "2026-12-03T21:44:08+00:00"
     },
     "svg-translit-cyrl": {
       "file": "tropaar-ontvangenis-moeder-gods-toon-4-hemelum.vsa.translit-cyrl.svg",
-      "sha256": "80ac33884e2796df4d66d35870b03ea530ed2c083fde687f4b1c7564714b1e97",
-      "generated_at": "2026-11-27T15:23:10+00:00"
+      "sha256": "0c9a92527f6ea25017932df5af0790ca8ab0ba839c9d882ee9bb5cb76f92cb40",
+      "generated_at": "2026-12-03T21:44:08+00:00"
     }
   }
 }

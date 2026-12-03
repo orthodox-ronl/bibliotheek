@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "kondak-moeder-gods-toon-6-groningen.vsa",
   "bron_sha256": "64078413e091e4ff299f485307136764095d15e022e2944c63f2df32c489ab1a",
-  "generated_at": "2026-11-27T15:28:26+00:00",
+  "invoer": {
+    "bron": "64078413e091e4ff299f485307136764095d15e022e2944c63f2df32c489ab1a",
+    "woorden": "14ea2840ce0467fd7c45ebe9d0bc25f36fab5ec070663a52e83e1175f90cc03e",
+    "template": "afe42f4d23e0e1bac5fd001b6ac0ad9e7c50d1c26431a15e766f133fddcdb9f6",
+    "recept": 2,
+    "sha256": "04bf6f9e074d97a635582d6a35072abc14da54a79319dc7f3fd0c47b4bdc942f"
+  },
+  "generated_at": "2026-12-03T21:43:46+00:00",
   "products": {
     "lyrics": {
       "file": "kondak-moeder-gods-toon-6-groningen.vsa.lyrics.txt",
@@ -22,12 +29,12 @@
     "svg": {
       "file": "kondak-moeder-gods-toon-6-groningen.vsa.svg",
       "sha256": "3664c52b7ab66b9dff534abfb2dd0de0d0eb4a448aa5bd94dbc67d8749ae548e",
-      "generated_at": "2026-11-27T15:28:26+00:00"
+      "generated_at": "2026-12-03T21:43:46+00:00"
     },
     "svg-translit-cyrl": {
       "file": "kondak-moeder-gods-toon-6-groningen.vsa.translit-cyrl.svg",
-      "sha256": "34cd6def172526b739dba06e69596f9f2af8b2542fcd2ad3b505b457cf48f8cb",
-      "generated_at": "2026-11-27T15:21:06+00:00"
+      "sha256": "01ff93794e176e73c3514ff52b34f11399c87aea2460ecc063cba303dc2092df",
+      "generated_at": "2026-12-03T21:43:46+00:00"
     }
   }
 }

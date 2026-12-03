@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "kondak-maria-magdalena-toon-3-liturgikon.vsa",
   "bron_sha256": "df7262115c9cbe4ba113928fe55272e22ea4084714e5c25a8943c8eb3ea2884f",
-  "generated_at": "2026-11-27T15:28:23+00:00",
+  "invoer": {
+    "bron": "df7262115c9cbe4ba113928fe55272e22ea4084714e5c25a8943c8eb3ea2884f",
+    "woorden": "925f3b418764c20881aa80117ee8e2927f0212d8f92c7d2aafa6caa9e7bedc64",
+    "template": "69f98c25e7c20610db7410b6f421b8332f7f3172626e6da5fa8a632d4c9aec73",
+    "recept": 2,
+    "sha256": "39079a9d245b020f1a190bcc13902d8f615b0ca05f84cc7f1a184f881aca89b2"
+  },
+  "generated_at": "2026-12-03T21:43:46+00:00",
   "products": {
     "lyrics": {
       "file": "kondak-maria-magdalena-toon-3-liturgikon.vsa.lyrics.txt",
@@ -22,12 +29,12 @@
     "svg": {
       "file": "kondak-maria-magdalena-toon-3-liturgikon.vsa.svg",
       "sha256": "0f9e8fd5956acc7bcc003565c07e729e681841de0355d04a828e0fdb7a5cf51d",
-      "generated_at": "2026-11-27T15:28:23+00:00"
+      "generated_at": "2026-12-03T21:43:46+00:00"
     },
     "svg-translit-cyrl": {
       "file": "kondak-maria-magdalena-toon-3-liturgikon.vsa.translit-cyrl.svg",
-      "sha256": "cbfa9a474c1be4a818e5c51f561ece96fce6b573d81758f3b7b3112a0a2a44c8",
-      "generated_at": "2026-11-27T15:21:01+00:00"
+      "sha256": "39e4f75eb263fa3382778fe7029963d108d370ea16116fc2181fe207c2302b7f",
+      "generated_at": "2026-12-03T21:43:46+00:00"
     }
   }
 }

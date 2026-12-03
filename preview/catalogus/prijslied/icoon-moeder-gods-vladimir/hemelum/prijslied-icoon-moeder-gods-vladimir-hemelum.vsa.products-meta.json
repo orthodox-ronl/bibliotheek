@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "prijslied-icoon-moeder-gods-vladimir-hemelum.vsa",
   "bron_sha256": "d7297e045f7e126fb91e6ecf00f585c03a4e561631920edd533132c58edef7a7",
-  "generated_at": "2026-11-27T15:28:55+00:00",
+  "invoer": {
+    "bron": "d7297e045f7e126fb91e6ecf00f585c03a4e561631920edd533132c58edef7a7",
+    "woorden": "546cba10ba423723b4c428c65b68ed205102fdfd8e5113fcbee99ea229cb413e",
+    "template": "onbekend",
+    "recept": 2,
+    "sha256": "4cea69189ac76039615f8a4155491fb036378a39d1634285c824bd09eb8847de"
+  },
+  "generated_at": "2026-12-03T21:43:56+00:00",
   "products": {
     "lyrics": {
       "file": "prijslied-icoon-moeder-gods-vladimir-hemelum.vsa.lyrics.txt",
@@ -17,12 +24,12 @@
     "svg": {
       "file": "prijslied-icoon-moeder-gods-vladimir-hemelum.vsa.svg",
       "sha256": "1f227b9912b762095bf91eff05ef65bf97511f4bb9679ee0f6a5fd4f69ef046b",
-      "generated_at": "2026-11-27T15:28:55+00:00"
+      "generated_at": "2026-12-03T21:43:56+00:00"
     },
     "svg-translit-cyrl": {
       "file": "prijslied-icoon-moeder-gods-vladimir-hemelum.vsa.translit-cyrl.svg",
-      "sha256": "0aaa5437c8a2a2af7ee536b7f373aa15f895549539767da7a42ab667d9f42c25",
-      "generated_at": "2026-11-27T15:21:49+00:00"
+      "sha256": "dcacc24cf797520657c6686021f7db06ab3dc2b23f3650e236c16975dc2bbce1",
+      "generated_at": "2026-12-03T21:43:56+00:00"
     }
   }
 }

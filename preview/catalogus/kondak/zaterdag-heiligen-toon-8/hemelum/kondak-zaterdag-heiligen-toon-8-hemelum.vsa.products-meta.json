@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "kondak-zaterdag-heiligen-toon-8-hemelum.vsa",
   "bron_sha256": "209a5b151861d6eb054ec153a4cf77bcc45c527e318f040b910af620b3d7dc8a",
-  "generated_at": "2026-11-27T15:28:39+00:00",
+  "invoer": {
+    "bron": "209a5b151861d6eb054ec153a4cf77bcc45c527e318f040b910af620b3d7dc8a",
+    "woorden": "a560a008c712e2a9a120ccd9a4838ce96ac23714751bc32625ab330e6a2b1898",
+    "template": "f7d7bc97c2b5b56e8a049bdaf0aea27965b22912d69111ca06c4ae204c6dec26",
+    "recept": 2,
+    "sha256": "8bfb69928b6a460ddfe40e9dae5821201d86a1afc19391e03a5999104f6562bd"
+  },
+  "generated_at": "2026-12-03T21:43:51+00:00",
   "products": {
     "lyrics": {
       "file": "kondak-zaterdag-heiligen-toon-8-hemelum.vsa.lyrics.txt",
@@ -22,12 +29,12 @@
     "svg": {
       "file": "kondak-zaterdag-heiligen-toon-8-hemelum.vsa.svg",
       "sha256": "ed84bed936dfeea9a3c61f987021ab9276a6b02ad4eaf6e6127fc8782258bbcb",
-      "generated_at": "2026-11-27T15:28:39+00:00"
+      "generated_at": "2026-12-03T21:43:51+00:00"
     },
     "svg-translit-cyrl": {
       "file": "kondak-zaterdag-heiligen-toon-8-hemelum.vsa.translit-cyrl.svg",
-      "sha256": "4ab9f2bb2b4f60f12ac21e72b0b948c31bc778163b1798a50f43eb153d73e07f",
-      "generated_at": "2026-11-27T15:21:26+00:00"
+      "sha256": "b0e406db5c76a04288dec3d88913fe17a6157256844a9bc02801dfe2d923c533",
+      "generated_at": "2026-12-03T21:43:51+00:00"
     }
   }
 }

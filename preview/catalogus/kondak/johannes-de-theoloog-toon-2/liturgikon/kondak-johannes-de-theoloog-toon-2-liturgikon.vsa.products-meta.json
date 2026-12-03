@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "kondak-johannes-de-theoloog-toon-2-liturgikon.vsa",
   "bron_sha256": "778ed9cc2411049d964c031b8c970df21e506241b99c082d068d5126e3525c29",
-  "generated_at": "2026-11-27T15:28:17+00:00",
+  "invoer": {
+    "bron": "778ed9cc2411049d964c031b8c970df21e506241b99c082d068d5126e3525c29",
+    "woorden": "9e65b8633a8460d355e2bddee819d145b9f142941142507b156696127684bcb5",
+    "template": "d618d1fcba915095cebb2bde36afcaccc1735d994bec8a03e3555eef2e08790f",
+    "recept": 2,
+    "sha256": "247764c562bd75490470872c72c2252c51856f59596d88de6b52b5ded29df140"
+  },
+  "generated_at": "2026-12-03T21:43:44+00:00",
   "products": {
     "lyrics": {
       "file": "kondak-johannes-de-theoloog-toon-2-liturgikon.vsa.lyrics.txt",
@@ -22,12 +29,12 @@
     "svg": {
       "file": "kondak-johannes-de-theoloog-toon-2-liturgikon.vsa.svg",
       "sha256": "8304a9d5d5e630d18b9c1aa700c76ead785a8c161dbb97ca472a05509a301674",
-      "generated_at": "2026-11-27T15:28:17+00:00"
+      "generated_at": "2026-12-03T21:43:44+00:00"
     },
     "svg-translit-cyrl": {
       "file": "kondak-johannes-de-theoloog-toon-2-liturgikon.vsa.translit-cyrl.svg",
-      "sha256": "487963e199a8d199673f6ea8c69511efd1286395654381b977b6027858c8cc3d",
-      "generated_at": "2026-11-27T15:20:52+00:00"
+      "sha256": "b35975fccf754fda8d2386d0f3fa0539a02547f4b5cdfa4baedf0dbc293f07a7",
+      "generated_at": "2026-12-03T21:43:44+00:00"
     }
   }
 }
