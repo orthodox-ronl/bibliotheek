@@ -19,6 +19,16 @@
 */ -}}
 {{- $bladermap := in (slice "catalogus" "koormappen") .Section -}}
 {{- if and $bladermap (not .IsSection) .File -}}
+  {{- /* Standaard voor de inzetregel in de download (§2.5). */ -}}
+  {{- $inzetregelStandaard := true -}}
+  {{- if isset .Params "pdf_inzetregel" -}}
+    {{- $waarde := .Params.pdf_inzetregel -}}
+    {{- if ne (printf "%T" $waarde) "bool" -}}
+      {{- errorf "%s: frontmatter pdf_inzetregel=%v onbekend. Oplossing: kies true (regel in de download) of false (geen regel)." .File.Path $waarde -}}
+    {{- else -}}
+      {{- $inzetregelStandaard = $waarde -}}
+    {{- end -}}
+  {{- end -}}
   {{- $paginaPdf := "" -}}
   {{- $paginaPdfLatn := "" -}}
   {{- $paginaPdfCyrl := "" -}}
@@ -160,9 +170,29 @@
         />
       </svg>
     </a>
-    {{ partial "site-chrome-tip-panel.html" (dict "text" "Download de PDF van deze pagina. Staat transliteratie aan, dan volgt de PDF die stand (één richting, of beide richtingen als beide knoppen aan staan). Boven stukken in VSA-notatie staat de inzet (de beginnoten)." "end" true) }}
+    {{ partial "site-chrome-tip-panel.html" (dict "text" "Download de PDF van deze pagina. Staat transliteratie aan, dan volgt de PDF die stand (één richting, of beide richtingen als beide knoppen aan staan). Boven stukken in VSA-notatie staat de inzet (de beginnoten), tenzij de knop Inzetregel uit staat." "end" true) }}
     </span>
     {{- end -}}
+    {{- if and (.Store.Get "inzetregelPdf") (or $paginaPdf $paginaPdfLatn $paginaPdfCyrl $paginaPdfBeide) }}
+    <div class="pagina-acties-translit pagina-acties-inzetregel">
+      <div class="pagina-acties-translit-modus">
+        <span class="site-chrome-tip site-chrome-tip--end">
+        <label class="pagina-acties-translit-modus-opt">
+          <input
+            type="checkbox"
+            class="pagina-acties-translit-modus-input"
+            data-inzetregel-keuze
+            data-standaard="{{ if $inzetregelStandaard }}aan{{ else }}uit{{ end }}"
+            aria-label="Inzetregel in de PDF-download"
+            {{- if $inzetregelStandaard }} checked{{ end }}
+          >
+          <span class="pagina-acties-translit-modus-text">Inzetregel</span>
+        </label>
+        {{ partial "site-chrome-tip-panel.html" (dict "text" "De regel met beginnoten boven stukken in VSA-notatie in de PDF-download. Grijs = zonder, blauw = met." "end" true) }}
+        </span>
+      </div>
+    </div>
+    {{- end }}
     <div
       class="pagina-acties-translit"
       data-translit-controls

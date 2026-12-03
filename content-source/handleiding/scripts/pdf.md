@@ -154,6 +154,22 @@ Wie op de site de toonhoogte van Inzet verschuift, krijgt bij de downloadknop
 de verschoven regel; de browser past de PDF dan aan. Het gebouwde bestand
 verandert niet.
 
+### Met of zonder inzetregel
+
+Naast de downloadknop staat bij een pagina met een stuk in VSA-notatie de knop
+**Inzetregel**: blauw = de regel komt in de download, grijs = niet. Wat er
+standaard aan staat, regel je in de frontmatter van de `index.md` van die
+pagina:
+
+```yaml
+pdf_inzetregel: false
+```
+
+`false` = standaard zonder regel, `true` = standaard met regel. Zonder deze
+regel in de frontmatter geldt `true`. Je hoeft de PDF niet opnieuw te maken.
+De keuze werkt bij de downloadknop op de site; het bestand `index.md.pdf` zelf
+bevat de regel altijd.
+
 # OPTIONS
 
 | Optie              | Betekenis                                                                          |
