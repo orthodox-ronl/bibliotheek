@@ -114,9 +114,7 @@ class SyncResolveTests(unittest.TestCase):
             mscz_b.write_bytes(b"b")
             mvsa_a = sync.product_mvsa_for_mscz(mscz_a)
             mvsa_a.write_text("old\n", encoding="utf-8")
-            # geen stamp → stale
-            with mock.patch.object(sync, "collect_mscz", return_value=[mscz_a, mscz_b]):
-                todo = sync._resolve_targets(root, create=False, force=False)
+            todo = sync.collect_import_sources(root, create=False)
             self.assertEqual(todo, [mscz_a])
 
     def test_create_includes_missing(self) -> None:
@@ -125,7 +123,7 @@ class SyncResolveTests(unittest.TestCase):
             mscz = root / "a.mscz"
             mscz.write_bytes(b"a")
             with mock.patch.object(sync, "collect_mscz", return_value=[mscz]):
-                todo = sync._resolve_targets(root, create=True, force=False)
+                todo = sync.collect_import_sources(root, create=True)
             self.assertEqual(todo, [mscz])
 
 

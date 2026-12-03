@@ -4,8 +4,33 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pytest
+
 import bieb_hernoem as bh
 import catalogus as cat
+
+# Kleine eigen catalogus, zodat deze tests niet afhangen van de echte inhoud
+# van content-source/catalogus (die verandert bij hernoemen en nieuwe stukken).
+_MINI_LEAVES = (
+    "tropaar/zondag-toon-1/hemelum",
+    "kondak/johannes-de-theoloog-toon-2/liturgikon",
+    "kondak/johannes-de-theoloog-toon-2/hemelum",
+    "cherubijnenhymne/15c-kastorski/hemelum-ksl",
+    "cherubijnenhymne/15c-kastorski/groningen",
+)
+
+
+@pytest.fixture(autouse=True)
+def _mini_catalogus(tmp_path: Path, monkeypatch) -> None:
+    root = tmp_path / "mini-repo"
+    cat_root = root / "content-source" / "catalogus"
+    for leaf in _MINI_LEAVES:
+        folder = cat_root / leaf
+        folder.mkdir(parents=True)
+        (folder / "index.md").write_text("---\ntitle: x\n---\n", encoding="utf-8")
+    monkeypatch.setattr(cat, "CATALOGUS_ROOT", cat_root)
+    monkeypatch.setattr(cat, "REPO_ROOT", root)
+    monkeypatch.setattr(bh, "REPO_ROOT", root)
 
 
 def test_resolve_existing_zangstuk() -> None:
@@ -47,30 +72,30 @@ def test_normalize_backslash_and_repo_prefix() -> None:
 
 def test_resolve_existing_backslash_path() -> None:
     level, slash = cat.resolve_existing_ref(
-        r"cherubijnenhymne\15c-kastorski\hemelum-ksl-trlat"
+        r"cherubijnenhymne\15c-kastorski\hemelum-ksl"
     )
     assert level == "leaf"
-    assert slash == "cherubijnenhymne/15c-kastorski/hemelum-ksl-trlat"
+    assert slash == "cherubijnenhymne/15c-kastorski/hemelum-ksl"
 
 
 def test_resolve_existing_repo_relative_path() -> None:
     level, slash = cat.resolve_existing_ref(
-        r"content-source\catalogus\cherubijnenhymne\15c-kastorski\hemelum-ksl-trlat"
+        r"content-source\catalogus\cherubijnenhymne\15c-kastorski\hemelum-ksl"
     )
     assert (level, slash) == (
         "leaf",
-        "cherubijnenhymne/15c-kastorski/hemelum-ksl-trlat",
+        "cherubijnenhymne/15c-kastorski/hemelum-ksl",
     )
 
 
 def test_resolve_existing_unique_variant_uv_suffix() -> None:
     level, slash = cat.resolve_existing_ref(
-        r"15c-kastorski\hemelum-ksl-trlat"
+        r"15c-kastorski\hemelum-ksl"
     )
     assert level == "leaf"
-    assert slash == "cherubijnenhymne/15c-kastorski/hemelum-ksl-trlat"
+    assert slash == "cherubijnenhymne/15c-kastorski/hemelum-ksl"
     level2, slash2 = cat.resolve_existing_ref(
-        "15c-kastorski-hemelum-ksl-trlat"
+        "15c-kastorski-hemelum-ksl"
     )
     assert (level2, slash2) == (level, slash)
 

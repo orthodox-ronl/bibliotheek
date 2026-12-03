@@ -45,7 +45,7 @@ de subcommando’s). Zie `scripts\cli_help.py`.
 | `werkbank-status` | Open werkbank-cases; `data\werkbank-status.json` (ook via update-werkvoorraad) |
 | `lifecycle-grenzen` | Grenzen werkbank ↔ catalogus (spaties / ruwe formats) |
 | *(intern)* `sync_oefenhoek_index.py --svg` | Legacy SVG uit catalogus-`.vsa` → `static\vsa\bladermap\` (via check/build/serve/CI; geen stamp). Scherm gebruikt sibling `{stam}.vsa.svg` zodra die er is. |
-| `serve` | Hugo-preview op http://127.0.0.1:18732/ (niet 1313, niet 18731) |
+| `serve [--r2 production\|development]` | Hugo-preview op http://127.0.0.1:18732/ (niet 1313, niet 18731); `--r2` kiest de R2-map voor ontbrekende blad-PDF's |
 | `build` | Site in `generated\site` |
 | `check` | CI-spiegel / preflight (validate + publicatie-/importcontroles + bibliotheek-id + koormap-slotlinks + gebreken + Coria + Hugo) |
 

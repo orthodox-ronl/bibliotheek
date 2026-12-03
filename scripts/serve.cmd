@@ -5,6 +5,17 @@ cd /d "%~dp0.."
 if /I "%~1"=="-h" goto usage
 if /I "%~1"=="--help" goto usage
 
+REM Blad-PDF-bron: production/ (standaard) of development/ op R2.
+set "R2ENV=production"
+if /I "%~1"=="--r2" (
+  if /I "%~2"=="production" set "R2ENV=production"
+  if /I "%~2"=="development" set "R2ENV=development"
+  if /I not "%~2"=="production" if /I not "%~2"=="development" (
+    echo ERROR: --r2 verwacht production of development.
+    exit /b 2
+  )
+)
+
 call scripts\_ensure.cmd --hugo --vsa-tool
 if errorlevel 1 exit /b 1
 python scripts\update_werkvoorraad.py
@@ -22,18 +33,35 @@ if errorlevel 1 exit /b 1
 python scripts\build_inzet_melodie.py
 if errorlevel 1 exit /b 1
 
+REM Hugo-config: production = geen development-overrides; development = lijst
+REM van wat op R2 development/ staat (data\pdf-r2-development.json, niet in git).
+set "HUGO_CFG=hugo.toml,hugo.pdf-assets.local-production.toml"
+if /I "%R2ENV%"=="development" (
+  call scripts\r2-pdf-upload.cmd --write-manifest-from-r2
+  if errorlevel 1 (
+    echo ERROR: R2 development/ niet bereikbaar. Controleer scripts\r2-env.cmd, of serve zonder --r2 development.
+    exit /b 1
+  )
+  set "HUGO_CFG=hugo.toml"
+)
+echo Blad-PDF's: R2 %R2ENV%/ ^(lokale PDF's winnen^)
+
 REM Poort 18732: niet 1313 (lokaal gereserveerd), niet 18731 (VSA-demo).
 hugo server ^
   --disableFastRender ^
   --cleanDestinationDir ^
   --bind 127.0.0.1 ^
   --port 18732 ^
-  --config hugo.toml
+  --config %HUGO_CFG%
 exit /b %ERRORLEVEL%
 
 :usage
 echo.
-echo Gebruik: scripts\serve.cmd
+echo Gebruik: scripts\serve.cmd [--r2 production^|development]
+echo.
+echo   --r2 production   ^(standaard^) ontbrekende blad-PDF's komen van R2 production/.
+echo   --r2 development  PDF's die op R2 development/ staan komen daarvandaan, de
+echo                     rest van production/. Vraagt scripts\r2-env.cmd.
 echo.
 echo   Lokale Hugo-preview op http://127.0.0.1:18732/
 echo   ^(niet poort 1313, niet 18731^).

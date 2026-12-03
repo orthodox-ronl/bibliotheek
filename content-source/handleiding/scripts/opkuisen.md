@@ -48,7 +48,7 @@ canonieke bron — niet opnieuw de ruwe dump als waarheid.
 | Inhoudsfixes die bij die hoek horen (zie manieren hieronder) | PDF of Coria-export (`products --kinds mscz` / `products --kinds vsa`) |
 | Optioneel `--layout` naar basispartituur-`.mscz` | Print-vel `*.print.mscz` bewerken |
 | Rapport zonder schrijven (`--analyze` / `--dry-run`) | Stemmen SAT/B voor jou herschikken als die structureel verkeerd staan |
-| | SVG uit `.vsa` bouwen of `{stam}.vsa.mxl` maken |
+| | SVG uit `.vsa` bouwen |
 
 **Normaliseren / layouten** (A4, copyright/colofon, reciteer-collaps
 `||O||`, tempo) is een **andere verantwoordelijkheid**, ook als je die
@@ -167,7 +167,7 @@ MuseScore 4).
 | `.vsa` + `--analyze` / `--dry-run` | `vsa validate` + rapport |
 | `.vsa` + content / `--layout` | Weigering met verwijzing naar de VSA-handleiding |
 | `.mvsa` | Voorzien; geen automatische opkuis |
-| `{stam}.vsa.mxl` als “bron” kuisen met Capella-passes | **Nooit** — Coria-afgeleide blijft product-spoor |
+| `{stam}.vsa.mvsa.mxl` als “bron” kuisen met Capella-passes | **Nooit** — Coria-afgeleide blijft product-spoor |
 
 ## Uitvoeropties
 

@@ -11,7 +11,7 @@ weight: 40
 # SYNOPSIS
 
 ```cmd
-serve
+serve [--r2 production|development]
 ```
 
 # DESCRIPTION
@@ -25,11 +25,21 @@ gereserveerd), niet **18731** (VSA-demo). `serve` maakt geen
 catalogus-siblings en geen `index.md.pdf`, en controleert die
 bestanden niet.
 
+Blad-PDF's: een PDF die lokaal is gemaakt wint altijd. Ontbreekt hij lokaal,
+dan komt hij van R2. `--r2 production` (standaard) neemt `production/`, de
+stabiele set van `main`. `--r2 development` neemt de PDF's die op
+`development/` staan (de testsite) van daar en de rest van `production/`;
+daarvoor haalt `serve` eerst de lijst uit R2 en heeft het de
+R2-gegevens in `scripts\r2-env.cmd` nodig (zie
+[r2-pdf-upload](../r2-pdf-upload/)). Die lijst (`data\pdf-r2-development.json`)
+staat niet in git.
+
 # EXAMPLES
 
 ```cmd
 cd /d C:\Git\orthodox-ronl\bibliotheek
 serve
+serve --r2 development
 ```
 
 # WHEN

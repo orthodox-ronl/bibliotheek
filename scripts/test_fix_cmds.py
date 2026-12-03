@@ -39,7 +39,7 @@ def test_products_only_invalid_picks_kind():
 
 
 def test_coria_source_for_mxl():
-    mxl = Path(r"C:\tmp\lied.mvsa.mxl")
+    mxl = REPO_ROOT / "tmp" / "lied.mvsa.mxl"
     src = coria_source_for_mxl(mxl)
     assert src is not None
     assert src.name == "lied.mvsa"
