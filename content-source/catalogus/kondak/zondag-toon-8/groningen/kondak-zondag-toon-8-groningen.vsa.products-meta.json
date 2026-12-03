@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "kondak-zondag-toon-8-groningen.vsa",
   "bron_sha256": "0937cb203c41e321101ad1c13c30bfa78a5841d5971c9eae7071ed430b7d3d0e",
-  "generated_at": "2026-11-27T15:28:49+00:00",
+  "invoer": {
+    "bron": "0937cb203c41e321101ad1c13c30bfa78a5841d5971c9eae7071ed430b7d3d0e",
+    "woorden": "428a7cc75610d9c0fde478b3c60b6ad74661d2f2f331ab2d81cfb2a0b750a685",
+    "template": "e13d772c83f121131481e20a88ef0feac92eddfc0fc0010f481730e05622960e",
+    "recept": 2,
+    "sha256": "7bac361e95f95dcc136676790ff8fdad722fb57510efa81e6c8ca6c71879f4fe"
+  },
+  "generated_at": "2026-12-03T21:43:54+00:00",
   "products": {
     "lyrics": {
       "file": "kondak-zondag-toon-8-groningen.vsa.lyrics.txt",
@@ -22,12 +29,12 @@
     "svg": {
       "file": "kondak-zondag-toon-8-groningen.vsa.svg",
       "sha256": "1a7a287976f266940a9d7e4d2d1683dcc23bd6cff6d1390c8f52841426dac2ab",
-      "generated_at": "2026-11-27T15:28:49+00:00"
+      "generated_at": "2026-12-03T21:43:54+00:00"
     },
     "svg-translit-cyrl": {
       "file": "kondak-zondag-toon-8-groningen.vsa.translit-cyrl.svg",
-      "sha256": "35df4421c24fa795c482738c10c03a7cd94b7bde7584072d756557b67dc4cb2e",
-      "generated_at": "2026-11-27T15:21:42+00:00"
+      "sha256": "538f213d3e4fb25a694235e5ba34117a60ff74b75e65cd97cb5c2307b479e079",
+      "generated_at": "2026-12-03T21:43:54+00:00"
     }
   }
 }

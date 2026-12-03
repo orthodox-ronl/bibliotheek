@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "kondak-maria-hulp-der-christenen-pokrof-toon-3-hemelum.vsa",
   "bron_sha256": "91b569c00210aed0d63518292bbe50f81b770f620674f02c84863da24a47d73c",
-  "generated_at": "2026-11-27T15:28:21+00:00",
+  "invoer": {
+    "bron": "91b569c00210aed0d63518292bbe50f81b770f620674f02c84863da24a47d73c",
+    "woorden": "7624625d40cb0ba40b8689153723261efa56dcfc880f2e1d9ca4fc4d1f22cd76",
+    "template": "69f98c25e7c20610db7410b6f421b8332f7f3172626e6da5fa8a632d4c9aec73",
+    "recept": 2,
+    "sha256": "3cefec47fdda19e354a568df4cdf0069d300688c40d92d6c9e58419b5b3ee46a"
+  },
+  "generated_at": "2026-12-03T21:43:45+00:00",
   "products": {
     "lyrics": {
       "file": "kondak-maria-hulp-der-christenen-pokrof-toon-3-hemelum.vsa.lyrics.txt",
@@ -22,12 +29,12 @@
     "svg": {
       "file": "kondak-maria-hulp-der-christenen-pokrof-toon-3-hemelum.vsa.svg",
       "sha256": "3c628346818ee0e6819c782be4ac3d99d3bc5e9bf780693b884540f18506727f",
-      "generated_at": "2026-11-27T15:28:21+00:00"
+      "generated_at": "2026-12-03T21:43:45+00:00"
     },
     "svg-translit-cyrl": {
       "file": "kondak-maria-hulp-der-christenen-pokrof-toon-3-hemelum.vsa.translit-cyrl.svg",
-      "sha256": "0ab99224cc3a69657a469df51652308201a0cf834f3a974b962bf6fbfe853509",
-      "generated_at": "2026-11-27T15:20:57+00:00"
+      "sha256": "08164f03fb946d286f4b82975e317f8c8409018db341857cab3aacf955d26955",
+      "generated_at": "2026-12-03T21:43:45+00:00"
     }
   }
 }

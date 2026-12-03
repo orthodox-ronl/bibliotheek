@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "communievers-onthoofding-johannes-de-doper-hemelum.vsa",
   "bron_sha256": "cd5eff1bbdc1973c2c58bb7833cd884d7871ccc07195e2696ce48297c2828c44",
-  "generated_at": "2026-11-27T15:27:46+00:00",
+  "invoer": {
+    "bron": "cd5eff1bbdc1973c2c58bb7833cd884d7871ccc07195e2696ce48297c2828c44",
+    "woorden": "cd7fa084f063a2a2d9b32ecf8a0655acea5cb0a2639fc384577d08223db95abc",
+    "template": "onbekend",
+    "recept": 2,
+    "sha256": "3202c757d190e5e5a4b5f1b5da974c9874374d5d60acd8505602d1f3727a38b7"
+  },
+  "generated_at": "2026-12-03T21:43:37+00:00",
   "products": {
     "lyrics": {
       "file": "communievers-onthoofding-johannes-de-doper-hemelum.vsa.lyrics.txt",
@@ -17,12 +24,12 @@
     "svg": {
       "file": "communievers-onthoofding-johannes-de-doper-hemelum.vsa.svg",
       "sha256": "cdac598f52be274083d482056c0c245dc57fa18ba7a2ed5019e5dff112ab6fe9",
-      "generated_at": "2026-11-27T15:27:46+00:00"
+      "generated_at": "2026-12-03T21:43:37+00:00"
     },
     "svg-translit-cyrl": {
       "file": "communievers-onthoofding-johannes-de-doper-hemelum.vsa.translit-cyrl.svg",
-      "sha256": "784ee0dc118a1bef491f8cddcb22fc2fca5b9842ac08c85abf4304dc4ee235c5",
-      "generated_at": "2026-11-27T15:19:01+00:00"
+      "sha256": "98b86700003b5fcf43429945670bd688d340595871f8141d39c55de255feb3dc",
+      "generated_at": "2026-12-03T21:43:37+00:00"
     }
   }
 }

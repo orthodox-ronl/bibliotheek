@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "tropaar-apostel-evangelist-mattheus-toon-3-hemelum.vsa",
   "bron_sha256": "4140cb2d0a91e8033d87bb5b5bd6bc6fa6a79922b7edfe9d42c6eb8fb40429c5",
-  "generated_at": "2026-11-27T15:29:12+00:00",
+  "invoer": {
+    "bron": "4140cb2d0a91e8033d87bb5b5bd6bc6fa6a79922b7edfe9d42c6eb8fb40429c5",
+    "woorden": "a3f3b2a0ebec68551b4a93ce59224aa8f956eee0942af3d7275bdda958937ae1",
+    "template": "69f98c25e7c20610db7410b6f421b8332f7f3172626e6da5fa8a632d4c9aec73",
+    "recept": 2,
+    "sha256": "dd80521d07554f4c1b8d5757cc7a4020fa5464c83f67feaf5caf96277d032077"
+  },
+  "generated_at": "2026-12-03T21:44:01+00:00",
   "products": {
     "lyrics": {
       "file": "tropaar-apostel-evangelist-mattheus-toon-3-hemelum.vsa.lyrics.txt",
@@ -22,12 +29,12 @@
     "svg": {
       "file": "tropaar-apostel-evangelist-mattheus-toon-3-hemelum.vsa.svg",
       "sha256": "34f99654e0550a12be2f152ac65c6262d4aef23c4d9673418eb0d435ada52a05",
-      "generated_at": "2026-11-27T15:29:12+00:00"
+      "generated_at": "2026-12-03T21:44:01+00:00"
     },
     "svg-translit-cyrl": {
       "file": "tropaar-apostel-evangelist-mattheus-toon-3-hemelum.vsa.translit-cyrl.svg",
-      "sha256": "a8e84c730985c7acfa3ccb16f5eca51a7a7b930642e8e597c85c2b6591ffd429",
-      "generated_at": "2026-11-27T15:22:14+00:00"
+      "sha256": "a830cb98323d5e7f04eab5dc313f554b337d42757f1fa195ebf95b8a11b6a9bb",
+      "generated_at": "2026-12-03T21:44:01+00:00"
     }
   }
 }

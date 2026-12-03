@@ -210,6 +210,10 @@ def export_one_translit_svg(
         cmd.append("--translit")
     else:
         cmd.extend(["--translit-modus", m])
+        if source.suffix.lower() == ".vsa":
+            # Bij .vsa vervangt de transliteratie de brontekst: twee regels
+            # zetten hoogte- en lengtetekens te ver uit elkaar.
+            cmd.append("--translit-alleen")
     check_call(cmd, cwd=str(REPO_ROOT))
     if not dest.is_file():
         raise RuntimeError(f"translit-SVG ontbreekt na export: {dest}")

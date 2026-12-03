@@ -1168,3 +1168,58 @@ def test_muziek_uitlijning_in_pdf(tmp_path, monkeypatch) -> None:
     assert links < midden < rechts
     assert abs(links - pp._MARGIN) < 3.0
     assert rechts > pp._A4_W - pp._MARGIN - 200 - 3.0
+
+
+def _vsa_leaf(cat: Path, uv: str) -> Path:
+    """Uitvoeringsvorm met .vsa- én partituurplaatje (dus normaal wisselbaar)."""
+    leaf = cat.joinpath(*uv.split("/"))
+    leaf.mkdir(parents=True)
+    (leaf / "x.vsa").write_text("---\ntaal: nl\n---\nHeer\n", encoding="utf-8")
+    (leaf / "x.vsa.svg").write_text("<svg/>", encoding="utf-8")
+    (leaf / "x.vsa.mvsa").write_text("@do C4\nL: Heer |\nS: c |\n", encoding="utf-8")
+    (leaf / "x.vsa.mvsa.svg").write_text("<svg/>", encoding="utf-8")
+    return leaf
+
+
+def _muziek(text: str):
+    flows = pp.parse_page_flows(text)
+    return flows, [i for f in flows for i in f.items if isinstance(i, pp.MusicItem)]
+
+
+def test_schrift_kiest_vsa_en_is_niet_wisselbaar(tmp_path, monkeypatch) -> None:
+    cat = tmp_path / "catalogus"
+    leaf = _vsa_leaf(cat, "a/b/c")
+    monkeypatch.setattr(pp, "CATALOGUS", cat)
+    flows, music = _muziek(
+        '{{< bieb id="a/b/c" />}}\n\n{{< bieb id="a/b/c" schrift="cyrl" />}}\n'
+    )
+    assert [m.schrift for m in music] == [None, "cyrl"]
+    assert music[0].key != music[1].key
+    assert music[1].bron() == leaf / "x.vsa"
+    assert len(pp.wisselbare_stukken(flows)) == 1
+    assert pp._vaste_schrift_svgs(flows) == [leaf / "x.vsa.translit-cyrl.svg"]
+    gekozen = pp.flows_met_keuzes(flows, ["partituur"])
+    bronnen = [i.bron().name for f in gekozen for i in f.items]
+    assert bronnen == ["x.vsa.mvsa", "x.vsa"]
+
+
+def test_schrift_erft_van_blok(tmp_path, monkeypatch) -> None:
+    cat = tmp_path / "catalogus"
+    _vsa_leaf(cat, "a/b/c")
+    monkeypatch.setattr(pp, "CATALOGUS", cat)
+    _flows, music = _muziek(
+        '{{< bieb id="a/b/c" schrift="cyrl" >}}\n{{< muziek >}}\n'
+        '{{< muziek schrift="latn" >}}\n{{< /bieb >}}\n'
+    )
+    assert [m.schrift for m in music] == ["cyrl", "latn"]
+
+
+@pytest.mark.parametrize(
+    "params", ['schrift="grieks"', 'schrift="cyrl" weergave="partituur"']
+)
+def test_schrift_fouten(tmp_path, monkeypatch, params) -> None:
+    cat = tmp_path / "catalogus"
+    _vsa_leaf(cat, "a/b/c")
+    monkeypatch.setattr(pp, "CATALOGUS", cat)
+    with pytest.raises(ValueError, match="schrift"):
+        pp.parse_page_flows(f'{{{{< bieb id="a/b/c" {params} />}}}}\n')

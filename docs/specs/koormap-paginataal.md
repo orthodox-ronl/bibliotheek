@@ -230,6 +230,26 @@ muziek-bundel); standaard staat de muziek daar ook links.
 {{< bieb id="kondak/johannes-de-barmhartige-toon-2/hemelum" uitlijning="links" />}}
 ```
 
+#### `schrift` — .vsa vast in Latijns of Cyrillisch schrift
+
+Op `bieb` (met `id`) of `muziek` mag `schrift="latn"` of `schrift="cyrl"`
+staan. De pagina en de pagina-PDF tonen dan de `.vsa` (streepjesnotatie) van
+dat stuk helemaal in dat schrift: de transliteratie staat op de plaats van de
+brontekst. Wat al in dat schrift staat, blijft gelijk. Op een openend
+`bieb`-blok geldt de waarde voor alle `muziek` erin, tenzij `muziek` een eigen
+waarde heeft.
+
+Zo'n stuk verandert niet door de translit-knoppen, telt niet mee voor het
+tonen van die knoppen en kan niet naar partituur wisselen. Fouten: een andere
+waarde, `weergave="partituur"` erbij, een `@sectie`, of een stuk zonder
+`.vsa`-plaatje.
+
+```markdown
+{{< bieb id="kondak/moeder-gods-toon-6/hemelum" />}}
+
+{{< bieb id="kondak/moeder-gods-toon-6/hemelum" schrift="cyrl" />}}
+```
+
 #### `muziek` — latere parameters (gereserveerd)
 
 In een volgende fase mag `muziek` parameters krijgen om op **deze pagina**

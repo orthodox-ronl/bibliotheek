@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "kondak-marina-grootmartelares-toon-3-hemelum.vsa",
   "bron_sha256": "c2195466734e19c541372bc6a37da043d08b12ae630c991ccb76b12fc0bfd92e",
-  "generated_at": "2026-11-27T15:28:25+00:00",
+  "invoer": {
+    "bron": "c2195466734e19c541372bc6a37da043d08b12ae630c991ccb76b12fc0bfd92e",
+    "woorden": "4e7584e9011e9a001980114d6e0cb9625ed3fd6c15105704f8cfe2f40244d50f",
+    "template": "69f98c25e7c20610db7410b6f421b8332f7f3172626e6da5fa8a632d4c9aec73",
+    "recept": 2,
+    "sha256": "3e2dd079fce899bd089036c68281630c2c8a9cd83e8678f929fb8f28fac7d86b"
+  },
+  "generated_at": "2026-12-03T21:43:46+00:00",
   "products": {
     "lyrics": {
       "file": "kondak-marina-grootmartelares-toon-3-hemelum.vsa.lyrics.txt",
@@ -22,12 +29,12 @@
     "svg": {
       "file": "kondak-marina-grootmartelares-toon-3-hemelum.vsa.svg",
       "sha256": "d41d2b73362c6d5663f012b8cf2fbaddbfcdf9751c4b8b4ce588e05ffc608a5a",
-      "generated_at": "2026-11-27T15:28:25+00:00"
+      "generated_at": "2026-12-03T21:43:46+00:00"
     },
     "svg-translit-cyrl": {
       "file": "kondak-marina-grootmartelares-toon-3-hemelum.vsa.translit-cyrl.svg",
-      "sha256": "8fddbabe623ed069dacffc38bfd813e6c3c356f27b374e6359b097fea92b2fe8",
-      "generated_at": "2026-11-27T15:21:05+00:00"
+      "sha256": "ccb5bfe28de4d1a062a519094fd5db9ef7cfd38e672f19d811bc60fa5e4452eb",
+      "generated_at": "2026-12-03T21:43:46+00:00"
     }
   }
 }

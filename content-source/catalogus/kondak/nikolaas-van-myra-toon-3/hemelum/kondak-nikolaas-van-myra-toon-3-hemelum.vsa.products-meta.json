@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "kondak-nikolaas-van-myra-toon-3-hemelum.vsa",
   "bron_sha256": "280165b8cbe7bd10858fdf8f4d9bce04f34ed47947acdc6d2555127e4d982c82",
-  "generated_at": "2026-11-27T15:28:28+00:00",
+  "invoer": {
+    "bron": "280165b8cbe7bd10858fdf8f4d9bce04f34ed47947acdc6d2555127e4d982c82",
+    "woorden": "7592428eae22b4714bd4d05b245616ce4768f7c68784be3ca2ac9e725f20f41e",
+    "template": "69f98c25e7c20610db7410b6f421b8332f7f3172626e6da5fa8a632d4c9aec73",
+    "recept": 2,
+    "sha256": "55807fcf9094dc1e01493e657dd9ea11eb3ecc496746cc5b6a812ef453b91995"
+  },
+  "generated_at": "2026-12-03T21:43:47+00:00",
   "products": {
     "lyrics": {
       "file": "kondak-nikolaas-van-myra-toon-3-hemelum.vsa.lyrics.txt",
@@ -22,12 +29,12 @@
     "svg": {
       "file": "kondak-nikolaas-van-myra-toon-3-hemelum.vsa.svg",
       "sha256": "29294674b0c6adc057172b236d34495c12d1fe1ee543f880fc0a6e719e20fd6c",
-      "generated_at": "2026-11-27T15:28:28+00:00"
+      "generated_at": "2026-12-03T21:43:47+00:00"
     },
     "svg-translit-cyrl": {
       "file": "kondak-nikolaas-van-myra-toon-3-hemelum.vsa.translit-cyrl.svg",
-      "sha256": "7ff77ca3bdd3b9b815f578264426705554818c2be69979b769f2712c743f3067",
-      "generated_at": "2026-11-27T15:21:10+00:00"
+      "sha256": "4f2678a67bac4b6e471d87d95620619f9d2b9915c83a6fb58563ed8cbc3e3b73",
+      "generated_at": "2026-12-03T21:43:47+00:00"
     }
   }
 }

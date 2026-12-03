@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "tweede-antifoon-transfiguratie-liturgikon.vsa",
   "bron_sha256": "90ee8d306e5da316015e022ccb3f508728b706fb8fcaac5c3001c865999c4963",
-  "generated_at": "2026-11-27T19:52:42+00:00",
+  "invoer": {
+    "bron": "90ee8d306e5da316015e022ccb3f508728b706fb8fcaac5c3001c865999c4963",
+    "woorden": "e7c01206ce0c6cc05445d56658e6df8e474bf35874fb4f2e28ec6ac399e8d33c",
+    "template": "onbekend",
+    "recept": 2,
+    "sha256": "9c7a4eb37a0238b00e9b8998862a8da06b7574dfe8d9d95dc9c282f9bf337bd1"
+  },
+  "generated_at": "2026-12-03T21:44:14+00:00",
   "products": {
     "lyrics": {
       "file": "tweede-antifoon-transfiguratie-liturgikon.vsa.lyrics.txt",
@@ -17,12 +24,12 @@
     "svg": {
       "file": "tweede-antifoon-transfiguratie-liturgikon.vsa.svg",
       "sha256": "69a601b61f11bdcb07e37727f808a479160a6833ca4ab76251de31894c5f940b",
-      "generated_at": "2026-11-27T19:52:42+00:00"
+      "generated_at": "2026-12-03T21:44:14+00:00"
     },
     "svg-translit-cyrl": {
       "file": "tweede-antifoon-transfiguratie-liturgikon.vsa.translit-cyrl.svg",
-      "sha256": "f7fe33339dc6582fdc300cd10771cc6b4d2cfce81a3808aea62c31758d7557f2",
-      "generated_at": "2026-11-27T19:43:53+00:00"
+      "sha256": "6edbf6522ace0b5c73b2fb290da377dd6b92230e7c8a104f6841ff7eccca0180",
+      "generated_at": "2026-12-03T21:44:14+00:00"
     }
   }
 }

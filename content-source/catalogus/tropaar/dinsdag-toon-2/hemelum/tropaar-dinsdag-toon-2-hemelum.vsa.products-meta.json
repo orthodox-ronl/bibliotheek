@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "tropaar-dinsdag-toon-2-hemelum.vsa",
   "bron_sha256": "134cdd85cd5a91cb517f5202d1907ab9c9fe254d8e820ff8cca5ebbdb51d2278",
-  "generated_at": "2026-11-27T15:29:14+00:00",
+  "invoer": {
+    "bron": "134cdd85cd5a91cb517f5202d1907ab9c9fe254d8e820ff8cca5ebbdb51d2278",
+    "woorden": "1fcbfa3099c2b676efcbf037b92d6ab9c0cafa3f14380312e4c653ad22d3a854",
+    "template": "a24b7090ac0f6c5352442ecd3b5b96deaa0ee647839b2da5c03766e92ff2e2b8",
+    "recept": 2,
+    "sha256": "b5697b068d8a225fd31a767735929368cd5dc20ef192cb502830368f9c41bb7b"
+  },
+  "generated_at": "2026-12-03T21:44:01+00:00",
   "products": {
     "lyrics": {
       "file": "tropaar-dinsdag-toon-2-hemelum.vsa.lyrics.txt",
@@ -22,12 +29,12 @@
     "svg": {
       "file": "tropaar-dinsdag-toon-2-hemelum.vsa.svg",
       "sha256": "647cffc8f0972c1cf4e54795c68d1aa9dbac91e66681d9f3b84bbcdc9419d00e",
-      "generated_at": "2026-11-27T15:29:14+00:00"
+      "generated_at": "2026-12-03T21:44:01+00:00"
     },
     "svg-translit-cyrl": {
       "file": "tropaar-dinsdag-toon-2-hemelum.vsa.translit-cyrl.svg",
-      "sha256": "524a6ecca9e8775949d141467cf636755cea1bd9198d2c525106af9817184dcb",
-      "generated_at": "2026-11-27T15:22:31+00:00"
+      "sha256": "c234871fb5c8b2248765a55a189a76ac9079b92ec5ab68a653c6af7ab789cd26",
+      "generated_at": "2026-12-03T21:44:01+00:00"
     }
   }
 }

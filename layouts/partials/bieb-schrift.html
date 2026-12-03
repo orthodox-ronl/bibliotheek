@@ -1,0 +1,33 @@
+{{- /*
+  Vast schrift voor de .vsa op deze plek: latn of cyrl.
+
+  Eigen param schrift="…" op bieb/muziek, anders die van het dichtstbijzijnde
+  ouder-bieb-blok, anders leeg (dan gewone weergave met translit-knoppen).
+  In: shortcode context (.).  Uit: latn|cyrl|"".
+*/ -}}
+{{- $loc := partial "diag-location.html" (dict "position" .Position "page" .Page) -}}
+{{- $val := "" -}}
+{{- with .Get "schrift" -}}
+  {{- $val = lower (strings.TrimSpace .) -}}
+{{- end -}}
+{{- if not $val -}}
+  {{- $cur := .Parent -}}
+  {{- range seq 1 12 -}}
+    {{- if not $cur -}}
+      {{- break -}}
+    {{- end -}}
+    {{- if eq $cur.Name "bieb" -}}
+      {{- with $cur.Get "schrift" -}}
+        {{- $val = lower (strings.TrimSpace .) -}}
+      {{- end -}}
+      {{- if $val -}}
+        {{- break -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $cur = $cur.Parent -}}
+  {{- end -}}
+{{- end -}}
+{{- if and $val (not (in (slice "latn" "cyrl") $val)) -}}
+  {{- errorf "%s: schrift=%q onbekend. Oplossing: kies latn of cyrl." $loc $val -}}
+{{- end -}}
+{{- return $val -}}

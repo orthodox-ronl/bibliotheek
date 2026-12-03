@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "kondak-johannes-de-barmhartige-toon-2-hemelum.vsa",
   "bron_sha256": "ebbd5d70381fca468fe26393736936096b3357b1a17cc8f047354712576d6335",
-  "generated_at": "2026-11-27T15:28:16+00:00",
+  "invoer": {
+    "bron": "ebbd5d70381fca468fe26393736936096b3357b1a17cc8f047354712576d6335",
+    "woorden": "008da7e430782e5cc906bcda79b8f9e300690881a8b5fa9a3ef042fb10040455",
+    "template": "d618d1fcba915095cebb2bde36afcaccc1735d994bec8a03e3555eef2e08790f",
+    "recept": 2,
+    "sha256": "4ed73ae60d31bd1dd84b055851ea3b58a7626965bf9b70c503e95cd224be3127"
+  },
+  "generated_at": "2026-12-03T21:43:44+00:00",
   "products": {
     "lyrics": {
       "file": "kondak-johannes-de-barmhartige-toon-2-hemelum.vsa.lyrics.txt",
@@ -22,12 +29,12 @@
     "svg": {
       "file": "kondak-johannes-de-barmhartige-toon-2-hemelum.vsa.svg",
       "sha256": "c38421e91b409eb9fd4b426e5501dcfe3039ae42772d09d23b325ede92e3d173",
-      "generated_at": "2026-11-27T15:28:16+00:00"
+      "generated_at": "2026-12-03T21:43:44+00:00"
     },
     "svg-translit-cyrl": {
       "file": "kondak-johannes-de-barmhartige-toon-2-hemelum.vsa.translit-cyrl.svg",
-      "sha256": "416d11a08037a0a4d14f87ea2b51d4d30a644977e3461f1df34de55987194a4f",
-      "generated_at": "2026-11-27T15:20:50+00:00"
+      "sha256": "4321b43ad2ec4d841b51ded66fa4dd843c9169ba7bd6ef61688f6c5d34c96e33",
+      "generated_at": "2026-12-03T21:43:44+00:00"
     }
   }
 }

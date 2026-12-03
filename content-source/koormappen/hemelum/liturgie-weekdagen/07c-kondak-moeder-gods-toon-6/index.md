@@ -10,3 +10,7 @@ automatische_inhoud: false
 {{< witruimte >}}
 
 {{< bieb id="kondak/moeder-gods-toon-6/hemelum" />}}
+
+{{< witruimte >}}
+
+{{< bieb id="kondak/moeder-gods-toon-6/hemelum" schrift="cyrl" />}}

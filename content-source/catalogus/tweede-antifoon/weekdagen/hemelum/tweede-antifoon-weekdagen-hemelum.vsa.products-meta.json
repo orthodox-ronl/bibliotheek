@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "tweede-antifoon-weekdagen-hemelum.vsa",
   "bron_sha256": "8028f51642cf9b84f284ccbdec6a5761e142c7a32005580870b7d6b45a70e557",
-  "generated_at": "2026-11-27T19:52:44+00:00",
+  "invoer": {
+    "bron": "8028f51642cf9b84f284ccbdec6a5761e142c7a32005580870b7d6b45a70e557",
+    "woorden": "39ecd4b5bbd098983fa87b0da566128be3f23d03e1073dbd8f1cee304dec328e",
+    "template": "onbekend",
+    "recept": 2,
+    "sha256": "5132b64be3f3db5316016303c591cf1e6ab887410e1ea2f5d3a817a7601d6484"
+  },
+  "generated_at": "2026-12-03T21:44:14+00:00",
   "products": {
     "lyrics": {
       "file": "tweede-antifoon-weekdagen-hemelum.vsa.lyrics.txt",
@@ -17,12 +24,12 @@
     "svg": {
       "file": "tweede-antifoon-weekdagen-hemelum.vsa.svg",
       "sha256": "06a53c00ce3111a5f354efbc6213ef040ec1732620a056450d09c9cdbadcbc2e",
-      "generated_at": "2026-11-27T19:52:44+00:00"
+      "generated_at": "2026-12-03T21:44:14+00:00"
     },
     "svg-translit-cyrl": {
       "file": "tweede-antifoon-weekdagen-hemelum.vsa.translit-cyrl.svg",
-      "sha256": "2d9fbe81750c0f7418e2fa80b59eb1edbafa5882e8f3e18d3d39fca76718bd59",
-      "generated_at": "2026-11-27T19:43:55+00:00"
+      "sha256": "9a44f8a33e5bd56dacc15e2abd0f14e059ac4ff0508e28f3b4eeabdcac5bb555",
+      "generated_at": "2026-12-03T21:44:14+00:00"
     }
   }
 }

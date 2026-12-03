@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "tropaar-zaterdag-heiligen-toon-2-hemelum.vsa",
   "bron_sha256": "5e8efdd32d5f2f62edea454f53ce22cddee6797ac286ce8647de393bb90b4d7b",
-  "generated_at": "2026-11-27T15:29:45+00:00",
+  "invoer": {
+    "bron": "5e8efdd32d5f2f62edea454f53ce22cddee6797ac286ce8647de393bb90b4d7b",
+    "woorden": "ea40052e8e9702ccca7b7dd465637e0d86b7ef26e631c210987319b4c01b11a9",
+    "template": "a24b7090ac0f6c5352442ecd3b5b96deaa0ee647839b2da5c03766e92ff2e2b8",
+    "recept": 2,
+    "sha256": "6434227309e2b56548c0d8203c03458909735d004bbd970a5510d2013568d22e"
+  },
+  "generated_at": "2026-12-03T21:44:11+00:00",
   "products": {
     "lyrics": {
       "file": "tropaar-zaterdag-heiligen-toon-2-hemelum.vsa.lyrics.txt",
@@ -22,12 +29,12 @@
     "svg": {
       "file": "tropaar-zaterdag-heiligen-toon-2-hemelum.vsa.svg",
       "sha256": "356532210e3ad6fb3e11b02ab9369c0566fd0de26249a5e28beaffbc0c0e413c",
-      "generated_at": "2026-11-27T15:29:45+00:00"
+      "generated_at": "2026-12-03T21:44:11+00:00"
     },
     "svg-translit-cyrl": {
       "file": "tropaar-zaterdag-heiligen-toon-2-hemelum.vsa.translit-cyrl.svg",
-      "sha256": "74ad02477e8cc31a6a9f2eb3ac69745e83551db1ff21316af9b8e38a8452c1f4",
-      "generated_at": "2026-11-27T15:23:32+00:00"
+      "sha256": "1daf916f5f2573edcf43bcca631715a230582ae27e774460dcd285f58f1d844c",
+      "generated_at": "2026-12-03T21:44:11+00:00"
     }
   }
 }

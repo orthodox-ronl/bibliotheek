@@ -11,4 +11,5 @@
 {{- end -}}
 {{- $uitlijning := partial "bieb-uitlijning.html" . -}}
 {{- $weergave := partial "bieb-weergave.html" . -}}
-{{- partial "bieb-onderdeel.html" (dict "score" $p "weergave" $weergave "onderdeel" "muziek" "sectie" $split.sectie "uitlijning" $uitlijning "viewer" .Page "position" .Position) -}}
+{{- $schrift := partial "bieb-schrift.html" . -}}
+{{- partial "bieb-onderdeel.html" (dict "score" $p "weergave" $weergave "schrift" $schrift "onderdeel" "muziek" "sectie" $split.sectie "uitlijning" $uitlijning "viewer" .Page "position" .Position) -}}
