@@ -68,6 +68,7 @@ _A4_H = 841.89
 _MARGIN = 28.0  # ~10 mm; tooling --compact zet Style-marges al strakker
 _INZET_PT = 9.0  # regel "Inzet ..." boven een stuk in VSA-notatie
 _INZET_H = _INZET_PT * 1.35 + 2.0
+_INZET_FONT = Path(__file__).resolve().parents[1] / "static" / "fonts" / "inzet-dejavu.ttf"
 # Minimale gap (SVG user space) tussen staflijn-clusters = nieuw systeem
 _SYSTEM_GAP_MIN = 200.0
 
@@ -2029,7 +2030,7 @@ def _merk_inzetregel(
 
     boven = onder - _INZET_PT * 1.35
     breed = pymupdf.Font(fontfile=str(fontfile)).text_length(
-        regel.replace("-", "\u2013"), fontsize=_INZET_PT
+        regel, fontsize=_INZET_PT
     )
     annot = page.add_rect_annot(
         pymupdf.Rect(_MARGIN, boven, _MARGIN + breed, onder)
@@ -2863,8 +2864,12 @@ def _compose_flow_svg(
             align: str,
             pad: float,
             bold: bool = False,
+            koppelteken: bool = False,
         ) -> None:
-            """Regel-voor-regel ``insert_text`` — geen soft-hyphens van textbox."""
+            """Regel-voor-regel ``insert_text`` — geen soft-hyphens van textbox.
+
+            *koppelteken*: laat ``-`` staan (alleen met een font dat dat kan).
+            """
             nonlocal y
             # PyMuPDF ``insert_text`` + TrueType mag ASCII-``-`` omzetten naar
             # soft hyphen (U+00AD → raar teken). En-dash (U+2013) blijft intact
@@ -2873,8 +2878,9 @@ def _compose_flow_svg(
                 text.replace("\xad", "")
                 .replace("\u00ad", "")
                 .replace("\u2011", "\u2013")
-                .replace("-", "\u2013")
             )
+            if not koppelteken:
+                text = text.replace("-", "\u2013")
             lines = text.splitlines() or [text]
             line_h = fontsize * 1.35
             need = line_h * len(lines) + pad
@@ -3013,17 +3019,18 @@ def _compose_flow_svg(
                     nodig = _INZET_H + eerste * scale
                     if y + nodig > _A4_H - _MARGIN and y > _MARGIN + 1:
                         new_page()
-                    # DejaVu kent de mol en het kruis; Arial/Liberation niet.
-                    dejavu = _notation_font_file("DejaVu Sans")
                     stuk_id = _inzet_id(item.bron())
-                    letter = dejavu or font_reg
+                    # Eigen lettertype (zoals inzet-pdf.js): daarin blijft het
+                    # gewone koppelteken goed, op Windows en Linux gelijk.
+                    letter = _INZET_FONT
                     _draw_lines(
                         regel,
                         fontsize=_INZET_PT,
-                        fontfile=dejavu or font_reg,
-                        fontname="inzet-regel" if dejavu else "koormap-prose",
+                        fontfile=letter,
+                        fontname="inzet-regel",
                         align="links",
                         pad=2.0,
+                        koppelteken=True,
                     )
                     if stuk_id:
                         _merk_inzetregel(page, stuk_id, regel, letter, y - 2.0)

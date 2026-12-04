@@ -183,12 +183,12 @@
             class="pagina-acties-translit-modus-input"
             data-inzetregel-keuze
             data-standaard="{{ if $inzetregelStandaard }}aan{{ else }}uit{{ end }}"
-            aria-label="Inzetregel in de PDF-download"
+            aria-label="Inzetregel op het scherm en in de PDF-download"
             {{- if $inzetregelStandaard }} checked{{ end }}
           >
           <span class="pagina-acties-translit-modus-text">Inzetregel</span>
         </label>
-        {{ partial "site-chrome-tip-panel.html" (dict "text" "De regel met beginnoten boven stukken in VSA-notatie in de PDF-download. Grijs = zonder, blauw = met." "end" true) }}
+        {{ partial "site-chrome-tip-panel.html" (dict "text" "De regel met beginnoten boven stukken in VSA-notatie, op het scherm en in de PDF-download. Grijs = zonder, blauw = met." "end" true) }}
         </span>
       </div>
     </div>

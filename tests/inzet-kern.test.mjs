@@ -103,18 +103,18 @@ test("inzetregel: toonsoort, namen, laddergraden en octaaftekens", () => {
   };
   const regel = (verschuiving, hoger) =>
     Kern.inzetRegel(uit, { verschuiving, octaaf: hoger ? "tb" : "geen" });
-  assert.equal(regel(0, false), "F majeur; SATB: A,F,C-,F- (mi,do,so-,do-)");
-  assert.equal(regel(0, true), "F majeur; SATB: A,F,C,F (mi,do,so,do)");
+  assert.equal(regel(0, false), "F Dur:  A,F,C-,F-  (mi,do,so-,do-)");
+  assert.equal(regel(0, true), "F Dur:  A,F,C,F  (mi,do,so,do)");
   /* hoger of lager verandert de namen, niet de graden en tekens */
-  assert.equal(regel(2, true), "G majeur; SATB: B,G,D,G (mi,do,so,do)");
-  assert.equal(regel(-1, false), "E majeur; SATB: G\u266f,E,B-,E- (mi,do,so-,do-)");
-  assert.equal(regel(5, true), "B\u266d majeur; SATB: D,B\u266d,F,B\u266d (mi,do,so,do)");
+  assert.equal(regel(2, true), "G Dur:  B,G,D,G  (mi,do,so,do)");
+  assert.equal(regel(-1, false), "E Dur:  G#,E,B-,E-  (mi,do,so-,do-)");
+  assert.equal(regel(5, true), "Bb Dur:  D,Bb,F,Bb  (mi,do,so,do)");
   const hoog = { noten: [n("", "B", 5, -1)], dootje: { step: "F", alter: 0, octave: 4 }, mode: null };
-  assert.equal(Kern.inzetRegel(hoog, { verschuiving: 0, octaaf: "tb" }), "B\u266d+ (fa+)");
+  assert.equal(Kern.inzetRegel(hoog, { verschuiving: 0, octaaf: "tb" }), "Bb+  (fa+)");
   const kaal = { noten: [{ stem: "", midi: 69 }], dootje: null, mode: null };
-  assert.equal(Kern.inzetRegel(kaal, { verschuiving: 1, octaaf: "geen" }), "B\u266d");
+  assert.equal(Kern.inzetRegel(kaal, { verschuiving: 1, octaaf: "geen" }), "Bb");
   const kruis = { noten: [n("", "F", 4, 1)], dootje: { step: "C", alter: 0, octave: 4 }, mode: "majeur" };
-  assert.equal(Kern.inzetRegel(kruis, { verschuiving: 0, octaaf: "geen" }), "C majeur; F\u266f (\u266ffa)");
+  assert.equal(Kern.inzetRegel(kruis, { verschuiving: 0, octaaf: "geen" }), "C Dur:  F#  (#fa)");
 });
 
 const STANDAARD = { verschuiving: 0, octaaf: "tb", klank: "orgel", lengte: 0.5, volume: 3 };
@@ -186,7 +186,7 @@ test("toonlengte in het speelschema", () => {
 test("regel voor de gedownloade PDF volgt de verschuiving, octaven zoals genoteerd", () => {
   const uit = { noten: [{ stem: "", midi: 69, step: "A", alter: 0, octave: 4 }], dootje: { step: "F", alter: 0, octave: 4 }, mode: "majeur" };
   assert.equal(Kern.downloadRegel(uit, { verschuiving: 0, octaaf: "tb" }), null);
-  assert.equal(Kern.downloadRegel(uit, { verschuiving: -4, octaaf: "tb" }), "D\u266d majeur; F (mi) (2 tonen lager)");
+  assert.equal(Kern.downloadRegel(uit, { verschuiving: -4, octaaf: "tb" }), "Db Dur:  F  (mi)");
 });
 
 test("octaaf: alleen de bas, en oude tbHoger-opslag", () => {
@@ -201,7 +201,7 @@ test("octaaf: alleen de bas, en oude tbHoger-opslag", () => {
   assert.deepEqual(midi(false), [0, 0, 0, 0]);
   const uit = { noten, dootje: Kern.doUitKruizen("<key><fifths>-1</fifths></key>"), mode: "majeur" };
   assert.equal(Kern.inzetRegel(uit, { verschuiving: 0, octaaf: "b" }),
-    "F majeur; SATB: A,F,C-,F (mi,do,so-,do)");
+    "F Dur:  A,F,C-,F  (mi,do,so-,do)");
   const oud = Kern.instellingen({ versie: 2, algemeen: { tbHoger: false }, eigen: { x: { tbHoger: true } } });
   assert.equal(oud.algemeen.octaaf, "geen");
   assert.equal(oud.eigen.x.octaaf, "tb");
@@ -209,4 +209,9 @@ test("octaaf: alleen de bas, en oude tbHoger-opslag", () => {
   assert.equal(Kern.geldend(oud, "x").octaaf, "b");
   Kern.zet(oud, "x", "octaaf", "rommel");
   assert.equal(Kern.geldend(oud, "x").octaaf, "b");
+});
+
+test("mineur: kleine letter en moll", () => {
+  const uit = { noten: [{ stem: "", midi: 69, step: "A", alter: 0, octave: 4 }], dootje: { step: "D", alter: 0, octave: 4 }, mode: "mineur" };
+  assert.equal(Kern.bladRegel(uit, { verschuiving: 0, octaaf: "tb" }), "d moll:  A  (so)");
 });
