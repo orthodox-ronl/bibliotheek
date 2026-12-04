@@ -1,5 +1,5 @@
 ---
-title: "(6) Derde Antifoon (weekdagen)"
+title: "(6) Derde Dagelijkse Antifoon"
 weight: 60
 publicatiestatus: reviewable
 automatische_inhoud: false

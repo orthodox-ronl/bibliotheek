@@ -1,5 +1,5 @@
 ---
-title: "(4) Tweede Antifoon (weekdagen)"
+title: "(4) Tweede Dagelijkse Antifoon"
 weight: 40
 publicatiestatus: reviewable
 automatische_inhoud: false
