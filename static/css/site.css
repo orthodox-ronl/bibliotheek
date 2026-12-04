@@ -2162,6 +2162,27 @@ body.score-audio-bar-open {
   left: calc(0.45rem + 8.4rem + 0.4rem);
 }
 
+/* Inzetregel op het scherm (knop Inzetregel); plaats zet inzet.js. */
+.score-inzetregel {
+  position: absolute;
+  z-index: 6;
+  width: max-content;
+  color: #1a1a1a;
+  font: 400 0.85rem/30px system-ui, sans-serif;
+  white-space: pre;
+}
+
+.score-inzetregel[hidden] {
+  display: none;
+}
+
+.score-inzetregel--onder {
+  left: 0.45rem;
+  max-width: calc(100% - 0.9rem);
+  line-height: 1.4;
+  white-space: pre-wrap;
+}
+
 /* Eigen instelling voor dit stuk: oranje, en het woord «eigen» op de knop. */
 .score-inzet--eigen {
   --inzet-kleur: #a84300;
@@ -2284,7 +2305,7 @@ body.score-audio-bar-open {
 }
 
 .inzet-tonen {
-  white-space: pre-line;
+  white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 
@@ -2317,12 +2338,13 @@ body.score-audio-bar-open {
 }
 
 @media print {
-  .score-inzet {
+  .score-inzet,
+  .score-inzetregel {
     display: none;
   }
 
   .score-bundle:has(> .score-inzet) > .score-partituur {
-    padding-top: 0;
+    padding-top: 0 !important;
   }
 }
 

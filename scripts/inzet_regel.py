@@ -68,22 +68,23 @@ def _merk(octaaf: int) -> str:
 
 
 def _naam(naam: str) -> str:
-    """Notennaam met muziektekens: ``Bes`` -> ``B\u266d``, ``Fis`` -> ``F\u266f``."""
+    """Notennaam met gewone ASCII-tekens: ``Bes`` -> ``Bb``, ``Fis`` -> ``F#``."""
     stam, rest = naam[:1], naam[1:]
     if rest.startswith("is"):
-        return stam + "\u266f" * rest.count("is")
-    return stam + "\u266d" * rest.count("s")
+        return stam + "#" * rest.count("is")
+    return stam + "b" * rest.count("s")
 
 
-def _graad(graad: str) -> str:
-    """``bti`` -> ``\u266dti``, ``#fa`` -> ``\u266ffa``."""
-    kaal = graad.lstrip("b#")
-    voor = graad[: len(graad) - len(kaal)]
-    return voor.replace("b", "\u266d").replace("#", "\u266f") + kaal
+def _toonsoort_tekst(toonsoort: str) -> str:
+    """``F majeur`` -> ``F Dur``; ``F mineur`` -> ``f moll``."""
+    grondtoon, _, geslacht = toonsoort.partition(" ")
+    if geslacht == "mineur":
+        return f"{_naam(grondtoon).lower()} moll"
+    return f"{_naam(grondtoon)} Dur"
 
 
 def inzet_regel(source: Path) -> str | None:
-    """Bijv. ``F majeur; SATB: A,F,C-,F- (mi,do,so-,do-)``; ``None`` = geen regel."""
+    """Bijv. ``F Dur:  A,F,C-,F-  (mi,do,so-,do-)``; ``None`` = geen regel."""
     bron = inzet_bron(source)
     if bron is None:
         return None
@@ -100,15 +101,10 @@ def inzet_regel(source: Path) -> str | None:
         return None
     if not noten:
         return None
-    stemmen = "".join(n.stem for n in noten)
     # + of - : boven of onder het do-octaaf (oudere VSA-tooling: geen teken).
     merk = [_merk(getattr(n, "octaaf", 0)) for n in noten]
-    graden = ",".join(_graad(n.graad) + m for n, m in zip(noten, merk))
+    graden = ",".join(n.graad + m for n, m in zip(noten, merk))
     namen = ",".join(_naam(n.naam) + m for n, m in zip(noten, merk))
     toonsoort = _toonsoort(bron)
-    if toonsoort:
-        grondtoon, _, geslacht = toonsoort.partition(" ")
-        toonsoort = f"{_naam(grondtoon)} {geslacht}"
-    voor = f"{toonsoort}; " if toonsoort else ""
-    kop = f"{stemmen}: " if stemmen else ""
-    return f"{voor}{kop}{namen} ({graden})"
+    delen = [f"{_toonsoort_tekst(toonsoort)}:"] if toonsoort else []
+    return "  ".join([*delen, namen, f"({graden})"])
