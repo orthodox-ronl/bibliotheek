@@ -642,15 +642,16 @@
     "catalogus/kondak/geboorte-moeder-gods-toon-4/liturgikon|kondak-geboorte-moeder-gods-toon-4-liturgikon.vsa.mp3": {
       "source": "catalogus/kondak/geboorte-moeder-gods-toon-4/liturgikon/kondak-geboorte-moeder-gods-toon-4-liturgikon.vsa",
       "product": "catalogus/kondak/geboorte-moeder-gods-toon-4/liturgikon/kondak-geboorte-moeder-gods-toon-4-liturgikon.vsa.mp3",
-      "ok": false,
+      "ok": true,
       "fix_cmd": "scripts\\products.cmd --kinds audio --reasons missing,stale --skip-post catalogus\\kondak\\geboorte-moeder-gods-toon-4\\liturgikon\\kondak-geboorte-moeder-gods-toon-4-liturgikon.vsa",
-      "issues": [
-        {
-          "kind": "missing_mp3",
-          "file": "catalogus/kondak/geboorte-moeder-gods-toon-4/liturgikon/kondak-geboorte-moeder-gods-toon-4-liturgikon.vsa.mp3",
-          "detail": "Preview-.mp3 ontbreekt naast de bron (Beluisteren)"
-        }
-      ]
+      "issues": []
+    },
+    "catalogus/kondak/geboorte-moeder-gods-toon-4/liturgikon|kondak-geboorte-moeder-gods-toon-4-liturgikon.vsa.mvsa.mp3": {
+      "source": "catalogus/kondak/geboorte-moeder-gods-toon-4/liturgikon/kondak-geboorte-moeder-gods-toon-4-liturgikon.vsa.mvsa",
+      "product": "catalogus/kondak/geboorte-moeder-gods-toon-4/liturgikon/kondak-geboorte-moeder-gods-toon-4-liturgikon.vsa.mvsa.mp3",
+      "ok": true,
+      "fix_cmd": "scripts\\products.cmd --kinds audio --reasons missing,stale --skip-post catalogus\\kondak\\geboorte-moeder-gods-toon-4\\liturgikon\\kondak-geboorte-moeder-gods-toon-4-liturgikon.vsa.mvsa",
+      "issues": []
     },
     "catalogus/kondak/heilig-kruis-toon-1/hemelum|kondak-heilig-kruis-toon-1-hemelum.vsa.mp3": {
       "source": "catalogus/kondak/heilig-kruis-toon-1/hemelum/kondak-heilig-kruis-toon-1-hemelum.vsa",
@@ -809,28 +810,16 @@
     "catalogus/kondak/moeder-gods-toon-6/groningen|kondak-moeder-gods-toon-6-groningen.mvsa.mp3": {
       "source": "catalogus/kondak/moeder-gods-toon-6/groningen/kondak-moeder-gods-toon-6-groningen.mvsa",
       "product": "catalogus/kondak/moeder-gods-toon-6/groningen/kondak-moeder-gods-toon-6-groningen.mvsa.mp3",
-      "ok": false,
+      "ok": true,
       "fix_cmd": "scripts\\products.cmd --kinds audio --reasons missing,stale --skip-post catalogus\\kondak\\moeder-gods-toon-6\\groningen\\kondak-moeder-gods-toon-6-groningen.mvsa",
-      "issues": [
-        {
-          "kind": "missing_mp3",
-          "file": "catalogus/kondak/moeder-gods-toon-6/groningen/kondak-moeder-gods-toon-6-groningen.mvsa.mp3",
-          "detail": "Preview-.mp3 ontbreekt naast de bron (Beluisteren)"
-        }
-      ]
+      "issues": []
     },
     "catalogus/kondak/moeder-gods-toon-6/hemelum|kondak-moeder-gods-toon-6-hemelum.mvsa.mp3": {
       "source": "catalogus/kondak/moeder-gods-toon-6/hemelum/kondak-moeder-gods-toon-6-hemelum.mvsa",
       "product": "catalogus/kondak/moeder-gods-toon-6/hemelum/kondak-moeder-gods-toon-6-hemelum.mvsa.mp3",
-      "ok": false,
+      "ok": true,
       "fix_cmd": "scripts\\products.cmd --kinds audio --reasons missing,stale --skip-post catalogus\\kondak\\moeder-gods-toon-6\\hemelum\\kondak-moeder-gods-toon-6-hemelum.mvsa",
-      "issues": [
-        {
-          "kind": "missing_mp3",
-          "file": "catalogus/kondak/moeder-gods-toon-6/hemelum/kondak-moeder-gods-toon-6-hemelum.mvsa.mp3",
-          "detail": "Preview-.mp3 ontbreekt naast de bron (Beluisteren)"
-        }
-      ]
+      "issues": []
     },
     "catalogus/kondak/nikolaas-van-myra-toon-3/hemelum|kondak-nikolaas-van-myra-toon-3-hemelum.vsa.mp3": {
       "source": "catalogus/kondak/nikolaas-van-myra-toon-3/hemelum/kondak-nikolaas-van-myra-toon-3-hemelum.vsa",

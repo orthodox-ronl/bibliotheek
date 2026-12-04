@@ -1485,15 +1485,9 @@
     },
     "koormappen/hemelum/liturgie-weekdagen/07c-kondak-moeder-gods-toon-6": {
       "source": "koormappen/hemelum/liturgie-weekdagen/07c-kondak-moeder-gods-toon-6/index.md",
-      "ok": false,
+      "ok": true,
       "fix_cmd": "scripts\\pdf.cmd koormappen\\hemelum\\liturgie-weekdagen\\07c-kondak-moeder-gods-toon-6\\index.md --force",
-      "issues": [
-        {
-          "kind": "parse_error",
-          "file": "koormappen/hemelum/liturgie-weekdagen/07c-kondak-moeder-gods-toon-6/index.md",
-          "detail": "pdf.cmd kan de Markdown niet lezen: schrift=\"cyrl\" gevraagd, maar kondak/moeder-gods-toon-6/hemelum heeft geen .vsa-plaatje"
-        }
-      ]
+      "issues": []
     },
     "koormappen/hemelum/liturgie-weekdagen/07d-dialoog-met-diaken": {
       "source": "koormappen/hemelum/liturgie-weekdagen/07d-dialoog-met-diaken/index.md",

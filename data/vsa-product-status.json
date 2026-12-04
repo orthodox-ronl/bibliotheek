@@ -147,20 +147,9 @@
     },
     "catalogus/kondak/geboorte-moeder-gods-toon-4/liturgikon": {
       "vsa": "catalogus/kondak/geboorte-moeder-gods-toon-4/liturgikon/kondak-geboorte-moeder-gods-toon-4-liturgikon.vsa",
-      "ok": false,
+      "ok": true,
       "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\kondak\\geboorte-moeder-gods-toon-4\\liturgikon\\kondak-geboorte-moeder-gods-toon-4-liturgikon.vsa",
-      "issues": [
-        {
-          "kind": "missing_svg",
-          "file": "catalogus/kondak/geboorte-moeder-gods-toon-4/liturgikon/kondak-geboorte-moeder-gods-toon-4-liturgikon.vsa.svg",
-          "detail": "Muziek-.vsa.svg ontbreekt naast de bibliotheek-.vsa (scherm)"
-        },
-        {
-          "kind": "missing_mvsa",
-          "file": "catalogus/kondak/geboorte-moeder-gods-toon-4/liturgikon/kondak-geboorte-moeder-gods-toon-4-liturgikon.vsa.mvsa",
-          "detail": "Schets-.vsa.mvsa ontbreekt naast de bibliotheek-.vsa (products --kinds vsa; T1)"
-        }
-      ]
+      "issues": []
     },
     "catalogus/kondak/heilig-kruis-toon-1/hemelum": {
       "vsa": "catalogus/kondak/heilig-kruis-toon-1/hemelum/kondak-heilig-kruis-toon-1-hemelum.vsa",
