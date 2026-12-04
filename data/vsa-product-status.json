@@ -147,9 +147,20 @@
     },
     "catalogus/kondak/geboorte-moeder-gods-toon-4/liturgikon": {
       "vsa": "catalogus/kondak/geboorte-moeder-gods-toon-4/liturgikon/kondak-geboorte-moeder-gods-toon-4-liturgikon.vsa",
-      "ok": true,
+      "ok": false,
       "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\kondak\\geboorte-moeder-gods-toon-4\\liturgikon\\kondak-geboorte-moeder-gods-toon-4-liturgikon.vsa",
-      "issues": []
+      "issues": [
+        {
+          "kind": "missing_svg",
+          "file": "catalogus/kondak/geboorte-moeder-gods-toon-4/liturgikon/kondak-geboorte-moeder-gods-toon-4-liturgikon.vsa.svg",
+          "detail": "Muziek-.vsa.svg ontbreekt naast de bibliotheek-.vsa (scherm)"
+        },
+        {
+          "kind": "missing_mvsa",
+          "file": "catalogus/kondak/geboorte-moeder-gods-toon-4/liturgikon/kondak-geboorte-moeder-gods-toon-4-liturgikon.vsa.mvsa",
+          "detail": "Schets-.vsa.mvsa ontbreekt naast de bibliotheek-.vsa (products --kinds vsa; T1)"
+        }
+      ]
     },
     "catalogus/kondak/heilig-kruis-toon-1/hemelum": {
       "vsa": "catalogus/kondak/heilig-kruis-toon-1/hemelum/kondak-heilig-kruis-toon-1-hemelum.vsa",
@@ -215,18 +226,6 @@
       "vsa": "catalogus/kondak/marina-grootmartelares-toon-3/hemelum/kondak-marina-grootmartelares-toon-3-hemelum.vsa",
       "ok": true,
       "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\kondak\\marina-grootmartelares-toon-3\\hemelum\\kondak-marina-grootmartelares-toon-3-hemelum.vsa",
-      "issues": []
-    },
-    "catalogus/kondak/moeder-gods-toon-6/groningen": {
-      "vsa": "catalogus/kondak/moeder-gods-toon-6/groningen/kondak-moeder-gods-toon-6-groningen.vsa",
-      "ok": true,
-      "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\kondak\\moeder-gods-toon-6\\groningen\\kondak-moeder-gods-toon-6-groningen.vsa",
-      "issues": []
-    },
-    "catalogus/kondak/moeder-gods-toon-6/hemelum": {
-      "vsa": "catalogus/kondak/moeder-gods-toon-6/hemelum/kondak-moeder-gods-toon-6-hemelum.vsa",
-      "ok": true,
-      "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\kondak\\moeder-gods-toon-6\\hemelum\\kondak-moeder-gods-toon-6-hemelum.vsa",
       "issues": []
     },
     "catalogus/kondak/nikolaas-van-myra-toon-3/hemelum": {

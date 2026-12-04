@@ -456,13 +456,6 @@
       "fix_cmd": "scripts\\products.cmd --kinds mvsa --reasons missing,stale --skip-post catalogus\\kondak\\donderdag-toon-2\\hemelum\\kondak-donderdag-toon-2-hemelum.vsa.mvsa",
       "issues": []
     },
-    "catalogus/kondak/geboorte-moeder-gods-toon-4/liturgikon/kondak-geboorte-moeder-gods-toon-4-liturgikon.vsa.mvsa": {
-      "source": "catalogus/kondak/geboorte-moeder-gods-toon-4/liturgikon/kondak-geboorte-moeder-gods-toon-4-liturgikon.vsa.mvsa",
-      "dir": "catalogus/kondak/geboorte-moeder-gods-toon-4/liturgikon",
-      "ok": true,
-      "fix_cmd": "scripts\\products.cmd --kinds mvsa --reasons missing,stale --skip-post catalogus\\kondak\\geboorte-moeder-gods-toon-4\\liturgikon\\kondak-geboorte-moeder-gods-toon-4-liturgikon.vsa.mvsa",
-      "issues": []
-    },
     "catalogus/kondak/heilig-kruis-toon-1/hemelum/kondak-heilig-kruis-toon-1-hemelum.vsa.mvsa": {
       "source": "catalogus/kondak/heilig-kruis-toon-1/hemelum/kondak-heilig-kruis-toon-1-hemelum.vsa.mvsa",
       "dir": "catalogus/kondak/heilig-kruis-toon-1/hemelum",
@@ -540,19 +533,51 @@
       "fix_cmd": "scripts\\products.cmd --kinds mvsa --reasons missing,stale --skip-post catalogus\\kondak\\marina-grootmartelares-toon-3\\hemelum\\kondak-marina-grootmartelares-toon-3-hemelum.vsa.mvsa",
       "issues": []
     },
-    "catalogus/kondak/moeder-gods-toon-6/groningen/kondak-moeder-gods-toon-6-groningen.vsa.mvsa": {
-      "source": "catalogus/kondak/moeder-gods-toon-6/groningen/kondak-moeder-gods-toon-6-groningen.vsa.mvsa",
+    "catalogus/kondak/moeder-gods-toon-6/groningen/kondak-moeder-gods-toon-6-groningen.mvsa": {
+      "source": "catalogus/kondak/moeder-gods-toon-6/groningen/kondak-moeder-gods-toon-6-groningen.mvsa",
       "dir": "catalogus/kondak/moeder-gods-toon-6/groningen",
-      "ok": true,
-      "fix_cmd": "scripts\\products.cmd --kinds mvsa --reasons missing,stale --skip-post catalogus\\kondak\\moeder-gods-toon-6\\groningen\\kondak-moeder-gods-toon-6-groningen.vsa.mvsa",
-      "issues": []
+      "ok": false,
+      "fix_cmd": "scripts\\products.cmd --kinds mvsa --reasons missing,stale --skip-post catalogus\\kondak\\moeder-gods-toon-6\\groningen\\kondak-moeder-gods-toon-6-groningen.mvsa",
+      "issues": [
+        {
+          "kind": "missing_mxl",
+          "file": "catalogus/kondak/moeder-gods-toon-6/groningen/kondak-moeder-gods-toon-6-groningen.mvsa.mxl",
+          "detail": "Coria-.mvsa.mxl ontbreekt naast de .mvsa"
+        },
+        {
+          "kind": "missing_score_ir",
+          "file": "catalogus/kondak/moeder-gods-toon-6/groningen/kondak-moeder-gods-toon-6-groningen.mvsa.score-ir.json",
+          "detail": "Score-IR (.mvsa.score-ir.json) ontbreekt naast de .mvsa"
+        },
+        {
+          "kind": "missing_from_ir",
+          "file": "catalogus/kondak/moeder-gods-toon-6/groningen/kondak-moeder-gods-toon-6-groningen.mvsa.from-ir.musicxml",
+          "detail": "OSMD-MusicXML (.mvsa.from-ir.musicxml) ontbreekt naast de .mvsa"
+        }
+      ]
     },
-    "catalogus/kondak/moeder-gods-toon-6/hemelum/kondak-moeder-gods-toon-6-hemelum.vsa.mvsa": {
-      "source": "catalogus/kondak/moeder-gods-toon-6/hemelum/kondak-moeder-gods-toon-6-hemelum.vsa.mvsa",
+    "catalogus/kondak/moeder-gods-toon-6/hemelum/kondak-moeder-gods-toon-6-hemelum.mvsa": {
+      "source": "catalogus/kondak/moeder-gods-toon-6/hemelum/kondak-moeder-gods-toon-6-hemelum.mvsa",
       "dir": "catalogus/kondak/moeder-gods-toon-6/hemelum",
-      "ok": true,
-      "fix_cmd": "scripts\\products.cmd --kinds mvsa --reasons missing,stale --skip-post catalogus\\kondak\\moeder-gods-toon-6\\hemelum\\kondak-moeder-gods-toon-6-hemelum.vsa.mvsa",
-      "issues": []
+      "ok": false,
+      "fix_cmd": "scripts\\products.cmd --kinds mvsa --reasons missing,stale --skip-post catalogus\\kondak\\moeder-gods-toon-6\\hemelum\\kondak-moeder-gods-toon-6-hemelum.mvsa",
+      "issues": [
+        {
+          "kind": "missing_mxl",
+          "file": "catalogus/kondak/moeder-gods-toon-6/hemelum/kondak-moeder-gods-toon-6-hemelum.mvsa.mxl",
+          "detail": "Coria-.mvsa.mxl ontbreekt naast de .mvsa"
+        },
+        {
+          "kind": "missing_score_ir",
+          "file": "catalogus/kondak/moeder-gods-toon-6/hemelum/kondak-moeder-gods-toon-6-hemelum.mvsa.score-ir.json",
+          "detail": "Score-IR (.mvsa.score-ir.json) ontbreekt naast de .mvsa"
+        },
+        {
+          "kind": "missing_from_ir",
+          "file": "catalogus/kondak/moeder-gods-toon-6/hemelum/kondak-moeder-gods-toon-6-hemelum.mvsa.from-ir.musicxml",
+          "detail": "OSMD-MusicXML (.mvsa.from-ir.musicxml) ontbreekt naast de .mvsa"
+        }
+      ]
     },
     "catalogus/kondak/nikolaas-van-myra-toon-3/hemelum/kondak-nikolaas-van-myra-toon-3-hemelum.vsa.mvsa": {
       "source": "catalogus/kondak/nikolaas-van-myra-toon-3/hemelum/kondak-nikolaas-van-myra-toon-3-hemelum.vsa.mvsa",
