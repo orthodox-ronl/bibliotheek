@@ -1,5 +1,5 @@
 /**
- * Inzetregel in de gedownloade blad-PDF: weglaten (knop Inzetregel uit) of
+ * Knop Inzetregel en de inzetregel in de gedownloade blad-PDF: weglaten (knop uit) of
  * laten meeschuiven met de toonhoogte. De PDF merkt elke inzetregel met een
  * verborgen annotatie (index_md_pdf.py); hier wordt die regel in de browser
  * afgedekt of overschreven. Anders, of als er iets misgaat, blijft de PDF
@@ -29,6 +29,12 @@
     }
   }
 
+  /* De knop Inzetregel toont de regel ook op het scherm (inzet.js). */
+  function toonOpScherm() {
+    var inzet = window.__bibliotheekInzet;
+    if (inzet) inzet.werkRegelsBij();
+  }
+
   function bindKeuze() {
     var vak = vink();
     if (!vak) return;
@@ -36,6 +42,7 @@
     var standaard = vak.getAttribute("data-standaard") !== "uit";
     var eigen = keuzes()[pad];
     vak.checked = typeof eigen === "boolean" ? eigen : standaard;
+    toonOpScherm();
     vak.addEventListener("change", function () {
       var alle = keuzes();
       if (vak.checked === standaard) delete alle[pad];
@@ -45,6 +52,7 @@
       } catch (e) {
         /* Zonder opslag geldt de keuze tot de pagina opnieuw geladen wordt. */
       }
+      toonOpScherm();
     });
   }
 
@@ -132,8 +140,7 @@
         doc.registerFontkit(window.fontkit);
         return doc.embedFont(fontBytes, { subset: false }).then(function (font) {
           gevonden.forEach(function (plek) {
-            /* Zelfde streepje als de PDF-bouw (en-dash). */
-            var tekst = regels[plek.id].replace(/-/g, "–");
+            var tekst = regels[plek.id];
             dek(plek, Math.max(plek.b, font.widthOfTextAtSize(tekst, 9)));
             plek.pagina.drawText(tekst, { x: plek.x, y: plek.y, size: 9, font: font });
           });

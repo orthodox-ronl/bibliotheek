@@ -144,13 +144,13 @@
     return eerste + new Array(-alter).join(step === "A" ? "as" : "es");
   }
 
-  /* Voor op het scherm: Bes -> B\u266d, Fis -> F\u266f, Es -> E\u266d. */
+  /* Voor in de inzetregel: Bes -> Bb, Fis -> F#, Es -> Eb. */
   function metTekens(naam) {
     var stam = naam.charAt(0);
     var rest = naam.slice(1);
     var kruisen = (rest.match(/is/g) || []).length;
-    if (rest.indexOf("is") === 0) return stam + new Array(kruisen + 1).join("\u266f");
-    return stam + new Array((rest.match(/s/g) || []).length + 1).join("\u266d");
+    if (rest.indexOf("is") === 0) return stam + new Array(kruisen + 1).join("#");
+    return stam + new Array((rest.match(/s/g) || []).length + 1).join("b");
   }
 
   function laddergraad(noot, dootje) {
@@ -161,7 +161,7 @@
           STAMTONEN[trap] + 6,
         12
       ) - 6;
-    var voor = new Array(Math.abs(verschil) + 1).join(verschil > 0 ? "\u266f" : "\u266d");
+    var voor = new Array(Math.abs(verschil) + 1).join(verschil > 0 ? "#" : "b");
     return voor + GRADEN[trap];
   }
 
@@ -190,18 +190,14 @@
   }
 
   /*
-   * Bijv. "F majeur; SATB: A,F,C-,F- (mi,do,so-,do-)": toonsoort en
-   * notennamen zoals ze klinken, tussen haakjes de laddergraden. Zelfde vorm
-   * als de regel op de blad-PDF. uit = {noten, dootje, mode}.
+   * Bijv. "F Dur:  A,F,C-,F-  (mi,do,so-,do-)": toonsoort (Dur, of moll met
+   * kleine letter), notennamen zoals ze klinken, tussen haakjes de
+   * laddergraden. Zelfde vorm als de regel op de blad-PDF.
+   * uit = {noten, dootje, mode}.
    */
   function inzetRegel(uit, keuze) {
     var n = keuze.verschuiving;
     var d = uit.dootje;
-    var stemmen = uit.noten
-      .map(function (noot) {
-        return noot.stem || "";
-      })
-      .join("");
     var nieuw = d;
     if (d && n) {
       var naam = NOOTNAMEN[mod(HALVE_TONEN[d.step] + d.alter + n, 12)];
@@ -223,26 +219,27 @@
       namen.push(metTekens(notennaam(stam, alter)) + teken);
       graden.push(laddergraad(noot, d) + teken);
     });
-    var voor =
-      d && uit.mode ? metTekens(notennaam(nieuw.step, nieuw.alter)) + " " + uit.mode + "; " : "";
-    return (
-      voor +
-      (stemmen ? stemmen + ": " : "") +
-      namen.join(",") +
-      (graden.length ? " (" + graden.join(",") + ")" : "")
-    );
+    var delen = [];
+    if (d && uit.mode) {
+      var toon = metTekens(notennaam(nieuw.step, nieuw.alter));
+      delen.push((uit.mode === "mineur" ? toon.toLowerCase() + " moll" : toon + " Dur") + ":");
+    }
+    delen.push(namen.join(","));
+    if (graden.length) delen.push("(" + graden.join(",") + ")");
+    return delen.join("  ");
   }
 
   /*
-   * Regel voor de gedownloade PDF bij een verschoven toonhoogte: octaven zoals
-   * genoteerd, met erachter de verschuiving. null = niets te wijzigen.
+   * De regel met de octaven zoals genoteerd, op de gekozen toonhoogte: voor op
+   * het scherm en in de gedownloade PDF.
    */
+  function bladRegel(uit, keuze) {
+    return inzetRegel(uit, { verschuiving: keuze.verschuiving, octaaf: "geen" });
+  }
+
+  /* Nieuwe regel voor de gedownloade PDF; null = niets te wijzigen. */
   function downloadRegel(uit, keuze) {
-    var n = keuze.verschuiving;
-    if (!n) return null;
-    return (
-      inzetRegel(uit, { verschuiving: n, octaaf: "geen" }) + " (" + verschuivingTekst(n) + ")"
-    );
+    return keuze.verschuiving ? bladRegel(uit, keuze) : null;
   }
 
   function grens(n) {
@@ -412,6 +409,7 @@
     notennaam: notennaam,
     inzetRegel: inzetRegel,
     downloadRegel: downloadRegel,
+    bladRegel: bladRegel,
     MAX_HALVE_TONEN: MAX_HALVE_TONEN,
     verschuif: verschuif,
     octaafHoger: octaafHoger,
