@@ -12,7 +12,7 @@
     "mode": "major",
     "octaves": {
       "S": 0,
-      "A": 0,
+      "A": -1,
       "T": -1,
       "B": -1
     }
@@ -155,7 +155,7 @@
           "syllables": [
             {
               "text": "nim",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -181,7 +181,7 @@
           "syllables": [
             {
               "text": "be",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -505,7 +505,8 @@
           {
             "pitch": {
               "step": "C",
-              "octave": 4
+              "octave": 4,
+              "alter": 1.0
             },
             "duration": {
               "elm": "_"
@@ -515,7 +516,8 @@
           {
             "pitch": {
               "step": "C",
-              "octave": 4
+              "octave": 4,
+              "alter": 1.0
             },
             "duration": {
               "elm": "~"
@@ -525,7 +527,8 @@
           {
             "pitch": {
               "step": "C",
-              "octave": 4
+              "octave": 4,
+              "alter": 1.0
             },
             "duration": {
               "elm": "~"
@@ -673,7 +676,7 @@
           },
           {
             "pitch": {
-              "step": "G",
+              "step": "A",
               "octave": 3
             },
             "duration": {
@@ -683,7 +686,7 @@
           },
           {
             "pitch": {
-              "step": "G",
+              "step": "A",
               "octave": 3
             },
             "duration": {
@@ -693,7 +696,7 @@
           },
           {
             "pitch": {
-              "step": "G",
+              "step": "A",
               "octave": 3
             },
             "duration": {
@@ -715,8 +718,8 @@
         "B": [
           {
             "pitch": {
-              "step": "F",
-              "octave": 3
+              "step": "D",
+              "octave": 4
             },
             "duration": {
               "elm": "~"
@@ -726,8 +729,8 @@
           },
           {
             "pitch": {
-              "step": "F",
-              "octave": 3
+              "step": "D",
+              "octave": 4
             },
             "duration": {
               "elm": "~"
@@ -741,8 +744,8 @@
           },
           {
             "pitch": {
-              "step": "F",
-              "octave": 3
+              "step": "D",
+              "octave": 4
             },
             "duration": {
               "elm": "~"
@@ -756,8 +759,8 @@
           },
           {
             "pitch": {
-              "step": "F",
-              "octave": 3
+              "step": "D",
+              "octave": 4
             },
             "duration": {
               "elm": "~"
@@ -771,8 +774,8 @@
           },
           {
             "pitch": {
-              "step": "F",
-              "octave": 3
+              "step": "D",
+              "octave": 4
             },
             "duration": {
               "elm": "~"
@@ -786,8 +789,8 @@
           },
           {
             "pitch": {
-              "step": "F",
-              "octave": 3
+              "step": "D",
+              "octave": 4
             },
             "duration": {
               "elm": "~"
@@ -801,8 +804,8 @@
           },
           {
             "pitch": {
-              "step": "F",
-              "octave": 3
+              "step": "D",
+              "octave": 4
             },
             "duration": {
               "elm": "~"
@@ -816,8 +819,8 @@
           },
           {
             "pitch": {
-              "step": "F",
-              "octave": 3
+              "step": "D",
+              "octave": 4
             },
             "duration": {
               "elm": "~"
@@ -831,8 +834,8 @@
           },
           {
             "pitch": {
-              "step": "F",
-              "octave": 3
+              "step": "D",
+              "octave": 4
             },
             "duration": {
               "elm": "~"
@@ -842,7 +845,7 @@
           },
           {
             "pitch": {
-              "step": "C",
+              "step": "A",
               "octave": 3
             },
             "duration": {
@@ -852,7 +855,7 @@
           },
           {
             "pitch": {
-              "step": "C",
+              "step": "A",
               "octave": 3
             },
             "duration": {
@@ -862,7 +865,7 @@
           },
           {
             "pitch": {
-              "step": "C",
+              "step": "A",
               "octave": 3
             },
             "duration": {
@@ -872,8 +875,8 @@
           },
           {
             "pitch": {
-              "step": "F",
-              "octave": 3
+              "step": "D",
+              "octave": 4
             },
             "duration": {
               "elm": "_"
@@ -1421,9 +1424,8 @@
         "T": [
           {
             "pitch": {
-              "step": "B",
-              "octave": 3,
-              "alter": -1.0
+              "step": "C",
+              "octave": 4
             },
             "duration": {
               "elm": "~"
@@ -1433,9 +1435,8 @@
           },
           {
             "pitch": {
-              "step": "B",
-              "octave": 3,
-              "alter": -1.0
+              "step": "C",
+              "octave": 4
             },
             "duration": {
               "elm": "~"
@@ -1449,9 +1450,8 @@
           },
           {
             "pitch": {
-              "step": "B",
-              "octave": 3,
-              "alter": -1.0
+              "step": "C",
+              "octave": 4
             },
             "duration": {
               "elm": "~"
@@ -1465,9 +1465,8 @@
           },
           {
             "pitch": {
-              "step": "B",
-              "octave": 3,
-              "alter": -1.0
+              "step": "C",
+              "octave": 4
             },
             "duration": {
               "elm": "~"
@@ -1481,9 +1480,8 @@
           },
           {
             "pitch": {
-              "step": "B",
-              "octave": 3,
-              "alter": -1.0
+              "step": "C",
+              "octave": 4
             },
             "duration": {
               "elm": "~"
@@ -1497,9 +1495,8 @@
           },
           {
             "pitch": {
-              "step": "B",
-              "octave": 3,
-              "alter": -1.0
+              "step": "C",
+              "octave": 4
             },
             "duration": {
               "elm": "~"
@@ -1513,9 +1510,8 @@
           },
           {
             "pitch": {
-              "step": "B",
-              "octave": 3,
-              "alter": -1.0
+              "step": "C",
+              "octave": 4
             },
             "duration": {
               "elm": "~"
@@ -1529,9 +1525,8 @@
           },
           {
             "pitch": {
-              "step": "B",
-              "octave": 3,
-              "alter": -1.0
+              "step": "C",
+              "octave": 4
             },
             "duration": {
               "elm": "~"
@@ -1545,9 +1540,8 @@
           },
           {
             "pitch": {
-              "step": "B",
-              "octave": 3,
-              "alter": -1.0
+              "step": "C",
+              "octave": 4
             },
             "duration": {
               "elm": "~"
@@ -1561,9 +1555,8 @@
           },
           {
             "pitch": {
-              "step": "B",
-              "octave": 3,
-              "alter": -1.0
+              "step": "C",
+              "octave": 4
             },
             "duration": {
               "elm": "~"
@@ -1573,36 +1566,18 @@
           },
           {
             "pitch": {
-              "step": "B",
-              "octave": 3,
-              "alter": -1.0
+              "step": "C",
+              "octave": 4
             },
             "duration": {
-              "elm": "_"
+              "elm": "__"
             },
-            "lyricIndex": 10,
-            "melisma": {
-              "extend": true,
-              "slurStart": true
-            }
+            "lyricIndex": 10
           },
           {
             "pitch": {
-              "step": "A",
-              "octave": 3
-            },
-            "duration": {
-              "elm": "_"
-            },
-            "melisma": {
-              "slurStop": true
-            }
-          },
-          {
-            "pitch": {
-              "step": "B",
-              "octave": 3,
-              "alter": -1.0
+              "step": "C",
+              "octave": 4
             },
             "duration": {
               "elm": "_"
@@ -1613,7 +1588,7 @@
         "B": [
           {
             "pitch": {
-              "step": "G",
+              "step": "C",
               "octave": 3
             },
             "duration": {
@@ -1624,7 +1599,7 @@
           },
           {
             "pitch": {
-              "step": "G",
+              "step": "C",
               "octave": 3
             },
             "duration": {
@@ -1639,7 +1614,7 @@
           },
           {
             "pitch": {
-              "step": "G",
+              "step": "C",
               "octave": 3
             },
             "duration": {
@@ -1654,7 +1629,7 @@
           },
           {
             "pitch": {
-              "step": "G",
+              "step": "C",
               "octave": 3
             },
             "duration": {
@@ -1669,7 +1644,7 @@
           },
           {
             "pitch": {
-              "step": "G",
+              "step": "C",
               "octave": 3
             },
             "duration": {
@@ -1684,7 +1659,7 @@
           },
           {
             "pitch": {
-              "step": "G",
+              "step": "C",
               "octave": 3
             },
             "duration": {
@@ -1699,7 +1674,7 @@
           },
           {
             "pitch": {
-              "step": "G",
+              "step": "C",
               "octave": 3
             },
             "duration": {
@@ -1714,7 +1689,7 @@
           },
           {
             "pitch": {
-              "step": "G",
+              "step": "C",
               "octave": 3
             },
             "duration": {
@@ -1729,7 +1704,7 @@
           },
           {
             "pitch": {
-              "step": "G",
+              "step": "C",
               "octave": 3
             },
             "duration": {
@@ -1744,7 +1719,7 @@
           },
           {
             "pitch": {
-              "step": "G",
+              "step": "C",
               "octave": 3
             },
             "duration": {
@@ -1755,33 +1730,17 @@
           },
           {
             "pitch": {
-              "step": "G",
+              "step": "C",
               "octave": 3
             },
             "duration": {
-              "elm": "_"
+              "elm": "__"
             },
-            "lyricIndex": 10,
-            "melisma": {
-              "extend": true,
-              "slurStart": true
-            }
+            "lyricIndex": 10
           },
           {
             "pitch": {
-              "step": "F",
-              "octave": 3
-            },
-            "duration": {
-              "elm": "_"
-            },
-            "melisma": {
-              "slurStop": true
-            }
-          },
-          {
-            "pitch": {
-              "step": "G",
+              "step": "C",
               "octave": 3
             },
             "duration": {
@@ -1929,7 +1888,7 @@
           "syllables": [
             {
               "text": "zon",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -2276,7 +2235,8 @@
           {
             "pitch": {
               "step": "C",
-              "octave": 4
+              "octave": 4,
+              "alter": 1.0
             },
             "duration": {
               "elm": "_"
@@ -2414,9 +2374,8 @@
           },
           {
             "pitch": {
-              "step": "B",
-              "octave": 3,
-              "alter": -1.0
+              "step": "C",
+              "octave": 4
             },
             "duration": {
               "elm": "_"
@@ -2435,7 +2394,7 @@
           },
           {
             "pitch": {
-              "step": "G",
+              "step": "A",
               "octave": 3
             },
             "duration": {
@@ -2574,7 +2533,7 @@
           },
           {
             "pitch": {
-              "step": "G",
+              "step": "C",
               "octave": 3
             },
             "duration": {
@@ -2584,7 +2543,7 @@
           },
           {
             "pitch": {
-              "step": "F",
+              "step": "D",
               "octave": 3
             },
             "duration": {
@@ -2594,8 +2553,8 @@
           },
           {
             "pitch": {
-              "step": "C",
-              "octave": 3
+              "step": "A",
+              "octave": 2
             },
             "duration": {
               "elm": "_"
@@ -2820,7 +2779,8 @@
           {
             "pitch": {
               "step": "C",
-              "octave": 4
+              "octave": 4,
+              "alter": 1.0
             },
             "duration": {
               "elm": "_"
@@ -2830,7 +2790,8 @@
           {
             "pitch": {
               "step": "C",
-              "octave": 4
+              "octave": 4,
+              "alter": 1.0
             },
             "duration": {
               "elm": "~"
@@ -2840,7 +2801,8 @@
           {
             "pitch": {
               "step": "C",
-              "octave": 4
+              "octave": 4,
+              "alter": 1.0
             },
             "duration": {
               "elm": "~"
@@ -2894,7 +2856,7 @@
           },
           {
             "pitch": {
-              "step": "G",
+              "step": "A",
               "octave": 3
             },
             "duration": {
@@ -2904,7 +2866,7 @@
           },
           {
             "pitch": {
-              "step": "G",
+              "step": "A",
               "octave": 3
             },
             "duration": {
@@ -2914,7 +2876,7 @@
           },
           {
             "pitch": {
-              "step": "G",
+              "step": "A",
               "octave": 3
             },
             "duration": {
@@ -2936,8 +2898,8 @@
         "B": [
           {
             "pitch": {
-              "step": "F",
-              "octave": 3
+              "step": "D",
+              "octave": 4
             },
             "duration": {
               "elm": "~"
@@ -2947,8 +2909,8 @@
           },
           {
             "pitch": {
-              "step": "F",
-              "octave": 3
+              "step": "D",
+              "octave": 4
             },
             "duration": {
               "elm": "~"
@@ -2958,8 +2920,8 @@
           },
           {
             "pitch": {
-              "step": "F",
-              "octave": 3
+              "step": "D",
+              "octave": 4
             },
             "duration": {
               "elm": "~"
@@ -2969,7 +2931,7 @@
           },
           {
             "pitch": {
-              "step": "C",
+              "step": "A",
               "octave": 3
             },
             "duration": {
@@ -2979,7 +2941,7 @@
           },
           {
             "pitch": {
-              "step": "C",
+              "step": "A",
               "octave": 3
             },
             "duration": {
@@ -2989,7 +2951,7 @@
           },
           {
             "pitch": {
-              "step": "C",
+              "step": "A",
               "octave": 3
             },
             "duration": {
@@ -2999,8 +2961,8 @@
           },
           {
             "pitch": {
-              "step": "F",
-              "octave": 3
+              "step": "D",
+              "octave": 4
             },
             "duration": {
               "elm": "_"
@@ -3460,9 +3422,8 @@
         "T": [
           {
             "pitch": {
-              "step": "B",
-              "octave": 3,
-              "alter": -1.0
+              "step": "C",
+              "octave": 4
             },
             "duration": {
               "elm": "~"
@@ -3472,9 +3433,8 @@
           },
           {
             "pitch": {
-              "step": "B",
-              "octave": 3,
-              "alter": -1.0
+              "step": "C",
+              "octave": 4
             },
             "duration": {
               "elm": "~"
@@ -3488,9 +3448,8 @@
           },
           {
             "pitch": {
-              "step": "B",
-              "octave": 3,
-              "alter": -1.0
+              "step": "C",
+              "octave": 4
             },
             "duration": {
               "elm": "~"
@@ -3504,9 +3463,8 @@
           },
           {
             "pitch": {
-              "step": "B",
-              "octave": 3,
-              "alter": -1.0
+              "step": "C",
+              "octave": 4
             },
             "duration": {
               "elm": "~"
@@ -3520,9 +3478,8 @@
           },
           {
             "pitch": {
-              "step": "B",
-              "octave": 3,
-              "alter": -1.0
+              "step": "C",
+              "octave": 4
             },
             "duration": {
               "elm": "~"
@@ -3536,9 +3493,8 @@
           },
           {
             "pitch": {
-              "step": "B",
-              "octave": 3,
-              "alter": -1.0
+              "step": "C",
+              "octave": 4
             },
             "duration": {
               "elm": "~"
@@ -3552,9 +3508,8 @@
           },
           {
             "pitch": {
-              "step": "B",
-              "octave": 3,
-              "alter": -1.0
+              "step": "C",
+              "octave": 4
             },
             "duration": {
               "elm": "~"
@@ -3568,9 +3523,8 @@
           },
           {
             "pitch": {
-              "step": "B",
-              "octave": 3,
-              "alter": -1.0
+              "step": "C",
+              "octave": 4
             },
             "duration": {
               "elm": "~"
@@ -3580,36 +3534,18 @@
           },
           {
             "pitch": {
-              "step": "B",
-              "octave": 3,
-              "alter": -1.0
+              "step": "C",
+              "octave": 4
             },
             "duration": {
-              "elm": "_"
+              "elm": "__"
             },
-            "lyricIndex": 8,
-            "melisma": {
-              "extend": true,
-              "slurStart": true
-            }
+            "lyricIndex": 8
           },
           {
             "pitch": {
-              "step": "A",
-              "octave": 3
-            },
-            "duration": {
-              "elm": "_"
-            },
-            "melisma": {
-              "slurStop": true
-            }
-          },
-          {
-            "pitch": {
-              "step": "B",
-              "octave": 3,
-              "alter": -1.0
+              "step": "C",
+              "octave": 4
             },
             "duration": {
               "elm": "_"
@@ -3620,7 +3556,7 @@
         "B": [
           {
             "pitch": {
-              "step": "G",
+              "step": "C",
               "octave": 3
             },
             "duration": {
@@ -3631,7 +3567,7 @@
           },
           {
             "pitch": {
-              "step": "G",
+              "step": "C",
               "octave": 3
             },
             "duration": {
@@ -3646,7 +3582,7 @@
           },
           {
             "pitch": {
-              "step": "G",
+              "step": "C",
               "octave": 3
             },
             "duration": {
@@ -3661,7 +3597,7 @@
           },
           {
             "pitch": {
-              "step": "G",
+              "step": "C",
               "octave": 3
             },
             "duration": {
@@ -3676,7 +3612,7 @@
           },
           {
             "pitch": {
-              "step": "G",
+              "step": "C",
               "octave": 3
             },
             "duration": {
@@ -3691,7 +3627,7 @@
           },
           {
             "pitch": {
-              "step": "G",
+              "step": "C",
               "octave": 3
             },
             "duration": {
@@ -3706,7 +3642,7 @@
           },
           {
             "pitch": {
-              "step": "G",
+              "step": "C",
               "octave": 3
             },
             "duration": {
@@ -3721,7 +3657,7 @@
           },
           {
             "pitch": {
-              "step": "G",
+              "step": "C",
               "octave": 3
             },
             "duration": {
@@ -3732,33 +3668,17 @@
           },
           {
             "pitch": {
-              "step": "G",
+              "step": "C",
               "octave": 3
             },
             "duration": {
-              "elm": "_"
+              "elm": "__"
             },
-            "lyricIndex": 8,
-            "melisma": {
-              "extend": true,
-              "slurStart": true
-            }
+            "lyricIndex": 8
           },
           {
             "pitch": {
-              "step": "F",
-              "octave": 3
-            },
-            "duration": {
-              "elm": "_"
-            },
-            "melisma": {
-              "slurStop": true
-            }
-          },
-          {
-            "pitch": {
-              "step": "G",
+              "step": "C",
               "octave": 3
             },
             "duration": {
@@ -4052,7 +3972,8 @@
           {
             "pitch": {
               "step": "C",
-              "octave": 4
+              "octave": 4,
+              "alter": 1.0
             },
             "duration": {
               "elm": "_"
@@ -4118,9 +4039,8 @@
           },
           {
             "pitch": {
-              "step": "B",
-              "octave": 3,
-              "alter": -1.0
+              "step": "C",
+              "octave": 4
             },
             "duration": {
               "elm": "_"
@@ -4145,7 +4065,7 @@
           },
           {
             "pitch": {
-              "step": "G",
+              "step": "A",
               "octave": 3
             },
             "duration": {
@@ -4212,7 +4132,7 @@
           },
           {
             "pitch": {
-              "step": "G",
+              "step": "C",
               "octave": 3
             },
             "duration": {
@@ -4226,7 +4146,7 @@
           },
           {
             "pitch": {
-              "step": "F",
+              "step": "D",
               "octave": 3
             },
             "duration": {
@@ -4238,8 +4158,8 @@
           },
           {
             "pitch": {
-              "step": "C",
-              "octave": 3
+              "step": "A",
+              "octave": 2
             },
             "duration": {
               "elm": "_"
@@ -4358,7 +4278,7 @@
           "syllables": [
             {
               "text": "Moe",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -4648,7 +4568,8 @@
           {
             "pitch": {
               "step": "C",
-              "octave": 4
+              "octave": 4,
+              "alter": 1.0
             },
             "duration": {
               "elm": "_"
@@ -4658,7 +4579,8 @@
           {
             "pitch": {
               "step": "C",
-              "octave": 4
+              "octave": 4,
+              "alter": 1.0
             },
             "duration": {
               "elm": "~"
@@ -4668,7 +4590,8 @@
           {
             "pitch": {
               "step": "C",
-              "octave": 4
+              "octave": 4,
+              "alter": 1.0
             },
             "duration": {
               "elm": "~"
@@ -4786,7 +4709,7 @@
           },
           {
             "pitch": {
-              "step": "G",
+              "step": "A",
               "octave": 3
             },
             "duration": {
@@ -4796,7 +4719,7 @@
           },
           {
             "pitch": {
-              "step": "G",
+              "step": "A",
               "octave": 3
             },
             "duration": {
@@ -4806,7 +4729,7 @@
           },
           {
             "pitch": {
-              "step": "G",
+              "step": "A",
               "octave": 3
             },
             "duration": {
@@ -4828,8 +4751,8 @@
         "B": [
           {
             "pitch": {
-              "step": "F",
-              "octave": 3
+              "step": "D",
+              "octave": 4
             },
             "duration": {
               "elm": "~"
@@ -4839,8 +4762,8 @@
           },
           {
             "pitch": {
-              "step": "F",
-              "octave": 3
+              "step": "D",
+              "octave": 4
             },
             "duration": {
               "elm": "~"
@@ -4854,8 +4777,8 @@
           },
           {
             "pitch": {
-              "step": "F",
-              "octave": 3
+              "step": "D",
+              "octave": 4
             },
             "duration": {
               "elm": "~"
@@ -4869,8 +4792,8 @@
           },
           {
             "pitch": {
-              "step": "F",
-              "octave": 3
+              "step": "D",
+              "octave": 4
             },
             "duration": {
               "elm": "~"
@@ -4884,8 +4807,8 @@
           },
           {
             "pitch": {
-              "step": "F",
-              "octave": 3
+              "step": "D",
+              "octave": 4
             },
             "duration": {
               "elm": "~"
@@ -4899,8 +4822,8 @@
           },
           {
             "pitch": {
-              "step": "F",
-              "octave": 3
+              "step": "D",
+              "octave": 4
             },
             "duration": {
               "elm": "~"
@@ -4914,8 +4837,8 @@
           },
           {
             "pitch": {
-              "step": "F",
-              "octave": 3
+              "step": "D",
+              "octave": 4
             },
             "duration": {
               "elm": "~"
@@ -4925,7 +4848,7 @@
           },
           {
             "pitch": {
-              "step": "C",
+              "step": "A",
               "octave": 3
             },
             "duration": {
@@ -4935,7 +4858,7 @@
           },
           {
             "pitch": {
-              "step": "C",
+              "step": "A",
               "octave": 3
             },
             "duration": {
@@ -4945,7 +4868,7 @@
           },
           {
             "pitch": {
-              "step": "C",
+              "step": "A",
               "octave": 3
             },
             "duration": {
@@ -4955,8 +4878,8 @@
           },
           {
             "pitch": {
-              "step": "F",
-              "octave": 3
+              "step": "D",
+              "octave": 4
             },
             "duration": {
               "elm": "_"
@@ -5046,7 +4969,7 @@
           "syllables": [
             {
               "text": "al",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -5098,7 +5021,7 @@
           "syllables": [
             {
               "text": "ver",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -5272,7 +5195,7 @@
               "octave": 4
             },
             "duration": {
-              "elm": "~"
+              "elm": "__"
             },
             "lyricIndex": 11
           }
@@ -5399,7 +5322,8 @@
           {
             "pitch": {
               "step": "C",
-              "octave": 4
+              "octave": 4,
+              "alter": 1.0
             },
             "duration": {
               "elm": "_"
@@ -5414,7 +5338,7 @@
               "octave": 4
             },
             "duration": {
-              "elm": "~"
+              "elm": "__"
             },
             "lyricIndex": 11
           }
@@ -5466,9 +5390,8 @@
           },
           {
             "pitch": {
-              "step": "B",
-              "octave": 3,
-              "alter": -1.0
+              "step": "C",
+              "octave": 4
             },
             "duration": {
               "elm": "~"
@@ -5535,25 +5458,9 @@
               "octave": 3
             },
             "duration": {
-              "elm": "_"
+              "elm": "__"
             },
-            "lyricIndex": 10,
-            "melisma": {
-              "extend": true,
-              "slurStart": true
-            }
-          },
-          {
-            "pitch": {
-              "step": "G",
-              "octave": 3
-            },
-            "duration": {
-              "elm": "_"
-            },
-            "melisma": {
-              "slurStop": true
-            }
+            "lyricIndex": 10
           },
           {
             "pitch": {
@@ -5561,7 +5468,7 @@
               "octave": 3
             },
             "duration": {
-              "elm": "~"
+              "elm": "__"
             },
             "lyricIndex": 11
           }
@@ -5569,8 +5476,8 @@
         "B": [
           {
             "pitch": {
-              "step": "F",
-              "octave": 3
+              "step": "D",
+              "octave": 4
             },
             "duration": {
               "elm": "~"
@@ -5580,8 +5487,8 @@
           },
           {
             "pitch": {
-              "step": "F",
-              "octave": 3
+              "step": "D",
+              "octave": 4
             },
             "duration": {
               "elm": "~"
@@ -5591,8 +5498,8 @@
           },
           {
             "pitch": {
-              "step": "F",
-              "octave": 3
+              "step": "D",
+              "octave": 4
             },
             "duration": {
               "elm": "~"
@@ -5602,8 +5509,8 @@
           },
           {
             "pitch": {
-              "step": "F",
-              "octave": 3
+              "step": "D",
+              "octave": 4
             },
             "duration": {
               "elm": "~"
@@ -5613,8 +5520,8 @@
           },
           {
             "pitch": {
-              "step": "G",
-              "octave": 3
+              "step": "C",
+              "octave": 4
             },
             "duration": {
               "elm": "~"
@@ -5673,37 +5580,21 @@
           },
           {
             "pitch": {
-              "step": "F",
+              "step": "A",
               "octave": 3
             },
             "duration": {
-              "elm": "_"
+              "elm": "__"
             },
-            "lyricIndex": 10,
-            "melisma": {
-              "extend": true,
-              "slurStart": true
-            }
+            "lyricIndex": 10
           },
           {
             "pitch": {
-              "step": "C",
-              "octave": 3
+              "step": "D",
+              "octave": 4
             },
             "duration": {
-              "elm": "_"
-            },
-            "melisma": {
-              "slurStop": true
-            }
-          },
-          {
-            "pitch": {
-              "step": "F",
-              "octave": 3
-            },
-            "duration": {
-              "elm": "~"
+              "elm": "__"
             },
             "lyricIndex": 11
           }
