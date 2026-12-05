@@ -40,6 +40,23 @@ import weergave  # noqa: E402
 import weergave  # noqa: E402
 from catalogus import inwendig_id, uiterlijk_pad  # noqa: E402
 from inzet_regel import inzet_bron, inzet_regel  # noqa: E402
+from pdf_systemen import (  # noqa: E402,F401  (stap 10: namen blijven hier importeerbaar)
+    _BRACKET_OPEN,
+    _BRACKET_POLY,
+    _MATRIX,
+    _PATH_TOK,
+    _SVG_NUM,
+    _SYSTEM_GAP_MIN,
+    _bracket_spans,
+    _cluster_systems,
+    _group_staves_by_brackets,
+    _path_local_ys,
+    _polyline_bracket_spans,
+    _score_systems,
+    _staff_line_ys,
+    _vsa_line_systems,
+    system_cut_points_pdf,
+)
 from pdf_svg_tekst import (  # noqa: E402,F401  (stap 10: namen blijven hier importeerbaar)
     _IDENTITY,
     _Matrix,
@@ -83,8 +100,6 @@ _MARGIN = 28.0  # ~10 mm; tooling --compact zet Style-marges al strakker
 _INZET_PT = 9.0  # regel "Inzet ..." boven een stuk in VSA-notatie
 _INZET_H = _INZET_PT * 1.35 + 2.0
 _INZET_FONT = Path(__file__).resolve().parents[1] / "static" / "fonts" / "inzet-dejavu.ttf"
-# Minimale gap (SVG user space) tussen staflijn-clusters = nieuw systeem
-_SYSTEM_GAP_MIN = 200.0
 
 _SC = re.compile(
     r"\{\{<\s*(/?)\s*([a-z0-9_-]+)([^>]*)>\}\}",
@@ -2123,308 +2138,6 @@ def resolve_svgs_for_pdf(
     return _export_product_svg_for_pdf(
         source, product, compact=compact, section=sectie
     )
-
-
-def _staff_line_ys(svg_text: str) -> list[float]:
-    """Y-coördinaten van MuseScore ``StaffLines`` (SVG user space)."""
-    ys: list[float] = []
-    for pat in (
-        r'<polyline[^>]*class="StaffLines"[^>]*points="([^"]+)"',
-        r'<polyline[^>]*points="([^"]+)"[^>]*class="StaffLines"',
-    ):
-        for m in re.finditer(pat, svg_text):
-            first = m.group(1).split()[0]
-            ys.append(float(first.split(",")[1]))
-    return sorted({round(y, 2) for y in ys})
-
-
-def _cluster_systems(
-    staff_ys: list[float], *, gap_min: float = _SYSTEM_GAP_MIN
-) -> list[tuple[float, float]]:
-    """Per notenbalk (top, bottom) in SVG-y op basis van staflijn-clusters.
-
-    Vijf staflijnen horen bij één balk. De afstand tussen sopraan en bas
-    van hetzelfde systeem is groter dan ``gap_min``; die groepering doet
-    ``_score_systems`` via de accolade (``Bracket``).
-    """
-    if not staff_ys:
-        return []
-    clusters: list[list[float]] = [[staff_ys[0]]]
-    for y in staff_ys[1:]:
-        if y - clusters[-1][-1] > gap_min:
-            clusters.append([y])
-        else:
-            clusters[-1].append(y)
-    return [(c[0], c[-1]) for c in clusters]
-
-
-_SVG_NUM = r"[-+]?(?:\d*\.\d+|\d+)(?:[eE][-+]?\d+)?"
-_BRACKET_OPEN = re.compile(
-    r'<path\b([^>]*\bclass="[^"]*\bBracket\b[^"]*"[^>]*)>',
-    re.IGNORECASE,
-)
-_MATRIX = re.compile(
-    rf"matrix\(\s*({_SVG_NUM})[,\s]+({_SVG_NUM})[,\s]+({_SVG_NUM})"
-    rf"[,\s]+({_SVG_NUM})[,\s]+({_SVG_NUM})[,\s]+({_SVG_NUM})\s*\)"
-)
-_PATH_TOK = re.compile(rf"[MmLlHhVvCcSsQqTtAaZz]|{_SVG_NUM}")
-
-
-def _path_local_ys(d: str) -> list[float]:
-    """Y-coördinaten uit een SVG-path (lokale ruimte, vóór transform)."""
-    tokens = _PATH_TOK.findall(d)
-    ys: list[float] = []
-    i = 0
-    cmd = "M"
-    cx = cy = 0.0
-
-    def num() -> float:
-        nonlocal i
-        value = float(tokens[i])
-        i += 1
-        return value
-
-    while i < len(tokens):
-        token = tokens[i]
-        if re.fullmatch(r"[MmLlHhVvCcSsQqTtAaZz]", token):
-            cmd = token
-            i += 1
-            if cmd in "Zz":
-                continue
-        rel = cmd.islower()
-        kind = cmd.upper()
-        if kind == "M":
-            x, y = num(), num()
-            if rel:
-                x += cx
-                y += cy
-            cx, cy = x, y
-            ys.append(cy)
-            cmd = "l" if rel else "L"
-        elif kind == "L":
-            x, y = num(), num()
-            if rel:
-                x += cx
-                y += cy
-            cx, cy = x, y
-            ys.append(cy)
-        elif kind == "H":
-            x = num()
-            cx = cx + x if rel else x
-        elif kind == "V":
-            y = num()
-            cy = cy + y if rel else y
-            ys.append(cy)
-        elif kind == "C":
-            x = y = 0.0
-            for _ in range(3):
-                x, y = num(), num()
-                if rel:
-                    x += cx
-                    y += cy
-                ys.append(y)
-            cx, cy = x, y
-        elif kind in {"S", "Q"}:
-            x = y = 0.0
-            for _ in range(2):
-                x, y = num(), num()
-                if rel:
-                    x += cx
-                    y += cy
-                ys.append(y)
-            cx, cy = x, y
-        elif kind == "T":
-            x, y = num(), num()
-            if rel:
-                x += cx
-                y += cy
-            cx, cy = x, y
-            ys.append(cy)
-        elif kind == "A":
-            for _ in range(5):
-                num()
-            x, y = num(), num()
-            if rel:
-                x += cx
-                y += cy
-            cx, cy = x, y
-            ys.append(cy)
-        else:
-            break
-    return ys
-
-
-_BRACKET_POLY = re.compile(
-    r'<polyline\b([^>]*\bclass="[^"]*\bBracket\b[^"]*"[^>]*)>',
-    re.IGNORECASE,
-)
-
-
-def _polyline_bracket_spans(svg_text: str) -> list[tuple[float, float]]:
-    """Verticale balk van de accolade (``polyline class=Bracket``)."""
-    spans: list[tuple[float, float]] = []
-    for match in _BRACKET_POLY.finditer(svg_text):
-        points_m = re.search(r'\bpoints="([^"]+)"', match.group(1))
-        if not points_m:
-            continue
-        ys = [
-            float(pair.split(",")[1])
-            for pair in points_m.group(1).split()
-            if "," in pair
-        ]
-        if ys:
-            spans.append((min(ys), max(ys)))
-    return spans
-
-
-def _bracket_spans(svg_text: str) -> list[tuple[float, float]]:
-    """Verticale span (SVG-y) van elke MuseScore-accolade (``Bracket``).
-
-    De balk is een ``polyline``. Ontbreekt die (alleen een haak-``path``
-    met ``matrix``), dan telt dat path.
-    """
-    bars = _polyline_bracket_spans(svg_text)
-    if bars:
-        return bars
-    spans: list[tuple[float, float]] = []
-    for match in _BRACKET_OPEN.finditer(svg_text):
-        attrs = match.group(1)
-        transform_m = re.search(r'\btransform="([^"]+)"', attrs)
-        path_m = re.search(r'\bd="([^"]*)"', attrs)
-        if not transform_m or not path_m:
-            continue
-        matrix = _MATRIX.search(transform_m.group(1))
-        local_ys = _path_local_ys(path_m.group(1))
-        if not matrix or not local_ys:
-            continue
-        # matrix(a b c d e f): y' = b*x + d*y + f. Accolades hebben b ≈ 0.
-        b = float(matrix.group(2))
-        d_scale = float(matrix.group(4))
-        f = float(matrix.group(6))
-        if abs(b) > 1e-3:
-            continue
-        world = [d_scale * y + f for y in local_ys]
-        spans.append((min(world), max(world)))
-    return spans
-
-
-def _group_staves_by_brackets(
-    staves: list[tuple[float, float]],
-    brackets: list[tuple[float, float]],
-) -> list[tuple[float, float]]:
-    """Voeg notenbalken samen die in dezelfde accolade vallen."""
-    if not brackets:
-        return staves
-    parent = list(range(len(staves)))
-
-    def find(index: int) -> int:
-        while parent[index] != index:
-            parent[index] = parent[parent[index]]
-            index = parent[index]
-        return index
-
-    def union(left: int, right: int) -> None:
-        root_l, root_r = find(left), find(right)
-        if root_l != root_r:
-            parent[root_r] = root_l
-
-    for top, bottom in brackets:
-        lo, hi = (top, bottom) if top <= bottom else (bottom, top)
-        members = [
-            index
-            for index, (staff_top, staff_bottom) in enumerate(staves)
-            if lo - 30.0 <= (staff_top + staff_bottom) / 2.0 <= hi + 30.0
-        ]
-        for other in members[1:]:
-            union(members[0], other)
-    grouped: dict[int, list[int]] = {}
-    for index in range(len(staves)):
-        grouped.setdefault(find(index), []).append(index)
-    systems = [
-        (
-            min(staves[index][0] for index in indexes),
-            max(staves[index][1] for index in indexes),
-        )
-        for indexes in grouped.values()
-    ]
-    systems.sort()
-    return systems
-
-
-def _vsa_line_systems(svg_text: str) -> list[tuple[float, float]]:
-    """Per VSA-regel (``vsa-line``) (top, bottom) in SVG-y.
-
-    Pure ``.vsa.svg`` heeft geen MuseScore ``StaffLines``; wel één
-    ``<g class="vsa-line">`` per tekstregel. Snede valt tussen die groepen.
-
-    Alleen ``<text y>`` telt (bron + translit-vorm A). Glyph-paden (EHM/ELM)
-    overlappen vaak in y met de volgende regel; die meenemen gaf negatieve
-    gaps en sneden midden door letters in ``index.md.translit-*.pdf``.
-    """
-    if "vsa-line" not in svg_text:
-        return []
-    lines: dict[object, list[float]] = {}
-    for el, tag, (_a, _b, _c, d, _e, f), line in _walk_svg(svg_text):
-        if line is not None and tag == "text" and el.get("y") is not None:
-            lines.setdefault(line, []).append(d * float(el.get("y")) + f)
-    return [(min(ys), max(ys)) for ys in lines.values()]
-
-
-def _score_systems(svg_text: str) -> list[tuple[float, float]]:
-    """Systeembrenzen voor de pagina-PDF (koormap-paginataal §8a).
-
-    MuseScore: accolade (``Bracket``) om de notenbalken van één systeem.
-    Zonder accolade blijft elke notenbalk een systeem. Pure ``.vsa.svg``
-    (geen ``StaffLines``): elke ``vsa-line`` is een systeem.
-    """
-    staves = _cluster_systems(_staff_line_ys(svg_text))
-    if staves:
-        return _group_staves_by_brackets(staves, _bracket_spans(svg_text))
-    return _vsa_line_systems(svg_text)
-
-
-def system_cut_points_pdf(svg_path: Path, pdf_height: float) -> list[float]:
-    """Y-snijpunten in PDF-coördinaten (na SVG→PDF), tussen systemen.
-
-    Snede ligt midden in de gap tussen systemen (accolade / ``Bracket``,
-    of ``vsa-line``), zodat een pagina nooit midden door een systeem,
-    tussen sopraan en bas van hetzelfde systeem, of door een VSA-regel
-    eindigt. Laatste punt = ``pdf_height``.
-    """
-    text = svg_path.read_text(encoding="utf-8")
-    vb_m = re.search(r'viewBox="([^"]+)"', text)
-    if not vb_m:
-        return [pdf_height]
-    vb = [float(x) for x in vb_m.group(1).split()]
-    min_y, vb_h = vb[1], vb[3]
-    if vb_h <= 0:
-        return [pdf_height]
-
-    def to_pdf(svg_y: float) -> float:
-        return (svg_y - min_y) / vb_h * pdf_height
-
-    systems = _score_systems(text)
-    if not systems:
-        return [pdf_height]
-
-    cuts: list[float] = []
-    for i, (_top, bottom) in enumerate(systems):
-        if i + 1 < len(systems):
-            next_top = systems[i + 1][0]
-            if next_top > bottom:
-                mid = (bottom + next_top) / 2.0
-            else:
-                # Overlap (zeldzaam na tekst-only bands): knip vóór volgende regel.
-                mid = next_top
-        else:
-            mid = min_y + vb_h
-        cuts.append(to_pdf(mid))
-    out = sorted({round(c, 3) for c in cuts if 0 < c <= pdf_height + 1e-6})
-    if not out or out[-1] < pdf_height - 0.5:
-        out.append(pdf_height)
-    else:
-        out[-1] = pdf_height
-    return out
 
 
 def export_compact_svg(mvsa: Path, dest: Path) -> None:
