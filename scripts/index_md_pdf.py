@@ -40,6 +40,7 @@ import weergave  # noqa: E402
 from catalogus_root import inwendig_id, uiterlijk_pad  # noqa: E402
 from inzet_regel import inzet_bron, inzet_regel  # noqa: E402
 import pdf_onderdelen as _onderdelen  # noqa: E402
+import pdf_bronnen as _bronnen  # noqa: E402
 from pdf_onderdelen import (  # noqa: E402,F401  (stap 10: namen blijven hier importeerbaar)
     _AT_FIELD,
     _LITURGY_COPY,
@@ -848,112 +849,29 @@ def ensure_catalogus_derived_titles(
 
 
 def find_mvsa(uv_id: str) -> Path:
-    base = _uv_base(uv_id)
-    leaf = CATALOGUS.joinpath(*base.split("/"))
-    if not leaf.is_dir():
-        raise FileNotFoundError(f"catalogusmap ontbreekt: {leaf}")
-    mvsas = sorted(
-        p
-        for p in leaf.glob("*.mvsa")
-        if not p.name.lower().endswith(".mscz.mvsa")
-    )
-    if not mvsas:
-        raise FileNotFoundError(f"geen .mvsa in {leaf}")
-    return mvsas[0]
+    return _bronnen.find_mvsa(CATALOGUS, uv_id)
 
 
 def try_find_notation_source(uv_id: str) -> Path | None:
-    """``.mvsa`` (bron) / ``.vsa`` / ``.mscz`` in de catalogusmap, of ``None``.
-
-    Ontbrekende map → ``FileNotFoundError``.
-    ``uv_id`` mag ``…@sectie`` bevatten (sectie wordt genegeerd voor de map).
-    """
-    base = _uv_base(uv_id)
-    leaf = CATALOGUS.joinpath(*base.split("/"))
-    if not leaf.is_dir():
-        raise FileNotFoundError(f"catalogusmap ontbreekt: {leaf}")
-    from score_filenames import is_canonical_mvsa
-
-    # ``{stam}.vsa.mvsa`` is uit de .vsa afgeleid: de .vsa blijft de bron (en
-    # dus ``.vsa.svg`` in de pdf). Alleen bij een ``@sectie``-verwijzing telt
-    # die afgeleide schets mee, omdat secties alleen in MVSA bestaan.
-    sectie = _ref_sectie(uv_id)
-    mvsas = sorted(
-        p
-        for p in leaf.glob("*.mvsa")
-        if is_canonical_mvsa(p)
-        or (
-            sectie
-            and p.name.lower().endswith(".vsa.mvsa")
-        )
-    )
-    if mvsas:
-        return mvsas[0]
-    vsas = sorted(leaf.glob("*.vsa"))
-    if vsas:
-        return vsas[0]
-    from score_filenames import is_derived_mscz, is_print_mscz
-
-    msczs = sorted(
-        p
-        for p in leaf.glob("*.mscz")
-        if not is_print_mscz(p) and not is_derived_mscz(p)
-    )
-    if msczs:
-        return msczs[0]
-    return None
+    """``.mvsa`` (bron) / ``.vsa`` / ``.mscz`` in de catalogusmap, of ``None``."""
+    return _bronnen.try_find_notation_source(CATALOGUS, uv_id)
 
 
 def find_notation_source(uv_id: str) -> Path:
     """Bron voor kale SVG: ``.mvsa``, anders ``.vsa``, anders ``.mscz``."""
-    found = try_find_notation_source(uv_id)
-    if found is None:
-        base = _uv_base(uv_id)
-        leaf = CATALOGUS.joinpath(*base.split("/"))
-        raise FileNotFoundError(
-            f"geen .mvsa/.vsa/.mscz in {leaf} (pdf.cmd plakt geen catalogus-PDF)"
-        )
-    return found
+    return _bronnen.find_notation_source(CATALOGUS, uv_id)
 
 
 def leaf_has_tekstblad(uv_id: str) -> bool:
-    leaf = CATALOGUS.joinpath(*_uv_base(uv_id).split("/"))
-    if not leaf.is_dir():
-        return False
-    return any(
-        p.is_file()
-        and "tekstblad" in p.name.lower()
-        and p.suffix.lower() == ".md"
-        for p in leaf.iterdir()
-    )
+    return _bronnen.leaf_has_tekstblad(CATALOGUS, uv_id)
 
 
 def find_tekstblad_pdf(uv_id: str) -> Path | None:
-    leaf = CATALOGUS.joinpath(*_uv_base(uv_id).split("/"))
-    if not leaf.is_dir():
-        return None
-    pdfs = sorted(
-        p
-        for p in leaf.iterdir()
-        if p.is_file()
-        and p.suffix.lower() == ".pdf"
-        and ".tekstblad." in p.name.lower()
-    )
-    return pdfs[0] if pdfs else None
+    return _bronnen.find_tekstblad_pdf(CATALOGUS, uv_id)
 
 
 def find_tekstblad_md(uv_id: str) -> Path | None:
-    leaf = CATALOGUS.joinpath(*uv_id.split("/"))
-    if not leaf.is_dir():
-        return None
-    mds = sorted(
-        p
-        for p in leaf.iterdir()
-        if p.is_file()
-        and p.suffix.lower() == ".md"
-        and ".tekstblad." in p.name.lower()
-    )
-    return mds[0] if mds else None
+    return _bronnen.find_tekstblad_md(CATALOGUS, uv_id)
 
 
 def _frontmatter_title(path: Path) -> str | None:
@@ -990,7 +908,7 @@ def prose_notes_from_catalogus_md(text: str) -> list[str]:
 
 
 def _leaf_dir(uv_id: str) -> Path:
-    return CATALOGUS.joinpath(*_uv_base(uv_id).split("/"))
+    return _bronnen._leaf_dir(CATALOGUS, uv_id)
 
 
 def wisselbare_stukken(flows: list[PageFlow]) -> list[weergave.Wisselbaar]:
