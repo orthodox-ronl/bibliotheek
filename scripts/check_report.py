@@ -81,6 +81,50 @@ KIND_UITLEG: dict[str, tuple[str, str]] = {
         "Het tekstbestand (lyrics) ontbreekt.",
         "Maak het: voer het fix-commando hieronder uit.",
     ),
+    "invalid_mxl": (
+        "Het MusicXML-bestand (.mxl) voldoet niet aan het contract voor Coria.",
+        "Maak het opnieuw uit zijn bron: voer het fix-commando hieronder uit.",
+    ),
+    "coria_source_encoding": (
+        "Het MusicXML-bestand heeft zowel <source> als <encoding>; Coria kan het dan niet laden.",
+        "Maak het opnieuw uit zijn bron: voer het fix-commando hieronder uit.",
+    ),
+    "coria_notehead": (
+        "Het MusicXML-bestand bevat <notehead>; Coria kan het dan niet laden.",
+        "Maak het opnieuw uit zijn bron: voer het fix-commando hieronder uit.",
+    ),
+    "mxl_cli_missing": (
+        "Het hulpprogramma `mxl validate` is niet beschikbaar.",
+        "Werk de tooling bij: voer scripts\\_ensure.cmd uit en draai check opnieuw.",
+    ),
+    "orphan_mp3": (
+        "Deze mp3 heeft geen bron meer.",
+        "Verwijder de mp3 als hij niet meer nodig is, of herstel de bron.",
+    ),
+    "wrong_kind": (
+        "Het product is gemaakt uit een ander soort bron dan nu naast hem staat.",
+        "Maak het opnieuw uit de huidige bron: voer het fix-commando hieronder uit.",
+    ),
+    "wrong_kind_svg": (
+        "Het notenplaatje is gemaakt uit een ander soort bron dan nu naast hem staat.",
+        "Maak het opnieuw uit de huidige bron: voer het fix-commando hieronder uit.",
+    ),
+    "grens_weergave": (
+        "Er staan te veel wisselbare stukken (vsa/partituur) op één blad.",
+        "Verdeel het blad over meerdere bladen; overleg eerst (schermpartituur.md §2.1).",
+    ),
+    "missing_taal": (
+        "Het taalbestand van de bron ontbreekt.",
+        "Maak het: voer het fix-commando hieronder uit.",
+    ),
+    "taal_fout": (
+        "Het taalbestand van de bron klopt niet.",
+        "Corrigeer het taalbestand volgens de melding, of maak het opnieuw met het fix-commando.",
+    ),
+    "template_error": (
+        "De bron noemt een formule-template die niet bestaat of niet geldig is.",
+        "Corrigeer of verwijder de regel `template:` in de bron (zie `vsa validate`).",
+    ),
     "parse_error": (
         "Het bronbestand is niet te lezen door het programma.",
         "Open het bestand, herstel de fout (zie `vsa validate`) en draai check opnieuw.",
@@ -187,9 +231,42 @@ def _is_hard_kind(kind: str) -> bool:
     return short_kind(kind) in _HARD_KINDS or kind in _HARD_KINDS
 
 
+_OBJECT_NAAM = {
+    "from_ir": "Het schermpartituur-bestand (from-ir MusicXML)",
+    "mxl": "Het MusicXML-bestand (.mxl)",
+    "svg": "Het notenplaatje (svg)",
+    "mp3": "De mp3",
+    "lyrics": "Het tekstbestand (lyrics)",
+    "mscz": "Het MuseScore-bestand (.mscz)",
+    "mvsa": "Het afgeleide mvsa-bestand",
+    "sectie_from_ir": "Het schermpartituur-bestand van een @sectie",
+    "sectie_svg": "Het notenplaatje van een @sectie",
+    "sectie_translit_svg": "Het transliteratie-notenplaatje van een @sectie",
+}
+
+
+def _uitleg_uit_patroon(kind: str) -> tuple[str, str] | None:
+    """stale_/missing_/unstamped_ + product → uitleg in gewone taal."""
+    soort, _, rest = (kind or "").partition("_")
+    naam = _OBJECT_NAAM.get(rest)
+    if not naam:
+        return None
+    herstel = "voer het fix-commando hieronder uit."
+    if soort == "stale":
+        return (f"{naam} is ouder dan zijn bron.", f"Maak het opnieuw: {herstel}")
+    if soort == "missing":
+        return (f"{naam} ontbreekt.", f"Maak het: {herstel}")
+    if soort == "unstamped":
+        return (
+            f"{naam} mist de herkomststempel (waaruit blijkt bij welke bron het hoort).",
+            f"Maak het opnieuw: {herstel}",
+        )
+    return None
+
+
 def _uitleg(kind: str) -> None:
     """Twee regels gewone taal onder het label van een soort."""
-    tekst = KIND_UITLEG.get(kind)
+    tekst = KIND_UITLEG.get(kind) or _uitleg_uit_patroon(kind)
     if tekst:
         note(f"  Wat: {tekst[0]}")
         note(f"  Oplossing: {tekst[1]}")
