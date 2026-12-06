@@ -112,7 +112,7 @@ serve
 Preview: **http://127.0.0.1:18732/** — nooit poort **1313**, niet **18731** (VSA-demo).
 
 `check` = validate + publicatiecontrole (VSA inclusief `.vsa.svg`, MSCZ,
-tekstblad, mvsa inclusief Score-IR/from-ir MusicXML, audio, lyrics,
+tekstblad, mvsa inclusief from-ir MusicXML, audio, lyrics,
 import) + bibliotheek-id-colofon (`Bibliotheek-id:`) + Coria-fingerprints
 + legacy bladermap-SVG + Hugo. `check` schrijft geen catalogusproducten.
 Vernieuwen: `scripts\products.cmd` (of los `products --kinds vsa` /

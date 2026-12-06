@@ -22,7 +22,7 @@ soort siblings als bij [VSA](../vsa/) (Coria) en
 | --- | --- |
 | Canonieke bron | `{stam}.mvsa` |
 | Coria | `{stam}.mvsa.mxl` + `vsa-source-sha256` |
-| Score-IR en schermpartituur | `{stam}.mvsa.score-ir.json`, `{stam}.mvsa.from-ir.musicxml` |
+| Schermpartituur (Inzet) | `{stam}.mvsa.from-ir.musicxml` |
 | Koormap-SVG | `{stam}.mvsa.svg` + `vsa-source-sha256` (muziek-only; shortcode `muziek`) |
 
 In één bladermap mag ook een basispartituur-`.mscz` staan; elk spoor houdt
@@ -43,8 +43,8 @@ alleen MuseScore → [Basispartituur](../basispartituur/).
 
 ## CI / handmatig
 
-De notenplaatjes (SVG) maakt de CI (workflow «Producten in CI», resultaat als pull request); `.mxl`,
-Score-IR en schermpartituur vernieuw je lokaal met `products --kinds mvsa`. Commit bron én siblings. Syntax: VSA-tooling
+De notenplaatjes (SVG) maakt de CI (workflow «Producten in CI», resultaat als pull request); `.mxl`
+en schermpartituur vernieuw je lokaal met `products --kinds mvsa`. Commit bron én siblings. Syntax: VSA-tooling
 (`docs/specification-mvsa/`).
 
 {{< navbuttons "Ingebedde VSA|/handleiding/werktrajecten/ingebedde-vsa/" "Werktrajecten|/handleiding/werktrajecten/" >}}
