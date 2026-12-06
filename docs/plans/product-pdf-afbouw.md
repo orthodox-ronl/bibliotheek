@@ -1,5 +1,7 @@
 # Besluit: catalogus-product-PDF afbouwen
 
+> Historisch: dit plan noemt OSMD. OSMD is vervangen door de eigen muziekrenderer (zie [schermpartituur.md](../specs/schermpartituur.md)); 'OSMD (from-ir)' leest als 'standaard SVG'.
+
 Status: **afbouw rond** — VSA/mvsa/mscz/tekstblad: product-PDF niet meer
 verplicht. Tekstblad-`pdf.cmd` uit `.md` via `vsa pdf` (tijdelijke
 body). Geen bulk-delete van bestaande product-PDF’s.

@@ -17,7 +17,7 @@ def _view_block(html: str, modus: str) -> str:
     if modus == "beide":
         m = re.search(
             r'data-translit-for-modus="beide"[^>]*>(.*?)</div>\s*'
-            r'<div class="score-scherm score-scherm--osmg"',
+            r'<div class="score-scherm score-scherm--noten"',
             html,
             flags=re.S,
         )

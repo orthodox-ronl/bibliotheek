@@ -53,7 +53,7 @@ nooit de gezongen tekst voor de zoekindex; zie
 ### Voorkeur bij nieuwe of blijvende bron
 
 Nieuwe of omgezette notatie bij voorkeur **`.mvsa`** (één keten met
-SVG/OSMD). Een aangeleverde `.mscz` mag de enige bron blijven tot
+SVG/muziekrenderer). Een aangeleverde `.mscz` mag de enige bron blijven tot
 omzetting nuttig is — zie [product-pdf-afbouw.md](plans/product-pdf-afbouw.md).
 
 ## Oude MuseScore-bron bewaren

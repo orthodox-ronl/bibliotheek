@@ -18,7 +18,7 @@ Geen Latin/Cyrillisch → geen translit-producten. Geen both voor niet-hybride.
 translitereren».
 
 Aanroep: na kale SVG-export vanuit sync (``vsa svg`` / ``mvsa``-straat);
-niet via OSMG.
+niet in de Noten-keuzes van de eigen muziekrenderer.
 """
 
 from __future__ import annotations

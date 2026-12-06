@@ -148,13 +148,13 @@ def _stamp_issues(mvsa: Path, digest: str) -> list[Issue]:
         path=from_ir,
         digest=digest,
         missing_kind="missing_from_ir",
-        missing_detail="OSMD-MusicXML (.mvsa.from-ir.musicxml) ontbreekt naast de .mvsa",
+        missing_detail="MusicXML voor de Inzet-knop (.mvsa.from-ir.musicxml) ontbreekt naast de .mvsa",
         unstamped_kind="unstamped_from_ir",
         stale_kind="stale_from_ir",
         label="from-ir MusicXML",
         read_stamp=read_from_ir_musicxml_stamp,
     )
-    # Scherm: OSMD via from-ir. .mvsa.svg is fallback — niet verplicht als
+    # Scherm: .mvsa.svg is de standaard; from-ir (Inzet-knop) zonder SVG — niet verplicht als
     # from-ir met geldige herkomststempel aanwezig is (o.a. multipagina-stukken).
     svg = product_svg_for_mvsa(mvsa)
     if _stamp_ok_from_ir(from_ir, digest):
@@ -178,7 +178,7 @@ def _stamp_issues(mvsa: Path, digest: str) -> list[Issue]:
             missing_kind="missing_svg",
             missing_detail=(
                 "Koormap-SVG ontbreekt naast de .mvsa "
-                "(en geen bruikbare .from-ir.musicxml voor OSMD)"
+                "(en geen bruikbare .from-ir.musicxml)"
             ),
             unstamped_kind="unstamped_svg",
             stale_kind="stale_svg",
