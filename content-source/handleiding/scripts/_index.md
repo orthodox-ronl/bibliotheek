@@ -44,6 +44,7 @@ tonen paden onder `content-source` zonder die prefix. Zie
 | `build_zoek_index.py` | Bouwt `static\zoek\index.json`, de index achter [Zoeken](/overzichten/zoeken/) op de site (draait ook in `check`, `products` en bij elke Pages-deploy). | [zoek-index](zoek-index/) |
 | `build_inzet_melodie.py` | Zet de gegevens klaar voor de knop **Inzet** bij partituren en bij stukken met alleen een melodie (draait in `check`, `build`, `serve` en bij elke Pages-deploy). | [inzet-melodie](inzet-melodie/) |
 | `build_scherm_svg.py` | Maakt de schermplaatjes van de eigen muziekrenderer voor de keuzes **Noten** en **Noten + VSA** in het {} -menu (onder `static/scherm/`, niet in git). Draait mee in `build`, `serve`, `check` en de Pages-bouw; `python scripts\build_scherm_svg.py --force` maakt alles opnieuw. |
+| `branches-opruimen` | Verwijdert branches waarvan alle commits al in `development` of `main` zitten, lokaal en op GitHub. Zonder opties is het een proefrun (alleen tonen); `branches-opruimen ja` verwijdert echt. Dezelfde `.cmd` staat ook in VSA-tooling. |
 | `layout` | Past de basispartituur-standaard toe op `.mscz` of `.mxl` (tooling-layoutprofiel `partituur`). | [layout](layout/) |
 | `ensure-bibliotheek-id` | Zet of controleert de colofonregel `Bibliotheek-id:` op basispartituur-`.mscz`. | [ensure-bibliotheek-id](ensure-bibliotheek-id/) |
 | `bump-vsa-tooling-pin` | Zet `vsa-tooling.pin` op de tip van VSA-tooling (productie-pin); commit/PR zelf. | [bump-vsa-tooling-pin](bump-vsa-tooling-pin/) |
