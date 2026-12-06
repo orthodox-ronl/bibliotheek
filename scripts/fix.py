@@ -9,7 +9,6 @@ from __future__ import annotations
 import argparse
 import re
 import subprocess
-import sys
 import time
 from collections import defaultdict
 from datetime import datetime, timezone

@@ -11,7 +11,6 @@ Geen PDF/Coria — dat is ``products --kinds mscz``.
 
 from __future__ import annotations
 
-import argparse
 import shutil
 import subprocess
 import sys

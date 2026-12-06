@@ -11,9 +11,7 @@ Schrijft ``data/mscz-product-status.json``. Exit 1 bij problemen tenzij
 from __future__ import annotations
 
 import argparse
-import json
 import os
-import sys
 from dataclasses import asdict, dataclass
 from pathlib import Path
 

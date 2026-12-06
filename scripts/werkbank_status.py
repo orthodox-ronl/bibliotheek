@@ -10,12 +10,11 @@ Geen VSA-logica; alleen paden + markdown-tabel.
 from __future__ import annotations
 
 import argparse
-import json
 import re
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
-from catalogus_root import CATALOGUS_ROOT, REPO_ROOT, leaf_folders, parse_id
+from catalogus_root import REPO_ROOT, leaf_folders, parse_id
 from score_filenames import is_tekstblad_md
 
 INPUT = REPO_ROOT / "content-source" / "input"

@@ -17,7 +17,6 @@ worden niet aangepast (afgeleid bij de bouw; zie docs/catalogus-titels.md).
 
 from __future__ import annotations
 
-import argparse
 import re
 import sys
 from pathlib import Path

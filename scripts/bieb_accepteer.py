@@ -88,7 +88,6 @@ def classify_source(path: Path) -> str:
     """Geef soort: partituur_mscz | print_mscz | vsa | mvsa | tekstblad | pdf | mxl | refuse:..."""
     if not path.is_file():
         return f"refuse:bestaat niet ({path})"
-    name = path.name.lower()
     if is_print_mscz(path):
         return "print_mscz"
     if is_tekstblad_md(path):
