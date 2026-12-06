@@ -1,0 +1,77 @@
+# Bestandsformaten met uitleg-popup (shortcode formaat). Velden: naam, uitleg, doc (pad onder VSA-tooling docs/, zonder .md).
+vsa:
+  naam: ".vsa"
+  uitleg: "Eenstemmige VSA-notatie in een tekstbestand: gezongen tekst met daarbij de relatieve toonhoogte (EHM) en notenlengte (ELM). De bron voor een melodie met een stem."
+  doc: formats/vsa
+mvsa:
+  naam: ".mvsa"
+  uitleg: "Meerstemmige notatie in een tekstbestand: per systeem een regel gezongen tekst (L) en regels voor de stemmen (S, A, T, B). De bron voor koorwerk, litanieen en antwoorden."
+  doc: formats/mvsa
+mscz:
+  naam: ".mscz"
+  uitleg: "Een MuseScore-partituur. Als bron: een zelf gemaakte of opgekuiste partituur. Als product: de partituur die uit een `.vsa` of `.mvsa` is gemaakt."
+  doc: formats/mscz
+mxl:
+  naam: ".mxl"
+  uitleg: "Gecomprimeerde MusicXML, het uitwisselformaat voor notatie. De bibliotheek gebruikt het voor Coria (oefenen en meezingen met aparte stemmen) en als brug tussen programma's."
+  doc: formats/mxl
+musicxml:
+  naam: ".musicxml"
+  uitleg: "MusicXML als gewoon leesbaar xml-bestand (de niet-gecomprimeerde vorm van `.mxl`)."
+  doc: formats/mxl
+score-ir:
+  naam: ".score-ir.json"
+  uitleg: "Een tussenmodel in JSON met alle maten, stemmen, tekst en cues van een partituur. Het is de tussenstap waaruit de schermpartituur (from-ir.musicxml) wordt gemaakt. Een tijdelijk bestand: het staat niet in git en niemand leest de inhoud. Geen MuseScore-bestand en geen afdruk."
+  doc: formats/score-ir
+from-ir:
+  naam: ".from-ir.musicxml"
+  uitleg: "MusicXML die uit Score-IR is gemaakt, alleen bedoeld voor de schermweergave (OSMD). Niet voor Coria en niet om in te bewerken."
+  doc: formats/from-ir
+svg:
+  naam: ".svg"
+  uitleg: "Een plaatje van de partituur (alleen de muziek, zonder titel en colofon) dat op de pagina getoond wordt. Door de CI gemaakt voor `.mscz` en `.mvsa`; voor `.vsa` een eigen tekenaar."
+  doc: formats/mvsa-svg
+vsa-svg:
+  naam: ".vsa.svg"
+  uitleg: "Het plaatje dat op de pagina staat bij een `.vsa`: de VSA-notatie, zonder titel of colofon."
+  doc: formats/vsa-svg
+translit-svg:
+  naam: ".translit-latn.svg / .translit-cyrl.svg"
+  uitleg: "Een plaatje waarin de gezongen tekst ook in het andere schrift staat (transliteratie): Latijns schrift bij Kerkslavisch, Cyrillisch bij Nederlands. De taal verandert niet."
+  doc: formats/translit-svg
+pdf:
+  naam: ".pdf"
+  uitleg: "Een blad om af te drukken of te downloaden. De blad-PDF maakt de pc (scripts\\pdf.cmd) of de Pages-bouw, niet de CI-stap voor producten."
+  doc: reference/cli/pdf
+mp3:
+  naam: ".mp3"
+  uitleg: "Een kort beluisterbestand (preview) van een uitvoeringsvorm, om de klank te horen. Niet bedoeld om stem voor stem mee te oefenen: dat doet Coria."
+  doc: formats/audio
+ogg:
+  naam: ".ogg"
+  uitleg: "Beluisterbestand in het formaat Ogg Vorbis; zelfde doel als mp3, vooral voor los gebruik."
+  doc: formats/audio
+wav:
+  naam: ".wav"
+  uitleg: "Beluisterbestand zonder compressie (groot, hoogste kwaliteit); vooral voor los gebruik."
+  doc: formats/audio
+lyrics:
+  naam: ".lyrics.txt"
+  uitleg: "Platte tekst met alleen de doorlopende gezongen tekst, zonder lettergreepstreepjes. Wordt gebruikt voor zoeken en controleren."
+  doc: formats/lyrics.txt
+products-meta:
+  naam: ".products-meta.json"
+  uitleg: "Een kleine administratie naast de bron: wanneer en met welke versie elk product is gemaakt. Zo ziet `check` of producten nog actueel zijn. Niet zelf bewerken."
+  doc: formats/products-meta
+mvsa-vsa:
+  naam: ".mvsa.vsa"
+  uitleg: "Een eenstemmige `.vsa` die uit een stem van een `.mvsa` is gehaald (standaard de sopraan). Een product, geen tweede bron."
+  doc: formats/mvsa-vsa-contract
+vsa-mvsa:
+  naam: ".vsa.mvsa"
+  uitleg: "Een meerstemmige schets (`.mvsa`) die uit een `.vsa` met een formule is gemaakt, als startpunt om verder uit te werken."
+  doc: specification-vsa-templates/vsa-mvsa-contract
+kuiser:
+  naam: "opkuisen"
+  uitleg: "Een bestand in de vaste schrijfvorm brengen: uitlijning, streepjes, banners en frontmatter. De betekenis verandert niet."
+  doc: formats/kuiser

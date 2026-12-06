@@ -1,0 +1,18 @@
+{{- /* Zoekindex voor de handleiding (alleen pagina's met outputs: ["json"]).
+     Bevat de BRONTEKST (.RawContent), dus ook shortcodes en syntax zoals
+     {{< pdf of ppp: dat is bewust, beheerders zoeken die letterlijk. */ -}}
+{{- $entries := slice -}}
+{{- range where site.RegularPages "Section" "handleiding" -}}
+  {{- if and (ne .Path "/handleiding/zoek-index") (not .Params.vsa_nav_exclude) -}}
+    {{- $tekst := .RawContent -}}
+    {{- $tekst = replaceRE `(?m)^\s*\{\{[<%]\s*/?niveau[^\n]*$` "" $tekst -}}
+    {{- $tekst = replaceRE `\[([^\]]*)\]\([^)]*\)` "$1" $tekst -}}
+    {{- $tekst = replaceRE `(?m)^#+\s*` "" $tekst -}}
+    {{- $tekst = replaceRE `\*\*` "" $tekst -}}
+    {{- $tekst = replaceRE `\s+` " " $tekst -}}
+    {{- $kruimel := slice -}}
+    {{- with .Parent -}}{{- if ne .Path "/handleiding" -}}{{- $kruimel = $kruimel | append .Title -}}{{- end -}}{{- end -}}
+    {{- $entries = $entries | append (dict "titel" .Title "url" .RelPermalink "sectie" (delimit $kruimel " / ") "tekst" $tekst) -}}
+  {{- end -}}
+{{- end -}}
+{{- dict "count" (len $entries) "entries" $entries | jsonify -}}

@@ -23,7 +23,7 @@ Leg het tekstblad samen met de nieuwe `.tekstblad.scherm.html` en SVG's vast ({{
 | Naar | Door | Opmerking |
 | --- | --- | --- |
 | `{stam}.tekstblad.scherm.html` en `…-block-N.svg` | `products --kinds tekstblad` | Alleen als er `::: vsa-notatie` in staat; `--force` overschrijft |
-| `index.md.pdf` | `scripts\pdf.cmd`; op de site de Pages-bouw | Niet in git |
+| {{< formaat "pdf" "index.md.pdf" >}} | `scripts\pdf.cmd`; op de site de Pages-bouw | Niet in git |
 | Coria | Niet uit dit spoor | |
 {{< /niveau >}}
 

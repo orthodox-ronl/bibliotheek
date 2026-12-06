@@ -30,10 +30,22 @@ weight: 50
 
 ## Commando's
 
-| Commando | Doel |
-| --- | --- |
-| `scripts\products.cmd --kinds tekstblad [pad] [--force] [--dry-run]` | Scherm-HTML en SVG's |
-| `scripts\pdf.cmd <map>` | Blad-PDF voor controle |
-| `scripts\check.cmd --strict` | Controleren |
+{{< commandos >}}
+{{< commando "scripts\products.cmd --kinds tekstblad [PAD]" "maakt de schermweergave" >}}
+Maakt `{stam}.tekstblad.scherm.html` en de SVG's voor de `::: vsa-notatie`-blokken.
+
+```cmd
+scripts\products.cmd --kinds tekstblad content-source\catalogus\<zangstuk>
+```
+
+Opties: `--force` (overschrijven), `--dry-run`.
+{{< /commando >}}
+{{< commando "scripts\pdf.cmd MAP" "maakt een blad-PDF voor controle" >}}
+Maakt {{< formaat "pdf" "index.md.pdf" >}}. Op de site doet de Pages-bouw dit; het bestand staat niet in git.
+{{< /commando >}}
+{{< commando "scripts\check.cmd --strict" "controleert" >}}
+Controleert producten en bouwt de site; schrijft zelf niets.
+{{< /commando >}}
+{{< /commandos >}}
 
 {{< navbuttons "Als het misgaat|/handleiding/tekstblad/als-het-misgaat/" "Tekstblad|/handleiding/tekstblad/" >}}

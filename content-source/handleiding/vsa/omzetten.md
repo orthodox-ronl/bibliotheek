@@ -28,12 +28,12 @@ lokale preview (`scripts\serve.cmd`).
 {{< niveau opties >}}
 | Naar | Commando | Opties | Let op |
 | --- | --- | --- | --- |
-| `.vsa.svg` | `vsa svg` | `--max-line-width`, `--translit`, `--translit-modus latn\|cyrl`, `--translit-alleen` | Standaard sibling `{stam}.vsa.svg`; transliteratie krijgt een eigen sibling (`.translit-latn.svg`, `.translit-cyrl.svg`) |
-| `.vsa.mvsa` | `vsa mvsa` | `--template ID`, `--melody S\|A\|T\|B`, `--tempo N`, `--list-templates` | Schets (T1-T7); `--template` of `template:`/`formule`+`toon`/`soort`+`toon`; tempo-standaard 180, zie [Tempo](../naslag/#tempo) |
-| MusicXML | `vsa mxl` | `-o`, `--syllabify` | Zingdeling hoort in de bron; `--syllabify` is de uitzondering |
-| Audio | `vsa audio` | `--format mp3\|ogg\|wav`, `--section` | MuseScore nodig; standaardproduct via `products --kinds audio` |
-| Partituur-PDF | `vsa pdf` | `-o`, `--musescore PATH` | Los gereedschap; `vsa products` schrijft geen `.vsa.pdf` |
-| Platte tekst | `vsa text` | | Voor de zoekindex |
+| {{< formaat "vsa-svg" >}} | `vsa svg` | `--max-line-width`, `--translit`, `--translit-modus latn\|cyrl`, `--translit-alleen` | Standaard sibling `{stam}.vsa.svg`; transliteratie krijgt een eigen sibling (`.translit-latn.svg`, `.translit-cyrl.svg`) |
+| {{< formaat "vsa-mvsa" >}} | `vsa mvsa` | `--template ID`, `--melody S\|A\|T\|B`, `--tempo N`, `--list-templates` | Schets (T1-T7); `--template` of `template:`/`formule`+`toon`/`soort`+`toon`; tempo-standaard 180, zie [Tempo](../naslag/#tempo) |
+| {{< formaat "mxl" "MusicXML (.mxl)" >}} | `vsa mxl` | `-o`, `--syllabify` | Zingdeling hoort in de bron; `--syllabify` is de uitzondering |
+| {{< formaat "mp3" "Audio" >}} ({{< formaat "ogg" >}}, {{< formaat "wav" >}}) | `vsa audio` | `--format mp3\|ogg\|wav`, `--section` | MuseScore nodig; standaardproduct via `products --kinds audio` |
+| {{< formaat "pdf" "Partituur-PDF" >}} | `vsa pdf` | `-o`, `--musescore PATH` | Los gereedschap; `vsa products` schrijft geen `.vsa.pdf` |
+| {{< formaat "lyrics" "Platte tekst" >}} | `vsa text` | | Voor de zoekindex |
 | Standaardset | `vsa products` / `scripts\products.cmd --kinds vsa` | `--force`, `--dry-run`, `--only-stale`, `--only-missing` | Schrijft ook `*.products-meta.json` met herkomststempel |
 
 Verlies: `.vsa.svg` toont de notatie, geen lettergreepstreepjes; `.vsa.mvsa` is een schets

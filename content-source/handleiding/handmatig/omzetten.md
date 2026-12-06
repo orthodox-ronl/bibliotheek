@@ -20,9 +20,9 @@ weight: 25
 {{< niveau opties >}}
 | Naar | Hoe | Opmerking |
 | --- | --- | --- |
-| PDF | MuseScore, of `mscz pdf` | Handmatig; de scripts doen dit niet |
-| MusicXML | MuseScore, of `mscz mxl` | Alleen als je het zelf bijhoudt |
-| SVG, audio | `mscz svg`, `mscz mp3` | Los gereedschap |
+| {{< formaat "pdf" "PDF" >}} | MuseScore, of `mscz pdf` | Handmatig; de scripts doen dit niet |
+| {{< formaat "mxl" "MusicXML" >}} | MuseScore, of `mscz mxl` | Alleen als je het zelf bijhoudt |
+| {{< formaat "svg" "SVG" >}}, {{< formaat "mp3" "audio" >}} | `mscz svg`, `mscz mp3` | Los gereedschap |
 | Terug naar automatisch | `manueel: true` weghalen en normaliseren | Dan geldt [MuseScore](../../mscz/) |
 
 Verlies: producten die je zelf maakt worden niet automatisch vernieuwd; `check` slaat deze map over.

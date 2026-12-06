@@ -196,3 +196,32 @@ def test_vsa_paginas_zeggen_waar_het_bestand_hoort() -> None:
     ):
         tekst = (HANDLEIDING / sectie / f"{naam}.md").read_text(encoding="utf-8")
         assert "Dit gaat ervan uit dat" in tekst, (sectie, naam)
+
+
+def test_formaten_en_begrippen_hebben_alle_velden():
+    import yaml
+
+    formaten = yaml.safe_load(
+        (REPO / "data" / "formaten.yaml").read_text(encoding="utf-8")
+    )
+    for ident, f in formaten.items():
+        assert f.get("naam") and f.get("uitleg") and f.get("doc"), ident
+    begrippen = yaml.safe_load(
+        (REPO / "data" / "begrippen.yaml").read_text(encoding="utf-8")
+    )
+    for ident, b in begrippen.items():
+        assert b.get("term") and b.get("uitleg"), ident
+
+
+def test_formaat_en_begrip_verwijzingen_bestaan():
+    import re
+
+    formaten = __import__("yaml").safe_load(
+        (REPO / "data" / "formaten.yaml").read_text(encoding="utf-8")
+    )
+    pad = REPO / "content-source" / "handleiding"
+    for md in pad.rglob("*.md"):
+        for m in re.finditer(
+            r'\{\{<\s*formaat\s+"([^"]+)"', md.read_text(encoding="utf-8")
+        ):
+            assert m.group(1) in formaten, f"{md}: formaat {m.group(1)}"

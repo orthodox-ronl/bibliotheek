@@ -32,7 +32,7 @@ Meer storingen bij publiceren: [Als het misgaat](../../publiceren/als-het-misgaa
 | `VSA-SYLLABLE-DICT-MISMATCH` / `-UNKNOWN` | Vorm wijkt af van of ontbreekt in de woordenlijst | Bron aanpassen; woordenlijst aanvullen alleen na goedkeuring |
 | `@include-vsa zoek= wordt niet meer ondersteund` | Verwijderde vorm | Gebruik `id=` of `lokaal=` |
 
-Bron: VSA-tooling `docs/reference/diagnostics.md`. Foutcodes van de bibliotheek-scripts:
+Bron: {{< vsadoc "reference/diagnostics" "VSA-tooling: diagnostics" >}}. Foutcodes van de bibliotheek-scripts:
 [Foutmeldingen](../../scripts/foutmeldingen/).
 {{< /niveau >}}
 

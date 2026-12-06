@@ -13,7 +13,7 @@ weight: 25
 
 {{< niveau stap >}}
 Meestal hoef je niets om te zetten. Het plaatje (SVG) maakt de {{< begrip "ci" >}} na het pushen; het afspeelbestand voor
-{{< begrip "coria" >}}, de tussenvorm (Score-IR) en de schermpartituur maak je lokaal:
+{{< begrip "coria" >}}, de schermpartituur ({{< formaat "from-ir" >}}, via het tussenbestand {{< formaat "score-ir" >}}) maak je lokaal:
 
 ```cmd
 scripts\products.cmd --kinds mvsa content-source\catalogus\<zangstuk>
@@ -25,16 +25,16 @@ Daarna leg je het `.mvsa` samen met de nieuwe bestanden vast ({{< begrip "commit
 {{< niveau opties >}}
 | Naar | Commando | Opmerking |
 | --- | --- | --- |
-| MusicXML (`.mxl`, Coria) | `mvsa mxl [--section S] [--translit]` | `--translit-modus latn\|cyrl`, `--translit-as-parts` |
-| MuseScore (`.mscz`) | `mvsa mscz [--layout PROFIEL] ...` | Nodig MuseScore 4; opmaakopties voor afstanden en lettertypen |
-| PDF | `mvsa pdf` | Los gereedschap; de blad-PDF van de site bouwt de Pages-bouw |
-| SVG | `mvsa svg [--engine musescore\|osmd] [--transparent]` | Door de CI gemaakt (ook transliteratie en secties); lokaal alleen met `--force-musescore` of `BIEB_MUSESCORE_LOKAAL=1` |
-| Audio | `mvsa mp3 \| ogg \| wav` | |
-| Score-IR | `mvsa score-ir` | Lokaal; tussenvorm voor weergave |
-| Platte tekst | `mvsa text` | Zoekindex |
-| Eenstemmige `.vsa` | `mvsa vsa [--voice S\|all]` | Product `{stam}.mvsa.vsa`, geen tweede bron |
+| {{< formaat "mxl" "MusicXML (.mxl, Coria)" >}} | `mvsa mxl [--section S] [--translit]` | `--translit-modus latn\|cyrl`, `--translit-as-parts` |
+| {{< formaat "mscz" "MuseScore (.mscz)" >}} | `mvsa mscz [--layout PROFIEL] ...` | Nodig MuseScore 4; opmaakopties voor afstanden en lettertypen |
+| {{< formaat "pdf" "PDF" >}} | `mvsa pdf` | Los gereedschap; de blad-PDF van de site bouwt de Pages-bouw |
+| {{< formaat "svg" "SVG" >}} | `mvsa svg [--engine musescore\|osmd] [--transparent]` | Door de CI gemaakt (ook transliteratie en secties); lokaal alleen met `--force-musescore` of `BIEB_MUSESCORE_LOKAAL=1` |
+| {{< formaat "mp3" "Audio" >}} | `mvsa mp3 \| ogg \| wav` | |
+| {{< formaat "score-ir" "Score-IR" >}} | `mvsa score-ir` | Lokaal; tijdelijk tussenbestand van de schermpartituur, staat niet in git |
+| {{< formaat "lyrics" "Platte tekst" >}} | `mvsa text` | Zoekindex |
+| {{< formaat "mvsa-vsa" "Eenstemmige .vsa" >}} | `mvsa vsa [--voice S\|all]` | Product `{stam}.mvsa.vsa`, geen tweede bron |
 | Genormaliseerd / getransponeerd | `mvsa normalize`, `mvsa transpose` | |
-| Alle producten van een bron | `scripts\products.cmd --kinds mvsa` | Afgeleiden: `.mvsa.mxl`, `.mvsa.score-ir.json`, `.mvsa.from-ir.musicxml`, `.mvsa.svg` |
+| Alle producten van een bron | `scripts\products.cmd --kinds mvsa` | Afgeleiden: `.mvsa.mxl`, `.mvsa.from-ir.musicxml`, `.mvsa.svg` |
 
 Verlies: alleen de eerste lyrics-laag (`L`) gaat naar MusicXML; blokhergebruik wordt niet uitgevoerd. Een `.mscz` dat je hier
 uit haalt is een afgeleide; de bron blijft de `.mvsa`. Alle opties: [Naslag](../naslag/#commandos).

@@ -28,14 +28,14 @@ meldt `check` "wacht op CI"; dat is normaal. Wat op jouw pc nog moet gebeuren, l
 {{< niveau opties >}}
 | Naar | Commando | Opmerking |
 | --- | --- | --- |
-| `.mscz` (opnieuw) | `mscz normalize` (in de bibliotheek: `scripts\layout.cmd`) | Na elke MuseScore-wijziging |
-| MusicXML (`.mxl`) | `mscz mxl` | Maakt de CI; lokaal alleen met `--force-musescore` of `BIEB_MUSESCORE_LOKAAL=1` |
-| SVG | `mscz svg` | Idem (CI) |
-| PDF | `mscz pdf` | Los gereedschap; de blad-PDF van de site bouwt de Pages-bouw |
-| Audio | `mscz mp3` | Voor Beluisteren; standaard via `products --kinds audio` |
-| `.mvsa` | `mscz mvsa` | **Bewerkvorm**: niet ongewijzigd in de catalogus; sibling `.mscz.mvsa` via `scripts\import-mvsa.cmd` |
-| Platte tekst | `mscz text` | Zoekindex |
-| Score-IR | `mscz score-ir` | Tussenvorm voor weergave |
+| {{< formaat "mscz" >}} (opnieuw) | `mscz normalize` (in de bibliotheek: `scripts\layout.cmd`) | Na elke MuseScore-wijziging |
+| {{< formaat "mxl" "MusicXML (.mxl)" >}} | `mscz mxl` | Maakt de CI; lokaal alleen met `--force-musescore` of `BIEB_MUSESCORE_LOKAAL=1` |
+| {{< formaat "svg" "SVG" >}} | `mscz svg` | Idem (CI) |
+| {{< formaat "pdf" "PDF" >}} | `mscz pdf` | Los gereedschap; de blad-PDF van de site bouwt de Pages-bouw |
+| {{< formaat "mp3" "Audio" >}} | `mscz mp3` | Voor Beluisteren; standaard via `products --kinds audio` |
+| {{< formaat "mvsa" >}} | `mscz mvsa` | **Bewerkvorm**: niet ongewijzigd in de catalogus; sibling `.mscz.mvsa` via `scripts\import-mvsa.cmd` |
+| {{< formaat "lyrics" "Platte tekst" >}} | `mscz text` | Zoekindex |
+| {{< formaat "score-ir" "Score-IR" >}} | `mscz score-ir` | Tijdelijk tussenbestand van de schermpartituur; staat niet in git |
 | Vergelijken | `mscz compare` | Controleren of `.mscz` en `.mvsa` bij elkaar passen |
 
 Verlies: een `.mscz` terug uit `.mxl` of `.mvsa` bewaart de opmaak niet; werk daarom altijd in de `.mscz` zelf
