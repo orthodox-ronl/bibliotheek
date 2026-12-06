@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>mvsa on Bibliotheek</title><link>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/mvsa/</link><description>Recent content in mvsa on Bibliotheek</description><generator>Hugo</generator><language>nl</language><atom:link href="https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/mvsa/index.xml" rel="self" type="application/rss+xml"/><item><title>.mvsa maken en wijzigen</title><link>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/mvsa/maken-en-wijzigen/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/mvsa/maken-en-wijzigen/</guid><description>&lt;h1 id="mvsa-maken-en-wijzigen"&gt;.mvsa maken en wijzigen&lt;/h1&gt;
+&lt;p&gt;&lt;strong&gt;Wat je nu doet:&lt;/strong&gt; meerstemmige muziek met tekst typen in een &lt;code&gt;.mvsa&lt;/code&gt;-bestand en laten controleren.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Dit gaat ervan uit dat&lt;/strong&gt; je in de map &lt;code&gt;bibliotheek&lt;/code&gt; op je pc werkt, in het opdrachtvenster
+(&lt;a href="../../start/wat-heb-je-nodig/"&gt;Wat heb je nodig&lt;/a&gt;
+), dat het programma &lt;code&gt;mvsa&lt;/code&gt; beschikbaar is (het komt mee met
+VSA-tooling) en dat je &lt;code&gt;.mvsa&lt;/code&gt; in de catalogus staat, in
+&lt;code&gt;content-source\catalogus\&amp;lt;zangstuk&amp;gt;\&amp;lt;variant&amp;gt;\&amp;lt;uitvoeringsvorm&amp;gt;\&lt;/code&gt;. Een bestand van elders: &lt;a href="../binnenhalen/"&gt;Binnenhalen&lt;/a&gt;
+.&lt;/p&gt;
+&lt;section class="niveau-blok niveau-stap" data-niveau="stap"&gt;
+&lt;p class="niveau-label"&gt;Stap voor stap&lt;/p&gt;</description></item><item><title>.mvsa binnenhalen</title><link>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/mvsa/binnenhalen/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/mvsa/binnenhalen/</guid><description>&lt;h1 id="mvsa-binnenhalen"&gt;.mvsa binnenhalen&lt;/h1&gt;
+&lt;p&gt;&lt;strong&gt;Wat je nu doet:&lt;/strong&gt; een meerstemmig stuk dat je van elders hebt als &lt;code&gt;.mvsa&lt;/code&gt; in de bibliotheek krijgen. Het maakt niet uit
+waar het vandaan komt: een &lt;code&gt;.mvsa&lt;/code&gt; van een ander koor of een andere repository, een MuseScore-bestand, een MusicXML-bestand van
+welk programma of site dan ook.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Dit gaat ervan uit dat&lt;/strong&gt; je in de map &lt;code&gt;bibliotheek&lt;/code&gt; op je pc werkt, in het opdrachtvenster
+(&lt;a href="../../start/wat-heb-je-nodig/"&gt;Wat heb je nodig&lt;/a&gt;
+), dat &lt;code&gt;mvsa&lt;/code&gt;, &lt;code&gt;mscz&lt;/code&gt; en &lt;code&gt;mxl&lt;/code&gt; beschikbaar zijn (VSA-tooling) en dat je het
+&lt;a class="begrip" href="https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/begrippen/#doel-id" title="De catalogus-id waar een binnengehaald bestand naartoe moet. Je vult hem in werkvoorraad.md in; niet raden, vraag het als je het niet weet."&gt;doel-id&lt;/a&gt;
+ van het stuk weet.&lt;/p&gt;</description></item><item><title>.mvsa omzetten</title><link>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/mvsa/omzetten/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/mvsa/omzetten/</guid><description>&lt;h1 id="mvsa-omzetten"&gt;.mvsa omzetten&lt;/h1&gt;
+&lt;p&gt;&lt;strong&gt;Wat je nu doet:&lt;/strong&gt; uit een &lt;code&gt;.mvsa&lt;/code&gt; andere vormen laten maken. Totaaloverzicht: &lt;a href="../../omzetten/#van-mvsa"&gt;Omzetten: van-naar&lt;/a&gt;
+.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Dit gaat ervan uit dat&lt;/strong&gt; je in de map &lt;code&gt;bibliotheek&lt;/code&gt; op je pc werkt (&lt;a href="../../start/wat-heb-je-nodig/"&gt;Wat heb je nodig&lt;/a&gt;
+) en dat je
+&lt;code&gt;.mvsa&lt;/code&gt; in de catalogus staat (zie &lt;a href="../maken-en-wijzigen/"&gt;Maken en wijzigen&lt;/a&gt;
+ en &lt;a href="../binnenhalen/"&gt;Binnenhalen&lt;/a&gt;
+).&lt;/p&gt;
+&lt;section class="niveau-blok niveau-stap" data-niveau="stap"&gt;
+&lt;p class="niveau-label"&gt;Stap voor stap&lt;/p&gt;
+&lt;p&gt;Meestal hoef je niets om te zetten. Het plaatje (SVG) maakt de &lt;a class="begrip" href="https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/begrippen/#ci" title="De automatische controle- en bouwstraat op GitHub (GitHub Actions). Hij draait bij elke wijziging, controleert de bibliotheek en maakt de producten die je lokaal niet maakt (zoals de plaatjes uit MuseScore)."&gt;CI&lt;/a&gt;
+na het pushen; het afspeelbestand voor
+&lt;a class="begrip" href="https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/begrippen/#coria" title="De speler op de site waarmee zangers online oefenen en beluisteren (via het icoon ♪). Hij speelt een MusicXML-bestand af."&gt;Coria&lt;/a&gt;
+, de tussenvorm (Score-IR) en de schermpartituur maak je lokaal:&lt;/p&gt;</description></item><item><title>.mvsa opnemen en publiceren</title><link>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/mvsa/opnemen-en-publiceren/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/mvsa/opnemen-en-publiceren/</guid><description>&lt;h1 id="mvsa-opnemen-en-publiceren"&gt;.mvsa opnemen en publiceren&lt;/h1&gt;
+&lt;p&gt;&lt;strong&gt;Wat je nu doet:&lt;/strong&gt; van &lt;a class="begrip" href="https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/begrippen/#werkbank" title="De plek (content-source\input en _werk) waar materiaal ligt dat nog niet in de catalogus staat: ruwe herkomst en werk in uitvoering."&gt;werkbank&lt;/a&gt;
+ naar &lt;a class="begrip" href="https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/begrippen/#catalogus" title="De map content-source\catalogus met alle zangstukken die officieel in de bibliotheek staan. Elk stuk heeft er een eigen map, volgens de catalogus-id."&gt;catalogus&lt;/a&gt;
+ en koormap. De volledige uitleg staat onder
+&lt;a href="../../publiceren/"&gt;Publiceren&lt;/a&gt;
+ en &lt;a href="../../start/levenscyclus/"&gt;Levenscyclus&lt;/a&gt;
+.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Dit gaat ervan uit dat&lt;/strong&gt; je in de map &lt;code&gt;bibliotheek&lt;/code&gt; op je pc werkt, dat je &lt;code&gt;.mvsa&lt;/code&gt; in de werkbank staat en
+&lt;code&gt;mvsa validate&lt;/code&gt; slaagt, en dat het &lt;a class="begrip" href="https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/begrippen/#doel-id" title="De catalogus-id waar een binnengehaald bestand naartoe moet. Je vult hem in werkvoorraad.md in; niet raden, vraag het als je het niet weet."&gt;doel-id&lt;/a&gt;
+ bekend is (&lt;a href="../binnenhalen/"&gt;Binnenhalen&lt;/a&gt;
+). Staat het al in de catalogus: begin bij stap 3.&lt;/p&gt;</description></item><item><title>.mvsa: als het misgaat</title><link>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/mvsa/als-het-misgaat/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/mvsa/als-het-misgaat/</guid><description>&lt;h1 id="mvsa-als-het-misgaat"&gt;.mvsa: als het misgaat&lt;/h1&gt;
+&lt;p&gt;Algemeen over meldingen: &lt;a href="../../scripts/foutmeldingen/"&gt;Foutmeldingen&lt;/a&gt;
+. Meer over publiceren: &lt;a href="../../publiceren/3-als-het-misgaat/"&gt;Als het misgaat&lt;/a&gt;
+.&lt;/p&gt;
+&lt;section class="niveau-blok niveau-stap" data-niveau="stap"&gt;
+&lt;p class="niveau-label"&gt;Stap voor stap&lt;/p&gt;
+&lt;table&gt;
+ &lt;thead&gt;
+ &lt;tr&gt;
+ &lt;th&gt;Wat je ziet&lt;/th&gt;
+ &lt;th&gt;Wat het betekent&lt;/th&gt;
+ &lt;th&gt;Wat je doet&lt;/th&gt;
+ &lt;/tr&gt;
+ &lt;/thead&gt;
+ &lt;tbody&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;mvsa validate&lt;/code&gt; meldt een error over aantallen&lt;/td&gt;
+ &lt;td&gt;In een maat hebben de regels niet evenveel posities&lt;/td&gt;
+ &lt;td&gt;Tel per maat de lettergrepen op &lt;code&gt;L:&lt;/code&gt; en de noten op elke stem; houd de maatstrepen onder elkaar&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;Error over een regel&lt;/td&gt;
+ &lt;td&gt;De regel begint niet met een geldige naam gevolgd door &lt;code&gt;:&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;Controleer &lt;code&gt;L:&lt;/code&gt;, &lt;code&gt;S:&lt;/code&gt;, &lt;code&gt;A:&lt;/code&gt;, &lt;code&gt;T:&lt;/code&gt;, &lt;code&gt;B:&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;Error: lege regel midden in een systeem&lt;/td&gt;
+ &lt;td&gt;Een lege regel sluit het systeem af&lt;/td&gt;
+ &lt;td&gt;Haal de lege regel tussen &lt;code&gt;L:&lt;/code&gt; en &lt;code&gt;S:&lt;/code&gt; weg&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;check&lt;/code&gt; meldt &amp;ldquo;wacht op CI&amp;rdquo; voor een SVG&lt;/td&gt;
+ &lt;td&gt;De CI maakt die&lt;/td&gt;
+ &lt;td&gt;Niets; zet je wijziging op GitHub&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;/section&gt;
+
+&lt;section class="niveau-blok niveau-opties" data-niveau="opties"&gt;
+&lt;p class="niveau-label"&gt;Alle opties&lt;/p&gt;</description></item><item><title>.mvsa naslag</title><link>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/mvsa/naslag/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/mvsa/naslag/</guid><description>&lt;h1 id="mvsa-naslag"&gt;.mvsa naslag&lt;/h1&gt;
+&lt;p&gt;Referentie voor &lt;code&gt;.mvsa&lt;/code&gt; in tabellen. Bron: de mvsa-specificatie in VSA-tooling (&lt;code&gt;docs/specification-mvsa/&lt;/code&gt;, &lt;em&gt;draft v0&lt;/em&gt;), de
+CLI-referentie &lt;code&gt;mvsa&lt;/code&gt; en de bibliotheek-scripts. Bij verschil wint de bron; de tooling is nog in ontwikkeling.&lt;/p&gt;
+&lt;p&gt;Op deze pagina: &lt;a href="#bestand"&gt;Bestand&lt;/a&gt;
+ - &lt;a href="#regels"&gt;Regels&lt;/a&gt;
+ - &lt;a href="#directives"&gt;Directives&lt;/a&gt;
+ - &lt;a href="#metadata"&gt;Metadata&lt;/a&gt;
+ -
+&lt;a href="#maatstrepen-en-tekens"&gt;Maatstrepen en tekens&lt;/a&gt;
+ - &lt;a href="#uitvoeraanwijzingen"&gt;Uitvoeraanwijzingen&lt;/a&gt;
+ - &lt;a href="#commandos"&gt;Commandos&lt;/a&gt;
+ -
+&lt;a href="#omzettingen"&gt;Omzettingen&lt;/a&gt;
+ - &lt;a href="#waardenlijsten"&gt;Waardenlijsten&lt;/a&gt;
+ - &lt;a href="#meldingen"&gt;Meldingen&lt;/a&gt;
+&lt;/p&gt;
+&lt;h2 id="bestand"&gt;Bestand&lt;/h2&gt;
+&lt;table&gt;
+ &lt;thead&gt;
+ &lt;tr&gt;
+ &lt;th&gt;Onderwerp&lt;/th&gt;
+ &lt;th&gt;Regel&lt;/th&gt;
+ &lt;/tr&gt;
+ &lt;/thead&gt;
+ &lt;tbody&gt;
+ &lt;tr&gt;
+ &lt;td&gt;Extensie, codering&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;.mvsa&lt;/code&gt;, UTF-8&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;Rol&lt;/td&gt;
+ &lt;td&gt;Canonieke bron voor meerstemmig tekstwerk&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;Naam&lt;/td&gt;
+ &lt;td&gt;Publicatiestam zonder spaties&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;Plaats&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;content-source\catalogus\&amp;lt;zangstuk&amp;gt;\&amp;lt;variant&amp;gt;\&amp;lt;uitvoeringsvorm&amp;gt;\&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;Soorten regel&lt;/td&gt;
+ &lt;td&gt;Commentaar (&lt;code&gt;#&lt;/code&gt; of &lt;code&gt;&amp;lt;!-- --&amp;gt;&lt;/code&gt;), directive (&lt;code&gt;@...&lt;/code&gt;), sectiekop (&lt;code&gt;@sectie id&lt;/code&gt;), LSATB-inhoud (begint met een regelnaam en &lt;code&gt;:&lt;/code&gt;)&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;Systeem&lt;/td&gt;
+ &lt;td&gt;Aaneengesloten regels van één blok; een lege regel sluit het systeem; &lt;code&gt;#&lt;/code&gt;-commentaar ertussen mag&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;Defaults&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;@do F4&lt;/code&gt;, &lt;code&gt;@mode major&lt;/code&gt;, &lt;code&gt;@oct 0&lt;/code&gt; per stem&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;Bewerkvorm&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;.mscz.mvsa&lt;/code&gt; en &lt;code&gt;.mxl.mvsa&lt;/code&gt; zijn werkbank-bewerkvormen met een waarschuwing bovenaan, niet ongewijzigd in de catalogus&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="regels"&gt;Regels&lt;/h2&gt;
+&lt;table&gt;
+ &lt;thead&gt;
+ &lt;tr&gt;
+ &lt;th&gt;Regel&lt;/th&gt;
+ &lt;th&gt;Voorbeeld&lt;/th&gt;
+ &lt;th&gt;Betekenis&lt;/th&gt;
+ &lt;/tr&gt;
+ &lt;/thead&gt;
+ &lt;tbody&gt;
+ &lt;tr&gt;
+ &lt;td&gt;Lyrics-regel&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;L:&lt;/code&gt;, &lt;code&gt;L1:&lt;/code&gt;, &lt;code&gt;lyrics:&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;Naam begint met &lt;code&gt;L&lt;/code&gt; of &lt;code&gt;l&lt;/code&gt;: tekst, duur (&lt;a href="../../vsa/naslag/#notatie"&gt;ELM&lt;/a&gt;
+), melisma, reciteertoon&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;Stemregel, absoluut&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;S:&lt;/code&gt;, &lt;code&gt;cantus:&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;Alleen toonhoogte, als do-re-mi of a-g&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;Stemregel, relatief&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;S-:&lt;/code&gt;, &lt;code&gt;T\6:&lt;/code&gt;, &lt;code&gt;S1/:&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;Regelnaam plus &lt;a href="../../vsa/naslag/#notatie"&gt;EHM&lt;/a&gt;
+: vsa-achtige relatieve hoogte, EHM is het beginanker&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;Naamregel&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;[A-Za-z0-9_-]+&lt;/code&gt;, laatste teken niet &lt;code&gt;_&lt;/code&gt; of &lt;code&gt;-&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;Ongeldig: &lt;code&gt;S_:&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;EHM op lyrics-regel&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;L/:&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;Fout&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Gangbare stemnamen voor export: &lt;code&gt;S&lt;/code&gt;, &lt;code&gt;A&lt;/code&gt;, &lt;code&gt;T&lt;/code&gt;, &lt;code&gt;B&lt;/code&gt; (eventueel &lt;code&gt;S1&lt;/code&gt;, &amp;hellip;). Andere namen mogen, maar MusicXML- en MuseScore-export verwachten
+voorlopig de SATB-letters.&lt;/p&gt;</description></item></channel></rss>

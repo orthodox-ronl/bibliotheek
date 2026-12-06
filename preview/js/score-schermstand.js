@@ -1,16 +1,18 @@
 /**
- * Schermstand SVG | OSMG. Default: svg. Sitebreed via localStorage —
- * geldt op catalogus én koormap. De wisselknop staat alleen in {} op
- * catalogus-bladen (label = de ándere stand).
+ * Schermstand: svg (standaard), noten (eigen muziekrenderer, alleen de noten) of
+ * vsa-noten (eigen muziekrenderer, noten met VSA). Default: svg. Sitebreed via
+ * localStorage — geldt op catalogus én koormap. De drie keuzeknoppen staan
+ * alleen in {} op catalogus-bladen; de gekozen knop heeft aria-pressed.
  */
 (function () {
   var STORAGE_KEY = "bibliotheek-schermstand";
   var DEFAULT_STAND = "svg";
+  var STANDEN = ["svg", "noten", "vsa-noten"];
 
   function readStand() {
     try {
       var v = (localStorage.getItem(STORAGE_KEY) || "").trim().toLowerCase();
-      if (v === "svg" || v === "osmg") return v;
+      if (STANDEN.indexOf(v) >= 0) return v;
     } catch (e) {
       /* private mode / blocked */
     }
@@ -31,20 +33,12 @@
     else el.removeAttribute("hidden");
   }
 
-  function otherStand(stand) {
-    return stand === "osmg" ? "svg" : "osmg";
-  }
-
-  function labelFor(stand) {
-    return stand === "osmg" ? "OSMG" : "SVG";
-  }
-
   function applyRoot(root, stand) {
     if (!root) return;
     var panels = root.querySelectorAll("[data-scherm]");
     if (!panels.length) return;
     var scorebron = (root.getAttribute("data-scorebron-active") || "").toLowerCase();
-    /* VSA heeft geen from-ir: forceer SVG als de weergave vsa is. */
+    /* De eigen muziekrenderer tekent alleen partituren: bij weergave vsa blijft SVG. */
     var want = stand;
     if (
       root.hasAttribute("data-scorebron-dual") &&
@@ -65,9 +59,6 @@
       var show = kind === effective;
       setHidden(panel, !show);
       if (show) {
-        if (kind === "osmg" && typeof window.__vsaEnsureOsmd === "function") {
-          window.__vsaEnsureOsmd(panel);
-        }
         try {
           document.dispatchEvent(
             new CustomEvent("vsa:schermstand", { detail: { root: panel, stand: effective } })
@@ -80,14 +71,9 @@
   }
 
   function applyButtons(stand) {
-    var next = otherStand(stand);
     document.querySelectorAll("[data-schermstand-switch]").forEach(function (btn) {
-      btn.setAttribute("data-schermstand", next);
-      btn.textContent = labelFor(next);
-      btn.setAttribute(
-        "aria-label",
-        "Schermweergave wisselen naar " + labelFor(next)
-      );
+      var is = (btn.getAttribute("data-schermstand") || "") === stand;
+      btn.setAttribute("aria-pressed", is ? "true" : "false");
     });
   }
 
@@ -100,7 +86,7 @@
 
   /** Toon stand zonder localStorage te wijzigen (tests / externe callers). */
   function applyTemporary(stand) {
-    if (stand !== "svg" && stand !== "osmg") return;
+    if (STANDEN.indexOf(stand) < 0) return;
     applyAll(stand);
   }
 
@@ -114,7 +100,7 @@
     if (!btn) return;
     event.preventDefault();
     var stand = (btn.getAttribute("data-schermstand") || "").toLowerCase();
-    if (stand !== "svg" && stand !== "osmg") return;
+    if (STANDEN.indexOf(stand) < 0) return;
     writeStand(stand);
     applyAll(stand);
     var tip = btn.closest("details.score-bron-tip");
@@ -127,7 +113,6 @@
       if (ev.key !== STORAGE_KEY) return;
       applyStored();
     });
-    /* Translit blijft op SVG-siblings; forceren naar OSMG is niet meer nodig. */
     applyStored();
   }
 

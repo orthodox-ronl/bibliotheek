@@ -1309,41 +1309,6 @@ svg:not(.site-jump-icon),
   box-sizing: border-box;
 }
 
-.osmd-container .osmd-status {
-  margin: 0;
-  padding: 0.75rem;
-  color: var(--muted, #555);
-  font-size: 0.95rem;
-}
-
-.osmd-container .osmd-mount {
-  width: 100%;
-  box-sizing: border-box;
-  overflow-x: auto;
-}
-
-.osmd-container .osmd-mount svg {
-  max-width: 100%;
-  height: auto;
-}
-
-/* S8 print-spacer: kop/stok verborgen via score-osmd.js (path.vf-notehead!). */
-.osmd-container .osmd-mount .vf-stavenote[data-osmd-spacer="1"] .vf-note,
-.osmd-container .osmd-mount .vf-stavenote[data-osmd-spacer="1"] .vf-note *,
-.osmd-container .osmd-mount .vf-stavenote[data-osmd-spacer="1"] .vf-beam,
-.osmd-container .osmd-mount .vf-stavenote[data-osmd-spacer="1"] .vf-modifiers,
-.osmd-container .osmd-mount .vf-stavenote[data-osmd-spacer="1"] .vf-stem {
-  visibility: hidden !important;
-  display: none !important;
-}
-
-/* S8 recite: breve «le» (OSMD tekent vaak als ronde kwart). */
-.osmd-container .osmd-mount .vf-stavenote[data-osmd-breve="1"] .vf-notehead,
-.osmd-container .osmd-mount .vf-stavenote[data-osmd-breve="1"] path.vf-notehead {
-  transform: scaleX(1.85);
-  transform-origin: center center;
-}
-
 .pdf-sheet-pages {
   overflow: hidden;
   min-width: 0;
@@ -3678,4 +3643,160 @@ body.score-audio-bar-open {
   .site-chrome-tip:hover > .site-chrome-tip-panel {
     display: none;
   }
+}
+
+/* Niveau-schakelaar in de handleiding (shortcode niveau, js/niveau.js).
+ * In de navigatiebalk (.niveau-nav, naast "Handleiding") in groen, zodat het niet
+ * lijkt op de blauwe navigatieknoppen; terugval: een balk boven de pagina. */
+.niveau-nav {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 0.35rem;
+}
+
+.niveau-nav[hidden] {
+  display: none;
+}
+
+.niveau-nav-knoppen {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding-left: 0.5rem;
+  border-left: 2px solid #1f6f4a;
+}
+
+.niveau-nav-knoppen .niveau-balk-tekst {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #1f6f4a;
+}
+
+.niveau-nav-knoppen button {
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.2;
+  min-height: 1.85rem;
+  padding: 0.25rem 0.5rem;
+  color: #1f6f4a;
+  background: #fff;
+  border: 1px solid #1f6f4a;
+  border-radius: 3px;
+  cursor: pointer;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+.niveau-nav-knoppen button:hover,
+.niveau-nav-knoppen button:focus {
+  background: #e6f3ec;
+}
+
+.niveau-nav-knoppen button[aria-pressed="true"] {
+  color: #fff;
+  background: #1f6f4a;
+}
+
+.niveau-balk {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 1rem;
+  padding: 0.4rem 0.6rem;
+  background: #eef5fb;
+  border: 1px solid #b7cadc;
+  border-radius: 6px;
+}
+
+.niveau-balk-tekst {
+  font-weight: 600;
+  color: #003366;
+}
+
+.niveau-balk button {
+  font: inherit;
+  font-weight: 600;
+  color: #003366;
+  background: #fff;
+  border: 1px solid #b7cadc;
+  border-radius: 6px;
+  padding: 0.3rem 0.8rem;
+  cursor: pointer;
+}
+
+.niveau-balk button:hover {
+  background: #dfeaf5;
+}
+
+.niveau-balk button[aria-pressed="true"] {
+  color: #fff;
+  background: #2f5d8a;
+  border-color: #2f5d8a;
+}
+
+.niveau-blok {
+  margin: 1rem 0;
+  padding: 0.1rem 1rem 0.1rem 0.9rem;
+  border-left: 4px solid #2f5d8a;
+}
+
+.niveau-opties {
+  border-left-color: #8a5d2f;
+}
+
+.niveau-label {
+  margin: 0.5rem 0 0.25rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #2f5d8a;
+}
+
+.niveau-opties .niveau-label {
+  color: #8a5d2f;
+}
+
+.niveau-actief .niveau-label {
+  display: none;
+}
+
+.niveau-blok[hidden] {
+  display: none;
+}
+
+@media print {
+  .niveau-balk,
+  .niveau-nav {
+    display: none;
+  }
+
+  .niveau-blok[hidden] {
+    display: block !important;
+  }
+
+  .niveau-actief .niveau-label {
+    display: block;
+  }
+}
+
+/* Woorden uit de begrippenlijst (shortcode begrip). */
+a.begrip {
+  color: inherit;
+  text-decoration: underline dotted #2f5d8a;
+  text-underline-offset: 0.18em;
+  cursor: help;
+}
+
+a.begrip:hover,
+a.begrip:focus {
+  text-decoration-style: solid;
+}
+
+table.begrippen th[scope="row"] {
+  white-space: nowrap;
+  text-align: left;
+  vertical-align: top;
 }
