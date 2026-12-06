@@ -4,7 +4,6 @@
   "profile": "partituur",
   "meta": {
     "title": "eniggeboren-zoon-hemelum",
-    "bibliotheekId": "content-source/catalogus/eniggeboren-zoon",
     "tempo": "180"
   },
   "pitchContext": {
@@ -197,7 +196,7 @@
           "syllables": [
             {
               "text": "A",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -1011,6 +1010,9 @@
             "lyricIndex": 13
           }
         ]
+      },
+      "tempo": {
+        "bpm": 180
       }
     },
     {
@@ -1766,7 +1768,7 @@
           "syllables": [
             {
               "text": "on",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -3929,7 +3931,7 @@
           "syllables": [
             {
               "text": "Ma",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -8488,6 +8490,9 @@
             "lyricIndex": 1
           }
         ]
+      },
+      "tempo": {
+        "bpm": 130
       }
     }
   ]

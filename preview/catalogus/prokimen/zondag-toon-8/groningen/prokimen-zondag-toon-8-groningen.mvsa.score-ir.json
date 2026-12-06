@@ -4,7 +4,6 @@
   "profile": "partituur",
   "meta": {
     "title": "prokimen-zondag-toon-8-groningen",
-    "bibliotheekId": "content-source/catalogus/prokimen",
     "tempo": "150"
   },
   "pitchContext": {
@@ -282,7 +281,11 @@
             "duration": {
               "elm": "_"
             },
-            "lyricIndex": 8
+            "lyricIndex": 8,
+            "marks": {
+              "caesura": true,
+              "caesuraElm": "."
+            }
           }
         ],
         "A": [
@@ -406,7 +409,11 @@
             "duration": {
               "elm": "_"
             },
-            "lyricIndex": 8
+            "lyricIndex": 8,
+            "marks": {
+              "caesura": true,
+              "caesuraElm": "."
+            }
           }
         ],
         "T": [
@@ -530,7 +537,11 @@
             "duration": {
               "elm": "_"
             },
-            "lyricIndex": 8
+            "lyricIndex": 8,
+            "marks": {
+              "caesura": true,
+              "caesuraElm": "."
+            }
           }
         ],
         "B": [
@@ -654,9 +665,16 @@
             "duration": {
               "elm": "_"
             },
-            "lyricIndex": 8
+            "lyricIndex": 8,
+            "marks": {
+              "caesura": true,
+              "caesuraElm": "."
+            }
           }
         ]
+      },
+      "tempo": {
+        "bpm": 150
       }
     },
     {
@@ -683,7 +701,7 @@
           "syllables": [
             {
               "text": "vol",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {

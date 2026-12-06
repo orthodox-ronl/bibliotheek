@@ -16,7 +16,28 @@ worden meegenomen.&lt;/li&gt;
 &lt;p&gt;Lege map (geen treffers) → duidelijke fout. Een enkelvoudig uitvoerpad
 (&lt;code&gt;-o&lt;/code&gt; / &lt;code&gt;--output&lt;/code&gt;) mag alleen bij precies &lt;strong&gt;één&lt;/strong&gt; bronbestand.
 Schrijvende scripts tonen defaults in &lt;code&gt;-h&lt;/code&gt; en kennen waar van toepassing
-&lt;code&gt;--dry-run&lt;/code&gt; (geen schrijven).&lt;/p&gt;</description></item><item><title>h</title><link>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/scripts/h/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/scripts/h/</guid><description>&lt;h1 id="name"&gt;NAME&lt;/h1&gt;
+&lt;code&gt;--dry-run&lt;/code&gt; (geen schrijven).&lt;/p&gt;</description></item><item><title>Foutmeldingen</title><link>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/scripts/foutmeldingen/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/scripts/foutmeldingen/</guid><description>&lt;h1 id="foutmeldingen-lezen-en-oplossen"&gt;Foutmeldingen lezen en oplossen&lt;/h1&gt;
+&lt;p&gt;Een foutmelding van de scripts en commando&amp;rsquo;s (&lt;code&gt;check&lt;/code&gt;, &lt;code&gt;fix&lt;/code&gt;, &lt;code&gt;products&lt;/code&gt;,
+&lt;code&gt;vsa&lt;/code&gt;, &lt;code&gt;mvsa&lt;/code&gt;, &lt;code&gt;mxl&lt;/code&gt;, &lt;code&gt;mscz&lt;/code&gt;, &amp;hellip;) heeft altijd dezelfde opbouw:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;content-source\input\_werk\voorbeeld.mvsa:7: FOUTCODE
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; Wat er mis is, in gewone taal.
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; Oplossing: wat je kunt doen.
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; Meer uitleg: link naar deze pagina
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Eerste regel:&lt;/strong&gt; het bestand en de regel waar het misgaat. In de terminal
+van VS Code houd je &lt;code&gt;Ctrl&lt;/code&gt; ingedrukt en klik je op het pad om het bestand op
+die regel te openen. Het korte deel van het pad (bijvoorbeeld
+&lt;code&gt;input\_werk\voorbeeld.mvsa&lt;/code&gt;) heeft een opvallende kleur; het voorste deel is
+gedimd.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Foutcode:&lt;/strong&gt; zoek die hieronder op voor meer uitleg.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;--verbose&lt;/code&gt;:&lt;/strong&gt; achter het commando gezet geeft meer details, bijvoorbeeld
+de technische oorzaak.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Ctrl+C:&lt;/strong&gt; stopt het commando met &amp;ldquo;Afgebroken&amp;rdquo;. Wat nog niet klaar was, is
+niet af: draai het commando opnieuw.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Een Python-melding met &lt;code&gt;Traceback&lt;/code&gt; hoort een beheerder niet te zien. Ziet je
+die toch, meld het dan; met &lt;code&gt;VSA_TRACE=1&lt;/code&gt; (cmd: &lt;code&gt;set VSA_TRACE=1&lt;/code&gt;) krijgt een
+ontwikkelaar de volledige technische uitvoer.&lt;/p&gt;</description></item><item><title>h</title><link>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/scripts/h/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/scripts/h/</guid><description>&lt;h1 id="name"&gt;NAME&lt;/h1&gt;
 &lt;p&gt;&lt;code&gt;scripts\h.cmd&lt;/code&gt; — overzicht van commando’s, of doorverwijzen naar &lt;code&gt;-h&lt;/code&gt;&lt;/p&gt;
 &lt;h1 id="synopsis"&gt;SYNOPSIS&lt;/h1&gt;
 &lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-cmd" data-lang="cmd"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;scripts\h.cmd

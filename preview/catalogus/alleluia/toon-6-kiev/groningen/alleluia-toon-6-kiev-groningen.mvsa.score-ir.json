@@ -4,7 +4,6 @@
   "profile": "partituur",
   "meta": {
     "title": "Alleluia - Toon 6",
-    "bibliotheekId": "content-source/catalogus/alleluia",
     "sourceLabel": "koormap Groningen",
     "tempo": "160"
   },
@@ -139,7 +138,7 @@
           "syllables": [
             {
               "text": "al",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -829,6 +828,9 @@
             "lyricIndex": 11
           }
         ]
+      },
+      "tempo": {
+        "bpm": 160
       }
     }
   ]

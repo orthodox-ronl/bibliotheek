@@ -4,7 +4,6 @@
   "profile": "partituur",
   "meta": {
     "title": "Alleluia - Toon 8",
-    "bibliotheekId": "content-source/catalogus/alleluia",
     "sourceLabel": "Liturgiemap Vereniging van Orthodoxen",
     "tempo": "160"
   },
@@ -30,7 +29,7 @@
           "syllables": [
             {
               "text": "Al",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -1206,6 +1205,9 @@
             "lyricIndex": 11
           }
         ]
+      },
+      "tempo": {
+        "bpm": 160
       }
     }
   ]

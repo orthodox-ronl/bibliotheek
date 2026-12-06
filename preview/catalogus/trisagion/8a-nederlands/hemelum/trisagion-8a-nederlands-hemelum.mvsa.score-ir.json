@@ -4,7 +4,6 @@
   "profile": "partituur",
   "meta": {
     "title": "8a Trisagion",
-    "bibliotheekId": "content-source/catalogus/trisagion",
     "sourceLabel": "koormap Vereniging van Orthodoxen",
     "tempo": "140"
   },
@@ -39,7 +38,7 @@
           "syllables": [
             {
               "text": "Hei",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -399,6 +398,9 @@
             }
           }
         ]
+      },
+      "tempo": {
+        "bpm": 140
       }
     },
     {
@@ -1163,7 +1165,8 @@
       },
       "navigation": [
         "segno"
-      ]
+      ],
+      "newSystem": true
     },
     {
       "id": "m4",
@@ -1176,7 +1179,7 @@
           "syllables": [
             {
               "text": "ont",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -1215,7 +1218,7 @@
           "syllables": [
             {
               "text": "o",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -1329,7 +1332,10 @@
             "duration": {
               "elm": "__"
             },
-            "lyricIndex": 5
+            "lyricIndex": 5,
+            "marks": {
+              "caesura": true
+            }
           }
         ],
         "A": [
@@ -1411,7 +1417,10 @@
             "duration": {
               "elm": "__"
             },
-            "lyricIndex": 5
+            "lyricIndex": 5,
+            "marks": {
+              "caesura": true
+            }
           }
         ],
         "T": [
@@ -1473,7 +1482,10 @@
             "duration": {
               "elm": "__"
             },
-            "lyricIndex": 5
+            "lyricIndex": 5,
+            "marks": {
+              "caesura": true
+            }
           }
         ],
         "B": [
@@ -1551,10 +1563,16 @@
             "duration": {
               "elm": "__"
             },
-            "lyricIndex": 5
+            "lyricIndex": 5,
+            "marks": {
+              "caesura": true
+            }
           }
         ]
-      }
+      },
+      "navigation": [
+        "fine"
+      ]
     },
     {
       "id": "m5",
@@ -2508,7 +2526,8 @@
             "lyricIndex": 12
           }
         ]
-      }
+      },
+      "newSystem": true
     },
     {
       "id": "m6",
@@ -2689,7 +2708,7 @@
           "syllables": [
             {
               "text": "A",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -3926,7 +3945,8 @@
             "lyricIndex": 6
           }
         ]
-      }
+      },
+      "newSystem": true
     },
     {
       "id": "m8",
@@ -3939,7 +3959,7 @@
           "syllables": [
             {
               "text": "ont",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -3978,7 +3998,7 @@
           "syllables": [
             {
               "text": "o",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -4092,7 +4112,10 @@
             "duration": {
               "elm": "__"
             },
-            "lyricIndex": 5
+            "lyricIndex": 5,
+            "marks": {
+              "caesura": true
+            }
           }
         ],
         "A": [
@@ -4174,7 +4197,10 @@
             "duration": {
               "elm": "__"
             },
-            "lyricIndex": 5
+            "lyricIndex": 5,
+            "marks": {
+              "caesura": true
+            }
           }
         ],
         "T": [
@@ -4236,7 +4262,10 @@
             "duration": {
               "elm": "__"
             },
-            "lyricIndex": 5
+            "lyricIndex": 5,
+            "marks": {
+              "caesura": true
+            }
           }
         ],
         "B": [
@@ -4314,10 +4343,16 @@
             "duration": {
               "elm": "__"
             },
-            "lyricIndex": 5
+            "lyricIndex": 5,
+            "marks": {
+              "caesura": true
+            }
           }
         ]
-      }
+      },
+      "navigation": [
+        "ds_al_fine"
+      ]
     }
   ]
 }

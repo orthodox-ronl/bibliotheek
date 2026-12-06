@@ -4,7 +4,6 @@
   "profile": "partituur",
   "meta": {
     "title": "kleine-intocht-transfiguratie-hemelum",
-    "bibliotheekId": "content-source/catalogus/kleine-intocht",
     "tempo": "180"
   },
   "pitchContext": {
@@ -196,7 +195,7 @@
           "syllables": [
             {
               "text": "Chris",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -990,6 +989,9 @@
             "lyricIndex": 13
           }
         ]
+      },
+      "tempo": {
+        "bpm": 180
       }
     },
     {
@@ -1171,7 +1173,8 @@
             "lyricIndex": 2
           }
         ]
-      }
+      },
+      "newSystem": true
     },
     {
       "id": "m3",
@@ -1254,7 +1257,7 @@
           "syllables": [
             {
               "text": "ver",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -2436,7 +2439,8 @@
             "lyricIndex": 10
           }
         ]
-      }
+      },
+      "newSystem": true
     }
   ]
 }

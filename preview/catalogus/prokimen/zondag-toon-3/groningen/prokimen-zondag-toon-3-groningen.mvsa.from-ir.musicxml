@@ -3,9 +3,6 @@
   "http://www.musicxml.org/dtds/partwise.dtd">
 <score-partwise version="3.1">
 <work><work-title>prokimen-zondag-toon-3-groningen</work-title></work>
-<identification>
-<rights>Bibliotheek-id: content-source/catalogus/prokimen</rights>
-</identification>
 <part-list>
 <part-group type="start" number="1"><group-symbol>bracket</group-symbol></part-group>
 <score-part id="P1">
@@ -102,6 +99,9 @@
 <type>half</type>
 <stem>up</stem>
 <lyric number="1"><syllabic>single</syllabic><text>Hem,</text></lyric>
+<notations>
+<articulations><caesura elm="."/></articulations>
+</notations>
 </note>
 <backup><duration>48</duration></backup>
 <note>
@@ -170,6 +170,9 @@
 <voice>2</voice>
 <type>half</type>
 <stem>down</stem>
+<notations>
+<articulations><caesura elm="."/></articulations>
+</notations>
 </note>
 <barline location="right"><bar-style>regular</bar-style></barline>
 </measure>
@@ -196,7 +199,7 @@
 <voice>1</voice>
 <type>half</type><dot/>
 <stem>up</stem>
-<lyric number="1"><syllabic>single</syllabic><text>on</text></lyric>
+<lyric number="1"><syllabic>begin</syllabic><text>on</text></lyric>
 </note>
 <note>
 <pitch><step>A</step><octave>4</octave></pitch>
@@ -427,6 +430,9 @@
 <voice>1</voice>
 <type>half</type>
 <stem>up</stem>
+<notations>
+<articulations><caesura elm="."/></articulations>
+</notations>
 </note>
 <backup><duration>48</duration></backup>
 <note>
@@ -495,6 +501,9 @@
 <voice>2</voice>
 <type>half</type>
 <stem>down</stem>
+<notations>
+<articulations><caesura elm="."/></articulations>
+</notations>
 </note>
 <barline location="right"><bar-style>regular</bar-style></barline>
 </measure>

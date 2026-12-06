@@ -4,7 +4,6 @@
   "profile": "partituur",
   "meta": {
     "title": "een-is-heilig-hemelum",
-    "bibliotheekId": "content-source/catalogus/een-is-heilig",
     "tempo": "180"
   },
   "pitchContext": {
@@ -61,7 +60,7 @@
           "syllables": [
             {
               "text": "hei",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -124,7 +123,10 @@
             "duration": {
               "elm": "_"
             },
-            "lyricIndex": 3
+            "lyricIndex": 3,
+            "marks": {
+              "caesura": true
+            }
           }
         ],
         "A": [
@@ -166,7 +168,10 @@
             "duration": {
               "elm": "_"
             },
-            "lyricIndex": 3
+            "lyricIndex": 3,
+            "marks": {
+              "caesura": true
+            }
           }
         ],
         "T": [
@@ -208,7 +213,10 @@
             "duration": {
               "elm": "_"
             },
-            "lyricIndex": 3
+            "lyricIndex": 3,
+            "marks": {
+              "caesura": true
+            }
           }
         ],
         "B": [
@@ -250,9 +258,15 @@
             "duration": {
               "elm": "_"
             },
-            "lyricIndex": 3
+            "lyricIndex": 3,
+            "marks": {
+              "caesura": true
+            }
           }
         ]
+      },
+      "tempo": {
+        "bpm": 180
       }
     },
     {
@@ -332,7 +346,10 @@
             "duration": {
               "elm": "_"
             },
-            "lyricIndex": 2
+            "lyricIndex": 2,
+            "marks": {
+              "caesura": true
+            }
           }
         ],
         "A": [
@@ -364,7 +381,10 @@
             "duration": {
               "elm": "_"
             },
-            "lyricIndex": 2
+            "lyricIndex": 2,
+            "marks": {
+              "caesura": true
+            }
           }
         ],
         "T": [
@@ -396,7 +416,10 @@
             "duration": {
               "elm": "_"
             },
-            "lyricIndex": 2
+            "lyricIndex": 2,
+            "marks": {
+              "caesura": true
+            }
           }
         ],
         "B": [
@@ -428,7 +451,10 @@
             "duration": {
               "elm": "_"
             },
-            "lyricIndex": 2
+            "lyricIndex": 2,
+            "marks": {
+              "caesura": true
+            }
           }
         ]
       }
@@ -444,7 +470,7 @@
           "syllables": [
             {
               "text": "Je",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -470,7 +496,7 @@
           "syllables": [
             {
               "text": "Chris",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -533,7 +559,10 @@
             "duration": {
               "elm": "_"
             },
-            "lyricIndex": 3
+            "lyricIndex": 3,
+            "marks": {
+              "caesura": true
+            }
           }
         ],
         "A": [
@@ -575,7 +604,10 @@
             "duration": {
               "elm": "_"
             },
-            "lyricIndex": 3
+            "lyricIndex": 3,
+            "marks": {
+              "caesura": true
+            }
           }
         ],
         "T": [
@@ -617,7 +649,10 @@
             "duration": {
               "elm": "_"
             },
-            "lyricIndex": 3
+            "lyricIndex": 3,
+            "marks": {
+              "caesura": true
+            }
           }
         ],
         "B": [
@@ -659,7 +694,10 @@
             "duration": {
               "elm": "_"
             },
-            "lyricIndex": 3
+            "lyricIndex": 3,
+            "marks": {
+              "caesura": true
+            }
           }
         ]
       }
@@ -1327,7 +1365,8 @@
             }
           }
         ]
-      }
+      },
+      "newSystem": true
     },
     {
       "id": "m5",
@@ -1340,7 +1379,7 @@
           "syllables": [
             {
               "text": "A",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {

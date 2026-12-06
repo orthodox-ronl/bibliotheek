@@ -4,7 +4,6 @@
   "profile": "partituur",
   "meta": {
     "title": "1e Kleine Litanie (3)",
-    "bibliotheekId": "content-source/catalogus/ektinia",
     "sourceLabel": "koormap Hemelum"
   },
   "pitchContext": {
@@ -48,7 +47,7 @@
           "syllables": [
             {
               "text": "ont",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -279,7 +278,7 @@
           "syllables": [
             {
               "text": "ont",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -724,7 +723,8 @@
             "lyricIndex": 3
           }
         ]
-      }
+      },
+      "newSystem": true
     },
     {
       "id": "m4",
@@ -743,7 +743,7 @@
           "syllables": [
             {
               "text": "A",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {

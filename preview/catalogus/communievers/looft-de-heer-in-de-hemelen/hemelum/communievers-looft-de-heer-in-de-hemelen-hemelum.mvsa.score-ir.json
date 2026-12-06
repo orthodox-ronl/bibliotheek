@@ -4,7 +4,6 @@
   "profile": "partituur",
   "meta": {
     "title": "Communievers (25)",
-    "bibliotheekId": "content-source/catalogus/communievers",
     "sourceLabel": "koormap Hemelum",
     "tempo": "180"
   },
@@ -443,6 +442,9 @@
             }
           }
         ]
+      },
+      "tempo": {
+        "bpm": 180
       }
     },
     {
@@ -482,7 +484,7 @@
           "syllables": [
             {
               "text": "He",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -1191,7 +1193,7 @@
           "syllables": [
             {
               "text": "He",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -1501,7 +1503,7 @@
           "syllables": [
             {
               "text": "Ho",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -1839,7 +1841,7 @@
           "syllables": [
             {
               "text": "Ho",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -2199,7 +2201,7 @@
           "syllables": [
             {
               "text": "Ho",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -2485,7 +2487,7 @@
           "syllables": [
             {
               "text": "Al",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -2705,7 +2707,8 @@
             "lyricIndex": 3
           }
         ]
-      }
+      },
+      "newSystem": true
     },
     {
       "id": "m9",
@@ -3330,7 +3333,7 @@
           "syllables": [
             {
               "text": "Al",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -3883,7 +3886,7 @@
           "syllables": [
             {
               "text": "al",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -4437,7 +4440,7 @@
           "syllables": [
             {
               "text": "al",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -4954,7 +4957,7 @@
           "syllables": [
             {
               "text": "al",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -5006,7 +5009,7 @@
           "syllables": [
             {
               "text": "al",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {

@@ -4,7 +4,6 @@
   "profile": "partituur",
   "meta": {
     "title": "prokimen-zondag-toon-7-groningen",
-    "bibliotheekId": "content-source/catalogus/prokimen",
     "tempo": "150"
   },
   "pitchContext": {
@@ -182,7 +181,11 @@
             "duration": {
               "elm": "_"
             },
-            "lyricIndex": 5
+            "lyricIndex": 5,
+            "marks": {
+              "caesura": true,
+              "caesuraElm": "."
+            }
           }
         ],
         "A": [
@@ -260,7 +263,11 @@
             "duration": {
               "elm": "_"
             },
-            "lyricIndex": 5
+            "lyricIndex": 5,
+            "marks": {
+              "caesura": true,
+              "caesuraElm": "."
+            }
           }
         ],
         "T": [
@@ -322,7 +329,11 @@
             "duration": {
               "elm": "_"
             },
-            "lyricIndex": 5
+            "lyricIndex": 5,
+            "marks": {
+              "caesura": true,
+              "caesuraElm": "."
+            }
           }
         ],
         "B": [
@@ -400,9 +411,16 @@
             "duration": {
               "elm": "_"
             },
-            "lyricIndex": 5
+            "lyricIndex": 5,
+            "marks": {
+              "caesura": true,
+              "caesuraElm": "."
+            }
           }
         ]
+      },
+      "tempo": {
+        "bpm": 150
       }
     },
     {

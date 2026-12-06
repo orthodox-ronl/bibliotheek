@@ -4,7 +4,6 @@
   "profile": "partituur",
   "meta": {
     "title": "trisagion-8a-slav-hemelum",
-    "bibliotheekId": "content-source/catalogus/trisagion",
     "tempo": "140"
   },
   "pitchContext": {
@@ -37,7 +36,7 @@
           "syllables": [
             {
               "text": "Hei",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -397,6 +396,9 @@
             }
           }
         ]
+      },
+      "tempo": {
+        "bpm": 140
       }
     },
     {
@@ -1161,7 +1163,8 @@
       },
       "navigation": [
         "segno"
-      ]
+      ],
+      "newSystem": true
     },
     {
       "id": "m4",
@@ -1174,7 +1177,7 @@
           "syllables": [
             {
               "text": "ont",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -1213,7 +1216,7 @@
           "syllables": [
             {
               "text": "o",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -1565,7 +1568,7 @@
           "syllables": [
             {
               "text": "Свя",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -1838,7 +1841,8 @@
             "lyricIndex": 3
           }
         ]
-      }
+      },
+      "newSystem": true
     },
     {
       "id": "m6",
@@ -1851,7 +1855,7 @@
           "syllables": [
             {
               "text": "Свя",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -2134,7 +2138,7 @@
           "syllables": [
             {
               "text": "Свя",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -2313,7 +2317,8 @@
             }
           }
         ]
-      }
+      },
+      "newSystem": true
     },
     {
       "id": "m8",
@@ -2326,7 +2331,7 @@
           "syllables": [
             {
               "text": "Без",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -2506,7 +2511,7 @@
           "syllables": [
             {
               "text": "По",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -3685,7 +3690,8 @@
             "lyricIndex": 12
           }
         ]
-      }
+      },
+      "newSystem": true
     },
     {
       "id": "m11",
@@ -3866,7 +3872,7 @@
           "syllables": [
             {
               "text": "A",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
