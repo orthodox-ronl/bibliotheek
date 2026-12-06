@@ -315,13 +315,13 @@ de standaard SVG (MuseScore) volgt waar dat kan.
 | ---------------------------- | ----- | ----------- |
 | Juiste maat                  | Beide | Cue hoort bij de maat van de eerste noot van die aanwijzing. |
 | Niet over maatstrepen / wrap | Beide | Cue-tekst blijft binnen de maat; bij noodzaak wrap naar twee regels (muziekrenderer: O7; MuseScore-SVG: wrap op `...`). |
+| Inklappen naar één regel     | Muziekrenderer | Een cue van meer regels wordt één regel als die in de maat past; anders twee regels (O7a). MuseScore-SVG doet dat niet. |
 | Hoogte                       | Beide | Onderste regel op de denkbeeldige 6e balklijn (O7). |
 
-**Vervallen (stond hier als «OSMD-only»):** inklappen naar één regel en
-«cues niet meeschuiven na centreren» waren gedrag van OSMD. De
-muziekrenderer heeft die regels niet nodig: hij verdeelt breedte in de
-maat zelf (O2) en zet de cue vast boven de balk (O7). Ze zijn bewust uit de
-norm gehaald (besluit na het verwijderen van OSMD, 6 december 2026).
+**Vervallen (stond hier als «OSMD-only»):** «cues niet meeschuiven na
+centreren». De muziekrenderer heeft dat niet nodig: hij verdeelt breedte in
+de maat zelf (O2) en zet de cue vast boven de balk (O7). Inklappen naar één
+regel is wél behouden (O7a, 6 december 2026).
 
 ### 4.3 Noten, lyrics, afstand
 
@@ -444,7 +444,7 @@ Per geopende catalogus- of koormap-URL:
 1. Juiste keten (§2): zie je standaard SVG, anders tekstblad-md / PDF; zijn Noten en Noten + VSA kiesbaar waar de muziekrenderer een plaatje maakte?
 2. Titels (§3): geen dubbele hoofdtitel; geen titel/credits **in** de partituurtekening?
 3. Chrome gedeeld (§4.1): geen partijnamen, metronoom, maatsoort; Source Sans 3; maatnummers (minstens één per systeem, bij voorkeur begin systeem) — **op muziekrenderer én SVG**?
-4. Cues / centreren / wit (§4.2–4.3): leesbaar, niet afgekapt, niet over maatstrepen? Cue op de 6e balklijn, maten gelijkmatig verdeeld, wit rond maatstrepen.
+4. Cues / centreren / wit (§4.2–4.3): leesbaar, niet afgekapt, niet over maatstrepen? Cue op de 6e balklijn (lange cue in twee regels, korte in één), maten gelijkmatig verdeeld, wit rond maatstrepen.
 5. Speelplan (§4.4): bij bron met `@speelplan` — zichtbare herhaal/volta/D.S./… (niet alleen in het MusicXML-bestand)? Steekproef minstens `alleluia/toon-1-kiev/groningen`.
 6. Kolom / fallback (§5–7): SVG/mscz/tekstblad zichtbaar in de kolom; geen extra site-titel door `muziek`?
 7. Download: nav-pagina-PDF; tip-icoon **♪** (en op catalogus **{}**) werken?
