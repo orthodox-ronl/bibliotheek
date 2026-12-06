@@ -14,7 +14,7 @@ import argparse
 import sys
 from pathlib import Path
 
-from catalogus import CATALOGUS_ROOT, REPO_ROOT
+from catalogus_root import CATALOGUS_ROOT, REPO_ROOT
 
 RAW_SUFFIXES = frozenset({".cap", ".capx", ".musicxml", ".xml"})
 # Sibling-producten eindigen zo; kale .mxl hoort niet als catalogus-bron.

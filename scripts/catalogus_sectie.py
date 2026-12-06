@@ -83,7 +83,7 @@ def collect_sectie_refs(content_root: Path) -> dict[str, set[str]]:
                 continue
             if sectie is None:
                 continue
-            from catalogus import inwendig_id
+            from catalogus_root import inwendig_id
 
             out.setdefault(inwendig_id(uv_id), set()).add(sectie)
     return out

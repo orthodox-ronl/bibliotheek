@@ -15,7 +15,7 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import TypeVar
 
-from catalogus import REPO_ROOT
+from catalogus_root import REPO_ROOT
 
 T = TypeVar("T")
 

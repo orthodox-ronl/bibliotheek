@@ -64,7 +64,7 @@ Intern: `_ensure.cmd` (`--hugo`, `--vsa-tool`), `_msg.cmd` + `cli_style.py`
 `mscz_content_cleanup.py`, `bieb.py`, `bieb_accepteer.py`,
 `bieb_hernoem.py`, `bieb_verwijder.py`, `bieb_kopieer.py`,
 `update_werkvoorraad.py`, `werkbank_status.py`,
-`lifecycle_grenzen.py`, `catalogus.py`, `product_meta.py`,
+`lifecycle_grenzen.py`, `catalogus_root.py`, `product_meta.py`,
 `coria_mxl.py`.
 
 ### Woordcontrole bij opkuisen

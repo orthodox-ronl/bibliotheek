@@ -24,7 +24,7 @@ from vsa.vsa_stanzas import extract_stanza_notes
 from vsa.yaml_frontmatter import parse_vsa_frontmatter_with_body_offset
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from catalogus import uiterlijk_pad  # noqa: E402
+from catalogus_root import uiterlijk_pad  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 CONTENT = REPO_ROOT / "content-source"

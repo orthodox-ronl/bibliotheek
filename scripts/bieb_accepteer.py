@@ -18,7 +18,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bieb_fs  # noqa: E402
-from catalogus import (  # noqa: E402
+from catalogus_root import (  # noqa: E402
     leaf_url_regel,
     CATALOGUS_ROOT,
     REPO_ROOT,
@@ -75,7 +75,7 @@ def _fm_value(text: str, key: str) -> str | None:
 
 def default_title(ident: str) -> str:
     """Leaf-titel uit id (compat); zie ``catalogus.derived_leaf_title_from_id``."""
-    from catalogus import derived_leaf_title_from_id
+    from catalogus_root import derived_leaf_title_from_id
 
     return derived_leaf_title_from_id(ident)
 

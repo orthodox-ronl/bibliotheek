@@ -6,7 +6,7 @@ from pathlib import Path
 
 import bieb_accepteer as ba
 import bieb_kopieer as bk
-import catalogus as cat
+import catalogus_root as cat
 
 
 def _make_leaf(cat_root: Path, slash: str) -> Path:

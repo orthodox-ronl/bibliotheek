@@ -87,7 +87,7 @@ Shortcode `catalogus-referentie` (Alfabetisch / Per herkomst; `kind=per-soort` b
   (§ Variant-id `default`, § Taalvarianten).
 
 
-Implementatie: `scripts/catalogus.py` (`section_title`, `derived_leaf_*`,
+Implementatie: `scripts/catalogus_root.py` (`section_title`, `derived_leaf_*`,
 `title_hint_from_source`, `catalogus_weergave_title`).
 
 ## Wat wél in catalogus-frontmatter blijft

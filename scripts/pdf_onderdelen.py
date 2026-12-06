@@ -186,7 +186,7 @@ def resolve_bieb_onderdeel(catalogus: Path, uv_id: str, onderdeel: str, *, veld_
         )
         if value:
             return value
-        from catalogus import derived_leaf_title
+        from catalogus_root import derived_leaf_title
 
         leaf_dir = catalogus.joinpath(*base.split("/"))
         return derived_leaf_title(base, leaf_dir=leaf_dir)

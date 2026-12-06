@@ -37,7 +37,7 @@ in de catalogus en verwijderd**. Verslag:
 
 **Namen:** inputs mag je laten zoals ze binnenkwamen. Publicatie in de
 catalogus: geen spaties, stam = publicatiestam uit de catalogus-id
-(`scripts/catalogus.py`, `scripts/score_filenames.py`).
+(`scripts/catalogus_root.py`, `scripts/score_filenames.py`).
 
 **Overzicht:** `werkvoorraad.md` in deze map — één rij per input. Kolommen
 **Doel-id** (catalogus-id) en **Koormap** (liturgie-slot). De tabel wordt

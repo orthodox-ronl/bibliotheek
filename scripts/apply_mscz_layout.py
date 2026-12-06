@@ -41,7 +41,7 @@ def _resolve_id(explicit: str | None, path: Path) -> str | None:
     if explicit is not None:
         return normalize_bibliotheek_id(explicit)
     ident = id_from_catalogus_path(path)
-    from catalogus import uiterlijk_id
+    from catalogus_root import uiterlijk_id
 
     return uiterlijk_id(ident) if ident else None
 

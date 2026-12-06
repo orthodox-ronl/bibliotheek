@@ -28,7 +28,7 @@ from cli_style import check_call, detail
 _SVG_PAGE_RE = re.compile(r"-(\d+)\.svg$", re.IGNORECASE)
 
 from coria_mxl import require_no_spaces
-from catalogus import uiterlijk_id
+from catalogus_root import uiterlijk_id
 from ensure_bibliotheek_id import id_from_catalogus_path
 from input_paths import InputPathError
 from product_kind import (

@@ -38,7 +38,7 @@ if str(_SCRIPTS) not in sys.path:
 
 import weergave  # noqa: E402
 import weergave  # noqa: E402
-from catalogus import inwendig_id, uiterlijk_pad  # noqa: E402
+from catalogus_root import inwendig_id, uiterlijk_pad  # noqa: E402
 from inzet_regel import inzet_bron, inzet_regel  # noqa: E402
 import pdf_onderdelen as _onderdelen  # noqa: E402
 from pdf_onderdelen import (  # noqa: E402,F401  (stap 10: namen blijven hier importeerbaar)
@@ -834,7 +834,7 @@ def ensure_catalogus_derived_titles(
     if not leaf_id:
         return flows
 
-    from catalogus import derived_leaf_title
+    from catalogus_root import derived_leaf_title
 
     leaf_dir = CATALOGUS.joinpath(*leaf_id.split("/"))
     title = derived_leaf_title(leaf_id, leaf_dir=leaf_dir)
@@ -1445,7 +1445,7 @@ def compose_voorzien_pdf(dest: Path, *, title: str) -> None:
 
 
 def _catalogus_voorzien_title(md_path: Path, leaf_id: str) -> str:
-    from catalogus import derived_leaf_title
+    from catalogus_root import derived_leaf_title
 
     leaf_dir = CATALOGUS.joinpath(*leaf_id.split("/"))
     return derived_leaf_title(leaf_id, leaf_dir=leaf_dir)
@@ -1548,7 +1548,7 @@ def _catalogus_tekstblad_pagina_title(leaf_id: str) -> str:
         hint = _frontmatter_title(md)
         if hint:
             return hint
-    from catalogus import derived_leaf_title
+    from catalogus_root import derived_leaf_title
 
     return derived_leaf_title(
         leaf_id, leaf_dir=CATALOGUS.joinpath(*leaf_id.split("/"))
