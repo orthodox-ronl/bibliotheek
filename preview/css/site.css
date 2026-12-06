@@ -1532,23 +1532,19 @@ a.btn.coria-play:focus,
   display: none;
 }
 
-.score-action-menu--bron-mode {
-  display: none;
-}
-
-.score-bundle.is-bron-view .score-action-menu--bron-mode {
-  display: flex;
-}
-
 .score-bron-panel {
   margin: 0.75rem 0 1.25rem;
   max-width: 100%;
 }
 
+/* De knoppenrij (♪, VSA|Partituur, Inzet, {}) ligt over de bovenrand van de
+   bundel; de bron begint eronder, net als de partituur (.score-partituur). */
+.score-bundle:has(> .score-oefen-tip, > .score-weergave, > .score-inzet, > .score-bron-tip) > .score-bron-panel {
+  padding-top: 2.4rem;
+}
+
 .score-bron-text {
   margin: 0;
-  max-height: min(70vh, 40rem);
-  overflow: auto;
   white-space: pre-wrap;
   word-break: break-word;
   font-family: Consolas, "Courier New", monospace;
@@ -3882,4 +3878,24 @@ body[data-sectie="handleiding"] .table-scroll {
 }
 body[data-sectie="handleiding"] .table-scroll thead th {
   position: static;
+}
+
+/* Keuzelijst in het ♪- en {}-menu: gewone knoppen onder elkaar, geen
+   hover-submenu (werkt ook op tablets). */
+.score-action-menu--lijst {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.4rem;
+}
+
+.score-action-menu-titel {
+  color: #445566;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.score-action-menu--lijst .btn[aria-pressed="true"] {
+  outline: 3px solid #1b5e20;
+  outline-offset: 1px;
 }
