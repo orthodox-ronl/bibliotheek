@@ -39,6 +39,34 @@ if str(_SCRIPTS) not in sys.path:
 import weergave  # noqa: E402
 from catalogus_root import inwendig_id, uiterlijk_pad  # noqa: E402
 from inzet_regel import inzet_bron, inzet_regel  # noqa: E402
+from pdf_mdparse import (  # noqa: E402,F401  (stap 10: namen blijven hier importeerbaar)
+    _ID,
+    _KOP_ALIGNS,
+    _KOP_SIZES,
+    _MD_HEADING,
+    _ONDERDELEN,
+    _PARAM_SC,
+    _SC,
+    _TEXT_ONDERDELEN,
+    _UITLIJNING,
+    _UITLIJNINGEN,
+    _VELD_PAD,
+    _WITRUIMTE_PT,
+    _body_without_frontmatter,
+    _expand_param_shortcodes,
+    _frontmatter_block,
+    _hugo_page_params,
+    _lookup_param,
+    _md_heading_size,
+    _parse_kop_style,
+    _parse_onderdeel,
+    _parse_schrift,
+    _parse_uitlijning,
+    _parse_weergave,
+    _parse_yaml_block,
+    _unquote_scalar,
+    _witruimte_points,
+)
 import pdf_onderdelen as _onderdelen  # noqa: E402
 import pdf_bronnen as _bronnen  # noqa: E402
 from pdf_onderdelen import (  # noqa: E402,F401  (stap 10: namen blijven hier importeerbaar)
@@ -113,29 +141,12 @@ _INZET_PT = 9.0  # regel "Inzet ..." boven een stuk in VSA-notatie
 _INZET_H = _INZET_PT * 1.35 + 2.0
 _INZET_FONT = Path(__file__).resolve().parents[1] / "static" / "fonts" / "inzet-dejavu.ttf"
 
-_SC = re.compile(
-    r"\{\{<\s*(/?)\s*([a-z0-9_-]+)([^>]*)>\}\}",
-    re.IGNORECASE,
-)
-_ID = re.compile(r'\bid\s*=\s*"([^"]+)"', re.IGNORECASE)
-_VELD_PAD = re.compile(r'\bveld\s+"([^"]+)"', re.IGNORECASE)
-_UITLIJNING = re.compile(r'\buitlijning\s*=\s*"([^"]*)"', re.IGNORECASE)
-_UITLIJNINGEN = ("links", "midden", "rechts")
 _H1_HTML = re.compile(
     r"<h1\b[^>]*>(.*?)</h1>",
     re.IGNORECASE | re.DOTALL,
 )
-_ONDERDELEN = frozenset(
-    {"titel", "title", "muziek", "bron", "copyright", "colofon", "veld"}
-)
-_TEXT_ONDERDELEN = frozenset(
-    {"titel", "title", "bron", "copyright", "colofon", "veld"}
-)
-_KOP_ALIGNS = frozenset({"links", "midden", "rechts"})
-_KOP_SIZES = frozenset({"groot", "middel", "klein"})
 # CSS ``koormap-kop--*`` (site.css): ~1.75rem / 1.25rem / 1rem bij 12 pt basis
 _KOP_FONT_PT = {"groot": 21.0, "middel": 15.0, "klein": 12.0}
-_MD_HEADING = re.compile(r"^(#{1,6})\s+(.+?)\s*$")
 # Alias ``::: vsa`` ≡ ``::: vsa-notatie`` (VSA-tooling block_parser).
 _INLINE_VSA_FENCE = re.compile(
     r"(?ms)^[ \t]*:::[ \t]*(?:vsa-notatie|vsa)\b[^\n]*\n"
@@ -207,8 +218,6 @@ class SpaceItem:
 
 FlowItem = TitleItem | TextItem | MusicItem | InlineVsaItem | SpaceItem
 
-# klein / middel (default) / groot — zelfde namen als shortcode-knoppen
-_WITRUIMTE_PT = {"klein": 10.0, "middel": 20.0, "groot": 40.0}
 _PROSE_PT = 11.0
 
 
@@ -236,35 +245,6 @@ class PageFlow:
         )
 
 
-def _parse_uitlijning(params: str) -> str | None:
-    """``uitlijning="links|midden|rechts"`` op ``bieb``/``muziek`` (of ``None``)."""
-    m = _UITLIJNING.search(params)
-    if not m:
-        return None
-    value = m.group(1).strip().lower()
-    if value not in _UITLIJNINGEN:
-        raise ValueError(
-            f'uitlijning="{m.group(1)}" onbekend; kies links, midden of rechts'
-        )
-    return value
-
-
-def _parse_weergave(params: str) -> str | None:
-    m = re.search(r"""\bweergave\s*=\s*["'`]([^"'`]*)["'`]""", params)
-    return weergave.controleer(m.group(1), "bieb/muziek") if m else None
-
-
-def _parse_schrift(params: str) -> str | None:
-    """``schrift="latn|cyrl"`` op ``bieb``/``muziek`` (of ``None``)."""
-    m = re.search(r"""\bschrift\s*=\s*["'`]([^"'`]*)["'`]""", params)
-    if not m:
-        return None
-    value = m.group(1).strip().lower()
-    if value not in ("latn", "cyrl"):
-        raise ValueError(f'schrift="{m.group(1)}" onbekend; kies latn of cyrl')
-    return value
-
-
 def _vsa_bron(uv_id: str, schrift: str) -> Path:
     """Bron van het .vsa-plaatje, voor een stuk met ``schrift=``."""
     if _ref_sectie(uv_id):
@@ -275,79 +255,6 @@ def _vsa_bron(uv_id: str, schrift: str) -> Path:
             f'schrift="{schrift}" gevraagd, maar {uv_id} heeft geen .vsa-plaatje'
         )
     return bron
-
-
-def _parse_onderdeel(params: str) -> str | None:
-    params = params.replace("/", " ")
-    stripped = _ID.sub(" ", params)
-    stripped = re.sub(r'"[^"]*"', " ", stripped)
-    for tok in stripped.split():
-        t = tok.strip().lower()
-        if t in _ONDERDELEN:
-            return t
-    return None
-
-
-def _parse_kop_style(params: str) -> tuple[str, str]:
-    """``(align, size)`` volgens koormap-paginataal §6 / shortcode ``kop``.
-
-    Defaults: midden + groot (zelfde als ``layouts/shortcodes/kop.html``).
-    """
-    align = "midden"
-    size = "groot"
-    has_align = False
-    has_size = False
-    for raw in params.replace("/", " ").split():
-        tok = raw.strip().lower()
-        if not tok:
-            continue
-        if tok in _KOP_ALIGNS:
-            if has_align:
-                raise ValueError(
-                    "shortcode kop: hoogstens één uitlijning "
-                    "(links, midden of rechts)"
-                )
-            align = tok
-            has_align = True
-        elif tok in _KOP_SIZES:
-            if has_size:
-                raise ValueError(
-                    "shortcode kop: hoogstens één grootte "
-                    "(groot, middel of klein)"
-                )
-            size = tok
-            has_size = True
-        else:
-            raise ValueError(
-                f"shortcode kop: onbekende knop {tok!r}. "
-                "Toegestaan: links, midden, rechts, groot, middel, klein."
-            )
-    return align, size
-
-
-def _witruimte_points(params: str) -> float:
-    tokens = [t.strip().lower() for t in params.replace("/", " ").split() if t.strip()]
-    if not tokens:
-        return _WITRUIMTE_PT["middel"]
-    if len(tokens) > 1:
-        raise ValueError(
-            f"shortcode witruimte: hoogstens één grootte, kreeg {tokens!r}"
-        )
-    key = tokens[0]
-    if key not in _WITRUIMTE_PT:
-        raise ValueError(
-            f"shortcode witruimte: onbekende knop {key!r} "
-            "(klein, middel of groot)"
-        )
-    return _WITRUIMTE_PT[key]
-
-
-def _md_heading_size(level: int) -> str:
-    if level <= 1:
-        return "groot"
-    if level == 2:
-        return "middel"
-    return "klein"
 
 
 def _markdown_has_pagina_music(text: str) -> bool:
@@ -460,129 +367,6 @@ def resolve_bieb_onderdeel(uv_id: str, onderdeel: str, *, veld_pad: str = "") ->
     return _onderdelen.resolve_bieb_onderdeel(
         CATALOGUS, uv_id, onderdeel, veld_pad=veld_pad
     )
-
-
-def _body_without_frontmatter(text: str) -> str:
-    """Strip optionele ``---``-YAML-kop; body begint daarna."""
-    if not text.lstrip().startswith("---"):
-        return text
-    parts = text.split("---", 2)
-    if len(parts) < 3:
-        return text
-    return parts[2]
-
-
-def _frontmatter_block(text: str) -> str:
-    if not text.lstrip().startswith("---"):
-        return ""
-    parts = text.split("---", 2)
-    if len(parts) < 3:
-        return ""
-    return parts[1]
-
-
-def _unquote_scalar(raw: str) -> str:
-    value = raw.strip()
-    if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
-        return value[1:-1]
-    return value
-
-
-def _parse_yaml_block(block: str) -> dict:
-    """Kleine YAML-subset: scalars en geneste maps (geen lijsten)."""
-    root: dict = {}
-    stack: list[tuple[int, dict]] = [(-1, root)]
-    for raw in block.splitlines():
-        if not raw.strip() or raw.lstrip().startswith("#"):
-            continue
-        indent = len(raw) - len(raw.lstrip(" "))
-        line = raw.strip()
-        if line.startswith("-") or ":" not in line:
-            continue
-        key, _, rest = line.partition(":")
-        key = key.strip()
-        if not key:
-            continue
-        while stack and indent <= stack[-1][0]:
-            stack.pop()
-        parent = stack[-1][1] if stack else root
-        rest = rest.strip()
-        if rest == "" or rest in {"|", ">"}:
-            child: dict = {}
-            parent[key] = child
-            stack.append((indent, child))
-        else:
-            parent[key] = _unquote_scalar(rest)
-    return root
-
-
-def _hugo_page_params(text: str) -> dict:
-    """Velden die Hugo-shortcode ``param`` op deze pagina ziet.
-
-    Wortel-scalars (``title``, ``linkTitle``, …) plus de map ``params:``.
-    Een wortelveld wint van dezelfde naam onder ``params:``.
-    """
-    fm = _parse_yaml_block(_frontmatter_block(text))
-    out: dict = {}
-    nested = fm.get("params")
-    if isinstance(nested, dict):
-        out.update(nested)
-    for key, value in fm.items():
-        if key == "params":
-            continue
-        out[key] = value
-    return out
-
-
-def _lookup_param(params: dict, key: str) -> str | None:
-    cur: object = params
-    for part in key.split("."):
-        if not isinstance(cur, dict):
-            return None
-        if part in cur:
-            cur = cur[part]
-            continue
-        match = next((k for k in cur if k.lower() == part.lower()), None)
-        if match is None:
-            return None
-        cur = cur[match]
-    if not isinstance(cur, str):
-        return None
-    return cur
-
-
-_PARAM_SC = re.compile(
-    r"\{\{\s*[<%]\s*param\s+"
-    r'(?:"([^"]*)"|\'([^\']*)\'|([A-Za-z0-9_.-]+))'
-    r"\s*/?\s*[>%]\s*\}\}",
-    re.IGNORECASE,
-)
-
-
-def _expand_param_shortcodes(body: str, params: dict) -> str:
-    """Vervang ``{{< param veld >}}`` door de frontmatter-waarde.
-
-    Zelfde korte vorm als Hugo (``{{% param veld %}}`` en aanhalingstekens
-    mogen). Onbekend veld: fout, net als de sitebouw. Koormap-paginataal §6.
-    """
-
-    def repl(match: re.Match[str]) -> str:
-        key = match.group(1) or match.group(2) or match.group(3) or ""
-        key = key.strip()
-        if not key:
-            raise ValueError(
-                "shortcode param mist de veldnaam. "
-                'Oplossing: {{< param title >}}.'
-            )
-        value = _lookup_param(params, key)
-        if value is None:
-            raise ValueError(
-                f"shortcode param: veld {key!r} niet gevonden in de "
-                "frontmatter van deze pagina."
-            )
-        return value
-
-    return _PARAM_SC.sub(repl, body)
 
 
 def parse_page_flows(text: str) -> list[PageFlow]:
