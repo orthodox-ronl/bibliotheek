@@ -445,4 +445,6 @@ def main(argv: list[str] | None = None, *, mode: str = "commit") -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    import vangnet_hulp
+
+    raise SystemExit(vangnet_hulp.run(main, command="commit_sources"))

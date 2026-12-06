@@ -21,6 +21,7 @@ import sys
 from pathlib import Path
 
 from cli_style import ok, work  # kleurrollen (groen = ok, geel = werk)
+from vangnet_hulp import formatteer_fout
 
 REPO = Path(__file__).resolve().parents[1]
 
@@ -69,12 +70,33 @@ def _iter_mvsa(root: Path) -> list[Path]:
     )
 
 
+def _regel_van_template(text: str) -> int:
+    for nr, ln in enumerate(text.splitlines(), 1):
+        if ln.startswith("template:"):
+            return nr
+    return 1
+
+
 def check_one(path: Path) -> list[str]:
     from vsa.template_instance import TemplateInstanceError, map_vsa_to_template
     from vsa.template_library import TemplateLibraryError, load_resolved_template
     from vsa.vsa_stanzas import ensure_stanza_stars
 
-    text = path.read_text(encoding="utf-8")
+    try:
+        text = path.read_text(encoding="utf-8")
+    except UnicodeDecodeError as exc:
+        voor = exc.object[: exc.start]
+        return [
+            formatteer_fout(
+                "VSA-TOOL-CODERING",
+                "Het bestand is niet opgeslagen als UTF-8-tekst en kan niet "
+                "gelezen worden.",
+                "Open het bestand in VS Code, klik rechtsonder op de naam van de "
+                "tekencodering, kies 'Save with Encoding' en daarna 'UTF-8'.",
+                pad=str(path),
+                regel=voor.count(b"\n") + 1,
+            )
+        ]
     meta, _ = _split_fm(text)
     tid = meta.get("template")
     if tid in (None, ""):
@@ -101,9 +123,18 @@ def check_one(path: Path) -> list[str]:
     if not vsa_body and sibling.is_file():
         vsa_body = sibling.read_text(encoding="utf-8")
     if not vsa_body:
+        regel = _regel_van_template(text)
         return [
-            f"{path}: template={tid!r} maar geen VSA-commentaar/sibling "
-            "(her-map overgeslagen)"
+            formatteer_fout(
+                "TEMPLATE-GEEN-VSA",
+                f"Dit bestand noemt het sjabloon '{tid}', maar de oorspronkelijke "
+                "VSA-tekst ontbreekt. Daardoor kan niet worden gecontroleerd of "
+                "bestand en sjabloon bij elkaar passen.",
+                f"Verwijder regel {regel} (template: ...) uit het bestand, of zet "
+                "de bijbehorende .vsa naast het bestand met dezelfde naam.",
+                pad=str(path),
+                regel=regel,
+            )
         ]
 
     raw = vsa_body
@@ -145,7 +176,12 @@ def main(argv: list[str] | None = None) -> int:
     all_issues: list[str] = []
     n_checked = 0
     for mvsa in _iter_mvsa(root):
-        text = mvsa.read_text(encoding="utf-8")
+        try:
+            text = mvsa.read_text(encoding="utf-8")
+        except UnicodeDecodeError:
+            n_checked += 1
+            all_issues.extend(check_one(mvsa))
+            continue
         meta, _ = _split_fm(text)
         if meta.get("template") in (None, ""):
             continue
@@ -158,7 +194,7 @@ def main(argv: list[str] | None = None) -> int:
             f"{n_checked} gecontroleerd"
         )
         for line in all_issues:
-            work(f"  - {line}")
+            work(line)
         return 1 if args.fail else 0
 
     ok(f"template-provenance: ok ({n_checked} met template:)")
@@ -166,4 +202,6 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    import vangnet_hulp
+
+    raise SystemExit(vangnet_hulp.run(main, command="check_template_provenance"))

@@ -10,7 +10,7 @@ if errorlevel 1 exit /b 1
 
 where vsa >nul 2>&1
 if errorlevel 1 (
-  call scripts\_msg.cmd hard "ERROR  vsa not on PATH after _ensure --vsa-tool"
+  call scripts\_msg.cmd hard "VSA-TOOL-OMGEVING: het commando vsa is niet gevonden. Oplossing: draai scripts\_ensure.cmd --vsa-tool"
   exit /b 1
 )
 
@@ -39,7 +39,7 @@ if "!IS_DIR!"=="0" if exist "%TARGET%" (
   for %%I in ("%TARGET%") do set "EXT=%%~xI"
   if /I "!EXT!"==".mvsa" goto validate_mvsa_file
   if /I "!EXT!"==".vsa" goto validate_vsa_file
-  call scripts\_msg.cmd hard "ERROR  validate verwacht .vsa, .mvsa of een map — kreeg: %TARGET%"
+  call scripts\_msg.cmd hard "VALIDATIE-INVOER: validate verwacht een .vsa, een .mvsa of een map, maar kreeg: %TARGET%. Oplossing: geef een van die drie op"
   exit /b 1
 )
 
@@ -47,7 +47,7 @@ REM Map: vsa voor .vsa/.md; mvsa als er .mvsa onder staat.
 call scripts\_msg.cmd section "=== validate: vsa %TARGET% ==="
 vsa validate "%TARGET%" !EXTRA!
 if errorlevel 1 (
-  call scripts\_msg.cmd hard "ERROR  vsa validate failed"
+  call scripts\_msg.cmd hard "VALIDATIE-MISLUKT: zie de regels hierboven (pad:regel:kolom). Oplossing: herstel die plekken en draai validate opnieuw"
   exit /b 1
 )
 
@@ -58,7 +58,7 @@ if errorlevel 1 goto validate_ok
 call scripts\_msg.cmd section "=== validate: mvsa %TARGET% ==="
 mvsa validate "%TARGET%" !EXTRA!
 if errorlevel 1 (
-  call scripts\_msg.cmd hard "ERROR  mvsa validate failed"
+  call scripts\_msg.cmd hard "VALIDATIE-MISLUKT: zie de regels hierboven (pad:regel:kolom). Oplossing: herstel die plekken en draai validate opnieuw"
   exit /b 1
 )
 goto validate_ok
@@ -67,7 +67,7 @@ goto validate_ok
 call scripts\_msg.cmd section "=== validate: vsa %TARGET% ==="
 vsa validate "%TARGET%" !EXTRA!
 if errorlevel 1 (
-  call scripts\_msg.cmd hard "ERROR  vsa validate failed"
+  call scripts\_msg.cmd hard "VALIDATIE-MISLUKT: zie de regels hierboven (pad:regel:kolom). Oplossing: herstel die plekken en draai validate opnieuw"
   exit /b 1
 )
 goto validate_ok
@@ -75,13 +75,13 @@ goto validate_ok
 :validate_mvsa_file
 where mvsa >nul 2>&1
 if errorlevel 1 (
-  call scripts\_msg.cmd hard "ERROR  mvsa not on PATH after _ensure --vsa-tool"
+  call scripts\_msg.cmd hard "VSA-TOOL-OMGEVING: het commando mvsa is niet gevonden. Oplossing: draai scripts\_ensure.cmd --vsa-tool"
   exit /b 1
 )
 call scripts\_msg.cmd section "=== validate: mvsa %TARGET% ==="
 mvsa validate "%TARGET%" !EXTRA!
 if errorlevel 1 (
-  call scripts\_msg.cmd hard "ERROR  mvsa validate failed"
+  call scripts\_msg.cmd hard "VALIDATIE-MISLUKT: zie de regels hierboven (pad:regel:kolom). Oplossing: herstel die plekken en draai validate opnieuw"
   exit /b 1
 )
 goto validate_ok

@@ -18,3 +18,9 @@ Bij **nieuwe of gewijzigde** `scripts\*.py` / `*.cmd` met pad-argument:
 
 Tooling-handhaving (scan-test): VSA-tooling
 `tests/test_cli_input_contract_scan.py`.
+
+## Foutmeldingen (F1-F10)
+
+Nieuwe of gewijzigde `scripts\*.py` met startpunt: `vangnet_hulp.run(main, command=...)`
+onderaan, meldingen met `vangnet_hulp.formatteer_fout` (plaats, wat, oplossing, uitleg).
+Norm: VSA-tooling `docs/specification/error-handling.md`. Test: `scripts/test_vangnet_hulp.py`.

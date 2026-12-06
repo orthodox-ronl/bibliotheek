@@ -21,9 +21,10 @@ VSA_TOOLING_GIT = "https://github.com/orthodox-ronl/VSA-tooling.git"
 
 
 def fail(message: str, *hints: str) -> None:
-    print("ERROR: " + message)
-    for hint in hints:
-        print(hint)
+    print("VSA-TOOL-OMGEVING")
+    print(f"  Er is iets mis met de installatie: {message}")
+    for i, hint in enumerate(hints):
+        print(("  Oplossing: " if i == 0 else "  ") + hint)
     raise SystemExit(1)
 
 
@@ -208,4 +209,6 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    import vangnet_hulp
+
+    raise SystemExit(vangnet_hulp.run(main, command="_ensure"))

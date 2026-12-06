@@ -20,7 +20,7 @@ if errorlevel 1 exit /b 1
 call scripts\_msg.cmd section "=== bibliotheek check (validate + producten + Hugo + Coria) ==="
 where vsa >nul 2>&1
 if errorlevel 1 (
-  call scripts\_msg.cmd hard "ERROR  vsa not on PATH after _ensure --vsa-tool"
+  call scripts\_msg.cmd hard "VSA-TOOL-OMGEVING: het commando vsa is niet gevonden. Oplossing: draai scripts\_ensure.cmd --vsa-tool"
   exit /b 1
 )
 vsa --version
@@ -237,7 +237,7 @@ hugo ^
   --destination generated\site ^
   --config hugo.toml
 if errorlevel 1 (
-  call scripts\_msg.cmd hard "ERROR  hugo build failed"
+  call scripts\_msg.cmd hard "SITE-BOUW-MISLUKT: zie de Hugo-melding hierboven. Oplossing: herstel de genoemde pagina of het sjabloon en draai check opnieuw"
   exit /b 1
 )
 call scripts\_msg.cmd ok "OK  hugo build"

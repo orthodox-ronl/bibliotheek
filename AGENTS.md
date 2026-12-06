@@ -51,6 +51,11 @@ Onderscheid: **bibliotheek** = deze repository / de site als geheel;
    Bibliotheek: `scripts\input_paths.py` → `resolve_user_path` /
    `collect_cli_sources` (geen ad-hoc pad-lookup). Handleiding:
    [Invoer: bestand of map](content-source/handleiding/scripts/invoer-bestand-of-map.md).
+5. **Foutmeldingen voor de beheerder (F1-F10):** plaats, gewone taal, oplossing,
+   nooit een traceback. Norm: VSA-tooling `docs/specification/error-handling.md`.
+   Elk startbaar script: `import vangnet_hulp` + `vangnet_hulp.run(main, ...)`; meldingen
+   met `vangnet_hulp.formatteer_fout`. Uitleg per foutcode:
+   [Foutmeldingen](content-source/handleiding/scripts/foutmeldingen.md).
 
 ---
 
