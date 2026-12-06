@@ -1,4 +1,4 @@
-"""Controleer bibliotheek-``.mvsa`` vs MXL/SVG/Score-IR/from-ir.
+"""Controleer bibliotheek-``.mvsa`` vs MXL/SVG/from-ir.
 
 Product-``.mvsa.pdf`` niet meer verplicht. Slaat import-siblings
 ``*.mscz.mvsa`` over. Schrijft ``data/mvsa-product-status.json``.
@@ -23,7 +23,6 @@ from product_meta import (
     SOURCE_KIND_MVSA,
     read_from_ir_musicxml_stamp,
     read_mxl_stamp,
-    read_score_ir_stamp,
     read_svg_stamp,
     source_sha256,
 )
@@ -36,7 +35,6 @@ from sync_mvsa_products import (
     collect_mvsa,
     product_from_ir_musicxml_for_mvsa,
     product_mxl_for_mvsa,
-    product_score_ir_for_mvsa,
     product_svg_for_mvsa,
 )
 
@@ -130,17 +128,6 @@ def _stamp_issues(mvsa: Path, digest: str) -> list[Issue]:
         stale_kind="stale_mxl",
         label="MXL",
         read_stamp=read_mxl_stamp,
-    )
-    _check_stamped_product(
-        issues,
-        path=product_score_ir_for_mvsa(mvsa),
-        digest=digest,
-        missing_kind="missing_score_ir",
-        missing_detail="Score-IR (.mvsa.score-ir.json) ontbreekt naast de .mvsa",
-        unstamped_kind="unstamped_score_ir",
-        stale_kind="stale_score_ir",
-        label="Score-IR",
-        read_stamp=read_score_ir_stamp,
     )
     from_ir = product_from_ir_musicxml_for_mvsa(mvsa)
     _check_stamped_product(
@@ -293,7 +280,7 @@ def check_one(
     refs = sectie_refs if sectie_refs is not None else {}
 
     # Sectie-SVG/from-ir staan niet in products-meta-keys; altijd apart
-    # controleren — ook als meta voor mxl/score-ir/from-ir «ok» is.
+    # controleren — ook als meta voor mxl/from-ir «ok» is.
     issues = issues_from_meta_or(
         mvsa,
         required_keys=set(_MVSA_META_KEYS),

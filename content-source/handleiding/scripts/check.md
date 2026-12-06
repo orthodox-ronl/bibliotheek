@@ -36,7 +36,7 @@ Of: `scripts\check.cmd` vanuit de repo-root.
    ontbrekende import-siblings zijn geen fout
 6. MVSA-publicatiecontrole — of elke catalogus-`.mvsa` (inclusief
    afgeleide `.vsa.mvsa`, geen `.mscz.mvsa`) passende siblings
-   (o.a. `{stam}.mvsa.mxl`, score-ir/from-ir; svg optioneel bij from-ir)
+   (o.a. `{stam}.mvsa.mxl`, from-ir; svg optioneel bij from-ir)
    heeft met herkomststempel / products-meta
 7. Audio-publicatiecontrole — of elke canonieke `.mvsa` / basis-`.mscz` /
    `.vsa` een passende preview-`.mp3` heeft met herkomststempel
