@@ -14,7 +14,7 @@ bij `{stam}.mscz.svg` (via `scripts\products.cmd --kinds mscz`), niet bij de
 product-PDF. Geen verplichte omzetting naar `.mvsa`.
 
 **Koninklijke route:** nieuwe of blijvende catalogusbron bij voorkeur als
-**`.mvsa`** (meerstemmige tekstbron → SVG / OSMD via `products --kinds mvsa`). Dat
+**`.mvsa`** (meerstemmige tekstbron → SVG via `products --kinds mvsa`). Dat
 is één keten met de rest van de catalogus. Omzetten van een bestaande
 `.mscz` naar `.mvsa` mag wanneer het in de praktijk nuttig is — niet als
 eis vóór publicatie.

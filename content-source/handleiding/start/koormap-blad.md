@@ -13,7 +13,7 @@ Lees eerst het model catalogus versus koormap in
 [Catalogus en koormappen](../catalogus-en-koormappen/). Normatieve details:
 `docs\specs\koormap-paginataal.md` in de repository (shortcodes en
 paginacontract). Hoe de **partituur op het scherm** eruit moet zien
-(OSMD, SVG, titels): `docs\specs\schermpartituur.md`. Pagina-PDF bouwen:
+(schilder, SVG, titels): `docs\specs\schermpartituur.md`. Pagina-PDF bouwen:
 [pdf](../../scripts/pdf/).
 
 ## Spiekbriefje

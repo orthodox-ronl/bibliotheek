@@ -67,7 +67,7 @@ komt uit de catalogus-siblings hierboven.
 | Catalogus-id hernoemen | Zangstuk-/variant-/uitvoeringsvorm-id wijzigen inclusief producten en 1:1-koormap-slots | [Hernoemen](zangstuk-hernoemen/) |
 | Basispartituur | MuseScore-basispartituur naar Coria-`.mxl` en scherm-SVG | [Basispartituur](basispartituur/) |
 | VSA | Eenstemmige `.vsa` naar `.vsa.svg` en (met zetting) `.vsa.mvsa` | [VSA](vsa/) |
-| mvsa | Meerstemmige `.mvsa` naar Coria-MXL, koormap-SVG, Score-IR en OSMD-MusicXML | [mvsa](mvsa/) |
+| mvsa | Meerstemmige `.mvsa` naar Coria-MXL, koormap-SVG, Score-IR en MusicXML voor Inzet | [mvsa](mvsa/) |
 | audio | Preview-`.mp3` voor Beluisteren (zelfde bronnen als Coria-MXL) | [audio](audio/) |
 | Print-vel | Print-`.mscz` met handmatige PDF, buiten de basispartituur-keten | [Print-vel](print-vel/) |
 | Tekstblad | Liturgische tekst/dialoog: `.tekstblad.md` naar A4-PDF | [Tekstblad](tekstblad/) |

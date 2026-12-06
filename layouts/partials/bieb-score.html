@@ -59,9 +59,10 @@
 <div class="score-bundle score-uitlijning-{{ .uitlijning | default "links" }}">
 {{ partial "oefenhoek-score-acties.html" (dict "score" $p "viewer" $viewer "position" .position) }}
 {{- /*
-  Scherm: SVG (default) en OSMG (experimenteel, from-ir) naast elkaar.
+  Scherm: SVG (default), Noten en Noten + VSA (eigen schilder, bouwresultaat
+  static/scherm/, scripts/build_scherm_svg.py) naast elkaar.
   Translit (§5a): sibling-SVG’s `.translit-latn.svg` / `.translit-cyrl.svg`
-  in het SVG-paneel; niet via OSMG. Keuze SVG|OSMG via {}-menu →
+  in het SVG-paneel; niet in Noten/Noten + VSA. Keuze via {}-menu →
   localStorage. Print/blad: index.md.pdf (+ translit-PDF’s) in de nav.
 */ -}}
 {{- $pdf := "" -}}
@@ -75,7 +76,7 @@
 {{- $vsas := slice -}}
 {{- $hasMscz := false -}}
 {{- /* SVG: kale siblings vs translit-latn/cyrl/beide (.translit.svg).
-       from-ir: alleen kale (OSMG). Met sectie: alleen ``*.mvsa@sectie.svg`` /
+       from-ir: alleen kale (Inzet-knop). Met sectie: alleen ``*.mvsa@sectie.svg`` /
        ``*.mvsa@sectie.from-ir.musicxml``. */ -}}
 {{- $sectieSvgSuffix := "" -}}
 {{- $sectieFromIrSuffix := "" -}}
@@ -210,6 +211,21 @@
 {{- end -}}
 {{- $staticSvgs := slice -}}
 {{- $fromIrAny := $fromIrPlain -}}
+{{- /* Eigen schilder: static/scherm/<dir>/<stam>.eigen-notes.svg en
+       .eigen-vsa-notes.svg, naast elke kale .mvsa.svg (of @sectie.svg). */ -}}
+{{- $eigenNoten := slice -}}
+{{- $eigenVsaNoten := slice -}}
+{{- if $dir -}}
+  {{- range $musicSvgs -}}
+    {{- $stam := strings.TrimSuffix ".svg" (path.Base .) -}}
+    {{- if fileExists (printf "static/scherm/%s/%s.eigen-notes.svg" $dir $stam) -}}
+      {{- $eigenNoten = $eigenNoten | append (printf "scherm/%s/%s.eigen-notes.svg" $dir $stam | relURL) -}}
+    {{- end -}}
+    {{- if fileExists (printf "static/scherm/%s/%s.eigen-vsa-notes.svg" $dir $stam) -}}
+      {{- $eigenVsaNoten = $eigenVsaNoten | append (printf "scherm/%s/%s.eigen-vsa-notes.svg" $dir $stam | relURL) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
 {{- $musicSvgsTranslitAny := $musicSvgsTranslitLatn | append $musicSvgsTranslitCyrl | append $musicSvgsTranslitBeide -}}
 {{- if and $vsas (not $hasMscz) $dir (not $sectie) -}}
   {{- range $vsas -}}
@@ -362,9 +378,9 @@
 {{- else }}
 <div class="score-partituur" data-scherm-root data-weergave="{{ $weergave }}"{{ if $wisselbaar }} data-wisselbaar{{ end }}>
 {{- $hasSvgView := or (gt (len $musicSvgs) 0) (gt (len $staticSvgs) 0) (gt (len $musicSvgsTranslitAny) 0) -}}
-{{- $hasOsmgView := gt (len $fromIrAny) 0 -}}
+{{- $hasEigenView := or (gt (len $eigenNoten) 0) (gt (len $eigenVsaNoten) 0) -}}
 {{- $hasTranslit := gt (len $musicSvgsTranslitAny) 0 -}}
-{{- if or $hasSvgView $hasOsmgView -}}
+{{- if or $hasSvgView $hasEigenView -}}
 <div class="score-scherm score-scherm--svg" data-scherm="svg"{{ if $hasTranslit }} data-has-translit-svg{{ end }}>
   <div data-translit-view="uit">
   {{- if $musicSvgs -}}
@@ -376,7 +392,7 @@
 <div class="vsa-container"><img class="vsa-notation" src="{{ . | relURL }}" alt="{{ $alt }}"></div>
     {{- end -}}
   {{- else -}}
-<p class="score-scherm-missing">Geen SVG-product voor dit blad. Kies OSMG in {} of vernieuw met <code>scripts\products.cmd</code>.</p>
+<p class="score-scherm-missing">Geen SVG-product voor dit blad. Vernieuw met <code>scripts\products.cmd</code>.</p>
   {{- end -}}
   </div>
   {{- /* Translit-modus per knop, per UV (schermpartituur § Translit):
@@ -446,15 +462,22 @@
   {{- end -}}
   </div>
 </div>
-<div class="score-scherm score-scherm--osmg" data-scherm="osmg" hidden>
-  {{- if $fromIrPlain -}}
-    {{- range $fromIrPlain -}}
-<div class="vsa-container osmd-container" data-osmd-src="{{ . }}" role="img" aria-label="{{ $alt }}">
-  <p class="osmd-status">Partituur laden…</p>
-</div>
+<div class="score-scherm score-scherm--noten" data-scherm="noten" hidden>
+  {{- if $eigenNoten -}}
+    {{- range $eigenNoten -}}
+<div class="vsa-container"><img class="vsa-notation" src="{{ . }}" alt="{{ $alt }} (alleen de noten)" loading="lazy"></div>
     {{- end -}}
   {{- else -}}
-<p class="score-scherm-missing">Geen <code>.from-ir.musicxml</code> voor OSMG. Kies SVG of vernieuw met <code>scripts\products.cmd --kinds mvsa</code>.</p>
+<p class="score-scherm-missing">Geen plaatje met alleen de noten voor dit blad. Kies Standaard SVG of draai <code>python scripts\build_scherm_svg.py</code>.</p>
+  {{- end -}}
+</div>
+<div class="score-scherm score-scherm--vsa-noten" data-scherm="vsa-noten" hidden>
+  {{- if $eigenVsaNoten -}}
+    {{- range $eigenVsaNoten -}}
+<div class="vsa-container"><img class="vsa-notation" src="{{ . }}" alt="{{ $alt }} (noten met VSA)" loading="lazy"></div>
+    {{- end -}}
+  {{- else -}}
+<p class="score-scherm-missing">Geen plaatje met noten en VSA voor dit blad. Kies Standaard SVG of draai <code>python scripts\build_scherm_svg.py</code>.</p>
   {{- end -}}
 </div>
 {{- else if or $tekstbladScherm $tekstbladBody -}}

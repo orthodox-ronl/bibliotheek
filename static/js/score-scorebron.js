@@ -45,10 +45,10 @@
     var hasVsa = false;
     var hasPartituur = false;
     root.querySelectorAll(".vsa-container").forEach(function (box) {
-      var src = "";
+      /* Noten / Noten + VSA (eigen schilder) horen niet bij de VSA|Partituur-keuze. */
+      if (box.closest("[data-scherm='noten'], [data-scherm='vsa-noten']")) return;
       var img = box.querySelector("img.vsa-notation");
-      if (img) src = img.getAttribute("src") || "";
-      else src = box.getAttribute("data-osmd-src") || "";
+      var src = img ? img.getAttribute("src") || "" : "";
       if (!src) return;
       var bron = bronFromSrc(src);
       box.setAttribute("data-scorebron", bron);
@@ -82,9 +82,9 @@
     }
     var bron = wanted(root);
     root.setAttribute("data-scorebron-active", bron);
-    /* Per paneel (translit-stand, OSMG): ontbreekt daar de gekozen
+    /* Per paneel (translit-stand): ontbreekt daar de gekozen
        weergave, dan blijft wat er wel is zichtbaar. */
-    root.querySelectorAll("[data-translit-view], [data-scherm='osmg']").forEach(function (panel) {
+    root.querySelectorAll("[data-translit-view]").forEach(function (panel) {
       var boxes = panel.querySelectorAll(".vsa-container[data-scorebron]");
       var has = false;
       boxes.forEach(function (box) {
@@ -117,7 +117,7 @@
 
   function applyAll() {
     document.querySelectorAll("[data-scherm-root]").forEach(applyRoot);
-    /* Na de weergave: schermstand opnieuw (OSMG alleen bij partituur). */
+    /* Na de weergave: schermstand opnieuw (Noten alleen bij partituur). */
     if (typeof window.__bibliotheekApplySchermstand === "function") {
       window.__bibliotheekApplySchermstand();
     }

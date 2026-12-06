@@ -36,8 +36,11 @@ __pycache__/
 .pytest_cache/
 .ensure-stamp
 
-# Node (OSMD-navigatie-steekproef)
+# Node
 node_modules/
+
+# Schermplaatjes eigen schilder (scripts/build_scherm_svg.py)
+/static/scherm/
 
 # Vendor checkouts (later)
 vendor/

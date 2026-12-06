@@ -225,6 +225,7 @@ if errorlevel 1 exit /b 1
 
 REM Beginnoot voor de knop Inzet bij stukken met alleen een melodie.
 python scripts\build_inzet_melodie.py
+python scripts\build_scherm_svg.py
 if errorlevel 1 exit /b 1
 
 python scripts\write_build_stamp.py

@@ -172,7 +172,7 @@ een MuseScore-partituur nooit op dezelfde korte naam.
 
 **Geen tweede laag:** maak geen afgeleide *van* een afgeleide
 (`….mvsa.mscz.mp3`, `….mscz.mscz…`). Score-IR en from-ir MusicXML horen
-alleen bij een canonieke `.mvsa` (scherm via OSMD); bij alleen een
+alleen bij een canonieke `.mvsa` (Inzet-knop); bij alleen een
 basis-`.mscz` is het schermbeeld de `.mscz.svg` (of `-1.svg`, `-2.svg`,
 …). Zie [cleanup-chained-products](../../scripts/cleanup-chained-products/).
 
@@ -314,8 +314,8 @@ sibling `…translit.mxl` (geen aparte keuzelijst daarvoor). Heeft een muziekstu
 zichtbaar is, staat in `weergave: vsa` of `weergave: partituur` bovenin de
 `index.md` van de uitvoeringsvorm (zonder die regel: `vsa`). Alleen in de
 catalogus: icoon **{}** (rechtsboven) opent **Bronnen** (het echte
-`.vsa`- en `.mvsa`-/`.vsa.mvsa`-bestand als tekst) en eventueel **SVG** /
-**OSMG**. In de navigatie:
+`.vsa`- en `.mvsa`-/`.vsa.mvsa`-bestand als tekst) en eventueel de keuze
+**Weergave** (Standaard SVG, Noten, Noten + VSA). In de navigatie:
 **download-icoon** (volgt translit-stand) en icoonknoppen **Ксл→Latn**
 en **Nls→Кирл**. Bij
 alleen een `.mscz` (geen VSA-tekst) ontbreekt **Bronnen** in **{}**.

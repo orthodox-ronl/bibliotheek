@@ -2,7 +2,7 @@
 
 Normatief voor deze repo. Zie ook [AGENTS.md](../AGENTS.md).
 
-**Print-/export-contracten** (checklists, layoutprofielen, Score-IR/OSMD,
+**Print-/export-contracten** (checklists, layoutprofielen, Score-IR/schilder,
 Contract-skelet, canoniciteit C1–C4, proces «nieuwe regel → naleving»)
 wonen in VSA-tooling — start bij
 [contract-index](https://github.com/orthodox-ronl/VSA-tooling/blob/main/docs/formats/contract-index.md)
@@ -104,12 +104,15 @@ Lokaal: `scripts\validate.cmd` of `check` / `check --strict`.
 Naamgeving van bronnen en afgeleiden, en welke publicatiecontroles er (gaan) zijn:
 [publicatiecontrole.md](publicatiecontrole.md).
 
-**Scherm (Score-IR / OSMD):** sibling ``.mvsa.from-ir.musicxml`` (plus
-``.mvsa.score-ir.json``) via ``products --kinds mvsa`` (tooling
-``mvsa score-ir … --musicxml``). Shortcode `muziek` / partial `bieb-score`
-tekent die MusicXML met OSMD als die sibling er is (ook via koormap-`bieb`);
-anders blijft de MuseScore-SVG- of PDF-fallback. Lookafspraken (cues,
-titels, keten): [schermpartituur.md](specs/schermpartituur.md).
+**Scherm (schilder):** de keuzes *Noten* en *Noten + VSA* in het {}-menu
+komen van de eigen schilder van VSA-tooling ([eigen-partituur-svg](https://github.com/orthodox-ronl/VSA-tooling/blob/main/docs/formats/eigen-partituur-svg.md),
+`mvsa svg --engine eigen`). `scripts/build_scherm_svg.py` maakt ze bij elke
+bouw (`build`, `serve`, `check`, Pages-CI) onder `static/scherm/` — niet in
+git. Sibling ``.mvsa.from-ir.musicxml`` (plus ``.mvsa.score-ir.json``) via
+``products --kinds mvsa`` blijft bestaan als bron voor de knop **Inzet**.
+Shortcode `muziek` / partial `bieb-score` toont standaard de MuseScore-SVG
+(`.mvsa.svg`). Lookafspraken (cues, titels, keten):
+[schermpartituur.md](specs/schermpartituur.md).
 `check` eist ``.mvsa.svg`` **niet** wanneer from-ir met geldige
 herkomststempel aanwezig is. Na nieuwe from-ir-siblings lokaal:
 koormap-pagina’s even herbouwen (serve herstarten of de betreffende

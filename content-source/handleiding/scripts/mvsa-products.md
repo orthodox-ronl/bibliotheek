@@ -7,7 +7,7 @@ weight: 106
 # NAME
 
 `scripts\products.cmd --kinds mvsa` — Coria-`.mxl`, A4-PDF, koormap-SVG en
-Score-IR/OSMD-MusicXML maken bij een catalogus-`.mvsa`
+Score-IR/MusicXML (voor de knop Inzet) maken bij een catalogus-`.mvsa`
 
 # SYNOPSIS
 
@@ -23,9 +23,9 @@ koorleden en de site gebruiken:
 | Product | Bestand | Waartoe |
 | --- | --- | --- |
 | Coria-MXL | `{stam}.mvsa.mxl` | Afspelen / Coria-contract |
-| Koormap-SVG | `{stam}.mvsa.svg` | Scherm-fallback zonder OSMD; `check` eist dit niet als from-ir er is |
+| Koormap-SVG | `{stam}.mvsa.svg` | Standaard scherm-SVG; `check` eist dit niet als from-ir er is |
 | Score-IR | `{stam}.mvsa.score-ir.json` | Brug naar scherm/CoriB |
-| OSMD-MusicXML | `{stam}.mvsa.from-ir.musicxml` | Schermpartituur via OSMD |
+| Inzet-MusicXML | `{stam}.mvsa.from-ir.musicxml` | Bron voor de knop Inzet (beginnoten) |
 
 Het script schrijft herkomstinformatie (`vsa-source-sha256`,
 `vsa-source-kind=mvsa`, `vsa-generated-at`) in die producten.
@@ -69,7 +69,7 @@ scripts\products.cmd --kinds mvsa content-source\catalogus\ektinia\vrede\hemelum
 # WHEN
 
 Als een catalogus-`.mvsa` klaar is voor Coria, schermpartituur
-(OSMD) en eventueel koormap-SVG, of als `check --strict` meldt dat
+(Inzet) en eventueel koormap-SVG, of als `check --strict` meldt dat
 `.mvsa.mxl` / `.score-ir.json` / `.from-ir.musicxml`
 ontbreekt of verouderd is. Ontbrekende `.mvsa.svg` is geen fout zolang
 from-ir geldig is.
