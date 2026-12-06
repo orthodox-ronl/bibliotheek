@@ -4,7 +4,6 @@
   "profile": "partituur",
   "meta": {
     "title": "Alleluia - Toon 1",
-    "bibliotheekId": "content-source/catalogus/alleluia",
     "sourceLabel": "koormap Groningen",
     "tempo": "160"
   },
@@ -31,7 +30,7 @@
           "syllables": [
             {
               "text": "Al",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -96,7 +95,7 @@
           "syllables": [
             {
               "text": "al",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -568,6 +567,9 @@
             "lyricIndex": 8
           }
         ]
+      },
+      "tempo": {
+        "bpm": 160
       }
     },
     {
@@ -983,7 +985,8 @@
       "ending": {
         "start": "1,2",
         "stop": "1,2"
-      }
+      },
+      "newSystem": true
     },
     {
       "id": "m3",

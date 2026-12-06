@@ -4,7 +4,6 @@
   "profile": "partituur",
   "meta": {
     "title": "prokimen-zondag-toon-1-groningen",
-    "bibliotheekId": "content-source/catalogus/prokimen",
     "tempo": "150"
   },
   "pitchContext": {
@@ -56,7 +55,7 @@
           "syllables": [
             {
               "text": "barm",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -108,7 +107,7 @@
           "syllables": [
             {
               "text": "ko",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -134,7 +133,7 @@
           "syllables": [
             {
               "text": "o",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -284,7 +283,11 @@
             "duration": {
               "elm": "_"
             },
-            "lyricIndex": 10
+            "lyricIndex": 10,
+            "marks": {
+              "caesura": true,
+              "caesuraElm": "."
+            }
           }
         ],
         "A": [
@@ -396,7 +399,11 @@
             "duration": {
               "elm": "_"
             },
-            "lyricIndex": 10
+            "lyricIndex": 10,
+            "marks": {
+              "caesura": true,
+              "caesuraElm": "."
+            }
           }
         ],
         "T": [
@@ -510,7 +517,11 @@
             "duration": {
               "elm": "_"
             },
-            "lyricIndex": 10
+            "lyricIndex": 10,
+            "marks": {
+              "caesura": true,
+              "caesuraElm": "."
+            }
           }
         ],
         "B": [
@@ -623,9 +634,16 @@
             "duration": {
               "elm": "_"
             },
-            "lyricIndex": 10
+            "lyricIndex": 10,
+            "marks": {
+              "caesura": true,
+              "caesuraElm": "."
+            }
           }
         ]
+      },
+      "tempo": {
+        "bpm": 150
       }
     },
     {
@@ -639,7 +657,7 @@
           "syllables": [
             {
               "text": "zo",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -691,7 +709,7 @@
           "syllables": [
             {
               "text": "trou",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -1151,7 +1169,7 @@
           "syllables": [
             {
               "text": "zo",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -1203,7 +1221,7 @@
           "syllables": [
             {
               "text": "trou",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {

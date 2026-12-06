@@ -4,7 +4,6 @@
   "profile": "partituur",
   "meta": {
     "title": "Евангелие (10)",
-    "bibliotheekId": "content-source/catalogus/evangelielezing",
     "sourceLabel": "koormap Hemelum",
     "tempo": "130"
   },
@@ -63,7 +62,7 @@
           "syllables": [
             {
               "text": "ду",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -89,7 +88,7 @@
           "syllables": [
             {
               "text": "тво",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -365,6 +364,9 @@
             "lyricIndex": 5
           }
         ]
+      },
+      "tempo": {
+        "bpm": 130
       }
     },
     {
@@ -384,7 +386,7 @@
           "syllables": [
             {
               "text": "Сла",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -410,7 +412,7 @@
           "syllables": [
             {
               "text": "Те",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -436,7 +438,7 @@
           "syllables": [
             {
               "text": "Гос",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -774,7 +776,7 @@
           "syllables": [
             {
               "text": "сла",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -800,7 +802,7 @@
           "syllables": [
             {
               "text": "Те",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -1015,7 +1017,7 @@
           "syllables": [
             {
               "text": "Сла",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -1041,7 +1043,7 @@
           "syllables": [
             {
               "text": "Те",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -1067,7 +1069,7 @@
           "syllables": [
             {
               "text": "Гос",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -1392,7 +1394,8 @@
             "lyricIndex": 6
           }
         ]
-      }
+      },
+      "newSystem": true
     },
     {
       "id": "m5",
@@ -1405,7 +1408,7 @@
           "syllables": [
             {
               "text": "сла",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -1431,7 +1434,7 @@
           "syllables": [
             {
               "text": "Те",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {

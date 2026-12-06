@@ -4,7 +4,6 @@
   "profile": "partituur",
   "meta": {
     "title": "Dringende Litanie (11b)",
-    "bibliotheekId": "content-source/catalogus/ektinia",
     "sourceLabel": "koormap Hemelum",
     "tempo": "90"
   },
@@ -328,6 +327,9 @@
             "lyricIndex": 3
           }
         ]
+      },
+      "tempo": {
+        "bpm": 90
       }
     },
     {
@@ -1166,7 +1168,7 @@
           "syllables": [
             {
               "text": "Гос",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -1522,7 +1524,8 @@
             "lyricIndex": 5
           }
         ]
-      }
+      },
+      "newSystem": true
     },
     {
       "id": "m5",
@@ -1535,7 +1538,7 @@
           "syllables": [
             {
               "text": "Гос",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -2495,7 +2498,7 @@
           "syllables": [
             {
               "text": "Ky",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -2904,7 +2907,8 @@
             "lyricIndex": 6
           }
         ]
-      }
+      },
+      "newSystem": true
     },
     {
       "id": "m8",
@@ -2917,7 +2921,7 @@
           "syllables": [
             {
               "text": "Ky",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -3903,7 +3907,7 @@
           "syllables": [
             {
               "text": "Doam",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -3929,7 +3933,7 @@
           "syllables": [
             {
               "text": "mi",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -4259,7 +4263,8 @@
             "lyricIndex": 5
           }
         ]
-      }
+      },
+      "newSystem": true
     },
     {
       "id": "m11",
@@ -4272,7 +4277,7 @@
           "syllables": [
             {
               "text": "Doam",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -4298,7 +4303,7 @@
           "syllables": [
             {
               "text": "mi",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -4718,7 +4723,7 @@
           "syllables": [
             {
               "text": "mi",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {

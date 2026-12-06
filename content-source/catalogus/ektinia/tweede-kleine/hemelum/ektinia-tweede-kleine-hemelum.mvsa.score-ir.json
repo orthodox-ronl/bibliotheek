@@ -4,7 +4,6 @@
   "profile": "partituur",
   "meta": {
     "title": "2e Kleine Litanie",
-    "bibliotheekId": "content-source/catalogus/ektinia",
     "sourceLabel": "koormap Hemelum"
   },
   "pitchContext": {
@@ -48,7 +47,7 @@
           "syllables": [
             {
               "text": "ont",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -289,7 +288,7 @@
           "syllables": [
             {
               "text": "ont",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -787,7 +786,8 @@
             "lyricIndex": 3
           }
         ]
-      }
+      },
+      "newSystem": true
     },
     {
       "id": "m4",

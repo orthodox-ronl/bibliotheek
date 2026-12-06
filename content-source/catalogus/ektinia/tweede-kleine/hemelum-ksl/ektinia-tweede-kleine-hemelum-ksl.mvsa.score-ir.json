@@ -4,7 +4,6 @@
   "profile": "partituur",
   "meta": {
     "title": "Малая ектения",
-    "bibliotheekId": "content-source/catalogus/ektinia",
     "sourceLabel": "koormap Hemelum"
   },
   "pitchContext": {
@@ -35,7 +34,7 @@
           "syllables": [
             {
               "text": "Гос",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -74,7 +73,7 @@
           "syllables": [
             {
               "text": "по",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -384,7 +383,7 @@
           "syllables": [
             {
               "text": "Гос",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -423,7 +422,7 @@
           "syllables": [
             {
               "text": "по",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -782,7 +781,7 @@
           "syllables": [
             {
               "text": "Те",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -808,7 +807,7 @@
           "syllables": [
             {
               "text": "Гос",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -1057,7 +1056,8 @@
             "lyricIndex": 4
           }
         ]
-      }
+      },
+      "newSystem": true
     },
     {
       "id": "m4",

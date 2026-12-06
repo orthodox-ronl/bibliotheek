@@ -4,7 +4,6 @@
   "profile": "partituur",
   "meta": {
     "title": "От-че наш",
-    "bibliotheekId": "content-source/catalogus/onze-vader",
     "sourceLabel": "koormap Hemelum",
     "tempo": "150"
   },
@@ -30,7 +29,7 @@
           "syllables": [
             {
               "text": "От",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -735,6 +734,9 @@
             "lyricIndex": 10
           }
         ]
+      },
+      "tempo": {
+        "bpm": 150
       }
     },
     {
@@ -1902,7 +1904,8 @@
             "lyricIndex": 16
           }
         ]
-      }
+      },
+      "newSystem": true
     },
     {
       "id": "m3",
@@ -3063,7 +3066,8 @@
             "lyricIndex": 16
           }
         ]
-      }
+      },
+      "newSystem": true
     },
     {
       "id": "m4",
@@ -3536,7 +3540,8 @@
             "lyricIndex": 7
           }
         ]
-      }
+      },
+      "newSystem": true
     },
     {
       "id": "m5",
@@ -3843,7 +3848,7 @@
           "syllables": [
             {
               "text": "на",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -5184,7 +5189,8 @@
             "lyricIndex": 22
           }
         ]
-      }
+      },
+      "newSystem": true
     },
     {
       "id": "m6",
@@ -5930,7 +5936,8 @@
             "lyricIndex": 10
           }
         ]
-      }
+      },
+      "newSystem": true
     },
     {
       "id": "m7",

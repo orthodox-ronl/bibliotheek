@@ -4,7 +4,6 @@
   "profile": "partituur",
   "meta": {
     "title": "Evangelielezing (10)",
-    "bibliotheekId": "content-source/catalogus/evangelielezing",
     "sourceLabel": "koormap Hemelum",
     "tempo": "130"
   },
@@ -255,6 +254,9 @@
             "lyricIndex": 3
           }
         ]
+      },
+      "tempo": {
+        "bpm": 130
       }
     },
     {
@@ -274,7 +276,7 @@
           "syllables": [
             {
               "text": "E",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -611,7 +613,7 @@
           "syllables": [
             {
               "text": "e",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -852,7 +854,7 @@
           "syllables": [
             {
               "text": "E",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -1176,7 +1178,8 @@
             "lyricIndex": 5
           }
         ]
-      }
+      },
+      "newSystem": true
     },
     {
       "id": "m5",
@@ -1189,7 +1192,7 @@
           "syllables": [
             {
               "text": "e",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
