@@ -25,6 +25,7 @@ from input_paths import (
     resolve_user_path,
 )
 from sync_mscz_products import is_print_mscz
+from vangnet_hulp import meld_fout
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 _LAYOUT_SUFFIXES = (".mscz", ".mxl")
@@ -73,7 +74,13 @@ def _apply_layout(
             bron=bron,
         )
     except MsczPartituurError as exc:
-        raise SystemExit(f"{mscz}: ERROR: {exc}") from exc
+        meld_fout(
+            "VSA-TOOL-BESTAND",
+            str(exc),
+            "Open het bestand in MuseScore en controleer het, of maak het opnieuw.",
+            pad=str(mscz),
+        )
+        raise SystemExit(1) from exc
 
 
 def _layout_one(
@@ -85,18 +92,22 @@ def _layout_one(
 ) -> int:
     require_no_spaces(src)
     if is_print_mscz(src):
-        print(
-            f"Geweigerd: print-vel ({src.name}). Geen layout op *.print.mscz.",
-            file=sys.stderr,
+        meld_fout(
+            "VSA-TOOL-COMMANDO",
+            f"{src.name} is een print-vel; daar zet je geen layout op.",
+            "Geef het basisbestand (zonder .print) op.",
+            pad=str(src),
         )
         return 1
 
     suffix = src.suffix.lower()
     if suffix == ".mxl":
         if output is None:
-            print(
-                "Bij .mxl-invoer is -o/--output naar een .mscz verplicht.",
-                file=sys.stderr,
+            meld_fout(
+                "VSA-TOOL-COMMANDO",
+                "Bij een .mxl-bestand is -o/--output naar een .mscz verplicht.",
+                "Voeg -o en een doelnaam toe, bijvoorbeeld: -o lied.mscz",
+                pad=str(src),
             )
             return 2
         out = output if output.is_absolute() else REPO_ROOT / output
@@ -113,7 +124,12 @@ def _layout_one(
         return 0
 
     if suffix != ".mscz":
-        print(f"Verwacht .mscz of .mxl; kreeg {suffix!r}", file=sys.stderr)
+        meld_fout(
+            "VSA-TOOL-COMMANDO",
+            f"Dit programma verwacht een .mscz of .mxl; het bestand is {suffix!r}.",
+            "Geef een .mscz- of .mxl-bestand op.",
+            pad=str(src),
+        )
         return 2
 
     if output is not None:

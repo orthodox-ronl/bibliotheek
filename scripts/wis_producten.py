@@ -24,6 +24,7 @@ from __future__ import annotations
 import sys
 from collections import Counter
 from pathlib import Path
+from vangnet_hulp import meld_fout
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
@@ -146,7 +147,11 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     if args.dry_run and args.apply:
-        print("FAIL: gebruik --dry-run of --apply, niet beide.", file=sys.stderr)
+        meld_fout(
+            "VSA-TOOL-COMMANDO",
+            "Je gaf zowel --dry-run als --apply.",
+            "Kies er één: --dry-run om te kijken, --apply om uit te voeren.",
+        )
         return 1
 
     roots: list[Path] = []
@@ -154,11 +159,10 @@ def main(argv: list[str] | None = None) -> int:
         for raw in args.root or [str(p) for p in DEFAULT_ROOTS]:
             roots.append(resolve_user_path(raw, repo_root=REPO_ROOT))
     except InputPathError as exc:
-        print(f"FAIL: {exc}", file=sys.stderr)
-        print(
-            "Oplossing: geef een bestaande map of bestand, of laat het "
-            "standaardpad staan.",
-            file=sys.stderr,
+        meld_fout(
+            "VSA-TOOL-NIET-GEVONDEN",
+            str(exc),
+            "Geef een bestaande map of bestand, of laat het standaardpad staan.",
         )
         return 1
 

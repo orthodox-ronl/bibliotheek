@@ -20,6 +20,7 @@ import argparse
 import re
 import sys
 from pathlib import Path
+from vangnet_hulp import meld_fout
 
 ROOT = Path(__file__).resolve().parents[1]
 _DEFAULT_OUT = (
@@ -115,7 +116,11 @@ def main(argv: list[str] | None = None) -> int:
     _ensure_vsa_import()
     catalogus = args.catalogus
     if not catalogus.is_dir():
-        print(f"Catalogusmap ontbreekt: {catalogus}", file=sys.stderr)
+        meld_fout(
+            "VSA-TOOL-NIET-GEVONDEN",
+            f"De catalogusmap ontbreekt: {catalogus}",
+            "Controleer de naam, of laat het standaardpad staan.",
+        )
         return 1
 
     words, n_files, errors = collect_review_words(catalogus)

@@ -11,11 +11,11 @@ from __future__ import annotations
 
 import argparse
 import os
-import sys
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
 from sync_tekstblad_products import DEFAULT_ROOT, collect_tekstblad
+from vangnet_hulp import meld_fout
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 STATUS_PATH = REPO_ROOT / "data" / "tekstblad-product-status.json"
@@ -124,7 +124,11 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     root = args.root if args.root.is_absolute() else REPO_ROOT / args.root
     if not root.exists():
-        print(f"FAIL: pad bestaat niet: {root}", file=sys.stderr)
+        meld_fout(
+            "VSA-TOOL-NIET-GEVONDEN",
+            f"Het pad bestaat niet: {root}",
+            "Controleer de naam, of laat het standaardpad staan.",
+        )
         return 1
     statuses = collect_statuses(root)
     write_status_json(statuses)

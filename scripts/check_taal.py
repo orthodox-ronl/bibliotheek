@@ -12,6 +12,7 @@ import argparse
 import sys
 from dataclasses import asdict, dataclass
 from pathlib import Path
+from vangnet_hulp import meld_fout
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -124,7 +125,11 @@ def main(argv: list[str] | None = None) -> int:
     try:
         root = resolve_user_path(args.root, repo_root=REPO_ROOT)
     except InputPathError as exc:
-        print(f"FOUT: {exc}", file=sys.stderr)
+        meld_fout(
+            "VSA-TOOL-NIET-GEVONDEN",
+            str(exc),
+            "Geef een bestaande map of laat het standaardpad staan.",
+        )
         return 1
     if args.invullen:
         return vul_in(root, dry_run=args.dry_run)

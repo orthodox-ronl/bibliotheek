@@ -16,7 +16,7 @@ from __future__ import annotations
 
 import argparse
 import subprocess
-import sys
+from vangnet_hulp import meld_fout
 
 MARKER = ".branch-preview"
 
@@ -102,7 +102,11 @@ def main(argv: list[str] | None = None) -> int:
 
     branches = live_branches(args.remote)
     if "development" not in branches:
-        print("ERROR  takkenlijst onbetrouwbaar; niets verwijderd", file=sys.stderr)
+        meld_fout(
+            "VSA-TOOL-OMGEVING",
+            "De lijst met branches is onbetrouwbaar (development ontbreekt); er is niets verwijderd.",
+            "Controleer je internetverbinding en of je bij GitHub bent aangemeld, en probeer het opnieuw.",
+        )
         return 1
     git("fetch", "--depth", "1", args.remote, "gh-pages")
     head = git("rev-parse", "FETCH_HEAD").strip()
