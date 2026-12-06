@@ -32,10 +32,10 @@ controleert ze; `products --kinds vsa` schrijft ze. Pijplijn:
 
 | Ik wil... | Ga naar |
 | --- | --- |
-| Een `.vsa` maken of wijzigen | [Maken en wijzigen](1-vsa-schrijven/) |
+| Een `.vsa` maken of wijzigen | [Maken en wijzigen](maken-en-wijzigen/) |
 | Een `.vsa` of tekst van elders in de bibliotheek krijgen | [Binnenhalen](binnenhalen/) |
 | Er een plaatje, audio, MusicXML of een meerstemmige schets van maken | [Omzetten](omzetten/) |
-| Een tropaar op toon 4 meerstemmig maken | [Template SATB](2-template-satb/) |
+| Een tropaar op toon 4 meerstemmig maken | [Template SATB](template-satb/) |
 | Het stuk in de catalogus en de koormap zetten | [Opnemen en publiceren](opnemen-en-publiceren/) |
 | Een melding of banner begrijpen | [Als het misgaat](als-het-misgaat/) |
 | Een teken, sleutel of commando opzoeken | [Naslag](naslag/) |
@@ -52,9 +52,9 @@ Pijplijn (waartoe, CI, commando's): werktraject
 bestandsvormen: [Omzetten: van-naar](../omzetten/).
 
 {{< cue >}}
-- Antifoon / eenstemmig: `.vsa` in de catalogus, zie [maken en wijzigen](1-vsa-schrijven/).
-- Tropaar toon 4, meerstemmig blad: `.vsa` met `template: tropaar-toon-4`, zie [template SATB](2-template-satb/).
+- Antifoon / eenstemmig: `.vsa` in de catalogus, zie [maken en wijzigen](maken-en-wijzigen/).
+- Tropaar toon 4, meerstemmig blad: `.vsa` met `template: tropaar-toon-4`, zie [template SATB](template-satb/).
 - Valideren: `vsa validate pad\naar\bestand.vsa`
 {{< /cue >}}
 
-{{< navbuttons "Maken en wijzigen|/handleiding/vsa/1-vsa-schrijven/" "Naslag|/handleiding/vsa/naslag/" >}}
+{{< navbuttons "Maken en wijzigen|/handleiding/vsa/maken-en-wijzigen/" "Naslag|/handleiding/vsa/naslag/" >}}

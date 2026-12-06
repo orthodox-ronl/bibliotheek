@@ -43,8 +43,8 @@ alleen MuseScore → [Basispartituur](../basispartituur/).
 
 ## CI / handmatig
 
-CI genereert geen MuseScore-PDF. Vernieuw lokaal met `products --kinds mvsa`,
-commit bron én siblings. Syntax: VSA-tooling
+De notenplaatjes (SVG) maakt de CI (workflow «Producten in CI», resultaat als pull request); `.mxl`,
+Score-IR en schermpartituur vernieuw je lokaal met `products --kinds mvsa`. Commit bron én siblings. Syntax: VSA-tooling
 (`docs/specification-mvsa/`).
 
 {{< navbuttons "Ingebedde VSA|/handleiding/werktrajecten/ingebedde-vsa/" "Werktrajecten|/handleiding/werktrajecten/" >}}

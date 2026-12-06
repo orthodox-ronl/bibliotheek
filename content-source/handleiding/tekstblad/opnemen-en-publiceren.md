@@ -11,7 +11,7 @@ weight: 35
 **Dit gaat ervan uit dat** je in de map `bibliotheek` op je pc werkt en het tekstblad klaar is ([Maken en wijzigen](../maken-en-wijzigen/)).
 
 {{< niveau stap >}}
-1. Zet in de koormap de shortcode `bieb` met het catalogus-id ([Catalogus en koormap](../../publiceren/1-bladermap/)). Koorleden zien de tekst via `bieb` en downloaden via het download-icoon.
+1. Zet in de koormap de shortcode `bieb` met het catalogus-id ([Catalogus en koormap](../../publiceren/bladermap/)). Koorleden zien de tekst via `bieb` en downloaden via het download-icoon.
 2. `scripts\products.cmd --kinds tekstblad <map>` en eventueel `scripts\pdf.cmd <map>` om te controleren.
 3. `scripts\check.cmd --strict`.
 4. Leg het tekstblad samen met `.tekstblad.scherm.html` en de SVG's vast ({{< begrip "commit" >}}); `index.md.pdf` niet.

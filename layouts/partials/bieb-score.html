@@ -234,7 +234,7 @@
     {{- if fileExists $svgFile -}}
       {{- $staticSvgs = $staticSvgs | append (printf "vsa/bladermap/%s" $rel) -}}
     {{- else if and (not $musicSvgs) (not $fromIrAny) -}}
-      {{- warnf "%s: SVG ontbreekt voor %s. Verwacht sibling .vsa.svg naast de .vsa (scripts\\products.cmd --kinds vsa). Zolang die sibling er niet is, zoekt de site ook %s (legacy: scripts\\oefenhoek-index.cmd --svg). Zie /handleiding/vsa/1-vsa-schrijven/." $loc $p.RelPermalink $svgFile -}}
+      {{- warnf "%s: SVG ontbreekt voor %s. Verwacht sibling .vsa.svg naast de .vsa (scripts\\products.cmd --kinds vsa). Zolang die sibling er niet is, zoekt de site ook %s (legacy: scripts\\oefenhoek-index.cmd --svg). Zie /handleiding/vsa/maken-en-wijzigen/." $loc $p.RelPermalink $svgFile -}}
     {{- end -}}
   {{- end -}}
 {{- end -}}

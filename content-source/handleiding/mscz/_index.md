@@ -50,13 +50,13 @@ De bestaande, volledige instructie voor een basispartituur, in volgorde:
 
 | Stap | Pagina |
 | --- | --- |
-| 1 | [Ruw materiaal binnenhalen](1-binnenhalen/) |
-| 2 | [Opkuisen](2-opkuisen/) |
-| 3 | [Standaard-.mscz maken](3-standaard-mscz/) |
-| 4 | [Reviewen en opnieuw normaliseren](4-reviewen/) |
-| 5 | [Coria-.mxl en SVG maken](5-pdf-en-coria/) |
-| 6 | [Afgeleiden bijwerken](6-afgeleiden/) |
-| 7 | [Print-.mscz (koormap-vel)](7-print-mscz/) |
+| 1 | [Ruw materiaal binnenhalen](ruw-materiaal-binnenhalen/) |
+| 2 | [Opkuisen](opkuisen/) |
+| 3 | [Standaard-.mscz maken](standaard-mscz/) |
+| 4 | [Reviewen en opnieuw normaliseren](reviewen/) |
+| 5 | [Coria-.mxl en SVG maken](pdf-en-coria/) |
+| 6 | [Afgeleiden bijwerken](afgeleiden/) |
+| 7 | [Print-.mscz (koormap-vel)](print-mscz/) |
 
 Die pagina's staan hier nog op hun oude plek in de volgorde; de pagina's hierboven zijn de nieuwe
 ingang. Pijplijn (waartoe, CI, commando's): werktraject [Basispartituur](../werktrajecten/basispartituur/).

@@ -3,6 +3,7 @@ title: "Reviewen en opnieuw normaliseren"
 linkTitle: "Reviewen"
 weight: 40
 aliases:
+  - /handleiding/mscz/4-reviewen/
   - /handleiding/partituur/4-reviewen/
 ---
 
@@ -16,7 +17,7 @@ aliases:
 scripts\layout.cmd pad\naar\bestand.mscz
 ```
 3. Open de `.mscz` opnieuw in MuseScore 4. Herhaal 1–2 zo nodig.
-4. Daarna pas [Coria en SVG](../5-pdf-en-coria/).
+4. Daarna pas [Coria en SVG](../pdf-en-coria/).
 {{< /cue >}}
 
 **Wat je nu doet:** de basispartituur-`.mscz` inhoudelijk controleren en corrigeren, en
@@ -36,8 +37,8 @@ ronde. Alleen opnieuw vanaf Capella als de **input** zelf fout was.
 | **Inhoud** (opkuisen tijdens review) | Jij in MuseScore 4 | Verkeerde noot, plakkerige lettergreep, SAT op de verkeerde balk, ontbrekende herhaling, cue in het titelvak |
 | **Basispartituur-vorm** (normaliseren / layouten) | `scripts\layout.cmd` | A4, marges, Source Sans 3, maatnummers, reciteertoon-collaps, zichtbare eindmaatstrepen, tempo-default, copyright-footer/colofon |
 
-Uitgebreide inhoudschecklist: [Opkuisen](../2-opkuisen/).
-Uitgebreide scriptlijst: [Standaard-.mscz](../3-standaard-mscz/).
+Uitgebreide inhoudschecklist: [Opkuisen](../opkuisen/).
+Uitgebreide scriptlijst: [Standaard-.mscz](../standaard-mscz/).
 
 ## Review-checklist (inhoud)
 
@@ -128,6 +129,6 @@ Je hebt de basispartituur-`.mscz` beluisterd of doorgelopen, opgeslagen, opnieuw
 genormaliseerd, en in MuseScore 4 gecontroleerd dat inhoud én A4-basispartituurvorm
 aanvaardbaar zijn voor het koor om te reviewen.
 
-Volgende stap: [Coria-.mxl en SVG maken](../5-pdf-en-coria/).
+Volgende stap: [Coria-.mxl en SVG maken](../pdf-en-coria/).
 
-{{< navbuttons "Volgende: Coria en SVG|/handleiding/mscz/5-pdf-en-coria/" >}}
+{{< navbuttons "Volgende: Coria en SVG|/handleiding/mscz/pdf-en-coria/" >}}

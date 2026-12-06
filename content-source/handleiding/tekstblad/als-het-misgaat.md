@@ -18,7 +18,7 @@ weight: 45
 | Situatie | Oplossing |
 | --- | --- |
 | `products --kinds tekstblad` doet niets | Geen `::: vsa-notatie`-blok, of map staat in `input\` / heeft `manueel: true` |
-| Notatieblok geeft een fout | Valideer de VSA-regels apart ([VSA: maken en wijzigen](../../vsa/1-vsa-schrijven/)) |
+| Notatieblok geeft een fout | Valideer de VSA-regels apart ([VSA: maken en wijzigen](../../vsa/maken-en-wijzigen/)) |
 | PDF ontbreekt lokaal | `scripts\pdf.cmd`; op de site bouwt de Pages-bouw hem |
 {{< /niveau >}}
 

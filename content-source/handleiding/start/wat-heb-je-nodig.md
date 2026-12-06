@@ -48,7 +48,7 @@ voldoet `check` / `serve` (die zetten `vsa-tool` via sibling of git).
 4. Plak commando’s in **dat** venster.
 
 Plakken: rechtsklik, of Ctrl+V. Druk Enter. Wacht tot de prompt terugkomt.
-Rode tekst of `FAILED` → [Als het misgaat](../../publiceren/3-als-het-misgaat/).
+Rode tekst of `FAILED` → [Als het misgaat](../../publiceren/als-het-misgaat/).
 
 ## Eerste keer
 

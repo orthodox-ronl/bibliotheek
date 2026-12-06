@@ -2,6 +2,8 @@
 title: "Opnemen in de catalogus"
 linkTitle: "Opnemen in de catalogus"
 weight: 5
+aliases:
+  - /handleiding/publiceren/1-opnemen-in-catalogus/
 ---
 
 # Opnemen in de catalogus
@@ -57,7 +59,7 @@ Het commando `bieb accepteer`:
 - controleert een `.vsa` met `vsa validate` voordat die wordt opgenomen.
 
 Het script doet **niet** de muzikale opkuis in MuseScore en maakt **niet**
-automatisch PDF/Coria — dat blijft [Coria en SVG](../../mscz/5-pdf-en-coria/)
+automatisch PDF/Coria — dat blijft [Coria en SVG](../../mscz/pdf-en-coria/)
 of [VSA](../../vsa/).
 
 ## Stap voor stap
@@ -105,7 +107,7 @@ scripts\check.cmd --strict
 
 8. Hoort het stuk in de liturgiemap (koormap)? Zet of controleer daar een
    slot-pagina met `bieb` — zie
-   [Catalogus en koormap](../1-bladermap/). De partituur blijft in de
+   [Catalogus en koormap](../bladermap/). De partituur blijft in de
    catalogus; de koormap is alleen de route voor koorleden.
 
 ## Welke bestanden mag je aanleveren?
@@ -116,7 +118,7 @@ scripts\check.cmd --strict
 | `.vsa` | Ja | Script runt `vsa validate` |
 | `naam.print.mscz` | Ja | Print-vel; PDF meestal handmatig |
 | `.pdf` of `.mxl` **naast** basispartituur of VSA | Ja | Meenemen in dezelfde opdracht |
-| Alleen een `.mxl` (Capella/ CapToMusic) | Nee | Eerst [opkuisen](../../mscz/2-opkuisen/) |
+| Alleen een `.mxl` (Capella/ CapToMusic) | Nee | Eerst [opkuisen](../../mscz/opkuisen/) |
 | `.cap` / `.capx` / `.musicxml` | Nee | Eerst omzetten via de partituurstraat |
 
 ## Lege plek reserveren (stub)
@@ -139,7 +141,7 @@ Dan wordt `publicatiestatus` standaard `voorzien`.
 | formaat weigert / alleen .mxl | Terug naar [partituur](../../mscz/); niet forceren in de catalogus |
 | alias-variant | Partituur hoort bij de canonieke variant; zie [Catalogus en koormappen](../../start/catalogus-en-koormappen/) |
 
-Meer storingen: [Als het misgaat](../3-als-het-misgaat/).
+Meer storingen: [Als het misgaat](../als-het-misgaat/).
 
 ## Klaar als
 
@@ -149,4 +151,4 @@ Meer storingen: [Als het misgaat](../3-als-het-misgaat/).
 - `scripts\check.cmd --strict` eindigt zonder fout.
 - (Optioneel) De koormap-slotpagina verwijst naar hetzelfde id.
 
-{{< navbuttons "Volgende: catalogus en koormap|/handleiding/publiceren/1-bladermap/" >}}
+{{< navbuttons "Volgende: catalogus en koormap|/handleiding/publiceren/bladermap/" >}}

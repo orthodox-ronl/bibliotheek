@@ -6,7 +6,7 @@ weight: 45
 
 # .mvsa: als het misgaat
 
-Algemeen over meldingen: [Foutmeldingen](../../scripts/foutmeldingen/). Meer over publiceren: [Als het misgaat](../../publiceren/3-als-het-misgaat/).
+Algemeen over meldingen: [Foutmeldingen](../../scripts/foutmeldingen/). Meer over publiceren: [Als het misgaat](../../publiceren/als-het-misgaat/).
 
 {{< niveau stap >}}
 | Wat je ziet | Wat het betekent | Wat je doet |

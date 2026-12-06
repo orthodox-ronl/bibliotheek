@@ -56,7 +56,7 @@ bron voor SVG, `products --kinds vsa` of `products --kinds audio`.
 ## Volgorde (bestanden)
 
 1. Schrijf of herstel `{stam}.vsa`. HOW:
-   [.vsa schrijven](../../vsa/1-vsa-schrijven/).
+   [.vsa schrijven](../../vsa/maken-en-wijzigen/).
 2. Neem op in de catalogus indien nodig:
    [Opnemen](../opnemen-in-catalogus/) (`bieb accepteer`).
 3. Scherm-`.vsa.svg` en (met zetting) `.vsa.mvsa` met afgeleiden:
@@ -93,7 +93,7 @@ Het scherm toont `{stam}.vsa.svg`. **Oefenen** gebruikt de
 
 ## Zie ook
 
-- Optioneel tropaar toon 4: [Template SATB](../../vsa/2-template-satb/)
+- Optioneel tropaar toon 4: [Template SATB](../../vsa/template-satb/)
 - [validate](../../scripts/validate/) · [check](../../scripts/check/)
 
 {{< navbuttons "Basispartituur|/handleiding/werktrajecten/basispartituur/" "Print-vel|/handleiding/werktrajecten/print-vel/" >}}

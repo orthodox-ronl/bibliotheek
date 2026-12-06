@@ -38,7 +38,7 @@ van jezelf, van een andere parochie, van een site of uit een andere repository.
 5. Klaar? Dan neem je het op: [Opnemen en publiceren](../opnemen-en-publiceren/).
 
 Heb je alleen **tekst** (uit een boek) en nog geen `.vsa`? Begin dan met een kopie van
-een bestaand voorbeeld, zoals bij [Maken en wijzigen](../1-vsa-schrijven/).
+een bestaand voorbeeld, zoals bij [Maken en wijzigen](../maken-en-wijzigen/).
 {{< /niveau >}}
 
 {{< niveau opties >}}
@@ -67,4 +67,4 @@ Opruimen voor opname:
 
 **Klaar als:** `vsa validate` stil is, `soort` (en `toon`) erin staan en het doel-id vastligt.
 
-{{< navbuttons "Maken en wijzigen|/handleiding/vsa/1-vsa-schrijven/" "Omzetten|/handleiding/vsa/omzetten/" >}}
+{{< navbuttons "Maken en wijzigen|/handleiding/vsa/maken-en-wijzigen/" "Omzetten|/handleiding/vsa/omzetten/" >}}

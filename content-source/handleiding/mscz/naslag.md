@@ -22,7 +22,7 @@ Op deze pagina: [Bestand](#bestand) - [Instellingen op de pagina](#instellingen-
 | Naam | Publicatiestam zonder spaties |
 | Plaats | `content-source\catalogus\<zangstuk>\<variant>\<uitvoeringsvorm>\` |
 | Basispartituur | Een `.mscz` in de standaardopmaak van de bibliotheek (na `scripts\layout.cmd`) |
-| Koormap-vel | Naam eindigt op `.print.mscz`: wordt niet genormaliseerd, zie [Print-.mscz](../7-print-mscz/) |
+| Koormap-vel | Naam eindigt op `.print.mscz`: wordt niet genormaliseerd, zie [Print-.mscz](../print-mscz/) |
 | Afgeleiden | `{stam}.mscz.mxl` (Coria), `{stam}.mscz.svg` (scherm); `{stam}.mscz.mvsa` is een bewerkvorm |
 
 ## Instellingen op de pagina
@@ -40,9 +40,9 @@ Deze staan op de catalogus-`index.md`, niet in het `.mscz`.
 
 | Term | In het kort | Pagina |
 | --- | --- | --- |
-| **Opkuisen** | Inhoud opschonen: stemmen en balken (bijvoorbeeld SAT op balk 1, B op balk 2), lettergreep en noot synchroon. Script voor MusicXML, MuseScore voor `.mscz`. | [Opkuisen](../2-opkuisen/) |
-| **Normaliseren** | De basispartituur-standaard toepassen met `scripts\layout.cmd`. De contractterm. | [Standaard-.mscz](../3-standaard-mscz/) |
-| **Layouten** | Dezelfde stap in gewone taal. Na elke MuseScore-wijziging opnieuw. | [Reviewen](../4-reviewen/) |
+| **Opkuisen** | Inhoud opschonen: stemmen en balken (bijvoorbeeld SAT op balk 1, B op balk 2), lettergreep en noot synchroon. Script voor MusicXML, MuseScore voor `.mscz`. | [Opkuisen](../opkuisen/) |
+| **Normaliseren** | De basispartituur-standaard toepassen met `scripts\layout.cmd`. De contractterm. | [Standaard-.mscz](../standaard-mscz/) |
+| **Layouten** | Dezelfde stap in gewone taal. Na elke MuseScore-wijziging opnieuw. | [Reviewen](../reviewen/) |
 
 ## Commando's
 

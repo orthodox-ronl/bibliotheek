@@ -3,6 +3,7 @@ title: "Opkuisen"
 linkTitle: "Opkuisen"
 weight: 20
 aliases:
+  - /handleiding/mscz/2-opkuisen/
   - /handleiding/partituur/2-opkuisen/
 ---
 
@@ -25,28 +26,28 @@ Volledige man-page (hoeken, manieren wel/niet, exitcodes):
 [opkuisen](../../scripts/opkuisen/).
 Ruwe `.mscz`: `scripts\opkuisen.cmd pad\naar\bestand.mscz` doet
 inhoudsfixes; stemmen/checklist hieronder blijf je in MuseScore 4
-controleren, daarna [normaliseren](../3-standaard-mscz/) of
+controleren, daarna [normaliseren](../standaard-mscz/) of
 `opkuisen … --layout`.
 {{< /cue >}}
 
 **Wat je nu doet:** de **inhoud** van de partituur opschonen zodat noten,
 stemmen en lettergrepen kloppen — vóór (of, bij een `.mscz`, naast) de
 basispartituur-standaard. **Opkuisen** is geen A4-layout en geen PDF/Coria. Die horen bij
-[normaliseren / layouten](../3-standaard-mscz/) en
-[Coria en SVG](../5-pdf-en-coria/).
+[normaliseren / layouten](../standaard-mscz/) en
+[Coria en SVG](../pdf-en-coria/).
 
 **Wanneer:** bij elke nieuwe Capella-/CapToMusic-`.mxl`, en bij elke ruwe
 `.mscz` (VOW, MuseScore-input) waarvan de inhoud nog niet basispartituur-klaar is. Heb je
 al een genormaliseerde basispartituur-`.mscz` en corrigeer je alleen een noot of een
 lettergreep? Dat is nog steeds opkuiswerk in MuseScore, gevolgd door opnieuw
-normaliseren — zie [reviewen](../4-reviewen/).
+normaliseren — zie [reviewen](../reviewen/).
 
 ## Wat “opkuisen” precies betekent
 
 Opkuisen = alles wat de **muzikale en tekstuele inhoud** betreft, zodat de
 partituur voldoet aan de afspraken over lettergrepen, stemmen en
 reciteertoon die hieronder en op
-[standaard-.mscz](../3-standaard-mscz/) staan. De technische norm voor
+[standaard-.mscz](../standaard-mscz/) staan. De technische norm voor
 scripts staat in het bestand `scripts\mscz-partituur-contract.md` in je
 repository-map `bibliotheek` (niet als pagina op deze site).
 
@@ -147,7 +148,7 @@ scripts\opkuisen.cmd "content-source\input\capella\NAAM.mxl" --analyze
 
 1. Ken het **catalogus-id** (drie lagen), bijvoorbeeld
    `trisagion/8a-nederlands/hemelum`. Nog geen id? Ga terug naar
-   [binnenhalen](../1-binnenhalen/), [Zoeken](/overzichten/zoeken/)
+   [binnenhalen](../ruw-materiaal-binnenhalen/), [Zoeken](/overzichten/zoeken/)
    (bestaand id) of het [Id-register](/overzichten/id-register/)
    (Hemelum-naslag).
 2. Bepaal de **publicatiestam** (de drie id-lagen met `-` ertussen, zonder
@@ -174,7 +175,7 @@ scripts\opkuisen.cmd "content-source\input\capella\8a - trisagion.mxl" -o conten
    lettergrepen en maten er redelijk uitzien. Styling hoeft nog niet te
    kloppen.
 
-Daarna: [standaard-.mscz / normaliseren](../3-standaard-mscz/).
+Daarna: [standaard-.mscz / normaliseren](../standaard-mscz/).
 
 ## Pad B — ruwe `.mscz` (VOW, MuseScore-input, …)
 
@@ -196,7 +197,7 @@ scripts\opkuisen.cmd content-source\input\_werk\STAM\STAM.mscz
 3. Open de `.mscz` in **MuseScore 4** (niet MuseScore 3).
 4. Werk de checklist af: stemmen/balken, lettergreep↔noot, cues, titel.
 5. Bestand → Opslaan (Ctrl+S).
-6. Ga naar [normaliseren](../3-standaard-mscz/)
+6. Ga naar [normaliseren](../standaard-mscz/)
    (`scripts\layout.cmd`), of combineer met
    `scripts\opkuisen.cmd … --layout`. Normaliseer **niet** in de hoop dat
    een verkeerde SAT+B-indeling vanzelf goed komt: het script haalt lege
@@ -212,7 +213,7 @@ Twijfel over de catalogus-id? Niet raden — vraag na en noteer in
 - Geen MusicXML-roundtrip: basispartituur-`.mscz` exporteren naar `.mxl` en weer
   openen gooit de MuseScore-stijl weg.
 - Geen `scripts\layout.cmd` op `*.print.mscz` (printvel staat buiten deze
-  straat — [Print-.mscz](../7-print-mscz/)).
+  straat — [Print-.mscz](../print-mscz/)).
 - Geen Capella-origineel in `input\capella\` overschrijven.
 
 ## Klaar als
@@ -223,6 +224,6 @@ Twijfel over de catalogus-id? Niet raden — vraag na en noteer in
 | `.mscz` | Stemmen, balken en lettergreep–noot-koppeling aanvaardbaar; bestand opgeslagen; je kunt normaliseren |
 
 Volgende stap voor beide paden:
-[standaard-.mscz maken (normaliseren / layouten)](../3-standaard-mscz/).
+[standaard-.mscz maken (normaliseren / layouten)](../standaard-mscz/).
 
-{{< navbuttons "Volgende: standaard-.mscz|/handleiding/mscz/3-standaard-mscz/" >}}
+{{< navbuttons "Volgende: standaard-.mscz|/handleiding/mscz/standaard-mscz/" >}}

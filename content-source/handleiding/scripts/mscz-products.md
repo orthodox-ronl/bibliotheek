@@ -40,7 +40,9 @@ VSA-tooling-exportlogica.
 
 **Volgorde:** eerst [layout](../layout/), daarna eventueel een editslag in
 MuseScore 4, daarna dit commando — niet meteen producten maken als je nog gaat
-editen. CI genereert deze producten niet; jij wel lokaal, daarna committen.
+editen. De CI («Producten in CI») maakt deze producten normaal; lokaal slaat dit commando ze over,
+tenzij je `--force-musescore` (of `--force`) of `BIEB_MUSESCORE_LOKAAL=1` gebruikt; `check` meldt dan «wacht op CI».
+Zie [Pc en GitHub](/handleiding/start/producten-pc-en-github/).
 
 # OPTIONS
 
@@ -66,5 +68,5 @@ verouderd of zonder stamp is.
 
 - [check](../check/)
 - [layout](../layout/)
-- Workflow: [Coria en SVG](/handleiding/mscz/5-pdf-en-coria/)
+- Workflow: [Coria en SVG](/handleiding/mscz/pdf-en-coria/)
 - [Publicatiecontrole](/handleiding/start/publicatiecontrole/)

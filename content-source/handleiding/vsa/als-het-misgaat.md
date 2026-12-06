@@ -7,7 +7,7 @@ weight: 45
 # VSA: als het misgaat
 
 Algemene uitleg van de opbouw van een melding: [Foutmeldingen](../../scripts/foutmeldingen/).
-Meer storingen bij publiceren: [Als het misgaat](../../publiceren/3-als-het-misgaat/).
+Meer storingen bij publiceren: [Als het misgaat](../../publiceren/als-het-misgaat/).
 
 {{< niveau stap >}}
 | Wat je ziet | Wat er aan de hand is | Wat je doet |

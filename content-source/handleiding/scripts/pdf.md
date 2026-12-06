@@ -76,7 +76,7 @@ heeft, zet `pdf.cmd` op elke pagina van `index.md.pdf` en van de
 translit-PDF’s een kopstrook plus watermark met de vaste tekst
 «Gebreken - niet als definitief gebruiken». Eerst sibling-SVG’s via
 [products](../products/) vernieuwen, dan pas `pdf.cmd`. Handleiding:
-[Status en check](../../publiceren/2-status-en-check/).
+[Status en check](../../publiceren/status-en-check/).
 
 Het **download-icoon** gebruikt die PDF’s. De site stelt een bestandsnaam voor:
 frontmatter `pdf_bestandsnaam`; anders op een koormap `title`, op een catalogus-blad

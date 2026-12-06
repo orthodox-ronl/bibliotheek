@@ -49,16 +49,16 @@ doelvorm (zie [Publicatiecontrole](/handleiding/start/publicatiecontrole/)).
 ## Volgorde (bestanden)
 
 1. Ruw materiaal via [Opnemen](../opnemen-in-catalogus/) (of al in
-   `_werk\`). Inhoudelijk opkuisen: [Opkuisen](../../mscz/2-opkuisen/).
+   `_werk\`). Inhoudelijk opkuisen: [Opkuisen](../../mscz/opkuisen/).
 2. Normaliseren naar basispartituur-standaard:
 
 ```cmd
 scripts\layout.cmd pad\naar\bestand.mscz
 ```
 
-   HOW: [Standaard-.mscz](../../mscz/3-standaard-mscz/).
+   HOW: [Standaard-.mscz](../../mscz/standaard-mscz/).
 3. Review in MuseScore 4, daarna opnieuw `layout` indien nodig.
-   HOW: [Reviewen](../../mscz/4-reviewen/).
+   HOW: [Reviewen](../../mscz/reviewen/).
 4. Bestand in de catalogus (als dat nog niet zo is):
    `bieb accepteer` — zie [Opnemen](../opnemen-in-catalogus/).
 5. Catalogus-id in colofon/meta (lokaal vaak al via `check`):
@@ -74,7 +74,7 @@ scripts\products.cmd --kinds mscz content-source\catalogus\trisagion\8a-nederlan
 ```
 
    Of heel `content-source`. `--force` als producten ouder zijn dan de
-   `.mscz`. HOW: [Coria en SVG](../../mscz/5-pdf-en-coria/).
+   `.mscz`. HOW: [Coria en SVG](../../mscz/pdf-en-coria/).
 7. Site zichtbaar maken: [Site-build](../site-build/).
 
 Voorbeeldbladermap:
@@ -87,9 +87,10 @@ Op GitHub Actions (workflow `pages.yml`):
 - **Wel:** `check_mscz_products.py` en `ensure_bibliotheek_id.py --check-only`
   controleren of MXL/SVG bij de `.mscz` passen en of het catalogus-id
   klopt.
-- **Niet:** MuseScore-export (`products --kinds mscz`). CI heeft geen MuseScore 4.
-  Verouderde of ontbrekende producten laten de build **falen** — jij
-  vernieuwt ze lokaal met `products --kinds mscz` en commit MXL/SVG mee.
+- **Niet:** MuseScore-export lokaal (`products --kinds mscz`). De workflow «Producten in CI» maakt
+  MXL en SVG voor een `.mscz` en zet ze in een pull request die jij merget; lokaal meldt `check`
+  «wacht op CI». Lokaal afdwingen kan met `--force-musescore` of `BIEB_MUSESCORE_LOKAAL=1`;
+  zie [Pc en GitHub](/handleiding/start/producten-pc-en-github/).
 
 `check` schrijft die producten niet. Ontbrekende catalogus-ids zet je
 met `ensure-bibliotheek-id`; `check` meldt ze alleen.
@@ -105,7 +106,7 @@ met `ensure-bibliotheek-id`; `check` meldt ze alleen.
 
 ## Zie ook
 
-- [Afgeleiden](../../mscz/6-afgeleiden/)
+- [Afgeleiden](../../mscz/afgeleiden/)
 - [Publicatiecontrole](/handleiding/start/publicatiecontrole/)
 
 {{< navbuttons "Opnemen|/handleiding/werktrajecten/opnemen-in-catalogus/" "VSA|/handleiding/werktrajecten/vsa/" >}}

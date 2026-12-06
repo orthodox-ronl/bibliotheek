@@ -3,10 +3,17 @@ title: "Afgeleiden bijwerken"
 linkTitle: "Afgeleiden"
 weight: 60
 aliases:
+  - /handleiding/mscz/6-afgeleiden/
   - /handleiding/partituur/6-afgeleiden/
 ---
 
 # Afgeleiden bijwerken
+
+**Let op (CI-regel):** de Coria-`.mxl` en de scherm-SVG van een `.mscz` maakt normaal de workflow
+«Producten in CI» op GitHub, niet je pc; het resultaat komt als pull request die je zelf merget
+(zie [Pc en GitHub](../../start/producten-pc-en-github/)). Lokaal slaat `products --kinds mscz` ze over en meldt `check`
+«wacht op CI». Wil je het toch lokaal: `--force-musescore` of `BIEB_MUSESCORE_LOKAAL=1`. Waar deze pagina
+hieronder lokaal draaien noemt, geldt dat dus als uitzondering.
 
 {{< cue >}}
 Na basispartituur-edit in de catalogus:
@@ -35,8 +42,8 @@ plek waar je editet (basispartituur-`.mscz` of `.vsa`).
 **Wanneer:** na elke inhoudelijke wijziging aan een basispartituur-`.mscz` of
 catalogus-`.vsa` die al gepubliceerd wordt, vóór je opnieuw
 `publicatiestatus: reviewable` (of hoger) zet. Eerste keer basispartituur-producten:
-[Coria en SVG](../5-pdf-en-coria/). Eerste keer VSA:
-[.vsa schrijven](../../vsa/1-vsa-schrijven/).
+[Coria en SVG](../pdf-en-coria/). Eerste keer VSA:
+[.vsa schrijven](../../vsa/maken-en-wijzigen/).
 
 ## Basispartituur: volgorde (niet omdraaien)
 
@@ -90,7 +97,7 @@ Commit bron en afgeleiden samen. Banner “VSA-afgeleiden niet in orde”: zelfd
 
 Een bestand dat op `.print.mscz` eindigt, wordt door `products --kinds mscz`
 overslagen. PDF (en eventuele Coria-`.mxl`) maak je handmatig — zie
-[Print-.mscz](../7-print-mscz/).
+[Print-.mscz](../print-mscz/).
 
 ### Banner of check-fout
 
@@ -101,7 +108,7 @@ overslagen. PDF (en eventuele Coria-`.mxl`) maak je handmatig — zie
 | `check` weigert Coria-`.mxl` | Verkeerde `.mxl` (bijv. uit `input\`) of verouderd product | Alleen bibliotheek-producten uit `products --kinds mscz` / `products --kinds vsa` |
 | Producten lijken niet te vernieuwen | Tijdstempels kloppen niet | `products.cmd --kinds mscz … --force` of `products.cmd --kinds vsa … --force` |
 
-Meer storingen: [Als het misgaat](../../publiceren/3-als-het-misgaat/).
+Meer storingen: [Als het misgaat](../../publiceren/als-het-misgaat/).
 
 ## Klaar als
 
@@ -109,4 +116,4 @@ Meer storingen: [Als het misgaat](../../publiceren/3-als-het-misgaat/).
 horen bij de huidige `.vsa` (tenzij handmatig); preview toont geen
 verouderde-afgeleiden-banner.
 
-{{< navbuttons "Print-.mscz|/handleiding/mscz/7-print-mscz/" "Catalogus en koormap|/handleiding/publiceren/1-bladermap/" >}}
+{{< navbuttons "Print-.mscz|/handleiding/mscz/print-mscz/" "Catalogus en koormap|/handleiding/publiceren/bladermap/" >}}

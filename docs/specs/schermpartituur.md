@@ -56,7 +56,7 @@ krijgen een watermark; sibling-SVG’s krijgen na `products` een
 stempelgroep (`id="bibliotheek-gebreken-stempel"`). Dat is **geen**
 wijziging van het VSA-tooling-contract voor kale muziek-SVG — alleen een
 consumer-nabewerking. Handleiding:
-[Status en check](../../content-source/handleiding/publiceren/2-status-en-check.md).
+[Status en check](../../content-source/handleiding/publiceren/status-en-check.md).
 
 Op het scherm forceert het onderdeel `muziek` **geen** paginatitel. Titels
 horen bij de Hugo-pagina (catalogus-H1) of bij koormap-`kop` / Markdown.

@@ -40,7 +40,7 @@ meldt `check` "wacht op CI"; dat is normaal. Wat op jouw pc nog moet gebeuren, l
 
 Verlies: een `.mscz` terug uit `.mxl` of `.mvsa` bewaart de opmaak niet; werk daarom altijd in de `.mscz` zelf
 en zie de andere vormen als afgeleiden. Alle producten van een bron samen: `scripts\products.cmd --kinds mscz`.
-Zie ook [Afgeleiden bijwerken](../6-afgeleiden/) en [Naslag](../naslag/#commandos).
+Zie ook [Afgeleiden bijwerken](../afgeleiden/) en [Naslag](../naslag/#commandos).
 {{< /niveau >}}
 
 {{< navbuttons "Binnenhalen|/handleiding/mscz/binnenhalen/" "Opnemen en publiceren|/handleiding/mscz/opnemen-en-publiceren/" >}}

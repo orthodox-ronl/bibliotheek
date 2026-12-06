@@ -40,10 +40,10 @@ elders: [Binnenhalen](../binnenhalen/).
 | Platte tekst voor zoeken | `mscz text` | |
 
 Regels voor het bestand: bestandsnaam zonder spaties (publicatiestam); een naam die eindigt op `.print.mscz` is
-een koormap-vel en wordt niet genormaliseerd ([Print-.mscz](../7-print-mscz/)); in een map met `manueel: true`
+een koormap-vel en wordt niet genormaliseerd ([Print-.mscz](../print-mscz/)); in een map met `manueel: true`
 maak je zelf de afgeleiden ([Handmatig](../../handmatig/)). Alle opties en termen: [Naslag](../naslag/). Het
-volledige stappenplan, met opkuisen en reviewen: [Standaard-.mscz maken](../3-standaard-mscz/) en
-[Reviewen](../4-reviewen/).
+volledige stappenplan, met opkuisen en reviewen: [Standaard-.mscz maken](../standaard-mscz/) en
+[Reviewen](../reviewen/).
 {{< /niveau >}}
 
 **Klaar als:** het bestand na `scripts\layout.cmd` in MuseScore klopt en je het opnieuw hebt genormaliseerd na je laatste wijziging.

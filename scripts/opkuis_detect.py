@@ -265,7 +265,7 @@ def detect_path(path: Path, *, assume: str | None = None) -> DetectResult:
             confidence=0.0,
             error=(
                 f"print-.mscz hoort niet bij opkuisen: {path.name}. "
-                r"Zie handleiding partituur/7-print-mscz."
+                r"Zie handleiding mscz/print-mscz."
             ),
         )
 

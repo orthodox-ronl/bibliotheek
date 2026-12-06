@@ -194,7 +194,7 @@ def apply_content(path: Path, det: DetectResult, dest: Path) -> list[str]:
         raise SystemExit(
             f"geen automatische VSA-inhoudsopkuis voor {path.name}. "
             r"Gebruik: scripts\opkuisen.cmd ... --analyze  (of vsa validate). "
-            r"Zie handleiding /handleiding/vsa/1-vsa-schrijven/."
+            r"Zie handleiding /handleiding/vsa/maken-en-wijzigen/."
         )
     if hoek == HOEK_MVSA:
         raise SystemExit(
@@ -229,7 +229,7 @@ def apply_content(path: Path, det: DetectResult, dest: Path) -> list[str]:
             if is_print_mscz(path):
                 raise SystemExit(
                     f"print-.mscz hoort niet in content-opkuis: {path.name}\n"
-                    r"Zie handleiding partituur/7-print-mscz."
+                    r"Zie handleiding mscz/print-mscz."
                 )
             lyric_word_check.require_known_words(
                 lyric_word_check.mscx_items(read_mscz(path)[0]), source=path.name

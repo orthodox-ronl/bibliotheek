@@ -2,6 +2,8 @@
 title: ".vsa maken en wijzigen"
 linkTitle: "Maken en wijzigen"
 weight: 10
+aliases:
+  - /handleiding/vsa/1-vsa-schrijven/
 ---
 
 # .vsa maken en wijzigen
@@ -17,7 +19,7 @@ weight: 10
 
 **Wat je nu doet:** de gezongen tekst in [VSA-notatie](../naslag/#notatie) zetten en via de
 {{< begrip "catalogus" >}} op de site tonen, inclusief oefenen in {{< begrip "coria" >}}. Nog geen
-vierstemmig blad — daarvoor is de [volgende pagina](../2-template-satb/),
+vierstemmig blad — daarvoor is de [volgende pagina](../template-satb/),
 alleen voor tropaar toon 4.
 
 **Wanneer:** je hebt de tekst en een bekende melodie, maar nog geen partituur om
@@ -68,7 +70,7 @@ je commit.
 ## Het bestand maken
 
 {{< niveau stap >}}
-1. Maak of kies de catalogus-map ([publiceren](../../publiceren/1-bladermap/)).
+1. Maak of kies de catalogus-map ([publiceren](../../publiceren/bladermap/)).
 2. Open een **bestaand** `.vsa` dat op het nieuwe stuk lijkt. Verzin de
    tekens niet vanaf nul. Antifoon-voorbeeld:
 
@@ -157,7 +159,7 @@ automatische_inhoud: false
 
 Catalogus-includes horen **niet** in de oefenhoek (geen verwijzing naar
 `content-source/lokaal/`). Kondaken en troparen: catalogus-leaf + `bieb`.
-Zie [Catalogus en koormap](../../publiceren/1-bladermap/).
+Zie [Catalogus en koormap](../../publiceren/bladermap/).
 
 Alle VSA-tekens (`{/`, `{_`, `*`, …) staan in tabellen in de
 [Naslag](../naslag/#notatie); voorbeelden om mee te spelen vind je in de
@@ -182,7 +184,7 @@ Rode banner “VSA-afgeleiden niet in orde”, of `check` rood op `main`: de
 `.vsa.svg` of `.vsa.mvsa` ontbreekt, is ouder dan de `.vsa`,
 of mist de herkomststempel. Oplossing: `scripts\products.cmd --kinds vsa`,
 daarna opnieuw `check`, en bron plus siblings committen. Zie ook
-[Als het misgaat](../../publiceren/3-als-het-misgaat/).
+[Als het misgaat](../../publiceren/als-het-misgaat/).
 
 ### Hugo-waarschuwing “SVG ontbreekt”
 
@@ -205,4 +207,4 @@ naast de `.vsa`, tenzij
 `manueel: true` op die cataloguspagina staat (dan houd jij
 de afgeleiden zelf bij).
 
-{{< navbuttons "Volgende: template SATB|/handleiding/vsa/2-template-satb/" >}}
+{{< navbuttons "Volgende: template SATB|/handleiding/vsa/template-satb/" >}}
