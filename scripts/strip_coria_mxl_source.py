@@ -9,7 +9,6 @@ Na afloop: ``scripts\\fingerprint_coria_mxl.py`` (of ``check``) opnieuw.
 from __future__ import annotations
 
 import argparse
-import sys
 from pathlib import Path
 
 from check_mxl_playback_contract import collect_coria_mxl, has_coria_source_encoding_clash
