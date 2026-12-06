@@ -32,7 +32,7 @@ if str(_SCRIPTS) not in sys.path:
     sys.path.insert(0, str(_SCRIPTS))
 
 import r2_pdf_upload as r2  # noqa: E402
-from catalogus import inwendig_id  # noqa: E402
+from catalogus_root import inwendig_id  # noqa: E402
 
 ROOT = _SCRIPTS.parent
 CONTENT = ROOT / "content-source"

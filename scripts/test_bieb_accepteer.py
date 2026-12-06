@@ -8,7 +8,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import bieb_accepteer as ba
-from catalogus import CATALOGUS_ROOT, stem
+from catalogus_root import CATALOGUS_ROOT, stem
 
 
 class ClassifyTests(unittest.TestCase):
@@ -170,7 +170,7 @@ class PromptTests(unittest.TestCase):
         self.assertEqual(ba.default_link_title(ident), "Liturgikon")
 
     def test_id_from_stem_known(self) -> None:
-        from catalogus import id_from_publication_stem
+        from catalogus_root import id_from_publication_stem
 
         self.assertEqual(
             id_from_publication_stem(

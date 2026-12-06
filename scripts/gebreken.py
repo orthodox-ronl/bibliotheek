@@ -15,7 +15,7 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-from catalogus import (
+from catalogus_root import (
     CATALOGUS_ROOT,
     REPO_ROOT,
     id_from_path,

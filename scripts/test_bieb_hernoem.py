@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 import bieb_hernoem as bh
-import catalogus as cat
+import catalogus_root as cat
 
 # Kleine eigen catalogus, zodat deze tests niet afhangen van de echte inhoud
 # van content-source/catalogus (die verandert bij hernoemen en nieuwe stukken).

@@ -1,7 +1,7 @@
 """Controleer catalogus-titelcontract (docs/catalogus-titels.md).
 
 ``data/uitvoeringsvorm-link-titles.yaml`` moet gelijk zijn aan
-``UITVOERINGSVORM_LINK_TITLES`` in catalogus.py zodat Hugo en Python
+``UITVOERINGSVORM_LINK_TITLES`` in catalogus_root.py zodat Hugo en Python
 dezelfde uitvoeringsvorm-labels gebruiken.
 
 Handmatige leaf-``title`` / ``linkTitle`` in frontmatter worden niet meer
@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from catalogus import (  # noqa: E402
+from catalogus_root import (  # noqa: E402
     CATALOGUS_ROOT,
     REPO_ROOT,
     UITVOERINGSVORM_LINK_TITLES,

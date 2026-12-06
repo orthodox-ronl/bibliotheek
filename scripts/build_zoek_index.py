@@ -29,7 +29,7 @@ from sync_lyrics_products import (
 )
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from catalogus import (  # noqa: E402
+from catalogus_root import (  # noqa: E402
     INTERN_ID,
     uiterlijk_id,
     derived_leaf_link_title,
