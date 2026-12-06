@@ -13,7 +13,7 @@ weight: 35
 {{< niveau stap >}}
 1. Neem het op: `scripts\bieb.cmd accepteer` ([Opnemen](../../werktrajecten/opnemen-in-catalogus/)).
 2. Op de catalogus-`index.md` staat `manueel: true`. De pagina toont dan een gele beheerdersmelding; dat is goed.
-3. Zet in de koormap de shortcode `bieb` met het catalogus-id ([Catalogus en koormap](../../publiceren/1-bladermap/)).
+3. Zet in de koormap de shortcode `bieb` met het catalogus-id ([Catalogus en koormap](../../publiceren/bladermap/)).
 4. `scripts\check.cmd --strict`. De publicatiecontrole slaat deze map over.
 5. Leg alles vast ({{< begrip "commit" >}}) en zet het op GitHub.
 {{< /niveau >}}

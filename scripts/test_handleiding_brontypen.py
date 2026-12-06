@@ -19,7 +19,7 @@ SECTIES = ("vsa", "mvsa", "mscz", "mxl", "handmatig", "tekstblad")
 #: Secties die al het volledige skelet hebben; de rest heeft voorlopig alleen _index.md.
 VOLLEDIG = ("vsa", "mscz", "mvsa", "mxl", "handmatig", "tekstblad")
 
-#: Vaste pagina's van het skelet. Voor vsa heet de eerste pagina nog 1-vsa-schrijven
+#: Vaste pagina's van het skelet. Voor vsa heet de eerste pagina nog maken-en-wijzigen
 #: (adres bleef gelijk). Voorgenomen: in de laatste PR van PLAN-handleiding-brontypen.md
 #: hernoemen naar maken-en-wijzigen (met alias en alle verwijzingen); dan vervalt deze uitzondering.
 SKELET = (
@@ -30,7 +30,18 @@ SKELET = (
     "als-het-misgaat",
     "naslag",
 )
-SKELET_BESTAANDE_NAAM = {("vsa", "maken-en-wijzigen"): "1-vsa-schrijven"}
+#: Oudere, uitgebreide stappenpagina's van mscz (mogen nog een programma als voorbeeld noemen).
+OUDE_MSCZ_STAPPEN = frozenset(
+    {
+        "ruw-materiaal-binnenhalen",
+        "opkuisen",
+        "standaard-mscz",
+        "reviewen",
+        "pdf-en-coria",
+        "afgeleiden",
+        "print-mscz",
+    }
+)
 
 #: Pagina's waarvan alle relatieve links gecontroleerd worden.
 LINKGECONTROLEERD = ["welk-brontype.md", "omzetten.md"] + [
@@ -43,7 +54,6 @@ LINK = re.compile(r"\]\(([^)\s]+)\)")
 
 
 def _pagina(sectie: str, naam: str) -> Path:
-    naam = SKELET_BESTAANDE_NAAM.get((sectie, naam), naam)
     return HANDLEIDING / sectie / f"{naam}.md"
 
 
@@ -145,8 +155,7 @@ def _nieuwe_paginas() -> list[Path]:
     paden = [HANDLEIDING / "welk-brontype.md", HANDLEIDING / "omzetten.md"]
     for sectie in VOLLEDIG:
         for pad in sorted((HANDLEIDING / sectie).glob("*.md")):
-            # Verhuisde oudere stappenpagina's van mscz (1-binnenhalen, ...) volgen later.
-            if sectie == "mscz" and re.match(r"\d-", pad.name):
+            if sectie == "mscz" and pad.stem in OUDE_MSCZ_STAPPEN:
                 continue
             paden.append(pad)
     return paden
@@ -177,7 +186,7 @@ def test_geen_enkel_programma_als_standaardherkomst() -> None:
 def test_vsa_paginas_zeggen_waar_het_bestand_hoort() -> None:
     """Een pagina die ervan uitgaat dat de .vsa in de catalogus staat, zegt dat en linkt."""
     for sectie, naam in (
-        [("vsa", "1-vsa-schrijven")]
+        [("vsa", "maken-en-wijzigen")]
         + [
             (s, n)
             for s in ("vsa", "mscz")

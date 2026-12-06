@@ -2,13 +2,15 @@
 title: "Catalogus en koormap"
 linkTitle: "Catalogus en koormap"
 weight: 10
+aliases:
+  - /handleiding/publiceren/1-bladermap/
 ---
 
 # Catalogus en koormap
 
 {{< cue >}}
 Nieuwe partituur in de catalogus zetten:
-[Opnemen in de catalogus](../1-opnemen-in-catalogus/)
+[Opnemen in de catalogus](../opnemen-in-catalogus/)
 (`bieb accepteer`).
 
 Slot-pagina in de koormap:
@@ -32,7 +34,7 @@ Bestaand id: [Zoeken](/overzichten/zoeken/). Hemelum-naslag:
 **koormap** laten verwijzen, zodat koorleden de liturgiemap kunnen volgen.
 De partituur blijft in de catalogus; de koormap is de route.
 
-**Wanneer:** nadat [opnemen in de catalogus](../1-opnemen-in-catalogus/)
+**Wanneer:** nadat [opnemen in de catalogus](../opnemen-in-catalogus/)
 klaar is (of de leaf al bestaat). Familie met meerdere varianten op één
 liturgische plek: zie
 [Catalogus en koormappen](../../start/catalogus-en-koormappen/).
@@ -42,7 +44,7 @@ liturgische plek: zie
 Gebruik **bieb accepteer** voor mappen, `index.md` en de juiste
 bestandsnamen. Handmatig kopiëren van voorbeelden is alleen nog nodig bij
 uitzonderingen. Details en voorbeelden van commando’s:
-[Opnemen in de catalogus](../1-opnemen-in-catalogus/).
+[Opnemen in de catalogus](../opnemen-in-catalogus/).
 
 Titels en `linkTitle` (zangstuk / variant / leaf): zie
 [Catalogus en koormappen](../../start/catalogus-en-koormappen/)
@@ -91,7 +93,7 @@ de navigatie (plus translit-icoonknoppen waar van toepassing).
 
 De eenmalige verhuizing van basispartituren uit de liturgiemap naar de catalogus is
 al gedaan. Nieuwe stukken gaan via
-[opnemen in de catalogus](../1-opnemen-in-catalogus/). Het oude script
+[opnemen in de catalogus](../opnemen-in-catalogus/). Het oude script
 `migrate_oefenhoek_bibliotheek.py` is geen dagelijkse tool meer.
 
 ## Klaar als
@@ -101,4 +103,4 @@ tip-icoon **♪** (**Oefenen** / **Beluisteren**) via `bieb`. De catalogus
 heeft de bestanden; de koormap-map heeft geen basispartituur meer. Je weet
 wanneer je een sectie (boom) gebruikt en wanneer een compositieblad.
 
-{{< navbuttons "Vorige: opnemen in de catalogus|/handleiding/publiceren/1-opnemen-in-catalogus/" "Volgende: status en check|/handleiding/publiceren/2-status-en-check/" >}}
+{{< navbuttons "Vorige: opnemen in de catalogus|/handleiding/publiceren/opnemen-in-catalogus/" "Volgende: status en check|/handleiding/publiceren/status-en-check/" >}}

@@ -3,6 +3,7 @@ title: "Standaard-.mscz maken"
 linkTitle: "Standaard-.mscz"
 weight: 30
 aliases:
+  - /handleiding/mscz/3-standaard-mscz/
   - /handleiding/partituur/3-standaard-mscz/
 ---
 
@@ -29,10 +30,10 @@ genoemd. Je past de bibliotheek-basispartituur-standaard toe met
 MuseScore-partituur) op A4, klaar om na te kijken en later PDF + Coria van te
 maken.
 
-**Wanneer:** na [opkuisen](../2-opkuisen/) (Capella-script of handmatige
+**Wanneer:** na [opkuisen](../opkuisen/) (Capella-script of handmatige
 `.mscz`-check), of meteen als de inhoud van een ruwe `.mscz` al klopt. Sla
 deze pagina over als er al een genormaliseerde basispartituur ligt en je alleen noten of
-tekst wilt wijzigen → [reviewen en opnieuw normaliseren](../4-reviewen/).
+tekst wilt wijzigen → [reviewen en opnieuw normaliseren](../reviewen/).
 
 ## Normaliseren en layouten — dezelfde scriptstap
 
@@ -46,7 +47,7 @@ tekst wilt wijzigen → [reviewen en opnieuw normaliseren](../4-reviewen/).
 Opkuisen ≠ normaliseren. Opkuisen maakt de **inhoud** kloppend (stemmen,
 lettergrepen). Normaliseren zet die inhoud in de **basispartituur-vorm** (pagina, stijl,
 reciteertoon-encoding, tempo, copyright-velden). Details over inhoud:
-[Opkuisen](../2-opkuisen/).
+[Opkuisen](../opkuisen/).
 
 ## Voorwaarden
 
@@ -56,7 +57,7 @@ reciteertoon-encoding, tempo, copyright-velden). Details over inhoud:
 2. Bestandsnamen voor publicatie / `_werk`-uitvoer: **geen spaties**, alleen
    `a-z`, `0-9`, `-`, `_`. Helper: `scripts\score_filenames.py`.
 3. Geen `*.print.mscz` — die horen buiten deze pijplijn
-   ([Print-.mscz](../7-print-mscz/)).
+   ([Print-.mscz](../print-mscz/)).
 4. Opdrachtvenster geopend in de repository-map `bibliotheek`
    ([hoe](../../start/wat-heb-je-nodig/)).
 
@@ -130,10 +131,10 @@ feathered noot later tot één kwart per lettergreep.
 
 | Niet | Waar dan wel |
 | --- | --- |
-| Capella-lagen 1–3 (verborgen reciteerkwarten zichtbaar maken, Capella-titelrommel, …) | [Opkuisen](../2-opkuisen/) / `scripts\opkuisen.cmd` |
+| Capella-lagen 1–3 (verborgen reciteerkwarten zichtbaar maken, Capella-titelrommel, …) | [Opkuisen](../opkuisen/) / `scripts\opkuisen.cmd` |
 | Verkeerde stem op de verkeerde balk herschikken | Jij in MuseScore (opkuisen) |
-| Coria-`.mxl` en SVG maken | [Coria en SVG](../5-pdf-en-coria/) / `scripts\products.cmd --kinds mscz` |
-| Print-vel normaliseren | Bewust geweigerd — [Print-.mscz](../7-print-mscz/) |
+| Coria-`.mxl` en SVG maken | [Coria en SVG](../pdf-en-coria/) / `scripts\products.cmd --kinds mscz` |
+| Print-vel normaliseren | Bewust geweigerd — [Print-.mscz](../print-mscz/) |
 | MusicXML-roundtrip “repareren” | Nooit doen; blijf op de `.mscz` |
 
 ## Stap voor stap
@@ -160,7 +161,7 @@ scripts\layout.cmd content-source\input\vow\Cherubijnenlied-Kastorskij.mscz -o c
 ```
 
 Controleer vóór of na deze stap of stemmen en lettergrepen kloppen — dat is
-[opkuisen](../2-opkuisen/). Doe de normalisatie alleen als de catalogus-id
+[opkuisen](../opkuisen/). Doe de normalisatie alleen als de catalogus-id
 in de werkvoorraad klopt; anders eerst vragen.
 
 ### Na de eerste normalisatie
@@ -171,7 +172,7 @@ in de werkvoorraad klopt; anders eerst vragen.
    hoort.
 3. Inhoudelijke fouten (verkeerde noot, plakkerige lettergreep, verkeerde
    stem): corrigeren in MuseScore, opslaan, **opnieuw** hetzelfde script op
-   dezelfde `.mscz` — zie [reviewen](../4-reviewen/).
+   dezelfde `.mscz` — zie [reviewen](../reviewen/).
 4. Nog geen PDF of Coria maken tot de inhoud akkoord is.
 
 ## Klaar als
@@ -183,6 +184,6 @@ Je hebt een `.mscz` in `_werk\<stam>\` (of al in de catalogus) die:
 - door `scripts\layout.cmd` is gehaald (meta `vsaPartituurContract`);
 - het ruwe origineel in `input\` onaangeroerd laat.
 
-Volgende stap: [reviewen en opnieuw normaliseren](../4-reviewen/).
+Volgende stap: [reviewen en opnieuw normaliseren](../reviewen/).
 
-{{< navbuttons "Volgende: reviewen|/handleiding/mscz/4-reviewen/" >}}
+{{< navbuttons "Volgende: reviewen|/handleiding/mscz/reviewen/" >}}

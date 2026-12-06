@@ -48,7 +48,8 @@ de meta-hashes bij. Optionele A4-PDF nog via `mvsa pdf` (layout
 `partituur`, catalogus-id uit het bladermap-pad). Geen fork van
 VSA-tooling-exportlogica.
 
-CI genereert deze producten niet; jij wel lokaal, daarna committen. Zonder
+De notenplaatjes (SVG, ook transliteratie en secties) maakt de CI; `.mxl` en Score-IR/from-ir maak je lokaal en
+commit je met de bron (zie [Pc en GitHub](/handleiding/start/producten-pc-en-github/)). Zonder
 MuseScore vernieuwt het script `.mxl` en Score-IR/from-ir (`--skip-svg`)
 en meldt het ontbrekende PDF’s en SVG’s.
 

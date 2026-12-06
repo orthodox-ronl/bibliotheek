@@ -8,7 +8,7 @@
 {{- $key := strings.TrimSuffix "/" (replace .File.Dir "\\" "/") -}}
 {{- $folder := index $status.folders $key -}}
 {{- if and $folder (not $folder.ok) -}}
-{{- $fixPage := or $status.fix_page "/handleiding/vsa/1-vsa-schrijven/" -}}
+{{- $fixPage := or $status.fix_page "/handleiding/vsa/maken-en-wijzigen/" -}}
 <aside class="partituur-product-banner" role="alert">
   <p class="partituur-product-banner-title">VSA-afgeleiden niet in orde</p>
   <ul>

@@ -2,6 +2,8 @@
 title: "VSA plus template (SATB)"
 linkTitle: "Template SATB"
 weight: 20
+aliases:
+  - /handleiding/vsa/2-template-satb/
 ---
 
 # VSA plus template (SATB)
@@ -22,7 +24,7 @@ formule `tropaar-toon-4`, niet uit extra VSA-regels.
 
 **Wanneer:** tropaar op toon 4 die al een corpus-id heeft (zoals Nikolaas
 `T4-11`). Een willekeurige antifoon of een andere toon: sla deze pagina
-over; blijf bij [.vsa op de pagina](../1-vsa-schrijven/). Nieuw corpus-id
+over; blijf bij [.vsa op de pagina](../maken-en-wijzigen/). Nieuw corpus-id
 nodig? Vragen, niet zelf een code verzinnen.
 
 Dit is **niet** de toekomstige meerstemmige VSA-syntax. Het is de keten
@@ -78,11 +80,11 @@ python scripts\render_tropaar_toon4_corpus.py --id T4-11 --pdf
    - houd PDF en Coria-`.mxl` zelf bij;
    - zet op catalogus-`index.md` `manueel: true`
      (gele beheerdersbanner; `products --kinds vsa` en de partituur-publicatiecontrole slaan de hele map over, ook een `.vsa` in diezelfde map);
-   - wil je de eenstemmige notatie wél automatisch op het scherm, zet die `.vsa` dan niet in een map met `manueel` / `manual` — zie [.vsa schrijven](../1-vsa-schrijven/).
+   - wil je de eenstemmige notatie wél automatisch op het scherm, zet die `.vsa` dan niet in een map met `manueel` / `manual` — zie [.vsa schrijven](../maken-en-wijzigen/).
 
    Daarna koormap-slot via
-   [Catalogus en koormap](../../publiceren/1-bladermap/). Print-details:
-   [Print-.mscz](../../mscz/7-print-mscz/).
+   [Catalogus en koormap](../../publiceren/bladermap/). Print-details:
+   [Print-.mscz](../../mscz/print-mscz/).
 
 6. Fout `TemplateInstanceError`: de VSA-sopraan landt niet op de formule
    (verkeerde toon of een verplicht slot overgeslagen). De melding zegt
@@ -99,4 +101,4 @@ In de catalogus liggen `{stam}.mscz`, handmatige PDF/MXL en eventueel de
 SATB; de preview (koormap-slot) heeft PDF plus **Oefenen** / **Downloaden**
 waar je die bestanden hebt neergezet.
 
-{{< navbuttons "Volgende: catalogus en koormap|/handleiding/publiceren/1-bladermap/" >}}
+{{< navbuttons "Volgende: catalogus en koormap|/handleiding/publiceren/bladermap/" >}}

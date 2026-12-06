@@ -10,7 +10,7 @@ weight: 25
 alle bestandsvormen staat op [Omzetten: van-naar](../../omzetten/#van-vsa).
 
 **Dit gaat ervan uit dat** je in de map `bibliotheek` op je pc werkt, in het opdrachtvenster ([Wat heb je nodig](../../start/wat-heb-je-nodig/)) en dat je `.vsa` in de catalogus staat
-(zie [Maken en wijzigen](../1-vsa-schrijven/) en [Binnenhalen](../binnenhalen/)).
+(zie [Maken en wijzigen](../maken-en-wijzigen/) en [Binnenhalen](../binnenhalen/)).
 
 {{< niveau stap >}}
 Meestal hoef je niets te typen: `scripts\products.cmd --kinds vsa` maakt het plaatje
@@ -38,7 +38,7 @@ lokale preview (`scripts\serve.cmd`).
 
 Verlies: `.vsa.svg` toont de notatie, geen lettergreepstreepjes; `.vsa.mvsa` is een schets
 (controleren voor je hem als bron gebruikt). Een `.vsa` terug uit `.mvsa`:
-`mvsa vsa`. Zie ook [Template SATB](../2-template-satb/) en [Naslag](../naslag/#commandos).
+`mvsa vsa`. Zie ook [Template SATB](../template-satb/) en [Naslag](../naslag/#commandos).
 {{< /niveau >}}
 
 {{< navbuttons "Binnenhalen|/handleiding/vsa/binnenhalen/" "Opnemen en publiceren|/handleiding/vsa/opnemen-en-publiceren/" >}}

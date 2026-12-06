@@ -78,5 +78,5 @@ Pages-workflow vóór de Hugo-build.
 # SEE ALSO
 
 - [check](../check/)
-- [VSA schrijven](/handleiding/vsa/1-vsa-schrijven/)
+- [VSA schrijven](/handleiding/vsa/maken-en-wijzigen/)
 - CLI: https://orthodox-ronl.github.io/VSA-tooling/reference/cli/

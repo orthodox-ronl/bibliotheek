@@ -2,6 +2,8 @@
 title: "Als het misgaat"
 linkTitle: "Als het misgaat"
 weight: 30
+aliases:
+  - /handleiding/publiceren/3-als-het-misgaat/
 ---
 
 # Als het misgaat
@@ -41,13 +43,13 @@ noteer dat in de notitie. Bestaand id:
 Lees de regel `Oplossing:` in het opdrachtvenster. Veelvoorkomend: verkeerd
 id, bestand bestaat al (dan `--force` alleen als je bewust overschrijft),
 `.vsa` die `vsa validate` niet haalt, of een Capella-`.mxl` zonder basispartituur.
-Stappen: [Opnemen in de catalogus](../1-opnemen-in-catalogus/).
+Stappen: [Opnemen in de catalogus](../opnemen-in-catalogus/).
 
 ## Layout of `products --kinds mscz` “herstelt” je speciale partituur
 
 Eindigt de bestandsnaam op `.print.mscz`? Dan hoort die **niet** door
 `scripts\layout.cmd` of `products --kinds mscz`. Zie
-[Print-.mscz](/handleiding/mscz/7-print-mscz/). Per ongeluk
+[Print-.mscz](/handleiding/mscz/print-mscz/). Per ongeluk
 als gewone `.mscz` gezet? Hernoem terug naar `.print.mscz` vóór de
 volgende `check`. Zet `manueel: true` op de catalogus-`index.md`
 als PDF/MXL handmatig blijven.
@@ -142,7 +144,7 @@ Of producten opnieuw: `scripts\products.cmd --kinds mscz,mvsa,vsa`
 
 | Banner | Oorzaak | Actie |
 | --- | --- | --- |
-| Basispartituur-afgeleiden | MXL/SVG passen niet bij de basispartituur-`.mscz` | [Afgeleiden](../../mscz/6-afgeleiden/) — layout + `products --kinds mscz` |
+| Basispartituur-afgeleiden | MXL/SVG passen niet bij de basispartituur-`.mscz` | [Afgeleiden](../../mscz/afgeleiden/) — layout + `products --kinds mscz` |
 | VSA-afgeleiden | `{stam}.vsa.svg` of `.vsa.mvsa` ontbreekt of past niet bij de `.vsa` | `scripts\products.cmd --kinds vsa`, commit bron en siblings |
 
 Op `main` faalt de build bij dezelfde situaties.
@@ -169,7 +171,7 @@ scripts\products.cmd --kinds vsa content-source\catalogus\<zangstuk>\<variant>\<
 ```
 
 Bij een `.mvsa`: `scripts\products.cmd --kinds mvsa` op die map. `check` vult
-de sibling niet aan. Uitleg: [.vsa schrijven](../../vsa/1-vsa-schrijven/).
+de sibling niet aan. Uitleg: [.vsa schrijven](../../vsa/maken-en-wijzigen/).
 
 ## `vsa validate` klaagt
 
@@ -197,7 +199,7 @@ Op de leaf staat `publicatiestatus: productie`, terwijl `gebreken: true`
 op die leaf, de variant-`_index` of het zangstuk-`_index` effectief aan
 staat. Kies één: haal `gebreken` weg (of zet `gebreken: false` op de
 leaf), of zet de status op `reviewable` / `concept`. Uitleg:
-[Status en check](../2-status-en-check/) (sectie *Gebreken*).
+[Status en check](../status-en-check/) (sectie *Gebreken*).
 
 ## Banner of stempel ontbreekt na `gebreken: true`
 

@@ -13,7 +13,7 @@ Algemeen over meldingen: [Foutmeldingen](../../scripts/foutmeldingen/).
 | --- | --- | --- |
 | Het script weigert `.cap` of `.capx` | Dat zijn geen MusicXML | Exporteer in het programma zelf naar `.mxl` |
 | "Ongeldige zip" of geen MusicXML in het `.mxl` | Het bestand is beschadigd | Vraag een nieuw exemplaar |
-| Stemmen staan verkeerd door elkaar | Het script herschikt geen stemmen | Corrigeer in MuseScore ([Opkuisen](../../mscz/2-opkuisen/)) |
+| Stemmen staan verkeerd door elkaar | Het script herschikt geen stemmen | Corrigeer in MuseScore ([Opkuisen](../../mscz/opkuisen/)) |
 {{< /niveau >}}
 
 {{< niveau opties >}}

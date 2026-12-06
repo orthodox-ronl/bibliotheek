@@ -30,7 +30,7 @@ welk programma of site dan ook.
 | --- | --- | --- |
 | `.mscz` | `mscz mvsa`; in de bibliotheek `scripts\import-mvsa.cmd` | Sibling `{stam}.mscz.mvsa` is een bewerkvorm, niet ongewijzigd als catalogusbron |
 | `.mxl` / `.musicxml` | `mxl mvsa [--pitch doremi\|a-g\|vsa\|ag-vsa] [--do PITCH] [--section S] [--no-align]` | Standaard `ag-vsa`; bij ingewikkelde lyrics soms `--no-align` |
-| `.vsa` (eenstemmig) | Via de sjabloon-route: [template-SATB](../../vsa/2-template-satb/) | Meerstemmige schets uit één stem |
+| `.vsa` (eenstemmig) | Via de sjabloon-route: [template-SATB](../../vsa/template-satb/) | Meerstemmige schets uit één stem |
 | `.mvsa` van elders | `mvsa validate`, daarna `mvsa kuiser` | Controleer `@do`, `@mode` en het stemaantal |
 
 Kijk daarna in [Naslag](../naslag/) of de directives en regelidentifiers kloppen. Pas als de uitvoer van `mvsa validate` schoon is, hoort het

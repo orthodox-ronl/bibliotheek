@@ -14,7 +14,7 @@ weight: 30
 - **importcontrole** = versheidscontrole op bewerk-/importvorm (bijv. `.mscz.mvsa`); zie [import-mvsa](/handleiding/scripts/import-mvsa/)
 - **geldigheidscontrole** = `vsa validate` / `mvsa validate` / …
 - **manueel** / **manual** = frontmatter op catalogus-`index.md` (`manueel: true` of `manual: true`): PDF/MXL niet auto-bijwerken
-- **gebreken** = frontmatter op catalogus-leaf of variant-/zangstuk-`_index` (`gebreken: true` / `false`): ernstige inhoudsfouten met overerving naar leaves; vaste stempel op scherm, SVG en `index.md.pdf` — zie [Status en check](/handleiding/publiceren/2-status-en-check/)
+- **gebreken** = frontmatter op catalogus-leaf of variant-/zangstuk-`_index` (`gebreken: true` / `false`): ernstige inhoudsfouten met overerving naar leaves; vaste stempel op scherm, SVG en `index.md.pdf` — zie [Status en check](/handleiding/publiceren/status-en-check/)
 - `.mxl` / `.mvsa.mxl` / `.mscz.mxl` = MusicXML voor Coria (**afgeleide**; niet terug importeren om te layouten)
 - `index.md.pdf` = de blad-PDF achter het **download-icoon**; losse A4-PDF's per uitvoeringsvorm worden niet meer gemaakt
 - `.mp3` / `.mvsa.mp3` / `.mscz.mp3` / `.vsa.mp3` = preview-audio voor **Beluisteren** (zelfde bronnen als Coria-`.mxl`; zie [audio](/handleiding/werktrajecten/audio/))
@@ -49,7 +49,7 @@ commando’s en mappen kloppen.
 | `.mxl` / `.mvsa.mxl` / `.mscz.mxl` | Samengeperste MusicXML (**afgeleide**) | Naar Coria; of (na opkuisen) als start voor een nieuwe basispartituur. Nooit roundtrip: `.mscz` → `.mxl` → weer `.mscz` gooit de layout weg. |
 | `index.md.pdf` | Blad-PDF | **Download-icoon** in de nav; zie [pdf](/handleiding/scripts/pdf/) |
 | `.mp3` / `.mvsa.mp3` e.d. | Preview-audio (afgeleide) | Beluisteren op de site; maken met `products --kinds audio` |
-| `.vsa` | VSA-notatie | Schrijven in een editor; `products --kinds vsa` maakt `.vsa.svg` (scherm) en met zetting `.vsa.mvsa`; `check` controleert die — zie [.vsa schrijven](/handleiding/vsa/1-vsa-schrijven/) |
+| `.vsa` | VSA-notatie | Schrijven in een editor; `products --kinds vsa` maakt `.vsa.svg` (scherm) en met zetting `.vsa.mvsa`; `check` controleert die — zie [.vsa schrijven](/handleiding/vsa/maken-en-wijzigen/) |
 | `.mvsa` | Meerstemmige tekstbron | Schrijven/valideren met `mvsa`; producten via `products --kinds mvsa` (Coria-`.mxl`, koormap-SVG, Score-IR + MusicXML voor Inzet) — zie [mvsa](/handleiding/werktrajecten/mvsa/) |
 
 **Namen en publicatiecontrole:** [Publicatiecontrole](../publicatiecontrole/) (bron vs afgeleide,
@@ -58,12 +58,12 @@ sha-stamps, wat CI controleert). Repo-kort: `docs/publicatiecontrole.md`.
 **Opkuisen** = inhoudelijke opschoning: stemmen en notenbalken goed zetten,
 lettergrepen synchroon met noten. MusicXML: `scripts\opkuisen.cmd`. Bij een
 `.mscz`: vaak handmatig in MuseScore. Zie
-[Opkuisen](/handleiding/mscz/2-opkuisen/).
+[Opkuisen](/handleiding/mscz/opkuisen/).
 
 **Normaliseren** (gangbaar: **layouten**) = de basispartituur-standaard toepassen met
 `scripts\layout.cmd` (A4, fonts, reciteertoon). Zie
-[Standaard-.mscz](/handleiding/mscz/3-standaard-mscz/) en
-[Reviewen](/handleiding/mscz/4-reviewen/).
+[Standaard-.mscz](/handleiding/mscz/standaard-mscz/) en
+[Reviewen](/handleiding/mscz/reviewen/).
 
 ## Plaatsen en status
 

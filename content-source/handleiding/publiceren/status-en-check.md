@@ -2,6 +2,8 @@
 title: "Status, check en live"
 linkTitle: "Status en check"
 weight: 20
+aliases:
+  - /handleiding/publiceren/2-status-en-check/
 ---
 
 # Status, check en live
@@ -38,7 +40,7 @@ iets anders — dat zien koorleden niet.
 
 Optioneel op catalogus-`index.md`: `manueel: true` als PDF
 en Coria-`.mxl` in die map niet via de product-pipeline mogen lopen (print /
-template). Zie [Print-.mscz](../../mscz/7-print-mscz/).
+template). Zie [Print-.mscz](../../mscz/print-mscz/).
 
 ## Gebreken (ernstige fouten op een blad)
 
@@ -114,7 +116,7 @@ scripts\check.cmd --strict
 Dat controleert onder meer VSA-notatie, Coria-`.mxl` (basispartituur én
 zetting), of partituur-/VSA-/mvsa-afgeleiden bij hun bron horen, en of
 links op de site kloppen. Rood = niet naar live; eerst
-[als het misgaat](../3-als-het-misgaat/).
+[als het misgaat](../als-het-misgaat/).
 
 `publicatiestatus` zelf controleert `check` **niet** automatisch; die zet
 je zelf volgens
@@ -142,7 +144,7 @@ map te staan. Open jouw **koormap-slot** in de liturgiemap. Open tip-icoon
 **♪** (**Oefenen** / **Beluisteren**), probeer het **download-icoon** en
 de translit-icoonknoppen, blader de partituur — alsof je koorlid bent.
 Rode banner over partituur- of VSA-afgeleiden? Terug naar
-[Afgeleiden](../../mscz/6-afgeleiden/). Gele banner “Handmatige
+[Afgeleiden](../../mscz/afgeleiden/). Gele banner “Handmatige
 artefacten”? Verwacht — jij houdt PDF/MXL zelf bij. Rode banner
 “Gebreken - niet als definitief gebruiken”? Frontmatter `gebreken: true`
 op de catalogus-leaf (zie hierboven).
@@ -164,4 +166,4 @@ een rode `check --strict`.
 De publicatiestatus klopt op bibliotheek én koormap, check is groen, jij
 hebt de preview als koorlid geklikt, en live is een bewuste volgende stap.
 
-{{< navbuttons "Als het misgaat|/handleiding/publiceren/3-als-het-misgaat/" >}}
+{{< navbuttons "Als het misgaat|/handleiding/publiceren/als-het-misgaat/" >}}

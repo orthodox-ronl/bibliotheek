@@ -33,7 +33,7 @@ Coria-`.mxl` blijven bij [products (mscz)](../mscz-products/).
 
 Dit commando zit **niet** in `check` / `build` / `serve`. Workflow-checklist
 (menselijk werk, stemmen controleren): 
-[Opkuisen (partituur)](/handleiding/mscz/2-opkuisen/).
+[Opkuisen (partituur)](/handleiding/mscz/opkuisen/).
 
 **Lifecycle:** in de [Werkbank](/handleiding/start/werkbank/) is dit het
 zware opkuiswerk (vaak `-o` naar `input\_werk\`). In de
@@ -64,7 +64,7 @@ stap met `--layout` in dezelfde run start. Zie [layout](../layout/) en
 | `.vsa` | Alleen `--analyze` / `--dry-run` (`vsa validate`); geen automatische inhoudsfix |
 | `.mvsa` | Herkend als voorzien; geen automatische opkuis |
 | `.cap`, `.capx` | Geweigerd — eerst CapToMusic naar `.mxl` |
-| `*.print.mscz` | Geweigerd — zie [Print-.mscz](/handleiding/mscz/7-print-mscz/) |
+| `*.print.mscz` | Geweigerd — zie [Print-.mscz](/handleiding/mscz/print-mscz/) |
 | Caput / ongeldige zip / geen MusicXML in `.mxl` | Foutmelding, exit 1 |
 
 ## Directory-gedrag
@@ -251,7 +251,7 @@ scripts\opkuisen.cmd pad\naar\stuk.vsa --analyze
 - Nieuwe Capella-/CapToMusic-`.mxl` of andere MusicXML vóór
   [layout](../layout/).
 - Ruwe `.mscz` waarvan lettergrepen/lege balken scriptbaar zijn; stemmen
-  blijf je in MuseScore 4 controleren ([partituur-opkuisen](/handleiding/mscz/2-opkuisen/)).
+  blijf je in MuseScore 4 controleren ([partituur-opkuisen](/handleiding/mscz/opkuisen/)).
 - Eerst `--analyze` / `--dry-run` als je twijfelt over de herkomst.
 
 # GRENZEN
@@ -269,8 +269,8 @@ scripts\opkuisen.cmd pad\naar\stuk.vsa --analyze
 
 - [layout](../layout/)
 - [products (mscz)](../mscz-products/)
-- Workflow: [Opkuisen](/handleiding/mscz/2-opkuisen/)
-- VSA: [.vsa schrijven](/handleiding/vsa/1-vsa-schrijven/)
+- Workflow: [Opkuisen](/handleiding/mscz/opkuisen/)
+- VSA: [.vsa schrijven](/handleiding/vsa/maken-en-wijzigen/)
 - Implementatie: `scripts\opkuisen.py`, `scripts\opkuis_detect.py`,
   `scripts\cleanup_capella_mxl.py`, `scripts\mscz_content_cleanup.py`,
   `scripts\layout.cmd`

@@ -19,7 +19,7 @@ Je bewerkt het blad in MuseScore en exporteert zelf de PDF. Je zet `manueel: tru
 
 {{< niveau opties >}}
 Doelvorm: `{stam}.mscz` (zonder `.print.`) en afgeleide PDF `{stam}.mscz.pdf`, met `manueel: true`. Oude bladen mogen nog `{stam}.print.mscz` heten (legacy).
-Detail: [Print-vel](../werktrajecten/print-vel/) en [Print-.mscz](../mscz/7-print-mscz/).
+Detail: [Print-vel](../werktrajecten/print-vel/) en [Print-.mscz](../mscz/print-mscz/).
 {{< /niveau >}}
 
 ## Wat wil je doen?

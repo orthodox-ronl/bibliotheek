@@ -43,8 +43,8 @@ hebt en het {{< begrip "doel-id" >}} weet.
 | In één run ook layout | `--layout` (daarna normaliseren) |
 | Een map | Recursief; vraagt bevestiging met geschatte duur, `-y` slaat dat over |
 | `.cap` / `.capx` | Geweigerd: eerst met het programma zelf naar `.mxl` |
-| `*.print.mscz` | Geweigerd: zie [Print-.mscz](../../mscz/7-print-mscz/) |
-| Stemmen verkeerd gerangschikt | Doet het script niet voor je; herschik in MuseScore ([Opkuisen](../../mscz/2-opkuisen/)) |
+| `*.print.mscz` | Geweigerd: zie [Print-.mscz](../../mscz/print-mscz/) |
+| Stemmen verkeerd gerangschikt | Doet het script niet voor je; herschik in MuseScore ([Opkuisen](../../mscz/opkuisen/)) |
 
 Algemeen: zware opkuis in de werkbank (met `-o` naar `input\_werk\`), gericht herstel in de catalogus. `content-source\input` zelf blijft ongemoeid.
 {{< /niveau >}}

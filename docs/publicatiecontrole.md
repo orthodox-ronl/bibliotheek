@@ -60,7 +60,7 @@ frontmatter `gebreken` / `gebreken_toelichting` op leaf-`index.md`,
 variant- of zangstuk-`_index.md` (overerving naar leaves). Effect op
 schermbanner, SVG-stempel na `products`, watermark op `index.md.pdf` via
 `pdf.cmd`. Controle: `check_gebreken.py` in `check`. Leesbaar:
-[Status en check](../content-source/handleiding/publiceren/2-status-en-check.md);
+[Status en check](../content-source/handleiding/publiceren/status-en-check.md);
 look: [schermpartituur.md](specs/schermpartituur.md) §1.
 
 ## Publicatiecontroles

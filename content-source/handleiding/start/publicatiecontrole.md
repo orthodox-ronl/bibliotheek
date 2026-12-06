@@ -28,7 +28,7 @@ Naamgevingsconventie voor conversies (tooling):
   GitHub wel zelf)
 - **Gebreken** = `gebreken: true` op catalogus-leaf of variant-/zangstuk-`_index`
   (overerving; rode stempel op scherm/SVG/PDF) — zie
-  [Status en check](/handleiding/publiceren/2-status-en-check/); niet hetzelfde
+  [Status en check](/handleiding/publiceren/status-en-check/); niet hetzelfde
   als publicatiestatus of manueel
 - **Handmatig** = `manueel: true` op `index.md` (vervangt het
   oude `.print.mscz`-spoor)

@@ -35,7 +35,7 @@ from sync_vsa_products import (
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 STATUS_PATH = REPO_ROOT / "data" / "vsa-product-status.json"
-FIX_PAGE = "/handleiding/vsa/1-vsa-schrijven/"
+FIX_PAGE = "/handleiding/vsa/maken-en-wijzigen/"
 
 
 @dataclass

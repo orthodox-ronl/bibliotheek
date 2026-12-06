@@ -3,6 +3,7 @@ title: "Print-.mscz (koormap-vel)"
 linkTitle: "Print-.mscz"
 weight: 70
 aliases:
+  - /handleiding/mscz/7-print-mscz/
   - /handleiding/partituur/7-print-mscz/
 ---
 
@@ -28,9 +29,9 @@ template-SATB-blad dat jij handmatig bijhoudt. Het koormap-slot verwijst met
 
 **Wanneer:** als je bewust **buiten** de basispartituur-spoor werkt. Voor gewoon
 oefenmateriaal (één tekst, automatische Coria, standaardlayout) gebruik je een
-gewone basispartituur-`.mscz` via [standaard-.mscz](../3-standaard-mscz/) en
-[Coria en SVG](../5-pdf-en-coria/), of een eenstemmige `.vsa` via
-[.vsa schrijven](../../vsa/1-vsa-schrijven/).
+gewone basispartituur-`.mscz` via [standaard-.mscz](../standaard-mscz/) en
+[Coria en SVG](../pdf-en-coria/), of een eenstemmige `.vsa` via
+[.vsa schrijven](../../vsa/maken-en-wijzigen/).
 
 Voorbeelden in de catalogus:
 
@@ -72,7 +73,7 @@ beheerdersmelding. Afspraak over bestandsnamen per spoor:
 ## Stap voor stap
 
 1. Bewerk in MuseScore 4. Neem het bestand op met
-   [bieb accepteer](/handleiding/publiceren/1-opnemen-in-catalogus/)
+   [bieb accepteer](/handleiding/publiceren/opnemen-in-catalogus/)
    (bestandsnaam eindigend op `.print.mscz`), of sla handmatig op als
    `{stam}.print.mscz` in de catalogus (geen spaties; stam uit
    catalogus-id).
@@ -92,4 +93,4 @@ De catalogusmap bevat `*.print.mscz` en PDF (plus eventueel handmatige `.mxl` /
 verwijst ernaar; check klaagt niet over ontbrekende automatische Coria voor
 dit printvel.
 
-{{< navbuttons "Terug: afgeleiden|/handleiding/mscz/6-afgeleiden/" "Handleiding|/handleiding/" >}}
+{{< navbuttons "Terug: afgeleiden|/handleiding/mscz/afgeleiden/" "Handleiding|/handleiding/" >}}

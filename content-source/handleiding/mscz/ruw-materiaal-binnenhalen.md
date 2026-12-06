@@ -3,6 +3,7 @@ title: "Ruw materiaal binnenhalen"
 linkTitle: "Binnenhalen"
 weight: 10
 aliases:
+  - /handleiding/mscz/1-binnenhalen/
   - /handleiding/partituur/1-binnenhalen/
 ---
 
@@ -24,6 +25,6 @@ catalogus; een generieke opkuiser volgt later.
 de werkvoorraad zetten, nog zonder te converteren. Volledige criteria,
 CI en vervolgstappen: [Opnemen](../../werktrajecten/opnemen-in-catalogus/).
 
-Daarna in dit Partituur-pad: [Opkuisen](../2-opkuisen/).
+Daarna in dit Partituur-pad: [Opkuisen](../opkuisen/).
 
-{{< navbuttons "Werktraject Opnemen|/handleiding/werktrajecten/opnemen-in-catalogus/" "Volgende: opkuisen|/handleiding/mscz/2-opkuisen/" >}}
+{{< navbuttons "Werktraject Opnemen|/handleiding/werktrajecten/opnemen-in-catalogus/" "Volgende: opkuisen|/handleiding/mscz/opkuisen/" >}}

@@ -45,8 +45,8 @@ parochie, van een site, uit een andere repository of uit een ander notatieprogra
 
 Tussenwerk hoort in `input\_werk\<stam>\` (niet in git); de oorspronkelijke bestanden blijven ongewijzigd staan.
 `content-source\input` zelf blijft ongemoeid tenzij je er bewust werk afmaakt. Volledige stappen:
-[Binnenhalen (uitgebreid)](../1-binnenhalen/), [Opkuisen](../2-opkuisen/),
-[Standaard-.mscz maken](../3-standaard-mscz/).
+[Binnenhalen (uitgebreid)](../ruw-materiaal-binnenhalen/), [Opkuisen](../opkuisen/),
+[Standaard-.mscz maken](../standaard-mscz/).
 {{< /niveau >}}
 
 **Klaar als:** het bestand in de werkvoorraad staat met een doel-id en je er een genormaliseerd `.mscz` van hebt.

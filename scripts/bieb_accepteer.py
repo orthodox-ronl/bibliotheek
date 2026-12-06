@@ -6,7 +6,7 @@ die niet in de bibliotheek horen.
 
 Niet in check. Geen volledige muzikale opkuis; wel poorten (id, formaat,
 vsa validate). Zie scripts/h.cmd bieb-accepteer en de handleiding
-publiceren/1-opnemen-in-catalogus.
+publiceren/opnemen-in-catalogus.
 """
 
 from __future__ import annotations

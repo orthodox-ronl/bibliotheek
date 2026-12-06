@@ -20,7 +20,7 @@ catalogus, begin dan bij stap 3.
 3. `scripts\products.cmd --kinds vsa` op de catalogusmap.
 4. `scripts\check.cmd --strict` is groen.
 5. Leg het `.vsa` vast ({{< begrip "commit" >}}) **samen met** de bestanden die `products` erbij schreef.
-6. Koormap-slot: zelfde `id` in de slotpagina; zie [Catalogus en koormap](../../publiceren/1-bladermap/).
+6. Koormap-slot: zelfde `id` in de slotpagina; zie [Catalogus en koormap](../../publiceren/bladermap/).
 {{< /niveau >}}
 
 {{< niveau opties >}}
