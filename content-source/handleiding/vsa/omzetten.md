@@ -26,7 +26,7 @@ lokale preview (`scripts\serve.cmd`).
 | Naar | Commando | Opties | Let op |
 | --- | --- | --- | --- |
 | `.vsa.svg` | `vsa svg` | `--max-line-width`, `--translit`, `--translit-modus latn\|cyrl`, `--translit-alleen` | Standaard sibling `{stam}.vsa.svg`; transliteratie krijgt een eigen sibling (`.translit-latn.svg`, `.translit-cyrl.svg`) |
-| `.vsa.mvsa` | `vsa mvsa` | `--template ID`, `--melody S\|A\|T\|B`, `--tempo N`, `--list-templates` | Schets (T1-T7); `--template` of `template:`/`formule`+`toon`/`soort`+`toon`; tempo-standaard 180 |
+| `.vsa.mvsa` | `vsa mvsa` | `--template ID`, `--melody S\|A\|T\|B`, `--tempo N`, `--list-templates` | Schets (T1-T7); `--template` of `template:`/`formule`+`toon`/`soort`+`toon`; tempo-standaard 180, zie [Tempo](../naslag/#tempo) |
 | MusicXML | `vsa mxl` | `-o`, `--syllabify` | Zingdeling hoort in de bron; `--syllabify` is de uitzondering |
 | Audio | `vsa audio` | `--format mp3\|ogg\|wav`, `--section` | MuseScore nodig; standaardproduct via `products --kinds audio` |
 | Partituur-PDF | `vsa pdf` | `-o`, `--musescore PATH` | Los gereedschap; `vsa products` schrijft geen `.vsa.pdf` |

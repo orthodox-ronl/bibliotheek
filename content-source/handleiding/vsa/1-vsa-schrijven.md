@@ -71,7 +71,7 @@ je commit.
    publicatiestam (geen spaties), plak jouw tekst in dezelfde notatie. Een
    `.vsa` is **geen** Markdown-pagina: zet geen `#`-koppen in de notatie
    zelf. Zet wél YAML bovenaan tussen `---` met minstens `do`, `mode` en
-   `tempo` (default in de toolchain is **130** BPM):
+   `tempo` (zonder opgave neemt het programma **130** BPM; de opkuis zet er **131** van, of **181** bij tropaar en kondak, zie [Tempo](../naslag/#tempo)):
 
 ```yaml
 ---
@@ -102,10 +102,12 @@ Wat je kunt gebruiken om een `.vsa` te maken, te wijzigen en op te schonen:
 | Controleren | `vsa validate` | Syntaxis, semantiek (toonhoogtemarkeringen), lettergrepen tegen de woordenlijst |
 | Lettergreepstreepjes zetten of weghalen | `vsa syllabify` | Soft `-`; alleen de zingtekst verandert |
 | Strofen netjes zetten | `vsa format --boundary star\|slash\|newline --layout lines\|flow [--wrap N]` | Alleen layout van de body; geen frontmatter of noten |
-| Alles in een keer opkuisen | `vsa kuiser` | V1-V8: frontmatter, zoektekst, syllabify, validate |
+| Alles in een keer opkuisen | `vsa kuiser` | V1-V8: frontmatter, zoektekst, syllabify, validate; zet tempo op 131 (181 bij tropaar, kondak, stichier) als het ontbrak of 130/180 was |
 | Taal invullen of controleren | `vsa taal`, `scripts\taal.cmd` | YAML-veld `taal` (`nl`, `ksl`) |
 | Zoektekst vullen | `vsa zoektekst` | Platte gezongen tekst voor zoeken in de editor |
 | Frontmatter naar de canonieke vorm | `scripts\frontmatter-canoniek.cmd --check` | Meldt o.a. ontbrekende `soort` of `toon` |
+
+Een eigen tempo kies je zo dat het niet 130 of 180 is (die vervangt de opkuis door 131 of 181); zie [Tempo](../naslag/#tempo).
 
 Verplicht in de frontmatter van elke `.vsa`: `soort`, en `toon` als het stuk een
 Oktoechos-toon heeft (1 t/m 8) of `toon-N` in de naam staat. Alle sleutels,

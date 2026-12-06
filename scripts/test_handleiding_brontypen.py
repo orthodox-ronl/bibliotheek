@@ -20,7 +20,8 @@ SECTIES = ("vsa", "mvsa", "mscz", "mxl", "handmatig", "tekstblad")
 VOLLEDIG = ("vsa",)
 
 #: Vaste pagina's van het skelet. Voor vsa heet de eerste pagina nog 1-vsa-schrijven
-#: (adres bleef gelijk, zie PLAN-handleiding-brontypen.md).
+#: (adres bleef gelijk). Voorgenomen: in de laatste PR van PLAN-handleiding-brontypen.md
+#: hernoemen naar maken-en-wijzigen (met alias en alle verwijzingen); dan vervalt deze uitzondering.
 SKELET = (
     "maken-en-wijzigen",
     "binnenhalen",

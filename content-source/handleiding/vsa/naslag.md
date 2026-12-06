@@ -11,7 +11,7 @@ iedereen hetzelfde. De normatieve bronnen staan onder elke tabel; bij verschil w
 
 Op deze pagina: [Bestand](#bestand) - [Frontmatter](#frontmatter) -
 [Notatie](#notatie) - [Frasegrenzen en lettergrepen](#frasegrenzen-en-lettergrepen) -
-[Commandos](#commandos) - [Omzettingen](#omzettingen) - [Waardenlijsten](#waardenlijsten) -
+[Tempo](#tempo) - [Commandos](#commandos) - [Omzettingen](#omzettingen) - [Waardenlijsten](#waardenlijsten) -
 [Meldingen](#meldingen)
 
 ## Bestand
@@ -75,7 +75,7 @@ ongedocumenteerde of lege sleutels worden in de catalogus weggehaald
 | `zoektekst` | tekst | catalogus | Platte gezongen tekst voor zoeken in de editor (de site gebruikt `*.lyrics.txt`) | |
 | `do` | toonhoogte | nee | Grondtoon, naam plus octaaf | `F4` |
 | `mode` | tekst | nee | Modus | `major`, `minor` |
-| `tempo` | geheel | nee | Metronoomgetal | `130` |
+| `tempo` | geheel | nee | Metronoomgetal; zie [Tempo](#tempo) voor de standaardwaarden 130/180 en 131/181 | `131` |
 
 Voorkeursvolgorde: `titel`, `taal`, `soort`, `toon`, `formule`, `template`/`template_opgegeven`,
 `partituur`, `bron`, `gelegenheid`, `zoektekst`, `do`/`mode`/`tempo`.
@@ -99,7 +99,7 @@ catalogus gaan deze sleutels naar de platte sleutels hierboven (migratiekaart).
 | --- | --- | --- | --- |
 | `muziek.do` | Grondtoon | `F4` | `do` |
 | `muziek.mode` | Modus | `major` | `mode` |
-| `muziek.tempo` | Tempo in BPM | `130` | `tempo` |
+| `muziek.tempo` | Tempo in BPM (zie [Tempo](#tempo)) | `130` | `tempo` |
 | `muziek.meter` | Maatsoort, bijvoorbeeld `4/4` | geen | - |
 | `muziek.reciting-mode` | Ongescopte tekst in MusicXML | `quarters` (of `whole`) | - |
 | `muziek.musicxml-profile` | Exportprofiel | `playback` (of `engraving`) | - |
@@ -195,6 +195,37 @@ Opties van `vsa format`:
 
 Bron: VSA-tooling `docs/formats/vsa-format.md`, `docs/formats/syllabificatie.md`.
 
+## Tempo
+
+Het tempo is een getal (BPM) in de frontmatter (`tempo`) of, in `.mvsa`, op een `@tempo`-regel.
+Er zijn twee soorten waarden: **standaardwaarden van het programma** (als je niets opgeeft) en
+**standaardwaarden van de opkuis** (`kuiser`). De opkuiswaarden eindigen op een 1, zodat je aan
+het getal ziet dat het de standaard is.
+
+| Waarde | Wat het betekent | Waar het vandaan komt |
+| --- | --- | --- |
+| geen tempo opgegeven | Programma neemt 130 BPM | `.vsa` en `.mvsa` -> MusicXML en Score-IR (blokparameter `tempo`, standaard 130) |
+| 130 | Standaard van het programma (voor eenstemmig en algemeen) | idem |
+| 180 | Standaard van het programma voor de schets `vsa mvsa` van tropaar en kondak (ook met `--tempo` te wijzigen) | `vsa mvsa` |
+| **131** | Opkuis-standaard voor de meeste soorten | `vsa kuiser`, `mvsa kuiser` |
+| **181** | Opkuis-standaard voor de soorten `tropaar`, `kondak` en `stichier` | `vsa kuiser`, `mvsa kuiser` |
+| ander getal (bijv. 120, 135, 190) | Door jou gekozen; wordt nooit overschreven | handmatig |
+
+Wat `kuiser` doet: ontbreekt het tempo, of staat er 130 of 180 (de programma-standaarden), dan
+zet het 131, of 181 bij tropaar, kondak en stichier. Elk ander getal blijft staan. Het
+resultaat wordt ook in `@tempo` en de frontmatter gelijkgetrokken.
+
+Let op bij een eigen tempo:
+
+- Kies een getal dat **niet** 130 of 180 is. Staat er 130 of 180, dan ziet `kuiser` dat als "niet
+  gekozen" en maakt er 131 of 181 van. Wil je dus bijna 130, kies dan bijvoorbeeld 129 of 132.
+- Een tempo van 131 of 181 is dus meestal een teken dat niemand het getal bewust heeft gekozen.
+- De schets die `vsa mvsa` maakt gebruikt altijd 180 (of de waarde van `--tempo`); het tempo uit
+  de `.vsa` wordt daarbij genegeerd. Daarna kan `mvsa kuiser` er 181 van maken.
+
+Bron: VSA-tooling `src/vsa/mvsa_kuiser_q23.py` (`kuiser_tempo_for_soort`, `should_replace_tempo`),
+`docs/reference/cli/kuiser.md`, `docs/formats/kuiser.md`, `docs/reference/cli/vsa-mvsa.md`.
+
 ## Commandos
 
 | Commando | Doet | Belangrijkste opties |
@@ -208,7 +239,7 @@ Bron: VSA-tooling `docs/formats/vsa-format.md`, `docs/formats/syllabificatie.md`
 | `vsa audio` | Audio (`mp3`, `ogg`, `wav`) | `--format`, `--section` |
 | `vsa syllabify` | Lettergreepstreepjes | `--dry-run`, `--in-place`, `--unsyllabify` |
 | `vsa format` | Layout van de frasen | `--boundary`, `--layout`, `--wrap` |
-| `vsa kuiser` | Opkuis (V1-V8) | `--check`, `--dry-run` |
+| `vsa kuiser` | Opkuis (V1-V8); zet o.a. tempo 131 of 181 | `--check`, `--dry-run`, `--verbose`, `--werkbank` |
 | `vsa taal` | `taal` invullen of controleren | |
 | `vsa zoektekst` | `zoektekst` invullen of controleren | |
 | `vsa text` | Platte gezongen tekst | |
@@ -247,7 +278,7 @@ Alle bestandsvormen: [Omzetten: van-naar](../../omzetten/#van-vsa).
 | `vsa audio --format` | `mp3`, `ogg`, `wav` |
 | `vsa mvsa --list-templates` | Toont de beschikbare formule-id's |
 
-Standaardwaarden zonder opgave: `do` `F4`, `mode` `major`, `tempo` `130`.
+Standaardwaarden zonder opgave: `do` `F4`, `mode` `major`, `tempo` `130` (zie [Tempo](#tempo) voor 131 en 181).
 
 ## Meldingen
 
