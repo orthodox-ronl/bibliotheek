@@ -115,8 +115,13 @@ PDF die bij de knoppen past (niets daarvan wordt onthouden na herladen).
 
 ### 2.2 Tekenketen: Standaard SVG ↔ Noten ↔ Noten + VSA
 
-Op **catalogus**-bladen: in **{}** ook **Bronnen** (brontekst) en de keuze
-**Weergave**: *Standaard SVG*, *Noten*, *Noten + VSA*. Op **koormap** alleen
+Op **catalogus**-bladen staan in **{}** vier keuzes onder elkaar: *Bronnen*
+(brontekst), *Standaard SVG*, *Noten*, *Noten + VSA*. De brontekst begint
+onder de knoppenrij en toont het hele bestand; elke weergavekeuze sluit de
+brontekst weer. *Noten* en *Noten + VSA* zetten het blad op de weergave
+partituur. Downloaden en printen van de bron zitten niet in dit menu.
+Het ♪-menu heeft *Beluisteren* met *Meerstemmig* en *Melodie (eenstemmig)*
+als gewone knoppen (geen hover-submenu, dus ook op een tablet bruikbaar). Op **koormap** alleen
 als er iets te wisselen valt (geen Bronnen-lijst). Default is Standaard SVG.
 Keuze in `localStorage` (`bibliotheek-schermstand`), **sitebreed**
 ([`bieb-score.html`](../../layouts/partials/bieb-score.html) +

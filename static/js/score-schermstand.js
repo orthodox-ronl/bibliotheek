@@ -102,6 +102,13 @@
     var stand = (btn.getAttribute("data-schermstand") || "").toLowerCase();
     if (STANDEN.indexOf(stand) < 0) return;
     writeStand(stand);
+    /* Noten en Noten + VSA zijn partituurtekeningen: zet dit blad op de
+       weergave partituur, anders blijft de VSA-weergave de keuze overrulen. */
+    if (stand !== "svg" && typeof window.__bibliotheekKiesWeergave === "function") {
+      var bundle = btn.closest(".score-bundle");
+      var root = bundle && bundle.querySelector("[data-scherm-root]");
+      if (root) window.__bibliotheekKiesWeergave(root, "partituur");
+    }
     applyAll(stand);
     var tip = btn.closest("details.score-bron-tip");
     if (tip) tip.open = false;
