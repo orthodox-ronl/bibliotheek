@@ -5,25 +5,23 @@ cd /d "%~dp0.."
 
 echo %PATH% | find /I ".\scripts" >nul
 if errorlevel 1 (
-  echo ERROR: PATH does not contain .\scripts
-  echo Add .\scripts to your user PATH ^(Windows environment variables^).
-  echo Work in the repo root so short names ^(serve, build, check^) resolve.
-  echo Without that segment you can still run scripts\serve.cmd
+  echo VSA-TOOL-OMGEVING: de map .\scripts staat niet in je PATH, daardoor werken de korte namen ^(check, serve, fix^) niet.
+  echo Oplossing: voeg .\scripts toe aan je PATH ^(Windows: Omgevingsvariabelen^), of draai het volledige commando, bijvoorbeeld scripts\serve.cmd
   exit /b 1
 )
 
 where python >nul 2>&1
 if errorlevel 1 (
-  echo ERROR: python not found on PATH
-  echo Install Python 3.14 and add C:\Python314\ and C:\Python314\Scripts\ to PATH.
+  echo VSA-TOOL-OMGEVING: Python is niet gevonden.
+  echo Oplossing: installeer Python 3.14 en zet C:\Python314\ en C:\Python314\Scripts\ in je PATH.
   exit /b 1
 )
 
 python -c "import sys; raise SystemExit(0 if sys.version_info[:2]==(3,14) else 1)" >nul 2>&1
 if errorlevel 1 (
-  echo ERROR: python is not version 3.14
+  echo VSA-TOOL-OMGEVING: Python heeft niet versie 3.14, maar:
   python --version
-  echo Expected: Python 3.14.x ^(e.g. C:\Python314\python.exe^).
+  echo Oplossing: gebruik Python 3.14.x ^(bijvoorbeeld C:\Python314\python.exe^) vooraan in je PATH.
   exit /b 1
 )
 

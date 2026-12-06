@@ -30,6 +30,63 @@ KIND_HINT: dict[str, str] = {
     "meta_missing": "meta ontbreekt of incompleet",
 }
 
+# Uitleg in gewone taal per soort: (wat is er aan de hand, wat te doen).
+# Zichtbaar bij elke soort; zie handleiding "Foutmeldingen".
+KIND_UITLEG: dict[str, tuple[str, str]] = {
+    "meta_stale": (
+        "Het product past niet meer bij zijn bron (de bron is veranderd).",
+        "Maak het product opnieuw: voer het fix-commando hieronder uit.",
+    ),
+    "meta_missing": (
+        "Bij het product ontbreekt het bijbehorende metabestand.",
+        "Maak het product opnieuw: voer het fix-commando hieronder uit.",
+    ),
+    "stale_pdf": (
+        "De pdf is ouder dan de pagina waaruit hij is gemaakt.",
+        "Maak de pdf opnieuw: voer het fix-commando hieronder uit.",
+    ),
+    "missing_pdf": (
+        "De pdf ontbreekt.",
+        "Maak de pdf: voer het fix-commando hieronder uit.",
+    ),
+    "stale_mxl": (
+        "Het MusicXML-bestand (.mxl) is ouder dan zijn bron.",
+        "Maak het opnieuw: voer het fix-commando hieronder uit.",
+    ),
+    "missing_mxl": (
+        "Het MusicXML-bestand (.mxl) ontbreekt.",
+        "Maak het: voer het fix-commando hieronder uit.",
+    ),
+    "stale_svg": (
+        "Het notenplaatje (svg) is ouder dan zijn bron.",
+        "Maak het opnieuw: voer het fix-commando hieronder uit, of wacht op de CI.",
+    ),
+    "missing_svg": (
+        "Het notenplaatje (svg) ontbreekt.",
+        "Maak het: voer het fix-commando hieronder uit, of wacht op de CI.",
+    ),
+    "stale_mp3": (
+        "De mp3 is ouder dan zijn bron.",
+        "Maak hem opnieuw: voer het fix-commando hieronder uit.",
+    ),
+    "missing_mp3": (
+        "De mp3 ontbreekt.",
+        "Maak hem: voer het fix-commando hieronder uit.",
+    ),
+    "stale_lyrics": (
+        "Het tekstbestand (lyrics) is ouder dan zijn bron.",
+        "Maak het opnieuw: voer het fix-commando hieronder uit.",
+    ),
+    "missing_lyrics": (
+        "Het tekstbestand (lyrics) ontbreekt.",
+        "Maak het: voer het fix-commando hieronder uit.",
+    ),
+    "parse_error": (
+        "Het bronbestand is niet te lezen door het programma.",
+        "Open het bestand, herstel de fout (zie `vsa validate`) en draai check opnieuw.",
+    ),
+}
+
 # Soorten die eerder “echt fout” zijn dan “afwerken met products/pdf”
 _HARD_KINDS = frozenset({"parse_error", "parse"})
 
@@ -130,6 +187,14 @@ def _is_hard_kind(kind: str) -> bool:
     return short_kind(kind) in _HARD_KINDS or kind in _HARD_KINDS
 
 
+def _uitleg(kind: str) -> None:
+    """Twee regels gewone taal onder het label van een soort."""
+    tekst = KIND_UITLEG.get(kind)
+    if tekst:
+        note(f"  Wat: {tekst[0]}")
+        note(f"  Oplossing: {tekst[1]}")
+
+
 def print_check_findings(
     *,
     headline: str,
@@ -159,6 +224,7 @@ def print_check_findings(
         tag = f"{label}  {hint}" if hint else label
         role = "hard" if _is_hard_kind(kind) else "work"
         count(len(items), tag, role=role)
+        _uitleg(kind)
         shown = items[:max_dirs]
         for status in shown:
             print(f"  {status_dir_label(status)}", flush=True)
@@ -214,6 +280,7 @@ def print_path_problems(
         tag = f"{label}  {hint}" if hint else label
         role = "hard" if _is_hard_kind(kind) else "work"
         count(len(rows), tag, role=role)
+        _uitleg(kind)
         for path, _k, _d in rows[:max_dirs]:
             print(f"  {path}", flush=True)
         if len(rows) > max_dirs:

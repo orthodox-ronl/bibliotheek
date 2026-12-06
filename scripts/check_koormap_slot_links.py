@@ -90,6 +90,11 @@ def main(argv: list[str] | None = None) -> int:
     for path, href, line in broken:
         print(f"  {_rel(path)}:{line}: ]({href}) — doelmap/-pagina ontbreekt", flush=True)
     print(
+        "  Oplossing: pas de link aan naar een bestaande pagina, of maak de pagina "
+        "waarnaar verwezen wordt (na een hernoeming moet ook de link mee).",
+        flush=True,
+    )
+    print(
         "Oplossing: hernoem de slotmap zodat die overeenkomt met de link "
         "(bieb hernoem doet dat voor 1:1 zangstuk-ids), of herstel de linktekst.",
         flush=True,
@@ -98,4 +103,6 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    import vangnet_hulp
+
+    raise SystemExit(vangnet_hulp.run(main, command="check_koormap_slot_links"))
