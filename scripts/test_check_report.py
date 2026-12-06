@@ -77,3 +77,21 @@ def test_print_check_findings_compact(capsys):
     assert "fix: `products --kinds mvsa" in out
     assert "{file}" in out
     assert "sha256 wijkt af van bestand" not in out
+
+
+def test_elke_check_soort_heeft_uitleg_in_gewone_taal():
+    """Geen kale vaklabel zonder 'Wat'/'Oplossing' voor de beheerder."""
+    import glob
+    import re
+
+    from check_report import KIND_UITLEG, _uitleg_uit_patroon
+
+    kinds: set[str] = set()
+    for pad in glob.glob("scripts/check_*.py"):
+        tekst = open(pad, encoding="utf-8").read()
+        for m in re.finditer(r'(?:Issue\(\s*|\w*kind\s*=\s*)"([a-z][a-z0-9_-]+)"', tekst):
+            kinds.add(m.group(1))
+    zonder = sorted(
+        k for k in kinds if k not in KIND_UITLEG and not _uitleg_uit_patroon(k)
+    )
+    assert not zonder, zonder
