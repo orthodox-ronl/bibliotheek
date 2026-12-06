@@ -59,7 +59,7 @@
 <div class="score-bundle score-uitlijning-{{ .uitlijning | default "links" }}">
 {{ partial "oefenhoek-score-acties.html" (dict "score" $p "viewer" $viewer "position" .position) }}
 {{- /*
-  Scherm: SVG (default), Noten en Noten + VSA (eigen schilder, bouwresultaat
+  Scherm: SVG (default), Noten en Noten + VSA (eigen muziekrenderer, bouwresultaat
   static/scherm/, scripts/build_scherm_svg.py) naast elkaar.
   Translit (§5a): sibling-SVG’s `.translit-latn.svg` / `.translit-cyrl.svg`
   in het SVG-paneel; niet in Noten/Noten + VSA. Keuze via {}-menu →
@@ -211,7 +211,7 @@
 {{- end -}}
 {{- $staticSvgs := slice -}}
 {{- $fromIrAny := $fromIrPlain -}}
-{{- /* Eigen schilder: static/scherm/<dir>/<stam>.eigen-notes.svg en
+{{- /* Eigen muziekrenderer: static/scherm/<dir>/<stam>.eigen-notes.svg en
        .eigen-vsa-notes.svg, naast elke kale .mvsa.svg (of @sectie.svg). */ -}}
 {{- $eigenNoten := slice -}}
 {{- $eigenVsaNoten := slice -}}

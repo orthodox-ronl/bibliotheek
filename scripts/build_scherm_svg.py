@@ -1,7 +1,7 @@
-"""Schermplaatjes van de eigen schilder voor de site (``{}``-menu: Noten, Noten + VSA).
+"""Schermplaatjes van de eigen muziekrenderer voor de site (``{}``-menu: Noten, Noten + VSA).
 
 Per catalogus-``.mvsa`` (en per ``@sectie`` die een pagina gebruikt) maakt dit
-script twee SVG's met de eigen schilder van VSA-tooling
+script twee SVG's met de eigen muziekrenderer van VSA-tooling
 (``vsa.eigen_svg``, dezelfde code als ``mvsa svg --engine eigen``):
 
 * ``{stam}.mvsa.eigen-notes.svg``      beeld ``notes`` (alleen de noten)
@@ -130,7 +130,7 @@ def main(argv: list[str] | None = None) -> int:
             gemaakt += 1
     if not args.quiet:
         print(
-            f"Schermplaatjes (eigen schilder): {gemaakt} gemaakt, "
+            f"Schermplaatjes (eigen muziekrenderer): {gemaakt} gemaakt, "
             f"{overgeslagen} actueel, {mislukt} mislukt."
         )
     return 1 if (mislukt and args.strict) else 0

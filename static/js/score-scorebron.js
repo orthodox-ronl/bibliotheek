@@ -45,7 +45,7 @@
     var hasVsa = false;
     var hasPartituur = false;
     root.querySelectorAll(".vsa-container").forEach(function (box) {
-      /* Noten / Noten + VSA (eigen schilder) horen niet bij de VSA|Partituur-keuze. */
+      /* Noten / Noten + VSA (eigen muziekrenderer) horen niet bij de VSA|Partituur-keuze. */
       if (box.closest("[data-scherm='noten'], [data-scherm='vsa-noten']")) return;
       var img = box.querySelector("img.vsa-notation");
       var src = img ? img.getAttribute("src") || "" : "";

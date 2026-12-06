@@ -1,4 +1,4 @@
-"""Regressie: schermplaatjes van de eigen schilder (build_scherm_svg)."""
+"""Regressie: schermplaatjes van de eigen muziekrenderer (build_scherm_svg)."""
 
 from __future__ import annotations
 

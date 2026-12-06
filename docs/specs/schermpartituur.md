@@ -6,13 +6,12 @@ Doel: beheerders en bouwers toetsen dezelfde checklist; QA vóór
 `development` → `main` gebruikt dit document.
 
 **Eén pakket voor beide schermgeneratoren:** Standaard SVG (default;
-MuseScore/`mvsa svg`, VSA-SVG, mscz-SVG) én de **eigen schilder** van
+MuseScore/`mvsa svg`, VSA-SVG, mscz-SVG) én de **eigen muziekrenderer** van
 VSA-tooling (`mvsa svg --engine eigen`, Score-IR → SVG) met de keuzes
 **Noten** en **Noten + VSA**, geschakeld via het **{}**-menu. Semantiek +
 deze lookregels zijn bindend; pixel-perfecte gelijkheid tussen de ketens is
-dat niet (besluit 2). Enkele cue-/centreer-regels worden alleen door de
-schilder gehaald (§4.2–4.3); de standaard SVG (MuseScore) is daar
-best-effort.
+dat niet (besluit 2). De regels voor cues, maatverdeling en wit (§4.2–4.3)
+zijn ontleend aan wat de muziekrenderer doet (O2, O3, O6, O7).
 
 Beheerder-taal en shortcodes: [koormap-paginataal.md](koormap-paginataal.md).
 Productketens: [publicatiecontrole.md](../publicatiecontrole.md),
@@ -26,11 +25,11 @@ Print-/export-contracten (S8, melisma, layout, Contract-skelet): VSA-tooling
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | VSA-SVG                   | [vsa-svg](https://github.com/orthodox-ronl/VSA-tooling/blob/main/docs/formats/vsa-svg.md)                                                                                                  |
 | Partituur-SVG (`muziek`)  | [mvsa-svg](https://github.com/orthodox-ronl/VSA-tooling/blob/main/docs/formats/mvsa-svg.md) · [mscz](https://github.com/orthodox-ronl/VSA-tooling/blob/main/docs/formats/mscz.md) (layout) |
-| Schilder (Score-IR → SVG) | [eigen-partituur-svg](https://github.com/orthodox-ronl/VSA-tooling/blob/main/docs/formats/eigen-partituur-svg.md) · [score-ir](https://github.com/orthodox-ronl/VSA-tooling/blob/main/docs/formats/score-ir.md)    |
+| Muziekrenderer (Score-IR → SVG) | [eigen-partituur-svg](https://github.com/orthodox-ronl/VSA-tooling/blob/main/docs/formats/eigen-partituur-svg.md) · [score-ir](https://github.com/orthodox-ronl/VSA-tooling/blob/main/docs/formats/score-ir.md)    |
 | Translit-SVG-knoppen      | [translit-svg](https://github.com/orthodox-ronl/VSA-tooling/blob/main/docs/formats/translit-svg.md)                                                                                        |
 | Leesbaarheid / R\* / S8   | [mscz-leesbaarheid](https://github.com/orthodox-ronl/VSA-tooling/blob/main/docs/formats/mscz-leesbaarheid.md) · checklists                                                                 |
 
-Implementatie schilder: VSA-tooling [eigen-partituur-svg](https://github.com/orthodox-ronl/VSA-tooling/blob/main/docs/formats/eigen-partituur-svg.md) (moet dit
+Implementatie muziekrenderer: VSA-tooling [eigen-partituur-svg](https://github.com/orthodox-ronl/VSA-tooling/blob/main/docs/formats/eigen-partituur-svg.md) (moet dit
 document volgen); op de site maakt `scripts/build_scherm_svg.py` de plaatjes.
 SVG-export (titel uit, Source Sans 3, cues, …): VSA-tooling-stap
 `mvsa svg` / layout `muziek` — niet in deze repo.
@@ -75,7 +74,7 @@ gemaakt doet er niet toe.
 | Weergave      | Op scherm                                                                        |
 | ------------- | -------------------------------------------------------------------------------- |
 | **vsa**       | `{stam}.vsa.svg` of `{stam}.mvsa.vsa.svg` (streepjesnotatie); altijd SVG         |
-| **partituur** | `{stam}.mvsa.svg` / `.vsa.mvsa.svg` / `.mscz.svg`; Noten/Noten + VSA mag (schilder) |
+| **partituur** | `{stam}.mvsa.svg` / `.vsa.mvsa.svg` / `.mscz.svg`; Noten/Noten + VSA mag (muziekrenderer) |
 
 VSA staat voor Vereenvoudigde Slavische Accentnotatie.
 
@@ -126,14 +125,14 @@ Keuze in `localStorage` (`bibliotheek-schermstand`), **sitebreed**
 | Stand                     | Bron op scherm |
 | ------------------------- | -------------- |
 | **Standaard SVG** (default) | Sibling van de actieve weergave: `{stam}.mvsa.svg` / `.vsa.mvsa.svg` / `.vsa.svg` / `.mscz.svg` (geen ketting `*.mvsa.mscz.svg`); anders legacy bladermap-SVG. Met actieve translit-knop: bijbehorende `.translit-*.svg`. |
-| **Noten**                 | Schilder, beeld `notes` (alleen de noten): `static/scherm/<pad>/{stam}.mvsa.eigen-notes.svg`. Bouwresultaat (niet in git): `scripts/build_scherm_svg.py`. Alleen bij weergave **partituur**; geen translit. |
-| **Noten + VSA**           | Schilder, beeld `vsa-notes` (noten met VSA-notatie): `…eigen-vsa-notes.svg`, zelfde herkomst en voorwaarden. |
+| **Noten**                 | Muziekrenderer, beeld `notes` (alleen de noten): `static/scherm/<pad>/{stam}.mvsa.eigen-notes.svg`. Bouwresultaat (niet in git): `scripts/build_scherm_svg.py`. Alleen bij weergave **partituur**; geen translit. |
+| **Noten + VSA**           | Muziekrenderer, beeld `vsa-notes` (noten met VSA-notatie): `…eigen-vsa-notes.svg`, zelfde herkomst en voorwaarden. |
 
 Geen automatische wissel tussen de standen (ook niet bij S8-recite of bij
 translit-knoppen). Ontbreekt het product voor de gekozen stand, dan een
 korte melding — niet stiekem een andere keten. De keuzes Noten en
 Noten + VSA staan alleen in het menu als het plaatje bestaat. Een
-stuk waarvoor de schilder een fout geeft, krijgt een waarschuwing bij het
+stuk waarvoor de muziekrenderer een fout geeft, krijgt een waarschuwing bij het
 bouwen en toont alleen de standaard SVG.
 
 **Translit** (nav: icoonknoppen **Ксл→Latn** en **Nls→Кирл**,
@@ -189,9 +188,7 @@ Coria (`.mxl` / Oefenen) en audio horen **niet** bij de schermlook; die zitten
 in tip-icoon **♪**.
 
 Beide ketens volgen hetzelfde lookpakket in §4. Verschil is alleen *hoe* de
-tekening tot stand komt — met één **tijdelijke** uitzondering: een paar
-cue-/centreer-regels zijn nu alleen bindend voor de schilder (§4.2–4.3),
-zolang de standaard SVG via MuseScore loopt.
+tekening tot stand komt.
 
 ### 2.3 Blad-PDF: tekst en accenttekens op hun plaats
 
@@ -285,15 +282,15 @@ Nieuwe popups volgen deze regels (`static/css/site.css` blok «Popups», `static
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Catalogusblad           | Precies **één** zichtbare hoofdtitel (template-H1 uit afgeleide catalogustitel). Geen tweede dezelfde titel via `bieb titel` of een Markdown-`#` met dezelfde tekst.                                                                                                                                                                                                                                   |
 | Koormap-slot            | **Geen** template-H1. Bladtitel en rubrieken via `kop` (of afgesproken Markdown). Geen dubbele titel naast `bieb titel`.                                                                                                                                                                                                                                                                               |
-| In de partituurtekening | Geen titel/ondertitel/componist/lyricist/credits — alleen muziek (**schilder én SVG**, besluit 1). Catalogus-PDF-op-scherm mag wel een titel in het PDF-blad hebben (nood-fallback = printlook).                                                                                                                                                                                                           |
+| In de partituurtekening | Geen titel/ondertitel/componist/lyricist/credits — alleen muziek (**muziekrenderer én SVG**, besluit 1). Catalogus-PDF-op-scherm mag wel een titel in het PDF-blad hebben (nood-fallback = printlook).                                                                                                                                                                                                           |
 | Download/Print          | Nav **download-icoon** volgt translit-knoppen (`index.md.pdf` of `index.md.translit-*.pdf`). Per muziekblok: ♪-menu oefenen/beluisteren (beide weergaven als die er zijn); knop VSA/Partituur bij twee weergaven; catalogus **{}** ook Bronnen + Weergave (Standaard SVG / Noten / Noten + VSA). **Oefenen** wisselt Coria-URL mee met translit (gewoon `.mxl` ↔ `…translit.mxl`). Geen score-Download naar product-PDF. |
 
 ---
 
-## 4. Gedeeld schermpakket (schilder én standaard SVG)
+## 4. Gedeeld schermpakket (muziekrenderer én standaard SVG)
 
 Bindend voor elke partituurtekening op het scherm, ongeacht of de site de
-schilder of de standaard SVG toont. Implementatie: beide via VSA-tooling-export. Gaps aan de SVG-kant → ticket/PR in VSA-tooling, geen
+muziekrenderer of de standaard SVG toont. Implementatie: beide via VSA-tooling-export. Gaps aan de SVG-kant → ticket/PR in VSA-tooling, geen
 stille versoepeling van deze regels in de site.
 
 ### 4.1 Chrome in de partituurtekening
@@ -309,37 +306,32 @@ stille versoepeling van deze regels in de site.
 
 ### 4.2 Cues (liturgische aanwijzingen boven de noten)
 
-Doel blijft besluit 6: dezelfde wrap-/centreer-look op beide ketens. **Nu**
-zijn enkele regels alleen bindend voor de schilder; MuseScore-SVG (`mvsa svg` /
-layout `muziek`) is daar best-effort — zie de tijdelijke uitzondering
-onderaan deze paragraaf.
+Doel blijft besluit 6: dezelfde leesbare cue-look op beide ketens. De
+muziekrenderer is hier leidend (O7 in
+[eigen-partituur-svg](https://github.com/orthodox-ronl/VSA-tooling/blob/main/docs/formats/eigen-partituur-svg.md));
+de standaard SVG (MuseScore) volgt waar dat kan.
 
-| Eis                                 | Keten              | Toelichting                                                                                                                                             |
-| ----------------------------------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Juiste maat                         | Beide              | Cue hoort bij de maat van de eerste noot van die aanwijzing.                                                                                            |
-| Niet over maatstrepen / wrap        | Beide              | Cue-tekst blijft binnen de maat; bij noodzaak wrap naar twee regels (`t1` / `… t2`-achtig; MuseScore-SVG: wrap op `...`).                               |
-| Breedte / inklappen naar één regel  | **Schilder** (nu) | Eerst ruimte voor twee regels; inklappen naar **één** regel alleen als die ene regel nog past. MuseScore-SVG doet dat inklappen niet. |
-| Inklappen: onderste hoogte          | **Schilder** (nu) | Bij inklappen: onderste regel houden; één-regelcues op die onderste hoogte.                                                                             |
-| Na centreren: cues niet meeschuiven | **Schilder** (nu) | Cues blijven op de (oude) eerste-noot-positie; niet meeschuiven met de noten. Op MuseScore-SVG geen gelijk mechanisme.                                  |
+| Eis                          | Keten | Toelichting |
+| ---------------------------- | ----- | ----------- |
+| Juiste maat                  | Beide | Cue hoort bij de maat van de eerste noot van die aanwijzing. |
+| Niet over maatstrepen / wrap | Beide | Cue-tekst blijft binnen de maat; bij noodzaak wrap naar twee regels (muziekrenderer: O7; MuseScore-SVG: wrap op `...`). |
+| Hoogte                       | Beide | Onderste regel op de denkbeeldige 6e balklijn (O7). |
 
-**Tijdelijke uitzondering (MuseScore-SVG):** zolang scherm-SVG via
-**MuseScore** (`mvsa svg` / layout `muziek`) wordt gegenereerd, zijn de
-rijen hierboven gemarkeerd **Schilder** een bewuste keten-uitzondering —
-niet geschrapt uit de norm. **Zodra** MuseScore niet meer de
-SVG-generator voor het scherm is, gelden die regels weer **voor beide**
-ketens (zelfde informatiedichtheid én dezelfde cue-/centreer-look), tenzij
-een nieuw productbesluit anders zegt. Versoepel ze niet stilzwijgend als
-«voor altijd open».
+**Vervallen (stond hier als «OSMD-only»):** inklappen naar één regel en
+«cues niet meeschuiven na centreren» waren gedrag van OSMD. De
+muziekrenderer heeft die regels niet nodig: hij verdeelt breedte in de
+maat zelf (O2) en zet de cue vast boven de balk (O7). Ze zijn bewust uit de
+norm gehaald (besluit na het verwijderen van OSMD, 6 december 2026).
 
 ### 4.3 Noten, lyrics, afstand
 
 | Eis                          | Keten              | Toelichting                                                                                                                                                                                                                      |
 | ---------------------------- | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Centreren in maatbreedte     | **Schilder** (nu) | Noten (en bijbehorende lyrics/dashes) centreren in de beschikbare maatbreedte wanneer er genoeg wit links én rechts is. MuseScore-SVG: alleen `measureSpacing`, geen centreren.                                              |
+| Verdelen in maatbreedte      | Beide | Is een maat breder dan nodig, dan verdelen noten en bijbehorende lyrics de ruimte; niet links opeengepakt (muziekrenderer: O2; MuseScore-SVG: `measureSpacing`). |
 | Korte stukken                | Beide              | Geen nutteloos uitgerekte lege maten; cues en tekst blijven leesbaar.                                                                                                                                                            |
 | Lange stukken                | Beide              | Systeemovergangen blijven kloppen (ook KSL); horizontale scroll alleen als de viewport echt te smal is. De SVG schaalt mee met de kolombreedte. |
 | Wit                          | Beide              | Tussen systemen en notenbalken genoeg ruimte zodat lyrics en cues niet in elkaar lopen.                                                                                                                                          |
-| Lettergrepen over maatstreep | **Schilder** (nu) | Laatste lettergreep vóór een maatstreep en eerste erna blijven visueel gescheiden (geen «wordtte-»). Schilder: regel in eigen-partituur-svg.                                       |
+| Lettergrepen over maatstreep | Beide | Tussen maatstreep en de laatste/eerste inkt blijft zichtbare witruimte (muziekrenderer: O3, O6), dus geen «wordtte-». |
 
 Zelfde **informatiedichtheid** op beide ketens: noten, lyrics, cues,
 speelplan-navigatie; geen chrome-ruis (besluit 7). Lange recite en
@@ -347,9 +339,6 @@ same-pitch melisma volgen de print-eindvorm (S8/S13) in from-ir MusicXML
 zodat de tekening niet “één noot per lettergreep” meer toont waar het blad
 collapse heeft — zie VSA-tooling [partituur-ir](https://github.com/orthodox-ronl/VSA-tooling/blob/main/docs/plans/partituur-ir.md).
 Geen eis tot pixel-/engraving-gelijkheid buiten deze regels (besluit 2).
-De rijen gemarkeerd **Schilder** in §4.2–4.3 vallen onder dezelfde tijdelijke uitzondering
-als in §4.2 (weer beide ketens zodra de standaard SVG niet meer via MuseScore
-loopt).
 
 ### 4.4 Speelplan-bladvorm (navigatie op het blad)
 
@@ -387,13 +376,13 @@ Repro-voorbeeld volta: catalogus
 
 ## 5. Keten-specifiek (levering, geen tweede lookwereld)
 
-### 5.1 Schilder (Noten, Noten + VSA)
+### 5.1 Muziekrenderer (Noten, Noten + VSA)
 
 | Eis       | Toelichting |
 | --------- | ----------- |
 | Bron      | Sibling `{stam}.mvsa` → `scripts/build_scherm_svg.py` → `static/scherm/<pad>/{stam}.mvsa.eigen-notes.svg` en `.eigen-vsa-notes.svg` (ook per `@sectie`). Niet in git; herbouwd als bron of tooling veranderd is. |
 | Gedrag    | Volgt §4; bron van waarheid: [eigen-partituur-svg](https://github.com/orthodox-ronl/VSA-tooling/blob/main/docs/formats/eigen-partituur-svg.md). |
-| S8-recite | Eisen staan in eigen-partituur-svg (§ Recite (S8)) en worden door de schilder getest; op het **scherm** beslist alleen de {}-stand. |
+| S8-recite | Eisen staan in eigen-partituur-svg (§ Recite (S8)) en worden door de muziekrenderer getest; op het **scherm** beslist alleen de {}-stand. |
 | Lettertypen | Source Sans 3 en Edwin zitten ingebed in elke SVG (nodig omdat de SVG via `<img>` getoond wordt). |
 
 ### 5.2 Standaard SVG (default-schermstand)
@@ -401,8 +390,8 @@ Repro-voorbeeld volta: catalogus
 | Eis        | Toelichting                                                                                                                                                                                                                                                                                                                |
 | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Bron       | Sibling `{stam}.mvsa.svg` of `{stam}.vsa.svg` (preferred); legacy bladermap-SVG alleen zolang de sibling ontbreekt.                                                                                                                                                                                                        |
-| Rol        | **Default** schermstand via {}-menu. Ook bruikbaar voor `.vsa` en basispartituur-`.mscz` (de schilder doet alleen `.mvsa`).                                                                                                                                                                                                                        |
-| Look       | Zelfde pakket als §4 (titel/chrome uit, Source Sans 3, maatnummers, cues, speelplan-nav). Export: VSA-tooling layout `muziek` / MuseScore 4. Cue-inklappen / cues-niet-meeschuiven / noten-centreren: nu **best-effort** t.o.v. de schilder (§4.2–4.3); weer verplicht voor beide zodra de standaard SVG niet meer via MuseScore loopt. |
+| Rol        | **Default** schermstand via {}-menu. Ook bruikbaar voor `.vsa` en basispartituur-`.mscz` (de muziekrenderer doet alleen `.mvsa`).                                                                                                                                                                                                                        |
+| Look       | Zelfde pakket als §4 (titel/chrome uit, Source Sans 3, maatnummers, cues, speelplan-nav). Export: VSA-tooling layout `muziek` / MuseScore 4. Cues, maatverdeling en wit volgen §4.2–4.3. |
 | Kolom      | Breedte volgt de contentkolom; geen horizontale overflow buiten de kolom op oefenhoek-pagina’s (`overflow-x` begrensd).                                                                                                                                                                                                    |
 | Site-titel | Het onderdeel `muziek` zet geen extra HTML-titel.                                                                                                                                                                                                                                                                          |
 
@@ -415,12 +404,11 @@ gap-audit: VSA-tooling
 
 **Steekproef (S8 / schermstand):** catalogus `alleluia/toon-8-kiev/groningen` —
 default **SVG** toont sibling `.mvsa.svg`; via {} kun je **Noten** en
-**Noten + VSA** (schilder) kiezen om te vergelijken.
+**Noten + VSA** (muziekrenderer) kiezen om te vergelijken.
 
 Als MuseScore een §4-regel die **wel** voor beide ketens bindend is nog
 niet haalt: documenteer de gap of open een VSA-tooling-ticket — versoepel
-de eis hier niet stilzwijgend. De tijdelijke rijen **Schilder** (§4.2–4.3)
-zijn géén vrijbrief om besluit 6 voor altijd af te zwakken.
+de eis hier niet stilzwijgend.
 
 ---
 
@@ -453,10 +441,10 @@ voor elke losse `.mscz`.
 
 Per geopende catalogus- of koormap-URL:
 
-1. Juiste keten (§2): zie je standaard SVG, anders tekstblad-md / PDF; zijn Noten en Noten + VSA kiesbaar waar de schilder een plaatje maakte?
+1. Juiste keten (§2): zie je standaard SVG, anders tekstblad-md / PDF; zijn Noten en Noten + VSA kiesbaar waar de muziekrenderer een plaatje maakte?
 2. Titels (§3): geen dubbele hoofdtitel; geen titel/credits **in** de partituurtekening?
-3. Chrome gedeeld (§4.1): geen partijnamen, metronoom, maatsoort; Source Sans 3; maatnummers (minstens één per systeem, bij voorkeur begin systeem) — **op schilder én SVG**?
-4. Cues / centreren / wit (§4.2–4.3): leesbaar, niet afgekapt, niet over maatstrepen? Op de schilder: inklappen / cues niet meeschuiven / noten centreren. Op MuseScore-SVG: wrap + juiste maat volstaan nu; centreer/inklappen is best-effort tot de standaard SVG niet meer via MuseScore loopt.
+3. Chrome gedeeld (§4.1): geen partijnamen, metronoom, maatsoort; Source Sans 3; maatnummers (minstens één per systeem, bij voorkeur begin systeem) — **op muziekrenderer én SVG**?
+4. Cues / centreren / wit (§4.2–4.3): leesbaar, niet afgekapt, niet over maatstrepen? Cue op de 6e balklijn, maten gelijkmatig verdeeld, wit rond maatstrepen.
 5. Speelplan (§4.4): bij bron met `@speelplan` — zichtbare herhaal/volta/D.S./… (niet alleen in het MusicXML-bestand)? Steekproef minstens `alleluia/toon-1-kiev/groningen`.
 6. Kolom / fallback (§5–7): SVG/mscz/tekstblad zichtbaar in de kolom; geen extra site-titel door `muziek`?
 7. Download: nav-pagina-PDF; tip-icoon **♪** (en op catalogus **{}**) werken?
@@ -473,19 +461,14 @@ ook een multi-`bieb`-pagina NL+KSL).
 - CoriB (latere oefen-UI); **Oefenen** (♪) blijft externe `coria.nl`
 - Inhoud/validiteit van VSA/MVSA-bronnen (validate / tooling)
 - Layoutprofielen van MuseScore-print (`layout.cmd`, A4-PDF)
-- Pixel-perfecte gelijkheid tussen standaard SVG en schilder (bewust niet verplicht)
+- Pixel-perfecte gelijkheid tussen standaard SVG en muziekrenderer (bewust niet verplicht)
 - From-ir (alleen nog bron voor de Inzet-knop) en speelplan-generatie (VSA-tooling)
 
 **Niet meer «SVG open» (beide ketens):** Source Sans 3, cue-wrap op `...` /
 juiste maat, chrome uit (titel/partijnamen/metronoom/maatsoort),
-maatnummers — dat blijft §4 voor schilder én MuseScore-SVG.
+maatnummers — dat blijft §4 voor muziekrenderer én MuseScore-SVG.
 
-**Tijdelijk alleen schilder (niet «voor altijd open»):** cue-inklappen naar één
-regel, cues niet meeschuiven na centreren, noten+lyrics centreren in de
-maatbreedte — zie §4.2–4.3. Die regels blijven in de norm; MuseScore-SVG
-mag ze nu missen. Zodra de standaard SVG niet meer via MuseScore loopt, gelden
-ze weer voor beide ketens. Overige gaps: ticket/PR in VSA-tooling, geen
-stille site-uitzondering.
+Overige gaps: ticket/PR in VSA-tooling, geen stille site-uitzondering.
 
-Wijzigingen aan lookregels: PR op dit bestand; schilder-gedrag in
+Wijzigingen aan lookregels: PR op dit bestand; muziekrenderer-gedrag in
 VSA-tooling synchroon houden.

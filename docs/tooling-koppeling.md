@@ -2,7 +2,7 @@
 
 Normatief voor deze repo. Zie ook [AGENTS.md](../AGENTS.md).
 
-**Print-/export-contracten** (checklists, layoutprofielen, Score-IR/schilder,
+**Print-/export-contracten** (checklists, layoutprofielen, Score-IR/muziekrenderer,
 Contract-skelet, canoniciteit C1–C4, proces «nieuwe regel → naleving»)
 wonen in VSA-tooling — start bij
 [contract-index](https://github.com/orthodox-ronl/VSA-tooling/blob/main/docs/formats/contract-index.md)
@@ -104,8 +104,8 @@ Lokaal: `scripts\validate.cmd` of `check` / `check --strict`.
 Naamgeving van bronnen en afgeleiden, en welke publicatiecontroles er (gaan) zijn:
 [publicatiecontrole.md](publicatiecontrole.md).
 
-**Scherm (schilder):** de keuzes *Noten* en *Noten + VSA* in het {}-menu
-komen van de eigen schilder van VSA-tooling ([eigen-partituur-svg](https://github.com/orthodox-ronl/VSA-tooling/blob/main/docs/formats/eigen-partituur-svg.md),
+**Scherm (muziekrenderer):** de keuzes *Noten* en *Noten + VSA* in het {}-menu
+komen van de eigen muziekrenderer van VSA-tooling ([eigen-partituur-svg](https://github.com/orthodox-ronl/VSA-tooling/blob/main/docs/formats/eigen-partituur-svg.md),
 `mvsa svg --engine eigen`). `scripts/build_scherm_svg.py` maakt ze bij elke
 bouw (`build`, `serve`, `check`, Pages-CI) onder `static/scherm/` — niet in
 git. Sibling ``.mvsa.from-ir.musicxml`` (plus ``.mvsa.score-ir.json``) via

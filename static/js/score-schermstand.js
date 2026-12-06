@@ -1,6 +1,6 @@
 /**
- * Schermstand: svg (standaard), noten (eigen schilder, alleen de noten) of
- * vsa-noten (eigen schilder, noten met VSA). Default: svg. Sitebreed via
+ * Schermstand: svg (standaard), noten (eigen muziekrenderer, alleen de noten) of
+ * vsa-noten (eigen muziekrenderer, noten met VSA). Default: svg. Sitebreed via
  * localStorage — geldt op catalogus én koormap. De drie keuzeknoppen staan
  * alleen in {} op catalogus-bladen; de gekozen knop heeft aria-pressed.
  */
@@ -38,7 +38,7 @@
     var panels = root.querySelectorAll("[data-scherm]");
     if (!panels.length) return;
     var scorebron = (root.getAttribute("data-scorebron-active") || "").toLowerCase();
-    /* De eigen schilder tekent alleen partituren: bij weergave vsa blijft SVG. */
+    /* De eigen muziekrenderer tekent alleen partituren: bij weergave vsa blijft SVG. */
     var want = stand;
     if (
       root.hasAttribute("data-scorebron-dual") &&
