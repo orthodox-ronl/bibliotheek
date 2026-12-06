@@ -2,6 +2,8 @@
 title: "Afgeleiden bijwerken"
 linkTitle: "Afgeleiden"
 weight: 60
+aliases:
+  - /handleiding/partituur/6-afgeleiden/
 ---
 
 # Afgeleiden bijwerken
@@ -107,4 +109,4 @@ Meer storingen: [Als het misgaat](../../publiceren/3-als-het-misgaat/).
 horen bij de huidige `.vsa` (tenzij handmatig); preview toont geen
 verouderde-afgeleiden-banner.
 
-{{< navbuttons "Print-.mscz|/handleiding/partituur/7-print-mscz/" "Catalogus en koormap|/handleiding/publiceren/1-bladermap/" >}}
+{{< navbuttons "Print-.mscz|/handleiding/mscz/7-print-mscz/" "Catalogus en koormap|/handleiding/publiceren/1-bladermap/" >}}

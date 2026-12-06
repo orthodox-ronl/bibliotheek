@@ -47,7 +47,7 @@ Stappen: [Opnemen in de catalogus](../1-opnemen-in-catalogus/).
 
 Eindigt de bestandsnaam op `.print.mscz`? Dan hoort die **niet** door
 `scripts\layout.cmd` of `products --kinds mscz`. Zie
-[Print-.mscz](/handleiding/partituur/7-print-mscz/). Per ongeluk
+[Print-.mscz](/handleiding/mscz/7-print-mscz/). Per ongeluk
 als gewone `.mscz` gezet? Hernoem terug naar `.print.mscz` vóór de
 volgende `check`. Zet `manueel: true` op de catalogus-`index.md`
 als PDF/MXL handmatig blijven.
@@ -142,7 +142,7 @@ Of producten opnieuw: `scripts\products.cmd --kinds mscz,mvsa,vsa`
 
 | Banner | Oorzaak | Actie |
 | --- | --- | --- |
-| Basispartituur-afgeleiden | MXL/SVG passen niet bij de basispartituur-`.mscz` | [Afgeleiden](../../partituur/6-afgeleiden/) — layout + `products --kinds mscz` |
+| Basispartituur-afgeleiden | MXL/SVG passen niet bij de basispartituur-`.mscz` | [Afgeleiden](../../mscz/6-afgeleiden/) — layout + `products --kinds mscz` |
 | VSA-afgeleiden | `{stam}.vsa.svg` of `.vsa.mvsa` ontbreekt of past niet bij de `.vsa` | `scripts\products.cmd --kinds vsa`, commit bron en siblings |
 
 Op `main` faalt de build bij dezelfde situaties.

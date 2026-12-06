@@ -82,7 +82,7 @@ python scripts\render_tropaar_toon4_corpus.py --id T4-11 --pdf
 
    Daarna koormap-slot via
    [Catalogus en koormap](../../publiceren/1-bladermap/). Print-details:
-   [Print-.mscz](../../partituur/7-print-mscz/).
+   [Print-.mscz](../../mscz/7-print-mscz/).
 
 6. Fout `TemplateInstanceError`: de VSA-sopraan landt niet op de formule
    (verkeerde toon of een verplicht slot overgeslagen). De melding zegt

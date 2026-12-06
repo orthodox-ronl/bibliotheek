@@ -1,0 +1,7 @@
+{{- /* Woord met uitleg: {{< begrip "bron" >}} of {{< begrip "bron" "tekst op de pagina" >}}.
+       Gegevens: data/begrippen.yaml. Onbekend woord = bouwfout. */ -}}
+{{- $id := .Get 0 -}}
+{{- $b := index hugo.Data.begrippen $id -}}
+{{- if not $b -}}{{- errorf "begrip %q staat niet in data/begrippen.yaml (%s)" $id .Position -}}{{- end -}}
+{{- $tekst := or (.Get 1) $b.term -}}
+<a class="begrip" href="{{ "handleiding/begrippen/" | relURL }}#{{ $id }}" title="{{ replace ($b.uitleg | plainify) "`" "" }}">{{ $tekst }}</a>

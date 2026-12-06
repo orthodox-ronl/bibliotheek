@@ -69,7 +69,7 @@ manueel: true
 ```
 
 5. Eventueel koormap-slot met `bieb`. HOW:
-   [Print-.mscz](../../partituur/7-print-mscz/).
+   [Print-.mscz](../../mscz/7-print-mscz/).
 6. [Site-build](../site-build/).
 
 ## Automatisch (CI)
@@ -89,7 +89,7 @@ Geen automatische PDF/Coria uit `.print.mscz`. CI en `check` eisen geen
 
 ## Zie ook
 
-- HOW: [Print-.mscz](../../partituur/7-print-mscz/)
+- HOW: [Print-.mscz](../../mscz/7-print-mscz/)
 - Namen/publicatiecontrole: [Publicatiecontrole](/handleiding/start/publicatiecontrole/)
 
 {{< navbuttons "VSA|/handleiding/werktrajecten/vsa/" "Site-build|/handleiding/werktrajecten/site-build/" >}}

@@ -2,6 +2,8 @@
 title: "Ruw materiaal binnenhalen"
 linkTitle: "Binnenhalen"
 weight: 10
+aliases:
+  - /handleiding/partituur/1-binnenhalen/
 ---
 
 # Ruw materiaal binnenhalen
@@ -24,4 +26,4 @@ CI en vervolgstappen: [Opnemen](../../werktrajecten/opnemen-in-catalogus/).
 
 Daarna in dit Partituur-pad: [Opkuisen](../2-opkuisen/).
 
-{{< navbuttons "Werktraject Opnemen|/handleiding/werktrajecten/opnemen-in-catalogus/" "Volgende: opkuisen|/handleiding/partituur/2-opkuisen/" >}}
+{{< navbuttons "Werktraject Opnemen|/handleiding/werktrajecten/opnemen-in-catalogus/" "Volgende: opkuisen|/handleiding/mscz/2-opkuisen/" >}}

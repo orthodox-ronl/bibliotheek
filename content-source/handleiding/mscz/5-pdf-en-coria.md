@@ -2,6 +2,8 @@
 title: "Coria-.mxl en SVG maken"
 linkTitle: "Coria en SVG"
 weight: 50
+aliases:
+  - /handleiding/partituur/5-pdf-en-coria/
 ---
 
 # Coria-.mxl en SVG maken
@@ -114,4 +116,4 @@ In de catalogus liggen `.mscz`, `.mscz.mxl` en `.mscz.svg` met dezelfde
 publicatiestam; de SVG ziet er basispartituur-achtig uit; je kunt door naar
 [catalogus en koormap](../../publiceren/1-bladermap/).
 
-{{< navbuttons "Volgende: afgeleiden|/handleiding/partituur/6-afgeleiden/" >}}
+{{< navbuttons "Volgende: afgeleiden|/handleiding/mscz/6-afgeleiden/" >}}

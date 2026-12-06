@@ -52,6 +52,6 @@ fysieke uitgave voor je hebt.
 
 - Frontmatter-spec (repo): `docs\specs\vsa-frontmatter.md`
 - Werkbank-voorbeelden: `docs\voorbeelden\werkbank\`
-- Partituur-colofon / MuseScore-meta: [Standaard-.mscz](../../partituur/3-standaard-mscz/)
+- Partituur-colofon / MuseScore-meta: [Standaard-.mscz](../../mscz/3-standaard-mscz/)
 
 {{< navbuttons "Woorden|/handleiding/start/woorden/" "Publicatiecontrole|/handleiding/start/publicatiecontrole/" >}}

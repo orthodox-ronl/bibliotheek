@@ -2,6 +2,8 @@
 title: "Opkuisen"
 linkTitle: "Opkuisen"
 weight: 20
+aliases:
+  - /handleiding/partituur/2-opkuisen/
 ---
 
 # Opkuisen
@@ -223,4 +225,4 @@ Twijfel over de catalogus-id? Niet raden — vraag na en noteer in
 Volgende stap voor beide paden:
 [standaard-.mscz maken (normaliseren / layouten)](../3-standaard-mscz/).
 
-{{< navbuttons "Volgende: standaard-.mscz|/handleiding/partituur/3-standaard-mscz/" >}}
+{{< navbuttons "Volgende: standaard-.mscz|/handleiding/mscz/3-standaard-mscz/" >}}

@@ -57,7 +57,7 @@ Het commando `bieb accepteer`:
 - controleert een `.vsa` met `vsa validate` voordat die wordt opgenomen.
 
 Het script doet **niet** de muzikale opkuis in MuseScore en maakt **niet**
-automatisch PDF/Coria — dat blijft [Coria en SVG](../../partituur/5-pdf-en-coria/)
+automatisch PDF/Coria — dat blijft [Coria en SVG](../../mscz/5-pdf-en-coria/)
 of [VSA](../../vsa/).
 
 ## Stap voor stap
@@ -116,7 +116,7 @@ scripts\check.cmd --strict
 | `.vsa` | Ja | Script runt `vsa validate` |
 | `naam.print.mscz` | Ja | Print-vel; PDF meestal handmatig |
 | `.pdf` of `.mxl` **naast** basispartituur of VSA | Ja | Meenemen in dezelfde opdracht |
-| Alleen een `.mxl` (Capella/ CapToMusic) | Nee | Eerst [opkuisen](../../partituur/2-opkuisen/) |
+| Alleen een `.mxl` (Capella/ CapToMusic) | Nee | Eerst [opkuisen](../../mscz/2-opkuisen/) |
 | `.cap` / `.capx` / `.musicxml` | Nee | Eerst omzetten via de partituurstraat |
 
 ## Lege plek reserveren (stub)
@@ -136,7 +136,7 @@ Dan wordt `publicatiestatus` standaard `voorzien`.
 | ongeldig catalogus-id | Drie lagen, kleine letters; bestaand id via [Zoeken](/overzichten/zoeken/), Hemelum-naslag via [Id-register](/overzichten/id-register/) |
 | doel bestaat al | Bewust overschrijven: zelfde opdracht met `--force`, of ander id |
 | vsa validate faalde | `.vsa` eerst herstellen; pas daarna opnieuw accepteren |
-| formaat weigert / alleen .mxl | Terug naar [partituur](../../partituur/); niet forceren in de catalogus |
+| formaat weigert / alleen .mxl | Terug naar [partituur](../../mscz/); niet forceren in de catalogus |
 | alias-variant | Partituur hoort bij de canonieke variant; zie [Catalogus en koormappen](../../start/catalogus-en-koormappen/) |
 
 Meer storingen: [Als het misgaat](../3-als-het-misgaat/).

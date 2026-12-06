@@ -36,7 +36,7 @@ from sync_mscz_products import (
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 STATUS_PATH = REPO_ROOT / "data" / "mscz-product-status.json"
-FIX_PAGE = "/handleiding/partituur/5-pdf-en-coria/"
+FIX_PAGE = "/handleiding/mscz/5-pdf-en-coria/"
 
 
 @dataclass

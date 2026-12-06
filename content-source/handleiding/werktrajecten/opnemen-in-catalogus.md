@@ -64,7 +64,7 @@ horen bij [Basispartituur](../basispartituur/) of [VSA](../vsa/).
 > **Let op:** opkuisen is fase-afhankelijk — in de
 > [Werkbank](../../start/werkbank/) zwaar (Capella → `_werk`), in de
 > [Catalogus](../../start/catalogus/) alleen gericht herstel. HOW’s:
-> [Partituur](../../partituur/) en [VSA](../../vsa/).
+> [Partituur](../../mscz/) en [VSA](../../vsa/).
 
 1. Kopieer het bestand naar
    `content-source\input\<herkomst>\`
@@ -130,7 +130,7 @@ productbestanden moet jij lokaal maken en **meecommitten**.
 
 ## Zie ook
 
-- HOW: [Ruw materiaal binnenhalen (Partituur)](../../partituur/1-binnenhalen/)
+- HOW: [Ruw materiaal binnenhalen (Partituur)](../../mscz/1-binnenhalen/)
   (doorverwijzing; canonieke plek is deze werktrajectpagina)
 - HOW: [Opnemen (Publiceren)](../../publiceren/1-opnemen-in-catalogus/)
 - [Zoeken](/overzichten/zoeken/) (bestaand id); [Id-register](/overzichten/id-register/) (Hemelum-naslag)

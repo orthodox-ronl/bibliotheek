@@ -2,6 +2,8 @@
 title: "Standaard-.mscz maken"
 linkTitle: "Standaard-.mscz"
 weight: 30
+aliases:
+  - /handleiding/partituur/3-standaard-mscz/
 ---
 
 # Standaard- / basispartituur-`.mscz` maken (normaliseren / layouten)
@@ -183,4 +185,4 @@ Je hebt een `.mscz` in `_werk\<stam>\` (of al in de catalogus) die:
 
 Volgende stap: [reviewen en opnieuw normaliseren](../4-reviewen/).
 
-{{< navbuttons "Volgende: reviewen|/handleiding/partituur/4-reviewen/" >}}
+{{< navbuttons "Volgende: reviewen|/handleiding/mscz/4-reviewen/" >}}

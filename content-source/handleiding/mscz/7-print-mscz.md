@@ -2,6 +2,8 @@
 title: "Print-.mscz (koormap-vel)"
 linkTitle: "Print-.mscz"
 weight: 70
+aliases:
+  - /handleiding/partituur/7-print-mscz/
 ---
 
 # Print-`.mscz` (koormap-vel)
@@ -90,4 +92,4 @@ De catalogusmap bevat `*.print.mscz` en PDF (plus eventueel handmatige `.mxl` /
 verwijst ernaar; check klaagt niet over ontbrekende automatische Coria voor
 dit printvel.
 
-{{< navbuttons "Terug: afgeleiden|/handleiding/partituur/6-afgeleiden/" "Handleiding|/handleiding/" >}}
+{{< navbuttons "Terug: afgeleiden|/handleiding/mscz/6-afgeleiden/" "Handleiding|/handleiding/" >}}

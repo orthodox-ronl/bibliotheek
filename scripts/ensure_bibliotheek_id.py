@@ -22,7 +22,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_ROOT = REPO_ROOT / "content-source" / "catalogus"
 _BIB_ID_LABEL = "Bibliotheek-id:"
 _ID_PART = re.compile(r"^[a-z0-9_-]+$")
-FIX_PAGE = "/handleiding/partituur/3-standaard-mscz/"
+FIX_PAGE = "/handleiding/mscz/3-standaard-mscz/"
 
 
 def _running_in_ci() -> bool:
