@@ -59,14 +59,14 @@ Na <strong>elke</strong> wijziging in MuseScore draai je stap 2 opnieuw.</p></li
 . Het plaatje en het Coria-bestand maakt
 de <a class=begrip href=/bibliotheek/preview/handleiding/begrippen/#ci title="De automatische controle- en bouwstraat op GitHub (GitHub Actions). Hij draait bij elke wijziging, controleert de bibliotheek en maakt de producten die je lokaal niet maakt (zoals de plaatjes uit MuseScore).">CI</a>
 voor je.</p></li></ol></section><section class="niveau-blok niveau-opties" data-niveau=opties><p class=niveau-label>Alle opties</p><div class=table-scroll><table><thead><tr><th>Doel</th><th>Gereedschap</th><th>Opmerking</th></tr></thead><tbody><tr><td>Opmaak toepassen (A4, fonts, reciteertoon, copyright, colofon)</td><td><code>scripts\layout.cmd</code> (tooling: <code>mscz normalize</code>)</td><td>Wijzigt een <code>.mscz</code> in-place zonder <code>-o</code>; opnieuw draaien mag</td></tr><tr><td>Een map in een keer</td><td><code>scripts\layout.cmd &lt;map></code></td><td>Vraagt bevestiging met geschatte duur, <code>-y</code> slaat dat over; <code>*.print.mscz</code> wordt overgeslagen</td></tr><tr><td>Catalogus-id in het colofon</td><td><code>--id zangstuk/variant/uitvoeringsvorm</code></td><td>Anders afgeleid uit het pad onder <code>catalogus\</code> (alleen bij een bron)</td></tr><tr><td>Bronvermelding</td><td><code>--bron "Liturgikon, p.58"</code></td><td>Zonder vlag uit <code>bron.uitgangspunt</code> van een <code>.vsa</code>/<code>.mvsa</code> ernaast; korte namen: <a href=../../start/uitgave-bronnen/>Uitgave-bronnen</a></td></tr><tr><td>Controleren of <code>.mscz</code> en <code>.mvsa</code> bij elkaar passen</td><td><code>mscz compare</code></td><td>Voor wie ook een tekstvorm bijhoudt</td></tr><tr><td>Platte tekst voor zoeken</td><td><code>mscz text</code></td><td></td></tr></tbody></table></div><p>Regels voor het bestand: bestandsnaam zonder spaties (publicatiestam); een naam die eindigt op <code>.print.mscz</code> is
-een koormap-vel en wordt niet genormaliseerd (<a href=../7-print-mscz/>Print-.mscz</a>
+een koormap-vel en wordt niet genormaliseerd (<a href=../print-mscz/>Print-.mscz</a>
 ); in een map met <code>manueel: true</code>
 maak je zelf de afgeleiden (<a href=../../handmatig/>Handmatig</a>
 ). Alle opties en termen: <a href=../naslag/>Naslag</a>
 . Het
-volledige stappenplan, met opkuisen en reviewen: <a href=../3-standaard-mscz/>Standaard-.mscz maken</a>
+volledige stappenplan, met opkuisen en reviewen: <a href=../standaard-mscz/>Standaard-.mscz maken</a>
 en
-<a href=../4-reviewen/>Reviewen</a>
+<a href=../reviewen/>Reviewen</a>
 .</p></section><p><strong>Klaar als:</strong> het bestand na <code>scripts\layout.cmd</code> in MuseScore klopt en je het opnieuw hebt genormaliseerd na je laatste wijziging.</p><div class=nav-buttons><a class=btn href=/bibliotheek/preview/handleiding/mscz/>MuseScore
 </a><a class=btn href=/bibliotheek/preview/handleiding/mscz/binnenhalen/>Binnenhalen</a></div></main><div id=score-audio-bar class=score-audio-bar hidden><div class=score-audio-bar-inner><p class=score-audio-bar-title id=score-audio-bar-title></p><div class=score-audio-bar-row><button type=button class="score-audio-bar-btn score-audio-bar-play" aria-label=Pauzeren aria-controls=score-audio-bar-element aria-pressed=true>
 <span class="score-audio-bar-icon score-audio-bar-icon--pause" aria-hidden=true>❚❚</span>

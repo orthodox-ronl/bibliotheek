@@ -138,7 +138,7 @@ uitvoeringsvorm-label is (waarschuwing; met &lt;code&gt;--strict&lt;/code&gt; fo
 (leaf/variant/zangstuk, met overerving); waarschuwing als SVG of
 &lt;code&gt;index.md.pdf&lt;/code&gt; de stempel mist terwijl de markering aan staat (fout
 met &lt;code&gt;--strict&lt;/code&gt;). Handleiding:
-&lt;a href="../../publiceren/2-status-en-check/"&gt;Status en check&lt;/a&gt;
+&lt;a href="../../publiceren/status-en-check/"&gt;Status en check&lt;/a&gt;
 
 Stempel- en watermerkproblemen komen ook in &lt;code&gt;data\check-fixlist.json&lt;/code&gt;
 (via &lt;code&gt;python scripts\check_gebreken.py --write-status&lt;/code&gt;, vóór de
@@ -365,7 +365,7 @@ Coria-fingerprints. Zelfde nabewerking (niet bij &lt;code&gt;--dry-run&lt;/code&
 &lt;code&gt;--skip-post&lt;/code&gt;): gebreken-stempels op sibling-SVG’s onder de root,
 volgens effectieve frontmatter &lt;code&gt;gebreken&lt;/code&gt; op leaf, variant- of
 zangstuk-&lt;code&gt;_index&lt;/code&gt; (overerving; zie
-&lt;a href="../../publiceren/2-status-en-check/"&gt;Status en check&lt;/a&gt;
+&lt;a href="../../publiceren/status-en-check/"&gt;Status en check&lt;/a&gt;
 ).&lt;/p&gt;</description></item><item><title>products — mscz</title><link>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/scripts/mscz-products/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/scripts/mscz-products/</guid><description>&lt;h1 id="name"&gt;NAME&lt;/h1&gt;
 &lt;p&gt;&lt;code&gt;scripts\products.cmd --kinds mscz&lt;/code&gt; — Coria-&lt;code&gt;.mxl&lt;/code&gt; en scherm-SVG maken bij een basispartituur-&lt;code&gt;.mscz&lt;/code&gt;&lt;/p&gt;
 &lt;h1 id="synopsis"&gt;SYNOPSIS&lt;/h1&gt;

@@ -263,7 +263,7 @@ herkomststempel); CI genereert die niet, jij wel lokaal (de blad-PDF&amp;rsquo;s
 GitHub wel zelf)&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Gebreken&lt;/strong&gt; = &lt;code&gt;gebreken: true&lt;/code&gt; op catalogus-leaf of variant-/zangstuk-&lt;code&gt;_index&lt;/code&gt;
 (overerving; rode stempel op scherm/SVG/PDF) — zie
-&lt;a href="https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/publiceren/2-status-en-check/"&gt;Status en check&lt;/a&gt;
+&lt;a href="https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/publiceren/status-en-check/"&gt;Status en check&lt;/a&gt;
 ; niet hetzelfde
 als publicatiestatus of manueel&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Handmatig&lt;/strong&gt; = &lt;code&gt;manueel: true&lt;/code&gt; op &lt;code&gt;index.md&lt;/code&gt; (vervangt het
@@ -419,7 +419,7 @@ Navigatielabels: &lt;em&gt;Groningen 1&lt;/em&gt;, &lt;em&gt;Groningen 2&lt;/em&
 &lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;geldigheidscontrole&lt;/strong&gt; = &lt;code&gt;vsa validate&lt;/code&gt; / &lt;code&gt;mvsa validate&lt;/code&gt; / …&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;manueel&lt;/strong&gt; / &lt;strong&gt;manual&lt;/strong&gt; = frontmatter op catalogus-&lt;code&gt;index.md&lt;/code&gt; (&lt;code&gt;manueel: true&lt;/code&gt; of &lt;code&gt;manual: true&lt;/code&gt;): PDF/MXL niet auto-bijwerken&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;gebreken&lt;/strong&gt; = frontmatter op catalogus-leaf of variant-/zangstuk-&lt;code&gt;_index&lt;/code&gt; (&lt;code&gt;gebreken: true&lt;/code&gt; / &lt;code&gt;false&lt;/code&gt;): ernstige inhoudsfouten met overerving naar leaves; vaste stempel op scherm, SVG en &lt;code&gt;index.md.pdf&lt;/code&gt; — zie &lt;a href="https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/publiceren/2-status-en-check/"&gt;Status en check&lt;/a&gt;
+&lt;li&gt;&lt;strong&gt;gebreken&lt;/strong&gt; = frontmatter op catalogus-leaf of variant-/zangstuk-&lt;code&gt;_index&lt;/code&gt; (&lt;code&gt;gebreken: true&lt;/code&gt; / &lt;code&gt;false&lt;/code&gt;): ernstige inhoudsfouten met overerving naar leaves; vaste stempel op scherm, SVG en &lt;code&gt;index.md.pdf&lt;/code&gt; — zie &lt;a href="https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/publiceren/status-en-check/"&gt;Status en check&lt;/a&gt;
 &lt;/li&gt;
 &lt;li&gt;&lt;code&gt;.mxl&lt;/code&gt; / &lt;code&gt;.mvsa.mxl&lt;/code&gt; / &lt;code&gt;.mscz.mxl&lt;/code&gt; = MusicXML voor Coria (&lt;strong&gt;afgeleide&lt;/strong&gt;; niet terug importeren om te layouten)&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;index.md.pdf&lt;/code&gt; = de blad-PDF achter het &lt;strong&gt;download-icoon&lt;/strong&gt;; losse A4-PDF&amp;rsquo;s per uitvoeringsvorm worden niet meer gemaakt&lt;/li&gt;

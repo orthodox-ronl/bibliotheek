@@ -56,12 +56,12 @@ Meerdere producten van hetzelfde type in één map → expliciete
 doelvorm (zie <a href=/bibliotheek/preview/handleiding/start/publicatiecontrole/>Publicatiecontrole</a>
 ).</p><h2 id=wanneer-wel--wanneer-niet>Wanneer wel / wanneer niet</h2><div class=table-scroll><table><thead><tr><th>Wel</th><th>Niet</th></tr></thead><tbody><tr><td>Gewoon oefenmateriaal: één tekst, standaardlayout, automatische Coria</td><td>Bestandsnaam eindigt op <code>.print.mscz</code> → <a href=../print-vel/>Print-vel</a></td></tr><tr><td>Na opkuisen, <code>layout</code>, en review</td><td>Ruwe Capella-<code>.mxl</code> zonder basispartituur</td></tr><tr><td></td><td>Alleen eenstemmige tekst → <a href=../vsa/>VSA</a></td></tr></tbody></table></div><h2 id=volgorde-bestanden>Volgorde (bestanden)</h2><ol><li>Ruw materiaal via <a href=../opnemen-in-catalogus/>Opnemen</a>
 (of al in
-<code>_werk\</code>). Inhoudelijk opkuisen: <a href=../../mscz/2-opkuisen/>Opkuisen</a>
+<code>_werk\</code>). Inhoudelijk opkuisen: <a href=../../mscz/opkuisen/>Opkuisen</a>
 .</li><li>Normaliseren naar basispartituur-standaard:</li></ol><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-cmd data-lang=cmd><span style=display:flex><span>scripts\layout.cmd pad\naar\bestand.mscz
-</span></span></code></pre></div><p>HOW: <a href=../../mscz/3-standaard-mscz/>Standaard-.mscz</a>
+</span></span></code></pre></div><p>HOW: <a href=../../mscz/standaard-mscz/>Standaard-.mscz</a>
 .
 3. Review in MuseScore 4, daarna opnieuw <code>layout</code> indien nodig.
-HOW: <a href=../../mscz/4-reviewen/>Reviewen</a>
+HOW: <a href=../../mscz/reviewen/>Reviewen</a>
 .
 4. Bestand in de catalogus (als dat nog niet zo is):
 <code>bieb accepteer</code> — zie <a href=../opnemen-in-catalogus/>Opnemen</a>
@@ -69,16 +69,18 @@ HOW: <a href=../../mscz/4-reviewen/>Reviewen</a>
 5. Catalogus-id in colofon/meta (lokaal vaak al via <code>check</code>):</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-cmd data-lang=cmd><span style=display:flex><span>scripts\ensure-bibliotheek-id.cmd
 </span></span></code></pre></div><ol start=6><li>Coria-<code>.mxl</code> en scherm-SVG exporteren:</li></ol><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-cmd data-lang=cmd><span style=display:flex><span>scripts\products.cmd --kinds mscz content-source\catalogus\trisagion\8a-nederlands\hemelum
 </span></span></code></pre></div><p>Of heel <code>content-source</code>. <code>--force</code> als producten ouder zijn dan de
-<code>.mscz</code>. HOW: <a href=../../mscz/5-pdf-en-coria/>Coria en SVG</a>
+<code>.mscz</code>. HOW: <a href=../../mscz/pdf-en-coria/>Coria en SVG</a>
 .
 7. Site zichtbaar maken: <a href=../site-build/>Site-build</a>
 .</p><p>Voorbeeldbladermap:
 <code>content-source\catalogus\trisagion\8a-nederlands\hemelum\</code>.</p><h2 id=automatisch-ci>Automatisch (CI)</h2><p>Op GitHub Actions (workflow <code>pages.yml</code>):</p><ul><li><strong>Wel:</strong> <code>check_mscz_products.py</code> en <code>ensure_bibliotheek_id.py --check-only</code>
 controleren of MXL/SVG bij de <code>.mscz</code> passen en of het catalogus-id
-klopt.</li><li><strong>Niet:</strong> MuseScore-export (<code>products --kinds mscz</code>). CI heeft geen MuseScore 4.
-Verouderde of ontbrekende producten laten de build <strong>falen</strong> — jij
-vernieuwt ze lokaal met <code>products --kinds mscz</code> en commit MXL/SVG mee.</li></ul><p><code>check</code> schrijft die producten niet. Ontbrekende catalogus-ids zet je
-met <code>ensure-bibliotheek-id</code>; <code>check</code> meldt ze alleen.</p><h2 id=handmatig>Handmatig</h2><div class=table-scroll><table><thead><tr><th>Situatie</th><th>Commando</th><th>Man-page</th></tr></thead><tbody><tr><td>Layout / normaliseren</td><td><code>scripts\layout.cmd</code> <code>&lt;pad></code></td><td><a href=../../scripts/layout/>layout</a></td></tr><tr><td>PDF + Coria</td><td><code>scripts\products.cmd --kinds mscz</code> <code>[map]</code></td><td><a href=../../scripts/mscz-products/>products (mscz)</a></td></tr><tr><td>Catalogus-id in <code>.mscz</code></td><td><code>scripts\ensure-bibliotheek-id.cmd</code></td><td><a href=../../scripts/ensure-bibliotheek-id/>ensure-bibliotheek-id</a></td></tr><tr><td>Alles vóór commit</td><td><code>scripts\check.cmd --strict</code></td><td><a href=../../scripts/check/>check</a></td></tr></tbody></table></div><h2 id=zie-ook>Zie ook</h2><ul><li><a href=../../mscz/6-afgeleiden/>Afgeleiden</a></li><li><a href=/bibliotheek/preview/handleiding/start/publicatiecontrole/>Publicatiecontrole</a></li></ul><div class=nav-buttons><a class=btn href=/bibliotheek/preview/handleiding/werktrajecten/opnemen-in-catalogus/>Opnemen
+klopt.</li><li><strong>Niet:</strong> MuseScore-export lokaal (<code>products --kinds mscz</code>). De workflow «Producten in CI» maakt
+MXL en SVG voor een <code>.mscz</code> en zet ze in een pull request die jij merget; lokaal meldt <code>check</code>
+«wacht op CI». Lokaal afdwingen kan met <code>--force-musescore</code> of <code>BIEB_MUSESCORE_LOKAAL=1</code>;
+zie <a href=/bibliotheek/preview/handleiding/start/producten-pc-en-github/>Pc en GitHub</a>
+.</li></ul><p><code>check</code> schrijft die producten niet. Ontbrekende catalogus-ids zet je
+met <code>ensure-bibliotheek-id</code>; <code>check</code> meldt ze alleen.</p><h2 id=handmatig>Handmatig</h2><div class=table-scroll><table><thead><tr><th>Situatie</th><th>Commando</th><th>Man-page</th></tr></thead><tbody><tr><td>Layout / normaliseren</td><td><code>scripts\layout.cmd</code> <code>&lt;pad></code></td><td><a href=../../scripts/layout/>layout</a></td></tr><tr><td>PDF + Coria</td><td><code>scripts\products.cmd --kinds mscz</code> <code>[map]</code></td><td><a href=../../scripts/mscz-products/>products (mscz)</a></td></tr><tr><td>Catalogus-id in <code>.mscz</code></td><td><code>scripts\ensure-bibliotheek-id.cmd</code></td><td><a href=../../scripts/ensure-bibliotheek-id/>ensure-bibliotheek-id</a></td></tr><tr><td>Alles vóór commit</td><td><code>scripts\check.cmd --strict</code></td><td><a href=../../scripts/check/>check</a></td></tr></tbody></table></div><h2 id=zie-ook>Zie ook</h2><ul><li><a href=../../mscz/afgeleiden/>Afgeleiden</a></li><li><a href=/bibliotheek/preview/handleiding/start/publicatiecontrole/>Publicatiecontrole</a></li></ul><div class=nav-buttons><a class=btn href=/bibliotheek/preview/handleiding/werktrajecten/opnemen-in-catalogus/>Opnemen
 </a><a class=btn href=/bibliotheek/preview/handleiding/werktrajecten/vsa/>VSA</a></div></main><div id=score-audio-bar class=score-audio-bar hidden><div class=score-audio-bar-inner><p class=score-audio-bar-title id=score-audio-bar-title></p><div class=score-audio-bar-row><button type=button class="score-audio-bar-btn score-audio-bar-play" aria-label=Pauzeren aria-controls=score-audio-bar-element aria-pressed=true>
 <span class="score-audio-bar-icon score-audio-bar-icon--pause" aria-hidden=true>❚❚</span>
 <span class="score-audio-bar-icon score-audio-bar-icon--play" aria-hidden=true>▶</span>

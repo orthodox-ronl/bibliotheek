@@ -60,7 +60,7 @@
 &lt;li&gt;Neem het op: &lt;code&gt;scripts\bieb.cmd accepteer&lt;/code&gt; (&lt;a href="../../werktrajecten/opnemen-in-catalogus/"&gt;Opnemen&lt;/a&gt;
 ).&lt;/li&gt;
 &lt;li&gt;Op de catalogus-&lt;code&gt;index.md&lt;/code&gt; staat &lt;code&gt;manueel: true&lt;/code&gt;. De pagina toont dan een gele beheerdersmelding; dat is goed.&lt;/li&gt;
-&lt;li&gt;Zet in de koormap de shortcode &lt;code&gt;bieb&lt;/code&gt; met het catalogus-id (&lt;a href="../../publiceren/1-bladermap/"&gt;Catalogus en koormap&lt;/a&gt;
+&lt;li&gt;Zet in de koormap de shortcode &lt;code&gt;bieb&lt;/code&gt; met het catalogus-id (&lt;a href="../../publiceren/bladermap/"&gt;Catalogus en koormap&lt;/a&gt;
 ).&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;scripts\check.cmd --strict&lt;/code&gt;. De publicatiecontrole slaat deze map over.&lt;/li&gt;
 &lt;li&gt;Leg alles vast (&lt;a class="begrip" href="https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/begrippen/#commit" title="Je wijzigingen vastleggen in git, met een korte beschrijving. Pas na een commit en push kan de CI ze oppikken."&gt;commit&lt;/a&gt;

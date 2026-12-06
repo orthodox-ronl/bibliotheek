@@ -63,7 +63,9 @@ Voor lyrics en Beluisteren-mp3 eist <code>check</code> wél bibliotheek-stempels
 daarom zet dit script die stempels meteen na de tooling-export en werkt
 de meta-hashes bij. Optionele A4-PDF nog via <code>mvsa pdf</code> (layout
 <code>partituur</code>, catalogus-id uit het bladermap-pad). Geen fork van
-VSA-tooling-exportlogica.</p><p>CI genereert deze producten niet; jij wel lokaal, daarna committen. Zonder
+VSA-tooling-exportlogica.</p><p>De notenplaatjes (SVG, ook transliteratie en secties) maakt de CI; <code>.mxl</code> en Score-IR/from-ir maak je lokaal en
+commit je met de bron (zie <a href=/bibliotheek/preview/handleiding/start/producten-pc-en-github/>Pc en GitHub</a>
+). Zonder
 MuseScore vernieuwt het script <code>.mxl</code> en Score-IR/from-ir (<code>--skip-svg</code>)
 en meldt het ontbrekende PDF’s en SVG’s.</p><h1 id=options>OPTIONS</h1><div class=table-scroll><table><thead><tr><th>Optie</th><th>Betekenis</th></tr></thead><tbody><tr><td><code>--force</code></td><td>Bestaande producten overschrijven</td></tr><tr><td><code>--dry-run</code></td><td>Alleen tonen wat er zou gebeuren</td></tr></tbody></table></div><h1 id=examples>EXAMPLES</h1><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-cmd data-lang=cmd><span style=display:flex><span>scripts\products.cmd --kinds mvsa
 </span></span><span style=display:flex><span>scripts\products.cmd --kinds mvsa content-source\catalogus\ektinia\vrede\hemelum --force
