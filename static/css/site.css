@@ -3800,3 +3800,86 @@ table.begrippen th[scope="row"] {
   text-align: left;
   vertical-align: top;
 }
+
+/* Zoeken in de handleiding */
+.handleiding-zoek-treffer {
+  padding: 0.45rem 0;
+  border-top: 1px solid var(--border-color, #ddd);
+  font-size: 0.92rem;
+}
+.handleiding-zoek-sectie {
+  font-size: 0.78rem;
+  color: #555;
+}
+.handleiding-zoek-fragment {
+  color: #333;
+  overflow-wrap: anywhere;
+}
+.handleiding-zoek-fragment mark {
+  background: #fff3a8;
+  padding: 0 0.1em;
+}
+
+/* Uitleg-popups (begrip, formaat) */
+a.uitleg.formaat {
+  color: inherit;
+  text-decoration: underline dotted #2f5d8a;
+  text-underline-offset: 0.18em;
+  cursor: help;
+}
+a.uitleg.formaat:hover,
+a.uitleg.formaat:focus {
+  text-decoration-style: solid;
+}
+.uitleg-popup {
+  position: fixed;
+  z-index: 200;
+  max-width: min(24rem, calc(100vw - 1rem));
+  padding: 0.55rem 0.7rem;
+  background: #fff;
+  color: #222;
+  border: 1px solid #2f5d8a;
+  border-radius: 4px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+  font-size: 0.85rem;
+  line-height: 1.4;
+  pointer-events: none;
+}
+.uitleg-popup[hidden] {
+  display: none;
+}
+
+/* Commando's: uitklapbaar */
+.commandos-knop {
+  margin: 0 0 0.5rem;
+}
+details.commando {
+  border: 1px solid var(--border-color, #ccc);
+  border-radius: 4px;
+  margin: 0.35rem 0;
+  background: #fff;
+}
+details.commando > summary {
+  cursor: pointer;
+  padding: 0.45rem 0.7rem;
+}
+details.commando[open] > summary {
+  background: #eef3f8;
+  border-bottom: 1px solid var(--border-color, #ccc);
+}
+.commando-kort {
+  color: #444;
+}
+.commando-inhoud {
+  padding: 0.2rem 0.9rem 0.6rem;
+}
+
+/* Handleiding: tabellen zonder eigen scrollbalk (breed mag zijwaarts schuiven) */
+body[data-sectie="handleiding"] .table-scroll {
+  max-height: none;
+  overflow-y: visible;
+  scrollbar-gutter: auto;
+}
+body[data-sectie="handleiding"] .table-scroll thead th {
+  position: static;
+}

@@ -38,7 +38,7 @@ niet hetzelfde als losse gereedschappen (bijvoorbeeld `vsa pdf`).
 | --- | --- |
 | Producten uit `.mscz` (Coria-`.mxl` en SVG) en SVG's uit `.mvsa` (ook transliteratie en secties) | Alleen de CI ("Producten in CI"). Lokaal slaan `fix` en `products` ze over en meldt `check` "wacht op CI". Overrides: `--force-musescore`, `BIEB_MUSESCORE_LOKAAL=1`. |
 | Blad-PDF's (`index.md.pdf`) | De Pages-bouw (GitHub). Lokaal alleen met `scripts\pdf.cmd` of `BIEB_PDF_LOKAAL=1`. |
-| Overige producten (o.a. `.vsa.svg`, `.vsa.mvsa`, Score-IR en schermpartituur uit `.mvsa`) | Lokaal met `scripts\products.cmd`; daarna bron en producten samen committen. |
+| Overige producten (o.a. {{< formaat "vsa-svg" >}}, {{< formaat "vsa-mvsa" >}}, de schermpartituur {{< formaat "from-ir" >}} uit `.mvsa`) | Lokaal met `scripts\products.cmd`; daarna bron en producten samen committen. |
 
 Zie ook [products](../scripts/products/) en [check](../scripts/check/). Wat
 op jouw pc nog moet gebeuren, laat `scripts\plan.cmd` zien.
@@ -47,43 +47,43 @@ op jouw pc nog moet gebeuren, laat `scripts\plan.cmd` zien.
 
 | Naar | Waarom | Commando | Let op |
 | --- | --- | --- | --- |
-| `.vsa.svg` | Het plaatje op de pagina | `vsa svg` (standaard via `products --kinds vsa`) | Opties voor transliteratie: `--translit`, `--translit-modus`, `--translit-alleen` |
-| `.vsa.mvsa` | Meerstemmige schets (SATB) voor Oefenen en Beluisteren | `vsa mvsa --template ...` | Schets: controleren; `--melody` kiest de melodiestem |
-| MusicXML (`.mxl`) | Playback, bijvoorbeeld voor Coria | `vsa mxl` | Optioneel `--syllabify` |
-| `.mp3` (ook `.ogg`, `.wav`) | Beluisteren | `vsa audio` (standaard via `products --kinds audio`) | Gebruikt MuseScore |
-| PDF (partituur) | Een afdruk voor jezelf | `vsa pdf` | Los gereedschap, geen standaardproduct |
+| {{< formaat "vsa-svg" >}} | Het plaatje op de pagina | `vsa svg` (standaard via `products --kinds vsa`) | Opties voor transliteratie: `--translit`, `--translit-modus`, `--translit-alleen` |
+| {{< formaat "vsa-mvsa" >}} | Meerstemmige schets (SATB) voor Oefenen en Beluisteren | `vsa mvsa --template ...` | Schets: controleren; `--melody` kiest de melodiestem |
+| {{< formaat "mxl" "MusicXML (.mxl)" >}} | Playback, bijvoorbeeld voor Coria | `vsa mxl` | Optioneel `--syllabify` |
+| {{< formaat "mp3" >}} (ook {{< formaat "ogg" >}}, {{< formaat "wav" >}}) | Beluisteren | `vsa audio` (standaard via `products --kinds audio`) | Gebruikt MuseScore |
+| {{< formaat "pdf" "PDF" >}} (partituur) | Een afdruk voor jezelf | `vsa pdf` | Los gereedschap, geen standaardproduct |
 
 ## Van `.mvsa`
 
 | Naar | Waarom | Commando | Let op |
 | --- | --- | --- | --- |
-| `.mvsa` (opnieuw) | Schrijfwijze rechtzetten, transponeren, lettergreepstreepjes | `mvsa normalize`, `transpose --to`, `kuiser`, `syllabify` | `--dry-run` eerst |
-| MusicXML (`.mxl`) | Playback | `mvsa mxl` | Coria-product |
-| Score-IR / schermpartituur | Notatie op het scherm | `mvsa score-ir` | Standaardproduct |
-| `.mscz` | In MuseScore verder werken | `mvsa mscz` | `--layout` kiest het profiel |
-| PDF | Afdruk | `mvsa pdf` | MuseScore nodig |
-| SVG | Plaatje voor koormap | `mvsa svg` | Door de CI gemaakt (zie boven) |
-| `.mp3` / `.ogg` / `.wav` | Beluisteren | `mvsa mp3` enz. | |
-| `.vsa` | Een stem als eenstemmig stuk | `mvsa vsa --voice ID` | Regels E1-E6 |
+| {{< formaat "mvsa" >}} (opnieuw) | Schrijfwijze rechtzetten, transponeren, lettergreepstreepjes | `mvsa normalize`, `transpose --to`, `kuiser`, `syllabify` | `--dry-run` eerst |
+| {{< formaat "mxl" "MusicXML (.mxl)" >}} | Playback | `mvsa mxl` | Coria-product |
+| Schermpartituur ({{< formaat "from-ir" >}}) | Notatie op het scherm en de Inzet-knop | `mvsa score-ir --musicxml` | Lokaal; het tussenbestand {{< formaat "score-ir" >}} staat niet in git |
+| {{< formaat "mscz" >}} | In MuseScore verder werken | `mvsa mscz` | `--layout` kiest het profiel |
+| {{< formaat "pdf" "PDF" >}} | Afdruk | `mvsa pdf` | MuseScore nodig |
+| {{< formaat "svg" "SVG" >}} | Plaatje voor koormap | `mvsa svg` | Door de CI gemaakt (zie boven) |
+| {{< formaat "mp3" >}} / {{< formaat "ogg" >}} / {{< formaat "wav" >}} | Beluisteren | `mvsa mp3` enz. | |
+| {{< formaat "vsa" >}} | Een stem als eenstemmig stuk ({{< formaat "mvsa-vsa" >}}) | `mvsa vsa --voice ID` | Regels E1-E6 |
 
 ## Van `.mscz`
 
 | Naar | Waarom | Commando | Let op |
 | --- | --- | --- | --- |
-| `.mscz` (opnieuw) | Layout volgens de basispartituur-norm | `mscz normalize` (in de bibliotheek: `scripts\layout.cmd`) | Na elke MuseScore-wijziging |
-| MusicXML (`.mxl`) | Coria | `mscz mxl` | Door de CI gemaakt (zie boven) |
-| SVG, PDF, audio | Plaatje, afdruk, beluisteren | `mscz svg`, `pdf`, `mp3` | PDF is los gereedschap |
-| `.mvsa` | Als tekst bewerken | `mscz mvsa` | **Bewerkvorm**: niet ongewijzigd in de catalogus; sibling `.mscz.mvsa` via `scripts\import-mvsa.cmd` |
-| Platte tekst | Zoekindex | `mscz text` | |
+| {{< formaat "mscz" >}} (opnieuw) | Layout volgens de basispartituur-norm | `mscz normalize` (in de bibliotheek: `scripts\layout.cmd`) | Na elke MuseScore-wijziging |
+| {{< formaat "mxl" "MusicXML (.mxl)" >}} | Coria | `mscz mxl` | Door de CI gemaakt (zie boven) |
+| {{< formaat "svg" "SVG" >}}, {{< formaat "pdf" "PDF" >}}, audio ({{< formaat "mp3" >}}) | Plaatje, afdruk, beluisteren | `mscz svg`, `pdf`, `mp3` | PDF is los gereedschap |
+| {{< formaat "mvsa" >}} | Als tekst bewerken | `mscz mvsa` | **Bewerkvorm**: niet ongewijzigd in de catalogus; sibling `.mscz.mvsa` via `scripts\import-mvsa.cmd` |
+| {{< formaat "lyrics" "Platte tekst" >}} | Zoekindex | `mscz text` | |
 | Vergelijken | Controleren of `.mscz` en `.mvsa` bij elkaar passen | `mscz compare` | |
 
 ## Van `.mxl` / `.musicxml`
 
 | Naar | Waarom | Commando | Let op |
 | --- | --- | --- | --- |
-| `.mvsa` | Als tekst bewerken | `mxl mvsa` | **Bewerkvorm** met waarschuwingsbanner |
-| `.mscz` | In MuseScore verder werken | `mxl mscz` | |
-| `.mxl` (opnieuw) | Playback-checklist halen | `mxl normalize`, controleren met `mxl validate` | |
+| {{< formaat "mvsa" >}} | Als tekst bewerken | `mxl mvsa` | **Bewerkvorm** met waarschuwingsbanner |
+| {{< formaat "mscz" >}} | In MuseScore verder werken | `mxl mscz` | |
+| {{< formaat "mxl" >}} (opnieuw) | Playback-checklist halen | `mxl normalize`, controleren met `mxl validate` | |
 
 ## Handmatig en tekstblad
 

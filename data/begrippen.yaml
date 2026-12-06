@@ -102,3 +102,59 @@ werkbank:
   term: "werkbank"
   uitleg: "De plek (`content-source\\input` en `_werk`) waar materiaal ligt dat nog niet in de catalogus staat: ruwe herkomst en werk in uitvoering."
   meer: /handleiding/start/werkbank/
+sectie:
+  term: "sectie"
+  uitleg: "Een benoemd stuk van een `.mvsa` (begint met `@sectie naam`) dat je los kunt maken of insluiten, bijvoorbeeld de openingsfrase of een antwoord. Het loopt tot de volgende `@sectie` of het einde. Zonder `@sectie` is het hele bestand een sectie. Een sectie is iets anders dan een speelblok."
+  meer: /handleiding/mvsa/naslag/#sectie
+speelblok:
+  term: "speelblok"
+  uitleg: "Een stukje muziek (`@blok naam`) dat je een keer opschrijft en dat alleen dient voor een speelplan. Een speelblok kun je niet los exporteren; dat kan alleen bij een sectie."
+  meer: /handleiding/mvsa/naslag/#speelplan
+speelplan:
+  term: "speelplan"
+  uitleg: "De volgorde waarin speelblokken klinken, bijvoorbeeld `@speelplan 1, 2, 1, 2, 1, 3`. Het blad blijft compact (herhalingstekens of D.S.), terwijl Coria en het afspelen de hele volgorde uitspelen."
+  meer: /handleiding/mvsa/naslag/#speelplan
+systeem:
+  term: "systeem"
+  uitleg: "Een groep samenhorende regels van een `.mvsa` (L, S, A, T, B) die samen een of meer maten vormen. Een lege regel sluit een systeem. Op het blad is het ook een regel notenbalken."
+  meer: /handleiding/mvsa/naslag/#bestand
+directive:
+  term: "directive"
+  uitleg: "Een regel die met `@` begint en iets instelt, zoals `@do F4` of `@title \"...\"`. Staat bovenaan, bij het begin van een sectie of tussen systemen, niet midden in een systeem."
+  meer: /handleiding/mvsa/naslag/#directives
+do-context:
+  term: "do-context"
+  uitleg: "Welke toon in een stuk `do` heet. Bij `@do F4` is `do` de F. Alle relatieve hoogtes (re, mi, ...) worden daar vanaf gerekend."
+  meer: /handleiding/mvsa/naslag/#directives
+melisma:
+  term: "melisma"
+  uitleg: "Een lettergreep die over meer noten wordt gezongen. In een `.mvsa` sluit je dat af met `&`."
+  meer: /handleiding/mvsa/naslag/#maatstrepen-en-tekens
+recite:
+  term: "reciteertoon"
+  uitleg: "Een tekst die op een toon wordt gezongen of gelezen, tussen haakjes `( ... )`. Telt als een positie, ook als er veel woorden in staan."
+  meer: /handleiding/mvsa/naslag/#maatstrepen-en-tekens
+uitvoeraanwijzing:
+  term: "uitvoeraanwijzing"
+  uitleg: "Een teken tussen vierkante haken op de tekstregel, zoals `[adem]` of `[mf]`, dat zegt hoe er gezongen wordt. Het telt niet als lettergreep."
+  meer: /handleiding/mvsa/naslag/#uitvoeraanwijzingen
+cue:
+  term: "cue"
+  uitleg: "Een korte tekst boven het blad die hoort bij het volgende systeem, bijvoorbeeld wat de priester zegt voor een antwoord. In een `.mvsa` met `@tekst`."
+  meer: /handleiding/mvsa/naslag/#dir-tekst
+taal-schrift:
+  term: "taal en schrift"
+  uitleg: "Taal is wat er gezongen wordt (Nederlands, Kerkslavisch); schrift zijn de letters (Latijns of Cyrillisch). Transliteratie verandert alleen het schrift, niet de taal."
+  meer: /handleiding/mvsa/naslag/#taal-en-schrift
+transliteratie:
+  term: "transliteratie"
+  uitleg: "Dezelfde tekst in het andere schrift, zodat zangers de tekst ook in vertrouwde letters zien. De taal blijft dezelfde."
+  meer: /handleiding/mvsa/naslag/#taal-en-schrift
+regelidentifier:
+  term: "regelnaam"
+  uitleg: "Het stuk voor de dubbele punt aan het begin van een regel (`L:`, `S-:`, `T\\6:`). De naam zegt welke regel het is; een ehm erachter zegt waar de stem begint."
+  meer: /handleiding/mvsa/naslag/#regels
+coria-pauze:
+  term: "dubbele maatstreep"
+  uitleg: "`||` aan het eind van een maat. Voor Coria betekent het een pauze tussen beurten; op het blad is het een dubbele maatstreep."
+  meer: /handleiding/mvsa/naslag/#maatstrepen-en-tekens

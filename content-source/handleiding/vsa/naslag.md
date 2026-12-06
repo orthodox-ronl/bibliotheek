@@ -37,7 +37,7 @@ Afgeleiden naast de bron (`{stam}` is de bestandsnaam zonder `.vsa`):
 | `{stam}.vsa.lyrics.txt` | Zoektekst voor de site | `products --kinds lyrics` |
 | `{stam}.vsa.products-meta.json` | Herkomst en versheid | `vsa products` |
 
-Bron: VSA-tooling `docs/formats/vsa.md`, handleiding [Publicatiecontrole](../../start/publicatiecontrole/).
+Bron: {{< vsadoc "formats/vsa" "VSA-tooling: formaat .vsa" >}}, handleiding [Publicatiecontrole](../../start/publicatiecontrole/).
 
 ## Frontmatter
 
@@ -171,7 +171,7 @@ van een scope staan.
 | Octaaf | `0` t/m `8` |
 | Voorbeelden | `C4`, `F#3`, `Bb2` |
 
-Bron: VSA-tooling `docs/specification/syntax.md`, `directives.md` (commentaar, include).
+Bron: {{< vsadoc "specification/syntax" "VSA-tooling: syntax" >}} en {{< vsadoc "specification/directives" "directives" >}} (commentaar, include).
 
 ## Frasegrenzen en lettergrepen
 
@@ -193,7 +193,7 @@ Opties van `vsa format`:
 | `--layout` | `lines`, `flow` | `lines` | Een frase per regel, of doorlopend (`flow` niet met `newline`) |
 | `--wrap N` | N van 4 of hoger | uit | Regels afbreken op zichtbare-tekstbudget |
 
-Bron: VSA-tooling `docs/formats/vsa-format.md`, `docs/formats/syllabificatie.md`.
+Bron: {{< vsadoc "formats/vsa-format" "vsa-format" >}} en {{< vsadoc "formats/syllabificatie" "syllabificatie" >}}.
 
 ## Tempo
 
@@ -224,43 +224,123 @@ Let op bij een eigen tempo:
   de `.vsa` wordt daarbij genegeerd. Daarna kan `mvsa kuiser` er 181 van maken.
 
 Bron: VSA-tooling `src/vsa/mvsa_kuiser_q23.py` (`kuiser_tempo_for_soort`, `should_replace_tempo`),
-`docs/reference/cli/kuiser.md`, `docs/formats/kuiser.md`, `docs/reference/cli/vsa-mvsa.md`.
+{{< vsadoc "reference/cli/kuiser" "CLI kuiser" >}}, {{< vsadoc "formats/kuiser" "kuiser" >}} en {{< vsadoc "reference/cli/vsa-mvsa" "CLI vsa-mvsa" >}}.
 
 ## Commandos
 
-| Commando | Doet | Belangrijkste opties |
-| --- | --- | --- |
-| `vsa validate PAD` | Controleert syntaxis, semantiek en lettergrepen | bestand of map; `--lyrics-lang` |
-| `vsa parse` | Toont de interne structuur | |
-| `vsa svg` | `.vsa` naar `.vsa.svg` | `-o`, `--max-line-width`, `--translit`, `--translit-modus`, `--translit-alleen` |
-| `vsa mxl` | `.vsa` naar MusicXML | `-o`, `--syllabify` |
-| `vsa mvsa` | `.vsa` met formule naar schets-`.vsa.mvsa` | `--template`, `--melody`, `--tempo`, `--list-templates` |
-| `vsa pdf` | Partituur-PDF (los gereedschap) | `-o`, `--musescore` |
-| `vsa audio` | Audio (`mp3`, `ogg`, `wav`) | `--format`, `--section` |
-| `vsa syllabify` | Lettergreepstreepjes | `--dry-run`, `--in-place`, `--unsyllabify` |
-| `vsa format` | Layout van de frasen | `--boundary`, `--layout`, `--wrap` |
-| `vsa kuiser` | Opkuis (V1-V8); zet o.a. tempo 131 of 181 | `--check`, `--dry-run`, `--verbose`, `--werkbank` |
-| `vsa taal` | `taal` invullen of controleren | |
-| `vsa zoektekst` | `zoektekst` invullen of controleren | |
-| `vsa text` | Platte gezongen tekst | |
-| `vsa products` | Standaardproducten met herkomst | `--force`, `--dry-run` |
-| `scripts\products.cmd --kinds vsa` | Bibliotheek: producten voor `.vsa` maken | `--only-missing`, `--only-stale`, `--force`, `--dry-run`, `--verbose` |
-| `scripts\check.cmd --strict` | Controleert producten en bouwt de site | |
-| `scripts\frontmatter-canoniek.cmd` | Frontmatter naar de canonieke vorm | `--check`, `--in-place` |
+Klik op een commando voor uitleg en voorbeelden. `PAD` is een bestand of een map. Volledige referentie per commando:
+{{< vsadoc "reference/cli/index" "VSA-tooling: commando-overzicht" >}}.
 
-Bron: VSA-tooling `docs/reference/cli/index.md` en de man-pagina per commando;
+{{< commandos >}}
+{{< commando "vsa validate PAD" "controleert syntaxis, semantiek en lettergrepen" >}}
+Leest het bestand zonder iets te wijzigen en meldt fouten met plaats en oplossing.
+
+```cmd
+vsa validate content-source\catalogus\<zangstuk>\<variant>\<uitvoeringsvorm>
+```
+
+Opties: bestand of map, `--lyrics-lang {auto,nl,ksl}`. Waarschuwingen geven geen foutcode.
+{{< /commando >}}
+{{< commando "vsa parse" "toont de interne structuur" >}}
+Handig als je wilt zien hoe de tool je bestand leest (frasen, lettergrepen, hoogtes). Schrijft niets.
+{{< /commando >}}
+{{< commando "vsa svg" "maakt het plaatje" >}}
+Zet een `.vsa` om naar {{< formaat "vsa-svg" >}}, het plaatje op de pagina. Standaard via `scripts\products.cmd --kinds vsa`.
+
+```cmd
+vsa svg lied.vsa --translit --translit-modus latn
+```
+
+Opties: `-o`, `--max-line-width`, `--translit`, `--translit-modus latn|cyrl`, `--translit-alleen`. Op het plaatje staan geen
+lettergreepstreepjes.
+{{< /commando >}}
+{{< commando "vsa mxl" "maakt MusicXML" >}}
+Zet de `.vsa` om naar {{< formaat "mxl" "MusicXML" >}}, bijvoorbeeld voor Coria.
+
+```cmd
+vsa mxl lied.vsa -o generated\lied.mxl
+```
+
+Opties: `-o`, `--syllabify`. De zingdeling hoort in de bron; `--syllabify` is de uitzondering.
+{{< /commando >}}
+{{< commando "vsa mvsa" "maakt een meerstemmige schets met een formule" >}}
+Maakt uit een `.vsa` met een formule ({{< begrip "zetting" >}}) de schets {{< formaat "vsa-mvsa" >}}: een startpunt voor Oefenen en Beluisteren.
+
+```cmd
+vsa mvsa --list-templates
+vsa mvsa lied.vsa --template tropaar-toon-4 --melody S
+```
+
+Opties: `--template`, `--melody {S,A,T,B}`, `--tempo`, `--list-templates`. Controleer de schets altijd na.
+{{< /commando >}}
+{{< commando "vsa pdf" "maakt een los PDF-blad" >}}
+Een {{< formaat "pdf" "partituur-PDF" >}} voor jezelf. Geen onderdeel van de site; `vsa products` schrijft geen `.vsa.pdf`.
+
+Opties: `-o`, `--musescore`.
+{{< /commando >}}
+{{< commando "vsa audio" "maakt een beluisterbestand" >}}
+Maakt {{< formaat "mp3" >}}, {{< formaat "ogg" >}} of {{< formaat "wav" >}}; MuseScore is nodig.
+
+```cmd
+vsa audio lied.vsa --format mp3
+```
+
+Opties: `--format`, `--section`. Standaard via `products --kinds audio`.
+{{< /commando >}}
+{{< commando "vsa syllabify" "zet of haalt lettergreepstreepjes weg" >}}
+```cmd
+vsa syllabify lied.vsa --dry-run
+```
+
+Opties: `--dry-run`, `--in-place`, `--unsyllabify`. Een woord dat je aan de lettergreeplijst toevoegt moet je eerst laten zien aan de beheerder.
+{{< /commando >}}
+{{< commando "vsa format" "regelt de layout van de frasen" >}}
+Past de indeling van frasen in het bestand aan zonder de betekenis te wijzigen.
+
+Opties: `--boundary`, `--layout`, `--wrap`.
+{{< /commando >}}
+{{< commando "vsa kuiser" "brengt het bestand in de vaste schrijfvorm" >}}
+Opkuis volgens V1-V8; zet onder meer tempo 131 of 181 (zie [Tempo](#tempo)). Zie ook {{< vsadoc "formats/kuiser" "kuiser" >}}. In de bibliotheek gebruik je meestal `scripts\fix.cmd`.
+
+```cmd
+vsa kuiser lied.vsa --check
+```
+
+Opties: `--check` (alleen kijken), `--dry-run`, `--verbose`, `--werkbank`.
+{{< /commando >}}
+{{< commando "vsa taal | vsa zoektekst" "vult velden in de frontmatter in of controleert ze" >}}
+`vsa taal` vult `taal` in (of controleert hem); `vsa zoektekst` doet hetzelfde voor `zoektekst`. Zie {{< vsadoc "formats/zoektekst" "zoektekst" >}}
+en [Taal en schrift](../../mvsa/naslag/#taal-en-schrift).
+{{< /commando >}}
+{{< commando "vsa text" "haalt de gezongen tekst eruit" >}}
+Schrijft {{< formaat "lyrics" "de platte gezongen tekst" >}} voor zoeken en controle.
+{{< /commando >}}
+{{< commando "vsa products" "maakt alle gewone producten met herkomst" >}}
+Opties: `--force`, `--dry-run`. In de bibliotheek gebruik je `scripts\products.cmd --kinds vsa`: dat zet ook de stempels die `check` eist.
+
+Opties van dat script: `--only-missing`, `--only-stale`, `--force`, `--dry-run`, `--verbose`.
+{{< /commando >}}
+{{< commando "scripts\check.cmd --strict" "controleert producten en bouwt de site" >}}
+Schrijft zelf geen producten; meldt wat ontbreekt. "wacht op CI" is geen fout.
+{{< /commando >}}
+{{< commando "scripts\frontmatter-canoniek.cmd" "zet de frontmatter in de canonieke vorm" >}}
+Opties: `--check` (alleen kijken), `--in-place` (bestand wijzigen).
+{{< /commando >}}
+{{< /commandos >}}
+
+Bron: {{< vsadoc "reference/cli/index" "VSA-tooling: commando-overzicht" >}} en de pagina per commando;
 bibliotheek [Scripts](../../scripts/).
 
 ## Omzettingen
 
 | Naar | Commando | Verlies of let op |
 | --- | --- | --- |
-| `.vsa.svg` | `vsa svg` | Geen lettergreepstreepjes op het plaatje |
-| `.vsa.mvsa` | `vsa mvsa` | Schets; formule bepaald door `template`, `formule` of `soort` + `toon` |
-| MusicXML | `vsa mxl` | Zingdeling hoort in de bron |
-| Audio | `vsa audio` | MuseScore nodig |
-| PDF | `vsa pdf` | Los gereedschap |
-| Terug uit `.mvsa` | `mvsa vsa --voice` | Een stem; regels E1-E6 |
+| {{< formaat "vsa-svg" >}} | `vsa svg` | Geen lettergreepstreepjes op het plaatje |
+| {{< formaat "vsa-mvsa" >}} | `vsa mvsa` | Schets; formule bepaald door `template`, `formule` of `soort` + `toon` |
+| {{< formaat "mxl" "MusicXML" >}} | `vsa mxl` | Zingdeling hoort in de bron |
+| {{< formaat "mp3" "Audio" >}} | `vsa audio` | MuseScore nodig |
+| {{< formaat "pdf" "PDF" >}} | `vsa pdf` | Los gereedschap |
+| {{< formaat "mvsa-vsa" "Terug uit .mvsa" >}} | `mvsa vsa --voice` | Een stem; regels E1-E6 |
 
 Alle bestandsvormen: [Omzetten: van-naar](../../omzetten/#van-vsa).
 

@@ -1,0 +1,9 @@
+{{- /* Eén uitklapbaar commando: naam (code), korte tekst, daarbinnen gewone Markdown. */ -}}
+{{- $naam := .Get 0 -}}
+{{- $kort := .Get 1 -}}
+<details class="commando">
+<summary><code>{{ $naam }}</code>{{ with $kort }} <span class="commando-kort">- {{ . | markdownify }}</span>{{ end }}</summary>
+<div class="commando-inhoud">
+{{ .Inner | .Page.RenderString (dict "display" "block") }}
+</div>
+</details>
