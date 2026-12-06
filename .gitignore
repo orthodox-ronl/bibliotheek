@@ -69,3 +69,17 @@ r2-verouderd.txt
 data/pdf-r2-development.json
 static/zoek/index.json
 data/check-fixlist.json
+
+# Uitkomst van check/fix: bij elke run opnieuw gemaakt, niet meecommitten.
+# (vsa-product-status, partituur-product-status en werkbank-status blijven in git:
+# de site leest ze.)
+data/audio-product-status.json
+data/lyrics-product-status.json
+data/mvsa-product-status.json
+data/mscz-product-status.json
+data/tekstblad-product-status.json
+data/pdf-status.json
+data/taal-status.json
+data/mxl-playback-contract-status.json
+data/import-mvsa-status.json
+data/gebreken-status.json
