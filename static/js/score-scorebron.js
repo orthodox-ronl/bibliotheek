@@ -123,6 +123,13 @@
     }
   }
 
+  /** Voor score-schermstand.js: Noten / Noten + VSA kiezen = weergave partituur. */
+  window.__bibliotheekKiesWeergave = function (root, bron) {
+    if (!root) return;
+    root.__weergaveKeuze = bron;
+    applyRoot(root);
+  };
+
   function onClick(event) {
     var btn = event.target.closest("[data-weergave-kies]");
     if (!btn) return;
