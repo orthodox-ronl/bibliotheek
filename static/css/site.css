@@ -3679,3 +3679,87 @@ body.score-audio-bar-open {
     display: none;
   }
 }
+
+/* Niveau-schakelaar in de handleiding (shortcode niveau, js/niveau.js). */
+.niveau-balk {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 1rem;
+  padding: 0.4rem 0.6rem;
+  background: #eef5fb;
+  border: 1px solid #b7cadc;
+  border-radius: 6px;
+}
+
+.niveau-balk-tekst {
+  font-weight: 600;
+  color: #003366;
+}
+
+.niveau-balk button {
+  font: inherit;
+  font-weight: 600;
+  color: #003366;
+  background: #fff;
+  border: 1px solid #b7cadc;
+  border-radius: 6px;
+  padding: 0.3rem 0.8rem;
+  cursor: pointer;
+}
+
+.niveau-balk button:hover {
+  background: #dfeaf5;
+}
+
+.niveau-balk button[aria-pressed="true"] {
+  color: #fff;
+  background: #2f5d8a;
+  border-color: #2f5d8a;
+}
+
+.niveau-blok {
+  margin: 1rem 0;
+  padding: 0.1rem 1rem 0.1rem 0.9rem;
+  border-left: 4px solid #2f5d8a;
+}
+
+.niveau-opties {
+  border-left-color: #8a5d2f;
+}
+
+.niveau-label {
+  margin: 0.5rem 0 0.25rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #2f5d8a;
+}
+
+.niveau-opties .niveau-label {
+  color: #8a5d2f;
+}
+
+.niveau-actief .niveau-label {
+  display: none;
+}
+
+.niveau-blok[hidden] {
+  display: none;
+}
+
+@media print {
+  .niveau-balk {
+    display: none;
+  }
+
+  .niveau-blok[hidden] {
+    display: block !important;
+  }
+
+  .niveau-actief .niveau-label {
+    display: block;
+  }
+}

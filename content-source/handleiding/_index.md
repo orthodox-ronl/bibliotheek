@@ -25,8 +25,9 @@ Detail: [Wat heb je nodig](start/wat-heb-je-nodig/).
 | [Start](start/) | Beginnende beheerder: programma’s, mappen, woorden, model bibliotheek/koormap |
 | [Levenscyclus](start/levenscyclus/) | Werkbank vs catalogus: status per uitvoeringsvorm, overgang, scripts |
 | [Werktrajecten](werktrajecten/) | Per productpijplijn: waartoe, eindresultaat, wanneer wel/niet |
-| [Partituur](partituur/) | Stapsgewijze HOW in MuseScore |
-| [VSA](vsa/) | HOW: `.vsa` schrijven |
+| [Welk brontype?](welk-brontype/) | Keuzehulp: wat heb je, welke sectie hoort erbij |
+| [VSA](vsa/), [mvsa](mvsa/), [MuseScore](mscz/), [MusicXML](mxl/), [Handmatig](handmatig/), [Tekstblad](tekstblad/) | Per brontype: maken, binnenhalen, omzetten, publiceren, naslag |
+| [Omzetten: van-naar](omzetten/) | Alle omzettingen tussen bestandsvormen |
 | [Publiceren](publiceren/) | Opnemen met `bieb accepteer`, koormap-slot, publicatiestatus |
 | [Scripts](scripts/) | Man-pages van `scripts\….cmd` |
 

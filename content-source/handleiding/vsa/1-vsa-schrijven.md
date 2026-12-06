@@ -1,10 +1,10 @@
 ﻿---
-title: ".vsa schrijven en op de pagina"
-linkTitle: ".vsa schrijven"
+title: ".vsa maken en wijzigen"
+linkTitle: "Maken en wijzigen"
 weight: 10
 ---
 
-# .vsa schrijven en op de pagina
+# .vsa maken en wijzigen
 
 {{< cue >}}
 1. Kopieer een bestaand `.vsa` in de catalogus (bijvoorbeeld eerste antifoon weekdagen Hemelum).
@@ -58,8 +58,9 @@ onder `static\vsa\bladermap\`. Dat vult `python scripts\sync_oefenhoek_index.py 
 `check` / `build` / `serve`). Dat is de fallback, niet het product dat
 je commit.
 
-## Stap voor stap
+## Het bestand maken
 
+{{< niveau stap >}}
 1. Maak of kies de catalogus-map ([publiceren](../../publiceren/1-bladermap/)).
 2. Open een **bestaand** `.vsa` dat op het nieuwe stuk lijkt. Verzin de
    tekens niet vanaf nul. Antifoon-voorbeeld:
@@ -70,7 +71,7 @@ je commit.
    publicatiestam (geen spaties), plak jouw tekst in dezelfde notatie. Een
    `.vsa` is **geen** Markdown-pagina: zet geen `#`-koppen in de notatie
    zelf. Zet wél YAML bovenaan tussen `---` met minstens `do`, `mode` en
-   `tempo` (default in de toolchain is **120** BPM):
+   `tempo` (default in de toolchain is **130** BPM):
 
 ```yaml
 ---
@@ -89,6 +90,32 @@ vsa validate content-source\catalogus\eerste-antifoon\weekdagen\hemelum\eerste-a
    Foutmelding: de markering zit in de **gezongen tekst**, niet in het
    programma. Verbeter de notatie. “Even stil krijgen” door tekens weg te
    halen is geen oplossing.
+
+   Geen uitvoer en geen foutmelding betekent dat het bestand klopt.
+{{< /niveau >}}
+
+{{< niveau opties >}}
+Wat je kunt gebruiken om een `.vsa` te maken, te wijzigen en op te schonen:
+
+| Doel | Gereedschap | Opmerking |
+| --- | --- | --- |
+| Controleren | `vsa validate` | Syntaxis, semantiek (toonhoogtemarkeringen), lettergrepen tegen de woordenlijst |
+| Lettergreepstreepjes zetten of weghalen | `vsa syllabify` | Soft `-`; alleen de zingtekst verandert |
+| Strofen netjes zetten | `vsa format --boundary star\|slash\|newline --layout lines\|flow [--wrap N]` | Alleen layout van de body; geen frontmatter of noten |
+| Alles in een keer opkuisen | `vsa kuiser` | V1-V8: frontmatter, zoektekst, syllabify, validate |
+| Taal invullen of controleren | `vsa taal`, `scripts\taal.cmd` | YAML-veld `taal` (`nl`, `ksl`) |
+| Zoektekst vullen | `vsa zoektekst` | Platte gezongen tekst voor zoeken in de editor |
+| Frontmatter naar de canonieke vorm | `scripts\frontmatter-canoniek.cmd --check` | Meldt o.a. ontbrekende `soort` of `toon` |
+
+Verplicht in de frontmatter van elke `.vsa`: `soort`, en `toon` als het stuk een
+Oktoechos-toon heeft (1 t/m 8) of `toon-N` in de naam staat. Alle sleutels,
+alle notatietekens en alle commando's: [Naslag](../naslag/). De wijzigingen
+van een bestaand stuk (andere toon, andere tekst) volg je door het bestand te
+wijzigen en daarna de afgeleiden opnieuw te maken; zie
+[Omzetten](../omzetten/).
+{{< /niveau >}}
+
+## Op de pagina zetten
 
 5. In catalogus-`index.md` (kopieer een bestaand voorbeeld):
 
