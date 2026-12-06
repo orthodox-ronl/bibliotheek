@@ -17,7 +17,7 @@ HANDLEIDING = REPO / "content-source" / "handleiding"
 SECTIES = ("vsa", "mvsa", "mscz", "mxl", "handmatig", "tekstblad")
 
 #: Secties die al het volledige skelet hebben; de rest heeft voorlopig alleen _index.md.
-VOLLEDIG = ("vsa", "mscz")
+VOLLEDIG = ("vsa", "mscz", "mvsa", "mxl", "handmatig", "tekstblad")
 
 #: Vaste pagina's van het skelet. Voor vsa heet de eerste pagina nog 1-vsa-schrijven
 #: (adres bleef gelijk). Voorgenomen: in de laatste PR van PLAN-handleiding-brontypen.md
