@@ -9,10 +9,13 @@ weight: 25
 **Wat je nu doet:** uit een `.vsa` andere vormen laten maken. Het totaaloverzicht van
 alle bestandsvormen staat op [Omzetten: van-naar](../../omzetten/#van-vsa).
 
+**Dit gaat ervan uit dat** je in de map `bibliotheek` op je pc werkt, in het opdrachtvenster ([Wat heb je nodig](../../start/wat-heb-je-nodig/)) en dat je `.vsa` in de catalogus staat
+(zie [Maken en wijzigen](../1-vsa-schrijven/) en [Binnenhalen](../binnenhalen/)).
+
 {{< niveau stap >}}
 Meestal hoef je niets te typen: `scripts\products.cmd --kinds vsa` maakt het plaatje
-(`.vsa.svg`) en, als er een zetting voor het stuk is, de meerstemmige schets
-(`.vsa.mvsa`). Daarna controleer je met `scripts\check.cmd --strict` en kijk je op de
+(`.vsa.svg`) en, als er een {{< begrip "zetting" >}} voor het stuk is, de meerstemmige schets
+(`.vsa.mvsa`). Daarna controleer je met `scripts\check.cmd --strict` ({{< begrip "publicatiecontrole" >}}) en kijk je op de
 lokale preview (`scripts\serve.cmd`).
 
 | Je wilt... | Waarom | Wat je doet |

@@ -1,0 +1,104 @@
+# Begrippen voor de handleiding (beginnende beheerders).
+# Gebruik in een pagina:  {{< begrip "bron" >}}   of   {{< begrip "bron" "bestand dat je bewerkt" >}}
+# De lijst staat op /handleiding/begrippen/. Eén uitleg per woord, in gewone taal.
+# Velden: term (hoe het woord heet), uitleg (1-2 zinnen), meer (optioneel: adres van de pagina met de volledige uitleg).
+afgeleide:
+  term: "afgeleide"
+  uitleg: "Een bestand dat de scripts uit de bron maken (plaatje, PDF, afspeelbestand, MusicXML). Niet zelf bewerken: bij de volgende keer maken de scripts het opnieuw. De naam is de stam plus de extensie van de bron plus de eigen extensie, bijvoorbeeld `lied.vsa.svg`."
+  meer: /handleiding/start/publicatiecontrole/
+basispartituur:
+  term: "basispartituur"
+  uitleg: "De MuseScore-partituur (`.mscz`) die bron is voor een zangstuk, in de standaardopmaak van de bibliotheek."
+  meer: /handleiding/start/woorden/
+bron:
+  term: "bron"
+  uitleg: "Het bestand dat je zelf bewerkt en dat de enige echte \"waarheid\" is over het zangstuk (bijvoorbeeld een `.vsa`, `.mvsa` of `.mscz`). Alles wat de scripts ervan maken is een afgeleide."
+  meer: /handleiding/welk-brontype/
+brontype:
+  term: "brontype"
+  uitleg: "De soort bestand waarin je een zangstuk bijhoudt, herkenbaar aan de extensie (`.vsa`, `.mvsa`, `.mscz`, ...)."
+  meer: /handleiding/welk-brontype/
+catalogus:
+  term: "catalogus"
+  uitleg: "De map `content-source\\catalogus` met alle zangstukken die officieel in de bibliotheek staan. Elk stuk heeft er een eigen map, volgens de catalogus-id."
+  meer: /handleiding/start/catalogus/
+catalogus-id:
+  term: "catalogus-id"
+  uitleg: "Het adres van een zangstuk in drie delen, gescheiden door schuine strepen - zangstuk, variant, uitvoeringsvorm - bijvoorbeeld `eerste-antifoon/weekdagen/hemelum`. Het is ook de mapnaam in de catalogus."
+  meer: /handleiding/start/catalogus-en-koormappen/
+ci:
+  term: "CI"
+  uitleg: "De automatische controle- en bouwstraat op GitHub (GitHub Actions). Hij draait bij elke wijziging, controleert de bibliotheek en maakt de producten die je lokaal niet maakt (zoals de plaatjes uit MuseScore)."
+  meer: /handleiding/omzetten/
+commit:
+  term: "commit"
+  uitleg: "Je wijzigingen vastleggen in git, met een korte beschrijving. Pas na een commit en push kan de CI ze oppikken."
+coria:
+  term: "Coria"
+  uitleg: "De speler op de site waarmee zangers online oefenen en beluisteren (via het icoon ♪). Hij speelt een MusicXML-bestand af."
+doel-id:
+  term: "doel-id"
+  uitleg: "De catalogus-id waar een binnengehaald bestand naartoe moet. Je vult hem in `werkvoorraad.md` in; niet raden, vraag het als je het niet weet."
+  meer: /handleiding/start/werkbank/
+ehm-elm:
+  term: "EHM en ELM"
+  uitleg: "De tekens in de VSA-notatie voor hoogte (EHM, \"hoogte-modifiers\") en lengte (ELM, \"lengte-modifiers\") van een noot, bijvoorbeeld `/` voor omhoog en `_` voor langer."
+  meer: /handleiding/vsa/naslag/#notatie
+frontmatter:
+  term: "YAML-kop (frontmatter)"
+  uitleg: "De regels tussen twee streepjesregels (`---`) bovenaan een bestand met instellingen en gegevens, zoals `do`, `mode` en `tempo`. Het is geen muziek, maar vertelt het programma hoe het de muziek moet lezen."
+  meer: /handleiding/vsa/naslag/#frontmatter
+kuisen:
+  term: "opkuisen"
+  uitleg: "Een bestand van elders opschonen zodat het aan de normen van de bibliotheek voldoet (stemmen, notenbalken, lettergrepen bij de noten). Het script heet `scripts\\opkuisen.cmd`."
+  meer: /handleiding/scripts/opkuisen/
+mscz:
+  term: ".mscz"
+  uitleg: "Het bestandstype van het notatieprogramma MuseScore. Bron voor partituren die je in MuseScore maakt."
+  meer: /handleiding/mscz/
+musicxml:
+  term: "MusicXML"
+  uitleg: "Een uitwisselformaat voor muzieknotatie, dat bijna elk notatieprogramma kan lezen en schrijven (`.mxl` is de ingepakte vorm). Handig om iets van een ander programma binnen te halen; in de bibliotheek ook de vorm waarin Coria afspeelt."
+  meer: /handleiding/mxl/
+mvsa:
+  term: ".mvsa"
+  uitleg: "De meerstemmige tekstnotatie van de bibliotheek (stemmen sopraan, alt, tenor, bas). Verwant aan VSA, maar voor meer dan een stem."
+  meer: /handleiding/mvsa/
+publicatiecontrole:
+  term: "publicatiecontrole"
+  uitleg: "De controle of de afgeleide bestanden nog bij hun bron passen (bestaan ze, en zijn ze gemaakt van de huidige versie van de bron?)."
+  meer: /handleiding/start/publicatiecontrole/
+pull-request:
+  term: "pull request"
+  uitleg: "Een voorstel op GitHub om een wijziging in de bibliotheek op te nemen. Anderen kunnen het bekijken voordat het wordt samengevoegd."
+repository:
+  term: "repository (repo)"
+  uitleg: "De map met alle bestanden van een project onder versiebeheer (git). \"bibliotheek\" is de repository van deze site; \"VSA-tooling\" die van de programma's."
+stam:
+  term: "stam (publicatiestam)"
+  uitleg: "De bestandsnaam zonder extensie, zonder spaties of bijzondere tekens. Alle bestanden van een zangstuk beginnen ermee, bijvoorbeeld `eerste-antifoon-weekdagen`."
+  meer: /handleiding/start/publicatiecontrole/
+tekstblad:
+  term: "tekstblad"
+  uitleg: "Een pagina met alleen tekst (geen muziek), zoals een dialoog of gebed, bijgehouden als `{stam}.tekstblad.md`."
+  meer: /handleiding/tekstblad/
+uitvoeringsvorm:
+  term: "uitvoeringsvorm"
+  uitleg: "Het derde deel van de catalogus-id: een concrete uitvoering van een variant van een zangstuk (bijvoorbeeld `hemelum`)."
+  meer: /handleiding/start/catalogus-en-koormappen/
+valideren:
+  term: "valideren"
+  uitleg: "Laten controleren of een bestand voldoet aan de regels van zijn formaat. Voor een `.vsa` doe je dat met `vsa validate`. Geen uitvoer betekent: goed."
+  meer: /handleiding/vsa/naslag/#commandos
+vsa-notatie:
+  term: "VSA-notatie"
+  uitleg: "De tekstnotatie voor eenstemmige muziek met tekst in een gewoon tekstbestand (`.vsa`): de gezongen woorden plus een paar tekens voor de melodie."
+  meer: /handleiding/vsa/naslag/#notatie
+zetting:
+  term: "zetting"
+  uitleg: "Een meerstemmige uitwerking (bijvoorbeeld sopraan, alt, tenor en bas) van een eenstemmige melodie, zoals bij een tropaar. De bibliotheek maakt er een meerstemmige schets van om mee te oefenen."
+  meer: /handleiding/vsa/2-template-satb/
+werkbank:
+  term: "werkbank"
+  uitleg: "De plek (`content-source\\input` en `_werk`) waar materiaal ligt dat nog niet in de catalogus staat: ruwe herkomst en werk in uitvoering."
+  meer: /handleiding/start/werkbank/

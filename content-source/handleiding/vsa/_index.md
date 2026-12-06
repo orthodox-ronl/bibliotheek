@@ -5,9 +5,14 @@ weight: 30
 nav_sort: weight
 ---
 
-**VSA** is de notatie voor tekst-plus-melodie in een gewoon tekstbestand
+**VSA** is de [notatie](naslag/#notatie) voor tekst-plus-melodie in een gewoon tekstbestand
 (extensie `.vsa`): eenstemmig, zoals een antifoon, communievers of tropaar.
 Meerstemmig werk houd je bij als [mvsa](../mvsa/).
+
+Deze sectie gaat ervan uit dat je in de map `bibliotheek` op je pc werkt
+([Wat heb je nodig](../start/wat-heb-je-nodig/)) en dat je `.vsa`-bestanden in de
+{{< begrip "catalogus" >}} staan, in `content-source\catalogus\<zangstuk>\<variant>\<uitvoeringsvorm>\`.
+Komt je bestand van elders, begin dan bij [Binnenhalen](binnenhalen/).
 
 {{< niveau stap >}}
 Je typt de gezongen tekst met een paar tekens voor de melodie in een tekstbestand.

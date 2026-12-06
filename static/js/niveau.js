@@ -4,11 +4,14 @@
  * Zonder JavaScript staan beide blokken zichtbaar. */
 (function () {
   var blokken = document.querySelectorAll(".niveau-blok");
-  if (!blokken.length) return;
 
   var SLEUTEL = "handleiding-niveau";
   var NIVEAUS = ["stap", "opties"];
   var TITELS = { stap: "Stap voor stap", opties: "Alle opties" };
+  var BESCHRIJVING = {
+    stap: "Korte, concrete stappen voor wie dit werk niet vaak doet",
+    opties: "Alle mogelijkheden, schakelaars en uitzonderingen, voor ervaren beheerders"
+  };
 
   function uitAdres() {
     try {
@@ -39,8 +42,12 @@
 
   var huidig = uitAdres() || uitOpslag() || "stap";
 
+  // Plek: bij voorkeur in de navigatiebalk, naast de knop "Handleiding"
+  // (leeg hokje uit site-nav-section.html); anders een balkje boven de pagina.
+  var navPlek = document.querySelector("[data-niveau-nav]");
+
   var balk = document.createElement("div");
-  balk.className = "niveau-balk";
+  balk.className = navPlek ? "niveau-nav-knoppen" : "niveau-balk";
   balk.setAttribute("role", "group");
   balk.setAttribute("aria-label", "Kies je niveau");
   var tekst = document.createElement("span");
@@ -53,6 +60,7 @@
     knop.type = "button";
     knop.textContent = TITELS[n];
     knop.setAttribute("data-niveau", n);
+    knop.title = BESCHRIJVING[n];
     knop.addEventListener("click", function () {
       kies(n);
       bewaar(n);
@@ -73,7 +81,12 @@
   }
 
   document.body.classList.add("niveau-actief");
-  var pagina = document.querySelector("main.page") || document.body;
-  pagina.insertBefore(balk, pagina.firstChild);
+  if (navPlek) {
+    navPlek.appendChild(balk);
+    navPlek.hidden = false;
+  } else {
+    var pagina = document.querySelector("main.page") || document.body;
+    pagina.insertBefore(balk, pagina.firstChild);
+  }
   kies(huidig);
 })();

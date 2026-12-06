@@ -1,0 +1,16 @@
+{{- /* Tabel met alle begrippen uit data/begrippen.yaml, alfabetisch op term. */ -}}
+{{- $lijst := slice -}}
+{{- range $id, $b := site.Data.begrippen -}}
+  {{- $lijst = $lijst | append (dict "id" $id "term" $b.term "uitleg" $b.uitleg "meer" $b.meer) -}}
+{{- end -}}
+<table class="begrippen">
+  <thead><tr><th>Woord</th><th>Wat het is</th></tr></thead>
+  <tbody>
+  {{- range sort $lijst "term" -}}
+    <tr id="{{ .id }}">
+      <th scope="row">{{ .term }}</th>
+      <td>{{ .uitleg | $.Page.RenderString }}{{ with .meer }} <a href="{{ . | relURL }}">Meer</a>{{ end }}</td>
+    </tr>
+  {{- end -}}
+  </tbody>
+</table>

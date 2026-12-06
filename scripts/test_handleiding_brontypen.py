@@ -72,7 +72,9 @@ def test_niveau_blokken_zijn_gesloten_en_gebruiken_stap_of_opties() -> None:
         if not open_:
             continue
         naam = pad.relative_to(HANDLEIDING)
-        assert len(open_) == len(NIVEAU_DICHT.findall(tekst)), f"{naam}: niveau niet gesloten"
+        assert len(open_) == len(NIVEAU_DICHT.findall(tekst)), (
+            f"{naam}: niveau niet gesloten"
+        )
         assert set(open_) <= {"stap", "opties"}, f"{naam}: onbekend niveau {set(open_)}"
         assert {"stap", "opties"} <= set(open_), f"{naam}: beide niveaus nodig"
 
@@ -86,15 +88,27 @@ def _bestaat(pagina: Path, doel: str) -> bool:
     elif doel.startswith("/"):
         return True  # buiten de handleiding
     else:
-        basis = (pagina.parent / doel).resolve() if doel.endswith("/") else pagina.parent / doel
+        basis = (
+            (pagina.parent / doel).resolve()
+            if doel.endswith("/")
+            else pagina.parent / doel
+        )
         basis = Path(str(basis).rstrip("/\\"))
         if pagina.name != "_index.md":
             # een gewone pagina staat op <naam>/, relatieve links beginnen daar
             basis = (pagina.parent / pagina.stem / doel).resolve()
             basis = Path(str(basis).rstrip("/\\"))
-    if HANDLEIDING.resolve() not in Path(basis).resolve().parents and Path(basis).resolve() != HANDLEIDING.resolve():
+    if (
+        HANDLEIDING.resolve() not in Path(basis).resolve().parents
+        and Path(basis).resolve() != HANDLEIDING.resolve()
+    ):
         return True  # wijst buiten de handleiding: niet hier gecontroleerd
-    kandidaten = [basis, basis.with_suffix(".md"), basis / "_index.md", basis / "index.md"]
+    kandidaten = [
+        basis,
+        basis.with_suffix(".md"),
+        basis / "_index.md",
+        basis / "index.md",
+    ]
     return any(k.exists() for k in kandidaten)
 
 
@@ -110,7 +124,9 @@ def test_relatieve_links_in_nieuwe_pagina_s_wijzen_naar_bestaande_pagina_s() -> 
 
 
 def test_naslag_noemt_elke_frontmattersleutel_van_het_schema() -> None:
-    schema = (REPO / "docs" / "specs" / "vsa-frontmatter.md").read_text(encoding="utf-8")
+    schema = (REPO / "docs" / "specs" / "vsa-frontmatter.md").read_text(
+        encoding="utf-8"
+    )
     sleutels = re.findall(r"^### `([a-z_-]+)`", schema, flags=re.M)
     assert sleutels, "geen sleutels gevonden in vsa-frontmatter.md"
     naslag = _pagina("vsa", "naslag").read_text(encoding="utf-8-sig")
@@ -118,3 +134,44 @@ def test_naslag_noemt_elke_frontmattersleutel_van_het_schema() -> None:
     # alleen sleutels zonder naam in de tabel zijn een gat.
     ontbreekt = [s for s in sleutels if f"`{s}" not in naslag and s != "afspelen"]
     assert not ontbreekt, f"naslag mist sleutels: {ontbreekt}"
+
+
+# ---- Begrippen en brononafhankelijke teksten -------------------------------
+
+BEGRIP = re.compile(r"\{\{<\s*begrip\s+\"([^\"]+)\"")
+
+
+def _nieuwe_paginas() -> list[Path]:
+    paden = [HANDLEIDING / "welk-brontype.md", HANDLEIDING / "omzetten.md"]
+    for sectie in VOLLEDIG:
+        paden += sorted((HANDLEIDING / sectie).glob("*.md"))
+    return paden
+
+
+def test_begrippen_verwijzen_naar_bestaande_woorden() -> None:
+    import yaml
+
+    data = yaml.safe_load(
+        (REPO / "data" / "begrippen.yaml").read_text(encoding="utf-8")
+    )
+    for sleutel, b in data.items():
+        assert b.get("term") and b.get("uitleg"), sleutel
+    for pad in _nieuwe_paginas():
+        for sleutel in BEGRIP.findall(pad.read_text(encoding="utf-8")):
+            assert sleutel in data, (
+                f"{pad.name}: begrip {sleutel!r} ontbreekt in data/begrippen.yaml"
+            )
+
+
+def test_geen_enkel_programma_als_standaardherkomst() -> None:
+    """De pagina's gaan niet uit van een bepaald programma als herkomst (zoals Capella)."""
+    for pad in _nieuwe_paginas():
+        tekst = pad.read_text(encoding="utf-8")
+        assert "Capella" not in tekst, pad.name
+
+
+def test_vsa_paginas_zeggen_waar_het_bestand_hoort() -> None:
+    """Een pagina die ervan uitgaat dat de .vsa in de catalogus staat, zegt dat en linkt."""
+    for naam in ("1-vsa-schrijven", "omzetten", "opnemen-en-publiceren", "binnenhalen"):
+        tekst = (HANDLEIDING / "vsa" / f"{naam}.md").read_text(encoding="utf-8")
+        assert "Dit gaat ervan uit dat" in tekst, naam

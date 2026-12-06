@@ -6,7 +6,10 @@ weight: 6
 
 # Omzetten: van-naar
 
-Overzicht van alle omzettingen tussen bestandsvormen. De secties per
+Overzicht van alle omzettingen tussen bestandsvormen. De commando's gaan ervan uit
+dat je in de map `bibliotheek` op je pc werkt ([Wat heb je nodig](../start/wat-heb-je-nodig/))
+en dat de bron in de catalogus staat of in de werkbank
+([Welk brontype?](../welk-brontype/)). De secties per
 brontype tonen alleen hun eigen rijen en verwijzen hierheen. Alle opties van
 een commando staan in de naslag van de sectie en in de tooling-documentatie
 ([commando-overzicht](https://orthodox-ronl.github.io/VSA-tooling/reference/cli/)).

@@ -15,27 +15,34 @@ weight: 10
 6. `scripts\products.cmd --kinds vsa` op die map, daarna `scripts\check.cmd --strict`. Commit de `.vsa` samen met de bestanden die `products` erbij schreef.
 {{< /cue >}}
 
-**Wat je nu doet:** de gezongen tekst in VSA-notatie zetten en via de
-catalogus op de site tonen, inclusief oefenen in Coria. Nog geen
+**Wat je nu doet:** de gezongen tekst in [VSA-notatie](../naslag/#notatie) zetten en via de
+{{< begrip "catalogus" >}} op de site tonen, inclusief oefenen in {{< begrip "coria" >}}. Nog geen
 vierstemmig blad — daarvoor is de [volgende pagina](../2-template-satb/),
 alleen voor tropaar toon 4.
 
-**Wanneer:** je hebt tekst (en een bekende melodie) in plaats van een
-Capella-partituur. Voorbeeld-catalogus-id:
-`eerste-antifoon/weekdagen/hemelum`.
+**Wanneer:** je hebt de tekst en een bekende melodie, maar nog geen partituur om
+van uit te gaan, of je wilt een eenstemmig stuk liever als tekstbestand bijhouden.
+Voorbeeld van een {{< begrip "catalogus-id" >}}: `eerste-antifoon/weekdagen/hemelum`.
+
+**Dit gaat ervan uit dat** je in de map `bibliotheek` op je pc werkt, in het
+opdrachtvenster ([Wat heb je nodig](../../start/wat-heb-je-nodig/)), en dat je `.vsa`
+in de catalogus staat, in `content-source\catalogus\<zangstuk>\<variant>\<uitvoeringsvorm>\`.
+Heb je zo'n bestand nog niet, of komt het van elders: begin bij
+[Binnenhalen](../binnenhalen/).
 
 ## Wat de site van je `.vsa` maakt
 
-Op een gewone eenstemmige catalogus-pagina (geen basispartituur-`.mscz` ernaast)
-doet de build twee aparte dingen met hetzelfde `.vsa`-bestand:
+Voor een `.vsa` die in de catalogus staat (zie hierboven waar) doet de build, op een
+gewone eenstemmige catalogus-pagina (geen {{< begrip "basispartituur" >}} ernaast), twee
+aparte dingen met hetzelfde bestand:
 
 | Afgeleide | Rol op de pagina | Hoe maak je die |
 | --- | --- | --- |
 | `{stam}.vsa.svg` naast de `.vsa` | Het **plaatje** dat shortcode `bieb` toont | `scripts\products.cmd --kinds vsa` |
 | `{stam}.vsa.mvsa` (met zetting) | Basis voor **Oefenen**, **Beluisteren** en de vierstemmige **Inzet** | Zelfde commando |
 
-`scripts\opkuisen.cmd` past **geen** Capella-/MusicXML-heuristieken toe op een
-`.vsa`. Met `--analyze` of `--dry-run` kan `opkuisen` wél `vsa validate`
+`scripts\opkuisen.cmd` past op een `.vsa` **niet** de herstelregels toe die bedoeld zijn
+voor partituren uit andere programma's (zie {{< begrip "kuisen" >}}). Met `--analyze` of `--dry-run` kan `opkuisen` wél `vsa validate`
 rapporteren; automatische inhoudsfix op `.vsa` bestaat in v1 niet — zie
 [opkuisen](/handleiding/scripts/opkuisen/).
 
@@ -70,7 +77,7 @@ je commit.
 3. Kopieer dat bestand naar jouw catalogus-map, hernoem naar de
    publicatiestam (geen spaties), plak jouw tekst in dezelfde notatie. Een
    `.vsa` is **geen** Markdown-pagina: zet geen `#`-koppen in de notatie
-   zelf. Zet wél YAML bovenaan tussen `---` met minstens `do`, `mode` en
+   zelf. Zet wél de {{< begrip "frontmatter" "YAML-kop" >}} bovenaan tussen `---` met minstens `do`, `mode` en
    `tempo` (zonder opgave neemt het programma **130** BPM; de opkuis zet er **131** van, of **181** bij tropaar en kondak, zie [Tempo](../naslag/#tempo)):
 
 ```yaml
@@ -81,7 +88,7 @@ tempo: 130
 ---
 ```
 
-4. In het Windows-opdrachtvenster:
+4. {{< begrip "valideren" "Laat het bestand controleren" >}} in het Windows-opdrachtvenster:
 
 ```cmd
 vsa validate content-source\catalogus\eerste-antifoon\weekdagen\hemelum\eerste-antifoon-weekdagen.vsa
@@ -152,9 +159,10 @@ Catalogus-includes horen **niet** in de oefenhoek (geen verwijzing naar
 `content-source/lokaal/`). Kondaken en troparen: catalogus-leaf + `bieb`.
 Zie [Catalogus en koormap](../../publiceren/1-bladermap/).
 
-Uitleg van de VSA-tekens (`{/`, `{_`, `*`, …): de pagina’s onder
-[Tooling Demo](../../../demo/), niet deze handleiding. Hier gaat het over
-waar het `.vsa`-bestand hoort en hoe het op de catalogus-site komt.
+Alle VSA-tekens (`{/`, `{_`, `*`, …) staan in tabellen in de
+[Naslag](../naslag/#notatie); voorbeelden om mee te spelen vind je in de
+[Tooling Demo](../../../demo/). Deze pagina gaat over waar het `.vsa`-bestand hoort
+en hoe het op de catalogus-site komt.
 
 ### Handmatige artefacten
 
