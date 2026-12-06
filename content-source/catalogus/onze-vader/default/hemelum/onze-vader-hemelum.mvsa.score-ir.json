@@ -4,7 +4,6 @@
   "profile": "partituur",
   "meta": {
     "title": "Onze Vader",
-    "bibliotheekId": "content-source/catalogus/onze-vader",
     "sourceLabel": "koormap Hemelum",
     "tempo": "180"
   },
@@ -58,7 +57,7 @@
           "syllables": [
             {
               "text": "Va",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -126,7 +125,7 @@
           "syllables": [
             {
               "text": "He",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -645,6 +644,9 @@
             "lyricIndex": 10
           }
         ]
+      },
+      "tempo": {
+        "bpm": 180
       }
     },
     {
@@ -812,7 +814,7 @@
           "syllables": [
             {
               "text": "ko",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -1563,7 +1565,8 @@
             "lyricIndex": 12
           }
         ]
-      }
+      },
+      "newSystem": true
     },
     {
       "id": "m3",
@@ -1772,7 +1775,7 @@
           "syllables": [
             {
               "text": "aar",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -2693,7 +2696,8 @@
             "lyricIndex": 15
           }
         ]
-      }
+      },
+      "newSystem": true
     },
     {
       "id": "m4",
@@ -2776,7 +2780,7 @@
           "syllables": [
             {
               "text": "da",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -3222,7 +3226,8 @@
             "lyricIndex": 8
           }
         ]
-      }
+      },
+      "newSystem": true
     },
     {
       "id": "m5",
@@ -3801,7 +3806,8 @@
             "recite": true
           }
         ]
-      }
+      },
+      "newSystem": true
     },
     {
       "id": "m6",
@@ -5252,7 +5258,8 @@
             "lyricIndex": 7
           }
         ]
-      }
+      },
+      "newSystem": true
     },
     {
       "id": "m8",
@@ -5349,7 +5356,7 @@
           "syllables": [
             {
               "text": "bo",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {

@@ -4,7 +4,6 @@
   "profile": "partituur",
   "meta": {
     "title": "Slotlitanie (na 26)",
-    "bibliotheekId": "content-source/catalogus/wij-hebben-het-ware-licht",
     "sourceLabel": "koormap Hemelum",
     "tempo": "90"
   },
@@ -49,7 +48,7 @@
           "syllables": [
             {
               "text": "Ont",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -258,6 +257,9 @@
             "lyricIndex": 3
           }
         ]
+      },
+      "tempo": {
+        "bpm": 90
       }
     },
     {
@@ -290,7 +292,7 @@
           "syllables": [
             {
               "text": "ont",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -1059,7 +1061,7 @@
           "syllables": [
             {
               "text": "He",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -1334,6 +1336,10 @@
             "lyricIndex": 5
           }
         ]
+      },
+      "newSystem": true,
+      "tempo": {
+        "bpm": 140
       }
     },
     {
@@ -1758,7 +1764,8 @@
             "lyricIndex": 3
           }
         ]
-      }
+      },
+      "newSystem": true
     }
   ]
 }

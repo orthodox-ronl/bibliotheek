@@ -3,9 +3,6 @@
   "http://www.musicxml.org/dtds/partwise.dtd">
 <score-partwise version="3.1">
 <work><work-title>prokimen-zondag-toon-1-groningen</work-title></work>
-<identification>
-<rights>Bibliotheek-id: content-source/catalogus/prokimen</rights>
-</identification>
 <part-list>
 <part-group type="start" number="1"><group-symbol>bracket</group-symbol></part-group>
 <score-part id="P1">
@@ -49,7 +46,7 @@
 <voice>1</voice>
 <type>quarter</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>single</syllabic><text>barm</text></lyric>
+<lyric number="1"><syllabic>begin</syllabic><text>barm</text></lyric>
 </note>
 <note>
 <pitch><step>G</step><octave>4</octave></pitch>
@@ -81,7 +78,7 @@
 <voice>1</voice>
 <type>quarter</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>single</syllabic><text>ko</text></lyric>
+<lyric number="1"><syllabic>begin</syllabic><text>ko</text></lyric>
 </note>
 <note>
 <pitch><step>A</step><octave>4</octave></pitch>
@@ -97,7 +94,7 @@
 <voice>1</voice>
 <type>quarter</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>single</syllabic><text>o</text></lyric>
+<lyric number="1"><syllabic>begin</syllabic><text>o</text></lyric>
 </note>
 <note>
 <pitch><step>B</step><alter>-1</alter><octave>4</octave></pitch>
@@ -114,6 +111,9 @@
 <type>half</type>
 <stem>up</stem>
 <lyric number="1"><syllabic>single</syllabic><text>ons</text></lyric>
+<notations>
+<articulations><caesura elm="."/></articulations>
+</notations>
 </note>
 <backup><duration>56</duration></backup>
 <note>
@@ -192,6 +192,9 @@
 <voice>2</voice>
 <type>half</type>
 <stem>down</stem>
+<notations>
+<articulations><caesura elm="."/></articulations>
+</notations>
 </note>
 <barline location="left"><bar-style>heavy-light</bar-style><repeat direction="forward"/></barline>
 <barline location="right"><bar-style>regular</bar-style></barline>
@@ -203,7 +206,7 @@
 <voice>1</voice>
 <type>quarter</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>single</syllabic><text>zo</text></lyric>
+<lyric number="1"><syllabic>begin</syllabic><text>zo</text></lyric>
 </note>
 <note>
 <pitch><step>A</step><octave>4</octave></pitch>
@@ -248,7 +251,7 @@
 <voice>1</voice>
 <type>half</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>single</syllabic><text>trou</text></lyric>
+<lyric number="1"><syllabic>begin</syllabic><text>trou</text></lyric>
 </note>
 <note>
 <pitch><step>G</step><octave>4</octave></pitch>
@@ -354,7 +357,7 @@
 <voice>1</voice>
 <type>quarter</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>single</syllabic><text>zo</text></lyric>
+<lyric number="1"><syllabic>begin</syllabic><text>zo</text></lyric>
 </note>
 <note>
 <pitch><step>A</step><octave>4</octave></pitch>
@@ -399,7 +402,7 @@
 <voice>1</voice>
 <type>half</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>single</syllabic><text>trou</text></lyric>
+<lyric number="1"><syllabic>begin</syllabic><text>trou</text></lyric>
 </note>
 <note>
 <pitch><step>G</step><octave>4</octave></pitch>
@@ -583,6 +586,9 @@
 <voice>1</voice>
 <type>half</type>
 <stem>up</stem>
+<notations>
+<articulations><caesura elm="."/></articulations>
+</notations>
 </note>
 <backup><duration>56</duration></backup>
 <note>
@@ -661,6 +667,9 @@
 <voice>2</voice>
 <type>half</type>
 <stem>down</stem>
+<notations>
+<articulations><caesura elm="."/></articulations>
+</notations>
 </note>
 <barline location="left"><bar-style>heavy-light</bar-style><repeat direction="forward"/></barline>
 <barline location="right"><bar-style>regular</bar-style></barline>

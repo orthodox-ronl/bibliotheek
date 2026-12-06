@@ -4,7 +4,6 @@
   "profile": "partituur",
   "meta": {
     "title": "27 Communiezang",
-    "bibliotheekId": "content-source/catalogus/communiezang",
     "sourceLabel": "koormap Hemelum",
     "tempo": "80"
   },
@@ -31,7 +30,7 @@
           "syllables": [
             {
               "text": "Ont",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -70,7 +69,7 @@
           "syllables": [
             {
               "text": "Li",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -589,6 +588,9 @@
             }
           }
         ]
+      },
+      "tempo": {
+        "bpm": 80
       }
     },
     {
@@ -667,7 +669,7 @@
           "syllables": [
             {
               "text": "On",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -1300,7 +1302,7 @@
           "syllables": [
             {
               "text": "Те",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -1326,7 +1328,7 @@
           "syllables": [
             {
               "text": "Хрис",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -1365,7 +1367,7 @@
           "syllables": [
             {
               "text": "при",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -1924,7 +1926,7 @@
           "syllables": [
             {
               "text": "ис",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -1976,7 +1978,7 @@
           "syllables": [
             {
               "text": "без",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -2028,7 +2030,7 @@
           "syllables": [
             {
               "text": "вку",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -2650,7 +2652,7 @@
           "syllables": [
             {
               "text": "Al",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -2702,7 +2704,7 @@
           "syllables": [
             {
               "text": "Al",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -2754,7 +2756,7 @@
           "syllables": [
             {
               "text": "Al",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -3439,6 +3441,9 @@
             "lyricIndex": 11
           }
         ]
+      },
+      "tempo": {
+        "bpm": 120
       }
     }
   ]

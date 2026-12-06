@@ -4,7 +4,6 @@
   "profile": "partituur",
   "meta": {
     "title": "Alleluia - Toon 7",
-    "bibliotheekId": "content-source/catalogus/alleluia",
     "sourceLabel": "koormap Groningen",
     "tempo": "160"
   },
@@ -30,7 +29,7 @@
           "syllables": [
             {
               "text": "Al",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -82,7 +81,7 @@
           "syllables": [
             {
               "text": "al",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -134,7 +133,7 @@
           "syllables": [
             {
               "text": "al",
-              "syllabic": "single"
+              "syllabic": "begin"
             }
           ],
           "layers": {
@@ -790,6 +789,9 @@
             "lyricIndex": 11
           }
         ]
+      },
+      "tempo": {
+        "bpm": 160
       }
     }
   ]
