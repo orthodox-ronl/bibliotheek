@@ -2,6 +2,8 @@
 title: "Reviewen en opnieuw normaliseren"
 linkTitle: "Reviewen"
 weight: 40
+aliases:
+  - /handleiding/partituur/4-reviewen/
 ---
 
 # Reviewen en opnieuw normaliseren
@@ -128,4 +130,4 @@ aanvaardbaar zijn voor het koor om te reviewen.
 
 Volgende stap: [Coria-.mxl en SVG maken](../5-pdf-en-coria/).
 
-{{< navbuttons "Volgende: Coria en SVG|/handleiding/partituur/5-pdf-en-coria/" >}}
+{{< navbuttons "Volgende: Coria en SVG|/handleiding/mscz/5-pdf-en-coria/" >}}

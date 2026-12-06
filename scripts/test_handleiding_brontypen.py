@@ -17,7 +17,7 @@ HANDLEIDING = REPO / "content-source" / "handleiding"
 SECTIES = ("vsa", "mvsa", "mscz", "mxl", "handmatig", "tekstblad")
 
 #: Secties die al het volledige skelet hebben; de rest heeft voorlopig alleen _index.md.
-VOLLEDIG = ("vsa",)
+VOLLEDIG = ("vsa", "mscz")
 
 #: Vaste pagina's van het skelet. Voor vsa heet de eerste pagina nog 1-vsa-schrijven
 #: (adres bleef gelijk). Voorgenomen: in de laatste PR van PLAN-handleiding-brontypen.md
@@ -144,7 +144,11 @@ BEGRIP = re.compile(r"\{\{<\s*begrip\s+\"([^\"]+)\"")
 def _nieuwe_paginas() -> list[Path]:
     paden = [HANDLEIDING / "welk-brontype.md", HANDLEIDING / "omzetten.md"]
     for sectie in VOLLEDIG:
-        paden += sorted((HANDLEIDING / sectie).glob("*.md"))
+        for pad in sorted((HANDLEIDING / sectie).glob("*.md")):
+            # Verhuisde oudere stappenpagina's van mscz (1-binnenhalen, ...) volgen later.
+            if sectie == "mscz" and re.match(r"\d-", pad.name):
+                continue
+            paden.append(pad)
     return paden
 
 
@@ -172,6 +176,14 @@ def test_geen_enkel_programma_als_standaardherkomst() -> None:
 
 def test_vsa_paginas_zeggen_waar_het_bestand_hoort() -> None:
     """Een pagina die ervan uitgaat dat de .vsa in de catalogus staat, zegt dat en linkt."""
-    for naam in ("1-vsa-schrijven", "omzetten", "opnemen-en-publiceren", "binnenhalen"):
-        tekst = (HANDLEIDING / "vsa" / f"{naam}.md").read_text(encoding="utf-8")
-        assert "Dit gaat ervan uit dat" in tekst, naam
+    for sectie, naam in (
+        [("vsa", "1-vsa-schrijven")]
+        + [
+            (s, n)
+            for s in ("vsa", "mscz")
+            for n in ("omzetten", "opnemen-en-publiceren", "binnenhalen")
+        ]
+        + [("mscz", "maken-en-wijzigen")]
+    ):
+        tekst = (HANDLEIDING / sectie / f"{naam}.md").read_text(encoding="utf-8")
+        assert "Dit gaat ervan uit dat" in tekst, (sectie, naam)

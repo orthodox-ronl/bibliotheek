@@ -66,5 +66,5 @@ verouderd of zonder stamp is.
 
 - [check](../check/)
 - [layout](../layout/)
-- Workflow: [Coria en SVG](/handleiding/partituur/5-pdf-en-coria/)
+- Workflow: [Coria en SVG](/handleiding/mscz/5-pdf-en-coria/)
 - [Publicatiecontrole](/handleiding/start/publicatiecontrole/)

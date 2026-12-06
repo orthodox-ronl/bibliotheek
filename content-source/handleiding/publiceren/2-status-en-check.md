@@ -38,7 +38,7 @@ iets anders — dat zien koorleden niet.
 
 Optioneel op catalogus-`index.md`: `manueel: true` als PDF
 en Coria-`.mxl` in die map niet via de product-pipeline mogen lopen (print /
-template). Zie [Print-.mscz](../../partituur/7-print-mscz/).
+template). Zie [Print-.mscz](../../mscz/7-print-mscz/).
 
 ## Gebreken (ernstige fouten op een blad)
 
@@ -142,7 +142,7 @@ map te staan. Open jouw **koormap-slot** in de liturgiemap. Open tip-icoon
 **♪** (**Oefenen** / **Beluisteren**), probeer het **download-icoon** en
 de translit-icoonknoppen, blader de partituur — alsof je koorlid bent.
 Rode banner over partituur- of VSA-afgeleiden? Terug naar
-[Afgeleiden](../../partituur/6-afgeleiden/). Gele banner “Handmatige
+[Afgeleiden](../../mscz/6-afgeleiden/). Gele banner “Handmatige
 artefacten”? Verwacht — jij houdt PDF/MXL zelf bij. Rode banner
 “Gebreken - niet als definitief gebruiken”? Frontmatter `gebreken: true`
 op de catalogus-leaf (zie hierboven).

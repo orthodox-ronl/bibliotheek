@@ -49,16 +49,16 @@ doelvorm (zie [Publicatiecontrole](/handleiding/start/publicatiecontrole/)).
 ## Volgorde (bestanden)
 
 1. Ruw materiaal via [Opnemen](../opnemen-in-catalogus/) (of al in
-   `_werk\`). Inhoudelijk opkuisen: [Opkuisen](../../partituur/2-opkuisen/).
+   `_werk\`). Inhoudelijk opkuisen: [Opkuisen](../../mscz/2-opkuisen/).
 2. Normaliseren naar basispartituur-standaard:
 
 ```cmd
 scripts\layout.cmd pad\naar\bestand.mscz
 ```
 
-   HOW: [Standaard-.mscz](../../partituur/3-standaard-mscz/).
+   HOW: [Standaard-.mscz](../../mscz/3-standaard-mscz/).
 3. Review in MuseScore 4, daarna opnieuw `layout` indien nodig.
-   HOW: [Reviewen](../../partituur/4-reviewen/).
+   HOW: [Reviewen](../../mscz/4-reviewen/).
 4. Bestand in de catalogus (als dat nog niet zo is):
    `bieb accepteer` — zie [Opnemen](../opnemen-in-catalogus/).
 5. Catalogus-id in colofon/meta (lokaal vaak al via `check`):
@@ -74,7 +74,7 @@ scripts\products.cmd --kinds mscz content-source\catalogus\trisagion\8a-nederlan
 ```
 
    Of heel `content-source`. `--force` als producten ouder zijn dan de
-   `.mscz`. HOW: [Coria en SVG](../../partituur/5-pdf-en-coria/).
+   `.mscz`. HOW: [Coria en SVG](../../mscz/5-pdf-en-coria/).
 7. Site zichtbaar maken: [Site-build](../site-build/).
 
 Voorbeeldbladermap:
@@ -105,7 +105,7 @@ met `ensure-bibliotheek-id`; `check` meldt ze alleen.
 
 ## Zie ook
 
-- [Afgeleiden](../../partituur/6-afgeleiden/)
+- [Afgeleiden](../../mscz/6-afgeleiden/)
 - [Publicatiecontrole](/handleiding/start/publicatiecontrole/)
 
 {{< navbuttons "Opnemen|/handleiding/werktrajecten/opnemen-in-catalogus/" "VSA|/handleiding/werktrajecten/vsa/" >}}

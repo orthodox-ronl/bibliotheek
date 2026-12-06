@@ -16,7 +16,7 @@ lokaal plakt.
 
 **Nog niet klaar met je pc?** Begin bij [Start](../start/) (programma’s,
 mappen, woorden). Stapsgewijze MuseScore- of VSA-HOW’s staan onder
-[Partituur](../partituur/) en [VSA](../vsa/). Commando-flags: [Scripts](../scripts/).
+[Partituur](../mscz/) en [VSA](../vsa/). Commando-flags: [Scripts](../scripts/).
 
 {{< cue >}}
 - **Poort / lifecycle:** [Levenscyclus](../start/levenscyclus/) —

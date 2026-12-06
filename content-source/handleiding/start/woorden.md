@@ -58,12 +58,12 @@ sha-stamps, wat CI controleert). Repo-kort: `docs/publicatiecontrole.md`.
 **Opkuisen** = inhoudelijke opschoning: stemmen en notenbalken goed zetten,
 lettergrepen synchroon met noten. MusicXML: `scripts\opkuisen.cmd`. Bij een
 `.mscz`: vaak handmatig in MuseScore. Zie
-[Opkuisen](/handleiding/partituur/2-opkuisen/).
+[Opkuisen](/handleiding/mscz/2-opkuisen/).
 
 **Normaliseren** (gangbaar: **layouten**) = de basispartituur-standaard toepassen met
 `scripts\layout.cmd` (A4, fonts, reciteertoon). Zie
-[Standaard-.mscz](/handleiding/partituur/3-standaard-mscz/) en
-[Reviewen](/handleiding/partituur/4-reviewen/).
+[Standaard-.mscz](/handleiding/mscz/3-standaard-mscz/) en
+[Reviewen](/handleiding/mscz/4-reviewen/).
 
 ## Plaatsen en status
 
