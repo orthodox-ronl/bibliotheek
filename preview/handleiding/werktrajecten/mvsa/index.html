@@ -50,7 +50,7 @@ bron <code>{stam}.mvsa</code>, afgeleiden onder meer <code>{stam}.mvsa.mxl</code
 soort siblings als bij <a href=../vsa/>VSA</a>
 (Coria) en
 <a href=../basispartituur/>Basispartituur</a>
-(scherm), maar vanuit <code>.mvsa</code>.</p><h2 id=eindresultaat>Eindresultaat</h2><div class=table-scroll><table><thead><tr><th>Rol</th><th>Bestand</th></tr></thead><tbody><tr><td>Canonieke bron</td><td><code>{stam}.mvsa</code></td></tr><tr><td>Coria</td><td><code>{stam}.mvsa.mxl</code> + <code>vsa-source-sha256</code></td></tr><tr><td>Score-IR en schermpartituur</td><td><code>{stam}.mvsa.score-ir.json</code>, <code>{stam}.mvsa.from-ir.musicxml</code></td></tr><tr><td>Koormap-SVG</td><td><code>{stam}.mvsa.svg</code> + <code>vsa-source-sha256</code> (muziek-only; shortcode <code>muziek</code>)</td></tr></tbody></table></div><p>In één bladermap mag ook een basispartituur-<code>.mscz</code> staan; elk spoor houdt
+(scherm), maar vanuit <code>.mvsa</code>.</p><h2 id=eindresultaat>Eindresultaat</h2><div class=table-scroll><table><thead><tr><th>Rol</th><th>Bestand</th></tr></thead><tbody><tr><td>Canonieke bron</td><td><code>{stam}.mvsa</code></td></tr><tr><td>Coria</td><td><code>{stam}.mvsa.mxl</code> + <code>vsa-source-sha256</code></td></tr><tr><td>Schermpartituur (Inzet)</td><td><code>{stam}.mvsa.from-ir.musicxml</code></td></tr><tr><td>Koormap-SVG</td><td><code>{stam}.mvsa.svg</code> + <code>vsa-source-sha256</code> (muziek-only; shortcode <code>muziek</code>)</td></tr></tbody></table></div><p>In één bladermap mag ook een basispartituur-<code>.mscz</code> staan; elk spoor houdt
 eigen siblings bij. Import-siblings <code>{stam}.mscz.mvsa</code> horen bij
 <a href=/bibliotheek/preview/handleiding/scripts/import-mvsa/>import-mvsa</a>
 , niet bij dit spoor.</p><h2 id=wanneer-wel--wanneer-niet>Wanneer wel / wanneer niet</h2><p><strong>Wel:</strong> meerstemmige bron die je in <code>.mvsa</code> onderhoudt (alleluia’s,
@@ -58,8 +58,8 @@ litanieën, …). <strong>Niet</strong> als enige bron: eenstemmig werk → <a h
 ;
 alleen MuseScore → <a href=../basispartituur/>Basispartituur</a>
 .</p><h2 id=bestanden-en-scripts>Bestanden en scripts</h2><ul><li>Lokaal producten: <a href=/bibliotheek/preview/handleiding/scripts/mvsa-products/>products (mvsa)</a></li><li>Controle: <a href=/bibliotheek/preview/handleiding/scripts/check/>check</a>
-/ CI</li><li>Namen: <a href=/bibliotheek/preview/handleiding/start/publicatiecontrole/>Publicatiecontrole</a></li></ul><h2 id=ci--handmatig>CI / handmatig</h2><p>De notenplaatjes (SVG) maakt de CI (workflow «Producten in CI», resultaat als pull request); <code>.mxl</code>,
-Score-IR en schermpartituur vernieuw je lokaal met <code>products --kinds mvsa</code>. Commit bron én siblings. Syntax: VSA-tooling
+/ CI</li><li>Namen: <a href=/bibliotheek/preview/handleiding/start/publicatiecontrole/>Publicatiecontrole</a></li></ul><h2 id=ci--handmatig>CI / handmatig</h2><p>De notenplaatjes (SVG) maakt de CI (workflow «Producten in CI», resultaat als pull request); <code>.mxl</code>
+en schermpartituur vernieuw je lokaal met <code>products --kinds mvsa</code>. Commit bron én siblings. Syntax: VSA-tooling
 (<code>docs/specification-mvsa/</code>).</p><div class=nav-buttons><a class=btn href=/bibliotheek/preview/handleiding/werktrajecten/ingebedde-vsa/>Ingebedde VSA
 </a><a class=btn href=/bibliotheek/preview/handleiding/werktrajecten/>Werktrajecten</a></div></main><div id=score-audio-bar class=score-audio-bar hidden><div class=score-audio-bar-inner><p class=score-audio-bar-title id=score-audio-bar-title></p><div class=score-audio-bar-row><button type=button class="score-audio-bar-btn score-audio-bar-play" aria-label=Pauzeren aria-controls=score-audio-bar-element aria-pressed=true>
 <span class="score-audio-bar-icon score-audio-bar-icon--pause" aria-hidden=true>❚❚</span>

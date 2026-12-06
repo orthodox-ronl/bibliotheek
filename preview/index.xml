@@ -2165,7 +2165,7 @@ bijbehorende basispartituur-&lt;code&gt;.mscz&lt;/code&gt; past (&lt;code&gt;vsa
 ontbrekende import-siblings zijn geen fout&lt;/li&gt;
 &lt;li&gt;MVSA-publicatiecontrole — of elke catalogus-&lt;code&gt;.mvsa&lt;/code&gt; (inclusief
 afgeleide &lt;code&gt;.vsa.mvsa&lt;/code&gt;, geen &lt;code&gt;.mscz.mvsa&lt;/code&gt;) passende siblings
-(o.a. &lt;code&gt;{stam}.mvsa.mxl&lt;/code&gt;, score-ir/from-ir; svg optioneel bij from-ir)
+(o.a. &lt;code&gt;{stam}.mvsa.mxl&lt;/code&gt;, from-ir; svg optioneel bij from-ir)
 heeft met herkomststempel / products-meta&lt;/li&gt;
 &lt;li&gt;Audio-publicatiecontrole — of elke canonieke &lt;code&gt;.mvsa&lt;/code&gt; / basis-&lt;code&gt;.mscz&lt;/code&gt; /
 &lt;code&gt;.vsa&lt;/code&gt; een passende preview-&lt;code&gt;.mp3&lt;/code&gt; heeft met herkomststempel&lt;/li&gt;
@@ -4986,8 +4986,8 @@ soort siblings als bij &lt;a href="../vsa/"&gt;VSA&lt;/a&gt;
  &lt;td&gt;&lt;code&gt;{stam}.mvsa.mxl&lt;/code&gt; + &lt;code&gt;vsa-source-sha256&lt;/code&gt;&lt;/td&gt;
  &lt;/tr&gt;
  &lt;tr&gt;
- &lt;td&gt;Score-IR en schermpartituur&lt;/td&gt;
- &lt;td&gt;&lt;code&gt;{stam}.mvsa.score-ir.json&lt;/code&gt;, &lt;code&gt;{stam}.mvsa.from-ir.musicxml&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;Schermpartituur (Inzet)&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;{stam}.mvsa.from-ir.musicxml&lt;/code&gt;&lt;/td&gt;
  &lt;/tr&gt;
  &lt;tr&gt;
  &lt;td&gt;Koormap-SVG&lt;/td&gt;
@@ -5436,7 +5436,7 @@ de &lt;code&gt;.mscz&lt;/code&gt;, dan draait eerst &lt;code&gt;mscz mxl&lt;/cod
 ). Lukt dat niet, dan valt tooling terug
 op een tijdelijke export uit de &lt;code&gt;.mscz&lt;/code&gt; (geen &lt;code&gt;.mscz.mvsa&lt;/code&gt;).&lt;/p&gt;</description></item><item><title>products — mvsa</title><link>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/scripts/mvsa-products/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/scripts/mvsa-products/</guid><description>&lt;h1 id="name"&gt;NAME&lt;/h1&gt;
 &lt;p&gt;&lt;code&gt;scripts\products.cmd --kinds mvsa&lt;/code&gt; — Coria-&lt;code&gt;.mxl&lt;/code&gt;, A4-PDF, koormap-SVG en
-Score-IR/MusicXML (voor de knop Inzet) maken bij een catalogus-&lt;code&gt;.mvsa&lt;/code&gt;&lt;/p&gt;
+MusicXML (voor de knop Inzet) maken bij een catalogus-&lt;code&gt;.mvsa&lt;/code&gt;&lt;/p&gt;
 &lt;h1 id="synopsis"&gt;SYNOPSIS&lt;/h1&gt;
 &lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-cmd" data-lang="cmd"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;scripts\products.cmd --kinds mvsa [pad] [--force] [--dry-run]
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h1 id="description"&gt;DESCRIPTION&lt;/h1&gt;
@@ -5460,11 +5460,6 @@ koorleden en de site gebruiken:&lt;/p&gt;
  &lt;td&gt;Koormap-SVG&lt;/td&gt;
  &lt;td&gt;&lt;code&gt;{stam}.mvsa.svg&lt;/code&gt;&lt;/td&gt;
  &lt;td&gt;Standaard scherm-SVG; &lt;code&gt;check&lt;/code&gt; eist dit niet als from-ir er is&lt;/td&gt;
- &lt;/tr&gt;
- &lt;tr&gt;
- &lt;td&gt;Score-IR&lt;/td&gt;
- &lt;td&gt;&lt;code&gt;{stam}.mvsa.score-ir.json&lt;/code&gt;&lt;/td&gt;
- &lt;td&gt;Brug naar scherm/CoriB&lt;/td&gt;
  &lt;/tr&gt;
  &lt;tr&gt;
  &lt;td&gt;Inzet-MusicXML&lt;/td&gt;

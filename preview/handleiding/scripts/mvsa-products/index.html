@@ -45,33 +45,33 @@ de volledige tekst open.</p><p><a href=/bibliotheek/preview/handleiding/start/zo
 <select data-filter=taal><option value>alle</option></select></label></div><p class=catalogus-zoek-meta aria-live=polite></p><div class=catalogus-zoek-resultaten></div></div></div></div></div></header></div><aside class=pdf-r2-development-banner role=status><p class=pdf-r2-development-banner-title>949 preview-PDF’s op Cloudflare R2</p><p>Na merge naar main zet GitHub de PDF’s vanzelf klaar.</p></aside><header class=oefenhoek-header><div class=oefenhoek-header-inner><nav class=oefenhoek-breadcrumb aria-label=Broodkruimels><a class=oefenhoek-breadcrumb-link href=/bibliotheek/preview/handleiding/>Handleiding</a>
 <span class=oefenhoek-breadcrumb-sep aria-hidden=true>&#8250;</span><a class=oefenhoek-breadcrumb-link href=/bibliotheek/preview/handleiding/scripts/>Scripts</a>
 <span class=oefenhoek-breadcrumb-sep aria-hidden=true>&#8250;</span><span class=oefenhoek-breadcrumb-current aria-current=page>products (mvsa)</span></nav></div></header><main class=page><h1 id=name>NAME</h1><p><code>scripts\products.cmd --kinds mvsa</code> — Coria-<code>.mxl</code>, A4-PDF, koormap-SVG en
-Score-IR/MusicXML (voor de knop Inzet) maken bij een catalogus-<code>.mvsa</code></p><h1 id=synopsis>SYNOPSIS</h1><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-cmd data-lang=cmd><span style=display:flex><span>scripts\products.cmd --kinds mvsa [pad] [--force] [--dry-run]
+MusicXML (voor de knop Inzet) maken bij een catalogus-<code>.mvsa</code></p><h1 id=synopsis>SYNOPSIS</h1><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-cmd data-lang=cmd><span style=display:flex><span>scripts\products.cmd --kinds mvsa [pad] [--force] [--dry-run]
 </span></span></code></pre></div><h1 id=description>DESCRIPTION</h1><p>Exporteert naast een <strong>canonieke catalogus-<code>.mvsa</code></strong> de siblings die
-koorleden en de site gebruiken:</p><div class=table-scroll><table><thead><tr><th>Product</th><th>Bestand</th><th>Waartoe</th></tr></thead><tbody><tr><td>Coria-MXL</td><td><code>{stam}.mvsa.mxl</code></td><td>Afspelen / Coria-contract</td></tr><tr><td>Koormap-SVG</td><td><code>{stam}.mvsa.svg</code></td><td>Standaard scherm-SVG; <code>check</code> eist dit niet als from-ir er is</td></tr><tr><td>Score-IR</td><td><code>{stam}.mvsa.score-ir.json</code></td><td>Brug naar scherm/CoriB</td></tr><tr><td>Inzet-MusicXML</td><td><code>{stam}.mvsa.from-ir.musicxml</code></td><td>Bron voor de knop Inzet (beginnoten)</td></tr></tbody></table></div><p>Het script schrijft herkomstinformatie (<code>vsa-source-sha256</code>,
+koorleden en de site gebruiken:</p><div class=table-scroll><table><thead><tr><th>Product</th><th>Bestand</th><th>Waartoe</th></tr></thead><tbody><tr><td>Coria-MXL</td><td><code>{stam}.mvsa.mxl</code></td><td>Afspelen / Coria-contract</td></tr><tr><td>Koormap-SVG</td><td><code>{stam}.mvsa.svg</code></td><td>Standaard scherm-SVG; <code>check</code> eist dit niet als from-ir er is</td></tr><tr><td>Inzet-MusicXML</td><td><code>{stam}.mvsa.from-ir.musicxml</code></td><td>Bron voor de knop Inzet (beginnoten)</td></tr></tbody></table></div><p>Het script schrijft herkomstinformatie (<code>vsa-source-sha256</code>,
 <code>vsa-source-kind=mvsa</code>, <code>vsa-generated-at</code>) in die producten.</p><p>Het zoekt <code>.mvsa</code> onder het opgegeven pad (of, zonder pad, onder
 <code>content-source\catalogus</code>). Import-siblings die eindigen op
 <code>.mscz.mvsa</code>, bestanden in <code>input\</code>, en mappen met
 <code>manueel: true</code> worden overgeslagen. Geen passende <code>.mvsa</code>
 op het pad = overslaan (geen fout; zelfde schil als
 <a href=../products/>products</a>
-).</p><p>Onder de motorkap: tooling <code>mvsa products</code> (Coria-<code>.mxl</code> + Score-IR +
+).</p><p>Onder de motorkap: tooling <code>mvsa products</code> (Coria-<code>.mxl</code> +
 from-ir; SVG alleen als dat slot nodig is, anders <code>--skip-svg</code>) schrijft
 ook de herkomst-sidecar (<code>*.products-meta.json</code>, schema 2) en kan
 tegelijk kale <code>{stam}.mvsa.lyrics.txt</code> en <code>{stam}.mvsa.mp3</code> zetten.
-Versheid van mxl/score-ir/from-ir voor check/regen komt uit die meta.
+Versheid van mxl/from-ir voor check/regen komt uit die meta.
 Voor lyrics en Beluisteren-mp3 eist <code>check</code> wél bibliotheek-stempels;
 daarom zet dit script die stempels meteen na de tooling-export en werkt
 de meta-hashes bij. Optionele A4-PDF nog via <code>mvsa pdf</code> (layout
 <code>partituur</code>, catalogus-id uit het bladermap-pad). Geen fork van
-VSA-tooling-exportlogica.</p><p>De notenplaatjes (SVG, ook transliteratie en secties) maakt de CI; <code>.mxl</code> en Score-IR/from-ir maak je lokaal en
+VSA-tooling-exportlogica.</p><p>De notenplaatjes (SVG, ook transliteratie en secties) maakt de CI; <code>.mxl</code> en from-ir maak je lokaal en
 commit je met de bron (zie <a href=/bibliotheek/preview/handleiding/start/producten-pc-en-github/>Pc en GitHub</a>
 ). Zonder
-MuseScore vernieuwt het script <code>.mxl</code> en Score-IR/from-ir (<code>--skip-svg</code>)
+MuseScore vernieuwt het script <code>.mxl</code> en from-ir (<code>--skip-svg</code>)
 en meldt het ontbrekende PDF’s en SVG’s.</p><h1 id=options>OPTIONS</h1><div class=table-scroll><table><thead><tr><th>Optie</th><th>Betekenis</th></tr></thead><tbody><tr><td><code>--force</code></td><td>Bestaande producten overschrijven</td></tr><tr><td><code>--dry-run</code></td><td>Alleen tonen wat er zou gebeuren</td></tr></tbody></table></div><h1 id=examples>EXAMPLES</h1><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-cmd data-lang=cmd><span style=display:flex><span>scripts\products.cmd --kinds mvsa
 </span></span><span style=display:flex><span>scripts\products.cmd --kinds mvsa content-source\catalogus\ektinia\vrede\hemelum --force
 </span></span></code></pre></div><h1 id=when>WHEN</h1><p>Als een catalogus-<code>.mvsa</code> klaar is voor Coria, schermpartituur
 (Inzet) en eventueel koormap-SVG, of als <code>check --strict</code> meldt dat
-<code>.mvsa.mxl</code> / <code>.score-ir.json</code> / <code>.from-ir.musicxml</code>
+<code>.mvsa.mxl</code> / <code>.from-ir.musicxml</code>
 ontbreekt of verouderd is. Ontbrekende <code>.mvsa.svg</code> is geen fout zolang
 from-ir geldig is.</p><h1 id=see-also>SEE ALSO</h1><ul><li><a href=../check/>check</a></li><li><a href=../import-mvsa/>import-mvsa</a>
 (bewerkvorm naast <code>.mscz</code>; ander spoor)</li><li><a href=/bibliotheek/preview/handleiding/start/publicatiecontrole/>Publicatiecontrole</a></li><li>Werktraject: <a href=/bibliotheek/preview/handleiding/werktrajecten/mvsa/>mvsa</a></li><li>Spec (repo): <code>docs/specs/koormap-paginataal.md</code> — onderdeel <code>muziek</code></li></ul></main><div id=score-audio-bar class=score-audio-bar hidden><div class=score-audio-bar-inner><p class=score-audio-bar-title id=score-audio-bar-title></p><div class=score-audio-bar-row><button type=button class="score-audio-bar-btn score-audio-bar-play" aria-label=Pauzeren aria-controls=score-audio-bar-element aria-pressed=true>
