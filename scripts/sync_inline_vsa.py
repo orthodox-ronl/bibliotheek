@@ -13,11 +13,11 @@ from __future__ import annotations
 
 import hashlib
 import shutil
-import sys
 import tempfile
 from pathlib import Path
 
 from index_md_pdf import _INLINE_VSA_FENCE, export_inline_vsa_svg
+from vangnet_hulp import meld_fout
 
 REPO = Path(__file__).resolve().parents[1]
 CONTENT = REPO / "content-source"
@@ -52,7 +52,12 @@ def main() -> int:
                 pages = export_inline_vsa_svg(body, Path(tmp) / f"{key}.svg")
             except Exception as exc:  # noqa: BLE001 - meld welk bestand
                 where = index.relative_to(REPO).as_posix()
-                print(f"ERROR  ::: vsa-blok in {where}: {exc}", file=sys.stderr)
+                meld_fout(
+                    "VSA-TOOL-BESTAND",
+                    f"Een ::: vsa-blok is niet te verwerken: {exc}",
+                    "Corrigeer het vsa-blok in dit bestand (zie `vsa validate`) en draai het opnieuw.",
+                    pad=where,
+                )
                 failed += 1
                 continue
             for page in pages:

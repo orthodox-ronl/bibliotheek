@@ -22,6 +22,7 @@ from pathlib import Path
 
 from cli_style import ok, work  # kleurrollen (groen = ok, geel = werk)
 from vangnet_hulp import formatteer_fout
+from vangnet_hulp import meld_fout
 
 REPO = Path(__file__).resolve().parents[1]
 
@@ -170,7 +171,11 @@ def main(argv: list[str] | None = None) -> int:
 
     root = args.root if args.root.is_absolute() else REPO / args.root
     if not root.is_dir():
-        print(f"root ontbreekt: {root}", file=sys.stderr)
+        meld_fout(
+            "VSA-TOOL-NIET-GEVONDEN",
+            f"De map ontbreekt: {root}",
+            "Controleer de naam, of laat het standaardpad staan.",
+        )
         return 2
 
     all_issues: list[str] = []

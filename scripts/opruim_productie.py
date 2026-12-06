@@ -11,11 +11,11 @@ from __future__ import annotations
 
 import argparse
 import os
-import sys
 import tempfile
 from pathlib import Path
 
 from opruim_previews import MARKER, git
+from vangnet_hulp import meld_fout
 
 PROTECTED = frozenset({"preview"})
 
@@ -70,7 +70,11 @@ def main(argv: list[str] | None = None) -> int:
 
     site: Path = args.site
     if not (site / "index.html").is_file() or not (site / "catalogus").is_dir():
-        print(f"ERROR  {site} lijkt geen volledige site; niets verwijderd", file=sys.stderr)
+        meld_fout(
+            "VSA-TOOL-NIET-GEVONDEN",
+            f"{site} lijkt geen volledige site; er is niets verwijderd.",
+            "Geef de map van de gebouwde site op (met index.html en catalogus).",
+        )
         return 1
     git("fetch", "--depth", "1", args.remote, "gh-pages")
     head = git("rev-parse", "FETCH_HEAD").strip()
