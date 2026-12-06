@@ -233,7 +233,7 @@ Extra bij (enige) `default`/`standaard`:
 `scripts\check.cmd` (met `--strict`: hard) controleert via
 `check_catalogus_leaf_titles` dat
 `data/uitvoeringsvorm-link-titles.yaml` gelijk blijft aan de labels in
-`scripts/catalogus.py` (Hugo en Python dezelfde namen). Geen eis meer op
+`scripts/catalogus_root.py` (Hugo en Python dezelfde namen). Geen eis meer op
 handmatige leaf-`title`.
 
 Nog **niet** door `check`: een volledig frontmatter-schema of verplichte
