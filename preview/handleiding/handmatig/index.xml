@@ -20,7 +20,7 @@
 &lt;p&gt;&lt;strong&gt;Wat je nu doet:&lt;/strong&gt; een kant-en-klaar blad (MuseScore-bestand en PDF) van elders in de catalogus krijgen. Het maakt niet uit waar het vandaan komt.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Dit gaat ervan uit dat&lt;/strong&gt; je in de map &lt;code&gt;bibliotheek&lt;/code&gt; op je pc werkt, in het opdrachtvenster (&lt;a href="../../start/wat-heb-je-nodig/"&gt;Wat heb je nodig&lt;/a&gt;
 ), en het
-&lt;a class="begrip" href="https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/begrippen/#doel-id" title="De catalogus-id waar een binnengehaald bestand naartoe moet. Je vult hem in werkvoorraad.md in; niet raden, vraag het als je het niet weet."&gt;doel-id&lt;/a&gt;
+&lt;a class="begrip uitleg" href="https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/begrippen/#doel-id" title="De catalogus-id waar een binnengehaald bestand naartoe moet. Je vult hem in werkvoorraad.md in; niet raden, vraag het als je het niet weet."&gt;doel-id&lt;/a&gt;
  weet.&lt;/p&gt;</description></item><item><title>Handmatig blad omzetten</title><link>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/handmatig/omzetten/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/handmatig/omzetten/</guid><description>&lt;h1 id="handmatig-blad-omzetten"&gt;Handmatig blad omzetten&lt;/h1&gt;
 &lt;p&gt;&lt;strong&gt;Wat je nu doet:&lt;/strong&gt; uit een handmatig blad andere vormen maken. Dat doe je zelf: de scripts slaan een map met &lt;code&gt;manueel: true&lt;/code&gt; over.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Dit gaat ervan uit dat&lt;/strong&gt; je MuseScore &lt;strong&gt;4&lt;/strong&gt; hebt en het blad in de catalogus staat (&lt;a href="../maken-en-wijzigen/"&gt;Maken en wijzigen&lt;/a&gt;
@@ -50,7 +50,7 @@
 
 &lt;section class="niveau-blok niveau-opties" data-niveau="opties"&gt;
 &lt;p class="niveau-label"&gt;Alle opties&lt;/p&gt;</description></item><item><title>Handmatig blad opnemen en publiceren</title><link>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/handmatig/opnemen-en-publiceren/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/handmatig/opnemen-en-publiceren/</guid><description>&lt;h1 id="handmatig-blad-opnemen-en-publiceren"&gt;Handmatig blad opnemen en publiceren&lt;/h1&gt;
-&lt;p&gt;&lt;strong&gt;Wat je nu doet:&lt;/strong&gt; het blad in de &lt;a class="begrip" href="https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/begrippen/#catalogus" title="De map content-source\catalogus met alle zangstukken die officieel in de bibliotheek staan. Elk stuk heeft er een eigen map, volgens de catalogus-id."&gt;catalogus&lt;/a&gt;
+&lt;p&gt;&lt;strong&gt;Wat je nu doet:&lt;/strong&gt; het blad in de &lt;a class="begrip uitleg" href="https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/begrippen/#catalogus" title="De map content-source\catalogus met alle zangstukken die officieel in de bibliotheek staan. Elk stuk heeft er een eigen map, volgens de catalogus-id."&gt;catalogus&lt;/a&gt;
  en de koormap zetten.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Dit gaat ervan uit dat&lt;/strong&gt; je in de map &lt;code&gt;bibliotheek&lt;/code&gt; op je pc werkt, en dat bron en PDF klaar zijn (&lt;a href="../maken-en-wijzigen/"&gt;Maken en wijzigen&lt;/a&gt;
 ).&lt;/p&gt;
@@ -63,7 +63,7 @@
 &lt;li&gt;Zet in de koormap de shortcode &lt;code&gt;bieb&lt;/code&gt; met het catalogus-id (&lt;a href="../../publiceren/bladermap/"&gt;Catalogus en koormap&lt;/a&gt;
 ).&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;scripts\check.cmd --strict&lt;/code&gt;. De publicatiecontrole slaat deze map over.&lt;/li&gt;
-&lt;li&gt;Leg alles vast (&lt;a class="begrip" href="https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/begrippen/#commit" title="Je wijzigingen vastleggen in git, met een korte beschrijving. Pas na een commit en push kan de CI ze oppikken."&gt;commit&lt;/a&gt;
+&lt;li&gt;Leg alles vast (&lt;a class="begrip uitleg" href="https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/begrippen/#commit" title="Je wijzigingen vastleggen in git, met een korte beschrijving. Pas na een commit en push kan de CI ze oppikken."&gt;commit&lt;/a&gt;
 ) en zet het op GitHub.&lt;/li&gt;
 &lt;/ol&gt;
 

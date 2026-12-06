@@ -21,7 +21,7 @@ catalogus; een generieke opkuiser volgt later.&lt;/p&gt;
 de werkvoorraad zetten, nog zonder te converteren. Volledige criteria,
 CI en vervolgstappen: &lt;a href="../../werktrajecten/opnemen-in-catalogus/"&gt;Opnemen&lt;/a&gt;
 .&lt;/p&gt;</description></item><item><title>.mscz maken en wijzigen</title><link>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/mscz/maken-en-wijzigen/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/mscz/maken-en-wijzigen/</guid><description>&lt;h1 id="mscz-maken-en-wijzigen"&gt;.mscz maken en wijzigen&lt;/h1&gt;
-&lt;p&gt;&lt;strong&gt;Wat je nu doet:&lt;/strong&gt; een &lt;a class="begrip" href="https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/begrippen/#basispartituur" title="De MuseScore-partituur (.mscz) die bron is voor een zangstuk, in de standaardopmaak van de bibliotheek."&gt;basispartituur&lt;/a&gt;
+&lt;p&gt;&lt;strong&gt;Wat je nu doet:&lt;/strong&gt; een &lt;a class="begrip uitleg" href="https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/begrippen/#basispartituur" title="De MuseScore-partituur (.mscz) die bron is voor een zangstuk, in de standaardopmaak van de bibliotheek."&gt;basispartituur&lt;/a&gt;
  in MuseScore bewerken en de vaste opmaak van de
 bibliotheek erop zetten.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Dit gaat ervan uit dat&lt;/strong&gt; je MuseScore &lt;strong&gt;4&lt;/strong&gt; hebt (niet 3), in de map &lt;code&gt;bibliotheek&lt;/code&gt; op je pc werkt, in het
@@ -35,7 +35,7 @@ geschikt maken voor de bibliotheek. Het maakt niet uit waar het vandaan komt: va
 parochie, van een site, uit een andere repository of uit een ander notatieprogramma.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Dit gaat ervan uit dat&lt;/strong&gt; je MuseScore &lt;strong&gt;4&lt;/strong&gt; hebt en in de map &lt;code&gt;bibliotheek&lt;/code&gt; op je pc werkt
 (&lt;a href="../../start/wat-heb-je-nodig/"&gt;Wat heb je nodig&lt;/a&gt;
-), en dat je weet welk stuk het wordt (het &lt;a class="begrip" href="https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/begrippen/#doel-id" title="De catalogus-id waar een binnengehaald bestand naartoe moet. Je vult hem in werkvoorraad.md in; niet raden, vraag het als je het niet weet."&gt;doel-id&lt;/a&gt;
+), en dat je weet welk stuk het wordt (het &lt;a class="begrip uitleg" href="https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/begrippen/#doel-id" title="De catalogus-id waar een binnengehaald bestand naartoe moet. Je vult hem in werkvoorraad.md in; niet raden, vraag het als je het niet weet."&gt;doel-id&lt;/a&gt;
 ).&lt;/p&gt;</description></item><item><title>Opkuisen</title><link>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/mscz/opkuisen/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/mscz/opkuisen/</guid><description>&lt;h1 id="opkuisen"&gt;Opkuisen&lt;/h1&gt;
 &lt;aside class="handleiding-cue"&gt;
  &lt;p class="handleiding-cue-label"&gt;Snel (als je het al eens deed)&lt;/p&gt;
@@ -67,9 +67,9 @@ controleren, daarna &lt;a href="../standaard-mscz/"&gt;normaliseren&lt;/a&gt;
 ).&lt;/p&gt;
 &lt;section class="niveau-blok niveau-stap" data-niveau="stap"&gt;
 &lt;p class="niveau-label"&gt;Stap voor stap&lt;/p&gt;
-&lt;p&gt;Meestal hoef je niets om te zetten: het plaatje (&lt;code&gt;.mscz.svg&lt;/code&gt;) en het bestand voor &lt;a class="begrip" href="https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/begrippen/#coria" title="De speler op de site waarmee zangers online oefenen en beluisteren (via het icoon ♪). Hij speelt een MusicXML-bestand af."&gt;Coria&lt;/a&gt;
+&lt;p&gt;Meestal hoef je niets om te zetten: het plaatje (&lt;code&gt;.mscz.svg&lt;/code&gt;) en het bestand voor &lt;a class="begrip uitleg" href="https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/begrippen/#coria" title="De speler op de site waarmee zangers online oefenen en beluisteren (via het icoon ♪). Hij speelt een MusicXML-bestand af."&gt;Coria&lt;/a&gt;
 (&lt;code&gt;.mscz.mxl&lt;/code&gt;)
-maakt de &lt;a class="begrip" href="https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/begrippen/#ci" title="De automatische controle- en bouwstraat op GitHub (GitHub Actions). Hij draait bij elke wijziging, controleert de bibliotheek en maakt de producten die je lokaal niet maakt (zoals de plaatjes uit MuseScore)."&gt;CI&lt;/a&gt;
+maakt de &lt;a class="begrip uitleg" href="https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/begrippen/#ci" title="De automatische controle- en bouwstraat op GitHub (GitHub Actions). Hij draait bij elke wijziging, controleert de bibliotheek en maakt de producten die je lokaal niet maakt (zoals de plaatjes uit MuseScore)."&gt;CI&lt;/a&gt;
 , zodra je je wijziging op GitHub hebt gezet. Lokaal slaan &lt;code&gt;fix&lt;/code&gt; en &lt;code&gt;products&lt;/code&gt; die over en
 meldt &lt;code&gt;check&lt;/code&gt; &amp;ldquo;wacht op CI&amp;rdquo;; dat is normaal. Wat op jouw pc nog moet gebeuren, laat &lt;code&gt;scripts\plan.cmd&lt;/code&gt; zien.&lt;/p&gt;</description></item><item><title>Standaard-.mscz maken</title><link>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/mscz/standaard-mscz/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/mscz/standaard-mscz/</guid><description>&lt;h1 id="standaard---basispartituur-mscz-maken-normaliseren--layouten"&gt;Standaard- / basispartituur-&lt;code&gt;.mscz&lt;/code&gt; maken (normaliseren / layouten)&lt;/h1&gt;
 &lt;aside class="handleiding-cue"&gt;
@@ -93,14 +93,14 @@ genoemd. Je past de bibliotheek-basispartituur-standaard toe met
 &lt;code&gt;scripts\layout.cmd&lt;/code&gt;. Uitkomst: een &lt;strong&gt;basispartituur-&lt;code&gt;.mscz&lt;/code&gt;&lt;/strong&gt; (canonieke
 MuseScore-partituur) op A4, klaar om na te kijken en later PDF + Coria van te
 maken.&lt;/p&gt;</description></item><item><title>.mscz opnemen en publiceren</title><link>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/mscz/opnemen-en-publiceren/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/mscz/opnemen-en-publiceren/</guid><description>&lt;h1 id="mscz-opnemen-en-publiceren"&gt;.mscz opnemen en publiceren&lt;/h1&gt;
-&lt;p&gt;&lt;strong&gt;Wat je nu doet:&lt;/strong&gt; van &lt;a class="begrip" href="https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/begrippen/#werkbank" title="De plek (content-source\input en _werk) waar materiaal ligt dat nog niet in de catalogus staat: ruwe herkomst en werk in uitvoering."&gt;werkbank&lt;/a&gt;
- naar &lt;a class="begrip" href="https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/begrippen/#catalogus" title="De map content-source\catalogus met alle zangstukken die officieel in de bibliotheek staan. Elk stuk heeft er een eigen map, volgens de catalogus-id."&gt;catalogus&lt;/a&gt;
+&lt;p&gt;&lt;strong&gt;Wat je nu doet:&lt;/strong&gt; van &lt;a class="begrip uitleg" href="https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/begrippen/#werkbank" title="De plek (content-source\input en _werk) waar materiaal ligt dat nog niet in de catalogus staat: ruwe herkomst en werk in uitvoering."&gt;werkbank&lt;/a&gt;
+ naar &lt;a class="begrip uitleg" href="https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/begrippen/#catalogus" title="De map content-source\catalogus met alle zangstukken die officieel in de bibliotheek staan. Elk stuk heeft er een eigen map, volgens de catalogus-id."&gt;catalogus&lt;/a&gt;
  en koormap. Dit is de korte weg voor een &lt;code&gt;.mscz&lt;/code&gt;; de
 volledige uitleg staat onder &lt;a href="../../publiceren/"&gt;Publiceren&lt;/a&gt;
  en &lt;a href="../../start/levenscyclus/"&gt;Levenscyclus&lt;/a&gt;
 .&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Dit gaat ervan uit dat&lt;/strong&gt; je in de map &lt;code&gt;bibliotheek&lt;/code&gt; op je pc werkt, dat je &lt;code&gt;.mscz&lt;/code&gt; in de werkbank staat en
-genormaliseerd is, en dat het &lt;a class="begrip" href="https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/begrippen/#doel-id" title="De catalogus-id waar een binnengehaald bestand naartoe moet. Je vult hem in werkvoorraad.md in; niet raden, vraag het als je het niet weet."&gt;doel-id&lt;/a&gt;
+genormaliseerd is, en dat het &lt;a class="begrip uitleg" href="https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/begrippen/#doel-id" title="De catalogus-id waar een binnengehaald bestand naartoe moet. Je vult hem in werkvoorraad.md in; niet raden, vraag het als je het niet weet."&gt;doel-id&lt;/a&gt;
  bekend is (zie &lt;a href="../binnenhalen/"&gt;Binnenhalen&lt;/a&gt;
 ). Staat het al in
 de catalogus, begin dan bij stap 3.&lt;/p&gt;</description></item><item><title>Reviewen en opnieuw normaliseren</title><link>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/mscz/reviewen/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/mscz/reviewen/</guid><description>&lt;h1 id="reviewen-en-opnieuw-normaliseren"&gt;Reviewen en opnieuw normaliseren&lt;/h1&gt;

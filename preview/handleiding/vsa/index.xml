@@ -16,8 +16,8 @@
 
 &lt;p&gt;&lt;strong&gt;Wat je nu doet:&lt;/strong&gt; de gezongen tekst in &lt;a href="../naslag/#notatie"&gt;VSA-notatie&lt;/a&gt;
  zetten en via de
-&lt;a class="begrip" href="https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/begrippen/#catalogus" title="De map content-source\catalogus met alle zangstukken die officieel in de bibliotheek staan. Elk stuk heeft er een eigen map, volgens de catalogus-id."&gt;catalogus&lt;/a&gt;
- op de site tonen, inclusief oefenen in &lt;a class="begrip" href="https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/begrippen/#coria" title="De speler op de site waarmee zangers online oefenen en beluisteren (via het icoon ♪). Hij speelt een MusicXML-bestand af."&gt;Coria&lt;/a&gt;
+&lt;a class="begrip uitleg" href="https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/begrippen/#catalogus" title="De map content-source\catalogus met alle zangstukken die officieel in de bibliotheek staan. Elk stuk heeft er een eigen map, volgens de catalogus-id."&gt;catalogus&lt;/a&gt;
+ op de site tonen, inclusief oefenen in &lt;a class="begrip uitleg" href="https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/begrippen/#coria" title="De speler op de site waarmee zangers online oefenen en beluisteren (via het icoon ♪). Hij speelt een MusicXML-bestand af."&gt;Coria&lt;/a&gt;
 . Nog geen
 vierstemmig blad — daarvoor is de &lt;a href="../template-satb/"&gt;volgende pagina&lt;/a&gt;
 ,
@@ -56,13 +56,13 @@ alle bestandsvormen staat op &lt;a href="../../omzetten/#van-vsa"&gt;Omzetten: v
 &lt;section class="niveau-blok niveau-stap" data-niveau="stap"&gt;
 &lt;p class="niveau-label"&gt;Stap voor stap&lt;/p&gt;
 &lt;p&gt;Meestal hoef je niets te typen: &lt;code&gt;scripts\products.cmd --kinds vsa&lt;/code&gt; maakt het plaatje
-(&lt;code&gt;.vsa.svg&lt;/code&gt;) en, als er een &lt;a class="begrip" href="https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/begrippen/#zetting" title="Een meerstemmige uitwerking (bijvoorbeeld sopraan, alt, tenor en bas) van een eenstemmige melodie, zoals bij een tropaar. De bibliotheek maakt er een meerstemmige schets van om mee te oefenen."&gt;zetting&lt;/a&gt;
+(&lt;code&gt;.vsa.svg&lt;/code&gt;) en, als er een &lt;a class="begrip uitleg" href="https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/begrippen/#zetting" title="Een meerstemmige uitwerking (bijvoorbeeld sopraan, alt, tenor en bas) van een eenstemmige melodie, zoals bij een tropaar. De bibliotheek maakt er een meerstemmige schets van om mee te oefenen."&gt;zetting&lt;/a&gt;
 voor het stuk is, de meerstemmige schets
-(&lt;code&gt;.vsa.mvsa&lt;/code&gt;). Daarna controleer je met &lt;code&gt;scripts\check.cmd --strict&lt;/code&gt; (&lt;a class="begrip" href="https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/begrippen/#publicatiecontrole" title="De controle of de afgeleide bestanden nog bij hun bron passen (bestaan ze, en zijn ze gemaakt van de huidige versie van de bron?)."&gt;publicatiecontrole&lt;/a&gt;
+(&lt;code&gt;.vsa.mvsa&lt;/code&gt;). Daarna controleer je met &lt;code&gt;scripts\check.cmd --strict&lt;/code&gt; (&lt;a class="begrip uitleg" href="https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/begrippen/#publicatiecontrole" title="De controle of de afgeleide bestanden nog bij hun bron passen (bestaan ze, en zijn ze gemaakt van de huidige versie van de bron?)."&gt;publicatiecontrole&lt;/a&gt;
 ) en kijk je op de
 lokale preview (&lt;code&gt;scripts\serve.cmd&lt;/code&gt;).&lt;/p&gt;</description></item><item><title>VSA opnemen en publiceren</title><link>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/vsa/opnemen-en-publiceren/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/vsa/opnemen-en-publiceren/</guid><description>&lt;h1 id="vsa-opnemen-en-publiceren"&gt;VSA opnemen en publiceren&lt;/h1&gt;
-&lt;p&gt;&lt;strong&gt;Wat je nu doet:&lt;/strong&gt; van &lt;a class="begrip" href="https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/begrippen/#werkbank" title="De plek (content-source\input en _werk) waar materiaal ligt dat nog niet in de catalogus staat: ruwe herkomst en werk in uitvoering."&gt;werkbank&lt;/a&gt;
- naar &lt;a class="begrip" href="https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/begrippen/#catalogus" title="De map content-source\catalogus met alle zangstukken die officieel in de bibliotheek staan. Elk stuk heeft er een eigen map, volgens de catalogus-id."&gt;catalogus&lt;/a&gt;
+&lt;p&gt;&lt;strong&gt;Wat je nu doet:&lt;/strong&gt; van &lt;a class="begrip uitleg" href="https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/begrippen/#werkbank" title="De plek (content-source\input en _werk) waar materiaal ligt dat nog niet in de catalogus staat: ruwe herkomst en werk in uitvoering."&gt;werkbank&lt;/a&gt;
+ naar &lt;a class="begrip uitleg" href="https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/begrippen/#catalogus" title="De map content-source\catalogus met alle zangstukken die officieel in de bibliotheek staan. Elk stuk heeft er een eigen map, volgens de catalogus-id."&gt;catalogus&lt;/a&gt;
  en koormap. Dit is de korte weg voor een
 &lt;code&gt;.vsa&lt;/code&gt;; de volledige uitleg staat onder &lt;a href="../../publiceren/"&gt;Publiceren&lt;/a&gt;
  en
@@ -70,7 +70,7 @@ lokale preview (&lt;code&gt;scripts\serve.cmd&lt;/code&gt;).&lt;/p&gt;</descript
 .&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Dit gaat ervan uit dat&lt;/strong&gt; je in de map &lt;code&gt;bibliotheek&lt;/code&gt; op je pc werkt, in het opdrachtvenster (&lt;a href="../../start/wat-heb-je-nodig/"&gt;Wat heb je nodig&lt;/a&gt;
 ), dat je &lt;code&gt;.vsa&lt;/code&gt; in de werkbank staat en dat het
-&lt;a class="begrip" href="https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/begrippen/#doel-id" title="De catalogus-id waar een binnengehaald bestand naartoe moet. Je vult hem in werkvoorraad.md in; niet raden, vraag het als je het niet weet."&gt;doel-id&lt;/a&gt;
+&lt;a class="begrip uitleg" href="https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/begrippen/#doel-id" title="De catalogus-id waar een binnengehaald bestand naartoe moet. Je vult hem in werkvoorraad.md in; niet raden, vraag het als je het niet weet."&gt;doel-id&lt;/a&gt;
  bekend is (zie &lt;a href="../binnenhalen/"&gt;Binnenhalen&lt;/a&gt;
 ). Staat het al in de
 catalogus, begin dan bij stap 3.&lt;/p&gt;</description></item><item><title>VSA: als het misgaat</title><link>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/vsa/als-het-misgaat/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/vsa/als-het-misgaat/</guid><description>&lt;h1 id="vsa-als-het-misgaat"&gt;VSA: als het misgaat&lt;/h1&gt;

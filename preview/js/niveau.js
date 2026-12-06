@@ -3,6 +3,8 @@
  * browser en staat in het adres (?niveau=opties), zodat je een link kunt doorsturen.
  * Zonder JavaScript staan beide blokken zichtbaar. */
 (function () {
+  // Alleen in de handleiding (niet op de homepage, in de catalogus of in een koormap).
+  if (document.body.getAttribute("data-sectie") !== "handleiding") return;
   var blokken = document.querySelectorAll(".niveau-blok");
 
   var SLEUTEL = "handleiding-niveau";
