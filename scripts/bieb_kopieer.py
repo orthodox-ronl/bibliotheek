@@ -16,7 +16,6 @@ Geen koormap-slot (handmatig). Geen variant-/zangstuk-kopie.
 
 from __future__ import annotations
 
-import argparse
 import sys
 from pathlib import Path
 

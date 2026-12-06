@@ -184,14 +184,14 @@ def _svg_matrix(transform: str) -> _Matrix:
 
 def _matrix_mul(m: _Matrix, n: _Matrix) -> _Matrix:
     a, b, c, d, e, f = m
-    g, h, i, j, k, l = n
+    g, h, i, j, k, ll = n
     return (
         a * g + c * h,
         b * g + d * h,
         a * i + c * j,
         b * i + d * j,
-        a * k + c * l + e,
-        b * k + d * l + f,
+        a * k + c * ll + e,
+        b * k + d * ll + f,
     )
 
 

@@ -37,7 +37,6 @@ if str(_SCRIPTS) not in sys.path:
     sys.path.insert(0, str(_SCRIPTS))
 
 import weergave  # noqa: E402
-import weergave  # noqa: E402
 from catalogus_root import inwendig_id, uiterlijk_pad  # noqa: E402
 from inzet_regel import inzet_bron, inzet_regel  # noqa: E402
 import pdf_onderdelen as _onderdelen  # noqa: E402

@@ -463,7 +463,9 @@ def test_fix_verbose_writes_detail_log(tmp_path: Path, monkeypatch, capsys):
 
 def test_fix_volgorde_pdf_na_producten() -> None:
     """pdf moet ná de producten (anders is de pdf direct weer stale)."""
-    mk = lambda c: FixItem(id=f"{c}:x", checker=c, summary="s", fix_cmd="c")
+    def mk(c):
+        return FixItem(id=f"{c}:x", checker=c, summary="s", fix_cmd="c")
+
     items = [mk("pdf"), mk("audio"), mk("mvsa"), mk("vsa"), mk("mxl-contract")]
     assert [i.checker for i in sorted(items, key=fix_sort_key)] == [
         "vsa",

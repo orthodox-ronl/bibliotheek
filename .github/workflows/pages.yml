@@ -192,7 +192,8 @@ jobs:
 
       - name: Tests — alle scripts/test_*.py (o.a. blad-PDF-uitlijning, schermpartituur §2.3)
         run: |
-          python -m pip install "pytest>=8.0" "pymupdf"
+          python -m pip install "pytest>=8.0" "pymupdf" "ruff>=0.17"
+          python -m ruff check scripts
           python -m pytest -q scripts
 
       - name: Validate VSA content

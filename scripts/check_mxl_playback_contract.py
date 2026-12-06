@@ -14,10 +14,8 @@ er al zijn (ontbrekend = versheidscontrole). Schrijft
 from __future__ import annotations
 
 import argparse
-import json
 import os
 import re
-import sys
 import xml.etree.ElementTree as ET
 import zipfile
 from dataclasses import asdict, dataclass

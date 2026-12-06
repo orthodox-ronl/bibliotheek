@@ -1016,7 +1016,6 @@ def test_system_cut_real_eerste_antifoon_hemelum_keeps_grand_staff() -> None:
 
 def test_open_svg_as_pdf_uses_dejavu_not_times(tmp_path: Path) -> None:
     """VSA-SVG-tekst moet DejaVu houden (geen Times-substitutie van MuPDF)."""
-    import pymupdf
 
     font = pp._notation_font_file("DejaVu Sans")
     if font is None:

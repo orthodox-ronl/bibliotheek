@@ -11,7 +11,6 @@ Exit 1 bij problemen tenzij ``--warn-only``.
 from __future__ import annotations
 
 import argparse
-import json
 import os
 from collections.abc import Callable
 from dataclasses import asdict, dataclass

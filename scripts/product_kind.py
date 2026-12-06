@@ -21,7 +21,6 @@ from cli_style import (
     error,
     error_block,
     explain_sync_failure,
-    info,
     is_transient_lock_error,
     ok,
     section,

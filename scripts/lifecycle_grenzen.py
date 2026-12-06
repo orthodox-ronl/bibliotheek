@@ -11,7 +11,6 @@ Geen VSA-parserlogica.
 from __future__ import annotations
 
 import argparse
-import sys
 from pathlib import Path
 
 from catalogus_root import CATALOGUS_ROOT, REPO_ROOT
