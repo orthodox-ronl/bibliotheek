@@ -238,3 +238,30 @@ def test_main_dry_run_with_identity(tmp_path: Path) -> None:
     )
     assert rc == 0
     assert not dest.exists() or not any(dest.rglob("*"))
+
+
+def test_seed_repo_meldingen_volgen_foutcontract(tmp_path, capsys) -> None:
+    """Fouten tonen CODE, uitleg, Oplossing en Meer uitleg; geen ``ERROR:``."""
+    src = tmp_path / "bron"
+    src.mkdir()
+    rc = sr.main(["--source", str(src), str(tmp_path / "doel"), "--dry-run"])
+    assert rc == 2
+    err = capsys.readouterr().err
+    assert "VSA-TOOL-BESTAND" in err
+    assert "Oplossing:" in err
+    assert "Meer uitleg:" in err
+    assert "ERROR" not in err
+
+
+def test_seed_repo_ontbrekende_repo_naam_geeft_melding(tmp_path, capsys) -> None:
+    src = tmp_path / "bron"
+    src.mkdir()
+    (src / "hugo.toml").write_text("title = 'x'\n", encoding="utf-8")
+    rc = sr.main(
+        ["--source", str(src), str(tmp_path / "doel"), "--dry-run", "--configure"]
+    )
+    assert rc == 2
+    err = capsys.readouterr().err
+    assert "VSA-TOOL-COMMANDO" in err
+    assert "--repo-name ontbreekt" in err
+    assert "Oplossing:" in err
