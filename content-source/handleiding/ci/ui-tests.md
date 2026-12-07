@@ -7,6 +7,8 @@ weight: 20
 <!-- Deze pagina wordt gemaakt door scripts/ui_testoverzicht.py uit tests/ui/knoppen.py.
      Niet met de hand wijzigen: pas het register aan en draai het script opnieuw. -->
 
+# UI-tests: welke knoppen worden getest
+
 De UI-tests openen de gebouwde site in een echte browser (Chromium, zonder
 beeldscherm) en bedienen de knoppen zoals een koorlid dat doet. Zo merkt de CI
 op dat een wijziging in de site een knop heeft stukgemaakt, ook als de
