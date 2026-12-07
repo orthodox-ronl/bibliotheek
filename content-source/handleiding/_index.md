@@ -31,6 +31,7 @@ Detail: [Wat heb je nodig](start/wat-heb-je-nodig/).
 | [Omzetten: van-naar](omzetten/) | Alle omzettingen tussen bestandsvormen |
 | [Publiceren](publiceren/) | Opnemen met `bieb accepteer`, koormap-slot, publicatiestatus |
 | [Scripts](scripts/) | Man-pages van `scripts\….cmd` |
+| [Wat doet de CI](ci/) | Welke controles GitHub automatisch draait, en welke knoppen de UI-tests bedienen |
 
 **Bibliotheek** = catalogus van oefenbestanden. **Koormap** = geordende
 route (nu vooral de Hemelum-liturgiemap) met slots die via `bieb`
