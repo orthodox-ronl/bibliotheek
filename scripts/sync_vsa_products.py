@@ -3,9 +3,9 @@
 Siblings: ``{stam}.vsa.mxl`` (Coria / Oefenen; **verplicht** bij elke ``.vsa``),
 ``{stam}.vsa.svg`` (scherm), optioneel translit-SVG’s (§5a),
 en via ``vsa mvsa`` (T1–T7) ``{stam}.vsa.mvsa``. De afgeleide ``.vsa.mvsa``
-krijgt **geen** eigen Coria-MXL: Oefenen komt altijd uit de ``.vsa.mxl``.
-Na schrijven of aanwezigheid van die MVSA cascade: mvsa-notatieproducten
-(zonder MXL) + lyrics + preview-mp3 alsof de ``.vsa.mvsa`` de bron is.
+krijgt wél zijn eigen (meerstemmige) Coria-MXL; Oefenen toont die voor de
+mono-``.vsa.mxl``. Na schrijven of aanwezigheid van die MVSA cascade:
+mvsa-notatieproducten (incl. MXL) + lyrics + preview-mp3 alsof de ``.vsa.mvsa`` de bron is.
 
 Templatekeuze: VSA-tooling T1 (`formule:` / soort+toon / bestaande MVSA).
 Geen default-template → soft skip van ``.vsa.mvsa`` (alleen ``--verbose``);
@@ -730,7 +730,7 @@ def main(argv: list[str] | None = None) -> int:
         description=(
             "Exporteer stale Coria-.vsa.mxl, muziek-.vsa.svg (+ translit) en "
             "schets-.vsa.mvsa vanuit bibliotheek-.vsa (T1); cascade "
-            "mvsa-producten (zonder MXL). Geen A4-product-PDF (blad = "
+            "mvsa-producten (incl. MXL). Geen A4-product-PDF (blad = "
             "index.md.pdf)."
         ),
         default_root=DEFAULT_ROOT,

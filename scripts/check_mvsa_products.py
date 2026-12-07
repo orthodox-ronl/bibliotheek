@@ -30,8 +30,7 @@ from street_meta import issues_from_meta_or
 from fix_cmds import products_fix_cmd
 from sync_mvsa_products import (
     DEFAULT_ROOT,
-    is_vsa_derived,
-    meta_keys_for,
+    _MVSA_META_KEYS,
     _stamp_ok_from_ir,
     collect_mvsa,
     product_from_ir_musicxml_for_mvsa,
@@ -119,18 +118,17 @@ def _check_stamped_product(
 
 def _stamp_issues(mvsa: Path, digest: str) -> list[Issue]:
     issues: list[Issue] = []
-    if not is_vsa_derived(mvsa):
-        _check_stamped_product(
-            issues,
-            path=product_mxl_for_mvsa(mvsa),
-            digest=digest,
-            missing_kind="missing_mxl",
-            missing_detail="Coria-.mvsa.mxl ontbreekt naast de .mvsa",
-            unstamped_kind="unstamped_mxl",
-            stale_kind="stale_mxl",
-            label="MXL",
-            read_stamp=read_mxl_stamp,
-        )
+    _check_stamped_product(
+        issues,
+        path=product_mxl_for_mvsa(mvsa),
+        digest=digest,
+        missing_kind="missing_mxl",
+        missing_detail="Coria-.mvsa.mxl ontbreekt naast de .mvsa",
+        unstamped_kind="unstamped_mxl",
+        stale_kind="stale_mxl",
+        label="MXL",
+        read_stamp=read_mxl_stamp,
+    )
     from_ir = product_from_ir_musicxml_for_mvsa(mvsa)
     _check_stamped_product(
         issues,
@@ -285,7 +283,7 @@ def check_one(
     # controleren — ook als meta voor mxl/from-ir «ok» is.
     issues = issues_from_meta_or(
         mvsa,
-        required_keys=meta_keys_for(mvsa),
+        required_keys=set(_MVSA_META_KEYS),
         rel=_rel,
         stamp_issues=lambda: _stamp_issues(mvsa, digest),
         issue_cls=Issue,
