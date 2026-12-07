@@ -8,6 +8,8 @@ aliases:
   - /catalogus/speciaal/oefenbaar/
 ---
 
+# Alle oefenbare uitvoeringsvormen
+
 Platte catalogus van linkbare uitvoeringsvormen, met **catalogus-id**.
 Handig voor beheerders die een koormap samenstellen.
 

@@ -8,6 +8,8 @@ automatische_inhoud: false
 vsa_nav_exclude: true
 ---
 
+# Catalogus per soort
+
 Deze indeling hoort niet meer bij het Catalogus-menu. Liturgische volgorde
 hoort bij een **koormap** (welke liturgie of welk getijde), niet bij één
 overzicht van alle soorten.

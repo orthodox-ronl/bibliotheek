@@ -162,8 +162,7 @@ Catalogus-includes horen **niet** in de oefenhoek (geen verwijzing naar
 Zie [Catalogus en koormap](../../publiceren/bladermap/).
 
 Alle VSA-tekens (`{/`, `{_`, `*`, …) staan in tabellen in de
-[Naslag](../naslag/#notatie); voorbeelden om mee te spelen vind je in de
-[Tooling Demo](../../../demo/). Deze pagina gaat over waar het `.vsa`-bestand hoort
+[Naslag](../naslag/#notatie). Deze pagina gaat over waar het `.vsa`-bestand hoort
 en hoe het op de catalogus-site komt.
 
 ### Handmatige artefacten

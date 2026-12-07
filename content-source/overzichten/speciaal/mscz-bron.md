@@ -8,6 +8,8 @@ aliases:
   - /catalogus/speciaal/mscz-bron/
 ---
 
+# Basispartituur in MuseScore
+
 Uitvoeringsvormen waarvan de catalogusmap een **basispartituur-`.mscz`**
 bevat (geen print-vel `*.print.mscz` alleen). Op het scherm horen die
 bij `{stam}.mscz.svg` (via `scripts\products.cmd --kinds mscz`), niet bij de

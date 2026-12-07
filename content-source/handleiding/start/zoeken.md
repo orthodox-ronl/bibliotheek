@@ -5,6 +5,8 @@ weight: 85
 nav_sort: weight
 ---
 
+# Zoeken in de catalogus
+
 Met **Zoeken** vind je een uitvoeringsvorm in de catalogus: op titel, op
 catalogus-id, of op een stukje gezongen tekst. Je opent Zoeken via de knop
 in de site-kop, of via [Catalogus → Zoeken](/overzichten/zoeken/).

@@ -8,6 +8,8 @@ aliases:
   - /catalogus/speciaal/handmatig/
 ---
 
+# Handmatige artefacten
+
 Uitvoeringsvormen waarvan de catalogus-`index.md`
 `manueel: true` heeft. Productscripts
 (`products --kinds mscz`, `products --kinds vsa`, …) en publicatiecontrole slaan die

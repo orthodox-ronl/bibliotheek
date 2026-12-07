@@ -59,9 +59,7 @@ def _steekproef() -> list[str]:
 
 # Bekende gebreken die al bestonden toen deze test werd toegevoegd. Staat er een regel
 # die niet meer voorkomt, dan meldt de test dat (verwijder hem dan hier).
-BEKEND = {
-    ("/handleiding/vsa/maken-en-wijzigen/", "../../../demo/"): "oude, al bestaande gebroken link (WERKVERDELING, handleiding brontypen)",
-}
+BEKEND: dict[tuple[str, str], str] = {}
 
 
 def test_interne_links_en_bestanden_bestaan():

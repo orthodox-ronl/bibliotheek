@@ -4,6 +4,8 @@ linkTitle: "Koormap-blad"
 weight: 26
 ---
 
+# Koormap-blad schrijven
+
 Op een **slot-pagina** (`index.md` onder `koormappen\…`) zet je zelf de
 volgorde, de titels en de uitleg. Muziek haal je uit de catalogus met
 `bieb`. Bladindeling voor het **download-icoon** (pagina-PDF) regel je

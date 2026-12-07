@@ -12,25 +12,9 @@ import warnings
 
 from paginas import BASIS, KENMERKEN, alle_paginas, paginas_met
 
-# Bevinding van de eerste run (2026-12-07): deze pagina's tonen geen paginakop (h1); alleen de
-# titel in het tabblad staat erboven. Ze staan hier zodat de CI groen blijft terwijl het
-# gebrek zichtbaar is (waarschuwing in het testrapport). Zodra een pagina een kop krijgt,
-# meldt de test dat de regel hier weg mag; een NIEUWE pagina zonder kop laat de test falen.
-BEKEND_ZONDER_KOP = {
-    "/handleiding/start/koormap-blad/",
-    "/handleiding/start/zoeken/",
-    "/overzichten/alfabetisch/",
-    "/overzichten/herkomst/",
-    "/overzichten/per-soort/",
-    "/overzichten/speciaal/formules/",
-    "/overzichten/speciaal/handmatig/",
-    "/overzichten/speciaal/mscz-bron/",
-    "/overzichten/speciaal/oefenbaar/",
-    "/overzichten/speciaal/ongerefereerd/",
-    "/overzichten/speciaal/voorzien/",
-    "/overzichten/speciaal/werkbank/",
-    "/overzichten/zoeken/",
-}
+# Pagina's zonder kop (h1) die bewust zo blijven. Leeg: elke pagina hoort een kop te hebben,
+# een pagina zonder kop laat de test falen.
+BEKEND_ZONDER_KOP: set[str] = set()
 
 KAPOT_PLAATJES = """() => [...document.images]
   .filter(i => i.complete && i.naturalWidth === 0 && i.getAttribute('src') && !i.closest('[hidden]'))
