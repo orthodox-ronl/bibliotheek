@@ -55,6 +55,12 @@ Rommel opruimen: [`scripts/cleanup-chained-products.cmd`](../scripts/cleanup-cha
 Geen nieuwe `.print.mscz`: handmatige MuseScore-bladen = `{stam}.mscz` +
 `manueel: true` op `index.md`.
 
+Bestaande `*.print.*`-bladen (nu o.a. kleine intocht zo-wk-mg en moeder-godslied
+ontslapen) zijn en blijven handmatig: de build tekent er niets van en maakt er
+geen translit-plaatjes van; hun `.print.mscz.svg` moet op catalogus én
+koormappen altijd zichtbaar zijn. Bij UI-tests altijd draaien (na `hugo -d public`):
+`python scripts/ui_print_check.py public`.
+
 **Gebreken-markering** (bibliotheek-laag, geen tooling-kale-SVG-norm):
 frontmatter `gebreken` / `gebreken_toelichting` op leaf-`index.md`,
 variant- of zangstuk-`_index.md` (overerving naar leaves). Effect op

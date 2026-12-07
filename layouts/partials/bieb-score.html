@@ -397,7 +397,11 @@
          latn- else cyrl-sibling (puur UV op gemengd blad).
        «missing» alleen als er überhaupt geen SVG is. */ -}}
   <div data-translit-view="aan" data-translit-for-modus="latn" hidden>
-  {{- if $musicSvgsTranslitLatn -}}
+  {{- if and $musicSvgsTranslitLatn $musicSvgs -}}
+    {{- range (partial "score-translit-svgs.html" (dict "svgs" $musicSvgs "modus" "latn" "alle" $musicSvgsTranslitAny)) -}}
+<div class="vsa-container"><img class="vsa-notation" src="{{ . }}" alt="{{ $alt }} (transliteratie in Latijns schrift)"></div>
+    {{- end -}}
+  {{- else if $musicSvgsTranslitLatn -}}
     {{- range $musicSvgsTranslitLatn -}}
 <div class="vsa-container"><img class="vsa-notation" src="{{ . }}" alt="{{ $alt }} (transliteratie in Latijns schrift)"></div>
     {{- end -}}
@@ -414,7 +418,11 @@
   {{- end -}}
   </div>
   <div data-translit-view="aan" data-translit-for-modus="cyrl" hidden>
-  {{- if $musicSvgsTranslitCyrl -}}
+  {{- if and $musicSvgsTranslitCyrl $musicSvgs -}}
+    {{- range (partial "score-translit-svgs.html" (dict "svgs" $musicSvgs "modus" "cyrl" "alle" $musicSvgsTranslitAny)) -}}
+<div class="vsa-container"><img class="vsa-notation" src="{{ . }}" alt="{{ $alt }} (transliteratie in Cyrillisch schrift)"></div>
+    {{- end -}}
+  {{- else if $musicSvgsTranslitCyrl -}}
     {{- range $musicSvgsTranslitCyrl -}}
 <div class="vsa-container"><img class="vsa-notation" src="{{ . }}" alt="{{ $alt }} (transliteratie in Cyrillisch schrift)"></div>
     {{- end -}}
@@ -431,7 +439,11 @@
   {{- end -}}
   </div>
   <div data-translit-view="aan" data-translit-for-modus="beide" hidden>
-  {{- if $musicSvgsTranslitBeide -}}
+  {{- if and (or $musicSvgsTranslitBeide $musicSvgsTranslitLatn $musicSvgsTranslitCyrl) $musicSvgs -}}
+    {{- range (partial "score-translit-svgs.html" (dict "svgs" $musicSvgs "modus" "beide" "alle" $musicSvgsTranslitAny)) -}}
+<div class="vsa-container"><img class="vsa-notation" src="{{ . }}" alt="{{ $alt }} (translit beide)"></div>
+    {{- end -}}
+  {{- else if $musicSvgsTranslitBeide -}}
     {{- range $musicSvgsTranslitBeide -}}
 <div class="vsa-container"><img class="vsa-notation" src="{{ . }}" alt="{{ $alt }} (translit beide)"></div>
     {{- end -}}
@@ -460,6 +472,9 @@
 {{- $kaal := cond (eq .beeld "notes") $eigenNoten $eigenVsaNoten -}}
 {{- $beeld := .beeld -}}
 {{- $alt2 := .alt -}}
+{{- /* Alleen een Noten-/Noten+VSA-blad als het plaatje bestaat. Blad zonder (bv. handmatig
+       .print.mscz.svg) toont dan altijd het standaard-SVG, ook bij een opgeslagen schermstand. */ -}}
+{{- if $kaal -}}
 <div class="score-scherm score-scherm--{{ .scherm }}" data-scherm="{{ .scherm }}" hidden>
   {{- if $kaal -}}
   <div data-translit-view="uit">
@@ -475,10 +490,9 @@
       {{- end -}}
   </div>
     {{- end -}}
-  {{- else -}}
-<p class="score-scherm-missing">{{ .leeg }} Kies Standaard SVG of draai <code>python scripts\build_scherm_svg.py</code>.</p>
   {{- end -}}
 </div>
+{{- end -}}
 {{- end -}}
 {{- else if or $tekstbladScherm $tekstbladBody -}}
   {{- if and $tekstbladBody (not $tekstbladScherm) (findRE `(?i):::[\t ]*vsa-notatie` $tekstbladBody) -}}
