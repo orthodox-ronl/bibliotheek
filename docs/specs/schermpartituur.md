@@ -123,8 +123,8 @@ weergavekeuze sluit de brontekst. *Noten* en *Noten + VSA* zetten het blad op
 de weergave partituur. Downloaden en printen zitten niet in dit menu.
 Het ♪-menu is ook een platte lijst: *Oefenen* (Coria), en *Beluister* (één
 audiobron) of *Beluister (melodie)* en *Beluister (meerstemmig)* (beide). Geen
-koppen, hints of hover-submenu, dus ook op een tablet bruikbaar. Op **koormap** alleen
-als er iets te wisselen valt (geen Bronnen-lijst). Default is Standaard SVG.
+koppen, hints of hover-submenu, dus ook op een tablet bruikbaar. Op **koormap**
+staat **{}** ook (Standaard SVG, Noten, Noten + VSA), maar zonder Bronnen-lijst. Default is Standaard SVG.
 De plaatjes voor *Noten* en *Noten + VSA* volgen de translit-knoppen: per stuk
 bestaan `….eigen-notes.translit-latn|cyrl|beide.svg` (en idem `vsa-notes`),
 gemaakt door `scripts/build_scherm_svg.py` voor dezelfde schriften als de
