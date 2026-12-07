@@ -125,6 +125,13 @@ Het ♪-menu is ook een platte lijst: *Oefenen* (Coria), en *Beluister* (één
 audiobron) of *Beluister (melodie)* en *Beluister (meerstemmig)* (beide). Geen
 koppen, hints of hover-submenu, dus ook op een tablet bruikbaar. Op **koormap** alleen
 als er iets te wisselen valt (geen Bronnen-lijst). Default is Standaard SVG.
+De plaatjes voor *Noten* en *Noten + VSA* volgen de translit-knoppen: per stuk
+bestaan `….eigen-notes.translit-latn|cyrl|beide.svg` (en idem `vsa-notes`),
+gemaakt door `scripts/build_scherm_svg.py` voor dezelfde schriften als de
+translit-SVG's. Ontbreekt een schrift voor een stuk, dan toont het blok het
+gewone plaatje. Bronnen: `.mvsa`, `.vsa.mvsa`, een import-`.mscz.mvsa` en een
+`.vsa` zonder `.vsa.mvsa` (via tijdelijke MusicXML); een `.print.mscz` heeft
+eerst een `.print.mscz.mvsa` nodig (`scripts\import-mvsa.cmd`, MuseScore).
 Keuze in `localStorage` (`bibliotheek-schermstand`), **sitebreed**
 ([`bieb-score.html`](../../layouts/partials/bieb-score.html) +
 `static/js/score-schermstand.js`).

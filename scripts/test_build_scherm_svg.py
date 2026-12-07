@@ -32,3 +32,43 @@ class SchermSvgTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TranslitEnBronnenTests(unittest.TestCase):
+    def test_doel_pad_translit(self) -> None:
+        mvsa = b.CONTENT / "catalogus" / "x" / "y" / "z" / "lied.mvsa"
+        self.assertEqual(
+            b.doel_pad(mvsa, "notes", None, "cyrl").name,
+            "lied.mvsa.eigen-notes.translit-cyrl.svg",
+        )
+        self.assertEqual(
+            b.doel_pad(mvsa, "vsa-notes", None, "both").name,
+            "lied.mvsa.eigen-vsa-notes.translit-beide.svg",
+        )
+
+    def test_import_mvsa_plaatje_heet_naar_de_mscz(self) -> None:
+        imp = b.CONTENT / "catalogus" / "x" / "y" / "z" / "lied.print.mscz.mvsa"
+        self.assertEqual(b.plaat_naam(imp), "lied.print.mscz")
+        self.assertEqual(
+            b.doel_pad(imp, "notes", None).name, "lied.print.mscz.eigen-notes.svg"
+        )
+
+    def test_vsa_en_import_bronnen(self) -> None:
+        import tempfile
+        from unittest import mock
+
+        with tempfile.TemporaryDirectory() as tmp:
+            cat = Path(tmp) / "catalogus"
+            (cat / "a").mkdir(parents=True)
+            (cat / "b").mkdir()
+            (cat / "c").mkdir()
+            (cat / "a" / "lied.vsa").write_text("x", encoding="utf-8")
+            (cat / "a" / "lied.syl.vsa").write_text("x", encoding="utf-8")
+            (cat / "b" / "lied.mscz.mvsa").write_text("x", encoding="utf-8")
+            (cat / "b" / "lied.vsa").write_text("x", encoding="utf-8")
+            (cat / "c" / "los.vsa").write_text("x", encoding="utf-8")
+            canoniek = [cat / "c" / "los.mvsa"]
+            with mock.patch.object(b, "CATALOGUS", cat):
+                namen = [p.relative_to(cat).as_posix() for p in b.extra_bronnen(canoniek)]
+        # a: alleen .vsa (geen .syl.vsa); b: import wint van .vsa; c: heeft al een .mvsa.
+        self.assertEqual(namen, ["a/lied.vsa", "b/lied.mscz.mvsa"])

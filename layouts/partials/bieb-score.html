@@ -212,19 +212,13 @@
 {{- $staticSvgs := slice -}}
 {{- $fromIrAny := $fromIrPlain -}}
 {{- /* Eigen muziekrenderer: static/scherm/<dir>/<stam>.eigen-notes.svg en
-       .eigen-vsa-notes.svg, naast elke kale .mvsa.svg (of @sectie.svg). */ -}}
+       .eigen-vsa-notes.svg (+ .translit-latn/cyrl/beide.svg), naast elke
+       kale .svg (of @sectie.svg). Zie partial score-eigen-plaatjes.html. */ -}}
 {{- $eigenNoten := slice -}}
 {{- $eigenVsaNoten := slice -}}
 {{- if $dir -}}
-  {{- range $musicSvgs -}}
-    {{- $stam := strings.TrimSuffix ".svg" (path.Base .) -}}
-    {{- if fileExists (printf "static/scherm/%s/%s.eigen-notes.svg" $dir $stam) -}}
-      {{- $eigenNoten = $eigenNoten | append (printf "scherm/%s/%s.eigen-notes.svg" $dir $stam | relURL) -}}
-    {{- end -}}
-    {{- if fileExists (printf "static/scherm/%s/%s.eigen-vsa-notes.svg" $dir $stam) -}}
-      {{- $eigenVsaNoten = $eigenVsaNoten | append (printf "scherm/%s/%s.eigen-vsa-notes.svg" $dir $stam | relURL) -}}
-    {{- end -}}
-  {{- end -}}
+  {{- $eigenNoten = partial "score-eigen-plaatjes.html" (dict "dir" $dir "svgs" $musicSvgs "beeld" "notes" "modus" "uit") -}}
+  {{- $eigenVsaNoten = partial "score-eigen-plaatjes.html" (dict "dir" $dir "svgs" $musicSvgs "beeld" "vsa-notes" "modus" "uit") -}}
 {{- end -}}
 {{- $musicSvgsTranslitAny := $musicSvgsTranslitLatn | append $musicSvgsTranslitCyrl | append $musicSvgsTranslitBeide -}}
 {{- if and $vsas (not $hasMscz) $dir (not $sectie) -}}
@@ -462,24 +456,30 @@
   {{- end -}}
   </div>
 </div>
-<div class="score-scherm score-scherm--noten" data-scherm="noten" hidden>
-  {{- if $eigenNoten -}}
-    {{- range $eigenNoten -}}
-<div class="vsa-container"><img class="vsa-notation" src="{{ . }}" alt="{{ $alt }} (alleen de noten)" loading="lazy"></div>
+{{- range (slice (dict "scherm" "noten" "beeld" "notes" "alt" "alleen de noten" "leeg" "Geen plaatje met alleen de noten voor dit blad.") (dict "scherm" "vsa-noten" "beeld" "vsa-notes" "alt" "noten met VSA" "leeg" "Geen plaatje met noten en VSA voor dit blad.") ) -}}
+{{- $kaal := cond (eq .beeld "notes") $eigenNoten $eigenVsaNoten -}}
+{{- $beeld := .beeld -}}
+{{- $alt2 := .alt -}}
+<div class="score-scherm score-scherm--{{ .scherm }}" data-scherm="{{ .scherm }}" hidden>
+  {{- if $kaal -}}
+  <div data-translit-view="uit">
+    {{- range $kaal -}}
+<div class="vsa-container"><img class="vsa-notation" src="{{ . }}" alt="{{ $alt }} ({{ $alt2 }})" loading="lazy"></div>
+    {{- end -}}
+  </div>
+    {{- range (slice (dict "m" "latn" "t" "Latijns schrift") (dict "m" "cyrl" "t" "Cyrillisch schrift") (dict "m" "beide" "t" "beide schriften")) -}}
+  <div data-translit-view="aan" data-translit-for-modus="{{ .m }}" hidden>
+      {{- $t := .t -}}
+      {{- range (partial "score-eigen-plaatjes.html" (dict "dir" $dir "svgs" $musicSvgs "beeld" $beeld "modus" .m)) -}}
+<div class="vsa-container"><img class="vsa-notation" src="{{ . }}" alt="{{ $alt }} ({{ $alt2 }}, transliteratie: {{ $t }})" loading="lazy"></div>
+      {{- end -}}
+  </div>
     {{- end -}}
   {{- else -}}
-<p class="score-scherm-missing">Geen plaatje met alleen de noten voor dit blad. Kies Standaard SVG of draai <code>python scripts\build_scherm_svg.py</code>.</p>
+<p class="score-scherm-missing">{{ .leeg }} Kies Standaard SVG of draai <code>python scripts\build_scherm_svg.py</code>.</p>
   {{- end -}}
 </div>
-<div class="score-scherm score-scherm--vsa-noten" data-scherm="vsa-noten" hidden>
-  {{- if $eigenVsaNoten -}}
-    {{- range $eigenVsaNoten -}}
-<div class="vsa-container"><img class="vsa-notation" src="{{ . }}" alt="{{ $alt }} (noten met VSA)" loading="lazy"></div>
-    {{- end -}}
-  {{- else -}}
-<p class="score-scherm-missing">Geen plaatje met noten en VSA voor dit blad. Kies Standaard SVG of draai <code>python scripts\build_scherm_svg.py</code>.</p>
-  {{- end -}}
-</div>
+{{- end -}}
 {{- else if or $tekstbladScherm $tekstbladBody -}}
   {{- if and $tekstbladBody (not $tekstbladScherm) (findRE `(?i):::[\t ]*vsa-notatie` $tekstbladBody) -}}
     {{- warnf "%s: tekstblad heeft ::: vsa-notatie zonder .tekstblad.scherm.html (ruwe bron op scherm). Vernieuw met scripts\\products.cmd --kinds tekstblad. Zie /handleiding/werktrajecten/tekstblad/." $loc -}}

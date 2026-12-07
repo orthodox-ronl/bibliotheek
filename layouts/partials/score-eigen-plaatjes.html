@@ -1,0 +1,39 @@
+{{- /* Plaatjes van de eigen muziekrenderer voor één beeld en één translit-stand.
+     Parameters: dir (uitvoeringsvorm-map), svgs (kale .svg-URL's van de pagina),
+     beeld ("notes" of "vsa-notes"), modus ("uit", "latn", "cyrl" of "beide").
+     Per stuk de eerste die bestaat: voor een schrift zonder eigen translit-
+     plaatje valt het stuk terug op het gewone plaatje (net als het SVG-blok).
+     Geeft een lijst relURL's terug (leeg = er is geen plaatje). */ -}}
+{{- $dir := .dir -}}
+{{- $beeld := .beeld -}}
+{{- $modus := .modus -}}
+{{- $volgorde := slice "uit" -}}
+{{- if eq $modus "latn" -}}
+  {{- $volgorde = slice "latn" "uit" -}}
+{{- else if eq $modus "cyrl" -}}
+  {{- $volgorde = slice "cyrl" "uit" -}}
+{{- else if eq $modus "beide" -}}
+  {{- $volgorde = slice "beide" "latn" "cyrl" "uit" -}}
+{{- end -}}
+{{- $urls := slice -}}
+{{- if $dir -}}
+  {{- range .svgs -}}
+    {{- $stam := strings.TrimSuffix ".svg" (path.Base .) -}}
+    {{- $gevonden := "" -}}
+    {{- range $volgorde -}}
+      {{- if not $gevonden -}}
+        {{- $naam := printf "%s.eigen-%s.svg" $stam $beeld -}}
+        {{- if ne . "uit" -}}
+          {{- $naam = printf "%s.eigen-%s.translit-%s.svg" $stam $beeld . -}}
+        {{- end -}}
+        {{- if fileExists (printf "static/scherm/%s/%s" $dir $naam) -}}
+          {{- $gevonden = printf "scherm/%s/%s" $dir $naam -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+    {{- with $gevonden -}}
+      {{- $urls = $urls | append (. | relURL) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $urls -}}
