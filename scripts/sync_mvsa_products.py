@@ -79,6 +79,20 @@ from translit_svg_products import (
 )
 
 _MVSA_META_KEYS = {"mxl", "from-ir"}
+_MVSA_DERIVED_META_KEYS = {"from-ir"}
+
+
+def is_vsa_derived(mvsa: Path) -> bool:
+    """True voor een schets-``.vsa.mvsa``: die krijgt geen eigen Coria-MXL.
+
+    Oefenen (Coria) komt bij zo'n stuk uit de ``.vsa.mxl`` van de ``.vsa``.
+    """
+    return mvsa.name.lower().endswith(".vsa.mvsa")
+
+
+def meta_keys_for(mvsa: Path) -> set[str]:
+    """Verplichte products-meta-sleutels voor deze ``.mvsa``."""
+    return set(_MVSA_DERIVED_META_KEYS if is_vsa_derived(mvsa) else _MVSA_META_KEYS)
 
 
 def product_mxl_for_mvsa(mvsa: Path) -> Path:
@@ -541,7 +555,7 @@ def svg_fresh(source: Path, digest: str | None = None) -> bool:
     if all(_stamp_ok_svg(p, digest) for p in outs):
         return True
     return meta_has_svg_product(source) and meta_ok(
-        source, required_keys=_MVSA_META_KEYS
+        source, required_keys=meta_keys_for(source)
     )
 
 
@@ -559,15 +573,16 @@ class MvsaKind:
         mxl = product_mxl_for_mvsa(source)
         svg = product_svg_for_mvsa(source)
         from_ir = product_from_ir_musicxml_for_mvsa(source)
-        mxl_exists = mxl.is_file()
+        derived = is_vsa_derived(source)
+        mxl_exists = mxl.is_file() or derived
         contract = (
             mxl_contract_ok(mxl, profile="satb")
-            if policy.invalid and mxl_exists
+            if policy.invalid and mxl_exists and not derived
             else None
         )
         from_ir_ok = stamp_ok_or_meta(
             source,
-            required_keys=_MVSA_META_KEYS,
+            required_keys=meta_keys_for(source),
             stamp_ok=_stamp_ok_from_ir(from_ir, digest),
         )
         svg_outs = mvsa_svg_outputs(source)
@@ -580,7 +595,8 @@ class MvsaKind:
             ProductSlot(
                 path=mxl,
                 exists=mxl_exists,
-                stamp_ok=stamp_ok_or_meta(
+                stamp_ok=derived
+                or stamp_ok_or_meta(
                     source,
                     required_keys=_MVSA_META_KEYS,
                     stamp_ok=_stamp_ok_mxl(mxl, digest),
@@ -620,7 +636,7 @@ class MvsaKind:
                     needs_musescore=True,
                 )
             )
-        if expects_translit_mxl(source):
+        if expects_translit_mxl(source) and not derived:
             tmxl = product_translit_mxl(source)
             tmxl_fresh = translit_mxl_fresh(source, digest)
             slots.append(
@@ -646,7 +662,7 @@ class MvsaKind:
             need_translit_svg = bool(need[idx]) if len(need) > idx else False
             idx += 1
         need_translit_mxl = False
-        if expects_translit_mxl(source):
+        if expects_translit_mxl(source) and not is_vsa_derived(source):
             need_translit_mxl = bool(need[idx]) if len(need) > idx else False
         if (
             need_mxl

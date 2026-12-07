@@ -105,6 +105,10 @@ KIND_UITLEG: dict[str, tuple[str, str]] = {
         "Het product is gemaakt uit een ander soort bron dan nu naast hem staat.",
         "Maak het opnieuw uit de huidige bron: voer het fix-commando hieronder uit.",
     ),
+    "wrong_kind_mxl": (
+        "Het oefenbestand (Coria) is gemaakt uit een ander soort bron dan nu naast hem staat.",
+        "Maak het opnieuw uit de huidige bron: voer het fix-commando hieronder uit.",
+    ),
     "wrong_kind_svg": (
         "Het notenplaatje is gemaakt uit een ander soort bron dan nu naast hem staat.",
         "Maak het opnieuw uit de huidige bron: voer het fix-commando hieronder uit.",
