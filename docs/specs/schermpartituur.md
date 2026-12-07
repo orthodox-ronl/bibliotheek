@@ -130,8 +130,15 @@ bestaan `….eigen-notes.translit-latn|cyrl|beide.svg` (en idem `vsa-notes`),
 gemaakt door `scripts/build_scherm_svg.py` voor dezelfde schriften als de
 translit-SVG's. Ontbreekt een schrift voor een stuk, dan toont het blok het
 gewone plaatje. Bronnen: `.mvsa`, `.vsa.mvsa`, een import-`.mscz.mvsa` en een
-`.vsa` zonder `.vsa.mvsa` (via tijdelijke MusicXML); een `.print.mscz` heeft
-eerst een `.print.mscz.mvsa` nodig (`scripts\import-mvsa.cmd`, MuseScore).
+`.vsa` zonder `.vsa.mvsa` (via tijdelijke MusicXML). **Print-bronnen
+(`*.print.*`) zijn handmatig werk**: de build tekent daar nooit iets van en maakt
+geen translit-plaatjes. Het handmatige `….print.mscz.svg` blijft op catalogus en
+koormap altijd zichtbaar, bij elke schermstand en elke translit-knop (translit
+voor zo'n blad gebeurt handmatig). Een Noten-/Noten + VSA-paneel bestaat alleen
+als het plaatje er is; anders toont het blad gewoon het standaard-SVG, ook bij een
+opgeslagen schermstand. Bij een blad met meer plaatjes (bijv. `.vsa.svg` mét
+translit en `.print.mscz.svg` zonder) toont elke translit-stand per plaatje het
+translit-zusje als dat bestaat, anders het gewone plaatje.
 Keuze in `localStorage` (`bibliotheek-schermstand`), **sitebreed**
 ([`bieb-score.html`](../../layouts/partials/bieb-score.html) +
 `static/js/score-schermstand.js`).
@@ -143,8 +150,8 @@ Keuze in `localStorage` (`bibliotheek-schermstand`), **sitebreed**
 | **Noten + VSA**           | Muziekrenderer, beeld `vsa-notes` (noten met VSA-notatie): `…eigen-vsa-notes.svg`, zelfde herkomst en voorwaarden. |
 
 Geen automatische wissel tussen de standen (ook niet bij S8-recite of bij
-translit-knoppen). Ontbreekt het product voor de gekozen stand, dan een
-korte melding — niet stiekem een andere keten. De keuzes Noten en
+translit-knoppen). Ontbreekt het product voor de gekozen stand (bijv. een
+handmatig print-blad), dan toont het blad het standaard-SVG. De keuzes Noten en
 Noten + VSA staan alleen in het menu als het plaatje bestaat. Een
 stuk waarvoor de muziekrenderer een fout geeft, krijgt een waarschuwing bij het
 bouwen en toont alleen de standaard SVG.

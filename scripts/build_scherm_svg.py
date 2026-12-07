@@ -120,6 +120,11 @@ def extra_bronnen(canoniek: list[Path]) -> list[Path]:
     return uit
 
 
+def is_print(bron: Path) -> bool:
+    """Handmatige print-bron (``….print.mscz`` en afgeleiden): nooit automatisch tekenen."""
+    return ".print." in bron.name.lower()
+
+
 def te_maken(secties: dict[str, set[str]]) -> list[tuple[Path, str | None]]:
     from sync_mvsa_products import collect_mvsa
 
@@ -128,6 +133,9 @@ def te_maken(secties: dict[str, set[str]]) -> list[tuple[Path, str | None]]:
     canoniek = collect_mvsa(CATALOGUS)
     werk: list[tuple[Path, str | None]] = [(m, None) for m in canoniek]
     werk.extend((b, None) for b in extra_bronnen(canoniek))
+    # ``*.print.*`` is handmatig werk (print-partituur met eigen .svg): daar maakt de
+    # build nooit een eigen plaatje van; de site toont altijd de handmatige .svg.
+    werk = [(b, sec) for b, sec in werk if not is_print(b)]
     for uv_id, ids in sorted(secties.items()):
         mvsa = mvsa_in_uv_dir(CATALOGUS.joinpath(*uv_id.split("/")))
         if mvsa is None:

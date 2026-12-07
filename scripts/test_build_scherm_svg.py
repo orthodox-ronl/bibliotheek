@@ -72,3 +72,13 @@ class TranslitEnBronnenTests(unittest.TestCase):
                 namen = [p.relative_to(cat).as_posix() for p in b.extra_bronnen(canoniek)]
         # a: alleen .vsa (geen .syl.vsa); b: import wint van .vsa; c: heeft al een .mvsa.
         self.assertEqual(namen, ["a/lied.vsa", "b/lied.mscz.mvsa"])
+
+
+def test_print_bronnen_worden_nooit_getekend() -> None:
+    """``*.print.*`` is handmatig werk: de build maakt er geen eigen plaatje van."""
+    import build_scherm_svg as b
+
+    assert b.is_print(Path("x/kleine-intocht-zo-wk-mg-hemelum.print.mscz.mvsa"))
+    assert b.is_print(Path("x/a.PRINT.mscz"))
+    assert not b.is_print(Path("x/kleine-intocht-hemelum.mvsa"))
+    assert not b.is_print(Path("x/blueprint.mvsa"))
