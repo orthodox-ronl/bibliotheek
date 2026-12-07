@@ -254,8 +254,8 @@
   {{- end -}}
   {{- $bronMenu = $bronPreferred | append $bronOther -}}
 {{- end -}}
-{{- /* Schermstand-keuze (Standaard|Noten|Noten + VSA) alleen catalogus; Notatie|Partituur
-     ook op koormap als beide schermproducten bestaan. */ -}}
+{{- /* Schermstand-keuze (Standaard|Noten|Noten + VSA) op catalogus én koormap (Bronnen
+     alleen catalogus); Notatie|Partituur op koormap als beide schermproducten bestaan. */ -}}
 {{- $hasSchermSvg := false -}}
 {{- $hasSchermEigen := false -}}
 {{- $hasNotatieSvg := false -}}
@@ -296,7 +296,8 @@
     {{- end -}}
   {{- end -}}
 {{- end -}}
-{{- $showSchermstandKnop := and $inCatalogus $hasSchermSvg $hasSchermEigen -}}
+{{- /* Ook op de koormap: Standaard SVG / Noten / Noten + VSA (zonder Bronnen). */ -}}
+{{- $showSchermstandKnop := and $hasSchermSvg $hasSchermEigen -}}
 {{- $showScorebronKnop := and $hasNotatieSvg $hasPartituurScherm -}}
 {{- $hasOefenen := gt (len $oefenMenu) 0 -}}
 {{- $hasAudio := gt (len $audioMenu) 0 -}}
