@@ -16,6 +16,9 @@
     bundle.querySelectorAll(".score-bron-panel").forEach(function (panel) {
       setHidden(panel, true);
     });
+    bundle.querySelectorAll(".score-bron-show").forEach(function (a) {
+      a.setAttribute("aria-pressed", "false");
+    });
   }
 
   function showBron(bundle, key, href) {
@@ -32,6 +35,16 @@
     setHidden(bundle.querySelector(".score-partituur"), true);
     bundle.querySelectorAll(".score-bron-panel").forEach(function (other) {
       setHidden(other, other !== panel);
+    });
+    /* Gekozen bron = actieve keuze in het {}-menu; de weergavekeuzes niet. */
+    bundle.querySelectorAll(".score-bron-show").forEach(function (a) {
+      a.setAttribute(
+        "aria-pressed",
+        a.getAttribute("data-bron-key") === key ? "true" : "false"
+      );
+    });
+    bundle.querySelectorAll("[data-schermstand-switch]").forEach(function (b) {
+      b.setAttribute("aria-pressed", "false");
     });
   }
 

@@ -3886,7 +3886,12 @@ body[data-sectie="handleiding"] .table-scroll thead th {
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 0.4rem;
+  gap: 0.2rem;
+}
+
+.score-action-menu--lijst .btn {
+  padding-block: 0.3rem;
+  text-align: left;
 }
 
 .score-action-menu-titel {
@@ -3895,7 +3900,10 @@ body[data-sectie="handleiding"] .table-scroll thead th {
   font-weight: 700;
 }
 
+/* Getoonde keuze: groene achtergrond (geen omkadering, zodat de lijst compact blijft). */
 .score-action-menu--lijst .btn[aria-pressed="true"] {
-  outline: 3px solid #1b5e20;
-  outline-offset: 1px;
+  background: #d4ecd6;
+  border-color: #1b5e20;
+  color: #11381a;
+  font-weight: 700;
 }
