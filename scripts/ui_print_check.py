@@ -19,7 +19,6 @@ import argparse
 import functools
 import http.server
 import socketserver
-import sys
 import threading
 from pathlib import Path
 
@@ -120,4 +119,6 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    import vangnet_hulp
+
+    raise SystemExit(vangnet_hulp.run(main, command="ui_print_check"))
