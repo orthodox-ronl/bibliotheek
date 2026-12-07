@@ -430,3 +430,13 @@ class CheckSvgBuitenSidecarTests(unittest.TestCase):
             sync.product_svg_for_mvsa(mvsa).write_text("<svg/>", encoding="utf-8")
             kinds = [i.kind for i in check.check_one(mvsa).issues]
             self.assertEqual(kinds, ["stale_svg"])
+
+
+class VsaDerivedNoMxlTests(unittest.TestCase):
+    def test_derived_mvsa_has_no_mxl_slot_need(self) -> None:
+        import sync_mvsa_products as sm
+
+        self.assertTrue(sm.is_vsa_derived(Path("a/lied.vsa.mvsa")))
+        self.assertFalse(sm.is_vsa_derived(Path("a/lied.mvsa")))
+        self.assertEqual(sm.meta_keys_for(Path("a/lied.vsa.mvsa")), {"from-ir"})
+        self.assertEqual(sm.meta_keys_for(Path("a/lied.mvsa")), {"mxl", "from-ir"})

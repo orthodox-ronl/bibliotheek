@@ -1,4 +1,4 @@
-"""Tests voor check_vsa_products (svg + T1 .vsa.mvsa; geen .vsa.mxl)."""
+"""Tests voor check_vsa_products (verplichte .vsa.mxl + svg + T1 .vsa.mvsa)."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ import check_vsa_products as check
 
 
 class CheckOneTests(unittest.TestCase):
-    def test_soft_skip_requires_svg_only(self) -> None:
+    def test_soft_skip_requires_mxl_and_svg_only(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             vsa = root / "los.vsa"
@@ -27,8 +27,8 @@ class CheckOneTests(unittest.TestCase):
                 status = check.check_one(vsa)
             kinds = {i.kind for i in status.issues}
             self.assertIn("missing_svg", kinds)
+            self.assertIn("missing_mxl", kinds)
             self.assertNotIn("missing_mvsa", kinds)
-            self.assertNotIn("missing_mxl", kinds)
 
     def test_ok_template_requires_mvsa(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -64,7 +64,7 @@ class CheckOneTests(unittest.TestCase):
                 status = check.check_one(vsa)
             kinds = {i.kind for i in status.issues}
             self.assertIn("missing_mvsa", kinds)
-            self.assertNotIn("missing_mxl", kinds)
+            self.assertIn("missing_mxl", kinds)
 
     def test_hard_template_reports_error_not_missing_mvsa(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

@@ -21,6 +21,41 @@ class ProductNameTests(unittest.TestCase):
 
 
 class SyncCallsToolingProductsTests(unittest.TestCase):
+    def test_sync_one_mxl_is_written_and_in_meta(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            vsa = root / "lied.vsa"
+            vsa.write_text("[:] Amen. [:]\n", encoding="utf-8")
+            mxl = sync.product_path_for_vsa(vsa)
+            with (
+                mock.patch.object(sync, "REPO_ROOT", root),
+                mock.patch.object(sync, "_run_vsa_mxl") as run_mxl,
+                mock.patch.object(sync, "_apply_bron_identification") as bron,
+                mock.patch.object(sync, "write_products_meta") as write_meta,
+                mock.patch.object(sync, "sync_translit_svgs"),
+            ):
+                sync.sync_one(
+                    vsa,
+                    dry_run=False,
+                    do_mxl=True,
+                    do_svg=False,
+                    do_mvsa=False,
+                    cascade_mvsa=False,
+                )
+            run_mxl.assert_called_once_with(vsa)
+            bron.assert_called_once_with(vsa, mxl)
+            write_meta.assert_called_once_with(vsa, {"mxl": mxl}, merge=True)
+
+    def test_slots_start_with_mxl(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            vsa = Path(tmp) / "lied.vsa"
+            vsa.write_text("[:] Amen. [:]\n", encoding="utf-8")
+            from product_regen import RegenPolicy
+
+            slots = sync.KIND.slots_for(vsa, RegenPolicy(True, True, True))
+            self.assertEqual(slots[0].path.name, "lied.vsa.mxl")
+            self.assertFalse(slots[0].exists)
+
     def test_sync_one_svg_only(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -46,6 +81,7 @@ class SyncCallsToolingProductsTests(unittest.TestCase):
                 sync.sync_one(
                     vsa,
                     dry_run=False,
+                    do_mxl=False,
                     do_svg=True,
                     do_mvsa=False,
                     cascade_mvsa=False,
@@ -54,7 +90,7 @@ class SyncCallsToolingProductsTests(unittest.TestCase):
             run_mvsa.assert_not_called()
             cascade.assert_not_called()
             write_meta.assert_called_once_with(
-                vsa, {"svg": svg}, merge=True, drop_keys={"mxl"}
+                vsa, {"svg": svg}, merge=True
             )
             sync_translit.assert_called_once_with(vsa, dry_run=False, force=True)
 
@@ -84,6 +120,7 @@ class SyncCallsToolingProductsTests(unittest.TestCase):
                 sync.sync_one(
                     vsa,
                     dry_run=False,
+                    do_mxl=False,
                     do_svg=False,
                     do_mvsa=True,
                     cascade_mvsa=True,
@@ -91,7 +128,7 @@ class SyncCallsToolingProductsTests(unittest.TestCase):
 
             run_svg.assert_not_called()
             write_meta.assert_called_once_with(
-                vsa, {"mvsa": mvsa}, merge=True, drop_keys={"mxl"}
+                vsa, {"mvsa": mvsa}, merge=True
             )
             cascade.assert_called_once_with(mvsa, dry_run=False, force=True)
 
@@ -122,8 +159,9 @@ class StampOkTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             vsa = Path(tmp) / "x.vsa"
             vsa.write_text("[:] Amen. [:]\n", encoding="utf-8")
-            need_mvsa, need_svg = sync.is_stale_pair(vsa)
-            # Geen soort/toon → soft skip → geen mvsa-behoefte.
+            need_mxl, need_mvsa, need_svg = sync.is_stale_pair(vsa)
+            # Geen soort/toon → soft skip → geen mvsa-behoefte; MXL altijd nodig.
+            self.assertTrue(need_mxl)
             self.assertFalse(need_mvsa)
             self.assertTrue(need_svg)
 
@@ -131,8 +169,12 @@ class StampOkTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             vsa = Path(tmp) / "x.vsa"
             vsa.write_text("[:] Amen. [:]\n", encoding="utf-8")
-            with mock.patch.object(sync, "_stamp_ok_svg", return_value=True):
-                need_mvsa, need_svg = sync.is_stale_pair(vsa)
+            with (
+                mock.patch.object(sync, "_stamp_ok_svg", return_value=True),
+                mock.patch.object(sync, "_stamp_ok_mxl", return_value=True),
+            ):
+                need_mxl, need_mvsa, need_svg = sync.is_stale_pair(vsa)
+            self.assertFalse(need_mxl)
             self.assertFalse(need_mvsa)
             self.assertFalse(need_svg)
 
