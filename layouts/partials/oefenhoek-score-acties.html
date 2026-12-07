@@ -205,13 +205,16 @@
   {{- end -}}
 {{- end -}}
 {{- $audioMenu := slice -}}
+{{- $audioBeide := and (gt (len $audioMeer) 0) (gt (len $audioMelodie) 0) -}}
 {{- with $audioMeer -}}
   {{- $it := index . 0 -}}
-  {{- $audioMenu = $audioMenu | append (dict "href" $it.href "label" "Meerstemmig" "class" "score-audio-play" "extra" (printf "data-audio-title=%q" "Meerstemmig")) -}}
+  {{- $lbl := cond $audioBeide "Beluister (meerstemmig)" "Beluister" -}}
+  {{- $audioMenu = $audioMenu | append (dict "href" $it.href "label" $lbl "class" "score-audio-play" "extra" (printf "data-audio-title=%q" $lbl)) -}}
 {{- end -}}
 {{- with $audioMelodie -}}
   {{- $it := index . 0 -}}
-  {{- $audioMenu = $audioMenu | append (dict "href" $it.href "label" "Melodie (eenstemmig)" "class" "score-audio-play" "extra" (printf "data-audio-title=%q" "Melodie (eenstemmig)")) -}}
+  {{- $lbl := cond $audioBeide "Beluister (melodie)" "Beluister" -}}
+  {{- $audioMenu = $audioMenu | append (dict "href" $it.href "label" $lbl "class" "score-audio-play" "extra" (printf "data-audio-title=%q" $lbl)) -}}
 {{- end -}}
 {{- /* Bronbestanden (alleen catalogus): .mvsa / .vsa als tekst.
      Import-sibling .mscz.mvsa alleen als er geen echte .mvsa/.vsa is
@@ -223,7 +226,9 @@
   {{- range $score.Resources.Match "*.mvsa" -}}
     {{- $meta := partial "product-representatie-label.html" (dict "name" .Name "score" $score) -}}
     {{- $extra := printf "data-bron-href=%q data-bron-key=%q" .RelPermalink .Name -}}
-    {{- $it := dict "href" .RelPermalink "label" $meta.label "detail" $meta.detail "id" $meta.id "class" "score-bron-show" "extra" $extra -}}
+    {{- $bl := "Bron (mvsa)" -}}
+    {{- if strings.HasSuffix (lower .Name) ".vsa.mvsa" -}}{{- $bl = "Bron (mvsa uit vsa)" -}}{{- else if strings.HasSuffix (lower .Name) ".mscz.mvsa" -}}{{- $bl = "Bron (mvsa uit mscz)" -}}{{- end -}}
+    {{- $it := dict "href" .RelPermalink "label" $bl "detail" $meta.detail "id" $meta.id "class" "score-bron-show" "extra" $extra -}}
     {{- if strings.HasSuffix (lower .Name) ".mscz.mvsa" -}}
       {{- $bronMsczMvsa = $bronMsczMvsa | append $it -}}
     {{- else -}}
@@ -233,7 +238,7 @@
   {{- range $score.Resources.Match "*.vsa" -}}
     {{- $meta := partial "product-representatie-label.html" (dict "name" .Name "score" $score) -}}
     {{- $extra := printf "data-bron-href=%q data-bron-key=%q" .RelPermalink .Name -}}
-    {{- $bronItems = $bronItems | append (dict "href" .RelPermalink "label" $meta.label "detail" $meta.detail "id" $meta.id "class" "score-bron-show" "extra" $extra) -}}
+    {{- $bronItems = $bronItems | append (dict "href" .RelPermalink "label" "Bron (vsa)" "detail" $meta.detail "id" $meta.id "class" "score-bron-show" "extra" $extra) -}}
   {{- end -}}
   {{- if eq (len $bronItems) 0 -}}
     {{- $bronItems = $bronMsczMvsa -}}
@@ -301,30 +306,28 @@
 {{- /* Geen indentatie/newlines: bieb-Inner gaat door markdownify; 4 spaties → codeblok.
      Native details: open/dicht zonder JS (voorkomt dubbele handlers bij livereload). */ -}}
 {{- $wrapClass := "score-actions oefenhoek-acties score-actions--in-tip" -}}
-{{- $oefenHint := "" -}}
-{{- /* Hint alleen bij meerdere bronnen (niet bij «Werkt Oefenen niet?»-alternate). */ -}}
-{{- $oefenBronCount := 0 -}}
-{{- range $oefenMenu -}}
-  {{- $cls := .class | default "" -}}
-  {{- if not (strings.Contains $cls "coria-play--alternate") -}}
-    {{- $oefenBronCount = add $oefenBronCount 1 -}}
+{{- /* ♪-menu: gewone knoppen onder elkaar. Oefenen = de voorkeursbron (plus
+       eventueel «andere bron» als Coria die niet kan laden); Beluister =
+       één knop, of (melodie) en (meerstemmig) als beide bestaan. */ -}}
+{{- $oefenFlat := slice -}}
+{{- with $oefenMenu -}}
+  {{- $eerste := index . 0 -}}
+  {{- $oefenFlat = $oefenFlat | append (dict "item" $eerste "label" "Oefenen") -}}
+  {{- if gt (len .) 1 -}}
+    {{- $tweede := index . 1 -}}
+    {{- if strings.Contains ($tweede.class | default "") "coria-play--alternate" -}}
+      {{- $oefenFlat = $oefenFlat | append (dict "item" $tweede "label" "Oefenen (andere bron)") -}}
+    {{- end -}}
   {{- end -}}
 {{- end -}}
-{{- if gt $oefenBronCount 1 -}}
-  {{- $oefenHint = "Kies welke notatiebron je in Coria wilt openen (meerstemmig eerst)." -}}
-{{- end -}}
-{{- $bronHint := "" -}}
-{{- if gt (len $bronMenu) 1 -}}
-  {{- $bronHint = "Kies welk bronbestand je wilt bekijken als tekst." -}}
-{{- end -}}
 {{- if or $hasOefenen $hasAudio -}}
-<details class="score-oefen-tip"><summary class="score-oefen-tip-trigger" aria-label="Oefenen en beluisteren">♪</summary><div class="score-oefen-tip-panel"><div class="{{ $wrapClass }}">{{ partial "score-action-menu.html" (dict "title" "Oefenen" "items" $oefenMenu "btnClass" "btn" "hint" $oefenHint "role" "oefenen") }}{{- if $hasAudio -}}<div class="score-action-menu score-action-menu--lijst" data-score-role="beluisteren"><span class="score-action-menu-titel">Beluisteren</span>{{- range $audioMenu -}}<a class="btn score-audio-play" href="{{ .href }}" {{ .extra | safeHTMLAttr }}>{{ .label }}</a>{{- end -}}</div>{{- end -}}</div></div></details>
+<details class="score-oefen-tip"><summary class="score-oefen-tip-trigger" aria-label="Oefenen en beluisteren">♪</summary><div class="score-oefen-tip-panel"><div class="{{ $wrapClass }}"><div class="score-action-menu score-action-menu--lijst" data-score-role="oefenen">{{- range $oefenFlat -}}{{- $it := .item -}}<a class="btn {{ $it.class | default "" }}" href="{{ $it.href }}"{{ with $it.target }} target="{{ . }}"{{ end }}{{ with $it.rel }} rel="{{ . }}"{{ end }}{{ with $it.extra }} {{ . | safeHTMLAttr }}{{ end }}>{{ .label }}</a>{{- end -}}{{- range (collections.Reverse $audioMenu) -}}<a class="btn score-audio-play" href="{{ .href }}" {{ .extra | safeHTMLAttr }}>{{ .label }}</a>{{- end -}}</div></div></div></details>
 {{- end -}}
 {{- if $showScorebronKnop -}}
 <div class="score-weergave{{ if not (or $hasOefenen $hasAudio) }} score-weergave--zonder-oefenen{{ end }}" role="group" aria-label="Weergave van de muziek" hidden><button type="button" data-weergave-kies="vsa" aria-pressed="false" aria-label="VSA: Vereenvoudigde Slavische Accentnotatie (streepjesnotatie)" data-tip="Vereenvoudigde Slavische Accentnotatie (streepjesnotatie)">VSA</button><button type="button" data-weergave-kies="partituur" aria-pressed="false" aria-label="Partituur met notenbalken" data-tip="Partituur met notenbalken">Partituur</button></div>
 {{- end -}}
 {{- if $hasBronTip -}}
-<details class="score-bron-tip"><summary class="score-bron-tip-trigger" aria-label="Bronnen en scherm">{}</summary><div class="score-bron-tip-panel"><div class="{{ $wrapClass }}">{{- if $hasBron -}}{{ partial "score-action-menu.html" (dict "title" "Bronnen" "items" $bronMenu "btnClass" "btn" "hint" $bronHint "role" "bronnen") }}{{- end -}}{{- if or $showSchermstandKnop $hasBron -}}<div class="score-action-menu score-action-menu--lijst" data-score-role="schermstand"><button type="button" class="btn" data-schermstand-switch data-schermstand="svg" aria-pressed="true">Standaard SVG</button>{{- if $hasSchermEigen -}}<button type="button" class="btn" data-schermstand-switch data-schermstand="noten" aria-pressed="false">Noten</button><button type="button" class="btn" data-schermstand-switch data-schermstand="vsa-noten" aria-pressed="false">Noten + VSA</button>{{- end -}}</div>{{- end -}}</div></div></details>
+<details class="score-bron-tip"><summary class="score-bron-tip-trigger" aria-label="Bronnen en scherm">{}</summary><div class="score-bron-tip-panel"><div class="{{ $wrapClass }}"><div class="score-action-menu score-action-menu--lijst" data-score-role="schermstand">{{- if $hasBron -}}{{- range $bronMenu -}}<a class="btn score-bron-show" href="{{ .href }}" {{ .extra | safeHTMLAttr }} aria-pressed="false">{{ .label }}</a>{{- end -}}{{- end -}}{{- if or $showSchermstandKnop $hasBron -}}<button type="button" class="btn" data-schermstand-switch data-schermstand="svg" aria-pressed="true">Standaard SVG</button>{{- if $hasSchermEigen -}}<button type="button" class="btn" data-schermstand-switch data-schermstand="noten" aria-pressed="false">Noten</button><button type="button" class="btn" data-schermstand-switch data-schermstand="vsa-noten" aria-pressed="false">Noten + VSA</button>{{- end -}}{{- end -}}</div></div></div></details>
 {{- end -}}
 {{- end -}}
 {{- end -}}

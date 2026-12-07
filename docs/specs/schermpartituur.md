@@ -115,13 +115,15 @@ PDF die bij de knoppen past (niets daarvan wordt onthouden na herladen).
 
 ### 2.2 Tekenketen: Standaard SVG ↔ Noten ↔ Noten + VSA
 
-Op **catalogus**-bladen staan in **{}** vier keuzes onder elkaar: *Bronnen*
-(brontekst), *Standaard SVG*, *Noten*, *Noten + VSA*. De brontekst begint
-onder de knoppenrij en toont het hele bestand; elke weergavekeuze sluit de
-brontekst weer. *Noten* en *Noten + VSA* zetten het blad op de weergave
-partituur. Downloaden en printen van de bron zitten niet in dit menu.
-Het ♪-menu heeft *Beluisteren* met *Meerstemmig* en *Melodie (eenstemmig)*
-als gewone knoppen (geen hover-submenu, dus ook op een tablet bruikbaar). Op **koormap** alleen
+Op **catalogus**-bladen staat in **{}** één platte lijst gewone knoppen: per
+bronbestand *Bron (mvsa)* of *Bron (vsa)* (brontekst, die onder de knoppenrij
+begint en het hele bestand toont), daarna *Standaard SVG*, *Noten*, *Noten + VSA*.
+De getoonde keuze heeft een groene achtergrond (`aria-pressed`); elke
+weergavekeuze sluit de brontekst. *Noten* en *Noten + VSA* zetten het blad op
+de weergave partituur. Downloaden en printen zitten niet in dit menu.
+Het ♪-menu is ook een platte lijst: *Oefenen* (Coria), en *Beluister* (één
+audiobron) of *Beluister (melodie)* en *Beluister (meerstemmig)* (beide). Geen
+koppen, hints of hover-submenu, dus ook op een tablet bruikbaar. Op **koormap** alleen
 als er iets te wisselen valt (geen Bronnen-lijst). Default is Standaard SVG.
 Keuze in `localStorage` (`bibliotheek-schermstand`), **sitebreed**
 ([`bieb-score.html`](../../layouts/partials/bieb-score.html) +
