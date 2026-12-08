@@ -54,7 +54,9 @@ const out={{}};
 for (const q of process.argv.slice(2)) {{
   const r=z.zoek(q);
   out[q]=r.resultaten.slice(0,5).map(x=>x.e.url);
+  out["cats:"+q]=r.categorieen.map(c=>c.naam);
 }}
+out["shortcode:pdf"]=z.zoek("pdf",{{cat:"Shortcode"}}).resultaten.map(x=>x.e.url);
 console.log(JSON.stringify(out));
 """,
         encoding="utf-8",
@@ -72,6 +74,8 @@ console.log(JSON.stringify(out));
         "uv",
         "pull request",
         "speelplan",
+        "pdf",
+        "coria failed to retrieve file from the url",
     ]
     res = subprocess.run(
         ["node", str(script), *vragen], capture_output=True, text=True, check=True
@@ -87,3 +91,11 @@ console.log(JSON.stringify(out));
     assert any("begrippen/#uitvoeringsvorm" in u for u in uit["uv"])
     assert any("begrippen/#pull-request" in u for u in uit["pull request"])
     assert any("mvsa/naslag/#speelplan" in u for u in uit["speelplan"])
+    for naam in ("Commando", "Bestandsformaat", "Shortcode", "Foutmelding"):
+        assert naam in uit["cats:pdf"], naam
+    assert uit["shortcode:pdf"]
+    assert any(
+        "als-het-misgaat" in u
+        for u in uit["coria failed to retrieve file from the url"]
+    )
+    assert uit["cats:@tekst"][0] == "Directive"
