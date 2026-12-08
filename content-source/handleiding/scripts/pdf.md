@@ -157,16 +157,16 @@ verandert niet.
 ### Met of zonder inzetregel
 
 Naast de downloadknop staat bij een pagina met een stuk in VSA-notatie de knop
-**Inzetregel**: blauw = de regel komt in de download, grijs = niet. Wat er
+**Inzetregel**: blauw = regel aan (scherm en download), grijs = uit. Wat er
 standaard aan staat, regel je in de frontmatter van de `index.md` van die
 pagina:
 
 ```yaml
-pdf_inzetregel: false
+pdf_inzetregel: true
 ```
 
-`false` = standaard zonder regel, `true` = standaard met regel. Zonder deze
-regel in de frontmatter geldt `true`. Je hoeft de PDF niet opnieuw te maken.
+`true` = standaard met regel, `false` = standaard zonder regel. Zonder deze
+regel in de frontmatter geldt `false`. Je hoeft de PDF niet opnieuw te maken.
 De keuze werkt bij de downloadknop op de site; het bestand `index.md.pdf` zelf
 bevat de regel altijd.
 
