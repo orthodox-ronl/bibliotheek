@@ -86,9 +86,15 @@
     catA.textContent = "Zoek “" + q + "” ook in de catalogus";
     catP.hidden = false;
   }
+  // De index bevat adressen vanaf de siteroot ("/handleiding/..."); op GitHub Pages
+  // staat de site onder een submap, dus het basispad komt uit het adres van de index.
+  var BASIS = (root.getAttribute("data-index") || "").replace(/zoek\/handleiding\.json.*$/, "");
+  function metBasis(url) {
+    return BASIS.replace(/\/$/, "") + url;
+  }
   function link(e) {
-    if (e.niveau !== "opties") return { href: e.url, extra: "" };
-    var delen = e.url.split("#");
+    if (e.niveau !== "opties") return { href: metBasis(e.url), extra: "" };
+    var delen = metBasis(e.url).split("#");
     return {
       href: delen[0] + "?niveau=opties" + (delen[1] ? "#" + delen[1] : ""),
       extra: ' <span class="handleiding-zoek-niveau">alleen bij “Alle opties”</span>',
