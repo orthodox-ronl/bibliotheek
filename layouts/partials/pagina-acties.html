@@ -66,8 +66,8 @@
   {{- $preferLocal := true -}}
   {{- if isset $pdfCfg "preferlocal" -}}{{- $preferLocal = $pdfCfg.preferlocal -}}{{- end -}}
   {{- $paginaPdf = partial "pdf-asset-url.html" (dict "page" . "local" $paginaPdf "filename" "index.md.pdf") -}}
-  {{- /* .Content eerst: dan heeft bieb-score de translit-richtingen en de
-       wisselbare stukken van deze pagina geteld. Welke translit-PDF's er horen
+  {{- /* .Content eerst: dan heeft bieb-score de translit-richtingen van deze pagina geteld en staan de
+       wisselbare stukken erin. Welke translit-PDF's er horen
        te zijn volgt uit de pagina, niet uit lokale bestanden: op de gebouwde
        site staan de blad-PDF's alleen op R2 (docs/plans/pdf-r2.md). */ -}}
   {{- $_ := .Content -}}
@@ -110,7 +110,13 @@
     {{- $dlNameBeide = printf "%s (translit beide).pdf" $dlBase -}}
   {{- end -}}
   {{- /* PDF's voor andere weergave-keuzes (schermpartituur §2.1). */ -}}
-  {{- $letters := .Store.Get "weergaveWissel" | default slice -}}
+  {{- /* Tellen in de pagina zelf, in documentvolgorde (net als de knoppen in
+         translit-toggle.js). Geen teller in .Store: die loopt bij elke herbouw
+         van hugo server verder op. */ -}}
+  {{- $letters := slice -}}
+  {{- range findRE `data-scherm-root data-weergave="[a-z]+" data-wisselbaar` .Content -}}
+    {{- $letters = $letters | append (substr (index (split . `"`) 1) 0 1) -}}
+  {{- end -}}
   {{- $aantal := len $letters -}}
   {{- $standaard := delimit $letters "" -}}
   {{- $varianten := dict -}}

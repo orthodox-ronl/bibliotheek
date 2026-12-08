@@ -346,9 +346,6 @@
   {{- end -}}
   {{- $wisselbaar = and $heeftVsaSvg $heeftPartSvg -}}
 {{- end -}}
-{{- if $wisselbaar -}}
-  {{- $viewer.Store.Add "weergaveWissel" (slice (substr $weergave 0 1)) -}}
-{{- end -}}
 {{- /* Welke translit-blad-PDF's horen bij deze pagina (pagina-acties). Zelfde
      regel als scripts/pdf.cmd: een richting bestaat als een muziekstuk op de
      pagina daarvoor een translit-SVG heeft. */ -}}
