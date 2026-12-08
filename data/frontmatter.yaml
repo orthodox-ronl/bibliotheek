@@ -1,0 +1,249 @@
+# Frontmatter-sleutels voor de handleiding-pagina "Frontmatter-sleutels" en voor
+# zoeken in de handleiding. Elke sleutel krijgt een eigen kopje (anker = id).
+# groep: vsa (op .vsa/.mvsa) | blad (index.md van een uitvoeringsvorm) | pagina (overige pagina's)
+# Aanvullen: voeg een blok toe en draai `python scripts\build_zoek_index.py`.
+groepen:
+  vsa: "Op een .vsa of .mvsa"
+  blad: "Op de index.md van een uitvoeringsvorm"
+  pagina: "Op elke catalogus- of koormap-pagina"
+
+sleutels:
+  # ---------- .vsa / .mvsa ----------
+  - id: soort
+    sleutel: soort
+    groep: vsa
+    type: tekst
+    verplicht: "ja op .vsa"
+    wat: "De liturgische soort van het stuk. Een canonieke term uit de catalogus (geen vrije synoniemen: troparion wordt tropaar)."
+    waarden: "tropaar, kondak, derde-antifoon, prijslied, moeder-godslied, ..."
+    voorbeeld: "soort: tropaar"
+    meer: ["Soorten zangstuk", "/handleiding/start/zangstuk-soorten/"]
+  - id: toon
+    sleutel: toon
+    groep: vsa
+    type: geheel getal
+    verplicht: "ja bij een Oktoechos-toon"
+    wat: "De Oktoechos-toon van het stuk. Staat direct onder soort. Zonder toon laat je het veld weg (niet 0 of -)."
+    waarden: "1 t/m 8"
+    voorbeeld: "toon: 4"
+    meer: ["Spec vsa-frontmatter", "/handleiding/vsa/naslag/"]
+  - id: taal
+    sleutel: taal
+    groep: vsa
+    type: tekst of lijst
+    wat: "De taal van de gezongen tekst in dit bestand (niet van de partituurkop). Validatie en de lettergrepen-woordenlijst gebruiken dit."
+    waarden: "nl, ksl; een lijst alleen bij echt meerdere talen"
+    voorbeeld: "taal: ksl"
+    meer: ["Taal en schrift", "/handleiding/mvsa/naslag/#taal-en-schrift"]
+  - id: titel
+    sleutel: titel
+    groep: vsa
+    type: tekst
+    wat: "Korte, herkenbare naam van het bronbestand (bij download en in de tooling). Mag afwijken van de titel op de index.md."
+    voorbeeld: "titel: Nikolaas van Myra - tropaar toon 4"
+  - id: formule
+    sleutel: formule
+    groep: vsa
+    type: tekst
+    wat: "De melodieformule, als die een andere naam heeft dan de soort. Alleen zetten als hij afwijkt van wat uit soort volgt."
+    voorbeeld: "formule: stichier"
+  - id: template
+    sleutel: template
+    groep: vsa
+    type: tekst
+    wat: "De formule-id waarmee een afgeleide .mvsa uit de .vsa is gemaakt (na alias-oplossing). Verplicht op schets-mvsa's van vsa mvsa."
+    voorbeeld: "template: kondak-toon-8-hemelum"
+  - id: template_opgegeven
+    sleutel: template_opgegeven
+    groep: vsa
+    type: tekst
+    wat: "De formule die bij de omzetting gevraagd werd, als die afwijkt van template (meestal een alias)."
+    voorbeeld: "template_opgegeven: kondak-toon-8"
+  - id: do
+    sleutel: do
+    groep: vsa
+    type: tekst
+    wat: "Toonhoogte-anker voor het afspelen (nootnaam met octaaf). Voorlopig plat houden, niet onder afspelen."
+    voorbeeld: "do: F4"
+  - id: mode
+    sleutel: mode
+    groep: vsa
+    type: tekst
+    wat: "Toonsoort-label voor het afspelen."
+    waarden: "major, minor"
+    voorbeeld: "mode: major"
+  - id: tempo
+    sleutel: tempo
+    groep: vsa
+    type: geheel getal
+    wat: "Metronoomgetal voor het afspelen (positief geheel)."
+    voorbeeld: "tempo: 90"
+  - id: afspelen
+    sleutel: afspelen
+    groep: vsa
+    type: mapping
+    wat: "Optionele groepering van do, mode en tempo. Nu nog niet verplicht; houd ze voorlopig plat."
+    voorbeeld: "afspelen: {do: F4, tempo: 90}"
+  - id: partituur
+    sleutel: partituur
+    groep: vsa
+    type: mapping
+    wat: "Velden voor de partituurkop en de MuseScore-metadata, met Engelse MuseScore-namen: title, subtitle, composer, arranger, layout. Niet taal (dat is een eigenschap van de VSA)."
+    waarden: "partituur.title, partituur.subtitle, partituur.composer, partituur.arranger, partituur.layout"
+    voorbeeld: "partituur: {title: Tropaar - H. Nikolaas, composer: Traditioneel}"
+  - id: soorten
+    sleutel: soorten
+    groep: vsa
+    type: lijst
+    wat: "Zeldzaam: meer dan een passende hoofdsoort. soort blijft de primaire; niet gebruiken voor zoekaliassen."
+    voorbeeld: "soorten: [tropaar, kleine-intocht]"
+  - id: gelegenheid
+    sleutel: gelegenheid
+    groep: vsa
+    type: mapping of lijst
+    wat: "Feest of gebeurtenis waaraan het stuk inhoudelijk hangt. Per gelegenheid is naam verplicht; type, datum, periode en bron zijn optioneel. Weekdagliederen die alleen via een koormap worden gepland horen hier niet."
+    waarden: "naam (verplicht), type, datum, periode, bron"
+    voorbeeld: "gelegenheid: {naam: Kruisverheffing, type: feest, datum: 14 sept}"
+  - id: gelegenheden
+    sleutel: gelegenheden
+    groep: vsa
+    type: lijst van tekst
+    wat: "Oudere, eenvoudige vorm voor meerdere platte labels. Voorkeur: meerdere gelegenheid-mappings."
+    voorbeeld: "gelegenheden: [\"6 aug - Verheerlijking\"]"
+  - id: bron
+    sleutel: bron
+    groep: vsa
+    type: mapping
+    wat: "Herkomstspoor: waar het stuk vandaan komt. bron.uitgangspunt is de standaard bronvermelding (gaat ook naar MusicXML en MuseScore). Daarnaast bron.tekst, bron.melodie, bron.bewerking en bron.korte_vermelding."
+    waarden: "uitgangspunt, tekst, melodie, bewerking, korte_vermelding"
+    voorbeeld: "bron: {uitgangspunt: \"Liturgikon, p.58\"}"
+    meer: ["Uitgave-bronnen", "/handleiding/start/uitgave-bronnen/"]
+  - id: corpus_id
+    sleutel: corpus_id
+    groep: vsa
+    type: tekst
+    wat: "Vaste identifier van het stuk in een corpus of reeks, als die er is. De controle vergelijkt hem met de afgesproken id."
+    voorbeeld: "corpus_id: VOKN-25"
+  - id: gebruikt-in
+    sleutel: gebruikt-in
+    groep: vsa
+    type: lijst van catalogus-id's
+    wat: "Het stuk komt ook voor als onderdeel van een ander catalogusstuk (bijvoorbeeld een tropaar binnen een feest-antifoon). Elke entry is een volledig id zangstuk/variant/uitvoeringsvorm."
+    voorbeeld: "gebruikt-in: [derde-antifoon/geboorte-moeder-gods/liturgikon]"
+  - id: zoek
+    sleutel: zoek
+    groep: vsa
+    type: mapping
+    wat: "Optioneel: zoek.aliases (andere namen) en zoek.tags (korte facetlabels). Liever synoniemen in data/zoek-synoniemen.yaml."
+    voorbeeld: "zoek: {aliases: [Nicolaas]}"
+  - id: zoektekst
+    sleutel: zoektekst
+    groep: vsa
+    type: tekst
+    wat: "Alleen bedoeld voor zoeken in de editor. De zoekfunctie op de site leest dit veld niet."
+
+  # ---------- index.md van een uitvoeringsvorm ----------
+  - id: weergave
+    sleutel: weergave
+    groep: blad
+    type: tekst
+    standaard: vsa
+    wat: "Welke weergave van het muziekstuk eerst getoond wordt op de pagina. Een weergave op bieb of muziek in een koormap gaat voor. Heeft het stuk geen plaatje voor de gekozen weergave, dan geeft de bouw een foutmelding."
+    waarden: "vsa (streepjesnotatie), partituur (Noten), noten-vsa (Noten + VSA), musescore"
+    voorbeeld: "weergave: partituur"
+    meer: ["Opties op een muziekstuk", "/handleiding/start/koormap-blad/#opties-op-een-muziekstuk"]
+  - id: publicatiestatus
+    sleutel: publicatiestatus
+    groep: blad
+    type: tekst
+    wat: "Hoe betrouwbaar de uitgave is, voor koorleden. Staat als ?-uitleg achter de broodkruimels van een uitvoeringsvorm. Hoort op elke catalogus-index.md en _index.md; op handleiding-pagina's niet. Iets anders dan de levenscyclus-fase."
+    waarden: "voorzien (gepland), concept (waarschijnlijk fouten), reviewable (zou goed moeten zijn), productie (bruikbaar)"
+    voorbeeld: "publicatiestatus: reviewable"
+    meer: ["Status en check", "/handleiding/publiceren/status-en-check/"]
+  - id: automatische_inhoud
+    sleutel: automatische_inhoud
+    groep: blad
+    type: true of false
+    wat: "Of de pagina haar inhoud automatisch uit de catalogus opbouwt. Op een uitvoeringsvorm meestal false (de muziek komt uit de bronbestanden); op een sectie true als de layout de lijst moet maken."
+    voorbeeld: "automatische_inhoud: false"
+    meer: ["Catalogus en koormappen", "/handleiding/start/catalogus-en-koormappen/"]
+  - id: manueel
+    sleutel: manueel
+    groep: blad
+    type: true
+    wat: "Slaat de automatische producten over: je levert het blad zelf aan (bijvoorbeeld een PDF). Het werkt met een .mscz als bron."
+    voorbeeld: "manueel: true"
+    meer: ["Handmatig", "/handleiding/handmatig/"]
+  - id: gebreken
+    sleutel: gebreken
+    groep: blad
+    type: true of false
+    wat: "Markeert een bekend gebrek (banner en rode stempel). Geldt ook voor variant en zangstuk (de dichtstbijzijnde waarde wint; false zet uit). Niet samen met publicatiestatus productie. Iets anders dan manueel."
+    voorbeeld: "gebreken: true"
+    meer: ["Status en check", "/handleiding/publiceren/status-en-check/"]
+  - id: pdf_bestandsnaam
+    sleutel: pdf_bestandsnaam
+    groep: pagina
+    type: tekst
+    wat: "De bestandsnaam van de PDF die bij de pagina gemaakt wordt. Zonder deze sleutel volgt de naam de titel."
+    voorbeeld: "pdf_bestandsnaam: Zondag-4"
+    meer: ["pdf", "/handleiding/scripts/pdf/"]
+  - id: formule_id
+    sleutel: formule_id
+    groep: blad
+    type: tekst
+    wat: "Op een formule-pagina: het id van de melodieformule zoals het in de lijst Formules staat. Zonder deze sleutel is het de mapnaam."
+    voorbeeld: "formule_id: tropaar-toon-7-groningen"
+    meer: ["Overzichten", "/handleiding/start/overzichten/"]
+
+  # ---------- elke pagina ----------
+  - id: title
+    sleutel: title
+    groep: pagina
+    type: tekst
+    wat: "De titel van de pagina. In de catalogus wordt hij afgeleid uit het id; pas hem daar niet los aan (hernoemen doe je met bieb hernoem)."
+    voorbeeld: "title: Prijslied - Tempelgang Moeder Gods"
+    meer: ["bieb hernoem", "/handleiding/scripts/bieb-hernoem/"]
+  - id: linkTitle
+    sleutel: linkTitle
+    groep: pagina
+    type: tekst
+    wat: "Korte titel in menu's en lijsten, als die korter moet zijn dan title."
+    voorbeeld: "linkTitle: Meneon I"
+  - id: weight
+    sleutel: weight
+    groep: pagina
+    type: geheel getal
+    wat: "Volgorde in menu's en lijsten: lage getallen eerst. Samen met nav_sort: weight."
+    voorbeeld: "weight: 10"
+  - id: nav_sort
+    sleutel: nav_sort
+    groep: pagina
+    type: tekst
+    wat: "Zet je op weight, dan sorteert de lijst met onderliggende pagina's op weight in plaats van op titel."
+    waarden: "weight"
+    voorbeeld: "nav_sort: weight"
+  - id: hide_page_list
+    sleutel: hide_page_list
+    groep: pagina
+    type: true
+    wat: "Toont op een sectiepagina niet de automatische lijst met onderliggende pagina's."
+    voorbeeld: "hide_page_list: true"
+  - id: hide_section_list
+    sleutel: hide_section_list
+    groep: pagina
+    type: true
+    wat: "Toont op een sectiepagina niet de automatische lijst met onderliggende secties."
+    voorbeeld: "hide_section_list: true"
+  - id: aliases
+    sleutel: aliases
+    groep: pagina
+    type: lijst
+    wat: "Oude adressen van de pagina; die sturen door naar de nieuwe plek. Zet er een oud adres in als je een pagina hernoemt of verplaatst."
+    voorbeeld: "aliases: [/handleiding/oude-naam/]"
+  - id: url
+    sleutel: url
+    groep: pagina
+    type: tekst
+    wat: "Dwingt een eigen adres voor de pagina af, los van de mapstructuur."
+    voorbeeld: "url: /catalogus/eniggeboren-zoon/hemelum/"

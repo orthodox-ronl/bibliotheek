@@ -374,6 +374,7 @@
       var termen = p.syntax ? [p.needle] : p.woorden;
       if (e.soort === "melding") cats.push("Foutmelding");
       if (e.soort === "begrip") cats.push("Begrip");
+      if (e.soort === "frontmatter") cats.push("Frontmatter");
       if (e.soort === "naslag" && /^commando/i.test(e.kop)) cats.push("Commando");
       else if (/\/scripts\//.test(e.url)) cats.push("Commando");
       if (/^directive/i.test(e.kop) || (p.syntax && p.needle.charAt(0) === "@")) cats.push("Directive");
@@ -431,6 +432,15 @@
       });
     }
 
+    /* "weergave", "weergave:" of "weergave: vsa" -> de sleutel (zonder punt-deel), anders "". */
+    function sleutelVan(invoer) {
+      var q = prep(invoer || "").replace(/`/g, "").trim();
+      var m = /^([\p{L}_][\p{L}\p{N}_-]*)(?:\.[\p{L}\p{N}_]+)*(?:\s*:(?:\s.*)?)?$/u.exec(q);
+      if (!m) return "";
+      if (q.indexOf(":") < 0 && /\s/.test(q)) return "";
+      return vouw(m[1]);
+    }
+
     function zoek(invoer, opties) {
       opties = opties || {};
       var p = parseQuery(invoer);
@@ -465,6 +475,16 @@
           res = zoekKaal(p);
           if (res.length) modus = "syntax-ruim";
         }
+      }
+      // Een frontmatter-sleutel (weergave, weergave:, weergave: vsa) komt altijd bovenaan.
+      var sl = sleutelVan(invoer);
+      if (sl) {
+        entries.forEach(function (x) {
+          if (!x.e.sleutel || vouw(x.e.sleutel) !== sl || !filterOk(x, p.filters)) return;
+          var bestaand = res.filter(function (r) { return r.e === x.e; })[0];
+          if (bestaand) bestaand.score += 1000;
+          else res.push({ e: x.e, score: 1000, snippet: snippet(x.e.tekst, x.tekstL, -1, 0) });
+        });
       }
       var byEntry = new Map();
       entries.forEach(function (x) {
