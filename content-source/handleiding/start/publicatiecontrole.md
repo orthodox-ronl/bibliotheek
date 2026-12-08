@@ -315,8 +315,9 @@ zichtbaar is, staat in `weergave: vsa` of `weergave: partituur` bovenin de
 `index.md` van de uitvoeringsvorm (zonder die regel: `vsa`). Alleen in de
 catalogus: icoon **{}** (rechtsboven) opent **Bronnen** (het echte
 `.vsa`- en `.mvsa`-/`.vsa.mvsa`-bestand als tekst) en eventueel de keuze
-**Weergave** (Standaard SVG, Noten, Noten + VSA). In de navigatie:
-**download-icoon** (volgt translit-stand) en icoonknoppen **Ксл→Latn**
+**Weergave** (Noten, Noten + VSA, MuseScore). Een partituur staat standaard op
+**Noten**. In de navigatie:
+**download-icoon** (volgt translit-stand en weergave-keuze) en icoonknoppen **Ксл→Latn**
 en **Nls→Кирл**. Bij
 alleen een `.mscz` (geen VSA-tekst) ontbreekt **Bronnen** in **{}**.
 

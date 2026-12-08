@@ -60,7 +60,7 @@ De tests bedienen niet alleen elke knop los, maar ook combinaties. De
 transliteratieknop kent vier standen; de tests gaan door alle vier de standen en
 alle overgangen daartussen, controleren dat de gekozen stand blijft staan na
 verversen en op een andere pagina, en dat de downloadknop en de Coria-link bij
-de gekozen stand horen. De schermstand (Standaard SVG, Noten, Noten + VSA) en de
+de gekozen stand horen. De schermstand (Noten, Noten + VSA, MuseScore) en de
 weergave (VSA of Partituur) worden gecombineerd met elke transliteratiestand.
 De inzetregel wordt gecombineerd met de transliteratie. Bij de downloadknop
 wordt echt een bestand binnengehaald en gecontroleerd dat het een PDF is.

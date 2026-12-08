@@ -39,7 +39,7 @@ def test_volgorde_van_voorrang(tmp_path: Path) -> None:
 
 def test_onbekende_waarde(tmp_path: Path) -> None:
     leaf = _leaf(tmp_path / "uv", front="weergave: noten\n")
-    with pytest.raises(ValueError, match="kies vsa of partituur"):
+    with pytest.raises(ValueError, match="kies vsa, partituur, noten-vsa of musescore"):
         weergave.blad_weergave(leaf)
 
 

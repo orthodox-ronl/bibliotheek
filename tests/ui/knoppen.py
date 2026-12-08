@@ -124,14 +124,15 @@ KNOPPEN: tuple[Knop, ...] = (
     ),
     Knop(
         "schermstand",
-        "Standaard SVG / Noten / Noten + VSA",
+        "Noten / Noten + VSA / MuseScore (of Standaard SVG)",
         "catalogus (koormappen volgen de keuze)",
         "button[data-schermstand-switch]",
         ("test_schermstand_weergave.py::test_schermstand_knoppen_tonen_het_juiste_blad",
          "test_schermstand_weergave.py::test_schermstand_wordt_niet_onthouden",
          "test_schermstand_weergave.py::test_schermstand_samen_met_elke_transliteratiestand",
-         "test_schermstand_weergave.py::test_koormap_opent_met_standaard_svg"),
-        "elke stand: juiste blad zichtbaar, plaatjes geladen, menu sluit, blijft na herladen; samen met elke transliteratiestand; koormap volgt",
+         "test_schermstand_weergave.py::test_koormap_opent_met_de_standaard_van_elk_stuk",
+         "test_schermstand_weergave.py::test_downloadknop_volgt_de_schermstand"),
+        "elke stand: juiste blad zichtbaar, plaatjes geladen, menu sluit, niet onthouden na herladen; samen met elke transliteratiestand; de PDF-download volgt de stand",
     ),
     Knop(
         "weergave",

@@ -209,8 +209,8 @@ Zie VSA-tooling [keywords `@sectie`](https://github.com/orthodox-ronl/VSA-toolin
 
 #### `weergave` — VSA of partituur
 
-Op `bieb` (met `id`) of `muziek` mag `weergave="vsa"` of
-`weergave="partituur"` staan. De waarde is de eerste keuze op deze pagina en
+Op `bieb` (met `id`) of `muziek` mag `weergave="vsa"`,
+`weergave="partituur"`, `weergave="noten-vsa"` of `weergave="musescore"` staan. De waarde is de eerste keuze op deze pagina en
 gaat vóór `weergave:` in de blad-`index.md` van de uitvoeringsvorm. Op een
 openend `bieb`-blok geldt de waarde voor alle `muziek` erin, tenzij `muziek`
 een eigen waarde heeft. De waarde geldt voor het scherm en voor de standaard
@@ -394,6 +394,12 @@ blad mogen staan (bijv. NL en KSL elk een eigen blad).
 — keten SVG → PDF-fallback, de muziekrenderer (Noten, Noten + VSA), titels, cues/centreren, en wat
 SVG/mscz/tekstblad wél en nog niet eisen.
 
+Een partituur uit `.mvsa` komt standaard uit de **eigen muziekrenderer** op de
+blad-PDF; de MuseScore-versie is een aparte download-stand
+([schermpartituur.md](schermpartituur.md) §2.2, *Blad-PDF per stand*). De
+renderer tekent tijdens het bouwen; snijden gebeurt tussen zijn systemen
+(`data-top`/`data-bottom`, VSA-tooling O37).
+
 Org-/tooling-richting (print vs scherm): kale tall-SVG (catalogusproduct)
 voor scherm-fallback én print-bouwsteen. `pdf.cmd` bouwt `index.md.pdf` uit
 die sibling-SVG + Markdown (geen catalogus-PDF-plak; geen MuseScore als de
@@ -438,6 +444,11 @@ Markdown geen `kop`/`#` meer heeft — plan
 | ------------------------------- | ------------------------------------------------------------ |
 | Web                             | Geen speciale bladwerking; inhoud compact onder elkaar.      |
 | PDF van deze pagina (`pdf.cmd`) | Streef ernaar alles binnen het blok op **één** A4 te houden. |
+
+Bij stukken van de eigen muziekrenderer probeert `pdf.cmd` verschillende
+regelbreedtes en neemt die met de grootste letters die nog op één blad past.
+Hoe meer er in het blok staat (transliteratie, Noten + VSA), hoe kleiner de
+letters.
 
 Dit is een **koormap-keuze**, geen cataloguswijziging. De canonieke
 catalogus-producten (`.mvsa.pdf` / `.mvsa.svg` zonder compact) blijven het

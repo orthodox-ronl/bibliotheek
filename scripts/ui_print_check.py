@@ -1,7 +1,7 @@
 """UI-controle: handmatige ``*.print.*``-bladen blijven altijd zichtbaar.
 
 ``….print.mscz.svg`` is handmatig werk (ook translit gebeurt handmatig). Bij elke
-schermstand (svg / noten / vsa-noten), elke translit-knop en elke weergave
+schermstand (niets gekozen / svg / noten / vsa-noten), elke translit-knop en elke weergave
 (VSA / Partituur) moet het print-plaatje op catalogus én koormap te zien zijn en
 mag er geen melding "Geen plaatje" staan.
 
@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import functools
 import http.server
+import os
 import socketserver
 import threading
 from pathlib import Path
@@ -27,7 +28,7 @@ CONTENT = REPO / "content-source"
 CATALOGUS = CONTENT / "catalogus"
 KOORMAPPEN = CONTENT / "koormappen"
 
-STANDEN = ("svg", "noten", "vsa-noten")
+STANDEN = ("", "svg", "noten", "vsa-noten")  # "" = standaard (niets gekozen)
 TRANSLIT = ("uit", "latn", "cyrl", "beide")
 WEERGAVEN = ("vsa", "partituur")
 
@@ -79,7 +80,8 @@ def main(argv: list[str] | None = None) -> int:
         threading.Thread(target=httpd.serve_forever, daemon=True).start()
         fouten: list[str] = []
         with sync_playwright() as p:
-            browser = p.chromium.launch()
+            eigen = os.environ.get("UI_CHROMIUM")
+            browser = p.chromium.launch(**({"executable_path": eigen} if eigen else {}))
             page = browser.new_page(viewport={"width": 1300, "height": 900})
             for url, pad in paginas:
                 naam = bladen[pad]
