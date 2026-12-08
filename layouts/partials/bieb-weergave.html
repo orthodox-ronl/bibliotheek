@@ -1,10 +1,11 @@
 {{- /*
-  Gevraagde weergave van een uitvoeringsvorm op deze plek: vsa of partituur.
+  Gevraagde weergave van een uitvoeringsvorm op deze plek: vsa, partituur
+  (= Noten), noten-vsa of musescore.
 
   Eigen param weergave="…" op bieb/muziek, anders die van het dichtstbijzijnde
   ouder-bieb-blok, anders leeg (dan beslist de blad-index.md van de
   uitvoeringsvorm; zie bieb-score).
-  In: shortcode context (.).  Uit: vsa|partituur|"".
+  In: shortcode context (.).  Uit: vsa|partituur|noten-vsa|musescore|"".
 */ -}}
 {{- $loc := partial "diag-location.html" (dict "position" .Position "page" .Page) -}}
 {{- $val := "" -}}
@@ -28,7 +29,7 @@
     {{- $cur = $cur.Parent -}}
   {{- end -}}
 {{- end -}}
-{{- if and $val (not (in (slice "vsa" "partituur") $val)) -}}
-  {{- errorf "%s: weergave=%q onbekend. Oplossing: kies vsa of partituur." $loc $val -}}
+{{- if and $val (not (in (slice "vsa" "partituur" "noten-vsa" "musescore") $val)) -}}
+  {{- errorf "%s: weergave=%q onbekend. Oplossing: kies vsa, partituur, noten-vsa of musescore." $loc $val -}}
 {{- end -}}
 {{- return $val -}}

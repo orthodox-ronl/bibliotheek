@@ -110,8 +110,9 @@ komen van de eigen muziekrenderer van VSA-tooling ([eigen-partituur-svg](https:/
 bouw (`build`, `serve`, `check`, Pages-CI) onder `static/scherm/` — niet in
 git. Sibling ``.mvsa.from-ir.musicxml`` (plus ``.mvsa.score-ir.json``) via
 ``products --kinds mvsa`` blijft bestaan als bron voor de knop **Inzet**.
-Shortcode `muziek` / partial `bieb-score` toont standaard de MuseScore-SVG
-(`.mvsa.svg`). Lookafspraken (cues, titels, keten):
+Shortcode `muziek` / partial `bieb-score` toont bij een `.mvsa` standaard
+*Noten* (eigen muziekrenderer); de MuseScore-SVG (`.mvsa.svg`) is een keuze in
+het {}-menu. Lookafspraken (cues, titels, keten):
 [schermpartituur.md](specs/schermpartituur.md).
 `check` eist ``.mvsa.svg`` **niet** wanneer from-ir met geldige
 herkomststempel aanwezig is. Na nieuwe from-ir-siblings lokaal:

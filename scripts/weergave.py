@@ -17,6 +17,12 @@ from score_filenames import is_afgeleide_vsa
 VSA = "vsa"
 PARTITUUR = "partituur"
 WEERGAVEN = (VSA, PARTITUUR)
+# Waarden die ``weergave:`` / ``weergave=`` ook mag hebben: een partituur die
+# opent in een andere schermstand (schermpartituur §2.2).
+NOTEN_VSA = "noten-vsa"
+MUSESCORE = "musescore"
+WAARDEN = (VSA, PARTITUUR, NOTEN_VSA, MUSESCORE)
+_STAND = {NOTEN_VSA: "vsanoten", MUSESCORE: "musescore"}
 # Meer wisselbare stukken op één blad: eerst opnieuw overleggen (2^n PDF's).
 MAX_WISSELBAAR = 4
 
@@ -72,11 +78,22 @@ def blad_weergave(leaf: Path) -> str | None:
 
 def controleer(value: str, waar: str) -> str:
     v = value.strip().lower()
-    if v not in WEERGAVEN:
+    if v not in WAARDEN:
         raise ValueError(
-            f"{waar}: weergave={value!r} onbekend. Oplossing: kies vsa of partituur."
+            f"{waar}: weergave={value!r} onbekend. "
+            f"Oplossing: kies {', '.join(WAARDEN[:-1])} of {WAARDEN[-1]}."
         )
     return v
+
+
+def soort(waarde: str) -> str:
+    """``vsa`` of ``partituur``: welk plaatje bij een gevraagde waarde hoort."""
+    return VSA if waarde == VSA else PARTITUUR
+
+
+def stand(waarde: str | None) -> str:
+    """Tekenstand waarmee een partituur opent: ``noten`` tenzij anders gevraagd."""
+    return _STAND.get(waarde or "", "noten")
 
 
 @dataclass(frozen=True)
@@ -94,7 +111,8 @@ def wisselbaar(leaf: Path, gevraagd: str | None) -> Wisselbaar | None:
     bronnen = bronnen_per_weergave(leaf)
     if len(bronnen) < 2:
         return None
-    return Wisselbaar(gevraagd or blad_weergave(leaf) or VSA, bronnen, leaf)
+    eerste = soort(gevraagd or blad_weergave(leaf) or VSA)
+    return Wisselbaar(eerste, bronnen, leaf)
 
 
 def code(keuzes: list[str]) -> str:
@@ -114,5 +132,15 @@ def andere_combinaties(stukken: list[Wisselbaar]) -> list[list[str]]:
     ]
 
 
-def variant_pad(md_path: Path, keuzes: list[str]) -> Path:
-    return md_path.with_name(f"{md_path.name}.weergave-{code(keuzes)}.pdf")
+def variant_pad(md_path: Path, keuzes: list[str] | None, stand: str = "") -> Path:
+    """Blad-PDF voor een weergave-keuze en schermstand.
+
+    ``keuzes=None`` en ``stand=""`` zijn de standaard van het blad; die staan
+    niet in de naam.
+    """
+    delen = [code(keuzes)] if keuzes else []
+    if stand:
+        delen.append(stand)
+    if not delen:
+        return md_path.with_name(f"{md_path.name}.pdf")
+    return md_path.with_name(f"{md_path.name}.weergave-{'-'.join(delen)}.pdf")

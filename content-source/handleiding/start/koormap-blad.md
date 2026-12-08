@@ -67,7 +67,7 @@ zelf een eigen waarde heeft.
 
 | Optie | Waarden | Wat het doet | Standaard |
 | --- | --- | --- | --- |
-| `weergave` | `vsa`, `partituur` | Streepjesnotatie of notenbalken | Wat in de `index.md` van het muziekstuk staat, anders VSA |
+| `weergave` | `vsa`, `partituur`, `noten-vsa`, `musescore` | Waarmee het stuk opent | Wat in de `index.md` van het muziekstuk staat; anders VSA bij een `.vsa` en de noten bij een `.mvsa` |
 | `schrift` | `latn`, `cyrl` | Zet de tekst van een `.vsa` of `.mvsa` vast in Latijns of Cyrillisch schrift ([welke bron kan](#vsa-of-ander-schrift-proberen)) | Niet vast: het stuk staat in zijn eigen schrift en de zanger kan zelf transliteren |
 | `uitlijning` | `links`, `midden`, `rechts` | Plaats van een smal stuk (bijvoorbeeld een kort tropaar) op het blad | `links` |
 | `id` met `@sectie` | `zangstuk/variant/uitvoeringsvorm@sectie-id` | Toont alleen die **sectie** van een `.mvsa`, bijvoorbeeld de openingsfrase | Het hele stuk |
@@ -77,11 +77,22 @@ zelf een eigen waarde heeft.
 Sommige muziekstukken hebben twee weergaven: VSA (Vereenvoudigde Slavische
 Accentnotatie, de streepjesnotatie) en de partituur met notenbalken. Zonder
 extra woord toont de koormap de weergave uit de `index.md` van het
-muziekstuk, en anders VSA. Wil je op jouw koormap de andere, zet het erbij:
+muziekstuk. Staat daar niets, dan opent een stuk met een `.vsa` in VSA en een
+stuk met een `.mvsa` in noten. Wil je op jouw koormap iets anders, zet het erbij:
 
 ```markdown
 {{</* bieb id="tropaar/zondag-toon-4/hemelum" weergave="partituur" /*/>}}
 ```
+
+| Je schrijft | De pagina opent met |
+| ----------- | ------------------- |
+| `weergave="vsa"` | VSA (streepjesnotatie) |
+| `weergave="partituur"` | de partituur: **Noten** |
+| `weergave="noten-vsa"` | de partituur: **Noten + VSA** |
+| `weergave="musescore"` | de partituur: **MuseScore** |
+
+Hetzelfde kan in de `index.md` van een muziekstuk, bovenin tussen de strepen
+`---`, bijvoorbeeld `weergave: noten-vsa`.
 
 De zanger kan op de website zelf wisselen met de knop **VSA | Partituur**.
 Het download-icoon volgt die keuze: `pdf.cmd` maakt daarvoor naast

@@ -115,8 +115,21 @@ def _font_for_md_style(style: str) -> tuple[Path, str]:
     return regular, "koormap-md-regular"
 
 
-@lru_cache(maxsize=1)
-def _notation_font_file(family: str) -> Path | None:
+@lru_cache(maxsize=None)
+def _renderer_font_file(naam: str) -> Path | None:
+    """Letterbestand dat bij VSA-tooling hoort (``assets/fonts``)."""
+    try:
+        import vsa
+    except ImportError:
+        return None
+    pad = Path(vsa.__file__).resolve().parents[2] / "assets" / "fonts" / naam
+    return pad if pad.is_file() else None
+
+
+@lru_cache(maxsize=None)
+def _notation_font_file(
+    family: str, weight: str = "400", style: str = "normal"
+) -> Path | None:
     """TTF voor SVG-notatietekst (DejaVu / Consolas) â€” MuPDF vindt die niet zelf.
 
     VSA-``.vsa.svg`` zet ``font-family="DejaVu Sans"``; PyMuPDF's SVGâ†’PDF
@@ -128,6 +141,16 @@ def _notation_font_file(family: str) -> Path | None:
         ROOT.parent / "VSA-tooling",
         ROOT / "vendor" / "VSA-tooling",
     ]
+    if "source sans" in key:
+        if style == "italic":
+            naam = "SourceSans3-It.ttf"
+        elif weight in {"600", "700", "bold"}:
+            naam = "SourceSans3-Semibold.ttf"
+        else:
+            naam = "SourceSans3-Regular.ttf"
+        return _renderer_font_file(f"source-sans-3/{naam}")
+    if "edwin" in key:
+        return _renderer_font_file("edwin/Edwin-Italic.otf")
     if "dejavu" in key:
         candidates = [
             *(
@@ -213,6 +236,28 @@ def _walk_svg(svg: str):
         stack.extend((child, matrix, line) for child in reversed(list(el)))
 
 
+def _font_size(waarde: str) -> float:
+    """``font-size`` in tekeneenheden; ``23pt`` telt zoals in de browser (×96/72)."""
+    waarde = waarde.strip().lower()
+    if waarde.endswith("pt"):
+        return float(waarde[:-2]) * 96.0 / 72.0
+    return float(waarde.removesuffix("px"))
+
+
+def _kleur(fill: str) -> tuple[float, float, float]:
+    """Tekstkleur; onbekend wordt zwart (beter leesbaar dan weglaten)."""
+    fill = fill.strip().lower()
+    fill = {"red": "#f00", "white": "#fff", "black": "#000"}.get(fill, fill)
+    m = re.fullmatch(r"#([0-9a-f]{3}|[0-9a-f]{6})", fill)
+    if not m:
+        return (0.0, 0.0, 0.0)
+    hexa = m.group(1)
+    if len(hexa) == 3:
+        hexa = "".join(c * 2 for c in hexa)
+    r, g, b = (int(hexa[i : i + 2], 16) / 255.0 for i in (0, 2, 4))
+    return (r, g, b)
+
+
 def _parse_svg_text_nodes(svg: str) -> list[dict[str, object]]:
     """``<text>``-nodes uit een VSA/MuseScore-SVG, op hun uiteindelijke plaats."""
     nodes: list[dict[str, object]] = []
@@ -222,22 +267,20 @@ def _parse_svg_text_nodes(svg: str) -> list[dict[str, object]]:
         if tag != "text" or el.get("x") is None or el.get("y") is None:
             continue
         family = el.get("font-family", "")
-        fontfile = _notation_font_file(family)
+        fontfile = _notation_font_file(
+            family, el.get("font-weight", "400"), el.get("font-style", "normal")
+        )
         if fontfile is None:
             continue
         if abs(b) > 1e-9 or abs(c) > 1e-9:
             raise RuntimeError("SVG-transform niet ondersteund in blad-PDF: schuine tekst")
         x, y = float(el.get("x")), float(el.get("y"))
-        fill = el.get("fill", "black").strip().lower()
-        color = (0.0, 0.0, 0.0)
-        if fill in {"red", "#f00", "#ff0000"}:
-            color = (1.0, 0.0, 0.0)
-        # Onbekende kleur: toch zwart tekenen (beter leesbaar dan skip).
+        color = _kleur(el.get("fill", "black"))
         nodes.append(
             {
                 "x": a * x + e,
                 "y": d * y + f,
-                "size": float(el.get("font-size", "20")) * d,
+                "size": _font_size(el.get("font-size", "20")) * d,
                 "family": family,
                 "fontfile": fontfile,
                 "text": "".join(el.itertext()),

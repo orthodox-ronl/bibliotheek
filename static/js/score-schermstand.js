@@ -1,13 +1,23 @@
 /**
- * Schermstand: svg (standaard), noten (eigen muziekrenderer, alleen de noten) of
- * vsa-noten (eigen muziekrenderer, noten met VSA). Elke pagina opent met svg; een
- * keuze in {} geldt voor de hele pagina en wordt niet onthouden. De gekozen knop
- * heeft aria-pressed.
+ * Schermstand: noten (eigen muziekrenderer, alleen de noten), vsa-noten (eigen
+ * muziekrenderer, noten met VSA) of svg (MuseScore- of VSA-SVG). Een stuk opent
+ * met data-stand-standaard (uit ``weergave:``), anders met noten bij
+ * data-eigen-standaard, anders met svg. Een keuze in {} geldt voor de hele
+ * pagina en wordt niet onthouden. De gekozen knop heeft aria-pressed.
  */
 (function () {
-  var DEFAULT_STAND = "svg";
   var STANDEN = ["svg", "noten", "vsa-noten"];
-  var huidig = DEFAULT_STAND;
+  /* "" = niets gekozen: elk stuk in de stand waarin het opent. */
+  var huidig = "";
+
+  function standVoor(root, keuze) {
+    if (keuze) return keuze;
+    if (!root) return "svg";
+    return (
+      root.getAttribute("data-stand-standaard") ||
+      (root.hasAttribute("data-eigen-standaard") ? "noten" : "svg")
+    );
+  }
 
   function setHidden(el, hidden) {
     if (!el) return;
@@ -21,7 +31,7 @@
     if (!panels.length) return;
     var scorebron = (root.getAttribute("data-scorebron-active") || "").toLowerCase();
     /* De eigen muziekrenderer tekent alleen partituren: bij weergave vsa blijft SVG. */
-    var want = stand;
+    var want = standVoor(root, stand);
     if (
       root.hasAttribute("data-scorebron-dual") &&
       scorebron === "vsa"
@@ -35,7 +45,7 @@
     });
     var effective = hasStand
       ? want
-      : panels[0].getAttribute("data-scherm") || DEFAULT_STAND;
+      : panels[0].getAttribute("data-scherm") || "svg";
     panels.forEach(function (panel) {
       var kind = (panel.getAttribute("data-scherm") || "").toLowerCase();
       var show = kind === effective;
@@ -54,7 +64,9 @@
 
   function applyButtons(stand) {
     document.querySelectorAll("[data-schermstand-switch]").forEach(function (btn) {
-      var is = (btn.getAttribute("data-schermstand") || "") === stand;
+      var bundle = btn.closest(".score-bundle");
+      var root = bundle && bundle.querySelector("[data-scherm-root]");
+      var is = (btn.getAttribute("data-schermstand") || "") === standVoor(root, stand);
       btn.setAttribute("aria-pressed", is ? "true" : "false");
     });
   }
@@ -64,6 +76,7 @@
       applyRoot(root, stand);
     });
     applyButtons(stand);
+    document.dispatchEvent(new CustomEvent("bibliotheek:schermstand"));
   }
 
   /** Toon stand zonder de keuze van de lezer te wijzigen (tests / externe callers). */
@@ -83,7 +96,10 @@
     event.preventDefault();
     var stand = (btn.getAttribute("data-schermstand") || "").toLowerCase();
     if (STANDEN.indexOf(stand) < 0) return;
-    huidig = stand;
+    var bundle = btn.closest(".score-bundle");
+    var eigen = bundle && bundle.querySelector("[data-scherm-root][data-eigen-standaard]");
+    /* «Standaard SVG» (stuk zonder eigen tekening) is terug naar hoe alles opent. */
+    huidig = stand === "svg" && !eigen ? "" : stand;
     /* Noten en Noten + VSA zijn partituurtekeningen: zet alle stukken op deze
        pagina (een koormap heeft er meer; de schermstand geldt voor de hele pagina)
        op de weergave partituur, anders blijft de VSA-weergave de keuze overrulen. */
@@ -92,7 +108,7 @@
         window.__bibliotheekKiesWeergave(root, "partituur");
       });
     }
-    applyAll(stand);
+    applyAll(huidig);
     var tip = btn.closest("details.score-bron-tip");
     if (tip) tip.open = false;
   }
@@ -102,6 +118,9 @@
     applyHuidig();
   }
 
+  window.__bibliotheekSchermstand = function () {
+    return huidig;
+  };
   window.__bibliotheekApplySchermstand = applyHuidig;
   window.__bibliotheekApplySchermstandTemporary = applyTemporary;
 
