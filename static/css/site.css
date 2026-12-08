@@ -3915,3 +3915,14 @@ body[data-sectie="handleiding"] .table-scroll thead th {
 .handleiding-zoek-cats { margin: 0.25rem 0 0.5rem; display: flex; flex-wrap: wrap; gap: 0.3rem; }
 .handleiding-zoek-cat { padding: 0.1rem 0.6rem; border-radius: 1rem; cursor: pointer; font-size: 0.85rem; }
 .handleiding-zoek-cat.is-actief { font-weight: bold; text-decoration: underline; }
+.handleiding-zoek-cats { align-items: center; }
+.handleiding-zoek-cats-lead { font-size: 0.85rem; }
+.handleiding-zoek-cat { border: 1px solid #2f5d8a; background: #fff; color: #2f5d8a; }
+.handleiding-zoek-cat.is-actief { background: #2f5d8a; color: #fff; font-weight: bold; text-decoration: none; }
+.handleiding-zoek-cats-status { flex-basis: 100%; margin: 0.25rem 0 0; font-size: 0.85rem; }
+.handleiding-zoek-gesch-knop { padding: 0 0.5rem; cursor: pointer; }
+.handleiding-zoek-gesch { list-style: none; margin: 0.25rem 0 0.5rem; padding: 0.25rem; border: 1px solid #2f5d8a; border-radius: 4px; background: #fff; max-height: 14rem; overflow-y: auto; }
+.handleiding-zoek-gesch li { margin: 0; }
+.handleiding-zoek-gesch button { display: block; width: 100%; text-align: left; border: 0; background: none; padding: 0.25rem 0.4rem; cursor: pointer; font: inherit; }
+.handleiding-zoek-gesch button:hover, .handleiding-zoek-gesch button:focus { background: #e8f0f8; }
+.handleiding-zoek-gesch-wis { font-style: italic; border-top: 1px solid #ccc !important; }

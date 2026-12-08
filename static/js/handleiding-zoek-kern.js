@@ -484,6 +484,7 @@
         .sort(function (a, b) {
           return b.aantal - a.aantal;
         });
+      var alle = res.length;
       if (opties.cat) {
         res = res.filter(function (r) {
           return r.cats.indexOf(opties.cat) >= 0;
@@ -493,7 +494,7 @@
         return b.score - a.score;
       });
       var totaal = res.length;
-      return { modus: modus, p: p, resultaten: beperkPerPagina(res, 3), totaal: totaal, categorieen: cats };
+      return { modus: modus, p: p, resultaten: beperkPerPagina(res, 3), totaal: totaal, alle: alle, categorieen: cats };
     }
 
     return { zoek: zoek };
