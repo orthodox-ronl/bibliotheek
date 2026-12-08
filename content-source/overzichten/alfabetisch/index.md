@@ -10,6 +10,8 @@ aliases:
   - /catalogus/alfabetisch/
 ---
 
+# Catalogus alfabetisch
+
 Oefenbare uitvoeringsvormen als **boom**: eerst zangstuk (A–Z), dan
 variant, dan uitvoeringsvorm. Klap een blad open voor twee kleine knoppen:
 **Naar catalogus** opent de pagina van die uitvoeringsvorm, **Beluisteren**

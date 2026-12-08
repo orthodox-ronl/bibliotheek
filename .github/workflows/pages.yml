@@ -331,6 +331,42 @@ jobs:
             --config "${{ steps.target.outputs.hugo_config }}" \
             --baseURL "${{ steps.target.outputs.base_url }}"
 
+      # UI-tests: de site opnieuw bouwen met baseURL localhost (de tests serveren
+      # hem zelf) en alle knoppen bedienen in Chromium. Zie handleiding/ci/.
+      # Een mislukte test houdt het publiceren alleen tegen als de repository-
+      # variabele UI_TESTS_BLOKKEREN op "ja" staat.
+      - name: UI-tests — site bouwen voor de browsertests
+        run: |
+          rm -rf generated/site-ui
+          hugo \
+            --source . \
+            --destination generated/site-ui \
+            --minify \
+            --config "${{ steps.target.outputs.hugo_config }}" \
+            --baseURL "http://localhost:18735/"
+
+      - name: UI-tests — browser installeren
+        run: |
+          python -m pip install "pytest>=8.0" "playwright>=1.45"
+          python -m playwright install --with-deps chromium
+
+      - name: UI-tests — alle knoppen bedienen
+        continue-on-error: ${{ vars.UI_TESTS_BLOKKEREN != 'ja' }}
+        env:
+          UI_VERPLICHT: "1"
+          UI_SMOKE: alles
+        run: |
+          set -o pipefail
+          python -m pytest tests/ui -q -rfEw -p no:cacheprovider 2>&1 | tee generated/ui-tests.log
+          rc=${PIPESTATUS[0]}
+          {
+            echo "### UI-tests"
+            echo '```'
+            tail -n 40 generated/ui-tests.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$rc"
+
       # GitHub Pages soft-limit ~1 GB; blad-PDF’s staan op R2 (docs/plans/pdf-r2.md).
       # Downloadknop wijst naar R2; PDF’s blijven dual-mode nog in git/content-source.
       - name: Drop blad-PDFs from Pages publish dir
