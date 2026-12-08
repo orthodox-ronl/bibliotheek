@@ -1,0 +1,24 @@
+# Synoniemen voor het zoeken in de handleiding. Elke regel is een groep: een van de
+# woorden vindt ook de andere. Alles in kleine letters; beginstukken tellen mee.
+# Aanvullen mag: voeg een regel toe en draai `python scripts\build_zoek_index.py`.
+groepen:
+  - [opkuisen, kuisen, kuiser, normaliseren, normalize]
+  - [uv, uitvoeringsvorm]
+  - [ci, github actions, pull request met producten]
+  - [pull request, pr, merge]
+  - [koormap, bladermap]
+  - [zangstuk, lied, gezang]
+  - [tekstblad, tekst blad]
+  - [score-ir, schermpartituur, from-ir]
+  - [inzet, begintoon, starttoon]
+  - [melisma, verlengde lettergreep]
+  - [cue, cuetekst, aanwijzing]
+  - [speelplan, volgorde, herhalingen]
+  - [hernoemen, hernoem, verplaatsen]
+  - [pdf, blad, afdruk]
+  - [coria, oefenen, meezingen]
+  - [capella, import, binnenhalen]
+  - [transliteratie, translit, omschrift]
+  - [foutmelding, fout, error, melding]
+  - [tempo, snelheid]
+  - [tab, tabblad]
