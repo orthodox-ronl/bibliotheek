@@ -8,3 +8,7 @@ automatische_inhoud: false
 {{< kop >}}{{< param title >}}{{< /kop >}}
 
 {{< bieb id="tweede-antifoon/weekdagen/hemelum" />}}
+
+{{< witruimte >}}
+
+{{< bieb id="tweede-antifoon/weekdagen/hemelum" schrift="cyrl" />}}
