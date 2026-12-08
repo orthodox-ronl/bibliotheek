@@ -263,8 +263,32 @@ jobs:
       - name: Beginnoot voor Inzet bij stukken met alleen een melodie
         run: python scripts/build_inzet_melodie.py
 
+      # De plaatjes van een vorige run terugzetten; het script maakt alleen wat
+      # veranderd is (stempel in elke SVG) en verwijdert wat geen bron meer heeft.
+      - name: Versie van VSA-tooling voor de cache
+        id: toolingsha
+        run: echo "sha=$(git -C vendor/VSA-tooling rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Schermplaatjes van een vorige run terugzetten
+        id: schermcache
+        uses: actions/cache/restore@v4
+        with:
+          path: static/scherm
+          key: scherm-${{ steps.toolingsha.outputs.sha }}-${{ hashFiles('content-source/**/*.mvsa', 'content-source/**/*.vsa', 'content-source/**/*.md', 'scripts/build_scherm_svg.py') }}
+          restore-keys: |
+            scherm-${{ steps.toolingsha.outputs.sha }}-
+            scherm-
+
       - name: Schermplaatjes van de eigen muziekrenderer (Noten, Noten + VSA)
         run: python scripts/build_scherm_svg.py
+
+      # Meteen bewaren, ook als een latere stap mislukt.
+      - name: Schermplaatjes bewaren voor de volgende run
+        if: steps.schermcache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: static/scherm
+          key: ${{ steps.schermcache.outputs.cache-primary-key }}
 
       - name: Build catalogus zoekindex
         run: python scripts/build_zoek_index.py

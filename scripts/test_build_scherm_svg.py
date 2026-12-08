@@ -82,3 +82,15 @@ def test_print_bronnen_worden_nooit_getekend() -> None:
     assert b.is_print(Path("x/a.PRINT.mscz"))
     assert not b.is_print(Path("x/kleine-intocht-hemelum.mvsa"))
     assert not b.is_print(Path("x/blueprint.mvsa"))
+
+
+def test_wezen_worden_verwijderd(tmp_path: Path, monkeypatch) -> None:
+    """Een plaatje zonder bron mag niet via de CI-cache op de site blijven."""
+    monkeypatch.setattr(b, "UITVOER", tmp_path)
+    houden = tmp_path / "catalogus" / "a" / "x.mvsa.eigen-notes.svg"
+    wees = tmp_path / "catalogus" / "b" / "oud.mvsa.eigen-notes.svg"
+    for p in (houden, wees):
+        p.parent.mkdir(parents=True)
+        p.write_text("<svg/>", encoding="utf-8")
+    assert b.ruim_wezen_op({houden}) == 1
+    assert houden.is_file() and not wees.exists()
