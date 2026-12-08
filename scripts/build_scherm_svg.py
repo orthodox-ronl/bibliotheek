@@ -19,8 +19,9 @@ de map niet al een canonieke ``.mvsa`` heeft.
 
 Ze komen onder ``static/scherm/<pad van de uitvoeringsvorm>/``. Het zijn
 bouwresultaten voor Hugo (niet in git; geen product voor check/fix), net als
-``static/inzet/``. Een plaatje wordt overgeslagen als bron en tooling niet
-veranderd zijn (herkomststempel in de SVG). Een mislukt stuk geeft een
+``static/inzet/``. Een plaatje wordt overgeslagen als bron, tooling en dit
+script niet veranderd zijn (herkomststempel in de SVG); de CI bewaart de map
+daarom tussen twee runs. Plaatjes zonder bron worden verwijderd. Een mislukt stuk geeft een
 waarschuwing; dat stuk krijgt dan geen Noten-keuze in het ``{}``-menu.
 
 Contract: docs/specs/schermpartituur.md §2.2.
@@ -46,14 +47,21 @@ STEMPEL_RE = re.compile(r"<!-- vsa-scherm bron=([0-9a-f]{64}) tooling=([0-9a-f]{
 
 
 def tooling_hash() -> str:
-    """Hash over alle ``vsa``-bronbestanden en lettertypen die het plaatje bepalen."""
+    """Hash over alles buiten de bron dat het plaatje bepaalt.
+
+    Alle bestanden van het ``vsa``-pakket (code en gegevens), de lettertypen en
+    dit script. Daarmee mag de CI plaatjes van een vorige run hergebruiken.
+    """
     import vsa
 
     pakket = Path(vsa.__file__).resolve().parent
     h = hashlib.sha256()
-    for p in sorted(pakket.rglob("*.py")):
+    for p in sorted(pakket.rglob("*")):
+        if not p.is_file() or "__pycache__" in p.parts:
+            continue
         h.update(p.relative_to(pakket).as_posix().encode())
         h.update(p.read_bytes())
+    h.update(Path(__file__).read_bytes())
     assets = pakket.parents[1] / "assets" / "fonts"
     if assets.is_dir():
         for p in sorted(assets.rglob("*")):
@@ -156,6 +164,22 @@ def vsa_naar_mvsa(vsa: Path, tmp: Path) -> Path:
     return mvsa
 
 
+def ruim_wezen_op(verwacht: set[Path]) -> int:
+    """Verwijder plaatjes waar geen bron (of sectiegebruik) meer bij hoort.
+
+    Nodig omdat ``static/scherm/`` tussen twee runs bewaard blijft: zonder dit
+    zou het plaatje van een verwijderd of hernoemd stuk op de site blijven.
+    """
+    weg = 0
+    if not UITVOER.is_dir():
+        return weg
+    for p in UITVOER.rglob("*.svg"):
+        if p not in verwacht:
+            p.unlink()
+            weg += 1
+    return weg
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--force", action="store_true", help="Alles opnieuw maken.")
@@ -171,6 +195,7 @@ def main(argv: list[str] | None = None) -> int:
     tool_sha = tooling_hash()
     werk = te_maken(collect_sectie_refs(CONTENT))
     gemaakt = overgeslagen = mislukt = 0
+    verwacht: set[Path] = set()
     with tempfile.TemporaryDirectory(prefix="scherm-svg-") as tmp:
         for bron, sectie in werk:
             bron_sha = hashlib.sha256(bron.read_bytes()).hexdigest()
@@ -179,6 +204,7 @@ def main(argv: list[str] | None = None) -> int:
             for beeld in BEELDEN:
                 for modus in modi:
                     doel = doel_pad(bron, beeld, sectie, modus)
+                    verwacht.add(doel)
                     if not args.force and is_actueel(doel, bron_sha, tool_sha):
                         overgeslagen += 1
                         continue
@@ -211,10 +237,11 @@ def main(argv: list[str] | None = None) -> int:
                         )
                         continue
                     gemaakt += 1
+    verwijderd = ruim_wezen_op(verwacht)
     if not args.quiet:
         print(
             f"Schermplaatjes (eigen muziekrenderer): {gemaakt} gemaakt, "
-            f"{overgeslagen} actueel, {mislukt} mislukt."
+            f"{overgeslagen} actueel, {mislukt} mislukt, {verwijderd} verouderd verwijderd."
         )
     return 1 if (mislukt and args.strict) else 0
 

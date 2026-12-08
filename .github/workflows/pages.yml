@@ -33,15 +33,17 @@ permissions:
   contents: write
 
 # Twee jobs. «build» (controle + bouw) draait per tak en mag naast andere
-# takken lopen; een nieuwere push op dezelfde tak vervangt de oudere run
-# (behalve op main). Alleen «publish» schrijft naar gh-pages en staat daarom in
+# takken lopen. Op een werktak vervangt een nieuwere push de oudere run. Op
+# development en main loopt de run af; hooguit een run wacht, en een nog
+# nieuwere push vervangt alleen die wachtende (die bevat dan alles samen).
+# Alleen «publish» schrijft naar gh-pages en staat daarom in
 # één gedeelde groep (cancel-in-progress: false — anders kan een development/
 # branch-push de productie-deploy van main afbreken, gebeurd bij M20).
 # De vereiste PR-check is «Build and deploy» (= build) en wordt dus niet meer
 # geannuleerd doordat een andere tak aan de beurt is.
 concurrency:
   group: build-${{ github.ref }}
-  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' && github.ref != 'refs/heads/development' }}
 
 jobs:
   build:
@@ -261,8 +263,32 @@ jobs:
       - name: Beginnoot voor Inzet bij stukken met alleen een melodie
         run: python scripts/build_inzet_melodie.py
 
+      # De plaatjes van een vorige run terugzetten; het script maakt alleen wat
+      # veranderd is (stempel in elke SVG) en verwijdert wat geen bron meer heeft.
+      - name: Versie van VSA-tooling voor de cache
+        id: toolingsha
+        run: echo "sha=$(git -C vendor/VSA-tooling rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Schermplaatjes van een vorige run terugzetten
+        id: schermcache
+        uses: actions/cache/restore@v4
+        with:
+          path: static/scherm
+          key: scherm-${{ steps.toolingsha.outputs.sha }}-${{ hashFiles('content-source/**/*.mvsa', 'content-source/**/*.vsa', 'content-source/**/*.md', 'scripts/build_scherm_svg.py') }}
+          restore-keys: |
+            scherm-${{ steps.toolingsha.outputs.sha }}-
+            scherm-
+
       - name: Schermplaatjes van de eigen muziekrenderer (Noten, Noten + VSA)
         run: python scripts/build_scherm_svg.py
+
+      # Meteen bewaren, ook als een latere stap mislukt.
+      - name: Schermplaatjes bewaren voor de volgende run
+        if: steps.schermcache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: static/scherm
+          key: ${{ steps.schermcache.outputs.cache-primary-key }}
 
       - name: Build catalogus zoekindex
         run: python scripts/build_zoek_index.py

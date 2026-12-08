@@ -27,6 +27,14 @@ opvalt voordat een bezoeker hem ziet. De CI staat in het bestand
    (`/preview/`); een wijziging op `main` verschijnt op de echte site. Zonder
    jouw goedkeuring gaat er niets naar `main`.
 
+## Als er intussen weer een wijziging komt
+
+Op `development` en `main` maakt een lopende CI-run zijn werk af. Wijzigingen die
+intussen binnenkomen, wachten samen op de volgende run. In de lijst op GitHub kan
+daarbij *cancelled* staan: dat is een wachtende run die nog niet begonnen was en
+door een nieuwere is vervangen. Er gaat niets verloren, want de nieuwste run bevat
+alle wijzigingen. Op een werktak breekt een nieuwere push de lopende run wel af.
+
 ## UI-tests
 
 De UI-tests bedienen de gebouwde site in een echte browser en controleren of

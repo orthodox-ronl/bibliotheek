@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import pytest
 import r2_pdf_upload as r2
 
 
@@ -104,3 +105,36 @@ def test_production_slaat_ongewijzigde_over(tmp_path: Path, monkeypatch) -> None
     )
     assert r2.main(["--env", "production"]) == 0
     assert geplaatst == ["production/catalogus/b/index.md.pdf"]
+
+
+def test_gelijktijdig_telt_en_meldt_in_volgorde(tmp_path: Path, monkeypatch, capsys) -> None:
+    content = tmp_path / "content-source"
+    namen = [f"{i:02d}" for i in range(40)]
+    for naam in namen:
+        pdf = content / "catalogus" / naam / "index.md.pdf"
+        pdf.parent.mkdir(parents=True)
+        pdf.write_bytes(b"%PDF " + naam.encode())
+
+    class Client:
+        def head_bucket(self, **_kw):
+            return {}
+
+    monkeypatch.setattr(r2, "ROOT", tmp_path)
+    monkeypatch.setattr(r2, "CONTENT", content)
+    monkeypatch.setattr(r2, "r2_client", lambda: (Client(), "b", "e", "account"))
+    monkeypatch.setattr(r2, "r2_object_sha256", lambda *_a: None)
+    monkeypatch.setattr(r2, "_upload_file", lambda *_a: None)
+    assert r2.main(["--env", "production"]) == 0
+    uit = capsys.readouterr().out
+    puts = [r.split()[1] for r in uit.splitlines() if r.startswith("PUT")]
+    assert puts == [f"production/catalogus/{n}/index.md.pdf" for n in namen]
+    assert "Klaar: put=40 ongewijzigd=0" in uit
+
+    def stuk(_c, _b, _p, key, _d):
+        if "/07/" in key:
+            raise RuntimeError("netwerk weg")
+
+    monkeypatch.setattr(r2, "_upload_file", stuk)
+    with pytest.raises(SystemExit):
+        r2.main(["--env", "production"])
+    assert "Upload mislukt voor production/catalogus/07/" in capsys.readouterr().err
