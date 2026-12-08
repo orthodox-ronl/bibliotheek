@@ -20,11 +20,11 @@
 {{- $bladermap := in (slice "catalogus" "koormappen") .Section -}}
 {{- if and $bladermap (not .IsSection) .File -}}
   {{- /* Standaard voor de inzetregel in de download (§2.5). */ -}}
-  {{- $inzetregelStandaard := true -}}
+  {{- $inzetregelStandaard := false -}}
   {{- if isset .Params "pdf_inzetregel" -}}
     {{- $waarde := .Params.pdf_inzetregel -}}
     {{- if ne (printf "%T" $waarde) "bool" -}}
-      {{- errorf "%s: frontmatter pdf_inzetregel=%v onbekend. Oplossing: kies true (regel in de download) of false (geen regel)." .File.Path $waarde -}}
+      {{- errorf "%s: frontmatter pdf_inzetregel=%v onbekend. Oplossing: kies true (regel standaard aan) of false (standaard uit)." .File.Path $waarde -}}
     {{- else -}}
       {{- $inzetregelStandaard = $waarde -}}
     {{- end -}}
