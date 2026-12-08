@@ -11,4 +11,4 @@ automatische_inhoud: false
 
 {{< witruimte >}}
 
-{{< bieb id="dere-antifoon/weekdagen/hemelum" schrift="cyrl" />}}
+{{< bieb id="derde-antifoon/weekdagen/hemelum" schrift="cyrl" />}}
