@@ -99,3 +99,24 @@ console.log(JSON.stringify(out));
         for u in uit["coria failed to retrieve file from the url"]
     )
     assert uit["cats:@tekst"][0] == "Directive"
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="node ontbreekt")
+def test_bijzondere_spaties_en_sluitstuk(tmp_path: Path) -> None:
+    index = tmp_path / "i.json"
+    index.write_text(json.dumps(hz.bouw_payload()), encoding="utf-8")
+    script = tmp_path / "t.js"
+    script.write_text(
+        f"""
+const K=require({json.dumps(str(KERN))});
+const z=K.maakZoeker(require({json.dumps(str(index))}));
+console.log(JSON.stringify(["{{{{< bieb","{{{{<\\u00a0bieb","{{{{< bieb >}}}}","{{{{< bieb\\u200b"].map(q=>z.zoek(q).totaal)));
+""",
+        encoding="utf-8",
+    )
+    res = subprocess.run(
+        ["node", str(script)], capture_output=True, text=True, check=True
+    )
+    aantallen = json.loads(res.stdout)
+    assert min(aantallen) > 0
+    assert len(set(aantallen)) == 1

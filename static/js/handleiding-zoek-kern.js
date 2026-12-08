@@ -32,7 +32,11 @@
   var WOORDTEKEN = /[\p{L}\p{N}_]/u;
 
   function parseQuery(invoer) {
-    var q = String(invoer || "").trim();
+    // Onzichtbare of bijzondere spaties (plakken uit Word/web) -> gewone spatie.
+    var q = String(invoer || "")
+      .replace(/[\u200b-\u200d\u2060\ufeff]/g, "")
+      .replace(/[\u00a0\u1680\u2000-\u200a\u202f\u205f\u3000]/g, " ")
+      .trim();
     var filters = { soort: "", brontype: "" };
     var frasen = [];
     var uit = [];
@@ -390,6 +394,11 @@
         modus = "syntax";
         res = zoekSyntax(p, true);
         if (!res.length) res = zoekSyntax(p, false);
+        if (!res.length && /\s*[>%]\}\}$/.test(p.needle)) {
+          // {{< bieb >}} getypt terwijl er argumenten tussen staan: zoek zonder sluitstuk.
+          p.needle = p.needle.replace(/\s*[>%]\}\}$/, "");
+          res = zoekSyntax(p, true);
+        }
       } else {
         modus = "woorden";
         res = zoekWoorden(p, false);

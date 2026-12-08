@@ -86,12 +86,18 @@
     catA.textContent = "Zoek “" + q + "” ook in de catalogus";
     catP.hidden = false;
   }
+  function metBasis(u) {
+    // Index-adressen beginnen met "/"; de gepubliceerde site staat onder een basispad.
+    var basis = (root.getAttribute("data-basis") || "/").replace(/\/$/, "");
+    return basis + u;
+  }
   function link(e) {
-    if (e.niveau !== "opties") return { href: e.url, extra: "" };
-    var delen = e.url.split("#");
+    var url = metBasis(e.url);
+    if (e.niveau !== "opties") return { href: url, extra: "" };
+    var delen = url.split("#");
     return {
       href: delen[0] + "?niveau=opties" + (delen[1] ? "#" + delen[1] : ""),
-      extra: ' <span class="handleiding-zoek-niveau">alleen bij “Alle opties”</span>',
+      extra: ' <span class="handleiding-zoek-niveau">staat bij \u201CAlle opties\u201D</span>',
     };
   }
   function toonChips(r) {
