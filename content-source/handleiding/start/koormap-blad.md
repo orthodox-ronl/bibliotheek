@@ -24,7 +24,7 @@ paginacontract). Hoe de **partituur op het scherm** eruit moet zien
 
 | Middel | Waarvoor |
 | --- | --- |
-| `bieb` | Muziek (en desgewenst titel of bron) uit de catalogus |
+| `bieb` | Muziek (en desgewenst titel of bron) uit de catalogus; met opties voor **weergave**, **schrift**, **uitlijning** en een **deel** van het stuk ([Opties op een muziekstuk](#opties-op-een-muziekstuk)) |
 | `kop` | Bladtitel of rubriek (standaard: midden, groot) |
 | `witruimte` | Extra ruimte tussen onderdelen (standaard: middel; ook `klein` / `groot`) |
 | `pdf-bijelkaar` | In de download: dit blok bij voorkeur op **één** A4 |
@@ -40,7 +40,7 @@ Markdown.
 Alleen muziek (kort, met afsluitende `/>`):
 
 ```markdown
-{{</* bieb id="ektinia/vrede/hemelum" */>}}
+{{</* bieb id="ektinia/vrede/hemelum" /*/>}}
 ```
 
 Zelfde uitvoeringsvorm, met titel en muziek (blokvorm — openen met `>`,
@@ -58,7 +58,21 @@ schuine strepen). Zonder onderdeelnaam betekent de korte `bieb` hetzelfde
 als muziek. Binnen een `bieb`-blok mag je `muziek` en `titel` zonder
 telkens het id te herhalen.
 
-### Streepjesnotatie of partituur
+### Opties op een muziekstuk
+
+Op `bieb` (korte vorm met `id`, of een openend `bieb`-blok) kun je opties
+zetten die alleen voor **deze pagina** gelden. De catalogus verandert niet.
+Bij een openend blok gelden ze voor alle `muziek` erin, tenzij die `muziek`
+zelf een eigen waarde heeft.
+
+| Optie | Waarden | Wat het doet | Standaard |
+| --- | --- | --- | --- |
+| `weergave` | `vsa`, `partituur` | Streepjesnotatie of notenbalken | Wat in de `index.md` van het muziekstuk staat, anders VSA |
+| `schrift` | `latn`, `cyrl` | Zet de tekst van een `.vsa` vast in Latijns of Cyrillisch schrift | Niet vast: het stuk staat in zijn eigen schrift en de zanger kan zelf transliteren |
+| `uitlijning` | `links`, `midden`, `rechts` | Plaats van een smal stuk (bijvoorbeeld een kort tropaar) op het blad | `links` |
+| `id` met `@sectie` | `zangstuk/variant/uitvoeringsvorm@sectie-id` | Toont alleen die **sectie** van een `.mvsa`, bijvoorbeeld de openingsfrase | Het hele stuk |
+
+#### Weergave: streepjesnotatie of partituur
 
 Sommige muziekstukken hebben twee weergaven: VSA (Vereenvoudigde Slavische
 Accentnotatie, de streepjesnotatie) en de partituur met notenbalken. Zonder
@@ -66,15 +80,115 @@ extra woord toont de koormap de weergave uit de `index.md` van het
 muziekstuk, en anders VSA. Wil je op jouw koormap de andere, zet het erbij:
 
 ```markdown
-{{</* bieb id="tropaar/zondag-toon-4/hemelum" weergave="partituur" />}}
+{{</* bieb id="tropaar/zondag-toon-4/hemelum" weergave="partituur" /*/>}}
 ```
 
 De zanger kan op de website zelf wisselen met de knop **VSA | Partituur**.
 Het download-icoon volgt die keuze: `pdf.cmd` maakt daarvoor naast
 `index.md.pdf` voor elke andere keuze een bestand
-`index.md.weergave-….pdf`. Zet niet meer dan **4** wisselbare stukken op één
+`index.md.weergave-....pdf`. Zet niet meer dan **4** wisselbare stukken op één
 pagina; bij meer meldt `check` een probleem en moet er eerst opnieuw over
 nagedacht worden.
+
+#### Schrift: Latijns of Cyrillisch
+
+Een `.vsa` staat standaard in het schrift van de brontekst: Nederlands in
+Latijns schrift, Kerkslavisch in Cyrillisch schrift. Wil je op **jouw
+koormap-pagina** dezelfde tekst in het andere schrift, bijvoorbeeld een
+Kerkslavisch stuk in Latijnse letters, of een Nederlandse tekst in
+Cyrillisch, zet dan `schrift` erbij:
+
+```markdown
+{{</* bieb id="kondak/moeder-gods-toon-6/hemelum" /*/>}}
+
+{{</* bieb id="kondak/moeder-gods-toon-6/hemelum" schrift="cyrl" /*/>}}
+```
+
+- `schrift="latn"` is Latijns schrift, `schrift="cyrl"` is Cyrillisch schrift.
+- De transliteratie komt **op de plaats van** de brontekst. De pagina en de
+  download (`index.md.pdf`) tonen dat stuk dus altijd in dat schrift.
+- Wat al in dat schrift staat, blijft gelijk.
+- Zo'n stuk reageert **niet** op de translit-knoppen **Ксл→Latn** en
+  **Nls→Кирл** (zie hieronder), telt niet mee voor het tonen van die knoppen
+  en kan niet naar partituur wisselen. Alleen een `.vsa` kan dit.
+- Een andere waarde dan `latn` of `cyrl`, `weergave="partituur"` erbij, een
+  `@sectie`, of een stuk zonder `.vsa`-plaatje geeft een foutmelding bij het
+  bouwen.
+
+Zet je `schrift` niet, dan kiest de **zanger** zelf (zie
+[Wat de zanger zelf kan kiezen](#wat-de-zanger-zelf-kan-kiezen)). Gebruik
+`schrift` alleen als dit stuk op deze pagina steeds in een vast schrift
+moet staan.
+
+#### Uitlijning
+
+Een kort stuk (bijvoorbeeld een tropaar) is smaller dan de paginabreedte. Met
+`uitlijning` bepaal je waar het staat, op de website en in de download:
+
+```markdown
+{{</* bieb id="kondak/johannes-de-barmhartige-toon-2/hemelum" uitlijning="midden" /*/>}}
+```
+
+Een stuk over de volle breedte verandert niet. Een andere waarde dan
+`links`, `midden` of `rechts` geeft een foutmelding.
+
+#### Een deel van een stuk
+
+Zet `@sectie-id` achter het id om alleen die sectie van een `.mvsa` te tonen:
+
+```markdown
+{{</* bieb id="zangstuk/variant/uitvoeringsvorm@sectie-id" /*/>}}
+```
+
+Alleen een `@sectie` uit de bron kan; een `@blok` van het speelplan kan niet.
+`scripts\products.cmd --kinds mvsa` maakt de plaatjes voor zo'n sectie
+alleen als er ergens zo'n verwijzing staat. Wat een sectie is: zie
+[.mvsa naslag](../../mvsa/naslag/#sectie).
+
+#### Titel, bron en colofon uit de catalogus
+
+Naast de muziek kun je gegevens van hetzelfde stuk laten overnemen. Gebruik
+daarvoor een openend `bieb`-blok; wat erin staat hoort bij dat stuk:
+
+```markdown
+{{</* bieb id="ektinia/vrede/hemelum" */>}}
+{{</* kop */>}}{{</* titel */>}}{{</* /kop */>}}
+{{</* muziek */>}}
+{{</* bron */>}}
+{{</* /bieb */>}}
+```
+
+| Onderdeel | Wat het toont |
+| --- | --- |
+| `titel` (of `title`) | De titel van de uitvoeringsvorm, als gewone tekst (past in een `kop`) |
+| `muziek` | De muziek (VSA of partituur), met het tip-icoon **♪** voor oefenen en beluisteren |
+| `bron` | Korte bronvermelding |
+| `copyright` | Korte copyright- of licentieregel |
+| `colofon` | Het volledige colofon (bron, copyright, kopieertoestemming, bibliotheek-id) |
+| `veld "pad"` | Een willekeurig veld uit de frontmatter van het stuk, bijvoorbeeld `veld "bron.uitgangspunt"` |
+
+Een korte `bieb id="..."` **binnen** zo'n blok verandert het blok niet: de
+volgende onderdelen horen nog steeds bij het buitenste stuk.
+
+### Wat de zanger zelf kan kiezen
+
+Dit zet je niet in de pagina; het zit in de site. Het is goed om het te
+weten, want je kunt het niet voor de zanger vastzetten (behalve `weergave` en
+`schrift` hierboven):
+
+| Knop | Waar | Wat het doet |
+| --- | --- | --- |
+| **Ксл→Latn** | Bovenaan, in de navigatie | Kerkslavisch in Latijns schrift tonen, om mee te lezen |
+| **Nls→Кирл** | Bovenaan, in de navigatie | Nederlands in Cyrillisch schrift tonen |
+| **VSA \| Partituur** | Boven de muziek, bij stukken met beide weergaven | Wisselt tussen streepjesnotatie en notenbalken |
+| **Noten** / **Noten + VSA** | Het menu bij de schermstand | Schermplaatje van de eigen muziekrenderer, met of zonder streepjes |
+| **Inzet** | Boven de muziek | De beginnoten klinken na elkaar |
+| Download-icoon | Bovenaan | PDF van deze pagina, volgens de gekozen schrift- en weergavestand |
+
+De twee translit-knoppen werken onafhankelijk; beide ingedrukt geeft beide
+richtingen. Een stuk waarop jij `schrift="latn"` of `"cyrl"` hebt gezet,
+doet daar niet aan mee. De bestandsnamen en de PDF per stand staan in
+[Catalogus en koormappen](../catalogus-en-koormappen/).
 
 ### VSA of ander schrift proberen
 
@@ -155,13 +269,13 @@ extra tussenkoppen «Nederlands» / «Kerkslavisch». Voorbeeld:
 ```markdown
 {{</* kop */>}}1e Kleine Ektinia{{</* /kop */>}}
 
-{{</* bieb id="ektinia/eerste-kleine/hemelum" */>}}
+{{</* bieb id="ektinia/eerste-kleine/hemelum" /*/>}}
 
 {{</* witruimte groot */>}}
 
 {{</* kop */>}}Малая ектения{{</* /kop */>}}
 
-{{</* bieb id="ektinia/eerste-kleine/hemelum-ksl" */>}}
+{{</* bieb id="ektinia/eerste-kleine/hemelum-ksl" /*/>}}
 ```
 
 Korte `bieb` met `/>` volstaat als je geen titel/bron uit de catalogus
@@ -176,8 +290,8 @@ Nederlands en Kerkslavisch op **één** blad:
 ```markdown
 {{</* pdf-bijelkaar */>}}
 {{</* kop */>}}(1a) Vredeslitanie{{</* /kop */>}}
-{{</* bieb id="ektinia/vrede/hemelum" */>}}
-{{</* bieb id="ektinia/vrede/hemelum-ksl" */>}}
+{{</* bieb id="ektinia/vrede/hemelum" /*/>}}
+{{</* bieb id="ektinia/vrede/hemelum-ksl" /*/>}}
 {{</* /pdf-bijelkaar */>}}
 ```
 
@@ -191,15 +305,35 @@ Compositie met rubrieken (zoals alleluia-tonen):
 
 {{</* pdf-bijelkaar */>}}
 {{</* kop links middel */>}}Toon 1{{</* /kop */>}}
-{{</* bieb id="alleluia/toon-1-kiev/groningen" */>}}
+{{</* bieb id="alleluia/toon-1-kiev/groningen" /*/>}}
 {{</* kop links middel */>}}Toon 2{{</* /kop */>}}
-{{</* bieb id="alleluia/toon-2-kiev/groningen" */>}}
+{{</* bieb id="alleluia/toon-2-kiev/groningen" /*/>}}
 {{</* /pdf-bijelkaar */>}}
 ```
 
 Na wijzigingen aan shortcodes of volgorde: draai
 [pdf](../../scripts/pdf/) opnieuw voor die slot-pagina, anders
 blijft de oude download staan.
+
+### Inhoudsopgave als tabel
+
+Gewone tabellen op de site krijgen een eigen scrollgebied met vaste kop. Voor
+een inhoudsopgave van een koormap (een lijst met nummer en titel) is dat
+onhandig. Zet de tabel dan tussen `table-plain`: de tabel staat op zijn
+natuurlijke breedte, zonder eigen scrollbalk.
+
+```markdown
+{{</* table-plain */>}}
+
+| Nr | Titel |
+| ---: | :---- |
+| 1 | [Vredeslitanie](01-vredeslitanie/) |
+| 2 | [Zegen mijn ziel de Heer](02-eerste-antifoon/) |
+
+{{</* /table-plain */>}}
+```
+
+Laat een lege regel staan tussen `table-plain` en de tabel.
 
 ### Niet gebruiken op een koormap-blad
 

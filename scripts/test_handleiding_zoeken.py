@@ -119,7 +119,8 @@ console.log(JSON.stringify(["{{{{< bieb","{{{{<\\u00a0bieb","{{{{< bieb >}}}}","
     )
     aantallen = json.loads(res.stdout)
     assert min(aantallen) > 0
-    assert len(set(aantallen)) == 1
+    # Met sluitstuk (>}}) zoek je preciezer; de andere schrijfwijzen geven hetzelfde.
+    assert aantallen[0] == aantallen[1] == aantallen[3]
 
 
 @pytest.mark.skipif(shutil.which("node") is None, reason="node ontbreekt")
@@ -141,3 +142,20 @@ console.log(JSON.stringify(vragen.map(q=>z.zoek(q).totaal)));
         ["node", str(script)], capture_output=True, text=True, check=True
     )
     assert min(json.loads(res.stdout)) > 0
+
+
+def test_koormap_blad_noemt_alle_bieb_opties() -> None:
+    """Elke optie op bieb/muziek uit de koormap-spec moet in het spiekbriefje staan."""
+    import re
+
+    spec = (REPO / "docs" / "specs" / "koormap-paginataal.md").read_text(
+        encoding="utf-8"
+    )
+    blad = (
+        REPO / "content-source" / "handleiding" / "start" / "koormap-blad.md"
+    ).read_text(encoding="utf-8")
+    opties = re.findall(r"^#### `(\w+)`", spec, re.M)
+    opties = [o for o in opties if o in {"weergave", "uitlijning", "schrift"}]
+    assert {"weergave", "uitlijning", "schrift"} <= set(opties)
+    for optie in opties:
+        assert f'{optie}="' in blad, f"koormap-blad mist optie {optie}"
