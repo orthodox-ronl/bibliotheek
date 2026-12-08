@@ -1,25 +1,26 @@
-/* Zoeken in de handleiding. Los van de catalogus-zoekfunctie: zoekt letterlijk
-   (zonder hoofdletters/accenten) in de brontekst van de handleiding, dus ook
-   naar syntax als `{{< pdf` of `ppp`. Alle woorden moeten voorkomen; staat de
-   hele zoekterm aaneen in een pagina, dan staat die pagina bovenaan. */
+/* Zoeken in de handleiding (scherm). De zoeklogica staat in handleiding-zoek-kern.js.
+   Staat los van de catalogus-zoekfunctie; een knop "Zoek ook in de catalogus"
+   stuurt de term door naar /overzichten/zoeken/?q=... */
 (function () {
   "use strict";
   var root = document.querySelector(".handleiding-zoek");
-  if (!root) return;
+  var Kern = window.HandleidingZoekKern;
+  if (!root || !Kern) return;
   var panel = root.querySelector(".site-zoek-panel");
   var toggle = root.querySelector(".site-zoek-toggle");
   var input = root.querySelector("input[type='search']");
   var form = root.querySelector("form");
   var meta = root.querySelector(".handleiding-zoek-meta");
   var out = root.querySelector(".handleiding-zoek-resultaten");
-  var entries = null;
+  var voorb = root.querySelector(".handleiding-zoek-voorbeelden");
+  var catP = root.querySelector(".handleiding-zoek-catalogus");
+  var catA = root.querySelector(".handleiding-zoek-catalogus-knop");
+  var zoeker = null;
   var loading = null;
+  var VOORBEELDEN = ["@tekst", "{{< bieb", "--strict", "score-ir", "|:", "kuis", "speelplan"];
 
-  function vouw(s) {
-    return s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
-  }
   function esc(s) {
-    return s.replace(/[&<>"]/g, function (c) {
+    return String(s).replace(/[&<>"]/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
     });
   }
@@ -31,12 +32,8 @@
         return r.json();
       })
       .then(function (d) {
-        entries = (d.entries || []).map(function (e) {
-          e.vt = vouw(e.titel);
-          e.vx = vouw(e.tekst);
-          return e;
-        });
-        return entries;
+        zoeker = Kern.maakZoeker(d);
+        return zoeker;
       });
     return loading;
   }
@@ -44,6 +41,7 @@
     panel.hidden = false;
     document.body.classList.add("site-zoek-open");
     toggle.setAttribute("aria-expanded", "true");
+    toonVoorbeelden();
     laad().then(zoek).catch(function () {
       out.innerHTML = '<p class="catalogus-zoek-leeg">De zoekindex van de handleiding ontbreekt.</p>';
     });
@@ -54,48 +52,64 @@
     document.body.classList.remove("site-zoek-open");
     toggle.setAttribute("aria-expanded", "false");
   }
-  function fragment(e, term) {
-    var i = e.vx.indexOf(term);
-    if (i < 0) return "";
-    var van = Math.max(0, i - 60);
-    var tot = Math.min(e.tekst.length, i + term.length + 100);
-    var vooraan = van > 0 ? "…" : "";
-    var achteraan = tot < e.tekst.length ? "…" : "";
-    return (
-      vooraan + esc(e.tekst.slice(van, i)) + "<mark>" +
-      esc(e.tekst.slice(i, i + term.length)) + "</mark>" +
-      esc(e.tekst.slice(i + term.length, tot)) + achteraan
-    );
+  function toonVoorbeelden() {
+    if (voorb.childNodes.length) return;
+    voorb.innerHTML = "<span>Probeer: </span>" + VOORBEELDEN.map(function (v) {
+      return '<button type="button" class="handleiding-zoek-chip" data-q="' + esc(v) + '"><code>' + esc(v) + "</code></button>";
+    }).join(" ");
+    voorb.querySelectorAll("button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        input.value = b.getAttribute("data-q");
+        input.focus();
+        zoek();
+      });
+    });
+  }
+  function markeer(sn) {
+    return esc(sn.voor) + (sn.treffer ? "<mark>" + esc(sn.treffer) + "</mark>" : "") + esc(sn.na);
+  }
+  function catalogusKnop(q) {
+    if (!q) { catP.hidden = true; return; }
+    var basis = root.getAttribute("data-catalogus") || "/overzichten/zoeken/";
+    catA.href = basis + "?q=" + encodeURIComponent(q);
+    catA.textContent = "Zoek “" + q + "” ook in de catalogus";
+    catP.hidden = false;
+  }
+  function link(e) {
+    if (e.niveau !== "opties") return { href: e.url, extra: "" };
+    var delen = e.url.split("#");
+    return {
+      href: delen[0] + "?niveau=opties" + (delen[1] ? "#" + delen[1] : ""),
+      extra: ' <span class="handleiding-zoek-niveau">alleen bij “Alle opties”</span>',
+    };
   }
   function zoek() {
-    if (!entries) return;
+    if (!zoeker) return;
     var q = input.value.trim();
-    if (!q) {
-      meta.textContent = entries.length + " pagina's in de handleiding";
+    var r = zoeker.zoek(q);
+    voorb.hidden = !!q;
+    catalogusKnop(q);
+    if (r.modus === "leeg") {
+      meta.textContent = "";
       out.innerHTML = "";
       return;
     }
-    var heel = vouw(q);
-    var woorden = heel.split(/\s+/).filter(Boolean);
-    var hits = [];
-    entries.forEach(function (e) {
-      var score = 0;
-      var alles = e.vt + " " + e.vx;
-      if (!woorden.every(function (w) { return alles.indexOf(w) >= 0; })) return;
-      if (e.vt.indexOf(heel) >= 0) score += 100;
-      if (e.vx.indexOf(heel) >= 0) score += 50;
-      woorden.forEach(function (w) { if (e.vt.indexOf(w) >= 0) score += 10; });
-      hits.push({ e: e, score: score, term: e.vx.indexOf(heel) >= 0 ? heel : woorden[0] });
-    });
-    hits.sort(function (a, b) { return b.score - a.score; });
-    meta.textContent = hits.length + " pagina's gevonden";
-    out.innerHTML = hits.slice(0, 40).map(function (h) {
-      var sec = h.e.sectie ? '<span class="handleiding-zoek-sectie">' + esc(h.e.sectie) + "</span> " : "";
-      return '<div class="handleiding-zoek-treffer"><a href="' + esc(h.e.url) + '">' +
-        esc(h.e.titel) + "</a><br>" + sec +
-        '<span class="handleiding-zoek-fragment">' + fragment(h.e, h.term) + "</span></div>";
+    var tel = r.totaal === 1 ? "1 plek" : r.totaal + " plekken";
+    var wijze = r.modus === "syntax" ? " (letterlijk gezocht)" : r.modus === "woorden-typo" ? " (let op: zoekterm iets ruimer gelezen)" : "";
+    meta.textContent = r.totaal ? tel + " gevonden" + wijze : "";
+    if (!r.resultaten.length) {
+      out.innerHTML = '<p class="catalogus-zoek-leeg">Niets gevonden in de handleiding. Probeer een ander woord, of zoek in de catalogus met de knop hieronder.</p>';
+      return;
+    }
+    out.innerHTML = r.resultaten.slice(0, 40).map(function (h) {
+      var e = h.e;
+      var l = link(e);
+      var kruimel = [e.pad, e.soort !== "uitleg" ? e.soort : ""].filter(Boolean).join(" › ");
+      var titel = e.kop && e.kop !== e.titel ? esc(e.titel) + " › " + esc(e.kop) : esc(e.titel);
+      return '<div class="handleiding-zoek-treffer"><a href="' + esc(l.href) + '">' + titel + "</a>" + l.extra +
+        (kruimel ? ' <span class="handleiding-zoek-sectie">' + esc(kruimel) + "</span>" : "") +
+        '<br><span class="handleiding-zoek-fragment">' + markeer(h.snippet) + "</span></div>";
     }).join("");
-    if (hits.length === 0) out.innerHTML = '<p class="catalogus-zoek-leeg">Niets gevonden.</p>';
   }
   toggle.addEventListener("click", function () { if (panel.hidden) open(); else sluit(); });
   root.querySelectorAll("[data-site-zoek-close]").forEach(function (el) { el.addEventListener("click", sluit); });
