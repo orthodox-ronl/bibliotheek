@@ -29,6 +29,7 @@ tonen paden onder `content-source` zonder die prefix. Zie
 | `fix` | Auto-fixbare check-problemen afwerken (`--check` = eerst `check --strict`; `--dry-run` = alleen tonen). | [fix](fix/) |
 | `build` | Bouwt de site naar `generated\site`. | [build](build/) |
 | `serve` | Lokale preview op http://127.0.0.1:18732/ (niet 1313, niet 18731). | [serve](serve/) |
+| `bekijk` | Als `serve`, maar dan met proefproducten van je gewijzigde `.mvsa`-bronnen, tot de CI-versie er is. | [bekijk](bekijk/) |
 | `products` | Catalogus-afgeleiden bouwen (`--kinds vsa,mvsa,mscz,audio,lyrics,…` of `all`). | [products](products/) |
 | `products-changed` | Alleen producten (+ koormap-`index.md.pdf`) voor git-gewijzigde bronnen onder `content-source` (missing+stale). | [products-changed](products-changed/) |
 | `commit` | Commit gewijzigde bronnen onder catalogus + koormappen (geen afgeleiden); optioneel `--vsa` / `--mvsa` / `--mscz` / `--md` / `--tekstblad`, of `--all` (hele repo minus afgeleiden/product-JSON). | [commit](commit/) |
