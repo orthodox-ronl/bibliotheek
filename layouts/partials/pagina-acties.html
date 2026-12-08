@@ -179,7 +179,7 @@
     {{ partial "site-chrome-tip-panel.html" (dict "text" "Download de PDF van deze pagina. Staat transliteratie aan, dan volgt de PDF die stand (één richting, of beide richtingen als beide knoppen aan staan). Boven stukken in VSA-notatie staat de inzet (de beginnoten), tenzij de knop Inzetregel uit staat." "end" true) }}
     </span>
     {{- end -}}
-    {{- if and (.Store.Get "inzetregelPdf") (or $paginaPdf $paginaPdfLatn $paginaPdfCyrl $paginaPdfBeide) }}
+    {{- if .Store.Get "inzetregelPdf" }}
     <div class="pagina-acties-translit pagina-acties-inzetregel">
       <div class="pagina-acties-translit-modus">
         <span class="site-chrome-tip site-chrome-tip--end">
@@ -194,7 +194,7 @@
           >
           <span class="pagina-acties-translit-modus-text">Inzetregel</span>
         </label>
-        {{ partial "site-chrome-tip-panel.html" (dict "text" "De regel met beginnoten boven stukken in VSA-notatie, op het scherm en in de PDF-download. Grijs = zonder, blauw = met." "end" true) }}
+        {{ partial "site-chrome-tip-panel.html" (dict "text" "De regel met beginnoten bij elk stuk waarvoor een inzet te geven is, op het scherm en in de PDF-download. Grijs = zonder, blauw = met." "end" true) }}
         </span>
       </div>
     </div>

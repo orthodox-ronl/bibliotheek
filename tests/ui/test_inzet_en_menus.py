@@ -105,6 +105,18 @@ def test_inzetregel_staat_ook_bij_weergave_partituur(bezoeker, adres):
     assert pg.page.locator(".score-inzetregel:visible").count() == 0, "knop Inzetregel uit moet de regel weghalen"
 
 
+def test_inzetregel_staat_er_ook_zonder_pdf_download(bezoeker):
+    """De knop hangt aan 'er is een inzet', niet aan de PDF of de VSA-weergave."""
+    pg = bezoeker
+    pg.gaan("/koormappen/hemelum/liturgie-weekdagen/08-trisagion/8a-trisagion-slav/")
+    assert pg.page.locator("[data-inzet]").count() >= 1
+    assert pg.page.locator("[data-inzetregel-keuze]").count() == 1, "knop Inzetregel ontbreekt"
+    if not pg.page.locator("[data-inzetregel-keuze]").is_checked():
+        pg.page.locator("label:has([data-inzetregel-keuze])").click()
+    pg.page.wait_for_timeout(400)
+    assert pg.page.locator(".score-inzetregel:visible").count() >= 1, "inzetregel niet zichtbaar"
+
+
 @pytest.mark.parametrize("adres", params("inzetregel", 2, en=("translit",)))
 def test_inzetregel_blijft_werken_bij_elke_transliteratiestand(bezoeker, adres):
     pg = bezoeker

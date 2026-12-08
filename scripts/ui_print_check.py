@@ -87,10 +87,9 @@ def main(argv: list[str] | None = None) -> int:
                     for tr in TRANSLIT:
                         page.goto(f"http://127.0.0.1:{port}{url}")
                         page.evaluate(
-                            "([s,t]) => {localStorage.setItem('bibliotheek-schermstand', s);"
-                            "localStorage.setItem('bibliotheek-translit-modus', t);"
+                            "t => {localStorage.setItem('bibliotheek-translit-modus', t);"
                             "localStorage.setItem('bibliotheek-translit', t === 'uit' ? '0' : '1');}",
-                            [stand, tr],
+                            tr,
                         )
                         page.reload()
                         page.wait_for_timeout(250)
@@ -99,6 +98,10 @@ def main(argv: list[str] | None = None) -> int:
                             if knop.count():
                                 knop.first.click()
                                 page.wait_for_timeout(120)
+                            # De schermstand wordt niet onthouden: zet hem hier op de pagina.
+                            page.evaluate(
+                                "s => window.__bibliotheekApplySchermstandTemporary?.(s)", stand
+                            )
                             zichtbaar = page.evaluate(
                                 "() => [...document.querySelectorAll('img.vsa-notation')]"
                                 ".filter(i => i.offsetParent !== null && i.getBoundingClientRect().height > 50)"
