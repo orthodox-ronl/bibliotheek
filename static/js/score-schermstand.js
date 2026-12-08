@@ -1,31 +1,13 @@
 /**
  * Schermstand: svg (standaard), noten (eigen muziekrenderer, alleen de noten) of
- * vsa-noten (eigen muziekrenderer, noten met VSA). Default: svg. Sitebreed via
- * localStorage — geldt op catalogus én koormap. De drie keuzeknoppen staan
- * alleen in {} op catalogus-bladen; de gekozen knop heeft aria-pressed.
+ * vsa-noten (eigen muziekrenderer, noten met VSA). Elke pagina opent met svg; een
+ * keuze in {} geldt voor de hele pagina en wordt niet onthouden. De gekozen knop
+ * heeft aria-pressed.
  */
 (function () {
-  var STORAGE_KEY = "bibliotheek-schermstand";
   var DEFAULT_STAND = "svg";
   var STANDEN = ["svg", "noten", "vsa-noten"];
-
-  function readStand() {
-    try {
-      var v = (localStorage.getItem(STORAGE_KEY) || "").trim().toLowerCase();
-      if (STANDEN.indexOf(v) >= 0) return v;
-    } catch (e) {
-      /* private mode / blocked */
-    }
-    return DEFAULT_STAND;
-  }
-
-  function writeStand(stand) {
-    try {
-      localStorage.setItem(STORAGE_KEY, stand);
-    } catch (e) {
-      /* ignore */
-    }
-  }
+  var huidig = DEFAULT_STAND;
 
   function setHidden(el, hidden) {
     if (!el) return;
@@ -84,15 +66,15 @@
     applyButtons(stand);
   }
 
-  /** Toon stand zonder localStorage te wijzigen (tests / externe callers). */
+  /** Toon stand zonder de keuze van de lezer te wijzigen (tests / externe callers). */
   function applyTemporary(stand) {
     if (STANDEN.indexOf(stand) < 0) return;
     applyAll(stand);
   }
 
-  /** Herstel de opgeslagen (of default) schermstand. */
-  function applyStored() {
-    applyAll(readStand());
+  /** Herstel de gekozen (of default) schermstand van deze pagina. */
+  function applyHuidig() {
+    applyAll(huidig);
   }
 
   function onClick(event) {
@@ -101,7 +83,7 @@
     event.preventDefault();
     var stand = (btn.getAttribute("data-schermstand") || "").toLowerCase();
     if (STANDEN.indexOf(stand) < 0) return;
-    writeStand(stand);
+    huidig = stand;
     /* Noten en Noten + VSA zijn partituurtekeningen: zet alle stukken op deze
        pagina (een koormap heeft er meer; de schermstand geldt voor de hele pagina)
        op de weergave partituur, anders blijft de VSA-weergave de keuze overrulen. */
@@ -117,14 +99,10 @@
 
   function init() {
     document.addEventListener("click", onClick);
-    window.addEventListener("storage", function (ev) {
-      if (ev.key !== STORAGE_KEY) return;
-      applyStored();
-    });
-    applyStored();
+    applyHuidig();
   }
 
-  window.__bibliotheekApplySchermstand = applyStored;
+  window.__bibliotheekApplySchermstand = applyHuidig;
   window.__bibliotheekApplySchermstandTemporary = applyTemporary;
 
   if (document.readyState === "loading") {
