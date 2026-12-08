@@ -141,7 +141,8 @@ als het plaatje er is; anders toont het blad gewoon het standaard-SVG, ook bij e
 opgeslagen schermstand. Bij een blad met meer plaatjes (bijv. `.vsa.svg` mét
 translit en `.print.mscz.svg` zonder) toont elke translit-stand per plaatje het
 translit-zusje als dat bestaat, anders het gewone plaatje.
-Keuze in `localStorage` (`bibliotheek-schermstand`), **sitebreed**
+Elke pagina opent met **Standaard SVG**. Een keuze geldt voor alle stukken op
+die pagina en wordt **niet onthouden** (niet na herladen, niet op andere pagina's)
 ([`bieb-score.html`](../../layouts/partials/bieb-score.html) +
 `static/js/score-schermstand.js`).
 

@@ -53,7 +53,6 @@ def test_schermstand_knoppen_tonen_het_juiste_blad(bezoeker, adres):
         assert gedrukt(pg) == [stand], f"na klik op {stand}: ingedrukt {gedrukt(pg)}"
         for root in pg.page.evaluate(ZICHTBARE_PANELEN):
             assert root == [stand], f"na klik op {stand} zichtbaar: {root}"
-        assert pg.ls("bibliotheek-schermstand") == stand
         # Het menu klapt na een keuze weer dicht.
         assert not pg.page.locator("details.score-bron-tip").first.evaluate("e => e.open")
         plaatjes = pg.page.evaluate(PLAATJES_ZICHTBAAR)
@@ -64,14 +63,14 @@ def test_schermstand_knoppen_tonen_het_juiste_blad(bezoeker, adres):
 
 @pytest.mark.parametrize("adres", params("schermstand", 2))
 @pytest.mark.parametrize("stand", ["noten", "vsa-noten"])
-def test_schermstand_blijft_na_herladen(bezoeker, adres, stand):
+def test_schermstand_wordt_niet_onthouden(bezoeker, adres, stand):
     pg = bezoeker
     pg.gaan(adres)
     kies_stand(pg, stand)
     pg.page.reload()
     pg.page.wait_for_load_state("networkidle")
-    assert gedrukt(pg) == [stand]
-    assert all(r == [stand] for r in pg.page.evaluate(ZICHTBARE_PANELEN))
+    assert gedrukt(pg) == ["svg"]
+    assert all(r == ["svg"] for r in pg.page.evaluate(ZICHTBARE_PANELEN))
 
 
 @pytest.mark.parametrize("adres", params("schermstand", 2, en=("translit",)))
@@ -172,16 +171,15 @@ def test_downloadknop_volgt_de_weergave(bezoeker, adres):
         assert href in bekend, f"weergave {bron}: downloadknop wijst naar onbekende PDF {href}"
 
 
-@pytest.mark.parametrize("stand", ["noten", "vsa-noten"])
-def test_koormap_volgt_de_gekozen_schermstand(bezoeker, stand):
-    """Koormappen hebben geen {}-menu, maar volgen wel de keuze die op de catalogus is gemaakt."""
+def test_koormap_opent_met_standaard_svg(bezoeker):
+    """Ook wie vroeger Noten koos (oude localStorage-waarde) ziet de standaard SVG."""
     from paginas import paginas_met
 
     koormap = [a for a in paginas_met("schermpaneel", 400) if a.startswith("/koormappen/")][:1]
     if not koormap:
         pytest.skip("geen koormappagina met Noten-paneel in deze build")
     pg = bezoeker
-    pg.page.add_init_script(f"localStorage.setItem('bibliotheek-schermstand', '{stand}')")
+    pg.page.add_init_script("localStorage.setItem('bibliotheek-schermstand', 'noten')")
     pg.gaan(koormap[0])
     zichtbaar = pg.page.evaluate(ZICHTBARE_PANELEN)
-    assert zichtbaar and all(z == [stand] for z in zichtbaar), f"koormap toont {zichtbaar}, verwacht {stand}"
+    assert zichtbaar and all(z == ["svg"] for z in zichtbaar), f"koormap toont {zichtbaar}"
