@@ -120,3 +120,24 @@ console.log(JSON.stringify(["{{{{< bieb","{{{{<\\u00a0bieb","{{{{< bieb >}}}}","
     aantallen = json.loads(res.stdout)
     assert min(aantallen) > 0
     assert len(set(aantallen)) == 1
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="node ontbreekt")
+def test_gelijkgetrokken_tekens(tmp_path: Path) -> None:
+    """Spaties, krullende tekens en streepjes mogen een treffer niet in de weg zitten."""
+    index = tmp_path / "i.json"
+    index.write_text(json.dumps(hz.bouw_payload()), encoding="utf-8")
+    script = tmp_path / "t.js"
+    script.write_text(
+        f"""
+const K=require({json.dumps(str(KERN))});
+const z=K.maakZoeker(require({json.dumps(str(index))}));
+const vragen=["{{{{< b ieb","@ tekst","-- strict","[ adem ]","\\u2014strict","products\\u2014kinds mscz","\\u201cscore-ir\\u201d"];
+console.log(JSON.stringify(vragen.map(q=>z.zoek(q).totaal)));
+""",
+        encoding="utf-8",
+    )
+    res = subprocess.run(
+        ["node", str(script)], capture_output=True, text=True, check=True
+    )
+    assert min(json.loads(res.stdout)) > 0

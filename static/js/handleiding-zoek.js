@@ -134,7 +134,7 @@
     }
     var tel = r.totaal === 1 ? "1 plek" : r.totaal + " plekken";
     var wijze = r.modus === "syntax" ? " (letterlijk gezocht)"
-      : r.modus === "woorden-typo" ? " (zoekterm iets ruimer gelezen)"
+      : r.modus === "syntax-ruim" ? " (spaties en leestekens genegeerd)" : r.modus === "woorden-typo" ? " (zoekterm iets ruimer gelezen)"
       : r.modus === "woorden-ruim" ? " (plaatsen waar de meeste woorden voorkomen)" : "";
     meta.textContent = r.totaal ? tel + " gevonden" + wijze + (r.categorieen.length > 1 ? ". Categorie:" : "") : "";
     toonChips(r);

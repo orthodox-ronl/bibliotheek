@@ -15,8 +15,26 @@
 })(typeof self !== "undefined" ? self : this, function () {
   "use strict";
 
+  /* Tekens gelijktrekken die er hetzelfde uitzien: NFKC, krullende aanhalingstekens,
+     verschillende streepjes en bijzondere/onzichtbare spaties. */
+  function prep(s) {
+    return String(s)
+      .normalize("NFKC")
+      .replace(/[\u200b-\u200d\u2060\ufeff\u00ad]/g, "")
+      .replace(/[\u00a0\u1680\u2000-\u200a\u202f\u205f\u3000]/g, " ")
+      .replace(/[\u2018\u2019\u201a\u201b\u2032]/g, "'")
+      .replace(/[\u201c\u201d\u201e\u201f\u2033]/g, '"')
+      .replace(/\u2014/g, "--")
+      .replace(/[\u2010-\u2013\u2015\u2212]/g, "-");
+  }
+
+  /* Zonder spaties en in kleine letters: voor de laatste, ruimste vergelijking. */
+  function kaal(s) {
+    return prep(s).replace(/\s+/g, "").toLowerCase();
+  }
+
   function vouw(s) {
-    return String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+    return prep(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
   }
 
   // Schrijfwijzen van shortcodes gelijktrekken (escaped en niet-escaped vorm).
@@ -28,15 +46,11 @@
       .replace(/\s*\*\/([>%])\}\}/g, " $1}}");
   }
 
-  var SYNTAX_TEKENS = /[@{}\[\]\\|&~<>*=_]|(^|\s)--|\w\.\w|^\.|\/|-:/;
+  var SYNTAX_TEKENS = /[@{}\[\]\\|&~<>*=_]|(^|\s|\w)--|\w\.\w|^\.|\/|-:/;
   var WOORDTEKEN = /[\p{L}\p{N}_]/u;
 
   function parseQuery(invoer) {
-    // Onzichtbare of bijzondere spaties (plakken uit Word/web) -> gewone spatie.
-    var q = String(invoer || "")
-      .replace(/[\u200b-\u200d\u2060\ufeff]/g, "")
-      .replace(/[\u00a0\u1680\u2000-\u200a\u202f\u205f\u3000]/g, " ")
-      .trim();
+    var q = prep(invoer || "").trim();
     var filters = { soort: "", brontype: "" };
     var frasen = [];
     var uit = [];
@@ -56,6 +70,11 @@
       return " ";
     });
     q = q.replace(/\s+/g, " ").trim();
+    if (!q && !frasen.length && uit.length) {
+      // Alleen "-woord": dat was geen uitsluiting maar een optie die met een enkel streepje is getypt.
+      q = uit.map(function (w) { return "-" + w; }).join(" ");
+      uit = [];
+    }
     var backtick = /^`(.*)`$/.exec(q);
     if (backtick) q = backtick[1].trim();
     q = q.replace(/`/g, "");
@@ -124,11 +143,16 @@
 
   function maakZoeker(data) {
     var entries = (data.entries || []).map(function (e) {
-      var tekst = e.tekst || "";
-      var code = e.code || "";
-      var kop = e.kop || "";
+      var tekst = prep(e.tekst || "");
+      var code = prep(e.code || "");
+      var kop = prep(e.kop || "");
       return {
         e: e,
+        codeK: kaal(code),
+        kopK: kaal(kop),
+        tekstK: kaal(tekst),
+        tekstP: tekst,
+        codeP: code,
         kopL: kop.toLowerCase(),
         codeL: code.toLowerCase(),
         tekstL: tekst.toLowerCase(),
@@ -239,13 +263,36 @@
         else if (x.e.soort === "melding") score += 10;
         if (!streng) score -= 30;
         var sn;
-        if (c.aantal) sn = snippet(x.e.code, x.codeL, c.eerste, naald.length);
-        else sn = snippet(x.e.tekst, x.tekstL, t.eerste >= 0 ? t.eerste : k.eerste, naald.length);
-        if (c.aantal && x.e.tekst) {
+        if (c.aantal) sn = snippet(x.codeP, x.codeL, c.eerste, naald.length);
+        else sn = snippet(x.tekstP, x.tekstL, t.eerste >= 0 ? t.eerste : k.eerste, naald.length);
+        if (c.aantal && x.tekstP) {
           // toon liever lopende tekst als die ook de term heeft: meer context
-          if (t.aantal) sn = snippet(x.e.tekst, x.tekstL, t.eerste, naald.length);
+          if (t.aantal) sn = snippet(x.tekstP, x.tekstL, t.eerste, naald.length);
         }
         uit.push({ e: x.e, score: score, snippet: sn });
+      });
+      return uit;
+    }
+
+    /* Laatste redmiddel: alle spaties negeren (en alles gelijktrekken). */
+    function zoekKaal(p) {
+      var naald = kaal(p.needle);
+      if (naald.length < 2) return [];
+      var uit = [];
+      var anker = (p.needle.match(/[\p{L}\p{N}]{2,}/gu) || []).sort(function (a, b) {
+        return b.length - a.length;
+      })[0];
+      entries.forEach(function (x) {
+        if (!filterOk(x, p.filters)) return;
+        var inCode = x.codeK.indexOf(naald) >= 0;
+        var inKop = x.kopK.indexOf(naald) >= 0;
+        var inTekst = x.tekstK.indexOf(naald) >= 0;
+        if (!inCode && !inKop && !inTekst) return;
+        var score = (inCode ? 60 : 0) + (inKop ? 50 : 0) + (inTekst ? 20 : 0) + (x.e.soort === "naslag" ? 20 : 0);
+        var bron = inCode ? x.codeP : x.tekstP;
+        var bronL = bron.toLowerCase();
+        var pos = anker ? bronL.indexOf(anker.toLowerCase()) : -1;
+        uit.push({ e: x.e, score: score, snippet: snippet(bron, bronL, pos, anker ? anker.length : 0) });
       });
       return uit;
     }
@@ -399,6 +446,10 @@
           p.needle = p.needle.replace(/\s*[>%]\}\}$/, "");
           res = zoekSyntax(p, true);
         }
+        if (!res.length) {
+          res = zoekKaal(p);
+          if (res.length) modus = "syntax-ruim";
+        }
       } else {
         modus = "woorden";
         res = zoekWoorden(p, false);
@@ -409,6 +460,10 @@
         if (!res.length) {
           res = zoekRuim(p);
           if (res.length) modus = "woorden-ruim";
+        }
+        if (!res.length) {
+          res = zoekKaal(p);
+          if (res.length) modus = "syntax-ruim";
         }
       }
       var byEntry = new Map();
