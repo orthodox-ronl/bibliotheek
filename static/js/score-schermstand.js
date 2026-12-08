@@ -1,37 +1,22 @@
 /**
  * Schermstand: noten (eigen muziekrenderer, alleen de noten), vsa-noten (eigen
- * muziekrenderer, noten met VSA) of svg (MuseScore- of VSA-SVG). Zonder keuze:
- * noten op bladen met data-eigen-standaard, anders svg. Een keuze geldt
- * sitebreed (localStorage), op catalogus én koormap; de gekozen knop in {}
- * heeft aria-pressed. «Standaard SVG» (blad zonder eigen standaard) wist de keuze.
+ * muziekrenderer, noten met VSA) of svg (MuseScore- of VSA-SVG). Een stuk opent
+ * met data-stand-standaard (uit ``weergave:``), anders met noten bij
+ * data-eigen-standaard, anders met svg. Een keuze in {} geldt voor de hele
+ * pagina en wordt niet onthouden. De gekozen knop heeft aria-pressed.
  */
 (function () {
-  var STORAGE_KEY = "bibliotheek-schermstand";
   var STANDEN = ["svg", "noten", "vsa-noten"];
-
-  /** Opgeslagen keuze, of "" als de bezoeker niets koos. */
-  function readStand() {
-    try {
-      var v = (localStorage.getItem(STORAGE_KEY) || "").trim().toLowerCase();
-      if (STANDEN.indexOf(v) >= 0) return v;
-    } catch (e) {
-      /* private mode / blocked */
-    }
-    return "";
-  }
+  /* "" = niets gekozen: elk stuk in de stand waarin het opent. */
+  var huidig = "";
 
   function standVoor(root, keuze) {
     if (keuze) return keuze;
-    return root && root.hasAttribute("data-eigen-standaard") ? "noten" : "svg";
-  }
-
-  function writeStand(stand) {
-    try {
-      if (stand) localStorage.setItem(STORAGE_KEY, stand);
-      else localStorage.removeItem(STORAGE_KEY);
-    } catch (e) {
-      /* ignore */
-    }
+    if (!root) return "svg";
+    return (
+      root.getAttribute("data-stand-standaard") ||
+      (root.hasAttribute("data-eigen-standaard") ? "noten" : "svg")
+    );
   }
 
   function setHidden(el, hidden) {
@@ -94,15 +79,15 @@
     document.dispatchEvent(new CustomEvent("bibliotheek:schermstand"));
   }
 
-  /** Toon stand zonder localStorage te wijzigen (tests / externe callers). */
+  /** Toon stand zonder de keuze van de lezer te wijzigen (tests / externe callers). */
   function applyTemporary(stand) {
     if (STANDEN.indexOf(stand) < 0) return;
     applyAll(stand);
   }
 
-  /** Herstel de opgeslagen (of default) schermstand. */
-  function applyStored() {
-    applyAll(readStand());
+  /** Herstel de gekozen (of default) schermstand van deze pagina. */
+  function applyHuidig() {
+    applyAll(huidig);
   }
 
   function onClick(event) {
@@ -113,8 +98,8 @@
     if (STANDEN.indexOf(stand) < 0) return;
     var bundle = btn.closest(".score-bundle");
     var eigen = bundle && bundle.querySelector("[data-scherm-root][data-eigen-standaard]");
-    var keuze = stand === "svg" && !eigen ? "" : stand;
-    writeStand(keuze);
+    /* «Standaard SVG» (stuk zonder eigen tekening) is terug naar hoe alles opent. */
+    huidig = stand === "svg" && !eigen ? "" : stand;
     /* Noten en Noten + VSA zijn partituurtekeningen: zet alle stukken op deze
        pagina (een koormap heeft er meer; de schermstand geldt voor de hele pagina)
        op de weergave partituur, anders blijft de VSA-weergave de keuze overrulen. */
@@ -123,21 +108,20 @@
         window.__bibliotheekKiesWeergave(root, "partituur");
       });
     }
-    applyAll(keuze);
+    applyAll(huidig);
     var tip = btn.closest("details.score-bron-tip");
     if (tip) tip.open = false;
   }
 
   function init() {
     document.addEventListener("click", onClick);
-    window.addEventListener("storage", function (ev) {
-      if (ev.key !== STORAGE_KEY) return;
-      applyStored();
-    });
-    applyStored();
+    applyHuidig();
   }
 
-  window.__bibliotheekApplySchermstand = applyStored;
+  window.__bibliotheekSchermstand = function () {
+    return huidig;
+  };
+  window.__bibliotheekApplySchermstand = applyHuidig;
   window.__bibliotheekApplySchermstandTemporary = applyTemporary;
 
   if (document.readyState === "loading") {

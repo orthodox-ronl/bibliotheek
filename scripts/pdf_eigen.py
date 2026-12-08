@@ -3,7 +3,8 @@
 Een blad-PDF bestaat in drie standen, dezelfde als het ``{}``-menu op het scherm
 (docs/specs/schermpartituur.md §2.2):
 
-* ``noten``      eigen muziekrenderer, alleen de noten (de standaard);
+* ``noten``      eigen muziekrenderer, alleen de noten (zo opent een stuk,
+  tenzij ``weergave:`` iets anders zegt);
 * ``vsanoten``   eigen muziekrenderer, noten met VSA;
 * ``musescore``  de MuseScore-SVG naast de bron.
 
@@ -23,6 +24,8 @@ NOTEN = "noten"
 VSANOTEN = "vsanoten"
 MUSESCORE = "musescore"
 STANDEN = (NOTEN, VSANOTEN, MUSESCORE)
+# De blad-PDF zonder keuze van de lezer: elk stuk in de stand waarin het opent.
+STANDAARD = ""
 _BEELD = {NOTEN: "notes", VSANOTEN: "vsa-notes"}
 
 # Breedte van een notenregel in tekeneenheden van de renderer. Smaller = grotere

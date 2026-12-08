@@ -191,6 +191,8 @@ class MusicItem:
     @property
     def key(self) -> str:
         key = str(self.source) if self.source else self.uv_id
+        if weergave.stand(self.weergave) != pdf_eigen.NOTEN:
+            key = f"{key}|{self.weergave}"
         return f"{key}#{self.schrift}" if self.schrift else key
 
     def bron(self) -> Path:
@@ -448,7 +450,7 @@ def parse_page_flows(text: str) -> list[PageFlow]:
         keuze: str | None = None,
         schrift: str | None = None,
     ) -> None:
-        if schrift and keuze == weergave.PARTITUUR:
+        if schrift and keuze and keuze != weergave.VSA:
             raise ValueError(
                 f'schrift="{schrift}" kan niet samen met weergave="partituur": {uv_id}'
             )
@@ -814,6 +816,24 @@ def _heeft_eigen(flows: list[PageFlow]) -> bool:
     )
 
 
+def _open_stand(item: MusicItem) -> str:
+    """Stand waarin dit stuk opent: ``weergave=``, anders de blad-``index.md``."""
+    waarde = item.weergave or weergave.blad_weergave(_leaf_dir(item.uv_id))
+    return weergave.stand(waarde)
+
+
+def _opent_anders(flows: list[PageFlow]) -> bool:
+    """Opent een stuk van de eigen renderer niet in de stand Noten?"""
+    return any(
+        isinstance(item, MusicItem)
+        and not item.schrift
+        and pdf_eigen.is_eigen(item.bron())
+        and _open_stand(item) != pdf_eigen.NOTEN
+        for flow in flows
+        for item in flow.items
+    )
+
+
 def blad_varianten(
     md_path: Path, flows: list[PageFlow], stukken: list[weergave.Wisselbaar]
 ) -> list[tuple[Path, list[PageFlow], str]]:
@@ -825,7 +845,12 @@ def blad_varianten(
     ]
     uit: list[tuple[Path, list[PageFlow], str]] = []
     for combinatie, blad in keuzes:
-        standen = pdf_eigen.STANDEN if _heeft_eigen(blad) else (pdf_eigen.NOTEN,)
+        standen = [pdf_eigen.STANDAARD]
+        if _heeft_eigen(blad):
+            standen += [pdf_eigen.VSANOTEN, pdf_eigen.MUSESCORE]
+            # Alleen als de standaard niet al helemaal Noten is.
+            if _opent_anders(blad):
+                standen.append(pdf_eigen.NOTEN)
         uit += [
             (weergave.variant_pad(md_path, combinatie, stand), blad, stand)
             for stand in standen
@@ -1732,7 +1757,7 @@ def _compose_flow_svg(
     *,
     work: Path,
     translit_modus: str | None = None,
-    stand: str = pdf_eigen.NOTEN,
+    stand: str = pdf_eigen.STANDAARD,
 ) -> None:
     """Zet titel(s) + kale muziek-SVG's op A4.
 
@@ -1750,8 +1775,8 @@ def _compose_flow_svg(
         ) from exc
 
     svg_series: dict[str, list[Path]] = {}
-    # Stukken van de eigen muziekrenderer: key → (bron, sectie, modus)
-    eigen: dict[str, tuple[Path, str | None, str | None]] = {}
+    # Stukken van de eigen muziekrenderer: key → (bron, sectie, modus, stand)
+    eigen: dict[str, tuple[Path, str | None, str | None, str]] = {}
     inzetten: dict[str, str] = {}  # stuk-key → regel "Inzet ..."
     # Documentvolgorde (inclusief herhaalde ids) voor schaal/hoogte-som.
     music_keys: list[str] = []
@@ -1768,17 +1793,16 @@ def _compose_flow_svg(
             from input_paths import rel_for_log
 
             detail(f"  bron {rel_for_log(source, repo_root=ROOT)}")
-            if (
-                stand != pdf_eigen.MUSESCORE
-                and not item.schrift
-                and pdf_eigen.is_eigen(source)
-            ):
+            tekenstand = pdf_eigen.MUSESCORE
+            if not item.schrift and pdf_eigen.is_eigen(source):
+                tekenstand = stand or _open_stand(item)
+            if tekenstand != pdf_eigen.MUSESCORE:
                 sectie = _ref_sectie(item.uv_id)
                 proef = pdf_eigen.plaatje(
-                    source, sectie, stand, translit_modus, pdf_eigen.BREEDTE, info
+                    source, sectie, tekenstand, translit_modus, pdf_eigen.BREEDTE, info
                 )
                 if proef:
-                    eigen[key] = (source, sectie, translit_modus)
+                    eigen[key] = (source, sectie, translit_modus, tekenstand)
                     svg_series[key] = [proef]
                     continue
             svg_series[key] = resolve_svgs_for_pdf(
@@ -1884,8 +1908,10 @@ def _compose_flow_svg(
             return schaal, letters
 
         def _zet_breedte(breedte: float) -> None:
-            for k, (source, sectie, modus) in eigen.items():
-                pad = pdf_eigen.plaatje(source, sectie, stand, modus, breedte, info)
+            for k, (source, sectie, modus, tekenstand) in eigen.items():
+                pad = pdf_eigen.plaatje(
+                    source, sectie, tekenstand, modus, breedte, info
+                )
                 if pad:
                     _open(k, [pad])
 
@@ -2279,7 +2305,7 @@ def _build_pagina_pdf(
     *,
     deps: list[Path],
     force: bool,
-    stand: str = pdf_eigen.NOTEN,
+    stand: str = pdf_eigen.STANDAARD,
 ) -> bool:
     """Eén blad-PDF (zonder translit); sla over als nieuwer dan alle *deps*."""
     if out.is_file() and not force:
@@ -2319,7 +2345,7 @@ def _build_translit_pagina_pdfs(
     base: Path | None = None,
     modus_sources: list[Path] | None = None,
     deps: list[Path] | None = None,
-    stand: str = pdf_eigen.NOTEN,
+    stand: str = pdf_eigen.STANDAARD,
 ) -> list[Path]:
     """Schrijf ``index.md.translit-*.pdf`` waar §5a dat vraagt.
 

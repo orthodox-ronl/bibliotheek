@@ -99,13 +99,11 @@
 
   /** PDF-stand die bij de schermkeuze hoort; "" = Noten (de standaard). */
   function pdfStand() {
-    var v = "";
-    try {
-      v = window.localStorage.getItem("bibliotheek-schermstand") || "";
-    } catch (e) {
-      /* private mode */
-    }
-    return { "vsa-noten": "vsanoten", svg: "musescore" }[v] || "";
+    var v =
+      typeof window.__bibliotheekSchermstand === "function"
+        ? window.__bibliotheekSchermstand()
+        : "";
+    return { noten: "noten", "vsa-noten": "vsanoten", svg: "musescore" }[v] || "";
   }
 
   /** Download-URL's voor de huidige weergave-keuze en schermstand. */
@@ -118,7 +116,7 @@
         var set = (alle[code || "standaard"] || {})[stand];
         if (set) return set;
       } catch (e) {
-        /* kapot attribuut: val terug op Noten */
+        /* kapot attribuut: val terug op de standaard */
       }
     }
     if (!code) return null;

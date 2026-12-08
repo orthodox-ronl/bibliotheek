@@ -85,7 +85,9 @@ VSA staat voor Vereenvoudigde Slavische Accentnotatie.
 2. frontmatter `weergave: …` in de blad-`index.md` van de uitvoeringsvorm;
 3. anders `vsa`.
 
-De waarde is `vsa` of `partituur`; iets anders is een bouwfout. Wie
+De waarde is `vsa`, `partituur`, `noten-vsa` of `musescore`; iets anders is
+een bouwfout. De laatste twee zijn de partituur, maar dan geopend in de stand
+*Noten + VSA* of *MuseScore* (§2.2). Wie
 uitdrukkelijk een weergave vraagt die ontbreekt terwijl de andere er wel
 is, krijgt ook een bouwfout. Zonder uitdrukkelijke keuze toont de site wat
 er is.
@@ -116,9 +118,15 @@ PDF die bij de knoppen past (niets daarvan wordt onthouden na herladen).
 
 ### 2.2 Tekenketen: Noten ↔ Noten + VSA ↔ MuseScore
 
-**Standaard** is **Noten** (eigen muziekrenderer) bij een blad met een
-partituur uit `.mvsa` of `.vsa.mvsa`. Andere bladen (`.vsa`, `.mscz`, handmatig
-print-blad) tonen standaard hun eigen SVG. Een map met een `*.print.*`-bestand
+**Waarmee een pagina opent**, in deze volgorde:
+
+1. wat `weergave` zegt (§2.1: op `bieb` / `muziek`, anders in de blad-`index.md`);
+2. een stuk met een `.vsa`-bron: de VSA-notatie;
+3. een stuk met een `.mvsa`-bron: de partituur in de stand **Noten**.
+
+**Noten** is de eigen muziekrenderer. Hij tekent partituren uit `.mvsa` en
+`.vsa.mvsa`. Andere bladen (alleen `.vsa`, `.mscz`, handmatig print-blad) tonen
+hun eigen SVG. Een map met een `*.print.*`-bestand
 krijgt nooit standaard Noten. De regel staat in
 `layouts/partials/score-eigen-standaard.html` en, voor de blad-PDF, in
 `scripts/pdf_eigen.py` (`is_eigen`); houd die twee gelijk.
@@ -146,11 +154,12 @@ zonder MuseScore; zie VSA-tooling `eigen-partituur-svg` O35/O36. **Print-bronnen
 geen translit-plaatjes. Het handmatige `….print.mscz.svg` blijft op catalogus en
 koormap altijd zichtbaar, bij elke schermstand en elke translit-knop (translit
 voor zo'n blad gebeurt handmatig). Een Noten-/Noten + VSA-paneel bestaat alleen
-als het plaatje er is; anders toont het blad gewoon het standaard-SVG, ook bij een
-opgeslagen schermstand. Bij een blad met meer plaatjes (bijv. `.vsa.svg` mét
+als het plaatje er is; anders toont het blad gewoon het standaard-SVG, ook bij een andere
+gekozen schermstand. Bij een blad met meer plaatjes (bijv. `.vsa.svg` mét
 translit en `.print.mscz.svg` zonder) toont elke translit-stand per plaatje het
 translit-zusje als dat bestaat, anders het gewone plaatje.
-Keuze in `localStorage` (`bibliotheek-schermstand`), **sitebreed**
+Een keuze in **{}** geldt voor alle stukken op die pagina en wordt **niet
+onthouden** (niet na herladen, niet op andere pagina's)
 ([`bieb-score.html`](../../layouts/partials/bieb-score.html) +
 `static/js/score-schermstand.js`).
 
@@ -160,9 +169,8 @@ Keuze in `localStorage` (`bibliotheek-schermstand`), **sitebreed**
 | **Noten + VSA**   | Muziekrenderer, beeld `vsa-notes` (noten met VSA-notatie): `…eigen-vsa-notes.svg`, zelfde herkomst en voorwaarden. |
 | **MuseScore** / **Standaard SVG** | Sibling van de actieve weergave: `{stam}.mvsa.svg` / `.vsa.mvsa.svg` / `.vsa.svg` / `.mscz.svg` (geen ketting `*.mvsa.mscz.svg`); anders legacy bladermap-SVG. Met actieve translit-knop: bijbehorende `.translit-*.svg`. |
 
-Zonder keuze van de bezoeker geldt per blad de standaard hierboven. Een keuze
-geldt sitebreed; *Standaard SVG* (op een blad zonder standaard Noten) wist de
-keuze weer. Geen automatische wissel tussen de standen (ook niet bij S8-recite
+*Standaard SVG* (bij een stuk zonder standaard Noten) zet de pagina weer terug
+zoals ze opende. Geen automatische wissel tussen de standen (ook niet bij S8-recite
 of bij translit-knoppen). Ontbreekt het product voor de gekozen stand (bijv. een
 handmatig print-blad), dan toont het blad de SVG. De keuzes Noten en
 Noten + VSA staan alleen in het menu als het plaatje bestaat. Een stuk waarvoor
@@ -173,7 +181,8 @@ toont alleen de SVG.
 
 | Stand | Bestand | Muziek op papier |
 | ----- | ------- | ---------------- |
-| Noten (standaard) | `index.md.pdf` | eigen muziekrenderer, alleen de noten |
+| niets gekozen | `index.md.pdf` | elk stuk zoals de pagina opent (meestal eigen muziekrenderer, alleen de noten) |
+| Noten | `index.md.pdf`, of `index.md.weergave-noten.pdf` als een stuk anders opent | eigen muziekrenderer, alleen de noten |
 | Noten + VSA | `index.md.weergave-vsanoten.pdf` | eigen muziekrenderer, noten met VSA |
 | MuseScore | `index.md.weergave-musescore.pdf` | de MuseScore-SVG |
 
@@ -301,8 +310,8 @@ tussen haakjes de laddergraden.
 | Tekst | `F Dur:  A,F,C-,F-  (mi,do,so-,do-)`: toonsoort, de tonen van S, A, T, B (zonder «SATB»), tussen haakjes de laddergraden; twee spaties ertussen. Alleen de melodie bekend: `F Dur:  A  (mi)`. Geen woord «Inzet». |
 | Tekens | Gewone ASCII-tekens: `Bb`, `F#` (ook `bti`, `#fa`), en `-` als koppelteken. Toonsoort in het Duits: `F Dur`, mineur met kleine letter `f moll`. Lettertype in de PDF: `static/fonts/inzet-dejavu.ttf`. Zo ook in het venster (§2.4). |
 | Download volgt toonhoogte | Staat bij een stuk een verschoven toonhoogte (algemeen of alleen dit stuk), dan overschrijft de browser bij de downloadknop van de pagina die inzetregel: verschoven namen en toonsoort, octaven zoals genoteerd (zonder vermelding van de verschuiving). De PDF-bouw merkt elke regel met een verborgen annotatie (`bibinzet {id,x,y,b}`). Zonder verschuiving of bij een fout (dan met melding) blijft de PDF zoals gebouwd. Vraagt CORS op de PDF-opslag. Code: `static/js/inzet-pdf.js`; lettertype `static/fonts/inzet-dejavu.ttf` (deel van DejaVu Sans). |
-| Keuze Inzetregel | Heeft de pagina een stuk in VSA-notatie en een blad-PDF, dan staat naast het download-icoon de knop **Inzetregel** (blauw = met, grijs = zonder). De standaard komt uit de frontmatter van de pagina-`index.md`: `pdf_inzetregel: true` of `false`; zonder dat veld `true`. Een andere waarde is een bouwfout. Een afwijkende keuze onthoudt de browser per pagina (`localStorage` `bibliotheek-inzetregel`). Zonder regel dekt de browser bij de download elke gemerkte regel wit af (de witruimte blijft; de tekst zit nog onder het wit). Het gebouwde bestand bevat de regel altijd. |
-| Op het scherm | Staat **Inzetregel** aan, dan staat dezelfde regel (toonhoogte zoals in de download) bij elk stuk dat hem op het blad heeft: op de hoogte van de knop **Inzet**, rechts ervan; past dat niet, dan eronder. Ook in partituurweergave (uitzetten kan met de knop Inzetregel); niet in print. Zonder knop Inzetregel op de pagina geen regel. |
+| Keuze Inzetregel | Kan bij een stuk op de pagina een inzet gegeven worden (1 stem of meer, met of zonder VSA, met of zonder blad-PDF), dan staat in de balk de knop **Inzetregel** (naast het download-icoon als dat er is) (blauw = met, grijs = zonder). De standaard komt uit de frontmatter van de pagina-`index.md`: `pdf_inzetregel: true` of `false`; zonder dat veld `true`. Een andere waarde is een bouwfout. Een afwijkende keuze onthoudt de browser per pagina (`localStorage` `bibliotheek-inzetregel`). Zonder regel dekt de browser bij de download elke gemerkte regel wit af (de witruimte blijft; de tekst zit nog onder het wit). Het gebouwde bestand bevat de regel altijd. |
+| Op het scherm | Staat **Inzetregel** aan, dan staat dezelfde regel (toonhoogte zoals in de download) bij elk stuk waarvoor een inzet te geven is (ook als de download of de VSA-weergave ontbreekt): op de hoogte van de knop **Inzet**, rechts ervan; past dat niet, dan eronder. Ook in partituurweergave (uitzetten kan met de knop Inzetregel); niet in print. Zonder knop Inzetregel op de pagina geen regel. |
 | Octaaftekens | `+` of `-` achter notennaam én laddergraad: een octaaf boven of onder het do-octaaf (van do tot en met ti); twee octaven: `++`, `--`. Do-octaaf: bij vier stemmen vanaf do in het octaaf van de centrale C (C4–B4); bij alleen melodie vanaf de `do` van de `.vsa`. Kent de tooling het octaaf nog niet, dan geen teken. |
 | Toonsoort | Vooraan, vóór de notennamen (zo is de `F` van `F majeur` geen stemhoogte), uit dezelfde bron als de noten (`vsa.beginnoten`, VSA-tooling from-ir.md §Beginnoten). Kent de tooling die nog niet, dan blijft de toonsoort weg. |
 | Wanneer | Alleen als de bron op het blad een `.vsa` is (ook bij de weergavekeuze en translit). Niet bij partituur, `@sectie`, inline `::: vsa` of tekstblad. |

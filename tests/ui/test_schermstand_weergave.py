@@ -48,7 +48,8 @@ VERWACHTE_PANELEN = """(keuze) => [...document.querySelectorAll('[data-scherm-ro
   .filter(root => root.querySelector(':scope > [data-scherm]'))
   .map(root => {
     const heeft = [...root.querySelectorAll(':scope > [data-scherm]')].map(p => p.dataset.scherm);
-    let wil = keuze || (root.hasAttribute('data-eigen-standaard') ? 'noten' : 'svg');
+    let wil = keuze || root.getAttribute('data-stand-standaard')
+      || (root.hasAttribute('data-eigen-standaard') ? 'noten' : 'svg');
     if (root.hasAttribute('data-scorebron-dual') && root.getAttribute('data-scorebron-active') === 'vsa') wil = 'svg';
     return [heeft.includes(wil) ? wil : heeft[0]];
   })"""
@@ -76,9 +77,8 @@ def test_schermstand_knoppen_tonen_het_juiste_blad(bezoeker, adres):
     assert zichtbaar(pg) == verwacht(pg, ""), "bij binnenkomst: Noten (eigen blad), anders SVG"
     for stand in STANDEN + ["svg"]:
         kies_stand(pg, stand)
-        # «Standaard SVG» (blad zonder eigen standaard) wist de keuze.
+        # «Standaard SVG» (blad zonder eigen standaard) = terug naar hoe alles opent.
         keuze = "" if stand == "svg" and not eerste_blad_is_eigen(pg) else stand
-        assert (pg.ls("bibliotheek-schermstand") or "") == keuze
         if keuze:
             assert gedrukt(pg) == [stand], f"na klik op {stand}: ingedrukt {gedrukt(pg)}"
         assert zichtbaar(pg) == verwacht(pg, keuze), f"na klik op {stand}: {zichtbaar(pg)}"
@@ -92,14 +92,15 @@ def test_schermstand_knoppen_tonen_het_juiste_blad(bezoeker, adres):
 
 @pytest.mark.parametrize("adres", params("schermstand", 2))
 @pytest.mark.parametrize("stand", ["noten", "vsa-noten"])
-def test_schermstand_blijft_na_herladen(bezoeker, adres, stand):
+def test_schermstand_wordt_niet_onthouden(bezoeker, adres, stand):
     pg = bezoeker
     pg.gaan(adres)
+    voor = gedrukt(pg)
     kies_stand(pg, stand)
     pg.page.reload()
     pg.page.wait_for_load_state("networkidle")
-    assert gedrukt(pg) == [stand]
-    assert all(r == [stand] for r in pg.page.evaluate(ZICHTBARE_PANELEN))
+    assert gedrukt(pg) == voor
+    assert zichtbaar(pg) == verwacht(pg, "")
 
 
 @pytest.mark.parametrize("adres", params("schermstand", 2, en=("translit",)))
@@ -204,24 +205,22 @@ def test_downloadknop_volgt_de_weergave(bezoeker, adres):
         assert href in bekend, f"weergave {bron}: downloadknop wijst naar onbekende PDF {href}"
 
 
-@pytest.mark.parametrize("stand", ["noten", "vsa-noten"])
-def test_koormap_volgt_de_gekozen_schermstand(bezoeker, stand):
-    """Koormappen hebben geen {}-menu, maar volgen wel de keuze die op de catalogus is gemaakt."""
+def test_koormap_opent_met_de_standaard_van_elk_stuk(bezoeker):
+    """Ook wie vroeger iets koos (oude localStorage-waarde) ziet de standaard."""
     from paginas import paginas_met
 
     koormap = [a for a in paginas_met("schermpaneel", 400) if a.startswith("/koormappen/")][:1]
     if not koormap:
         pytest.skip("geen koormappagina met Noten-paneel in deze build")
     pg = bezoeker
-    pg.page.add_init_script(f"localStorage.setItem('bibliotheek-schermstand', '{stand}')")
+    pg.page.add_init_script("localStorage.setItem('bibliotheek-schermstand', 'vsa-noten')")
     pg.gaan(koormap[0])
-    zichtbaar = pg.page.evaluate(ZICHTBARE_PANELEN)
-    assert zichtbaar and all(z == [stand] for z in zichtbaar), f"koormap toont {zichtbaar}, verwacht {stand}"
+    assert zichtbaar(pg) == verwacht(pg, ""), "oude opgeslagen keuze telt niet mee"
 
 
 @pytest.mark.parametrize("adres", params("standpdf", 3))
 def test_downloadknop_volgt_de_schermstand(bezoeker, adres):
-    """Noten = de gewone PDF; Noten + VSA en MuseScore hebben een eigen PDF."""
+    """Zonder keuze de gewone PDF; Noten + VSA en MuseScore hebben een eigen PDF."""
     pg = bezoeker
     pg.gaan(adres)
     knop = pg.page.locator("[data-pagina-pdf-download]").first
@@ -229,14 +228,15 @@ def test_downloadknop_volgt_de_schermstand(bezoeker, adres):
     standaard = alle.get("standaard")
     if not standaard or not pg.page.locator("details.score-bron-tip").count():
         pytest.skip("geen eigen stuk in de standaard-weergave van dit blad")
-    noten = knop.get_attribute("data-pdf-uit")
-    assert knop.get_attribute("href") == noten
-    for stand, naam in (("vsa-noten", "vsanoten"), ("svg", "musescore")):
-        if stand == "svg" and not eerste_blad_is_eigen(pg):
-            continue
-        pg.page.evaluate("s => localStorage.setItem('bibliotheek-schermstand', s)", stand)
-        pg.page.reload()
-        pg.page.wait_for_load_state("networkidle")
-        assert knop.get_attribute("href") == standaard[naam]["uit"], stand
+    gewoon = knop.get_attribute("data-pdf-uit")
+    assert knop.get_attribute("href") == gewoon
+    kies_stand(pg, "vsa-noten")
+    assert knop.get_attribute("href") == standaard["vsanoten"]["uit"]
+    if eerste_blad_is_eigen(pg):
+        kies_stand(pg, "svg")
+        assert knop.get_attribute("href") == standaard["musescore"]["uit"]
     kies_stand(pg, "noten")
-    assert knop.get_attribute("href") == noten
+    assert knop.get_attribute("href") == standaard.get("noten", {}).get("uit", gewoon)
+    pg.page.reload()
+    pg.page.wait_for_load_state("networkidle")
+    assert knop.get_attribute("href") == gewoon, "na herladen: weer de gewone PDF"

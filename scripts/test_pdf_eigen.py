@@ -52,16 +52,48 @@ def test_namen_van_de_standen(tmp_path):
     namen = [
         weergave.variant_pad(md, keuzes, stand).name
         for keuzes in (None, ["partituur"])
-        for stand in pdf_eigen.STANDEN
+        for stand in (pdf_eigen.STANDAARD, *pdf_eigen.STANDEN)
     ]
     assert namen == [
         "index.md.pdf",
+        "index.md.weergave-noten.pdf",
         "index.md.weergave-vsanoten.pdf",
         "index.md.weergave-musescore.pdf",
         "index.md.weergave-p.pdf",
+        "index.md.weergave-p-noten.pdf",
         "index.md.weergave-p-vsanoten.pdf",
         "index.md.weergave-p-musescore.pdf",
     ]
+
+
+@pytest.mark.parametrize(
+    ("waarde", "soort", "stand"),
+    [
+        ("vsa", "vsa", "noten"),
+        ("partituur", "partituur", "noten"),
+        ("Noten-VSA", "partituur", "vsanoten"),
+        ("musescore", "partituur", "musescore"),
+    ],
+)
+def test_waarden_van_weergave(waarde, soort, stand):
+    gelezen = weergave.controleer(waarde, "proef")
+    assert weergave.soort(gelezen) == soort
+    assert weergave.stand(gelezen) == stand
+
+
+def test_blad_dat_anders_opent_krijgt_ook_een_noten_pdf(tmp_path):
+    bron = _bron(tmp_path)
+    md = tmp_path / "index.md"
+    for waarde, extra in ((None, False), ("musescore", True), ("noten-vsa", True)):
+        item = pdf.MusicItem("x/y", compact=False, source=bron, weergave=waarde)
+        namen = [
+            dest.name
+            for dest, _blad, _stand in pdf.blad_varianten(
+                md, [pdf.PageFlow(items=[item])], []
+            )
+        ]
+        assert ("index.md.weergave-noten.pdf" in namen) is extra, (waarde, namen)
+        assert namen[0] == "index.md.pdf"
 
 
 @pytest.mark.parametrize("stand", [pdf_eigen.NOTEN, pdf_eigen.VSANOTEN])

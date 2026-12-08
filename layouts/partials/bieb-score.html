@@ -3,7 +3,7 @@
 
   Context: dict "score" (Page), optioneel "viewer" (pagina van de shortcode),
   optioneel "position" (shortcode-Position), optioneel "sectie" (@sectie-id),
-  optioneel "weergave" (vsa|partituur van bieb/muziek), optioneel "schrift"
+  optioneel "weergave" (vsa|partituur|noten-vsa|musescore), optioneel "schrift"
   (latn|cyrl van bieb/muziek: alleen de .vsa, vast in dat schrift).
 */ -}}
 {{- $p := .score -}}
@@ -249,9 +249,19 @@
 {{- end -}}
 {{- $vanPlek := lower (strings.TrimSpace (printf "%s" (.weergave | default ""))) -}}
 {{- $vanBlad := lower (strings.TrimSpace (printf "%s" ($p.Params.weergave | default ""))) -}}
-{{- if and $vanBlad (not (in (slice "vsa" "partituur") $vanBlad)) -}}
-  {{- errorf "%s: frontmatter weergave=%q onbekend in %s. Oplossing: kies vsa of partituur." $loc $vanBlad $p.RelPermalink -}}
+{{- $waarden := slice "vsa" "partituur" "noten-vsa" "musescore" -}}
+{{- if and $vanBlad (not (in $waarden $vanBlad)) -}}
+  {{- errorf "%s: frontmatter weergave=%q onbekend in %s. Oplossing: kies vsa, partituur, noten-vsa of musescore." $loc $vanBlad $p.RelPermalink -}}
 {{- end -}}
+{{- /* noten-vsa en musescore zijn een partituur die in een andere stand opent
+     (zelfde regel als scripts/weergave.py). */ -}}
+{{- $gevraagdeStand := "" -}}
+{{- with or $vanPlek $vanBlad -}}
+  {{- if eq . "noten-vsa" -}}{{- $gevraagdeStand = "vsa-noten" -}}{{- end -}}
+  {{- if eq . "musescore" -}}{{- $gevraagdeStand = "svg" -}}{{- end -}}
+{{- end -}}
+{{- if in (slice "noten-vsa" "musescore") $vanPlek -}}{{- $vanPlek = "partituur" -}}{{- end -}}
+{{- if in (slice "noten-vsa" "musescore") $vanBlad -}}{{- $vanBlad = "partituur" -}}{{- end -}}
 {{- $weergave := or $vanPlek $vanBlad "vsa" -}}
 {{- /* Alleen een uitdrukkelijke keuze is een fout als die weergave ontbreekt
      terwijl de andere er wel is. Een @sectie is altijd partituur: daar telt
@@ -318,6 +328,11 @@
 {{- if and (not $schrift) $eigenNoten -}}
   {{- $eigenStandaard = partial "score-eigen-standaard.html" (dict "dir" $dir "sectie" $sectie) -}}
 {{- end -}}
+{{- $standAnders := "" -}}
+{{- if $eigenStandaard -}}
+  {{- $standAnders = $gevraagdeStand -}}
+  {{- if $standAnders -}}{{- $viewer.Store.Set "standAnders" true -}}{{- end -}}
+{{- end -}}
 {{- if $wisselbaar -}}
   {{- $viewer.Store.Add "weergaveWissel" (slice (substr $weergave 0 1)) -}}
   {{- $viewer.Store.Add "eigenWissel" (slice (cond $eigenStandaard "1" "0")) -}}
@@ -360,17 +375,15 @@
     {{- $melodie = false -}}
   {{- end -}}
 {{- end -}}
-{{- /* VSA op het blad = inzetregel in de PDF (§2.5); pagina-acties toont dan
-     de keuze "Inzetregel". */ -}}
-{{- if and $heeftVsa (not $sectie) -}}
+{{- /* Kan er een inzet gegeven worden (1 stem of meer), dan toont pagina-acties de
+     keuze "Inzetregel", ook zonder PDF-download of VSA-weergave (§2.4/§2.5). */ -}}
+{{- if or $inzetSrc $melodie -}}
   {{- $viewer.Store.Set "inzetregelPdf" true -}}
 {{- end -}}
 {{- if or $inzetSrc $melodie }}
 <div class="score-inzet" data-inzet data-inzet-id="{{ $inzetId }}"{{ if $inzetSrc }} data-inzet-src="{{ $inzetSrc }}"{{ else }} data-inzet-midi="{{ $melodie.midi }}" data-inzet-noot="{{ $melodie.noot }}" data-inzet-do="{{ $melodie.do }}" data-inzet-mode="{{ $melodie.mode }}"{{ end }}><button type="button" class="score-inzet-speel" data-inzet-speel aria-pressed="false" title="{{ if $inzetSrc }}Beginnoten S, A, T, B laten horen{{ else }}Alleen de melodie: beginnoot laten horen{{ end }}">{{ if $inzetSrc }}Inzet{{ else }}Inzet 1 stem{{ end }}</button><button type="button" class="score-inzet-kies" data-inzet-kies aria-expanded="false" aria-label="Inzet instellen">±</button></div>
   {{- /* Op het scherm bij de knop Inzetregel; zelfde stukken als in de PDF. */ -}}
-  {{- if and $heeftVsa (not $sectie) (ne $uitdrukkelijk "partituur") }}
 <span class="score-inzetregel" hidden></span>
-  {{- end }}
 {{- end }}
 {{- if $schrift }}
 <div class="score-partituur" data-schrift="{{ $schrift }}">
@@ -379,7 +392,7 @@
   {{- end -}}
 </div>
 {{- else }}
-<div class="score-partituur" data-scherm-root data-weergave="{{ $weergave }}"{{ if $wisselbaar }} data-wisselbaar{{ end }}{{ if $eigenStandaard }} data-eigen-standaard{{ end }}>
+<div class="score-partituur" data-scherm-root data-weergave="{{ $weergave }}"{{ if $wisselbaar }} data-wisselbaar{{ end }}{{ if $eigenStandaard }} data-eigen-standaard{{ end }}{{ with $standAnders }} data-stand-standaard="{{ . }}"{{ end }}>
 {{- $hasSvgView := or (gt (len $musicSvgs) 0) (gt (len $staticSvgs) 0) (gt (len $musicSvgsTranslitAny) 0) -}}
 {{- $hasEigenView := or (gt (len $eigenNoten) 0) (gt (len $eigenVsaNoten) 0) -}}
 {{- $hasTranslit := gt (len $musicSvgsTranslitAny) 0 -}}
