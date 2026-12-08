@@ -68,7 +68,7 @@ zelf een eigen waarde heeft.
 | Optie | Waarden | Wat het doet | Standaard |
 | --- | --- | --- | --- |
 | `weergave` | `vsa`, `partituur` | Streepjesnotatie of notenbalken | Wat in de `index.md` van het muziekstuk staat, anders VSA |
-| `schrift` | `latn`, `cyrl` | Zet de tekst van een `.vsa` vast in Latijns of Cyrillisch schrift | Niet vast: het stuk staat in zijn eigen schrift en de zanger kan zelf transliteren |
+| `schrift` | `latn`, `cyrl` | Zet de tekst van een `.vsa` of `.mvsa` vast in Latijns of Cyrillisch schrift ([welke bron kan](#vsa-of-ander-schrift-proberen)) | Niet vast: het stuk staat in zijn eigen schrift en de zanger kan zelf transliteren |
 | `uitlijning` | `links`, `midden`, `rechts` | Plaats van een smal stuk (bijvoorbeeld een kort tropaar) op het blad | `links` |
 | `id` met `@sectie` | `zangstuk/variant/uitvoeringsvorm@sectie-id` | Toont alleen die **sectie** van een `.mvsa`, bijvoorbeeld de openingsfrase | Het hele stuk |
 
@@ -110,15 +110,41 @@ Cyrillisch, zet dan `schrift` erbij:
 - Wat al in dat schrift staat, blijft gelijk.
 - Zo'n stuk reageert **niet** op de translit-knoppen **Ксл→Latn** en
   **Nls→Кирл** (zie hieronder), telt niet mee voor het tonen van die knoppen
-  en kan niet naar partituur wisselen. Alleen een `.vsa` kan dit.
+  en kan niet naar partituur wisselen. Het kan met een `.vsa` of een `.mvsa`
+  (zie [VSA of ander schrift proberen](#vsa-of-ander-schrift-proberen)).
 - Een andere waarde dan `latn` of `cyrl`, `weergave="partituur"` erbij, een
-  `@sectie`, of een stuk zonder `.vsa`-plaatje geeft een foutmelding bij het
-  bouwen.
+  `@sectie`, of een stuk met alleen MuseScore (`.mscz`) geeft een foutmelding
+  bij het bouwen.
 
 Zet je `schrift` niet, dan kiest de **zanger** zelf (zie
 [Wat de zanger zelf kan kiezen](#wat-de-zanger-zelf-kan-kiezen)). Gebruik
 `schrift` alleen als dit stuk op deze pagina steeds in een vast schrift
 moet staan.
+
+#### VSA of ander schrift proberen
+
+Wil je op jouw koormap streepjesnotatie, of de tekst in een ander schrift
+(`schrift="cyrl"` of `schrift="latn"`), zet het bij de `bieb`-regel:
+
+```markdown
+{{</* bieb id="kondak/moeder-gods-toon-6/hemelum" weergave="vsa" /*/>}}
+{{</* bieb id="kondak/moeder-gods-toon-6/hemelum" schrift="cyrl" /*/>}}
+```
+
+Of dat kan, hangt af van de bron van het muziekstuk:
+
+| Bron in de catalogus | `weergave="vsa"` en `schrift=` |
+| --- | --- |
+| `.vsa` | Kan direct |
+| `.mvsa` (zonder `.vsa`) | Kan; de streepjesnotatie wordt dan voor je gemaakt |
+| alleen MuseScore (`.mscz`) | Kan niet |
+
+Bij een `.mvsa` maken `pdf.cmd` en `serve.cmd` het ontbrekende plaatje zelf.
+Voor je commit: draai `scripts\fix.cmd` en commit de nieuwe bestanden
+(met `.mvsa.vsa` in de naam, in de catalogusmap) mee. Pas die bestanden nooit zelf aan;
+wijzig de `.mvsa`. Haal je de regel weer weg, dan ruimt `fix` ze op.
+De streepjesnotatie geeft één zangregel; kijk bij een rijk meerstemmig stuk
+of het resultaat bruikbaar is.
 
 #### Uitlijning
 
@@ -189,31 +215,6 @@ De twee translit-knoppen werken onafhankelijk; beide ingedrukt geeft beide
 richtingen. Een stuk waarop jij `schrift="latn"` of `"cyrl"` hebt gezet,
 doet daar niet aan mee. De bestandsnamen en de PDF per stand staan in
 [Catalogus en koormappen](../catalogus-en-koormappen/).
-
-### VSA of ander schrift proberen
-
-Wil je op jouw koormap streepjesnotatie, of de tekst in een ander schrift
-(`schrift="cyrl"` of `schrift="latn"`), zet het bij de `bieb`-regel:
-
-```markdown
-{{</* bieb id="kondak/moeder-gods-toon-6/hemelum" weergave="vsa" */>}}
-{{</* bieb id="kondak/moeder-gods-toon-6/hemelum" schrift="cyrl" */>}}
-```
-
-Of dat kan, hangt af van de bron van het muziekstuk:
-
-| Bron in de catalogus | `weergave="vsa"` en `schrift=` |
-| --- | --- |
-| `.vsa` | Kan direct |
-| `.mvsa` (zonder `.vsa`) | Kan; de streepjesnotatie wordt dan voor je gemaakt |
-| alleen MuseScore (`.mscz`) | Kan niet |
-
-Bij een `.mvsa` maken `pdf.cmd` en `serve.cmd` het ontbrekende plaatje zelf.
-Voor je commit: draai `scripts\fix.cmd` en commit de nieuwe bestanden
-(`….mvsa.vsa…` in de catalogusmap) mee. Pas die bestanden nooit zelf aan;
-wijzig de `.mvsa`. Haal je de regel weer weg, dan ruimt `fix` ze op.
-De streepjesnotatie geeft één zangregel; kijk bij een rijk meerstemmig stuk
-of het resultaat bruikbaar is.
 
 ### Kopjes op het blad
 
