@@ -216,16 +216,20 @@ hosts falen), ververst het legacy bladermap-plaatje uit
 Open daarna &lt;strong&gt;http://127.0.0.1:18732/&lt;/strong&gt;. Niet poort &lt;strong&gt;1313&lt;/strong&gt; (lokaal
 gereserveerd), niet &lt;strong&gt;18731&lt;/strong&gt; (VSA-demo). &lt;code&gt;serve&lt;/code&gt; maakt geen
 catalogus-siblings en geen &lt;code&gt;index.md.pdf&lt;/code&gt;, en controleert die
-bestanden niet.&lt;/p&gt;
-&lt;p&gt;Blad-PDF&amp;rsquo;s: een PDF die lokaal is gemaakt wint altijd. Ontbreekt hij lokaal,
-dan komt hij van R2. &lt;code&gt;--r2 production&lt;/code&gt; (standaard) neemt &lt;code&gt;production/&lt;/code&gt;, de
-stabiele set van &lt;code&gt;main&lt;/code&gt;. &lt;code&gt;--r2 development&lt;/code&gt; neemt de PDF&amp;rsquo;s die op
-&lt;code&gt;development/&lt;/code&gt; staan (de testsite) van daar en de rest van &lt;code&gt;production/&lt;/code&gt;;
-daarvoor haalt &lt;code&gt;serve&lt;/code&gt; eerst de lijst uit R2 en heeft het de
-R2-gegevens in &lt;code&gt;scripts\r2-env.cmd&lt;/code&gt; nodig (zie
-&lt;a href="../r2-pdf-upload/"&gt;r2-pdf-upload&lt;/a&gt;
-). Die lijst (&lt;code&gt;data\pdf-r2-development.json&lt;/code&gt;)
-staat niet in git.&lt;/p&gt;</description></item><item><title>pdf</title><link>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/scripts/pdf/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/scripts/pdf/</guid><description>&lt;h1 id="name"&gt;NAME&lt;/h1&gt;
+bestanden niet. Wil je een gewijzigde &lt;code&gt;.mvsa&lt;/code&gt; zien voordat de CI geweest is,
+gebruik dan &lt;a href="../bekijk/"&gt;bekijk&lt;/a&gt;
+.&lt;/p&gt;</description></item><item><title>bekijk</title><link>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/scripts/bekijk/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/scripts/bekijk/</guid><description>&lt;h1 id="name"&gt;NAME&lt;/h1&gt;
+&lt;p&gt;&lt;code&gt;scripts\bekijk.cmd&lt;/code&gt; — je eigen wijzigingen zien in de lokale site&lt;/p&gt;
+&lt;h1 id="synopsis"&gt;SYNOPSIS&lt;/h1&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-cmd" data-lang="cmd"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;bekijk [pad ...] [--eenmalig] [--opnieuw] [--dry-run]
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h1 id="description"&gt;DESCRIPTION&lt;/h1&gt;
+&lt;p&gt;De plaatjes en andere producten naast een &lt;code&gt;.mvsa&lt;/code&gt; maakt de CI (de computer van
+GitHub). Je krijgt ze met &lt;code&gt;git pull&lt;/code&gt;. Tot die tijd laat &lt;code&gt;serve&lt;/code&gt; bij een
+gewijzigde &lt;code&gt;.mvsa&lt;/code&gt; nog het oude plaatje zien.&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;bekijk&lt;/code&gt; lost dat op. Het start de lokale site en maakt van elke gewijzigde
+&lt;code&gt;.mvsa&lt;/code&gt; zelf een &lt;strong&gt;proefproduct&lt;/strong&gt;. Proefproducten staan in
+&lt;code&gt;generated\proef\&lt;/code&gt;. Die map komt niet in git. &lt;code&gt;bekijk&lt;/code&gt; verandert niets in
+&lt;code&gt;content-source&lt;/code&gt;.&lt;/p&gt;</description></item><item><title>pdf</title><link>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/scripts/pdf/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/scripts/pdf/</guid><description>&lt;h1 id="name"&gt;NAME&lt;/h1&gt;
 &lt;p&gt;&lt;code&gt;scripts\pdf.cmd&lt;/code&gt; — PDF van een koormap- of cataloguspagina
 samenstellen uit kale blad-SVG’s en Markdown-koppen (geen
 catalogus-product-PDF’s plakken)&lt;/p&gt;
@@ -656,7 +660,64 @@ Dit script haalt via &lt;code&gt;gh&lt;/code&gt; de SHA van &lt;code&gt;orthodox
 de tip van &lt;code&gt;main&lt;/code&gt;) en schrijft die naar het pin-bestand.&lt;/p&gt;
 &lt;p&gt;Het script &lt;strong&gt;commit niet&lt;/strong&gt;. Na een bump: commit + PR naar bibliotheek-&lt;code&gt;main&lt;/code&gt;.&lt;/p&gt;
 &lt;p&gt;Branch &lt;strong&gt;&lt;code&gt;development&lt;/code&gt;&lt;/strong&gt; floatt al op tooling-&lt;code&gt;development&lt;/code&gt;; daar hoef je de pin niet
-te zetten voor preview.&lt;/p&gt;</description></item><item><title>update-werkvoorraad</title><link>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/scripts/update-werkvoorraad/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/scripts/update-werkvoorraad/</guid><description>&lt;h1 id="name"&gt;NAME&lt;/h1&gt;
+te zetten voor preview.&lt;/p&gt;</description></item><item><title>plan</title><link>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/scripts/plan/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/scripts/plan/</guid><description>&lt;h1 id="name"&gt;NAME&lt;/h1&gt;
+&lt;p&gt;&lt;code&gt;scripts\plan.cmd&lt;/code&gt; - leesbaar overzicht van alle productstraten (alleen lezen)&lt;/p&gt;
+&lt;h1 id="synopsis"&gt;SYNOPSIS&lt;/h1&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-cmd" data-lang="cmd"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;scripts\plan.cmd
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;scripts\plan.cmd --lijst
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;scripts\plan.cmd --vergelijk
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;scripts\plan.cmd --json plan.json
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;scripts\plan.cmd [root] [--contract] [--geen-pdf]
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h1 id="description"&gt;DESCRIPTION&lt;/h1&gt;
+&lt;p&gt;&lt;code&gt;plan&lt;/code&gt; laat zien &lt;strong&gt;wat er gemaakt gaat worden&lt;/strong&gt;, zonder iets te maken of te
+wijzigen. Het loopt de catalogus langs per productstraat (bijvoorbeeld &lt;code&gt;.vsa&lt;/code&gt;
+naar SVG, &lt;code&gt;.mvsa&lt;/code&gt; naar MusicXML, &lt;code&gt;.mscz&lt;/code&gt; naar MusicXML en SVG) en telt per
+straat hoeveel producten ontbreken of verouderd zijn. Gebruik het vooral
+&lt;strong&gt;voordat&lt;/strong&gt; je &lt;a href="../products/"&gt;products&lt;/a&gt;
+ of &lt;a href="../fix/"&gt;fix&lt;/a&gt;
+ draait: dan weet je
+hoe groot het werk is en kun je beslissen of je het nu doet.&lt;/p&gt;</description></item><item><title>frontmatter-canoniek</title><link>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/scripts/frontmatter-canoniek/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/scripts/frontmatter-canoniek/</guid><description>&lt;h1 id="name"&gt;NAME&lt;/h1&gt;
+&lt;p&gt;&lt;code&gt;scripts\frontmatter-canoniek.cmd&lt;/code&gt; - frontmatter van &lt;code&gt;.vsa&lt;/code&gt; / &lt;code&gt;.mvsa&lt;/code&gt; in de canonieke vorm zetten&lt;/p&gt;
+&lt;h1 id="synopsis"&gt;SYNOPSIS&lt;/h1&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-cmd" data-lang="cmd"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;scripts\frontmatter-canoniek.cmd pad\naar\bestand.vsa
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;scripts\frontmatter-canoniek.cmd --check pad\*.vsa
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;scripts\frontmatter-canoniek.cmd --in-place pad\naar\bestand.vsa
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h1 id="description"&gt;DESCRIPTION&lt;/h1&gt;
+&lt;p&gt;De &lt;a class="begrip uitleg" href="https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/begrippen/#frontmatter" title="De regels tussen twee streepjesregels (---) bovenaan een bestand met instellingen en gegevens, zoals do, mode en tempo. Het is geen muziek, maar vertelt het programma hoe het de muziek moet lezen."&gt;YAML-kop&lt;/a&gt;
+ bovenaan een &lt;code&gt;.vsa&lt;/code&gt; of &lt;code&gt;.mvsa&lt;/code&gt;
+heeft een vaste, gedocumenteerde vorm (zie de spec
+&lt;code&gt;docs\specs\vsa-frontmatter.md&lt;/code&gt;). Dit script brengt een bestand in die
+canonieke vorm: het &lt;strong&gt;haalt lege velden en niet-gedocumenteerde velden weg&lt;/strong&gt;.
+Het voegt zelf geen inhoud toe en wijzigt de noten of de gezongen tekst niet.&lt;/p&gt;</description></item><item><title>branches-opruimen</title><link>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/scripts/branches-opruimen/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/scripts/branches-opruimen/</guid><description>&lt;h1 id="name"&gt;NAME&lt;/h1&gt;
+&lt;p&gt;&lt;code&gt;scripts\branches-opruimen.cmd&lt;/code&gt; - afgewerkte git-branches opruimen&lt;/p&gt;
+&lt;h1 id="synopsis"&gt;SYNOPSIS&lt;/h1&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-cmd" data-lang="cmd"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;scripts\branches-opruimen.cmd
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;scripts\branches-opruimen.cmd ja
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h1 id="description"&gt;DESCRIPTION&lt;/h1&gt;
+&lt;p&gt;Na elke afgeronde wijziging blijft er een branch achter, lokaal en op GitHub.
+Dit script ruimt de branches op &lt;strong&gt;waarvan alle commits al in
+&lt;code&gt;origin/development&lt;/code&gt; of &lt;code&gt;origin/main&lt;/code&gt; zitten&lt;/strong&gt;. Het werkt in elke git-map, dus
+zowel in &lt;code&gt;bibliotheek&lt;/code&gt; als in VSA-tooling.&lt;/p&gt;
+&lt;table&gt;
+ &lt;thead&gt;
+ &lt;tr&gt;
+ &lt;th&gt;Aanroep&lt;/th&gt;
+ &lt;th&gt;Wat er gebeurt&lt;/th&gt;
+ &lt;/tr&gt;
+ &lt;/thead&gt;
+ &lt;tbody&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;scripts\branches-opruimen.cmd&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;&lt;strong&gt;Proefrun&lt;/strong&gt;: toont alleen wat weg zou gaan en wat blijft staan&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;scripts\branches-opruimen.cmd ja&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;Verwijdert echt, lokaal en op GitHub&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Eerst haalt het script de laatste stand van GitHub op (&lt;code&gt;git fetch --prune&lt;/code&gt;),
+zodat verwijzingen naar al verwijderde branches ook verdwijnen.&lt;/p&gt;</description></item><item><title>update-werkvoorraad</title><link>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/scripts/update-werkvoorraad/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/scripts/update-werkvoorraad/</guid><description>&lt;h1 id="name"&gt;NAME&lt;/h1&gt;
 &lt;p&gt;&lt;code&gt;scripts\update-werkvoorraad.cmd&lt;/code&gt; — tabel «werkvoorraad» laten aansluiten op &lt;code&gt;input\&lt;/code&gt;&lt;/p&gt;
 &lt;h1 id="synopsis"&gt;SYNOPSIS&lt;/h1&gt;
 &lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-cmd" data-lang="cmd"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;scripts\update-werkvoorraad.cmd
