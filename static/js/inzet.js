@@ -284,9 +284,7 @@
       var bundel = vak.parentNode;
       var regel = bundel.querySelector(":scope > .score-inzetregel");
       if (!regel) return;
-      var root = bundel.querySelector(":scope > [data-scherm-root]");
-      var weergave = root && (root.__weergaveKeuze || root.getAttribute("data-weergave"));
-      if (!keuzevak || !keuzevak.checked || weergave === "partituur") {
+      if (!keuzevak || !keuzevak.checked) {
         regel.hidden = true;
         plaatsRegel(vak);
         return;
