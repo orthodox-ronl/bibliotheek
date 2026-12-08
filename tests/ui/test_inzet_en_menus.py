@@ -86,6 +86,25 @@ def test_inzetregel_knop_schakelt_de_regel(bezoeker, adres):
     assert pg.page.locator("[data-inzetregel-keuze]").is_checked() == (not start), "keuze Inzetregel ging verloren"
 
 
+@pytest.mark.parametrize("adres", params("inzetregel", 3))
+def test_inzetregel_staat_ook_bij_weergave_partituur(bezoeker, adres):
+    pg = bezoeker
+    pg.gaan(adres)
+    knop = pg.page.locator('[data-weergave-kies="partituur"]:visible')
+    if not knop.count() or not pg.page.locator(".score-inzetregel").count():
+        pytest.skip("pagina heeft geen wisselbare weergave met inzetregel")
+    vink = pg.page.locator("[data-inzetregel-keuze]")
+    if not vink.is_checked():
+        pg.page.locator("label:has([data-inzetregel-keuze])").click()
+    knop.first.click()
+    pg.page.wait_for_timeout(300)
+    regel = pg.page.locator(".score-inzetregel:visible")
+    assert regel.count() >= 1, "inzetregel ontbreekt bij weergave partituur"
+    pg.page.locator("label:has([data-inzetregel-keuze])").click()
+    pg.page.wait_for_timeout(200)
+    assert pg.page.locator(".score-inzetregel:visible").count() == 0, "knop Inzetregel uit moet de regel weghalen"
+
+
 @pytest.mark.parametrize("adres", params("inzetregel", 2, en=("translit",)))
 def test_inzetregel_blijft_werken_bij_elke_transliteratiestand(bezoeker, adres):
     pg = bezoeker
