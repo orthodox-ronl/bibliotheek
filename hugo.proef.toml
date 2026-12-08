@@ -1,0 +1,31 @@
+# Alleen voor `scripts\bekijk.cmd`: legt de proefproducten over content-source.
+# Hugo vervangt de lijst mounts in zijn geheel, dus hier staan ook alle mounts uit
+# hugo.toml (test: scripts/test_bekijk.py). De proefmap staat bovenaan: wat daar
+# staat, wint van het bestand met dezelfde naam in content-source.
+
+[module]
+  [[module.mounts]]
+    source = "generated/proef/content"
+    target = "content"
+  [[module.mounts]]
+    source = "content-source"
+    target = "content"
+  [[module.mounts]]
+    source = "data"
+    target = "data"
+    files = ["! **.txt"]
+  [[module.mounts]]
+    source = "layouts"
+    target = "layouts"
+  [[module.mounts]]
+    source = "static"
+    target = "static"
+  [[module.mounts]]
+    source = "i18n"
+    target = "i18n"
+  [[module.mounts]]
+    source = "archetypes"
+    target = "archetypes"
+  [[module.mounts]]
+    source = "assets"
+    target = "assets"

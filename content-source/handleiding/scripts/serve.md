@@ -23,7 +23,8 @@ hosts falen), ververst het legacy bladermap-plaatje uit
 Open daarna **http://127.0.0.1:18732/**. Niet poort **1313** (lokaal
 gereserveerd), niet **18731** (VSA-demo). `serve` maakt geen
 catalogus-siblings en geen `index.md.pdf`, en controleert die
-bestanden niet.
+bestanden niet. Wil je een gewijzigde `.mvsa` zien voordat de CI geweest is,
+gebruik dan [bekijk](../bekijk/).
 
 Blad-PDF's: een PDF die lokaal is gemaakt wint altijd. Ontbreekt hij lokaal,
 dan komt hij van R2. `--r2 production` (standaard) neemt `production/`, de
@@ -49,5 +50,6 @@ eruitzien tijdens beheerwerk.
 
 # SEE ALSO
 
+- [bekijk](../bekijk/)
 - [check](../check/)
 - [build](../build/)

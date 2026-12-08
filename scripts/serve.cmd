@@ -48,6 +48,9 @@ if /I "%R2ENV%"=="development" (
   set "HUGO_CFG=hugo.toml"
 )
 echo Blad-PDF's: R2 %R2ENV%/ ^(lokale PDF's winnen^)
+REM scripts\bekijk.cmd zet BIEB_PROEF=1: dan liggen de proefproducten uit
+REM generated\proef\content\ over content-source heen. Gewoon serve doet dat niet.
+if "%BIEB_PROEF%"=="1" set "HUGO_CFG=%HUGO_CFG%,hugo.proef.toml"
 
 REM Poort 18732: niet 1313 (lokaal gereserveerd), niet 18731 (VSA-demo).
 hugo server ^
