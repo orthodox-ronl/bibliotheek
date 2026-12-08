@@ -35,6 +35,9 @@ R2-gegevens in `scripts\r2-env.cmd` nodig (zie
 [r2-pdf-upload](../r2-pdf-upload/)). Die lijst (`data\pdf-r2-development.json`)
 staat niet in git.
 
+Crasht Hugo zelf (een lange foutmelding die met `panic:` begint), dan start
+`serve` de site vanzelf opnieuw, hoogstens drie keer.
+
 # EXAMPLES
 
 ```cmd

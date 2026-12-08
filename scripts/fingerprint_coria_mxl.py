@@ -264,9 +264,22 @@ def add_missing(
     return added
 
 
+def remove_obsolete(dest_root: Path, keep: set[str]) -> None:
+    """Verwijder alleen wat niet meer nodig is.
+
+    Niet de hele map wissen en opnieuw vullen: draait ``serve`` ernaast, dan
+    krijgt Hugo honderden wijzigingen tegelijk te verwerken.
+    """
+    for path in dest_root.iterdir():
+        if path.name in keep:
+            continue
+        if path.is_dir():
+            shutil.rmtree(path)
+        else:
+            path.unlink()
+
+
 def main() -> int:
-    if DEST_ROOT.exists():
-        shutil.rmtree(DEST_ROOT)
     DEST_ROOT.mkdir(parents=True, exist_ok=True)
 
     mapping: dict[str, str] = {}
@@ -279,6 +292,8 @@ def main() -> int:
 
             atomic_write_bytes(target, payload)
         mapping[key] = f"{URL_PREFIX}/{fp}.musicxml"
+
+    remove_obsolete(DEST_ROOT, {Path(url).name for url in mapping.values()})
 
     from cli_style import atomic_write_json
 

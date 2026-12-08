@@ -51,13 +51,27 @@ REM generated\proef\content\ over content-source heen. Gewoon serve doet dat nie
 if "%BIEB_PROEF%"=="1" set "HUGO_CFG=%HUGO_CFG%,hugo.proef.toml"
 
 REM Poort 18732: niet 1313 (lokaal gereserveerd), niet 18731 (VSA-demo).
+set "HERSTART=0"
+:server
 hugo server ^
   --disableFastRender ^
   --cleanDestinationDir ^
   --bind 127.0.0.1 ^
   --port 18732 ^
   --config %HUGO_CFG%
-exit /b %ERRORLEVEL%
+set "RC=%ERRORLEVEL%"
+REM Code 2 = Hugo is zelf gecrasht ("panic", gezien als er veel bestanden
+REM tegelijk veranderen). Ctrl+C of een fout in de inhoud geeft een andere code.
+if not "%RC%"=="2" exit /b %RC%
+set /a HERSTART+=1
+if %HERSTART% GTR 3 (
+  echo.
+  echo Hugo is vier keer gecrasht; de site start niet meer vanzelf. Draai het commando opnieuw.
+  exit /b %RC%
+)
+echo.
+echo Hugo is gecrasht. De site start vanzelf opnieuw ^(poging %HERSTART% van 3^).
+goto server
 
 :usage
 echo.
