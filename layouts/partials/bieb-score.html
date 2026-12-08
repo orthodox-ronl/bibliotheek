@@ -351,17 +351,15 @@
     {{- $melodie = false -}}
   {{- end -}}
 {{- end -}}
-{{- /* VSA op het blad = inzetregel in de PDF (§2.5); pagina-acties toont dan
-     de keuze "Inzetregel". */ -}}
-{{- if and $heeftVsa (not $sectie) -}}
+{{- /* Kan er een inzet gegeven worden (1 stem of meer), dan toont pagina-acties de
+     keuze "Inzetregel", ook zonder PDF-download of VSA-weergave (§2.4/§2.5). */ -}}
+{{- if or $inzetSrc $melodie -}}
   {{- $viewer.Store.Set "inzetregelPdf" true -}}
 {{- end -}}
 {{- if or $inzetSrc $melodie }}
 <div class="score-inzet" data-inzet data-inzet-id="{{ $inzetId }}"{{ if $inzetSrc }} data-inzet-src="{{ $inzetSrc }}"{{ else }} data-inzet-midi="{{ $melodie.midi }}" data-inzet-noot="{{ $melodie.noot }}" data-inzet-do="{{ $melodie.do }}" data-inzet-mode="{{ $melodie.mode }}"{{ end }}><button type="button" class="score-inzet-speel" data-inzet-speel aria-pressed="false" title="{{ if $inzetSrc }}Beginnoten S, A, T, B laten horen{{ else }}Alleen de melodie: beginnoot laten horen{{ end }}">{{ if $inzetSrc }}Inzet{{ else }}Inzet 1 stem{{ end }}</button><button type="button" class="score-inzet-kies" data-inzet-kies aria-expanded="false" aria-label="Inzet instellen">±</button></div>
   {{- /* Op het scherm bij de knop Inzetregel; zelfde stukken als in de PDF. */ -}}
-  {{- if and $heeftVsa (not $sectie) (ne $uitdrukkelijk "partituur") }}
 <span class="score-inzetregel" hidden></span>
-  {{- end }}
 {{- end }}
 {{- if $schrift }}
 <div class="score-partituur" data-schrift="{{ $schrift }}">
