@@ -312,6 +312,65 @@
       return uit;
     }
 
+    function esc(t) {
+      return t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    /* Categorieen waarin een plek valt voor deze zoekterm (een plek kan er meer hebben). */
+    function categorieen(x, p) {
+      var e = x.e;
+      var cats = [];
+      var termen = p.syntax ? [p.needle] : p.woorden;
+      if (e.soort === "melding") cats.push("Foutmelding");
+      if (e.soort === "begrip") cats.push("Begrip");
+      if (e.soort === "naslag" && /^commando/i.test(e.kop)) cats.push("Commando");
+      else if (/\/scripts\//.test(e.url)) cats.push("Commando");
+      if (/^directive/i.test(e.kop) || (p.syntax && p.needle.charAt(0) === "@")) cats.push("Directive");
+      if (/\/werktrajecten\//.test(e.url)) cats.push("Werktraject");
+      var inCode = termen.some(function (t) {
+        return t && /\{\{[<%]/.test(x.codeL) && new RegExp("\\{\\{[<%]\\s*/?[^}]*" + esc(t)).test(x.codeL);
+      });
+      if (inCode || (p.syntax && p.needle.indexOf("{{") === 0)) cats.push("Shortcode");
+      var ext = termen.some(function (t) {
+        return t && t.length >= 2 && !p.syntax && new RegExp("\\." + esc(t) + "(?![\\p{L}\\p{N}])", "u").test(x.codeL + " " + x.tekstL);
+      });
+      if (ext) cats.push("Bestandsformaat");
+      if (e.soort === "naslag" && cats.indexOf("Commando") < 0 && cats.indexOf("Directive") < 0) cats.push("Naslag");
+      if (!cats.length) cats.push("Uitleg");
+      return cats;
+    }
+
+    /* Veel woorden (bijv. een geplakte foutmelding): minstens 60% moet voorkomen. */
+    function zoekRuim(p) {
+      var tokens = p.woorden.filter(function (w) {
+        return w.length >= 3;
+      });
+      if (tokens.length < 4) return [];
+      var uit = [];
+      entries.forEach(function (x) {
+        if (!filterOk(x, p.filters)) return;
+        woordenVan(x);
+        var raak = 0;
+        tokens.forEach(function (t) {
+          if (x.woorden.has(t) || pastAlt(x, t, false)) raak++;
+        });
+        if (raak / tokens.length < 0.6) return;
+        var score = raak * 10 + (x.e.soort === "melding" ? 40 : 0);
+        if (x.tekstV.indexOf(tokens.slice(0, 3).join(" ")) >= 0) score += 30;
+        var eerste = -1;
+        var lengte = 0;
+        for (var i = 0; i < tokens.length && eerste < 0; i++) {
+          var pos = x.tekstL.indexOf(tokens[i]);
+          if (pos >= 0) {
+            eerste = pos;
+            lengte = tokens[i].length;
+          }
+        }
+        uit.push({ e: x.e, score: score, snippet: snippet(x.e.tekst, x.tekstL, eerste, lengte), x: x });
+      });
+      return uit;
+    }
+
     function beperkPerPagina(lijst, max) {
       var teller = {};
       return lijst.filter(function (r) {
@@ -321,9 +380,10 @@
       });
     }
 
-    function zoek(invoer) {
+    function zoek(invoer, opties) {
+      opties = opties || {};
       var p = parseQuery(invoer);
-      if (p.leeg) return { modus: "leeg", p: p, resultaten: [], totaal: 0 };
+      if (p.leeg) return { modus: "leeg", p: p, resultaten: [], totaal: 0, categorieen: [] };
       var res;
       var modus;
       if (p.syntax) {
@@ -337,12 +397,39 @@
           res = zoekWoorden(p, true);
           if (res.length) modus = "woorden-typo";
         }
+        if (!res.length) {
+          res = zoekRuim(p);
+          if (res.length) modus = "woorden-ruim";
+        }
+      }
+      var byEntry = new Map();
+      entries.forEach(function (x) {
+        byEntry.set(x.e, x);
+      });
+      var teller = {};
+      res.forEach(function (r) {
+        r.cats = categorieen(byEntry.get(r.e), p);
+        r.cats.forEach(function (c) {
+          teller[c] = (teller[c] || 0) + 1;
+        });
+      });
+      var cats = Object.keys(teller)
+        .map(function (c) {
+          return { naam: c, aantal: teller[c] };
+        })
+        .sort(function (a, b) {
+          return b.aantal - a.aantal;
+        });
+      if (opties.cat) {
+        res = res.filter(function (r) {
+          return r.cats.indexOf(opties.cat) >= 0;
+        });
       }
       res.sort(function (a, b) {
         return b.score - a.score;
       });
       var totaal = res.length;
-      return { modus: modus, p: p, resultaten: beperkPerPagina(res, 3), totaal: totaal };
+      return { modus: modus, p: p, resultaten: beperkPerPagina(res, 3), totaal: totaal, categorieen: cats };
     }
 
     return { zoek: zoek };

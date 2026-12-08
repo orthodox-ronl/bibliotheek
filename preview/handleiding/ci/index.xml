@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Wat doet de CI on Bibliotheek</title><link>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/ci/</link><description>Recent content in Wat doet de CI on Bibliotheek</description><generator>Hugo</generator><language>nl</language><atom:link href="https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/ci/index.xml" rel="self" type="application/rss+xml"/><item><title>UI-tests: welke knoppen worden getest</title><link>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/ci/ui-tests/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/ci/ui-tests/</guid><description>&lt;!-- Deze pagina wordt gemaakt door scripts/ui_testoverzicht.py uit tests/ui/knoppen.py.
+ Niet met de hand wijzigen: pas het register aan en draai het script opnieuw. --&gt;
+&lt;h1 id="ui-tests-welke-knoppen-worden-getest"&gt;UI-tests: welke knoppen worden getest&lt;/h1&gt;
+&lt;p&gt;De UI-tests openen de gebouwde site in een echte browser (Chromium, zonder
+beeldscherm) en bedienen de knoppen zoals een koorlid dat doet. Zo merkt de CI
+op dat een wijziging in de site een knop heeft stukgemaakt, ook als de
+bouw zelf slaagt. De tests staan in de map &lt;code&gt;tests\ui&lt;/code&gt;.&lt;/p&gt;</description></item></channel></rss>
