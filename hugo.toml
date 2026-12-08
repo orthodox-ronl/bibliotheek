@@ -32,6 +32,8 @@ ignoreFiles = [
   [[module.mounts]]
     source = "content-source"
     target = "content"
+    # content-source/input is voor beheerders (werkbank): nooit op de site.
+    files = ["! input/**"]
   [[module.mounts]]
     source = "data"
     target = "data"

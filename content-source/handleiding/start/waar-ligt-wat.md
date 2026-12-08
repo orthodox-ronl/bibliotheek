@@ -9,6 +9,7 @@ weight: 20
 {{< cue >}}
 - Input: `content-source\input\<herkomst>\` (originele bestandsnaam mag spaties hebben)
 - Tussenwerk: `content-source\input\_werk\<stam>\` (publicatiestam; alleen op jouw pc, niet in git)
+- **`input` komt nooit op de site** (ook niet als menu of pagina): Hugo slaat die map over. Het is alleen een werkplek voor beheerders; je mag je ruwe bestanden net zo goed in een map buiten de repo bewaren.
 - Catalogus: `content-source\catalogus\<zangstuk>\<variant>\<uitvoeringsvorm>\` — **geen spaties** in bestandsnamen
 - Koormap: `content-source\koormappen\hemelum\liturgie-zondag\` of
   `liturgie-weekdagen\` — sectie-`_index.md` of slot-`index.md` + `bieb`
