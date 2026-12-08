@@ -553,4 +553,23 @@ helpen om te zien wat er nog moet gebeuren.&lt;/p&gt;
 &lt;h2 id="speciale-lijsten"&gt;Speciale lijsten&lt;/h2&gt;
 &lt;p&gt;Onder &lt;a href="https://orthodox-ronl.github.io/bibliotheek/preview/overzichten/speciaal/"&gt;Speciaal&lt;/a&gt;
  staan lijsten voor beheerders, in de
-stijl van de &amp;ldquo;speciale pagina&amp;rsquo;s&amp;rdquo; van Wikipedia.&lt;/p&gt;</description></item></channel></rss>
+stijl van de &amp;ldquo;speciale pagina&amp;rsquo;s&amp;rdquo; van Wikipedia.&lt;/p&gt;</description></item><item><title>Frontmatter-sleutels</title><link>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/start/frontmatter-sleutels/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/start/frontmatter-sleutels/</guid><description>&lt;h1 id="frontmatter-sleutels"&gt;Frontmatter-sleutels&lt;/h1&gt;
+&lt;p&gt;&lt;strong&gt;Frontmatter&lt;/strong&gt; is het blokje bovenin een bestand, tussen twee regels met
+&lt;code&gt;---&lt;/code&gt;. Daar staan sleutels als &lt;code&gt;weergave:&lt;/code&gt; of &lt;code&gt;publicatiestatus:&lt;/code&gt; met een
+waarde erachter. Deze pagina zegt per sleutel wat hij doet en welke waarden
+mogen.&lt;/p&gt;
+&lt;p&gt;Zoek je in de &lt;a href="../zoeken-in-de-handleiding/"&gt;handleiding&lt;/a&gt;
+ op een sleutel
+(met of zonder dubbele punt, bijvoorbeeld &lt;code&gt;weergave&lt;/code&gt; of &lt;code&gt;weergave:&lt;/code&gt;), dan
+komt het kopje van die sleutel bovenaan.&lt;/p&gt;
+&lt;p&gt;Er zijn drie plekken waar frontmatter staat:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;in een &lt;strong&gt;&lt;code&gt;.vsa&lt;/code&gt; of &lt;code&gt;.mvsa&lt;/code&gt;&lt;/strong&gt;: wat het stuk &lt;em&gt;is&lt;/em&gt; (soort, toon, taal, bron);&lt;/li&gt;
+&lt;li&gt;in de &lt;strong&gt;&lt;code&gt;index.md&lt;/code&gt; van een uitvoeringsvorm&lt;/strong&gt;: hoe de pagina zich gedraagt
+(weergave, publicatiestatus, gebreken);&lt;/li&gt;
+&lt;li&gt;op &lt;strong&gt;elke pagina&lt;/strong&gt;: titel en volgorde in menu&amp;rsquo;s.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Welke sleutels in een &lt;code&gt;.vsa&lt;/code&gt; mogen staan, bepaalt
+&lt;code&gt;docs/specs/vsa-frontmatter.md&lt;/code&gt;; sleutels die daar niet staan worden door
+&lt;a href="../../scripts/frontmatter-canoniek/"&gt;frontmatter-canoniek&lt;/a&gt;
+ weggehaald.&lt;/p&gt;</description></item></channel></rss>
