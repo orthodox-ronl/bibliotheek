@@ -33,15 +33,17 @@ permissions:
   contents: write
 
 # Twee jobs. «build» (controle + bouw) draait per tak en mag naast andere
-# takken lopen; een nieuwere push op dezelfde tak vervangt de oudere run
-# (behalve op main). Alleen «publish» schrijft naar gh-pages en staat daarom in
+# takken lopen. Op een werktak vervangt een nieuwere push de oudere run. Op
+# development en main loopt de run af; hooguit een run wacht, en een nog
+# nieuwere push vervangt alleen die wachtende (die bevat dan alles samen).
+# Alleen «publish» schrijft naar gh-pages en staat daarom in
 # één gedeelde groep (cancel-in-progress: false — anders kan een development/
 # branch-push de productie-deploy van main afbreken, gebeurd bij M20).
 # De vereiste PR-check is «Build and deploy» (= build) en wordt dus niet meer
 # geannuleerd doordat een andere tak aan de beurt is.
 concurrency:
   group: build-${{ github.ref }}
-  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' && github.ref != 'refs/heads/development' }}
 
 jobs:
   build:
