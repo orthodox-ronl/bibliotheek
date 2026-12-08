@@ -137,7 +137,7 @@ Een stuk over de volle breedte verandert niet. Een andere waarde dan
 Zet `@sectie-id` achter het id om alleen die sectie van een `.mvsa` te tonen:
 
 ```markdown
-{{</* bieb id="ektinia/vrede/hemelum@openingsfrase" /*/>}}
+{{</* bieb id="zangstuk/variant/uitvoeringsvorm@sectie-id" /*/>}}
 ```
 
 Alleen een `@sectie` uit de bron kan; een `@blok` van het speelplan kan niet.
