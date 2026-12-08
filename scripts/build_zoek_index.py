@@ -175,7 +175,7 @@ def _lyric_sources_in_dir(leaf_dir: Path) -> list[Path]:
             continue
         # Afgeleide notatie is geen tekstbron: ``{stam}.vsa.mvsa`` (schets uit .vsa)
         # en ``{stam}.mscz.mvsa`` (importvorm). Zie docs/catalogus-notatiebron.md.
-        if name.endswith((".vsa.mvsa", ".mscz.mvsa")):
+        if name.endswith((".vsa.mvsa", ".mscz.mvsa", ".mvsa.vsa")):
             continue
         if suf == ".mscz" and is_print_mscz(path):
             continue

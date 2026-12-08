@@ -47,6 +47,7 @@ from product_meta import (
     utc_now_iso,
 )
 from product_regen import RegenPolicy, mxl_contract_ok, need_regen
+from score_filenames import is_afgeleide_vsa
 from street_consumer_stamps import restamp_after_street_products
 from street_meta import stamp_ok_or_meta, write_products_meta
 from translit_svg_products import (
@@ -113,7 +114,7 @@ def collect_vsa(root: Path) -> list[Path]:
     for path in list_source_paths(root, pattern="*.vsa"):
         if path.suffix.lower() != ".vsa":
             continue
-        if path.name.lower().endswith(".syl.vsa"):
+        if path.name.lower().endswith(".syl.vsa") or is_afgeleide_vsa(path):
             continue
         if not catalog_eligible(path, folder_is_handmatig=folder_is_handmatig):
             continue

@@ -62,7 +62,7 @@ def collect_lyric_sources(root: Path) -> list[Path]:
         if suf not in {".vsa", ".mvsa", ".mscz"}:
             continue
         name = path.name.lower()
-        if name.endswith(".syl.vsa"):
+        if name.endswith((".syl.vsa", ".mvsa.vsa")):
             continue
         if name.endswith(".mscz.mvsa"):
             continue

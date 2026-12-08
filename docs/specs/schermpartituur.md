@@ -113,6 +113,33 @@ PDF die bij de knoppen past (niets daarvan wordt onthouden na herladen).
   geeft Hugo een waarschuwing en meldt `check` een probleem. Wordt de grens
   geraakt: eerst opnieuw overleggen, niet stilzwijgend verhogen.
 
+### 2.1a VSA-weergave op verzoek (stuk met alleen een `.mvsa`)
+
+Een uitvoeringsvorm met een `.mvsa` en zonder eigen `.vsa` heeft standaard
+alleen een partituur. Vraagt een pagina om streepjesnotatie, dan wordt die uit
+de `.mvsa` gemaakt: `{stam}.mvsa.vsa`, met `.vsa.svg`, de translit-SVG's en
+`.vsa.products-meta.json`. De `.mvsa` blijft de enige bron die iemand bewerkt.
+
+**Vragen** is: `weergave="vsa"` of `schrift=` op `bieb` / `muziek`, of
+`weergave: vsa` in de blad-`index.md` van de uitvoeringsvorm. Niet: de
+standaardkeuze `vsa`, en niet een `@sectie`. Pagina's onder `input` en
+`handleiding` tellen niet mee.
+
+Vaste grenzen:
+
+1. **Alleen op de plek die vraagt.** Elders (ook op de catalogusbladzijde)
+   verandert er niets: geen extra knop, bron of download.
+2. **Geen keten.** Uit `{stam}.mvsa.vsa` komen alleen plaatjes; geen mxl,
+   audio, lyrics, zoektekst of mvsa.
+3. **Opruimen.** Vraagt geen pagina er meer om, dan verwijdert `fix` de
+   bestanden. In CI houdt een overgebleven bestand de publicatie niet tegen;
+   een gevraagd maar ontbrekend bestand wel.
+
+Maken: `fix` / `products`; `pdf.cmd` en `serve.cmd` maken zelf wat ontbreekt.
+Code: `scripts/vsa_op_verzoek.py` (enige plek die bepaalt of er gevraagd
+wordt), spoor `mvsa` in `scripts/plan.py`; regressie:
+`scripts/test_vsa_op_verzoek.py`.
+
 ### 2.2 Tekenketen: Standaard SVG ↔ Noten ↔ Noten + VSA
 
 Op **catalogus**-bladen staat in **{}** één platte lijst gewone knoppen: per

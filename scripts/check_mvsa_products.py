@@ -27,6 +27,7 @@ from product_meta import (
     source_sha256,
 )
 from street_meta import issues_from_meta_or
+import vsa_op_verzoek
 from fix_cmds import products_fix_cmd
 from sync_mvsa_products import (
     DEFAULT_ROOT,
@@ -272,6 +273,29 @@ def _append_sectie_issues(
             )
 
 
+def _append_weergave_issues(issues: list[Issue], mvsa: Path) -> None:
+    """VSA-weergave op verzoek (``{stam}.mvsa.vsa`` + plaatjes)."""
+    vsa = vsa_op_verzoek.afgeleid_pad(mvsa)
+    aanwezig = vsa_op_verzoek.bestanden(mvsa)
+    if vsa_op_verzoek.is_gevraagd(mvsa):
+        if not vsa.is_file():
+            issues.append(
+                Issue(
+                    "missing_weergave_vsa",
+                    _rel(vsa),
+                    "Een pagina vraagt weergave=\"vsa\" of schrift=, maar het VSA-plaatje ontbreekt",
+                )
+            )
+        elif not vsa_op_verzoek.is_vers(mvsa):
+            issues.append(
+                Issue("stale_weergave_vsa", _rel(vsa), "VSA-plaatje ouder dan de .mvsa of onvolledig")
+            )
+    elif aanwezig:
+        issues.append(
+            Issue("unused_weergave_vsa", _rel(aanwezig[0]), "Geen pagina vraagt deze VSA-weergave meer")
+        )
+
+
 def check_one(
     mvsa: Path, *, sectie_refs: dict[str, set[str]] | None = None
 ) -> FolderStatus:
@@ -291,6 +315,7 @@ def check_one(
     if not issues:
         _append_svg_issues(issues, mvsa, digest)
     _append_sectie_issues(issues, mvsa, digest, refs)
+    _append_weergave_issues(issues, mvsa)
     from ci_producten import WACHT_OP_CI, splits_issues
 
     issues, wacht = splits_issues("mvsa", issues)
@@ -378,6 +403,12 @@ def main() -> int:
     )
 
     if not bad:
+        return 0
+    # Een overgebleven VSA-weergave is rommel, geen reden om de publicatie
+    # tegen te houden; lokaal ruimt fix hem op.
+    if os.environ.get("GITHUB_ACTIONS", "").strip().lower() == "true" and all(
+        i.kind == "unused_weergave_vsa" for s in bad for i in s.issues
+    ):
         return 0
     if args.warn_only:
         return 0

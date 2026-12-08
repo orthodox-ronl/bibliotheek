@@ -52,7 +52,7 @@ def try_find_notation_source(catalogus: Path, uv_id: str) -> Path | None:
     )
     if mvsas:
         return mvsas[0]
-    vsas = sorted(leaf.glob("*.vsa"))
+    vsas = sorted(p for p in leaf.glob("*.vsa") if not p.name.lower().endswith(".mvsa.vsa"))
     if vsas:
         return vsas[0]
     from score_filenames import is_derived_mscz, is_print_mscz

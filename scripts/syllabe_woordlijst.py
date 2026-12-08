@@ -80,7 +80,7 @@ def collect_review_words(catalogus: Path) -> tuple[list[str], int, list[str]]:
     """Retourneert (gesorteerde woorden, aantal bestanden, foutpaden)."""
     words: set[str] = set()
     errors: list[str] = []
-    files = sorted(catalogus.rglob("*.vsa"))
+    files = sorted(p for p in catalogus.rglob("*.vsa") if not p.name.endswith(".mvsa.vsa"))
     for path in files:
         try:
             text = path.read_text(encoding="utf-8")

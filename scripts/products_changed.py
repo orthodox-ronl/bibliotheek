@@ -148,6 +148,8 @@ def kinds_for_source(rel: str) -> tuple[str, ...] | None:
         return ("import",)
     if name.endswith(".mvsa"):
         return ("mvsa", "audio", "lyrics")
+    if name.endswith(".mvsa.vsa"):
+        return None  # afgeleid van de .mvsa
     if name.endswith(".vsa"):
         return ("vsa", "audio", "lyrics")
     if name.endswith(".mscz"):

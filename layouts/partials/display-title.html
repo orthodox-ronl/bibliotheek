@@ -28,7 +28,7 @@
 {{- with $uvLabel -}}{{- $fromId = printf "%s (%s)" $fromId . -}}{{- end -}}
 {{- $hint := "" -}}
 {{- $sources := slice -}}
-{{- range .Resources.Match "*.vsa" -}}{{- $sources = $sources | append . -}}{{- end -}}
+{{- range .Resources.Match "*.vsa" -}}{{- if not (strings.HasSuffix (lower .Name) ".mvsa.vsa") -}}{{- $sources = $sources | append . -}}{{- end -}}{{- end -}}
 {{- range .Resources.Match "*.mvsa" -}}{{- $sources = $sources | append . -}}{{- end -}}
 {{- with index $sources 0 -}}
   {{- $body := .Content -}}

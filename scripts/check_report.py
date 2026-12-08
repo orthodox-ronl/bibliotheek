@@ -125,6 +125,10 @@ KIND_UITLEG: dict[str, tuple[str, str]] = {
         "Het taalbestand van de bron klopt niet.",
         "Corrigeer het taalbestand volgens de melding, of maak het opnieuw met het fix-commando.",
     ),
+    "unused_weergave_vsa": (
+        "Er staat nog een VSA-weergave (…mvsa.vsa) waar geen enkele pagina meer om vraagt.",
+        "Ruim hem op: voer het fix-commando hieronder uit.",
+    ),
     "template_error": (
         "De bron noemt een formule-template die niet bestaat of niet geldig is.",
         "Corrigeer of verwijder de regel `template:` in de bron (zie `vsa validate`).",
@@ -243,6 +247,7 @@ _OBJECT_NAAM = {
     "lyrics": "Het tekstbestand (lyrics)",
     "mscz": "Het MuseScore-bestand (.mscz)",
     "mvsa": "Het afgeleide mvsa-bestand",
+    "weergave_vsa": "De VSA-weergave (…mvsa.vsa) die een pagina vraagt",
     "sectie_from_ir": "Het schermpartituur-bestand van een @sectie",
     "sectie_svg": "Het notenplaatje van een @sectie",
     "sectie_translit_svg": "Het transliteratie-notenplaatje van een @sectie",

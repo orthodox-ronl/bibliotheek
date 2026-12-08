@@ -57,6 +57,7 @@ from product_meta import (
 )
 from product_regen import RegenPolicy, list_source_paths, mxl_contract_ok
 from street_consumer_stamps import restamp_after_street_products
+import vsa_op_verzoek
 from street_meta import (
     meta_has_svg_product,
     meta_ok,
@@ -632,6 +633,19 @@ class MvsaKind:
                     needs_musescore=False,
                 )
             )
+        gevraagd = vsa_op_verzoek.is_gevraagd(source)
+        if gevraagd or vsa_op_verzoek.bestanden(source):
+            # Niet (meer) gevraagd maar wel aanwezig: telt als verouderd,
+            # sync haalt de bestanden dan weg.
+            slots.append(
+                ProductSlot(
+                    path=vsa_op_verzoek.afgeleid_pad(source),
+                    exists=bool(vsa_op_verzoek.bestanden(source)),
+                    stamp_ok=gevraagd and vsa_op_verzoek.is_vers(source),
+                    contract_ok=None,
+                    needs_musescore=False,
+                )
+            )
         return slots
 
     def sync(self, source: Path, *, need: Sequence[bool], dry_run: bool) -> None:
@@ -648,6 +662,8 @@ class MvsaKind:
         need_translit_mxl = False
         if expects_translit_mxl(source):
             need_translit_mxl = bool(need[idx]) if len(need) > idx else False
+            idx += 1
+        need_weergave = bool(need[idx]) if len(need) > idx else False
         if (
             need_mxl
             or need_svg
@@ -665,6 +681,11 @@ class MvsaKind:
                 need_translit_svg=need_translit_svg,
                 need_translit_mxl=need_translit_mxl,
             )
+        if need_weergave:
+            if vsa_op_verzoek.is_gevraagd(source):
+                vsa_op_verzoek.maak(source, dry_run=dry_run)
+            else:
+                vsa_op_verzoek.verwijder(source, dry_run=dry_run)
 
 
 KIND = MvsaKind()

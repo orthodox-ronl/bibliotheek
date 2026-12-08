@@ -236,6 +236,7 @@
     {{- end -}}
   {{- end -}}
   {{- range $score.Resources.Match "*.vsa" -}}
+    {{- if strings.HasSuffix (lower .Name) ".mvsa.vsa" -}}{{- continue -}}{{- end -}}
     {{- $meta := partial "product-representatie-label.html" (dict "name" .Name "score" $score) -}}
     {{- $extra := printf "data-bron-href=%q data-bron-key=%q" .RelPermalink .Name -}}
     {{- $bronItems = $bronItems | append (dict "href" .RelPermalink "label" "Bron (vsa)" "detail" $meta.detail "id" $meta.id "class" "score-bron-show" "extra" $extra) -}}
@@ -263,10 +264,10 @@
 {{- range $score.Resources -}}
   {{- $n := lower .Name -}}
   {{- $kettingSvg := or (strings.Contains $n ".mvsa.mscz.") (strings.Contains $n ".vsa.mscz.") (strings.Contains $n ".mscz.mscz.") -}}
-  {{- if and (not $kettingSvg) (or (strings.HasSuffix $n ".mvsa.svg") (strings.HasSuffix $n ".vsa.svg") (strings.HasSuffix $n ".mscz.svg")) -}}
+  {{- if and (not $kettingSvg) (not (strings.Contains $n ".mvsa.vsa.")) (or (strings.HasSuffix $n ".mvsa.svg") (strings.HasSuffix $n ".vsa.svg") (strings.HasSuffix $n ".mscz.svg")) -}}
     {{- $hasSchermSvg = true -}}
   {{- end -}}
-  {{- if and (not $kettingSvg) (strings.HasSuffix $n ".vsa.svg") (not (strings.Contains $n ".vsa.mvsa.")) -}}
+  {{- if and (not $kettingSvg) (strings.HasSuffix $n ".vsa.svg") (not (strings.Contains $n ".vsa.mvsa.")) (not (strings.Contains $n ".mvsa.vsa.")) -}}
     {{- $hasNotatieSvg = true -}}
   {{- end -}}
   {{- if or (strings.HasSuffix $n ".from-ir.musicxml") (and (not $kettingSvg) (or (strings.HasSuffix $n ".mvsa.svg") (strings.HasSuffix $n ".mscz.svg") (strings.Contains $n ".vsa.mvsa."))) -}}
@@ -280,10 +281,10 @@
       {{- if not .IsDir -}}
         {{- $nl := lower .Name -}}
         {{- $kettingSvg := or (strings.Contains $nl ".mvsa.mscz.") (strings.Contains $nl ".vsa.mscz.") (strings.Contains $nl ".mscz.mscz.") -}}
-        {{- if and (not $kettingSvg) (or (strings.HasSuffix $nl ".mvsa.svg") (strings.HasSuffix $nl ".vsa.svg") (strings.HasSuffix $nl ".mscz.svg")) -}}
+        {{- if and (not $kettingSvg) (not (strings.Contains $nl ".mvsa.vsa.")) (or (strings.HasSuffix $nl ".mvsa.svg") (strings.HasSuffix $nl ".vsa.svg") (strings.HasSuffix $nl ".mscz.svg")) -}}
           {{- $hasSchermSvg = true -}}
         {{- end -}}
-        {{- if and (not $kettingSvg) (strings.HasSuffix $nl ".vsa.svg") (not (strings.Contains $nl ".vsa.mvsa.")) -}}
+        {{- if and (not $kettingSvg) (strings.HasSuffix $nl ".vsa.svg") (not (strings.Contains $nl ".vsa.mvsa.")) (not (strings.Contains $nl ".mvsa.vsa.")) -}}
           {{- $hasNotatieSvg = true -}}
         {{- end -}}
         {{- if or (strings.HasSuffix $nl ".from-ir.musicxml") (and (not $kettingSvg) (or (strings.HasSuffix $nl ".mvsa.svg") (strings.HasSuffix $nl ".mscz.svg") (strings.Contains $nl ".vsa.mvsa."))) -}}

@@ -93,7 +93,7 @@ def collect_audio_jobs(root: Path) -> list[AudioJob]:
             require_no_spaces(path)
             jobs.append(AudioJob(path, SOURCE_KIND_PARTITUUR))
         elif suffix == ".vsa":
-            if name.endswith(".syl.vsa"):
+            if name.endswith((".syl.vsa", ".mvsa.vsa")):
                 continue
             require_no_spaces(path)
             jobs.append(AudioJob(path, SOURCE_KIND_VSA))

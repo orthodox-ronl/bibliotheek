@@ -40,6 +40,7 @@
     {{- end -}}
   {{- end -}}
   {{- range $p.Resources.Match "*.vsa" -}}
+    {{- if strings.HasSuffix (lower .Name) ".mvsa.vsa" -}}{{- continue -}}{{- end -}}
     {{- $text := "" -}}
     {{- if $dir -}}
       {{- $srcPath := printf "content-source/%s/%s" $dir .Name -}}
@@ -206,6 +207,39 @@
     {{- end -}}
   {{- end -}}
 {{- end -}}
+{{- /* VSA-weergave op verzoek (schermpartituur §2.1a): {stam}.mvsa.vsa.* telt
+       alleen op een plek die om vsa of schrift= vraagt en geen eigen .vsa
+       heeft; dan tellen alleen die plaatjes. Overal elders doen ze niet mee. */ -}}
+{{- $gevraagd := lower (strings.TrimSpace (printf "%s" (.weergave | default ($p.Params.weergave | default "")))) -}}
+{{- $eigenVsa := false -}}
+{{- $opVerzoekAanwezig := false -}}
+{{- range $musicSvgs -}}
+  {{- $n := lower . -}}
+  {{- if strings.Contains $n ".mvsa.vsa." -}}
+    {{- $opVerzoekAanwezig = true -}}
+  {{- else if and (strings.HasSuffix $n ".vsa.svg") (not (strings.Contains $n ".vsa.mvsa.")) -}}
+    {{- $eigenVsa = true -}}
+  {{- end -}}
+{{- end -}}
+{{- $opVerzoek := false -}}
+{{- if and (not $sectie) (not $eigenVsa) $opVerzoekAanwezig (or .schrift (eq $gevraagd "vsa")) -}}
+  {{- $opVerzoek = true -}}
+{{- end -}}
+{{- $houd := slice -}}
+{{- range $musicSvgs -}}{{- if eq (strings.Contains (lower .) ".mvsa.vsa.") $opVerzoek -}}{{- $houd = $houd | append . -}}{{- end -}}{{- end -}}
+{{- $musicSvgs = $houd -}}
+{{- $houd = slice -}}
+{{- range $musicSvgsTranslitLatn -}}{{- if eq (strings.Contains (lower .) ".mvsa.vsa.") $opVerzoek -}}{{- $houd = $houd | append . -}}{{- end -}}{{- end -}}
+{{- $musicSvgsTranslitLatn = $houd -}}
+{{- $houd = slice -}}
+{{- range $musicSvgsTranslitCyrl -}}{{- if eq (strings.Contains (lower .) ".mvsa.vsa.") $opVerzoek -}}{{- $houd = $houd | append . -}}{{- end -}}{{- end -}}
+{{- $musicSvgsTranslitCyrl = $houd -}}
+{{- $houd = slice -}}
+{{- range $musicSvgsTranslitBeide -}}{{- if eq (strings.Contains (lower .) ".mvsa.vsa.") $opVerzoek -}}{{- $houd = $houd | append . -}}{{- end -}}{{- end -}}
+{{- $musicSvgsTranslitBeide = $houd -}}
+{{- $houd = slice -}}
+{{- range $vsas -}}{{- if not (strings.HasSuffix (lower .) ".mvsa.vsa") -}}{{- $houd = $houd | append . -}}{{- end -}}{{- end -}}
+{{- $vsas = $houd -}}
 {{- if and $sectie (eq (len $musicSvgs) 0) (eq (len $fromIrPlain) 0) -}}
   {{- errorf "%s: geen sectie-product voor @sectie %q (verwacht sibling *.mvsa@%s.svg of *.mvsa@%s.from-ir.musicxml). Oplossing: scripts\\products.cmd --kinds mvsa (genereert alleen gerefereerde secties)." $loc $sectie $sectie $sectie -}}
 {{- end -}}
@@ -260,7 +294,7 @@
   {{- $uitdrukkelijk = $vanBlad -}}
 {{- end -}}
 {{- if or (and (eq $uitdrukkelijk "vsa") (not $heeftVsa) $heeftPartituur) (and (eq $uitdrukkelijk "partituur") (not $heeftPartituur) $heeftVsa) -}}
-  {{- errorf "%s: weergave %q gevraagd, maar %s heeft die niet. Oplossing: kies de andere weergave of maak het ontbrekende plaatje (scripts\\products.cmd)." $loc $uitdrukkelijk $p.RelPermalink -}}
+  {{- errorf "%s: weergave %q gevraagd, maar %s heeft die niet. Oplossing: draai scripts\\fix.cmd (maakt het ontbrekende plaatje), of kies de andere weergave." $loc $uitdrukkelijk $p.RelPermalink -}}
 {{- end -}}
 {{- /* Wisselbaar: beide schermplaatjes (zelfde regel als scripts/weergave.py).
      De pagina-download telt de stukken in documentvolgorde. */ -}}
@@ -295,7 +329,7 @@
     {{- end -}}
   {{- end -}}
   {{- if not $vastSvgs -}}
-    {{- errorf "%s: schrift=%q gevraagd, maar %s heeft geen .vsa-plaatje. Oplossing: laat schrift weg." $loc $schrift $p.RelPermalink -}}
+    {{- errorf "%s: schrift=%q gevraagd, maar %s heeft geen .vsa-plaatje. Oplossing: draai scripts\\fix.cmd (bij een stuk met een .mvsa maakt die het plaatje), of laat schrift weg." $loc $schrift $p.RelPermalink -}}
   {{- end -}}
 {{- end -}}
 {{- $wisselbaar := false -}}

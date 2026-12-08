@@ -12,6 +12,8 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
+from score_filenames import is_afgeleide_vsa
+
 VSA = "vsa"
 PARTITUUR = "partituur"
 WEERGAVEN = (VSA, PARTITUUR)
@@ -50,7 +52,8 @@ def bronnen_per_weergave(leaf: Path) -> dict[str, Path]:
     for svg in leaf.glob("*.svg"):
         soort = soort_van_svg(svg.name)
         source = svg.with_name(svg.name[: -len(".svg")])
-        if soort and source.is_file():
+        # Een VSA-weergave op verzoek telt alleen waar de plek erom vraagt.
+        if soort and source.is_file() and not is_afgeleide_vsa(source):
             found.setdefault(soort, []).append(source)
     return {soort: min(paths, key=_rang) for soort, paths in found.items()}
 

@@ -49,7 +49,11 @@ def _rel(path: Path) -> str:
 def collect_sources(root: Path) -> list[Path]:
     if root.is_file():
         return [root]
-    return sorted(p for p in root.rglob("*") if p.suffix in {".vsa", ".mvsa"})
+    return sorted(
+        p
+        for p in root.rglob("*")
+        if p.suffix in {".vsa", ".mvsa"} and not p.name.lower().endswith(".mvsa.vsa")
+    )
 
 
 def check_one(source: Path) -> TaalStatus:

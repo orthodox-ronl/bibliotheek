@@ -650,7 +650,9 @@ def derived_leaf_title(
     if source_paths:
         paths.extend(source_paths)
     if leaf_dir is not None and leaf_dir.is_dir():
-        paths.extend(sorted(leaf_dir.glob("*.vsa")))
+        paths.extend(
+            sorted(p for p in leaf_dir.glob("*.vsa") if not p.name.endswith(".mvsa.vsa"))
+        )
         paths.extend(sorted(leaf_dir.glob("*.mvsa")))
     _z, _v, uv = parse_id(ident)
     uv_label = uitvoeringsvorm_link_title(uv)

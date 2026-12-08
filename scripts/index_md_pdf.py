@@ -36,9 +36,11 @@ _SCRIPTS = Path(__file__).resolve().parent
 if str(_SCRIPTS) not in sys.path:
     sys.path.insert(0, str(_SCRIPTS))
 
+import vsa_op_verzoek  # noqa: E402
 import weergave  # noqa: E402
 from catalogus_root import inwendig_id, uiterlijk_pad  # noqa: E402
 from inzet_regel import inzet_bron, inzet_regel  # noqa: E402
+from score_filenames import is_afgeleide_vsa  # noqa: E402
 from pdf_mdparse import (  # noqa: E402,F401  (stap 10: namen blijven hier importeerbaar)
     _ID,
     _KOP_ALIGNS,
@@ -197,6 +199,10 @@ class MusicItem:
             return self.source
         if self.schrift:
             return _vsa_bron(self.uv_id, self.schrift)
+        if not _ref_sectie(self.uv_id):
+            op_verzoek = _vsa_op_verzoek_bron(self.uv_id, self.weergave)
+            if op_verzoek:
+                return op_verzoek
         return find_notation_source(self.uv_id)
 
 
@@ -245,11 +251,26 @@ class PageFlow:
         )
 
 
+def _vsa_op_verzoek_bron(uv_id: str, gevraagd: str | None) -> Path | None:
+    """``{stam}.mvsa.vsa`` als deze plek ``vsa`` vraagt en de map alleen ``.mvsa`` heeft.
+
+    Het bestand hoeft nog niet te bestaan: zo kent het plan de PDF al vóór
+    ``fix`` het maakt.
+    """
+    leaf = _leaf_dir(uv_id)
+    if not leaf.is_dir() or (gevraagd or weergave.blad_weergave(leaf)) != weergave.VSA:
+        return None
+    mvsa = vsa_op_verzoek.mvsa_bron_van_leaf(leaf)
+    return vsa_op_verzoek.afgeleid_pad(mvsa) if mvsa else None
+
+
 def _vsa_bron(uv_id: str, schrift: str) -> Path:
     """Bron van het .vsa-plaatje, voor een stuk met ``schrift=``."""
     if _ref_sectie(uv_id):
         raise ValueError(f'schrift="{schrift}" kan niet bij een @sectie: {uv_id}')
-    bron = weergave.bronnen_per_weergave(_leaf_dir(uv_id)).get(weergave.VSA)
+    bron = weergave.bronnen_per_weergave(_leaf_dir(uv_id)).get(
+        weergave.VSA
+    ) or _vsa_op_verzoek_bron(uv_id, weergave.VSA)
     if bron is None or bron.suffix.lower() != ".vsa":
         raise ValueError(
             f'schrift="{schrift}" gevraagd, maar {uv_id} heeft geen .vsa-plaatje'
@@ -2037,6 +2058,16 @@ def _compose_flow_svg(
                 src.close()
 
 
+def _maak_vsa_op_verzoek(flows: list[PageFlow]) -> None:
+    """Ontbrekende of verouderde ``.mvsa.vsa`` van dit blad eerst maken."""
+    for src in _flow_sources(flows):
+        if not is_afgeleide_vsa(src):
+            continue
+        mvsa = src.with_name(src.name[: -len(".vsa")])
+        if not vsa_op_verzoek.is_vers(mvsa):
+            vsa_op_verzoek.maak(mvsa)
+
+
 def build_one(md_path: Path, *, force: bool = False) -> Path | None:
     md_path = md_path.resolve()
     out = _pagina_pdf_out_path(md_path)
@@ -2087,6 +2118,7 @@ def build_one(md_path: Path, *, force: bool = False) -> Path | None:
     stukken = wisselbare_stukken(flows)
     standaard = [s.standaard for s in stukken]
     eerste = flows_met_keuzes(flows, standaard)
+    _maak_vsa_op_verzoek(eerste)
     combinaties = weergave.andere_combinaties(stukken)
     if len(stukken) > weergave.MAX_WISSELBAAR:
         info(

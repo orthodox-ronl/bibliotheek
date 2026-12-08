@@ -71,7 +71,7 @@
     {{- end -}}
   {{- end -}}
   {{- range $score.Resources.Match "*.vsa" -}}
-    {{- $hasVsa = true -}}
+    {{- if not (strings.HasSuffix (lower .Name) ".mvsa.vsa") -}}{{- $hasVsa = true -}}{{- end -}}
   {{- end -}}
   {{- with $score.File -}}
     {{- $dir := printf "content-source/%s" (strings.TrimSuffix "/" (replace .Dir "\\" "/")) -}}
@@ -82,7 +82,7 @@
           {{- if and (strings.HasSuffix $n ".mscz") (not (strings.HasSuffix $n ".print.mscz")) -}}
             {{- $hasBasispartituur = true -}}
           {{- end -}}
-          {{- if strings.HasSuffix $n ".vsa" -}}
+          {{- if and (strings.HasSuffix $n ".vsa") (not (strings.HasSuffix $n ".mvsa.vsa")) -}}
             {{- $hasVsa = true -}}
           {{- end -}}
         {{- end -}}

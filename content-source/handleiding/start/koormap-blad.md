@@ -76,6 +76,31 @@ Het download-icoon volgt die keuze: `pdf.cmd` maakt daarvoor naast
 pagina; bij meer meldt `check` een probleem en moet er eerst opnieuw over
 nagedacht worden.
 
+### VSA of ander schrift proberen
+
+Wil je op jouw koormap streepjesnotatie, of de tekst in een ander schrift
+(`schrift="cyrl"` of `schrift="latn"`), zet het bij de `bieb`-regel:
+
+```markdown
+{{</* bieb id="kondak/moeder-gods-toon-6/hemelum" weergave="vsa" */>}}
+{{</* bieb id="kondak/moeder-gods-toon-6/hemelum" schrift="cyrl" */>}}
+```
+
+Of dat kan, hangt af van de bron van het muziekstuk:
+
+| Bron in de catalogus | `weergave="vsa"` en `schrift=` |
+| --- | --- |
+| `.vsa` | Kan direct |
+| `.mvsa` (zonder `.vsa`) | Kan; de streepjesnotatie wordt dan voor je gemaakt |
+| alleen MuseScore (`.mscz`) | Kan niet |
+
+Bij een `.mvsa` maken `pdf.cmd` en `serve.cmd` het ontbrekende plaatje zelf.
+Voor je commit: draai `scripts\fix.cmd` en commit de nieuwe bestanden
+(`….mvsa.vsa…` in de catalogusmap) mee. Pas die bestanden nooit zelf aan;
+wijzig de `.mvsa`. Haal je de regel weer weg, dan ruimt `fix` ze op.
+De streepjesnotatie geeft één zangregel; kijk bij een rijk meerstemmig stuk
+of het resultaat bruikbaar is.
+
 ### Kopjes op het blad
 
 ```markdown
