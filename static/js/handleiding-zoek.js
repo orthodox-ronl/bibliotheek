@@ -125,6 +125,7 @@
     Werktraject: "Beschrijvingen van werktrajecten: de stappen waarmee een bron tot een eindproduct wordt gemaakt.",
     Naslag: "Naslagtabellen met alle opties, vormen en waarden.",
     Foutmelding: "Plekken die een foutmelding of probleem uitleggen (Als het misgaat).",
+    Frontmatter: "Sleutels bovenin een bestand, tussen de ---, zoals weergave: of publicatiestatus:. Hier staat wat ze doen en welke waarden mogen.",
     Begrip: "De uitleg van een vakwoord uit de begrippenlijst.",
     Uitleg: "Gewone uitleg en stap-voor-stap-tekst.",
   };

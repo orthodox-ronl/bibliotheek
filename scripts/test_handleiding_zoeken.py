@@ -159,3 +159,70 @@ def test_koormap_blad_noemt_alle_bieb_opties() -> None:
     assert {"weergave", "uitlijning", "schrift"} <= set(opties)
     for optie in opties:
         assert f'{optie}="' in blad, f"koormap-blad mist optie {optie}"
+
+
+def _frontmatter_sleutels() -> list[dict]:
+    import yaml
+
+    d = yaml.safe_load(
+        (REPO / "data" / "frontmatter.yaml").read_text(encoding="utf-8")
+    )
+    return d["sleutels"]
+
+
+def test_frontmatter_sleutels_uniek_en_in_index() -> None:
+    sleutels = _frontmatter_sleutels()
+    ids = [k["id"] for k in sleutels]
+    assert len(ids) == len(set(ids))
+    in_index = {i["sleutel"] for i in hz.bouw_items() if i["soort"] == "frontmatter"}
+    assert in_index == {k["sleutel"] for k in sleutels}
+
+
+def test_frontmatter_dekt_de_spec() -> None:
+    """Elke sleutel met een eigen kopje in de VSA-frontmatterspec staat in data/frontmatter.yaml."""
+    import re
+
+    spec = (REPO / "docs" / "specs" / "vsa-frontmatter.md").read_text(
+        encoding="utf-8"
+    )
+    in_spec = set(re.findall(r"^### `([\w-]+)`", spec, re.M))
+    ontbreekt = in_spec - {k["sleutel"] for k in _frontmatter_sleutels()}
+    assert not ontbreekt, f"niet in data/frontmatter.yaml: {sorted(ontbreekt)}"
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="node ontbreekt")
+def test_zoeken_op_frontmatter_sleutel(tmp_path: Path) -> None:
+    index = tmp_path / "i.json"
+    index.write_text(json.dumps(hz.bouw_payload()), encoding="utf-8")
+    script = tmp_path / "t.js"
+    script.write_text(
+        f"""
+const K=require({json.dumps(str(KERN))});
+const z=K.maakZoeker(require({json.dumps(str(index))}));
+const out={{}};
+for (const q of process.argv.slice(2)) {{
+  const r=z.zoek(q);
+  out[q]=[r.resultaten[0]&&r.resultaten[0].e.url, r.resultaten[0]&&r.resultaten[0].cats];
+}}
+console.log(JSON.stringify(out));
+""",
+        encoding="utf-8",
+    )
+    vragen = ["weergave", "weergave:", "Weergave: vsa", "`weergave:`", "publicatiestatus", "partituur.title", "manueel:"]
+    uit = subprocess.run(
+        ["node", str(script), *vragen], capture_output=True, text=True, check=True
+    )
+    res = json.loads(uit.stdout)
+    pagina = "/handleiding/start/frontmatter-sleutels/"
+    for q, anker in [
+        ("weergave", "weergave"),
+        ("weergave:", "weergave"),
+        ("Weergave: vsa", "weergave"),
+        ("`weergave:`", "weergave"),
+        ("publicatiestatus", "publicatiestatus"),
+        ("partituur.title", "partituur"),
+        ("manueel:", "manueel"),
+    ]:
+        url, cats = res[q]
+        assert url == f"{pagina}#{anker}", (q, url)
+        assert "Frontmatter" in cats

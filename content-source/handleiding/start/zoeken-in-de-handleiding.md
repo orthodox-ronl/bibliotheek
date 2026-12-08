@@ -20,6 +20,7 @@ De zoekfunctie kiest zelf, aan de hand van wat je typt.
 | Je typt | Wat er gebeurt | Voorbeelden |
 | --- | --- | --- |
 | **Gewone woorden** | Alle woorden moeten voorkomen, in elke volgorde. Een beginstuk telt mee (`kuis` vindt opkuisen). Verwante woorden tellen mee (`uv` vindt uitvoeringsvorm). Kleine typefouten worden opgevangen als er verder niets is | `speelplan`, `kuis`, `pull request` |
+| **Een frontmatter-sleutel**, met of zonder dubbele punt | Je komt bovenaan uit bij het kopje van die sleutel op [Frontmatter-sleutels](../frontmatter-sleutels/): wat hij doet en welke waarden mogen | `weergave`, `weergave:`, `publicatiestatus` |
 | **Syntax**: leestekens zoals `@`, `{`, `[`, `\|`, `--` | Je term wordt **letterlijk** gezocht, in de code van de handleiding. Hoofdletters tellen niet mee | `@tekst`, `{{</* bieb */>}}`, `--strict`, `\|:`, `[adem]` |
 
 Bij syntax maakt het niet uit of je extra spaties of een ander streepje typt:

@@ -37,6 +37,8 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 BRON = REPO_ROOT / "content-source" / "handleiding"
 OUT_PATH = REPO_ROOT / "static" / "zoek" / "handleiding.json"
 BEGRIPPEN = REPO_ROOT / "data" / "begrippen.yaml"
+FRONTMATTER = REPO_ROOT / "data" / "frontmatter.yaml"
+FRONTMATTER_URL = "/handleiding/start/frontmatter-sleutels/"
 SYNONIEMEN = REPO_ROOT / "data" / "handleiding-zoek-synoniemen.yaml"
 
 BRONTYPEN = {"vsa", "mscz", "mvsa", "mxl", "handmatig", "tekstblad"}
@@ -328,6 +330,38 @@ def _begrippen_items() -> list[dict]:
     return items
 
 
+def _frontmatter_items() -> list[dict]:
+    """Een plek per frontmatter-sleutel (data/frontmatter.yaml): zoek je ``weergave`` of
+    ``weergave:``, dan kom je bij wat die sleutel doet en welke waarden mogen."""
+    if yaml is None or not FRONTMATTER.exists():
+        return []
+    data = yaml.safe_load(FRONTMATTER.read_text(encoding="utf-8")) or {}
+    items = []
+    for k in data.get("sleutels", []):
+        sleutel = str(k["sleutel"])
+        delen = [str(k.get("wat", "")), str(k.get("waarden", "")), str(k.get("type", ""))]
+        if k.get("standaard"):
+            delen.append(f"Standaard: {k['standaard']}")
+        voorbeeld = str(k.get("voorbeeld", ""))
+        code = " ¶ ".join(x for x in (f"{sleutel}:", sleutel, voorbeeld) if x)
+        items.append(
+            {
+                "titel": "Frontmatter-sleutels",
+                "kop": f"{sleutel}:",
+                "url": f"{FRONTMATTER_URL}#{k['id']}",
+                "pad": "",
+                "soort": "frontmatter",
+                "sleutel": sleutel,
+                "brontype": "",
+                "niveau": "",
+                "tekst": " ".join(x for x in delen if x and x != "None"),
+                "code": code,
+                "ook": "frontmatter sleutel veld",
+            }
+        )
+    return items
+
+
 def laad_synoniemen() -> list[list[str]]:
     if yaml is None or not SYNONIEMEN.exists():
         return []
@@ -351,6 +385,7 @@ def bouw_items(bron: Path = BRON) -> list[dict]:
     for pad in sorted(bron.rglob("*.md")):
         items.extend(_items_van_pagina(pad))
     items.extend(_begrippen_items())
+    items.extend(_frontmatter_items())
     return items
 
 

@@ -1,0 +1,29 @@
+{{- /* Alle frontmatter-sleutels uit data/frontmatter.yaml, per groep, met een eigen
+       kopje (id = sleutel-id) zodat zoeken in de handleiding er direct heen kan linken. */ -}}
+{{- $d := hugo.Data.frontmatter -}}
+{{- range $gid, $gnaam := $d.groepen -}}
+<h2 id="groep-{{ $gid }}">{{ $gnaam }}</h2>
+{{- range $d.sleutels -}}
+{{- if eq .groep $gid }}
+<section class="frontmatter-sleutel">
+<h3 id="{{ .id }}"><code>{{ .sleutel }}:</code></h3>
+<p>{{ .wat }}</p>
+<ul>
+<li><strong>Soort waarde:</strong> {{ .type }}{{ with .verplicht }} ({{ . }}){{ end }}</li>
+{{- with .waarden }}
+<li><strong>Mogelijke waarden:</strong> {{ . }}</li>
+{{- end }}
+{{- with .standaard }}
+<li><strong>Standaard:</strong> <code>{{ . }}</code></li>
+{{- end }}
+{{- with .voorbeeld }}
+<li><strong>Voorbeeld:</strong> <code>{{ . }}</code></li>
+{{- end }}
+{{- with .meer }}
+<li><strong>Meer:</strong> <a href="{{ index . 1 | strings.TrimPrefix "/" | relURL }}">{{ index . 0 }}</a></li>
+{{- end }}
+</ul>
+</section>
+{{- end -}}
+{{- end -}}
+{{- end -}}

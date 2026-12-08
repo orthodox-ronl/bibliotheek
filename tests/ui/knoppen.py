@@ -90,11 +90,11 @@ KNOPPEN: tuple[Knop, ...] = (
     Knop(
         "inzetregel",
         "Inzetregel (vinkje)",
-        "catalogus en koormappen met VSA",
+        "catalogus en koormappen met een inzet",
         "input[data-inzetregel-keuze]",
         ("test_inzet_en_menus.py::test_inzetregel_knop_schakelt_de_regel",
          "test_inzet_en_menus.py::test_inzetregel_blijft_werken_bij_elke_transliteratiestand"),
-        "aan/uit, blijft na herladen, samen met elke transliteratiestand",
+        "standaard uit; aan/uit, blijft na herladen, samen met elke transliteratiestand",
     ),
     Knop(
         "inzet",
