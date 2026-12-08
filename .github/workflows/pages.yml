@@ -393,6 +393,13 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
           exit "$rc"
 
+      # Handmatige *.print.mscz.svg-bladen moeten op catalogus en koormappen altijd
+      # zichtbaar blijven (alle schermstanden, translit-knoppen en weergaven).
+      # Zelfde blokkeerregel als de UI-tests hierboven.
+      - name: UI-controle — handmatige print-bladen blijven zichtbaar
+        continue-on-error: ${{ vars.UI_TESTS_BLOKKEREN != 'ja' }}
+        run: python scripts/ui_print_check.py generated/site-ui
+
       # GitHub Pages soft-limit ~1 GB; blad-PDF’s staan op R2 (docs/plans/pdf-r2.md).
       # Downloadknop wijst naar R2; PDF’s blijven dual-mode nog in git/content-source.
       - name: Drop blad-PDFs from Pages publish dir
