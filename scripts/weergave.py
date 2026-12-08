@@ -111,5 +111,16 @@ def andere_combinaties(stukken: list[Wisselbaar]) -> list[list[str]]:
     ]
 
 
-def variant_pad(md_path: Path, keuzes: list[str]) -> Path:
-    return md_path.with_name(f"{md_path.name}.weergave-{code(keuzes)}.pdf")
+def variant_pad(
+    md_path: Path, keuzes: list[str] | None, stand: str = "noten"
+) -> Path:
+    """Blad-PDF voor een weergave-keuze (``None`` = standaard van het blad) en stand.
+
+    De stand ``noten`` is de standaard en staat niet in de naam.
+    """
+    delen = [code(keuzes)] if keuzes else []
+    if stand != "noten":
+        delen.append(stand)
+    if not delen:
+        return md_path.with_name(f"{md_path.name}.pdf")
+    return md_path.with_name(f"{md_path.name}.weergave-{'-'.join(delen)}.pdf")

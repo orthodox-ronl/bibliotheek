@@ -97,9 +97,30 @@
     return code === standaard || code.length !== standaard.length ? "" : code;
   }
 
-  /** Download-URL's voor de huidige weergave-keuze. */
+  /** PDF-stand die bij de schermkeuze hoort; "" = Noten (de standaard). */
+  function pdfStand() {
+    var v = "";
+    try {
+      v = window.localStorage.getItem("bibliotheek-schermstand") || "";
+    } catch (e) {
+      /* private mode */
+    }
+    return { "vsa-noten": "vsanoten", svg: "musescore" }[v] || "";
+  }
+
+  /** Download-URL's voor de huidige weergave-keuze en schermstand. */
   function weergaveUrls(a) {
     var code = weergaveCode(a);
+    var stand = pdfStand();
+    if (stand) {
+      try {
+        var alle = JSON.parse(a.getAttribute("data-stand-pdfs") || "{}");
+        var set = (alle[code || "standaard"] || {})[stand];
+        if (set) return set;
+      } catch (e) {
+        /* kapot attribuut: val terug op Noten */
+      }
+    }
     if (!code) return null;
     try {
       return JSON.parse(a.getAttribute("data-weergave-pdfs") || "{}")[code] || {};
@@ -368,13 +389,15 @@
     });
   }
 
-  /* Weergave-knop (VSA | Partituur): download volgt de keuze. */
-  document.addEventListener("vsa:scorebron", function () {
+  /* Weergave-knop (VSA | Partituur) en schermstand: download volgt de keuze. */
+  function volgKeuze() {
     var flags = flagsFromDom();
     var stored = document.querySelector("[data-translit-modus]") ? flags : readStoredFlags();
     var modus = modusFromFlags(stored.latn, stored.cyrl);
     applyPaginaPdfDownload(!!(stored.latn || stored.cyrl), modus === "uit" ? "latn" : modus);
-  });
+  }
+  document.addEventListener("vsa:scorebron", volgKeuze);
+  document.addEventListener("bibliotheek:schermstand", volgKeuze);
 
   var initial = readStoredFlags();
   applyState(initial.latn, initial.cyrl);

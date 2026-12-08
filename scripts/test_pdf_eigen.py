@@ -1,0 +1,85 @@
+"""Blad-PDF met de eigen muziekrenderer (schermpartituur.md §2.2)."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import pytest
+
+import index_md_pdf as pdf
+import pdf_eigen
+import weergave
+from pdf_systemen import system_cut_points_pdf
+
+MVSA = """---
+titel: Proef
+taal: nl
+---
+
+@do F4
+@mode major
+@sectie a
+L: Heer_ ont_ferm_ ||
+S: do    re  mi   ||
+A: do    re  mi   ||
+T: do    re  mi   ||
+B: do    re  mi   ||
+"""
+
+
+def _bron(tmp_path: Path, naam: str = "lied.mvsa") -> Path:
+    bron = tmp_path / naam
+    bron.write_text(MVSA, encoding="utf-8")
+    return bron
+
+
+@pytest.mark.parametrize(
+    ("naam", "eigen"),
+    [("lied.mvsa", True), ("lied.vsa.mvsa", True), ("lied.mscz.mvsa", False), ("lied.vsa", False)],
+)
+def test_welke_bron_tekent_de_eigen_renderer(tmp_path, naam, eigen):
+    assert pdf_eigen.is_eigen(_bron(tmp_path, naam)) is eigen
+
+
+def test_map_met_print_blad_niet_zelf_tekenen(tmp_path):
+    bron = _bron(tmp_path)
+    (tmp_path / "lied.print.mscz.svg").write_text("<svg/>", encoding="utf-8")
+    assert not pdf_eigen.is_eigen(bron)
+
+
+def test_namen_van_de_standen(tmp_path):
+    md = tmp_path / "index.md"
+    namen = [
+        weergave.variant_pad(md, keuzes, stand).name
+        for keuzes in (None, ["partituur"])
+        for stand in pdf_eigen.STANDEN
+    ]
+    assert namen == [
+        "index.md.pdf",
+        "index.md.weergave-vsanoten.pdf",
+        "index.md.weergave-musescore.pdf",
+        "index.md.weergave-p.pdf",
+        "index.md.weergave-p-vsanoten.pdf",
+        "index.md.weergave-p-musescore.pdf",
+    ]
+
+
+@pytest.mark.parametrize("stand", [pdf_eigen.NOTEN, pdf_eigen.VSANOTEN])
+def test_stuk_wordt_getekend_en_alleen_tussen_systemen_gesneden(tmp_path, stand):
+    svg = pdf_eigen.plaatje(
+        _bron(tmp_path), None, stand, None, pdf_eigen.BREEDTE, pytest.fail
+    )
+    assert svg and "Source Sans 3" in svg.read_text(encoding="utf-8")
+    sneden = system_cut_points_pdf(svg, 1000.0)
+    assert sneden[-1] == 1000.0
+
+
+def test_blad_pdf_bevat_de_tekst_van_de_eigen_renderer(tmp_path):
+    pymupdf = pytest.importorskip("pymupdf")
+    bron = _bron(tmp_path)
+    flow = pdf.PageFlow(items=[pdf.MusicItem("x/y", compact=True, source=bron)])
+    uit = tmp_path / "blad.pdf"
+    pdf._compose_flow_svg(flow, uit, work=tmp_path / "w")
+    with pymupdf.open(uit) as doc:
+        assert len(doc) == 1
+        assert "Heer" in doc[0].get_text()

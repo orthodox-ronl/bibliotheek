@@ -14,7 +14,7 @@ from conftest import SITE_DIR
 
 KENMERKEN: dict[str, re.Pattern[str]] = {
     "translit": re.compile(r"data-translit-controls"),
-    # De knoppen Standaard SVG / Noten / Noten + VSA (staan alleen op catalogusbladen).
+    # De knoppen Noten / Noten + VSA in het menu {}.
     "schermstand": re.compile(r"data-schermstand=[\"']?noten"),
     # Elk blad waarop de eigen muziekrenderer een Noten-paneel heeft (ook koormappen).
     "schermpaneel": re.compile(r"data-scherm=[\"']?noten"),
@@ -33,6 +33,7 @@ KENMERKEN: dict[str, re.Pattern[str]] = {
     "oefenmenu": re.compile(r"score-oefen-tip-trigger"),
     "boom": re.compile(r"catalogus-boom-branch"),
     "download": re.compile(r"data-pagina-pdf-download"),
+    "standpdf": re.compile(r"data-stand-pdfs="),
 }
 
 

@@ -1,4 +1,4 @@
-"""Het menu {} (Standaard SVG / Noten / Noten + VSA) en de knoppen VSA / Partituur.
+"""Het menu {} (Noten / Noten + VSA / MuseScore, of Standaard SVG) en de knoppen VSA / Partituur.
 
 Combinaties: elke schermstand x elke transliteratiestand, en Noten/Noten + VSA
 samen met de weergave VSA/Partituur.
@@ -43,17 +43,45 @@ def gedrukt(pg) -> list[str]:
     )
 
 
+# Per blad: wat hoort zichtbaar te zijn bij deze keuze ("" = niets gekozen)?
+VERWACHTE_PANELEN = """(keuze) => [...document.querySelectorAll('[data-scherm-root]')]
+  .filter(root => root.querySelector(':scope > [data-scherm]'))
+  .map(root => {
+    const heeft = [...root.querySelectorAll(':scope > [data-scherm]')].map(p => p.dataset.scherm);
+    let wil = keuze || (root.hasAttribute('data-eigen-standaard') ? 'noten' : 'svg');
+    if (root.hasAttribute('data-scorebron-dual') && root.getAttribute('data-scorebron-active') === 'vsa') wil = 'svg';
+    return [heeft.includes(wil) ? wil : heeft[0]];
+  })"""
+
+
+def verwacht(pg, keuze: str) -> list[list[str]]:
+    return pg.page.evaluate(VERWACHTE_PANELEN, keuze)
+
+
+def zichtbaar(pg) -> list[list[str]]:
+    return [r for r in pg.page.evaluate(ZICHTBARE_PANELEN) if r]
+
+
+def eerste_blad_is_eigen(pg) -> bool:
+    return pg.page.evaluate(
+        "() => !!document.querySelector('details.score-bron-tip').closest('.score-bundle')"
+        ".querySelector('[data-scherm-root][data-eigen-standaard]')"
+    )
+
+
 @pytest.mark.parametrize("adres", params("schermstand", 3))
 def test_schermstand_knoppen_tonen_het_juiste_blad(bezoeker, adres):
     pg = bezoeker
     pg.gaan(adres)
-    assert gedrukt(pg) == ["svg"], "Standaard SVG hoort bij binnenkomst gekozen te zijn"
+    assert zichtbaar(pg) == verwacht(pg, ""), "bij binnenkomst: Noten (eigen blad), anders SVG"
     for stand in STANDEN + ["svg"]:
         kies_stand(pg, stand)
-        assert gedrukt(pg) == [stand], f"na klik op {stand}: ingedrukt {gedrukt(pg)}"
-        for root in pg.page.evaluate(ZICHTBARE_PANELEN):
-            assert root == [stand], f"na klik op {stand} zichtbaar: {root}"
-        assert pg.ls("bibliotheek-schermstand") == stand
+        # «Standaard SVG» (blad zonder eigen standaard) wist de keuze.
+        keuze = "" if stand == "svg" and not eerste_blad_is_eigen(pg) else stand
+        assert (pg.ls("bibliotheek-schermstand") or "") == keuze
+        if keuze:
+            assert gedrukt(pg) == [stand], f"na klik op {stand}: ingedrukt {gedrukt(pg)}"
+        assert zichtbaar(pg) == verwacht(pg, keuze), f"na klik op {stand}: {zichtbaar(pg)}"
         # Het menu klapt na een keuze weer dicht.
         assert not pg.page.locator("details.score-bron-tip").first.evaluate("e => e.open")
         plaatjes = pg.page.evaluate(PLAATJES_ZICHTBAAR)
@@ -80,9 +108,10 @@ def test_schermstand_samen_met_elke_transliteratiestand(bezoeker, adres, stand):
     pg = bezoeker
     pg.gaan(adres)
     kies_stand(pg, stand)
+    voor = gedrukt(pg)
     for t in TRANSLIT:
         kies_translit(pg, t)
-        assert gedrukt(pg) == [stand], f"{stand} + translit {t}: schermstand veranderde"
+        assert gedrukt(pg) == voor, f"{stand} + translit {t}: schermstand veranderde"
         plaatjes = pg.page.evaluate(PLAATJES_ZICHTBAAR)
         assert plaatjes, f"{stand} + translit {t}: niets zichtbaar"
         assert all(ok for _, ok in plaatjes), f"{stand} + translit {t}: kapotte plaatjes"
@@ -101,9 +130,12 @@ def test_weergave_vsa_en_partituur(bezoeker, adres):
             ".filter(b => b.getAttribute('aria-pressed') === 'true').map(b => b.dataset.weergaveKies)"
         )
         assert pressed == [bron], f"na klik op {bron}: ingedrukt {pressed}"
+        # Noten / Noten + VSA (eigen muziekrenderer) zijn ook de partituur.
         zichtbaar = pg.page.evaluate(
-            "() => [...new Set([...document.querySelectorAll('.vsa-container[data-scorebron]')]"
-            ".filter(b => !b.hidden && !b.closest('[hidden]')).map(b => b.dataset.scorebron))]"
+            "() => [...new Set([...document.querySelectorAll('.vsa-container')]"
+            ".filter(b => !b.hidden && !b.closest('[hidden]'))"
+            ".map(b => b.closest('[data-scherm=\"noten\"], [data-scherm=\"vsa-noten\"]') ? 'partituur' : b.dataset.scorebron)"
+            ".filter(Boolean))]"
         )
         assert zichtbaar == [bron], f"na klik op {bron} zichtbaar: {zichtbaar}"
 
@@ -185,3 +217,26 @@ def test_koormap_volgt_de_gekozen_schermstand(bezoeker, stand):
     pg.gaan(koormap[0])
     zichtbaar = pg.page.evaluate(ZICHTBARE_PANELEN)
     assert zichtbaar and all(z == [stand] for z in zichtbaar), f"koormap toont {zichtbaar}, verwacht {stand}"
+
+
+@pytest.mark.parametrize("adres", params("standpdf", 3))
+def test_downloadknop_volgt_de_schermstand(bezoeker, adres):
+    """Noten = de gewone PDF; Noten + VSA en MuseScore hebben een eigen PDF."""
+    pg = bezoeker
+    pg.gaan(adres)
+    knop = pg.page.locator("[data-pagina-pdf-download]").first
+    alle = json.loads(knop.get_attribute("data-stand-pdfs"))
+    standaard = alle.get("standaard")
+    if not standaard or not pg.page.locator("details.score-bron-tip").count():
+        pytest.skip("geen eigen stuk in de standaard-weergave van dit blad")
+    noten = knop.get_attribute("data-pdf-uit")
+    assert knop.get_attribute("href") == noten
+    for stand, naam in (("vsa-noten", "vsanoten"), ("svg", "musescore")):
+        if stand == "svg" and not eerste_blad_is_eigen(pg):
+            continue
+        pg.page.evaluate("s => localStorage.setItem('bibliotheek-schermstand', s)", stand)
+        pg.page.reload()
+        pg.page.wait_for_load_state("networkidle")
+        assert knop.get_attribute("href") == standaard[naam]["uit"], stand
+    kies_stand(pg, "noten")
+    assert knop.get_attribute("href") == noten

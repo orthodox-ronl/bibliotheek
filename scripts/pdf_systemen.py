@@ -259,6 +259,17 @@ def _vsa_line_systems(svg_text: str) -> list[tuple[float, float]]:
     return [(min(ys), max(ys)) for ys in lines.values()]
 
 
+def _eigen_systems(svg_text: str) -> list[tuple[float, float]]:
+    """Eigen muziekrenderer: ``<g class="system" data-top data-bottom>`` (O37)."""
+    if 'data-top="' not in svg_text:
+        return []
+    return [
+        (float(el.get("data-top")), float(el.get("data-bottom")))
+        for el, tag, _matrix, _line in _walk_svg(svg_text)
+        if tag == "g" and el.get("data-top") and el.get("data-bottom")
+    ]
+
+
 def _score_systems(svg_text: str) -> list[tuple[float, float]]:
     """Systeembrenzen voor de pagina-PDF (koormap-paginataal §8a).
 
@@ -266,6 +277,9 @@ def _score_systems(svg_text: str) -> list[tuple[float, float]]:
     Zonder accolade blijft elke notenbalk een systeem. Pure ``.vsa.svg``
     (geen ``StaffLines``): elke ``vsa-line`` is een systeem.
     """
+    eigen = _eigen_systems(svg_text)
+    if eigen:
+        return eigen
     staves = _cluster_systems(_staff_line_ys(svg_text))
     if staves:
         return _group_staves_by_brackets(staves, _bracket_spans(svg_text))

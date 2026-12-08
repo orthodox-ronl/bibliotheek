@@ -59,8 +59,9 @@
 <div class="score-bundle score-uitlijning-{{ .uitlijning | default "links" }}">
 {{ partial "oefenhoek-score-acties.html" (dict "score" $p "viewer" $viewer "position" .position) }}
 {{- /*
-  Scherm: SVG (default), Noten en Noten + VSA (eigen muziekrenderer, bouwresultaat
-  static/scherm/, scripts/build_scherm_svg.py) naast elkaar.
+  Scherm: Noten en Noten + VSA (eigen muziekrenderer, bouwresultaat
+  static/scherm/, scripts/build_scherm_svg.py) naast de MuseScore-/VSA-SVG.
+  Standaard Noten als score-eigen-standaard.html dat zegt, anders de SVG.
   Translit (§5a): sibling-SVG’s `.translit-latn.svg` / `.translit-cyrl.svg`
   in het SVG-paneel; niet in Noten/Noten + VSA. Keuze via {}-menu →
   localStorage. Print/blad: index.md.pdf (+ translit-PDF’s) in de nav.
@@ -312,8 +313,16 @@
   {{- end -}}
   {{- $wisselbaar = and $heeftVsaSvg $heeftPartSvg -}}
 {{- end -}}
+{{- /* Standaard Noten (scherm) en eigen renderer (blad-PDF), §2.2. */ -}}
+{{- $eigenStandaard := false -}}
+{{- if and (not $schrift) $eigenNoten -}}
+  {{- $eigenStandaard = partial "score-eigen-standaard.html" (dict "dir" $dir "sectie" $sectie) -}}
+{{- end -}}
 {{- if $wisselbaar -}}
   {{- $viewer.Store.Add "weergaveWissel" (slice (substr $weergave 0 1)) -}}
+  {{- $viewer.Store.Add "eigenWissel" (slice (cond $eigenStandaard "1" "0")) -}}
+{{- else if $eigenStandaard -}}
+  {{- $viewer.Store.Set "eigenVast" true -}}
 {{- end -}}
 {{- /* Welke translit-blad-PDF's horen bij deze pagina (pagina-acties). Zelfde
      regel als scripts/pdf.cmd: een richting bestaat als een muziekstuk op de
@@ -370,7 +379,7 @@
   {{- end -}}
 </div>
 {{- else }}
-<div class="score-partituur" data-scherm-root data-weergave="{{ $weergave }}"{{ if $wisselbaar }} data-wisselbaar{{ end }}>
+<div class="score-partituur" data-scherm-root data-weergave="{{ $weergave }}"{{ if $wisselbaar }} data-wisselbaar{{ end }}{{ if $eigenStandaard }} data-eigen-standaard{{ end }}>
 {{- $hasSvgView := or (gt (len $musicSvgs) 0) (gt (len $staticSvgs) 0) (gt (len $musicSvgsTranslitAny) 0) -}}
 {{- $hasEigenView := or (gt (len $eigenNoten) 0) (gt (len $eigenVsaNoten) 0) -}}
 {{- $hasTranslit := gt (len $musicSvgsTranslitAny) 0 -}}
