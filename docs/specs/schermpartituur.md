@@ -130,7 +130,9 @@ bestaan `….eigen-notes.translit-latn|cyrl|beide.svg` (en idem `vsa-notes`),
 gemaakt door `scripts/build_scherm_svg.py` voor dezelfde schriften als de
 translit-SVG's. Ontbreekt een schrift voor een stuk, dan toont het blok het
 gewone plaatje. Bronnen: `.mvsa`, `.vsa.mvsa`, een import-`.mscz.mvsa` en een
-`.vsa` zonder `.vsa.mvsa` (via tijdelijke MusicXML). **Print-bronnen
+`.vsa` zonder `.vsa.mvsa`. Zo'n `.vsa` wordt rechtstreeks eenstemmig getekend
+(één balk, een regel per bronregel, `refrein` en strofenummers boven de balk),
+zonder MuseScore; zie VSA-tooling `eigen-partituur-svg` O35/O36. **Print-bronnen
 (`*.print.*`) zijn handmatig werk**: de build tekent daar nooit iets van en maakt
 geen translit-plaatjes. Het handmatige `….print.mscz.svg` blijft op catalogus en
 koormap altijd zichtbaar, bij elke schermstand en elke translit-knop (translit

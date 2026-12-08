@@ -14,8 +14,8 @@ zelfde regel als de translit-SVG's: ``translit_modi_for_source``).
 Bronnen (``{naam}`` = bestandsnaam van de bron, zodat het plaatje bij de kale
 ``{naam}.svg`` van de pagina past): canonieke ``.mvsa`` en schets-``.vsa.mvsa``;
 een import-``.mscz.mvsa`` (plaatje heet naar de ``.mscz``) en een ``.vsa``
-zonder ``.vsa.mvsa`` (via een tijdelijke MusicXML-omzetting), telkens alleen als
-de map niet al een canonieke ``.mvsa`` heeft.
+zonder ``.vsa.mvsa`` (rechtstreeks, eenstemmig, zonder MuseScore of MusicXML),
+telkens alleen als de map niet al een canonieke ``.mvsa`` heeft.
 
 Ze komen onder ``static/scherm/<pad van de uitvoeringsvorm>/``. Het zijn
 bouwresultaten voor Hugo (niet in git; geen product voor check/fix), net als
@@ -33,7 +33,6 @@ import argparse
 import hashlib
 import re
 import sys
-import tempfile
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -152,18 +151,6 @@ def te_maken(secties: dict[str, set[str]]) -> list[tuple[Path, str | None]]:
     return werk
 
 
-def vsa_naar_mvsa(vsa: Path, tmp: Path) -> Path:
-    """``.vsa`` → tijdelijke ``.mvsa`` (via MusicXML; geen MuseScore nodig)."""
-    from vsa.mvsa_import import import_score_path
-    from vsa.vsa_musicxml_export import export_vsa_to_musicxml
-
-    mxl = tmp / f"{vsa.stem}.mxl"
-    mvsa = tmp / f"{vsa.stem}.mvsa"
-    export_vsa_to_musicxml(vsa, mxl, syllabify=False)
-    import_score_path(mxl, mvsa)
-    return mvsa
-
-
 def ruim_wezen_op(verwacht: set[Path]) -> int:
     """Verwijder plaatjes waar geen bron (of sectiegebruik) meer bij hoort.
 
@@ -196,47 +183,42 @@ def main(argv: list[str] | None = None) -> int:
     werk = te_maken(collect_sectie_refs(CONTENT))
     gemaakt = overgeslagen = mislukt = 0
     verwacht: set[Path] = set()
-    with tempfile.TemporaryDirectory(prefix="scherm-svg-") as tmp:
-        for bron, sectie in werk:
-            bron_sha = hashlib.sha256(bron.read_bytes()).hexdigest()
-            modi = [None, *translit_modi_for_source(bron)] if not sectie else [None]
-            klaar_mvsa: Path | None = None  # voor .vsa: tijdelijke mvsa (één keer per bron)
-            for beeld in BEELDEN:
-                for modus in modi:
-                    doel = doel_pad(bron, beeld, sectie, modus)
-                    verwacht.add(doel)
-                    if not args.force and is_actueel(doel, bron_sha, tool_sha):
-                        overgeslagen += 1
-                        continue
-                    try:
-                        if bron.suffix.lower() == ".vsa":
-                            if klaar_mvsa is None:
-                                klaar_mvsa = vsa_naar_mvsa(bron, Path(tmp))
-                            invoer = klaar_mvsa
-                        else:
-                            invoer = bron
-                        export_mvsa_to_eigen_svg(
-                            invoer,
-                            doel,
-                            view=beeld,
-                            section_id=sectie,
-                            translit=modus is not None,
-                            translit_modus=TRANSLIT_MODUS[modus] if modus else None,
-                        )
-                        schrijf_met_stempel(doel, bron_sha, tool_sha)
-                    except Exception as exc:  # noqa: BLE001 - één stuk mag de bouw niet stoppen
-                        mislukt += 1
-                        doel.unlink(missing_ok=True)
-                        naam = bron.name if not sectie else f"{bron.name}@{sectie}"
-                        extra = f" translit-{TRANSLIT_SUFFIX[modus]}" if modus else ""
-                        kind = "fout" if isinstance(exc, EigenSvgError) else type(exc).__name__
-                        print(
-                            f"WAARSCHUWING: geen {beeld}{extra}-plaatje voor {naam} ({kind}: {exc}). "
-                            "Dat stuk toont op de site alleen de gewone SVG.",
-                            file=sys.stderr,
-                        )
-                        continue
-                    gemaakt += 1
+    for bron, sectie in werk:
+        bron_sha = hashlib.sha256(bron.read_bytes()).hexdigest()
+        modi = [None, *translit_modi_for_source(bron)] if not sectie else [None]
+        for beeld in BEELDEN:
+            for modus in modi:
+                doel = doel_pad(bron, beeld, sectie, modus)
+                verwacht.add(doel)
+                if not args.force and is_actueel(doel, bron_sha, tool_sha):
+                    overgeslagen += 1
+                    continue
+                try:
+                    opties = dict(
+                        view=beeld,
+                        translit=modus is not None,
+                        translit_modus=TRANSLIT_MODUS[modus] if modus else None,
+                    )
+                    if bron.suffix.lower() == ".vsa":
+                        from vsa.eigen_svg import export_vsa_to_eigen_svg
+
+                        export_vsa_to_eigen_svg(bron, doel, **opties)
+                    else:
+                        export_mvsa_to_eigen_svg(bron, doel, section_id=sectie, **opties)
+                    schrijf_met_stempel(doel, bron_sha, tool_sha)
+                except Exception as exc:  # noqa: BLE001 - één stuk mag de bouw niet stoppen
+                    mislukt += 1
+                    doel.unlink(missing_ok=True)
+                    naam = bron.name if not sectie else f"{bron.name}@{sectie}"
+                    extra = f" translit-{TRANSLIT_SUFFIX[modus]}" if modus else ""
+                    kind = "fout" if isinstance(exc, EigenSvgError) else type(exc).__name__
+                    print(
+                        f"WAARSCHUWING: geen {beeld}{extra}-plaatje voor {naam} ({kind}: {exc}). "
+                        "Dat stuk toont op de site alleen de gewone SVG.",
+                        file=sys.stderr,
+                    )
+                    continue
+                gemaakt += 1
     verwijderd = ruim_wezen_op(verwacht)
     if not args.quiet:
         print(
