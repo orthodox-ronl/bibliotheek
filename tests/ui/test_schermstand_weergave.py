@@ -28,14 +28,18 @@ PLAATJES_ZICHTBAAR = """async () => {
 
 
 def kies_stand(pg, stand: str) -> None:
+    # Een koormap-pagina kan meer stukken hebben, elk met een eigen {}-menu: werk
+    # met het eerste (open) menu, zoals een bezoeker; de keuze geldt voor de hele pagina.
     open_menu(pg, BRON_MENU)
-    pg.page.locator(f'[data-schermstand-switch][data-schermstand="{stand}"]').click()
+    menu = pg.page.locator("details.score-bron-tip[open]").first
+    menu.locator(f'[data-schermstand-switch][data-schermstand="{stand}"]').click()
 
 
 def gedrukt(pg) -> list[str]:
+    # Meer menu's op een pagina (koormap): elk hoort dezelfde stand te tonen.
     return pg.page.evaluate(
-        "() => [...document.querySelectorAll('[data-schermstand-switch]')]"
-        ".filter(b => b.getAttribute('aria-pressed') === 'true').map(b => b.dataset.schermstand)"
+        "() => [...new Set([...document.querySelectorAll('[data-schermstand-switch]')]"
+        ".filter(b => b.getAttribute('aria-pressed') === 'true').map(b => b.dataset.schermstand))]"
     )
 
 
@@ -142,9 +146,10 @@ def test_noten_kiezen_zet_de_weergave_op_partituur(bezoeker, adres):
     pg.gaan(adres)
     pg.page.locator('.score-weergave [data-weergave-kies="vsa"]').first.click()
     kies_stand(pg, "noten")
+    # Een koormap heeft meer stukken: bij alle stukken hoort Partituur ingedrukt te zijn.
     pressed = pg.page.evaluate(
-        "() => [...document.querySelectorAll('.score-weergave [data-weergave-kies]')]"
-        ".filter(b => b.getAttribute('aria-pressed') === 'true').map(b => b.dataset.weergaveKies)"
+        "() => [...new Set([...document.querySelectorAll('.score-weergave [data-weergave-kies]')]"
+        ".filter(b => b.getAttribute('aria-pressed') === 'true').map(b => b.dataset.weergaveKies))]"
     )
     assert pressed == ["partituur"], f"na Noten: weergave {pressed}"
 
