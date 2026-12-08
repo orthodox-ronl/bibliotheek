@@ -5,6 +5,7 @@ publicatiestatus: reviewable
 automatische_inhoud: false
 ---
 
+{{< pdf-bijelkaar >}}
 {{< kop >}}{{< param title >}}{{< /kop >}}
 
 {{< bieb id="derde-antifoon/weekdagen/hemelum" />}}
@@ -12,3 +13,4 @@ automatische_inhoud: false
 {{< witruimte >}}
 
 {{< bieb id="derde-antifoon/weekdagen/hemelum" schrift="cyrl" />}}
+{{< /pdf-bijelkaar >}}

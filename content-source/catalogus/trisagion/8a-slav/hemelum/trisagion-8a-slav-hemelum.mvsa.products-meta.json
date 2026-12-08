@@ -1,60 +1,35 @@
 {
   "schema": 3,
   "bron": "trisagion-8a-slav-hemelum.mvsa",
-  "bron_sha256": "caa68f50e11b75fd97f777a3df222d1db3d5b61a67d63dbfb2810d11eeb1d383",
+  "bron_sha256": "b28ee8df8c3449c8aa23f6d109913cf55e02dbad2d36e56dce93f2dfee5a1318",
   "invoer": {
-    "bron": "caa68f50e11b75fd97f777a3df222d1db3d5b61a67d63dbfb2810d11eeb1d383",
+    "bron": "b28ee8df8c3449c8aa23f6d109913cf55e02dbad2d36e56dce93f2dfee5a1318",
     "woorden": "4fb5f596fd90b760578db48ece0fbb03d6ef3f03723f19d6a4eb102780ca3c98",
     "template": "",
     "recept": 1,
-    "sha256": "5b1e64082a7d91093ba6e546e74fdfd84a23f5d658d11154fd30595a7fc240a0"
+    "sha256": "8ac20636d7ca20ed718a8bfae0e21c18bc8c222147ef350213bb232e930952f6"
   },
-  "generated_at": "2026-12-08T11:30:37+00:00",
+  "generated_at": "2026-12-08T14:21:17+00:00",
   "products": {
-    "from-ir": {
-      "file": "trisagion-8a-slav-hemelum.mvsa.from-ir.musicxml",
-      "sha256": "5807dc04276ae7215c390f522fa5ad50c4fc74edcc66d3530cd3f2e5f68081ff",
-      "generated_at": "2026-12-08T11:30:06+00:00"
-    },
-    "lyrics": {
-      "file": "trisagion-8a-slav-hemelum.mvsa.lyrics.txt",
-      "sha256": "cc0402e682c8c4ff0770b8dd79ac528a595b16022fa3641e4cb53a3d135ac5c0",
-      "generated_at": "2026-12-08T11:30:37+00:00"
-    },
-    "mp3": {
-      "file": "trisagion-8a-slav-hemelum.mvsa.mp3",
-      "sha256": "c7fd6c5b76089ee111c9961f6fa8c7bea98cac401eccc218c1a3a3f5c32d7909",
-      "generated_at": "2026-12-08T11:30:37+00:00"
-    },
-    "mxl": {
-      "file": "trisagion-8a-slav-hemelum.mvsa.mxl",
-      "sha256": "3d1eb993f5a6f6bdacb917911a4c124104aed90293f57a5babf4e854a4a73726",
-      "generated_at": "2026-12-08T11:30:26+00:00"
-    },
-    "mxl-translit": {
-      "file": "trisagion-8a-slav-hemelum.mvsa.translit.mxl",
-      "sha256": "fe41f88f367b89afd820aab1c71a1d5dc037a95abc6ffddba9c1d3c520a9ce04",
-      "generated_at": "2026-12-08T11:30:26+00:00"
-    },
     "svg": {
-      "file": "trisagion-8a-slav-hemelum.mvsa.svg",
-      "sha256": "0f0df23e8913e4da5f2ed50b5626896b8dfc66db897db28b97352e84b2537420",
-      "generated_at": "2026-12-08T11:30:24+00:00"
+      "file": "trisagion-8a-slav-hemelum.mvsa.translit.svg",
+      "sha256": "c3abd01cc8ad8d064c2dbfbc02822b42ff573e6248d6ceeefe06a5fca28cd150",
+      "generated_at": "2026-12-08T14:21:17+00:00"
     },
     "svg-translit-beide": {
       "file": "trisagion-8a-slav-hemelum.mvsa.translit.svg",
-      "sha256": "741a006f0f6294a0fed1ce8c1f98aade1e0a885a89b56c9125fbd984a9c71c79",
-      "generated_at": "2026-12-08T11:30:24+00:00"
+      "sha256": "946dc9ececb40cd83312d7b935185ee1863abfdee85e1c772dc27937b831dec0",
+      "generated_at": "2026-12-08T14:21:17+00:00"
     },
     "svg-translit-cyrl": {
       "file": "trisagion-8a-slav-hemelum.mvsa.translit-cyrl.svg",
-      "sha256": "b34b4a17c7b3977a641065188a57599f352aabc2eec3d1d1cef970f843ba0d00",
-      "generated_at": "2026-12-08T11:30:24+00:00"
+      "sha256": "b388bfd0399bff3ffc5b634ceee496fd5ca484362a3cab870eaa78fb1637d2a9",
+      "generated_at": "2026-12-08T14:21:11+00:00"
     },
     "svg-translit-latn": {
       "file": "trisagion-8a-slav-hemelum.mvsa.translit-latn.svg",
-      "sha256": "6ab09fe1be77e82de4e3987dc1eab0f0b29f6ed4bdd8ed61a712fb31fb4649c7",
-      "generated_at": "2026-12-08T11:30:24+00:00"
+      "sha256": "f8267dbe532746db91216308ba960f296938ac3b0e8357546b22f0c691418702",
+      "generated_at": "2026-12-08T14:21:05+00:00"
     }
   }
 }
