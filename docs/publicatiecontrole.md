@@ -59,7 +59,8 @@ Bestaande `*.print.*`-bladen (nu o.a. kleine intocht zo-wk-mg en moeder-godslied
 ontslapen) zijn en blijven handmatig: de build tekent er niets van en maakt er
 geen translit-plaatjes van; hun `.print.mscz.svg` moet op catalogus én
 koormappen altijd zichtbaar zijn. Bij UI-tests altijd draaien (na `hugo -d public`):
-`python scripts/ui_print_check.py public`.
+`python scripts/ui_print_check.py public`. De CI draait dit ook, direct na de UI-tests
+(zelfde blokkeerregel: alleen blokkerend als repositoryvariabele `UI_TESTS_BLOKKEREN` op "ja" staat).
 
 **Gebreken-markering** (bibliotheek-laag, geen tooling-kale-SVG-norm):
 frontmatter `gebreken` / `gebreken_toelichting` op leaf-`index.md`,
