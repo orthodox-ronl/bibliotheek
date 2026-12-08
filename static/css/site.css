@@ -3912,3 +3912,6 @@ body[data-sectie="handleiding"] .table-scroll thead th {
 .handleiding-zoek-chip { margin: 0 0.15rem; padding: 0.1rem 0.45rem; cursor: pointer; }
 .handleiding-zoek-niveau { font-size: 0.8rem; font-style: italic; }
 .handleiding-zoek-catalogus { margin: 0.75rem 0 0; }
+.handleiding-zoek-cats { margin: 0.25rem 0 0.5rem; display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.handleiding-zoek-cat { padding: 0.1rem 0.6rem; border-radius: 1rem; cursor: pointer; font-size: 0.85rem; }
+.handleiding-zoek-cat.is-actief { font-weight: bold; text-decoration: underline; }
