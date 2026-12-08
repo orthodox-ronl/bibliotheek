@@ -26,6 +26,8 @@ Detail: [Wat heb je nodig](start/wat-heb-je-nodig/).
 | [Levenscyclus](start/levenscyclus/) | Werkbank vs catalogus: status per uitvoeringsvorm, overgang, scripts |
 | [Werktrajecten](werktrajecten/) | Per productpijplijn: waartoe, eindresultaat, wanneer wel/niet |
 | [Welk brontype?](welk-brontype/) | Keuzehulp: wat heb je, welke sectie hoort erbij |
+| [Zoeken in de handleiding](start/zoeken-in-de-handleiding/) | Zoeken op woorden en op syntax zoals `@tekst` of `{{</* bieb */>}}`, met categorieen |
+| [Overzichten](start/overzichten/) | De automatische lijsten voor beheerders: werkbank, voorzien, ongerefereerd, oefenbaar |
 | [Begrippen](begrippen/) | Woorden uit de handleiding in gewone taal |
 | [VSA](vsa/), [mvsa](mvsa/), [MuseScore](mscz/), [MusicXML](mxl/), [Handmatig](handmatig/), [Tekstblad](tekstblad/) | Per brontype: maken, binnenhalen, omzetten, publiceren, naslag |
 | [Omzetten: van-naar](omzetten/) | Alle omzettingen tussen bestandsvormen |

@@ -188,7 +188,7 @@ weten, want je kunt het niet voor de zanger vastzetten (behalve `weergave` en
 De twee translit-knoppen werken onafhankelijk; beide ingedrukt geeft beide
 richtingen. Een stuk waarop jij `schrift="latn"` of `"cyrl"` hebt gezet,
 doet daar niet aan mee. De bestandsnamen en de PDF per stand staan in
-[Catalogus en koormappen](../catalogus-en-koormappen/#transliteratie-hulpregel).
+[Catalogus en koormappen](../catalogus-en-koormappen/).
 
 ### Kopjes op het blad
 
@@ -289,6 +289,26 @@ Compositie met rubrieken (zoals alleluia-tonen):
 Na wijzigingen aan shortcodes of volgorde: draai
 [pdf](../../scripts/pdf/) opnieuw voor die slot-pagina, anders
 blijft de oude download staan.
+
+### Inhoudsopgave als tabel
+
+Gewone tabellen op de site krijgen een eigen scrollgebied met vaste kop. Voor
+een inhoudsopgave van een koormap (een lijst met nummer en titel) is dat
+onhandig. Zet de tabel dan tussen `table-plain`: de tabel staat op zijn
+natuurlijke breedte, zonder eigen scrollbalk.
+
+```markdown
+{{</* table-plain */>}}
+
+| Nr | Titel |
+| ---: | :---- |
+| 1 | [Vredeslitanie](01-vredeslitanie/) |
+| 2 | [Zegen mijn ziel de Heer](02-eerste-antifoon/) |
+
+{{</* /table-plain */>}}
+```
+
+Laat een lege regel staan tussen `table-plain` en de tabel.
 
 ### Niet gebruiken op een koormap-blad
 

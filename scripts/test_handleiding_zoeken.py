@@ -119,7 +119,8 @@ console.log(JSON.stringify(["{{{{< bieb","{{{{<\\u00a0bieb","{{{{< bieb >}}}}","
     )
     aantallen = json.loads(res.stdout)
     assert min(aantallen) > 0
-    assert len(set(aantallen)) == 1
+    # Met sluitstuk (>}}) zoek je preciezer; de andere schrijfwijzen geven hetzelfde.
+    assert aantallen[0] == aantallen[1] == aantallen[3]
 
 
 @pytest.mark.skipif(shutil.which("node") is None, reason="node ontbreekt")
