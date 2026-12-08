@@ -1,0 +1,89 @@
+"""Tests voor de zoekindex en zoeklogica van de handleiding."""
+
+from __future__ import annotations
+
+import json
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import handleiding_zoekindex as hz  # noqa: E402
+
+REPO = Path(__file__).resolve().parents[1]
+KERN = REPO / "static" / "js" / "handleiding-zoek-kern.js"
+
+
+def test_anker_hugo_stijl() -> None:
+    assert hz.anker("Tekst en layout") == "tekst-en-layout"
+    assert hz.anker("Van mxl -> musicxml") == "van-mxl---musicxml"
+
+
+def test_syntax_blijft_letterlijk_in_index() -> None:
+    payload = hz.bouw_payload()
+    alles = " ".join(e["tekst"] + " " + e["code"] for e in payload["entries"])
+    for naald in ("@tekst", "{{< bieb", "--strict", "|:"):
+        assert naald in alles, naald
+
+
+def test_ankers_uniek_per_pagina() -> None:
+    gezien: set[str] = set()
+    for e in hz.bouw_items():
+        sleutel = (e["url"], e["niveau"], e["tekst"][:40])
+        assert sleutel not in gezien, e["url"]
+        gezien.add(sleutel)
+
+
+def test_niveau_opties_gemarkeerd() -> None:
+    assert any(e["niveau"] == "opties" for e in hz.bouw_items())
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="node ontbreekt")
+def test_gouden_lijst(tmp_path: Path) -> None:
+    index = tmp_path / "i.json"
+    index.write_text(json.dumps(hz.bouw_payload()), encoding="utf-8")
+    script = tmp_path / "t.js"
+    script.write_text(
+        f"""
+const K=require({json.dumps(str(KERN))});
+const z=K.maakZoeker(require({json.dumps(str(index))}));
+const out={{}};
+for (const q of process.argv.slice(2)) {{
+  const r=z.zoek(q);
+  out[q]=r.resultaten.slice(0,5).map(x=>x.e.url);
+}}
+console.log(JSON.stringify(out));
+""",
+        encoding="utf-8",
+    )
+    vragen = [
+        "@tekst",
+        "{{< bieb",
+        "{{</* bieb",
+        "|:",
+        "[adem]",
+        "--strict",
+        "score-ir",
+        "opkuisen",
+        "kuis",
+        "uv",
+        "pull request",
+        "speelplan",
+    ]
+    res = subprocess.run(
+        ["node", str(script), *vragen], capture_output=True, text=True, check=True
+    )
+    uit = json.loads(res.stdout)
+    assert any("mvsa/naslag/#dir-tekst" in u for u in uit["@tekst"])
+    assert uit["{{< bieb"] and uit["{{< bieb"] == uit["{{</* bieb"]
+    assert any("speelplan" in u for u in uit["|:"])
+    assert any("uitvoeraanwijzingen" in u for u in uit["[adem]"])
+    assert uit["--strict"]
+    assert uit["score-ir"]
+    assert uit["kuis"] == uit["opkuisen"]
+    assert any("begrippen/#uitvoeringsvorm" in u for u in uit["uv"])
+    assert any("begrippen/#pull-request" in u for u in uit["pull request"])
+    assert any("mvsa/naslag/#speelplan" in u for u in uit["speelplan"])

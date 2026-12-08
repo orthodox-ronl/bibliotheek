@@ -377,6 +377,10 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
     root = args.root if args.root.is_absolute() else REPO_ROOT / args.root
+    # Zoeken in de handleiding heeft een eigen index (brontekst, per kopje).
+    import handleiding_zoekindex
+
+    handleiding_zoekindex.main([])
     synonyms = _load_synonyms()
     entries = build_entries(root)
     payload = {

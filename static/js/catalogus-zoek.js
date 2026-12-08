@@ -781,6 +781,13 @@
     if (!form || !input || !out) return;
 
     const isNav = root.classList.contains("site-zoek");
+    if (!isNav) {
+      // Zoekpagina met ?q=term (bijv. vanuit "zoek ook in de catalogus" in de handleiding).
+      try {
+        const vq = new URLSearchParams(window.location.search).get("q");
+        if (vq && !input.value) input.value = vq;
+      } catch (e) {}
+    }
     const toggle = root.querySelector(".site-zoek-toggle");
 
     form.addEventListener("submit", function (ev) {
