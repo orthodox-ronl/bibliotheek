@@ -1329,8 +1329,7 @@ svg:not(.site-jump-icon),
   margin: 0.75rem 0 0;
 }
 
-.score-actions,
-.mxl-download {
+.score-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem 0.75rem;
@@ -1341,8 +1340,7 @@ svg:not(.site-jump-icon),
 .score-actions .btn,
 .score-actions .score-action-menu-trigger,
 a.btn.coria-play,
-.pdf-sheet-actions a,
-.mxl-download a {
+.pdf-sheet-actions a {
   display: inline-flex;
   justify-content: center;
   align-items: center;
@@ -1370,8 +1368,7 @@ a.btn.coria-play {
 .score-actions .btn,
 .score-actions .score-action-menu-trigger,
 a.btn.coria-play,
-.pdf-sheet-actions a,
-.mxl-download a {
+.pdf-sheet-actions a {
   background: #e8f1fa;
   border: 2px solid #003366;
   color: #003366;
@@ -1384,9 +1381,7 @@ a.btn.coria-play,
 a.btn.coria-play:hover,
 a.btn.coria-play:focus,
 .pdf-sheet-actions a:hover,
-.pdf-sheet-actions a:focus,
-.mxl-download a:hover,
-.mxl-download a:focus {
+.pdf-sheet-actions a:focus {
   background: #d4e6f7;
   color: #003366;
   text-decoration: none;
