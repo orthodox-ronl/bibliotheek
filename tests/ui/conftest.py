@@ -77,11 +77,32 @@ class _Server(socketserver.ThreadingMixIn, http.server.HTTPServer):
     allow_reuse_address = True
 
 
+def _start_server() -> _Server:
+    srv = _Server(("127.0.0.1", POORT), _Handler)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return srv
+
+
+# Tests naast elkaar (pytest -n): alle werkprocessen delen een poort, want de site is
+# voor dat adres gebouwd. Het hoofdproces serveert daarom zelf, een keer voor iedereen.
+def pytest_sessionstart(session):
+    config = session.config
+    if getattr(config.option, "numprocesses", None) and not hasattr(config, "workerinput"):
+        config._ui_server = _start_server()
+
+
+def pytest_sessionfinish(session):
+    srv = getattr(session.config, "_ui_server", None)
+    if srv:
+        srv.shutdown()
+
+
 @pytest.fixture(scope="session")
 def server():
-    srv = _Server(("127.0.0.1", POORT), _Handler)
-    t = threading.Thread(target=srv.serve_forever, daemon=True)
-    t.start()
+    if os.environ.get("PYTEST_XDIST_WORKER"):
+        yield BASIS
+        return
+    srv = _start_server()
     yield BASIS
     srv.shutdown()
 

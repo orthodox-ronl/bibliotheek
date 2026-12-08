@@ -373,7 +373,7 @@ jobs:
 
       - name: UI-tests — browser installeren
         run: |
-          python -m pip install "pytest>=8.0" "playwright>=1.45"
+          python -m pip install "pytest>=8.0" "pytest-xdist>=3.6" "playwright>=1.45"
           python -m playwright install --with-deps chromium
 
       - name: UI-tests — alle knoppen bedienen
@@ -383,7 +383,7 @@ jobs:
           UI_SMOKE: alles
         run: |
           set -o pipefail
-          python -m pytest tests/ui -q -rfEw -p no:cacheprovider 2>&1 | tee generated/ui-tests.log
+          python -m pytest tests/ui -n auto -q -rfEw -p no:cacheprovider 2>&1 | tee generated/ui-tests.log
           rc=${PIPESTATUS[0]}
           {
             echo "### UI-tests"
