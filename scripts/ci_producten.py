@@ -39,8 +39,12 @@ _MVSA_CI_ISSUE_KINDS = frozenset(
 T = TypeVar("T")
 
 
-def _in_ci() -> bool:
+def in_ci() -> bool:
+    """True als dit in een CI-run draait (``CI=true``, zoals GitHub Actions zet)."""
     return os.environ.get("CI", "").strip().lower() in {"1", "true", "yes"}
+
+
+_in_ci = in_ci
 
 
 def lokaal_toegestaan() -> bool:

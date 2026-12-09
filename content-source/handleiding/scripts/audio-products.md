@@ -50,9 +50,19 @@ daarna committen.
 
 **Belangrijk:** elke catalogus-`.mvsa` / basis-`.mscz` / `.vsa` (buiten
 handmatige mappen) hoort een passende `.mp3` te hebben — dezelfde scope
-als de Coria-`.mxl`. Ontbreekt of veroudert die, dan faalt
-`check --strict` / CI. Maak ze lokaal met dit script (of
-[products](../products/)); CI genereert geen MuseScore-audio.
+als de Coria-`.mxl`. Audio is een **lokaal product**: MuseScore draait
+alleen op jouw pc, niet in de CI. Ontbreekt of veroudert een mp3, dan meldt
+`check` (en dus `fix`) dat op jouw pc als probleem; maak hem met dit script
+(of [products](../products/)) en commit hem mee. In de CI (`CI=true`) is
+een ontbrekende of verouderde mp3 alleen een melding, geen fout; een mp3
+zonder bron blijft overal een fout.
+
+De mp3 hangt alleen af van de bron: `.mvsa` wordt een afspeel-MusicXML
+(playback-`.mxl`, zonder tussenstap) en daarna door MuseScore tot audio
+gemaakt, met de stilte aan het eind weggeknipt (ffmpeg). Notenplaatjes
+(svg) spelen er geen rol in. Andere formaten (`ogg`, `wav`) kan de tooling
+ook maken (`mvsa ogg`, `mvsa wav`); die zijn geen vast product en staan niet
+in git.
 
 # OPTIONS
 
