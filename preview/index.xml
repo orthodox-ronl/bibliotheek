@@ -4337,7 +4337,19 @@ catalogus-product-PDF van één uitvoeringsvorm.&lt;/p&gt;</description></item><
 &lt;/table&gt;
 &lt;p&gt;&lt;code&gt;--env preview&lt;/code&gt; wordt geweigerd (gebruik &lt;code&gt;development&lt;/code&gt;).&lt;/p&gt;
 &lt;p&gt;Laadt &lt;code&gt;scripts\r2-env.cmd&lt;/code&gt; / &lt;code&gt;.ps1&lt;/code&gt; automatisch. EU:
-&lt;code&gt;R2_JURISDICTION=eu&lt;/code&gt;.&lt;/p&gt;</description></item><item><title>r2-pdf-promote</title><link>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/scripts/r2-pdf-promote/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/scripts/r2-pdf-promote/</guid><description>&lt;h1 id="name"&gt;NAME&lt;/h1&gt;
+&lt;code&gt;R2_JURISDICTION=eu&lt;/code&gt;.&lt;/p&gt;</description></item><item><title>pdf-opruimen</title><link>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/scripts/pdf-opruimen/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/scripts/pdf-opruimen/</guid><description>&lt;h1 id="name"&gt;NAME&lt;/h1&gt;
+&lt;p&gt;&lt;code&gt;scripts\pdf-opruimen.cmd&lt;/code&gt; — verouderde blad-PDF’s naast de &lt;code&gt;index.md&lt;/code&gt; tonen of wissen&lt;/p&gt;
+&lt;h1 id="synopsis"&gt;SYNOPSIS&lt;/h1&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-cmd" data-lang="cmd"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;scripts\pdf-opruimen.cmd [--apply] [pad\naar\index.md|map]
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h1 id="description"&gt;DESCRIPTION&lt;/h1&gt;
+&lt;p&gt;Een blad-PDF blijft liggen als het blad, de weergave of de transliteratie
+waar hij bij hoorde is veranderd, bijvoorbeeld &lt;code&gt;index.md.translit-ksl.pdf&lt;/code&gt;
+of &lt;code&gt;index.md.weergave-p.pdf&lt;/code&gt;. &lt;code&gt;pdf.cmd&lt;/code&gt; maakt zulke bestanden niet meer en
+ruimt ze alleen deels zelf op.&lt;/p&gt;
+&lt;p&gt;Dit commando vergelijkt per blad wat de bouw nu verwacht (&lt;code&gt;index.md.pdf&lt;/code&gt;, de
+&lt;code&gt;weergave-&lt;/code&gt;-varianten en de transliteraties latn, cyrl en beide) met wat er
+ligt. Wat er niet bij hoort, wordt getoond. Ook een PDF waarvan de &lt;code&gt;index.md&lt;/code&gt;
+niet meer bestaat, wordt getoond.&lt;/p&gt;</description></item><item><title>r2-pdf-promote</title><link>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/scripts/r2-pdf-promote/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/scripts/r2-pdf-promote/</guid><description>&lt;h1 id="name"&gt;NAME&lt;/h1&gt;
 &lt;p&gt;&lt;code&gt;scripts\r2-pdf-promote.cmd&lt;/code&gt; — R2 &lt;code&gt;development/&lt;/code&gt; naar &lt;code&gt;production/&lt;/code&gt;&lt;/p&gt;
 &lt;h1 id="synopsis"&gt;SYNOPSIS&lt;/h1&gt;
 &lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-cmd" data-lang="cmd"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;scripts\r2-pdf-promote.cmd [--dry-run]
