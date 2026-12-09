@@ -91,7 +91,6 @@ scherm = `.mscz.pdf`:
 
 | Pad |
 | --- |
-| `catalogus/communievers/moeder-gods/pancakescrawlspace` |
 | `catalogus/eerste-antifoon/zondag/hemelum` |
 | `catalogus/eucharistische-canon/19a-feofan/hemelum` |
 | `catalogus/moeder-godslied/20d-in-waarheid/hemelum` |
