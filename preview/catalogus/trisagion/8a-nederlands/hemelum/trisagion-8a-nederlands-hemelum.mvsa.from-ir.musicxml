@@ -4,6 +4,7 @@
 <score-partwise version="3.1">
 <work><work-title>8a Trisagion</work-title></work>
 <identification>
+<rights>Bibliotheek-id: content-source/catalogus/trisagion</rights>
 <source>koormap Vereniging van Orthodoxen</source>
 </identification>
 <part-list>
@@ -278,7 +279,6 @@
 <barline location="right"><bar-style>regular</bar-style></barline>
 </measure>
 <measure number="3">
-<direction placement="above"><direction-type><segno/></direction-type><sound segno="segno"/></direction>
 <note>
 <pitch><step>B</step><octave>4</octave></pitch>
 <duration>4</duration>
@@ -1200,7 +1200,7 @@
 <articulations><caesura/></articulations>
 </notations>
 </note>
-<direction placement="above"><direction-type><words font-weight="bold" justify="right" halign="right">D.S. al Fine</words></direction-type><sound dalsegno="segno"/></direction>
+<direction placement="above"><direction-type><words font-weight="bold" justify="right" halign="right">D.C. al Fine</words></direction-type><sound dacapo="yes"/></direction>
 <barline location="right"><bar-style>light-heavy</bar-style></barline>
 </measure>
 </part>

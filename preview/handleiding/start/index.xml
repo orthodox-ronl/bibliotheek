@@ -204,6 +204,7 @@ doet, zodat je weet wanneer je moet wachten en wanneer je iets moet doen.&lt;/p&
  &lt;ul&gt;
 &lt;li&gt;Input: &lt;code&gt;content-source\input\&amp;lt;herkomst&amp;gt;\&lt;/code&gt; (originele bestandsnaam mag spaties hebben)&lt;/li&gt;
 &lt;li&gt;Tussenwerk: &lt;code&gt;content-source\input\_werk\&amp;lt;stam&amp;gt;\&lt;/code&gt; (publicatiestam; alleen op jouw pc, niet in git)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;input&lt;/code&gt; komt nooit op de site&lt;/strong&gt; (ook niet als menu of pagina): Hugo slaat die map over. Het is alleen een werkplek voor beheerders; je mag je ruwe bestanden net zo goed in een map buiten de repo bewaren.&lt;/li&gt;
 &lt;li&gt;Catalogus: &lt;code&gt;content-source\catalogus\&amp;lt;zangstuk&amp;gt;\&amp;lt;variant&amp;gt;\&amp;lt;uitvoeringsvorm&amp;gt;\&lt;/code&gt; — &lt;strong&gt;geen spaties&lt;/strong&gt; in bestandsnamen&lt;/li&gt;
 &lt;li&gt;Koormap: &lt;code&gt;content-source\koormappen\hemelum\liturgie-zondag\&lt;/code&gt; of
 &lt;code&gt;liturgie-weekdagen\&lt;/code&gt; — sectie-&lt;code&gt;_index.md&lt;/code&gt; of slot-&lt;code&gt;index.md&lt;/code&gt; + &lt;code&gt;bieb&lt;/code&gt;
