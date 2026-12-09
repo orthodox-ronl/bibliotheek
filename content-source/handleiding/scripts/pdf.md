@@ -15,6 +15,7 @@ catalogus-product-PDF’s plakken)
 ```cmd
 scripts\pdf.cmd <pad\naar\index.md|map> [--force] [-y] [--verbose]
 scripts\pdf.cmd --all-koormappen [--force] [-y] [--verbose]
+scripts\pdf.cmd <pad\naar\index.md|map> --proef [--alle-weergaven] [--niet-openen]
 ```
 
 # DESCRIPTION
@@ -62,6 +63,23 @@ uit de **notatiebronnen**, de sibling-SVG’s en de Markdown-layout.
 MuseScore 4 is
 nodig voor `.mvsa`/`.mscz`-SVG-export (en dus zodra de pagina zulke
 bronnen of `pdf-bijelkaar` gebruikt).
+
+**Proef (`--proef`).** Wil je snel zien hoe een `index.md` als PDF uitpakt,
+draai dan `scripts\pdf.cmd <pad> --proef`. Het commando bouwt de PDF's
+opnieuw en laat zien:
+
+* een **plaatje** met alle varianten naast elkaar (gewoon, latn, cyrl, beide)
+  in `generated\proef\<mapnaam>.png`; het opent vanzelf op Windows
+  (`--niet-openen` slaat dat over);
+* een **tabel** per variant: bladzijden, lettergrootte (eigen renderer) en per
+  stuk het aantal systemen (`sys`) en de regelbreedte (`@1150`);
+* **LET OP-regels** bij een andere indeling per variant, letters kleiner dan
+  10 pt, een `pdf-bijelkaar`-blad dat niet op één bladzijde past, of een
+  verschillend aantal bladzijden per variant.
+
+Met `--alle-weergaven` komen ook de varianten Noten, Noten + VSA en MuseScore
+in de proef. Er wordt niets in de bronnen gewijzigd. Verouderde PDF's ruim je
+op met [pdf-opruimen](../pdf-opruimen/).
 
 **Uitvoer:** standaard tellingen vooraan (`  3  pdf-geschreven`,
 `  1  overgeslagen`, `  0  mislukt`) en `OK  pdf`. Per-PDF-regels en

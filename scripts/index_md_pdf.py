@@ -1772,6 +1772,10 @@ def export_compact_svg(mvsa: Path, dest: Path) -> None:
     export_blad_svgs(mvsa, dest, compact=True)
 
 
+# Wat de bouw per stuk heeft gekozen; ``--proef`` (pdf_proef.py) leest dit.
+METINGEN: list[dict] = []
+
+
 def _compose_flow_svg(
     flow: PageFlow,
     dest: Path,
@@ -1844,6 +1848,7 @@ def _compose_flow_svg(
     svg_pdfs: dict[str, list[object]] = {}
     sizes: dict[str, list[tuple[float, float]]] = {}
     cuts_map: dict[str, list[list[float]]] = {}
+    systemen_van: dict[str, int] = {}
 
     def _open(key: str, paths: list[Path]) -> None:
         for src in svg_pdfs.get(key, []):
@@ -1851,7 +1856,11 @@ def _compose_flow_svg(
         docs: list[object] = []
         dims: list[tuple[float, float]] = []
         cuts_list: list[list[float]] = []
+        systemen_van[key] = 0
         for svg_path in paths:
+            systemen_van[key] += len(
+                _score_systems(svg_path.read_text(encoding="utf-8"))
+            )
             src = open_svg_as_pdf(svg_path)
             sw, sh = src[0].rect.width, src[0].rect.height
             if sw <= 0 or sh <= 0:
@@ -1955,6 +1964,23 @@ def _compose_flow_svg(
                 f"  compose-schaal {k}: {v:.3f}"
                 f"{f' (eigen renderer, regelbreedte {breedte:.0f})' if k in eigen else ''}"
                 f"{', bijelkaar' if flow.any_compact else ''}"
+            )
+
+        namen = {
+            i.key: i.uv_id + (f" ({i.schrift})" if getattr(i, "schrift", None) else "")
+            for i in flow.items
+            if isinstance(i, MusicItem)
+        }
+        for k in dict.fromkeys(music_keys):
+            METINGEN.append(
+                {
+                    "dest": dest,
+                    "stuk": namen.get(k, k),
+                    "systemen": systemen_van.get(k, 0),
+                    "breedte": breedte if k in eigen else None,
+                    "schaal": schaal_van[k],
+                    "compact": flow.any_compact,
+                }
             )
 
         doc = pymupdf.open()
@@ -2353,12 +2379,15 @@ def _build_pagina_pdf(
     with tempfile.TemporaryDirectory(prefix="pagina-pdf-") as tmp:
         work = Path(tmp)
         parts: list[Path] = []
+        eerste_meting = len(METINGEN)
         for i, flow in enumerate(flows):
             if not flow.items:
                 continue
             part = work / f"flow-{i}.pdf"
             _compose_flow_svg(flow, part, work=work / f"svg-{i}", stand=stand)
             parts.append(part)
+        for meting in METINGEN[eerste_meting:]:
+            meting["dest"] = out
         if not parts:
             return False
         if len(parts) == 1:
@@ -2436,6 +2465,7 @@ def _build_translit_pagina_pdfs(
         with tempfile.TemporaryDirectory(prefix=f"pagina-pdf-{modus}-") as tmp:
             work = Path(tmp)
             parts: list[Path] = []
+            eerste_meting = len(METINGEN)
             for i, flow in enumerate(flows):
                 if not flow.items:
                     continue
@@ -2448,6 +2478,8 @@ def _build_translit_pagina_pdfs(
                     stand=stand,
                 )
                 parts.append(part)
+            for meting in METINGEN[eerste_meting:]:
+                meting["dest"] = dest
             if not parts:
                 continue
             if len(parts) == 1:
@@ -2540,6 +2572,24 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Toon welke index.md-PDF’s gebouwd zouden worden; schrijf niets",
     )
+    ap.add_argument(
+        "--proef",
+        action="store_true",
+        help=(
+            "Bouw opnieuw en toon per variant bladzijden, letters en systemen, "
+            "plus een plaatje met alle varianten (generated\\proef)."
+        ),
+    )
+    ap.add_argument(
+        "--alle-weergaven",
+        action="store_true",
+        help="Met --proef: ook de weergave-varianten (Noten, Noten + VSA, MuseScore)",
+    )
+    ap.add_argument(
+        "--niet-openen",
+        action="store_true",
+        help="Met --proef: het plaatje niet automatisch openen",
+    )
     from batch_guard import SKIP, add_yes_argument, run_timed_batch
 
     add_verbose_argument(ap)
@@ -2549,6 +2599,8 @@ def main(argv: list[str] | None = None) -> int:
     set_verbose(bool(args.verbose))
 
     targets = iter_targets(args.paths, args.all_koormappen)
+    if args.proef:
+        args.force = True
     kind = "pagina_pdf"
     section(f"=== pdf: {len(targets)}x index.md ===")
     count(len(targets), "pagina's", role="info")
@@ -2614,6 +2666,20 @@ def main(argv: list[str] | None = None) -> int:
         hard("Mislukt:")
         for p in failed_paths:
             hard(f"  {p}")
+    if args.proef and not failed:
+        import os
+        import pdf_proef
+
+        for md in targets:
+            if not md.is_file():
+                continue
+            plaatje = pdf_proef.proef(
+                md, METINGEN, ROOT / "generated" / "proef", args.alle_weergaven
+            )
+            if plaatje:
+                print(f"\nPlaatje: {plaatje}")
+                if sys.platform == "win32" and not args.niet_openen:
+                    os.startfile(plaatje)  # noqa: S606 - eigen bestand
     count(written, "pdf-geschreven", role="ok")
     count(skipped, "overgeslagen", role="refuse" if skipped else "info")
     count(failed, "mislukt", role="hard" if failed else "info")
