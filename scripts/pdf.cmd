@@ -12,6 +12,7 @@ exit /b %ERRORLEVEL%
 echo.
 echo Gebruik: scripts\pdf.cmd ^<pad\naar\index.md^|map^> [--force]
 echo          scripts\pdf.cmd --all-koormappen [--force]
+echo          scripts\pdf.cmd ^<pad^> --proef   ^(tabel + plaatje van alle varianten^)
 echo.
 echo Bouwt index.md.pdf naast de Markdown. Pad: één .md of een map
 echo ^(recursief index.md^). --all-koormappen = content-source\koormappen.
