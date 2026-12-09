@@ -264,6 +264,16 @@ rekent dezelfde sleutel uit.
 :::
 ```
 
+#### `tussenruimte` op `pdf-bijelkaar` — witruimte tussen VSA-regels
+
+`{{< pdf-bijelkaar tussenruimte="50%" >}}` (0 tot 100, standaard 100) laat dat deel
+over van de **extra** ruimte tussen VSA-regels: een afstand groter dan 1,5x de
+kleinste regelafstand (lege regel tussen stichen of rond het refrein) wordt
+ingekort tot `basis + (afstand - basis) * deel`. Alleen lege ruimte midden tussen
+twee regels vervalt (`pdf_systemen.inkort_stroken`). Het effect zit in
+`scripts\pdf.cmd`, alleen bij een puur `.vsa`-plaatje in een compact blok; de
+kleinere hoogte geeft meer schaal. Het scherm is ongewijzigd.
+
 #### `schrift` — .vsa vast in Latijns of Cyrillisch schrift
 
 Op `bieb` (met `id`) of `muziek` mag `schrift="latn"` of `schrift="cyrl"`

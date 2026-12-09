@@ -1288,3 +1288,31 @@ def test_vsa_blok_opties_uitlijning_en_regelbreedte() -> None:
         if isinstance(i, pp.InlineVsaItem)
     ]
     assert [(i.align, i.breedte) for i in items] == [("midden", 500.0), ("links", None)]
+
+
+def test_tussenruimte_op_pdf_bijelkaar(tmp_path, monkeypatch) -> None:
+    cat = tmp_path / "catalogus" / "a" / "b" / "c"
+    cat.mkdir(parents=True)
+    (cat / "x.mvsa").write_text("@do C4\nL: a |\nS: c |\n", encoding="utf-8")
+    monkeypatch.setattr(pp, "CATALOGUS", tmp_path / "catalogus")
+    text = """---
+title: "Demo"
+---
+
+{{< pdf-bijelkaar tussenruimte="40%" >}}
+{{< bieb id="a/b/c" />}}
+{{< /pdf-bijelkaar >}}
+
+{{< pdf-bijelkaar >}}
+{{< bieb id="a/b/c" />}}
+{{< /pdf-bijelkaar >}}
+"""
+    flows = pp.parse_page_flows(text)
+    assert [f.tussenruimte for f in flows] == [0.4, 1.0]
+
+
+def test_tussenruimte_buiten_bereik() -> None:
+    with pytest.raises(ValueError, match="tussenruimte"):
+        pp._parse_tussenruimte('tussenruimte="150"')
+    assert pp._parse_tussenruimte('tussenruimte="0"') == 0.0
+    assert pp._parse_tussenruimte("x") is None
