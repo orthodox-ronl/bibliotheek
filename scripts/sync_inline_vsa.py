@@ -17,6 +17,7 @@ import tempfile
 from pathlib import Path
 
 from index_md_pdf import _INLINE_VSA_FENCE, export_inline_vsa_svg
+from pdf_mdparse import _parse_regelbreedte
 from vangnet_hulp import meld_fout
 
 REPO = Path(__file__).resolve().parents[1]
@@ -24,20 +25,35 @@ CONTENT = REPO / "content-source"
 OUT = REPO / "static" / "vsa" / "blok"
 
 
-def block_key(body: str) -> str:
-    """Zelfde sleutel als in ``content-met-vsa.html``."""
-    return hashlib.md5(body.strip().encode("utf-8")).hexdigest()
+def block_key(body: str, opener: str = "") -> str:
+    """Zelfde sleutel als in ``content-met-vsa.html``.
+
+    Zonder opties achter ``::: vsa`` is dit de md5 van de blokinhoud (zoals
+    altijd); met opties (``regelbreedte=``, ``uitlijning=``) komt de
+    optieregel erbij, zodat dezelfde inhoud met een andere breedte een eigen
+    plaatje krijgt.
+    """
+    tekst = body.strip()
+    opties = opener.strip(" \t")
+    if opties:
+        tekst = f"{opties}\n{tekst}"
+    return hashlib.md5(tekst.encode("utf-8")).hexdigest()
 
 
-def collect_blocks(content: Path) -> dict[str, tuple[Path, str]]:
-    blocks: dict[str, tuple[Path, str]] = {}
+def collect_blocks(content: Path) -> dict[str, tuple[Path, str, float | None]]:
+    blocks: dict[str, tuple[Path, str, float | None]] = {}
     for section in ("koormappen", "catalogus"):
         for index in sorted((content / section).rglob("index.md")):
             text = index.read_text(encoding="utf-8-sig").replace("\r", "")
             for match in _INLINE_VSA_FENCE.finditer(text):
-                body = match.group(1).strip()
+                opener = match.group(1) or ""
+                body = match.group(2).strip()
                 if body:
-                    blocks[block_key(body)] = (index, body)
+                    blocks[block_key(body, opener)] = (
+                        index,
+                        body,
+                        _parse_regelbreedte(opener),
+                    )
     return blocks
 
 
@@ -46,10 +62,10 @@ def main() -> int:
     shutil.rmtree(OUT, ignore_errors=True)
     OUT.mkdir(parents=True)
     failed = 0
-    for key, (index, body) in blocks.items():
+    for key, (index, body, breedte) in blocks.items():
         with tempfile.TemporaryDirectory() as tmp:
             try:
-                pages = export_inline_vsa_svg(body, Path(tmp) / f"{key}.svg")
+                pages = export_inline_vsa_svg(body, Path(tmp) / f"{key}.svg", breedte)
             except Exception as exc:  # noqa: BLE001 - meld welk bestand
                 where = index.relative_to(REPO).as_posix()
                 meld_fout(

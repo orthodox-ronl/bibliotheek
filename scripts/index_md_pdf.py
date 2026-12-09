@@ -64,6 +64,8 @@ from pdf_mdparse import (  # noqa: E402,F401  (stap 10: namen blijven hier impor
     _parse_kop_style,
     _parse_onderdeel,
     _parse_schrift,
+    _parse_regelbreedte,
+    _parse_systemen,
     _parse_uitlijning,
     _parse_weergave,
     _parse_yaml_block,
@@ -152,7 +154,7 @@ _H1_HTML = re.compile(
 _KOP_FONT_PT = {"groot": 21.0, "middel": 15.0, "klein": 12.0}
 # Alias ``::: vsa`` ≡ ``::: vsa-notatie`` (VSA-tooling block_parser).
 _INLINE_VSA_FENCE = re.compile(
-    r"(?ms)^[ \t]*:::[ \t]*(?:vsa-notatie|vsa)\b[^\n]*\n"
+    r"(?ms)^[ \t]*:::[ \t]*(?:vsa-notatie|vsa)\b([^\n]*)\n"
     r"(.*?)"
     r"^[ \t]*:::[ \t]*\s*$"
 )
@@ -189,6 +191,8 @@ class MusicItem:
     weergave: str | None = None  # weergave= op bieb/muziek
     source: Path | None = None  # gekozen bron bij een wisselbaar stuk
     schrift: str | None = None  # schrift= op bieb/muziek: .vsa vast in dat schrift
+    breedte: float | None = None  # regelbreedte= (eigen renderer; standaard 1150)
+    systemen: int | None = None  # systemen= : gewenst aantal systemen
 
     @property
     def key(self) -> str:
@@ -216,6 +220,8 @@ class InlineVsaItem:
     key: str
     body: str
     compact: bool
+    align: str = "links"
+    breedte: float | None = None  # regelbreedte= (vsa-eenheden; standaard 800)
 
 
 @dataclass
@@ -300,12 +306,19 @@ def _gap_items(
     items: list[tuple[int, TitleItem | TextItem | InlineVsaItem]] = []
     covered: list[tuple[int, int]] = []
     for m in _INLINE_VSA_FENCE.finditer(gap):
-        body = (m.group(1) or "").strip()
+        body = (m.group(2) or "").strip()
         if body:
+            opener = m.group(1) or ""
             items.append(
                 (
                     m.start(),
-                    InlineVsaItem(key="", body=body, compact=compact),
+                    InlineVsaItem(
+                        key="",
+                        body=body,
+                        compact=compact,
+                        align=_parse_uitlijning(opener) or "links",
+                        breedte=_parse_regelbreedte(opener),
+                    ),
                 )
             )
         covered.append((m.start(), m.end()))
@@ -410,6 +423,7 @@ def parse_page_flows(text: str) -> list[PageFlow]:
     current = PageFlow()
     stack: list[str] = []
     align_stack: list[str | None] = []  # uitlijning van het openstaande bieb-blok
+    maat_stack: list[tuple[float | None, int | None]] = []  # regelbreedte, systemen
     weergave_stack: list[str | None] = []  # idem voor weergave=
     schrift_stack: list[str | None] = []  # idem voor schrift=
     bijelkaar = 0
@@ -458,6 +472,8 @@ def parse_page_flows(text: str) -> list[PageFlow]:
                             key=f"inline-vsa-{inline_vsa_n}",
                             body=item.body,
                             compact=item.compact,
+                            align=item.align,
+                            breedte=item.breedte,
                         )
                     )
                 else:
@@ -465,12 +481,26 @@ def parse_page_flows(text: str) -> list[PageFlow]:
                     current.items.append(item)
         pos = end
 
+    def _maat(params: str) -> tuple[float | None, int | None]:
+        return _parse_regelbreedte(params), _parse_systemen(params)
+
+    def _erfmaat() -> tuple[float | None, int | None]:
+        """Maat van het dichtstbijzijnde bieb-blok dat er een heeft."""
+        return next((m for m in reversed(maat_stack) if any(m)), (None, None))
+
     def add_music(
         uv_id: str,
         align: str | None = None,
         keuze: str | None = None,
         schrift: str | None = None,
+        maat: tuple[float | None, int | None] = (None, None),
     ) -> None:
+        breedte, systemen = maat
+        if breedte and systemen:
+            raise ValueError(
+                f"regelbreedte en systemen kunnen niet allebei op {uv_id}: "
+                "kies een vaste regelbreedte, of laat het aantal systemen bepalen"
+            )
         if schrift and keuze and keuze != weergave.VSA:
             raise ValueError(
                 f'schrift="{schrift}" kan niet samen met weergave="partituur": {uv_id}'
@@ -483,6 +513,8 @@ def parse_page_flows(text: str) -> list[PageFlow]:
                 align=align or "links",
                 weergave=keuze,
                 schrift=schrift,
+                breedte=breedte,
+                systemen=systemen,
             )
         )
 
@@ -511,6 +543,7 @@ def parse_page_flows(text: str) -> list[PageFlow]:
                     align_stack.pop()
                     weergave_stack.pop()
                     schrift_stack.pop()
+                    maat_stack.pop()
             elif name == "pdf-bijelkaar" and bijelkaar:
                 bijelkaar -= 1
             continue
@@ -555,6 +588,7 @@ def parse_page_flows(text: str) -> list[PageFlow]:
                 or next((w for w in reversed(weergave_stack) if w), None),
                 _parse_schrift(params)
                 or next((w for w in reversed(schrift_stack) if w), None),
+                _maat(params) if any(_maat(params)) else _erfmaat(),
             )
             continue
 
@@ -571,6 +605,7 @@ def parse_page_flows(text: str) -> list[PageFlow]:
             align_stack.append(_parse_uitlijning(params))
             weergave_stack.append(_parse_weergave(params))
             schrift_stack.append(_parse_schrift(params))
+            maat_stack.append(_maat(params))
             continue
 
         if not uv_id:
@@ -591,6 +626,7 @@ def parse_page_flows(text: str) -> list[PageFlow]:
                 or next((w for w in reversed(weergave_stack) if w), None),
                 _parse_schrift(params)
                 or next((w for w in reversed(schrift_stack) if w), None),
+                _maat(params) if any(_maat(params)) else _erfmaat(),
             )
         elif onderdeel in _TEXT_ONDERDELEN:
             add_bieb_text(
@@ -1557,6 +1593,7 @@ def export_blad_svgs(
     *,
     compact: bool = False,
     section: str | None = None,
+    regelbreedte: float | None = None,
 ) -> list[Path]:
     """Lokaal tall-SVG exporteren via street-CLI (ontbrekend of verouderd product).
 
@@ -1598,6 +1635,8 @@ def export_blad_svgs(
                 f"SVG-export: --section alleen voor .mvsa, niet {source.name}"
             )
         cmd = [_vsa_exe(), "svg", str(source), "-o", str(dest)]
+        if regelbreedte:
+            cmd += ["--max-line-width", f"{regelbreedte:g}"]
         label = "SVG (vsa, lokaal)"
     else:
         raise RuntimeError(f"SVG-export: onverwacht brontype {source.name}")
@@ -1621,13 +1660,15 @@ def export_blad_svgs(
         raise
 
 
-def export_inline_vsa_svg(body: str, dest: Path) -> list[Path]:
+def export_inline_vsa_svg(
+    body: str, dest: Path, breedte: float | None = None
+) -> list[Path]:
     """Schrijf tijdelijke ``.vsa`` uit een fence-body en exporteer kale SVG."""
     dest.parent.mkdir(parents=True, exist_ok=True)
     vsa_path = dest.with_suffix(".vsa")
     vsa_path.write_text(body.rstrip() + "\n", encoding="utf-8")
     detail(f"  SVG (inline ::: vsa) → {dest.name}")
-    return export_blad_svgs(vsa_path, dest, compact=False)
+    return export_blad_svgs(vsa_path, dest, compact=False, regelbreedte=breedte)
 
 
 def _export_product_svg_for_pdf(
@@ -1842,7 +1883,9 @@ def _compose_flow_svg(
             if item.key in svg_series:
                 continue
             inline_svg = work / f"{item.key}.svg"
-            svg_series[item.key] = export_inline_vsa_svg(item.body, inline_svg)
+            svg_series[item.key] = export_inline_vsa_svg(
+                item.body, inline_svg, item.breedte
+            )
 
     # Per blad-SVG een PDF-pagina (afmetingen + systeemsnee)
     svg_pdfs: dict[str, list[object]] = {}
@@ -1910,7 +1953,24 @@ def _compose_flow_svg(
             + sum(_INZET_H for key in music_keys if key in inzetten)
         )
 
-        def _schalen(breedte: float) -> tuple[dict[str, float], float]:
+        # regelbreedte= / systemen= per stuk (alleen eigen renderer).
+        maten: dict[str, tuple[float | None, int | None]] = {}
+        for i in flow.items:
+            if isinstance(i, MusicItem) and (i.breedte or i.systemen):
+                nieuw = (i.breedte, i.systemen)
+                if maten.setdefault(i.key, nieuw) != nieuw:
+                    raise ValueError(
+                        f"{i.uv_id} staat meer dan eens op deze pagina met een "
+                        "andere regelbreedte/systemen. Oplossing: geef beide "
+                        "dezelfde waarde, of laat de optie weg."
+                    )
+        # In de MuseScore-weergave bepaalt MuseScore de regels: daar geldt
+        # regelbreedte/systemen niet.
+        maten = {k: v for k, v in maten.items() if k in eigen}
+
+        def _schalen(
+            breedte: float, vast: dict[str, float] | None = None
+        ) -> tuple[dict[str, float], float]:
             """Schaal per stuk; plus de schaal van de eigen letters (voor de keuze).
 
             MuseScore- en VSA-plaatjes delen één schaal (breedste vult het blad);
@@ -1924,7 +1984,8 @@ def _compose_flow_svg(
             natuurlijk: dict[str, float] = {}
             for k in music_keys:
                 if k in eigen:
-                    breed = max([breedte + pdf_eigen.RAND, *(w for w, _ in sizes[k])])
+                    eigen_b = (vast or {}).get(k, breedte)
+                    breed = max([eigen_b + pdf_eigen.RAND, *(w for w, _ in sizes[k])])
                     natuurlijk[k] = content_w / breed
                 else:
                     natuurlijk[k] = s_w if flow.any_compact else min(s_w, 1.0)
@@ -1934,23 +1995,72 @@ def _compose_flow_svg(
                 if hoogte > 1e-6:
                     krimp = min(1.0, (avail - fixed) / hoogte)
             schaal = {k: max(0.12, v * krimp) for k, v in natuurlijk.items()}
-            letters = min((schaal[k] for k in eigen), default=0.0)
+            vrij = [k for k in eigen if k not in (vast or {})]
+            letters = min((schaal[k] for k in vrij), default=0.0)
             return schaal, letters
+
+        vast: dict[str, float] = {
+            k: b for k, (b, _) in maten.items() if b
+        }
 
         def _zet_breedte(breedte: float) -> None:
             for k, (source, sectie, modus, tekenstand) in eigen.items():
                 pad = pdf_eigen.plaatje(
-                    source, sectie, tekenstand, modus, breedte, info
+                    source, sectie, tekenstand, modus, vast.get(k, breedte), info
                 )
                 if pad:
                     _open(k, [pad])
 
+        def _aantal(k: str, breedte: float) -> int:
+            source, sectie, modus, tekenstand = eigen[k]
+            pad = pdf_eigen.plaatje(source, sectie, tekenstand, modus, breedte, info)
+            if not pad:
+                return 0
+            return len(_score_systems(pad.read_text(encoding="utf-8")))
+
+        # systemen=N: smalste regelbreedte die precies N systemen geeft
+        # (smal = grote letters). Het aantal systemen daalt met de breedte.
+        for k, (_, n) in maten.items():
+            if not n:
+                continue
+            kandidaten = [
+                float(w)
+                for w in range(
+                    int(pdf_eigen.BREEDTE_ZOEK_MIN),
+                    int(pdf_eigen.BREEDTE_ZOEK_MAX) + 1,
+                    int(pdf_eigen.BREEDTE_ZOEK_STAP),
+                )
+            ]
+            lo, hi = 0, len(kandidaten) - 1
+            if _aantal(k, kandidaten[hi]) > n:
+                raise ValueError(
+                    f"{k} krijgt ook bij regelbreedte {kandidaten[hi]:.0f} nog "
+                    f"meer dan {n} systemen. Oplossing: kies een groter aantal "
+                    "systemen."
+                )
+            while lo < hi:
+                mid = (lo + hi) // 2
+                if _aantal(k, kandidaten[mid]) <= n:
+                    hi = mid
+                else:
+                    lo = mid + 1
+            if _aantal(k, kandidaten[lo]) != n:
+                raise ValueError(
+                    f"{k} kan niet op precies {n} systemen: bij regelbreedte "
+                    f"{kandidaten[lo]:.0f} zijn het er {_aantal(k, kandidaten[lo])}. "
+                    "Oplossing: kies een ander aantal systemen, of een vaste "
+                    "regelbreedte."
+                )
+            vast[k] = kandidaten[lo]
+            info(f"  systemen={n} voor {k}: regelbreedte {kandidaten[lo]:.0f}")
+
         breedte = pdf_eigen.BREEDTE
-        schaal_van, letters = _schalen(breedte)
-        if flow.any_compact and eigen:
+        _zet_breedte(breedte)
+        schaal_van, letters = _schalen(breedte, vast)
+        if flow.any_compact and eigen and len(vast) < len(eigen):
             for proef in pdf_eigen.BREEDTES_BIJELKAAR:
                 _zet_breedte(proef)
-                _, groot = _schalen(proef)
+                _, groot = _schalen(proef, vast)
                 # Even grote letters (de hoogte beslist): dan de breedste regel,
                 # zodat het blad ook in de breedte gevuld is.
                 if groot > letters + 1e-4 or (
@@ -1958,11 +2068,11 @@ def _compose_flow_svg(
                 ):
                     breedte, letters = proef, max(groot, letters)
             _zet_breedte(breedte)
-            schaal_van, letters = _schalen(breedte)
+            schaal_van, letters = _schalen(breedte, vast)
         for k, v in schaal_van.items():
             detail(
                 f"  compose-schaal {k}: {v:.3f}"
-                f"{f' (eigen renderer, regelbreedte {breedte:.0f})' if k in eigen else ''}"
+                f"{f' (eigen renderer, regelbreedte {vast.get(k, breedte):.0f})' if k in eigen else ''}"
                 f"{', bijelkaar' if flow.any_compact else ''}"
             )
 
@@ -1977,7 +2087,7 @@ def _compose_flow_svg(
                     "dest": dest,
                     "stuk": namen.get(k, k),
                     "systemen": systemen_van.get(k, 0),
-                    "breedte": breedte if k in eigen else None,
+                    "breedte": vast.get(k, breedte) if k in eigen else None,
                     "schaal": schaal_van[k],
                     "compact": flow.any_compact,
                 }

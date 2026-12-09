@@ -233,6 +233,37 @@ muziek-bundel); standaard staat de muziek daar ook links.
 {{< bieb id="kondak/johannes-de-barmhartige-toon-2/hemelum" uitlijning="links" />}}
 ```
 
+#### `regelbreedte` en `systemen` — breedte van de notenregel in de PDF
+
+Op `bieb` (met `id`) of `muziek` mag `regelbreedte="1300"` (200 tot 4000,
+tekeneenheden van `vsa.eigen_svg`; standaard 1150) of `systemen="2"` (1 tot 12)
+staan; samen op één stuk is een fout. Het effect zit alleen in `scripts\pdf.cmd`
+en alleen voor stukken die de eigen muziekrenderer tekent (partituur,
+Noten + VSA): `regelbreedte` is de vaste `system_width`; `systemen=N` zoekt per
+PDF-variant (gewoon, latn, cyrl, beide) de **smalste** breedte tussen 700 en 2400
+(stap 25) met precies N systemen (binair zoeken; het aantal daalt met de
+breedte). Lukt dat niet, dan is het een fout met een oplossing. Bij de
+MuseScore-weergave worden beide genegeerd. Binnen `pdf-bijelkaar` houden de
+andere stukken de gewone breedtezoektocht. Een stuk dat twee keer op de
+pagina staat moet dezelfde waarden hebben. Op openend `bieb`-blok geldt de
+waarde voor alle `muziek` erin. Het scherm gebruikt de catalogus-SVG en wordt
+niet beïnvloed.
+
+#### `::: vsa` — `uitlijning` en `regelbreedte`
+
+Achter `::: vsa` (of `::: vsa-notatie`) mogen `uitlijning="links|midden|rechts"`
+en `regelbreedte="500"` staan (200 tot 4000; standaard 800 van `vsa svg
+--max-line-width`). Ze gelden voor scherm en PDF. De scherm-SVG's van
+`sync_inline_vsa.py` krijgen sleutel `md5("<optieregel>\n<inhoud>")` zodra er
+opties staan (zonder opties blijft het `md5(inhoud)`); `content-met-vsa.html`
+rekent dezelfde sleutel uit.
+
+```markdown
+::: vsa uitlijning="midden" regelbreedte="500"
+[:] ... [:]
+:::
+```
+
 #### `schrift` — .vsa vast in Latijns of Cyrillisch schrift
 
 Op `bieb` (met `id`) of `muziek` mag `schrift="latn"` of `schrift="cyrl"`

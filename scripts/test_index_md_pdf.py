@@ -1222,3 +1222,69 @@ def test_schrift_fouten(tmp_path, monkeypatch, params) -> None:
     monkeypatch.setattr(pp, "CATALOGUS", cat)
     with pytest.raises(ValueError, match="schrift"):
         pp.parse_page_flows(f'{{{{< bieb id="a/b/c" {params} />}}}}\n')
+
+
+def test_parse_regelbreedte_en_systemen(tmp_path, monkeypatch) -> None:
+    """``regelbreedte=``/``systemen=`` op bieb/muziek; blokwaarde wordt geërfd."""
+    cat = tmp_path / "catalogus"
+    for uv in ("a/b/c", "a/b/d", "a/b/e"):
+        leaf = cat.joinpath(*uv.split("/"))
+        leaf.mkdir(parents=True)
+        (leaf / "x.mvsa").write_text("@do C4\nL: a |\nS: c |\n", encoding="utf-8")
+    monkeypatch.setattr(pp, "CATALOGUS", cat)
+    text = """---
+title: "Demo"
+---
+
+{{< bieb id="a/b/c" regelbreedte="1300" />}}
+
+{{< bieb id="a/b/d" systemen="2" />}}
+
+{{< bieb id="a/b/e" systemen="3" >}}
+{{< muziek >}}
+{{< muziek systemen="1" >}}
+{{< /bieb >}}
+"""
+    flows = pp.parse_page_flows(text)
+    music = [i for f in flows for i in f.items if isinstance(i, pp.MusicItem)]
+    assert [(m.breedte, m.systemen) for m in music] == [
+        (1300.0, None),
+        (None, 2),
+        (None, 3),
+        (None, 1),
+    ]
+
+
+def test_regelbreedte_en_systemen_samen_geeft_fout(tmp_path, monkeypatch) -> None:
+    cat = tmp_path / "catalogus"
+    leaf = cat / "a" / "b" / "c"
+    leaf.mkdir(parents=True)
+    (leaf / "x.mvsa").write_text("@do C4\nL: a |\nS: c |\n", encoding="utf-8")
+    monkeypatch.setattr(pp, "CATALOGUS", cat)
+    text = '{{< bieb id="a/b/c" regelbreedte="1300" systemen="2" />}}\n'
+    with pytest.raises(ValueError, match="allebei"):
+        pp.parse_page_flows(text)
+
+
+def test_regelbreedte_en_systemen_buiten_bereik() -> None:
+    with pytest.raises(ValueError, match="regelbreedte"):
+        pp._parse_regelbreedte('regelbreedte="50"')
+    with pytest.raises(ValueError, match="systemen"):
+        pp._parse_systemen('systemen="0"')
+    assert pp._parse_regelbreedte('regelbreedte="1300,5"') == 1300.5
+    assert pp._parse_regelbreedte("id=x") is None
+
+
+def test_vsa_blok_opties_uitlijning_en_regelbreedte() -> None:
+    text = (
+        "# T\n\n"
+        '::: vsa uitlijning="midden" regelbreedte="500"\n[:] een [:]\n:::\n\n'
+        "::: vsa\n[:] twee [:]\n:::\n"
+    )
+    items = [
+        i
+        for f in pp.parse_page_flows(text)
+        for i in f.items
+        if isinstance(i, pp.InlineVsaItem)
+    ]
+    assert [(i.align, i.breedte) for i in items] == [("midden", 500.0), ("links", None)]
