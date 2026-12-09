@@ -28,7 +28,7 @@ Daarna leg je het `.mvsa` samen met de nieuwe bestanden vast ({{< begrip "commit
 | {{< formaat "mxl" "MusicXML (.mxl, Coria)" >}} | `mvsa mxl [--section S] [--translit]` | `--translit-modus latn\|cyrl`, `--translit-as-parts` |
 | {{< formaat "mscz" "MuseScore (.mscz)" >}} | `mvsa mscz [--layout PROFIEL] ...` | Nodig MuseScore 4; opmaakopties voor afstanden en lettertypen |
 | {{< formaat "pdf" "PDF" >}} | `mvsa pdf` | Los gereedschap; de blad-PDF van de site bouwt de Pages-bouw |
-| {{< formaat "svg" "SVG" >}} | `mvsa svg [--engine musescore\|osmd] [--transparent]` | Door de CI gemaakt (ook transliteratie en secties); lokaal alleen met `--force-musescore` of `BIEB_MUSESCORE_LOKAAL=1` |
+| {{< formaat "svg" "SVG" >}} | `mvsa svg [--engine musescore\|eigen] [--view notes\|vsa-notes\|vsa] [--transparent]` | `--engine eigen` is de eigen muziekrenderer (zonder MuseScore, met `--view` voor de weergave); `musescore` (standaard) door de CI gemaakt (ook transliteratie en secties), lokaal alleen met `--force-musescore` of `BIEB_MUSESCORE_LOKAAL=1` |
 | {{< formaat "mp3" "Audio" >}} | `mvsa mp3 \| ogg \| wav` | |
 | {{< formaat "score-ir" "Score-IR" >}} | `mvsa score-ir` | Lokaal; tijdelijk tussenbestand van de schermpartituur, staat niet in git |
 | {{< formaat "lyrics" "Platte tekst" >}} | `mvsa text` | Zoekindex |

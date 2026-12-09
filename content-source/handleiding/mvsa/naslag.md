@@ -435,7 +435,9 @@ Schrijft {{< formaat "svg" "{bron}.svg" >}}: alleen de muziek, voor de pagina. V
 mvsa svg lied.mvsa --translit --translit-modus latn
 ```
 
-Opties: `--engine {musescore,osmd}`, `--no-trim`, `--transparent`, `--translit`, `--keep-mscz`, `--keep-mxl`.
+Opties: `--engine {musescore,eigen}`, `--no-trim`, `--transparent`, `--translit`, `--keep-mscz`, `--keep-mxl`.
+
+Met `--engine eigen` tekent de eigen muziekrenderer het plaatje, zonder MuseScore. Dan horen daar ook `--view {notes,vsa-notes,vsa}` (partituur zonder streepjes, met streepjes, of alleen de kale VSA) en `--system-width` (regelbreedte; `none` breekt alleen op `@nieuw-systeem`) bij. `--no-trim`, `--keep-mscz` en `--keep-mxl` gelden alleen voor `--engine musescore`.
 {{< /commando >}}
 {{< commando "mvsa mp3 | ogg | wav PAD" "maakt een beluisterbestand" >}}
 Een korte preview om de klank te horen; niet om per stem mee te oefenen (dat is Coria).
@@ -494,7 +496,8 @@ VSA-tooling.
 | --- | --- |
 | Pitch-stijl bij `mxl mvsa --pitch` | `doremi`, `a-g`, `vsa`, `ag-vsa` (default) |
 | Octaafstijl `--octave-style` | `@oct` (default), `none`, `marker` |
-| SVG-engine `--engine` | `musescore`, `osmd` |
+| SVG-engine `--engine` | `musescore` (standaard), `eigen` (muziekrenderer) |
+| SVG-weergave `--view` (alleen `--engine eigen`) | `notes` (standaard), `vsa-notes`, `vsa` |
 | Transliteratiemodus | `latn` (Latijns schrift), `cyrl` (Cyrillisch schrift) |
 | Taalcode bij `@taal` en `--lyrics-lang` | `nl`, `ksl`, `auto`; andere codes (`ro`, `el`) zonder transliteratie |
 | Ernst bij validatie | error, warning, info |
