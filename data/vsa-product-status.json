@@ -507,15 +507,9 @@
     },
     "catalogus/tropaar/grootmartelaar-georgi-toon-4/hemelum": {
       "vsa": "catalogus/tropaar/grootmartelaar-georgi-toon-4/hemelum/tropaar-grootmartelaar-georgi-toon-4-hemelum.vsa",
-      "ok": false,
+      "ok": true,
       "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\tropaar\\grootmartelaar-georgi-toon-4\\hemelum\\tropaar-grootmartelaar-georgi-toon-4-hemelum.vsa",
-      "issues": [
-        {
-          "kind": "meta_missing",
-          "file": "catalogus/tropaar/grootmartelaar-georgi-toon-4/hemelum/tropaar-grootmartelaar-georgi-toon-4-hemelum.vsa.products-meta.json",
-          "detail": "product 'mvsa' ontbreekt in meta"
-        }
-      ]
+      "issues": []
     },
     "catalogus/tropaar/heer-red-uw-volk/hemelum": {
       "vsa": "catalogus/tropaar/heer-red-uw-volk/hemelum/tropaar-heer-red-uw-volk-hemelum.vsa",
