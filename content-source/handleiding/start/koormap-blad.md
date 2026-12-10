@@ -70,6 +70,8 @@ zelf een eigen waarde heeft.
 | `weergave` | `vsa`, `partituur`, `noten-vsa`, `musescore` | Waarmee het stuk opent | Wat in de `index.md` van het muziekstuk staat; anders VSA bij een `.vsa` en de noten bij een `.mvsa` |
 | `schrift` | `latn`, `cyrl` | Zet de tekst van een `.vsa` of `.mvsa` vast in Latijns of Cyrillisch schrift ([welke bron kan](#vsa-of-ander-schrift-proberen)) | Niet vast: het stuk staat in zijn eigen schrift en de zanger kan zelf transliteren |
 | `uitlijning` | `links`, `midden`, `rechts` | Plaats van een smal stuk (bijvoorbeeld een kort tropaar) op het blad | `links` |
+| `regelbreedte` | getal van 200 tot 4000, bijvoorbeeld `1300` | Hoe breed een notenregel is **in de download (PDF)**: een grotere waarde = meer maten per regel, kleinere letters | `1150` (bij `pdf-bijelkaar` kiest het script zelf) |
+| `systemen` | heel getal van 1 tot 12, bijvoorbeeld `2` | Het script zoekt zelf de regelbreedte waarbij dit stuk precies zoveel **systemen** (regels met noten) heeft, **in de download (PDF)** | Niet gevraagd |
 | `id` met `@sectie` | `zangstuk/variant/uitvoeringsvorm@sectie-id` | Toont alleen die **sectie** van een `.mvsa`, bijvoorbeeld de openingsfrase | Het hele stuk |
 
 #### Weergave: streepjesnotatie of partituur
@@ -168,6 +170,45 @@ Een kort stuk (bijvoorbeeld een tropaar) is smaller dan de paginabreedte. Met
 
 Een stuk over de volle breedte verandert niet. Een andere waarde dan
 `links`, `midden` of `rechts` geeft een foutmelding.
+
+#### `::: vsa`-blok: uitlijning en regelbreedte
+
+Achter `::: vsa` mag je op dezelfde regel `uitlijning` (`links`, `midden`,
+`rechts`) en `regelbreedte` zetten. Een kleinere `regelbreedte` (standaard 800)
+geeft een smaller plaatje met minder woorden per regel, op het scherm en in de
+download:
+
+```markdown
+::: vsa uitlijning="midden" regelbreedte="500"
+...de VSA-regels...
+:::
+```
+
+#### Regelbreedte en aantal systemen (download)
+
+Soms wil je dat een stuk in de download op precies twee regels (systemen) staat,
+bijvoorbeeld de evangelielezing in het Nederlands én in het Kerkslavisch, ook
+met transliteratie. Zet dan `systemen` erbij:
+
+```markdown
+{{</* bieb id="evangelielezing/default/hemelum" systemen="2" /*/>}}
+{{</* bieb id="evangelielezing/default/hemelum-ksl" systemen="2" /*/>}}
+```
+
+Het script zoekt voor elke variant van de PDF (gewoon, Latijns, Cyrillisch,
+beide) de smalste regelbreedte waarbij het stuk precies zoveel systemen heeft;
+smal betekent grotere letters. Wil je zelf de breedte bepalen, gebruik dan
+`regelbreedte="1300"`. Beide samen op hetzelfde stuk kan niet.
+
+Goed om te weten:
+- Het geldt alleen voor de **download** en alleen voor de eigen weergave
+  (partituur, Noten + VSA). Op het scherm en in de MuseScore-weergave bepaalt
+  de bron de regels.
+- Past het aantal systemen niet (bijvoorbeeld 1 bij een zeer lang stuk), dan
+  krijg je een foutmelding met wat wel kan.
+- Met `scripts\pdf.cmd <pad> --proef` zie je meteen hoe het uitpakt.
+- Op een openend `bieb`-blok geldt de optie voor alle `muziek` erin, tenzij
+  `muziek` een eigen waarde heeft.
 
 #### Een deel van een stuk
 
