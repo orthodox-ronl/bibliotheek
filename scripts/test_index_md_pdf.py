@@ -794,6 +794,22 @@ def test_resolve_svgs_exports_when_stale(tmp_path, monkeypatch) -> None:
     assert pp.product_svg_stamp_ok(source, product)
 
 
+def test_svg_zonder_stempel_telt_als_vers_via_products_meta(tmp_path) -> None:
+    """CI-SVG zonder stempel maar met kloppende meta: geen MuseScore-export."""
+    from street_meta import write_products_meta
+
+    source = tmp_path / "lied.mvsa"
+    source.write_text("[:] Amen. [:]\n", encoding="utf-8")
+    svg = tmp_path / "lied.mvsa.svg"
+    svg.write_text("<svg>ci</svg>", encoding="utf-8")
+    assert not pp.product_svg_stamp_ok(source, svg)  # nog geen meta
+    write_products_meta(source, {"svg": svg})
+    assert pp.product_svg_stamp_ok(source, svg)
+    # Bron verandert -> meta verouderd -> opnieuw exporteren.
+    source.write_text("[:] Amen, amen. [:]\n", encoding="utf-8")
+    assert not pp.product_svg_stamp_ok(source, svg)
+
+
 def test_system_cut_points_between_staff_clusters(tmp_path: Path) -> None:
     """Snijpunten vallen in de gap tussen systemen, niet midden in een balk."""
     # Twee systemen: staflijnen ~100–140 en ~400–440 (gap > 200)
