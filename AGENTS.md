@@ -95,9 +95,9 @@ uitvoeringsvormen (`groningen-1`, …) + verzamel-`.vsa` — handleiding
 
 ## Branches
 
-- Een agent die een branch (feature, fix, docs, ...) naar `development` merget,
-  ruimt die branch meteen op (GitHub en lokaal). Nooit: `werkplaats`,
-  `development`, `main`, `gh-pages`.
+- Een branch (feature, fix, docs, ...) die naar `development` is gemerged, wordt
+  meteen opgeruimd: lokaal door de agent, op GitHub door de workflow
+  `branch-opruimen.yml`. Nooit: `werkplaats`, `development`, `main`, `gh-pages`.
 - `werkplaats` is de branch van de beheerder voor inhoud (catalogus,
   koormappen). Elke push daarop wordt automatisch in `development` gemerged.
   Features, documentatie en tooling gaan via eigen branches naar `development`.
