@@ -1143,8 +1143,8 @@ def compose_tekstblad_pagina_pdf_from_body(
             raise RuntimeError(f"pagina-titel past niet: {title!r}")
         y += title_h + 10.0
 
-        for note in notes:
-            plain, style = _md_inline_plain_and_style(note)
+        for note_tekst in notes:
+            plain, style = _md_inline_plain_and_style(note_tekst)
             if not plain:
                 continue
             note_font, note_fname = _font_for_md_style(style)
