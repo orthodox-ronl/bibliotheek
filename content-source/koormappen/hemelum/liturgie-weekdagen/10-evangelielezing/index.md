@@ -7,10 +7,10 @@ automatische_inhoud: false
 
 {{< kop >}}{{< param title >}}{{< /kop >}}
 
-{{< bieb id="evangelielezing/default/hemelum" />}}
+{{< bieb id="evangelielezing/default/hemelum" systemen="2" />}}
 
-{{< witruimte groot >}}
+{{< witruimte >}}
 
 {{< kop >}}(10) Евангелие{{< /kop >}}
 
-{{< bieb id="evangelielezing/default/hemelum-ksl" />}}
+{{< bieb id="evangelielezing/default/hemelum-ksl" systemen="2" />}}

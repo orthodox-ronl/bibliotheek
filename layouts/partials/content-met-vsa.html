@@ -1,12 +1,27 @@
 {{- /* .Content, met elk ``::: vsa`` / ``::: vsa-notatie``-blok als SVG
-     (gemaakt door scripts/sync_inline_vsa.py). Zonder blok: gewoon .Content. */ -}}
-{{- $re := `(?ms)^[ \t]*:::[ \t]*(?:vsa-notatie|vsa)\b[^\n]*\n(.*?)^[ \t]*:::[ \t]*$` -}}
+     (gemaakt door scripts/sync_inline_vsa.py). Zonder blok: gewoon .Content.
+     Opties achter ``::: vsa`` (``uitlijning=``, ``regelbreedte=``) horen bij
+     de sleutel: zonder opties is die de md5 van de inhoud, met opties de md5
+     van "<optieregel>\n<inhoud>" (zelfde regel als sync_inline_vsa.block_key). */ -}}
+{{- $re := `(?ms)^[ \t]*:::[ \t]*(?:vsa-notatie|vsa)\b([^\n]*)\n(.*?)^[ \t]*:::[ \t]*$` -}}
 {{- $raw := replace .RawContent "\r" "" -}}
 {{- $blocks := findRE $re $raw -}}
 {{- if $blocks -}}
   {{- range $block := $blocks -}}
-    {{- $key := md5 (trim (replaceRE $re "$1" $block) " \n\t") -}}
-    {{- $raw = replace $raw $block (printf "{{< vsa-blok key=%q >}}" $key) -}}
+    {{- $opener := trim (replaceRE $re "$1" $block) " \t" -}}
+    {{- $body := trim (replaceRE $re "$2" $block) " \n\t" -}}
+    {{- $key := md5 $body -}}
+    {{- if $opener -}}
+      {{- $key = md5 (printf "%s\n%s" $opener $body) -}}
+    {{- end -}}
+    {{- $uitl := "links" -}}
+    {{- with findRESubmatch `(?i)uitlijning\s*=\s*"([^"]*)"` $opener 1 -}}
+      {{- $uitl = lower (index (index . 0) 1) -}}
+    {{- end -}}
+    {{- if not (in (slice "links" "midden" "rechts") $uitl) -}}
+      {{- errorf "%s: ::: vsa uitlijning=%q onbekend. Oplossing: kies links, midden of rechts." $.Page.File.Path $uitl -}}
+    {{- end -}}
+    {{- $raw = replace $raw $block (printf "{{< vsa-blok key=%q uitlijning=%q >}}" $key $uitl) -}}
   {{- end -}}
   {{- .RenderString (dict "display" "block") $raw -}}
 {{- else -}}

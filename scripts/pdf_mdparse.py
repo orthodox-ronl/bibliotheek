@@ -59,6 +59,39 @@ def _parse_uitlijning(params: str) -> str | None:
     return value
 
 
+_REGELBREEDTE = re.compile(r"""\bregelbreedte\s*=\s*["'`]?([0-9]+(?:[.,][0-9]+)?)["'`]?""", re.IGNORECASE)
+_SYSTEMEN = re.compile(r"""\bsystemen\s*=\s*["'`]?([0-9]+)["'`]?""", re.IGNORECASE)
+REGELBREEDTE_MIN, REGELBREEDTE_MAX = 200.0, 4000.0
+SYSTEMEN_MAX = 12
+
+
+def _parse_regelbreedte(params: str) -> float | None:
+    """``regelbreedte="1300"`` op ``bieb``/``muziek``/``::: vsa`` (of ``None``)."""
+    m = _REGELBREEDTE.search(params)
+    if not m:
+        return None
+    waarde = float(m.group(1).replace(",", "."))
+    if not REGELBREEDTE_MIN <= waarde <= REGELBREEDTE_MAX:
+        raise ValueError(
+            f'regelbreedte="{m.group(1)}" valt buiten {REGELBREEDTE_MIN:.0f} tot '
+            f"{REGELBREEDTE_MAX:.0f}; kies een getal daartussen"
+        )
+    return waarde
+
+
+def _parse_systemen(params: str) -> int | None:
+    """``systemen="2"`` op ``bieb``/``muziek``: gewenst aantal systemen."""
+    m = _SYSTEMEN.search(params)
+    if not m:
+        return None
+    waarde = int(m.group(1))
+    if not 1 <= waarde <= SYSTEMEN_MAX:
+        raise ValueError(
+            f'systemen="{m.group(1)}" onbekend; kies een heel getal van 1 tot {SYSTEMEN_MAX}'
+        )
+    return waarde
+
+
 def _parse_weergave(params: str) -> str | None:
     m = re.search(r"""\bweergave\s*=\s*["'`]([^"'`]*)["'`]""", params)
     return weergave.controleer(m.group(1), "bieb/muziek") if m else None

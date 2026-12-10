@@ -34,6 +34,8 @@ _BEELD = {NOTEN: "notes", VSANOTEN: "vsa-notes"}
 BREEDTE = 1150.0
 # Binnen pdf-bijelkaar: de breedte waarbij de letters op één blad het grootst zijn.
 BREEDTES_BIJELKAAR = (1270.0, 1350.0, 1450.0, 1550.0, 1650.0, 1750.0, 1900.0, 2100.0)
+# systemen=N zoekt de regelbreedte in dit bereik (stap 25).
+BREEDTE_ZOEK_MIN, BREEDTE_ZOEK_MAX, BREEDTE_ZOEK_STAP = 700, 2400, 25
 # Het plaatje is zoveel breder dan de notenregel (marges van de renderer).
 RAND = 50.0
 
