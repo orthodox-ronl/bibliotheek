@@ -286,6 +286,52 @@ def _score_systems(svg_text: str) -> list[tuple[float, float]]:
     return _vsa_line_systems(svg_text)
 
 
+def vsa_regel_posities_pdf(svg_path: Path, pdf_height: float) -> list[float] | None:
+    """Y van elke VSA-regel in PDF-coördinaten, of ``None`` als dit geen puur VSA-blad is.
+
+    Alleen voor een ``.vsa``-plaatje (elke regel is een "systeem" zonder hoogte):
+    daar kan de witruimte tussen de regels worden ingekort.
+    """
+    text = svg_path.read_text(encoding="utf-8")
+    vb_m = re.search(r'viewBox="([^"]+)"', text)
+    if not vb_m:
+        return None
+    vb = [float(x) for x in vb_m.group(1).split()]
+    if vb[3] <= 0 or _eigen_systems(text) or _staff_line_ys(text):
+        return None
+    regels = _vsa_line_systems(text)
+    if len(regels) < 2 or any(abs(b - a) > 1e-6 for a, b in regels):
+        return None
+    return [(a - vb[1]) / vb[3] * pdf_height for a, _ in regels]
+
+
+def inkort_stroken(
+    posities: list[float], hoogte: float, behoud: float
+) -> tuple[list[tuple[float, float]], float]:
+    """Stroken van de bron die blijven, en hoeveel hoogte er in totaal vervalt.
+
+    Gewone regelafstand = de kleinste afstand tussen twee regels. Een grotere
+    afstand (meer dan 1,5x) is een lege regel tussen twee stichen of rond het
+    refrein; daarvan blijft het deel ``behoud`` (0 tot 1) van de extra ruimte
+    staan. Er wordt alleen lege ruimte midden tussen twee regels weggehaald.
+    """
+    afstanden = [b - a for a, b in zip(posities, posities[1:])]
+    basis = min(a for a in afstanden if a > 1e-6)
+    stroken: list[tuple[float, float]] = []
+    start = 0.0
+    weg = 0.0
+    for a, b in zip(posities, posities[1:]):
+        afstand = b - a
+        if afstand > 1.5 * basis:
+            verwijder = (afstand - basis) * (1.0 - behoud)
+            mid = (a + b) / 2.0
+            stroken.append((start, mid - verwijder / 2.0))
+            start = mid + verwijder / 2.0
+            weg += verwijder
+    stroken.append((start, hoogte))
+    return stroken, weg
+
+
 def system_cut_points_pdf(svg_path: Path, pdf_height: float) -> list[float]:
     """Y-snijpunten in PDF-coördinaten (na SVG→PDF), tussen systemen.
 
