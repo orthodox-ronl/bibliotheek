@@ -23,6 +23,8 @@ from pathlib import Path
 # Letters kleiner dan dit (punten) zijn voor zangers moeilijk te lezen.
 MIN_LETTERS = 10.0
 _NAAM = re.compile(r"^(?P<stam>.+?)(?:\.translit-(?P<modus>[a-z]+))?\.pdf$")
+ACHTERGROND = (0.30, 0.38, 0.50)  # donkerblauwgrijs: de tafel
+PAPIER = (1.0, 0.97, 0.88)  # crème: de bladzijde
 _RIJ_MAX_BREED = 2400  # pixels van het plaatje (breedte per rij)
 _VOLGORDE = {"": 0, "latn": 1, "cyrl": 2, "beide": 3}
 
@@ -165,7 +167,7 @@ def plaatje(vs: list[Variant], doel: Path, titel: str) -> Path:
         width=kolommen * (breed + marge) + marge,
         height=rijen * (hoog + kop + marge) + marge + kop,
     )
-    blad.draw_rect(blad.rect, color=None, fill=(0.55, 0.55, 0.55))
+    blad.draw_rect(blad.rect, color=None, fill=ACHTERGROND)
     blad.insert_text((marge, kop - 6), titel, fontsize=14, color=(1, 1, 1))
     bron = {v.naam: pymupdf.open(v.pdf) for v in vs}
     for i, (naam, p) in enumerate(cellen):
@@ -177,7 +179,11 @@ def plaatje(vs: list[Variant], doel: Path, titel: str) -> Path:
             fontsize=12,
             color=(1, 1, 1),
         )
-        blad.show_pdf_page(pymupdf.Rect(x, y + kop, x + breed, y + kop + hoog), bron[naam], p)
+        pagina = pymupdf.Rect(x, y + kop, x + breed, y + kop + hoog)
+        # Papierkleur en rand: zo zie je waar de bladzijde ophoudt.
+        blad.draw_rect(pagina, color=(0.1, 0.1, 0.1), fill=PAPIER, width=1.5)
+        blad.show_pdf_page(pagina, bron[naam], p)
+        blad.draw_rect(pagina, color=(0.1, 0.1, 0.1), fill=None, width=1.5)
     scale = min(1.0, _RIJ_MAX_BREED / blad.rect.width) * 1.2
     doel.parent.mkdir(parents=True, exist_ok=True)
     uit[0].get_pixmap(matrix=pymupdf.Matrix(scale, scale)).save(doel)
