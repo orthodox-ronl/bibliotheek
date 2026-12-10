@@ -1,0 +1,72 @@
+# Elke push naar werkplaats wordt meteen in development gemerged.
+# werkplaats = inhoudelijk werk (catalogus, koormappen) van de beheerder.
+# Eén richting: werkplaats -> development. development -> werkplaats merget
+# de beheerder zelf lokaal.
+#
+# Let op: een push-workflow draait met het bestand zoals dat op de gepushte
+# branch staat. Dit bestand werkt dus pas zodra het ook in werkplaats zit
+# (merge development in werkplaats).
+#
+# Push met het token van de producten-App (zie producten-ci.yml), niet met
+# GITHUB_TOKEN: alleen dan starten de workflows op development (site-preview,
+# producten-CI).
+# Bij een merge-conflict faalt deze workflow zonder iets te wijzigen; los het
+# lokaal op (merge development in werkplaats, push).
+
+name: werkplaats naar development
+
+on:
+  push:
+    branches: [werkplaats]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: werkplaats-naar-development
+  cancel-in-progress: false
+
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Token van de producten-App
+        id: app
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.PRODUCTEN_APP_CLIENT_ID }}
+          private-key: ${{ secrets.PRODUCTEN_APP_PRIVATE_KEY }}
+          permission-contents: write
+
+      - uses: actions/checkout@v5
+        with:
+          ref: development
+          fetch-depth: 0
+          token: ${{ steps.app.outputs.token }}
+
+      - name: Merge werkplaats in development
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for poging in 1 2 3; do
+            git fetch origin development werkplaats
+            git reset -q --hard origin/development
+            if git merge-base --is-ancestor origin/werkplaats HEAD; then
+              echo "werkplaats zit al in development: niets te doen."
+              exit 0
+            fi
+            if ! git merge --no-ff origin/werkplaats \
+                 -m "merge werkplaats into development (automatisch)"; then
+              git merge --abort || true
+              echo "::error title=Merge-conflict::werkplaats kan niet automatisch in development. Merge development in werkplaats (lokaal), los het conflict op en push."
+              exit 1
+            fi
+            if git push origin HEAD:development; then
+              echo "werkplaats is gemerged in development."
+              exit 0
+            fi
+            echo "Push mislukt (development is intussen veranderd), poging $poging."
+          done
+          echo "::error::Na 3 pogingen niet gelukt."
+          exit 1

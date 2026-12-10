@@ -2354,12 +2354,10 @@ def _compose_flow_svg(
 
         dest.parent.mkdir(parents=True, exist_ok=True)
         tmp = dest.with_suffix(dest.suffix + ".tmp")
-        if eigen:
-            # Alleen de gebruikte letters meenemen (kleinere download).
-            doc.subset_fonts()
-            doc.save(tmp, no_new_id=True, garbage=3, deflate=True)
-        else:
-            doc.save(tmp, no_new_id=True)
+        # Alleen de gebruikte letters meenemen en comprimeren (kleinere download):
+        # ook bij MuseScore-plaatjes, die anders het hele Arial meenemen.
+        doc.subset_fonts()
+        doc.save(tmp, no_new_id=True, garbage=3, deflate=True)
         doc.close()
         atomic_replace(tmp, dest)
     finally:
