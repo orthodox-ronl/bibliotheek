@@ -1538,7 +1538,24 @@ def product_svg_stamp_ok(source: Path, svg: Path) -> bool:
         return False
     stamp = read_svg_stamp(svg)
     got = stamp.get(FIELD_SOURCE_SHA) or stamp_sha_from_dict(stamp)
-    return got == notation_digest(source)
+    if got:
+        return got == notation_digest(source)
+    # Geen stempel in het bestand (bv. een door CI gemaakte MuseScore-SVG):
+    # products-meta is leidend voor versheid. Zonder deze terugval zou de
+    # PDF-stap MuseScore willen starten, en dat bestaat niet op de runner.
+    return _svg_fresh_in_meta(source, svg)
+
+
+def _svg_fresh_in_meta(source: Path, svg: Path) -> bool:
+    """True als *svg* het hele-stuk-product ``svg`` is en meta het vers noemt."""
+    try:
+        if svg.resolve() != product_svg_path(source).resolve():
+            return False
+        from street_meta import meta_ok
+
+        return meta_ok(source, required_keys={"svg"})
+    except Exception:  # noqa: BLE001
+        return False
 
 
 def stamp_sibling_svg(source: Path, svg: Path) -> None:
