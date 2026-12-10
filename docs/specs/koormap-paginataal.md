@@ -454,7 +454,10 @@ MuseScore-SVG: `Bracket`; snede via ``StaffLines``). De snede valt in de
 ruimte tussen die systemen, nooit tussen de sopraan- en de basbalk van
 hetzelfde systeem. Zonder accolade is elke notenbalk een systeem. Een
 pure `.vsa.svg` (geen MuseScore-notenbalken) snijdt tussen de tekstregels
-(`vsa-line`). Ontbreekt of is de SVG verouderd: alleen lokaal opnieuw
+(`vsa-line`), maar alleen bij een lege regel (afstand groter dan 1,5x de
+gewone regelafstand), omdat de accenttekens boven hun regel staan en een
+snede tussen de twee regels van een stichos ze van hun tekst zou scheiden.
+Zijn er geen lege regels, dan blijft elke regel een snijpunt. Ontbreekt of is de SVG verouderd: alleen lokaal opnieuw
 exporteren (en stempelen). Versheid van `index.md.pdf` hangt ook van die
 sibling-SVG af. Zie
 [VSA-tooling — kale-muziek-svg-en-uitgaven](https://github.com/orthodox-ronl/VSA-tooling/blob/main/docs/plans/kale-muziek-svg-en-uitgaven.md)
