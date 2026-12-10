@@ -37,7 +37,8 @@ paginacontract). Hoe de <strong>partituur op het scherm</strong> eruit moet zien
 (muziekrenderer, SVG, titels): <code>docs\specs\schermpartituur.md</code>. Pagina-PDF bouwen:
 <a href=../../scripts/pdf/>pdf</a>
 .</p><h2 id=spiekbriefje>Spiekbriefje</h2><h3 id=de-middelen>De middelen</h3><div class=table-scroll><table><thead><tr><th>Middel</th><th>Waarvoor</th></tr></thead><tbody><tr><td><code>bieb</code></td><td>Muziek (en desgewenst titel of bron) uit de catalogus; met opties voor <strong>weergave</strong>, <strong>schrift</strong>, <strong>uitlijning</strong> en een <strong>deel</strong> van het stuk (<a href=#opties-op-een-muziekstuk>Opties op een muziekstuk</a>
-)</td></tr><tr><td><code>kop</code></td><td>Bladtitel of rubriek (standaard: midden, groot)</td></tr><tr><td><code>witruimte</code></td><td>Extra ruimte tussen onderdelen (standaard: middel; ook <code>klein</code> / <code>groot</code>)</td></tr><tr><td><code>pdf-bijelkaar</code></td><td>In de download: dit blok bij voorkeur op <strong>één</strong> A4</td></tr><tr><td><code>pdf-pagina</code></td><td>In de download: hier begint een <strong>nieuw</strong> A4-blad</td></tr></tbody></table></div><p>Op het web zie je geen bladscheiding door <code>pdf-pagina</code>; alles staat onder
+)</td></tr><tr><td><code>kop</code></td><td>Bladtitel of rubriek (standaard: midden, groot)</td></tr><tr><td><code>witruimte</code></td><td>Extra ruimte tussen onderdelen (standaard: middel; ook <code>klein</code> / <code>groot</code>)</td></tr><tr><td><code>pdf-bijelkaar</code></td><td>In de download: dit blok bij voorkeur op <strong>één</strong> A4; met <code>tussenruimte</code> kun je de lege ruimte tussen stichen inkorten (<a href=#minder-witruimte-tussen-stichen>zie hieronder</a>
+)</td></tr><tr><td><code>pdf-pagina</code></td><td>In de download: hier begint een <strong>nieuw</strong> A4-blad</td></tr></tbody></table></div><p>Op het web zie je geen bladscheiding door <code>pdf-pagina</code>; alles staat onder
 elkaar. Alleen het <strong>download-icoon</strong> (en eventuele translit-PDF’s) gebruikt
 die bladindeling, via <code>index.md.pdf</code> / <code>index.md.translit-*.pdf</code> naast de
 Markdown.</p><h3 id=muziek-uit-de-catalogus>Muziek uit de catalogus</h3><p>Alleen muziek (kort, met afsluitende <code>/></code>):</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-markdown data-lang=markdown><span style=display:flex><span>{{&lt; bieb id=&#34;ektinia/vrede/hemelum&#34; /&gt;}}
@@ -162,16 +163,37 @@ geen <code>pdf-bijelkaar</code>.</p><h3 id=bladindeling-in-de-download>Bladindel
 </span></span><span style=display:flex><span>{{&lt; bieb id=&#34;ektinia/vrede/hemelum&#34; /&gt;}}
 </span></span><span style=display:flex><span>{{&lt; bieb id=&#34;ektinia/vrede/hemelum-ksl&#34; /&gt;}}
 </span></span><span style=display:flex><span>{{&lt; /pdf-bijelkaar &gt;}}
-</span></span></code></pre></div><p>Elk op een <strong>eigen</strong> blad: laat <code>pdf-bijelkaar</code> weg en zet
-<code>{{&lt; pdf-pagina >}}</code> tussen de twee <code>bieb</code>-regels.</p><p>Compositie met rubrieken (zoals alleluia-tonen):</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-markdown data-lang=markdown><span style=display:flex><span>{{&lt; kop &gt;}}(9b) Alleluia{{&lt; /kop &gt;}}
 </span></span><span style=display:flex><span>
-</span></span><span style=display:flex><span>{{&lt; pdf-bijelkaar &gt;}}
-</span></span><span style=display:flex><span>{{&lt; kop links middel &gt;}}Toon 1{{&lt; /kop &gt;}}
-</span></span><span style=display:flex><span>{{&lt; bieb id=&#34;alleluia/toon-1-kiev/groningen&#34; /&gt;}}
-</span></span><span style=display:flex><span>{{&lt; kop links middel &gt;}}Toon 2{{&lt; /kop &gt;}}
-</span></span><span style=display:flex><span>{{&lt; bieb id=&#34;alleluia/toon-2-kiev/groningen&#34; /&gt;}}
+</span></span><span style=display:flex><span><span style=color:#75715e>#### Minder witruimte tussen stichen
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>Bij een stuk in VSA (bijvoorbeeld de eerste, tweede en derde dagelijkse
+</span></span><span style=display:flex><span>antifoon) staat tussen de stichen en rond het refrein een lege regel. Wil je
+</span></span><span style=display:flex><span>dat kleiner, zet dan <span style=color:#e6db74>`tussenruimte`</span> op <span style=color:#e6db74>`pdf-bijelkaar`</span>:
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>```markdown
+</span></span><span style=display:flex><span>{{&lt; pdf-bijelkaar tussenruimte=&#34;50%&#34; &gt;}}
+</span></span><span style=display:flex><span>...
 </span></span><span style=display:flex><span>{{&lt; /pdf-bijelkaar &gt;}}
-</span></span></code></pre></div><p>Na wijzigingen aan shortcodes of volgorde: draai
+</span></span></code></pre></div><p><code>100%</code> is zoals het was; <code>50%</code> laat de helft van die extra lege ruimte staan;
+<code>0%</code> laat alleen de gewone regelafstand over. Doordat er minder hoogte nodig
+is, kan alles groter op het blad. Het werkt alleen in de download, alleen
+binnen <code>pdf-bijelkaar</code> en alleen voor stukken in VSA (<code>.vsa</code>); partituren
+veranderen niet. Met <code>scripts\pdf.cmd &lt;pad> --proef</code> zie je het resultaat.</p><pre tabindex=0><code>
+Elk op een **eigen** blad: laat `pdf-bijelkaar` weg en zet
+`{{&lt; pdf-pagina &gt;}}` tussen de twee `bieb`-regels.
+
+Compositie met rubrieken (zoals alleluia-tonen):
+
+```markdown
+{{&lt; kop &gt;}}(9b) Alleluia{{&lt; /kop &gt;}}
+
+{{&lt; pdf-bijelkaar &gt;}}
+{{&lt; kop links middel &gt;}}Toon 1{{&lt; /kop &gt;}}
+{{&lt; bieb id=&#34;alleluia/toon-1-kiev/groningen&#34; /&gt;}}
+{{&lt; kop links middel &gt;}}Toon 2{{&lt; /kop &gt;}}
+{{&lt; bieb id=&#34;alleluia/toon-2-kiev/groningen&#34; /&gt;}}
+{{&lt; /pdf-bijelkaar &gt;}}
+</code></pre><p>Na wijzigingen aan shortcodes of volgorde: draai
 <a href=../../scripts/pdf/>pdf</a>
 opnieuw voor die slot-pagina, anders
 blijft de oude download staan.</p><h3 id=inhoudsopgave-als-tabel>Inhoudsopgave als tabel</h3><p>Gewone tabellen op de site krijgen een eigen scrollgebied met vaste kop. Voor
