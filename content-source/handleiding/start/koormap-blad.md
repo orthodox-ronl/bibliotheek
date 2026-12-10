@@ -27,7 +27,7 @@ paginacontract). Hoe de **partituur op het scherm** eruit moet zien
 | `bieb` | Muziek (en desgewenst titel of bron) uit de catalogus; met opties voor **weergave**, **schrift**, **uitlijning** en een **deel** van het stuk ([Opties op een muziekstuk](#opties-op-een-muziekstuk)) |
 | `kop` | Bladtitel of rubriek (standaard: midden, groot) |
 | `witruimte` | Extra ruimte tussen onderdelen (standaard: middel; ook `klein` / `groot`) |
-| `pdf-bijelkaar` | In de download: dit blok bij voorkeur op **één** A4 |
+| `pdf-bijelkaar` | In de download: dit blok bij voorkeur op **één** A4; met `tussenruimte` kun je de lege ruimte tussen stichen inkorten ([zie hieronder](#minder-witruimte-tussen-stichen)) |
 | `pdf-pagina` | In de download: hier begint een **nieuw** A4-blad |
 
 Op het web zie je geen bladscheiding door `pdf-pagina`; alles staat onder
@@ -346,6 +346,25 @@ Nederlands en Kerkslavisch op **één** blad:
 {{</* bieb id="ektinia/vrede/hemelum" /*/>}}
 {{</* bieb id="ektinia/vrede/hemelum-ksl" /*/>}}
 {{</* /pdf-bijelkaar */>}}
+
+#### Minder witruimte tussen stichen
+
+Bij een stuk in VSA (bijvoorbeeld de eerste, tweede en derde dagelijkse
+antifoon) staat tussen de stichen en rond het refrein een lege regel. Wil je
+dat kleiner, zet dan `tussenruimte` op `pdf-bijelkaar`:
+
+```markdown
+{{</* pdf-bijelkaar tussenruimte="50%" */>}}
+...
+{{</* /pdf-bijelkaar */>}}
+```
+
+`100%` is zoals het was; `50%` laat de helft van die extra lege ruimte staan;
+`0%` laat alleen de gewone regelafstand over. Doordat er minder hoogte nodig
+is, kan alles groter op het blad. Het werkt alleen in de download, alleen
+binnen `pdf-bijelkaar` en alleen voor stukken in VSA (`.vsa`); partituren
+veranderen niet. Met `scripts\pdf.cmd <pad> --proef` zie je het resultaat.
+
 ```
 
 Elk op een **eigen** blad: laat `pdf-bijelkaar` weg en zet

@@ -1314,3 +1314,31 @@ def test_vsa_zonder_lege_regels_snijdt_overal(tmp_path) -> None:
     svg = _vsa_svg(tmp_path, [30, 64, 98, 132])
     cuts = pp.system_cut_points_pdf(svg, 400.0)
     assert cuts[:3] == [47.0, 81.0, 115.0]
+
+
+def test_tussenruimte_op_pdf_bijelkaar(tmp_path, monkeypatch) -> None:
+    cat = tmp_path / "catalogus" / "a" / "b" / "c"
+    cat.mkdir(parents=True)
+    (cat / "x.mvsa").write_text("@do C4\nL: a |\nS: c |\n", encoding="utf-8")
+    monkeypatch.setattr(pp, "CATALOGUS", tmp_path / "catalogus")
+    text = """---
+title: "Demo"
+---
+
+{{< pdf-bijelkaar tussenruimte="40%" >}}
+{{< bieb id="a/b/c" />}}
+{{< /pdf-bijelkaar >}}
+
+{{< pdf-bijelkaar >}}
+{{< bieb id="a/b/c" />}}
+{{< /pdf-bijelkaar >}}
+"""
+    flows = pp.parse_page_flows(text)
+    assert [f.tussenruimte for f in flows] == [0.4, 1.0]
+
+
+def test_tussenruimte_buiten_bereik() -> None:
+    with pytest.raises(ValueError, match="tussenruimte"):
+        pp._parse_tussenruimte('tussenruimte="150"')
+    assert pp._parse_tussenruimte('tussenruimte="0"') == 0.0
+    assert pp._parse_tussenruimte("x") is None
