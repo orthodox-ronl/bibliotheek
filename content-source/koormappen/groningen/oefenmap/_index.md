@@ -20,7 +20,6 @@ openen.
 |  Nr  | Titel |
 | ---: | :---- |
 |  20  | [Moeder-Godslied — Verhef o mijn ziel](moeder-godslied/) |
-|  25  | [Communievers Moeder Gods](communievers-moeder-gods/) |
 |      | [Vriendelijk Licht](vriendelijk-licht/) |
 |      | [Onder Uwe hoede](onder-uwe-hoede/) |
 
