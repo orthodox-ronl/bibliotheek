@@ -1288,3 +1288,29 @@ def test_vsa_blok_opties_uitlijning_en_regelbreedte() -> None:
         if isinstance(i, pp.InlineVsaItem)
     ]
     assert [(i.align, i.breedte) for i in items] == [("midden", 500.0), ("links", None)]
+
+
+def _vsa_svg(tmp_path, ys):
+    regels = "".join(
+        f'<g class="vsa-line"><text x="0" y="{y}">a</text></g>' for y in ys
+    )
+    svg = tmp_path / "v.svg"
+    svg.write_text(
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 400">{regels}</svg>',
+        encoding="utf-8",
+    )
+    return svg
+
+
+def test_vsa_snijdt_niet_tussen_regels_van_een_stichos(tmp_path) -> None:
+    """Accenttekens staan boven hun regel: alleen snijden bij een lege regel."""
+    # paren (30,64), (132,166), (234,268): afstand 34 binnen, 68 ertussen
+    svg = _vsa_svg(tmp_path, [30, 64, 132, 166, 234, 268])
+    cuts = pp.system_cut_points_pdf(svg, 400.0)
+    assert cuts == [98.0, 200.0, 400.0]
+
+
+def test_vsa_zonder_lege_regels_snijdt_overal(tmp_path) -> None:
+    svg = _vsa_svg(tmp_path, [30, 64, 98, 132])
+    cuts = pp.system_cut_points_pdf(svg, 400.0)
+    assert cuts[:3] == [47.0, 81.0, 115.0]
