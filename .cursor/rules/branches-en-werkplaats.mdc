@@ -1,0 +1,30 @@
+---
+description: Branches opruimen na merge naar development; werkplaats blijft bestaan en wordt automatisch in development gemerged
+alwaysApply: true
+---
+
+# Branches: opruimen en werkplaats
+
+## Opruimen na merge naar development
+
+1. Merget een agent (chat) een feature-, fix-, docs- of andere branch naar
+   `development`, dan ruimt dezelfde agent die branch **meteen daarna** op:
+   op GitHub (`git push origin --delete <branch>`) en lokaal.
+2. Alleen opruimen als de merge gepusht is en de CI van die branch groen was.
+   Open PR of niet-gemerged werk: branch laten staan en dat melden.
+3. **Nooit verwijderen:** `werkplaats`, `development`, `main`, `gh-pages`.
+4. Alleen branches opruimen die deze agent zelf heeft gemerged. Branches van
+   anderen (ook van Cursor) alleen op uitdrukkelijk verzoek.
+
+## werkplaats
+
+- De beheerder werkt op `werkplaats` aan inhoud (catalogus, koormappen).
+- Elke push naar `werkplaats` wordt automatisch in `development` gemerged
+  (workflow `.github/workflows/werkplaats-naar-development.yml`).
+- Eén richting: `werkplaats` naar `development`. De beheerder merget
+  `development` zelf lokaal terug in `werkplaats`.
+- Features, documentatie en tooling gaan als ze klaar zijn via een eigen
+  branch naar `development`, niet via `werkplaats`.
+- Een agent commit of pusht niet op `werkplaats` tenzij de gebruiker dat in
+  het bericht vraagt. Faalt de automatische merge door een conflict: melden,
+  niet zelf op `werkplaats` oplossen.

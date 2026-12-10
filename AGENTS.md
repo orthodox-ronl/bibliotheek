@@ -93,6 +93,18 @@ uitvoeringsvormen (`groningen-1`, …) + verzamel-`.vsa` — handleiding
 
 ---
 
+## Branches
+
+- Een agent die een branch (feature, fix, docs, ...) naar `development` merget,
+  ruimt die branch meteen op (GitHub en lokaal). Nooit: `werkplaats`,
+  `development`, `main`, `gh-pages`.
+- `werkplaats` is de branch van de beheerder voor inhoud (catalogus,
+  koormappen). Elke push daarop wordt automatisch in `development` gemerged.
+  Features, documentatie en tooling gaan via eigen branches naar `development`.
+- Detail: `.cursor/rules/branches-en-werkplaats.mdc`.
+
+---
+
 ## Worktrees (lokaal)
 
 Alles in **`C:\Git\orthodox-ronl\bibliotheek`** (site, bronnen, producten).
