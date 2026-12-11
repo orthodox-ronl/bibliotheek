@@ -8,9 +8,12 @@ Een blad-PDF bestaat in drie standen, dezelfde als het ``{}``-menu op het scherm
 * ``vsanoten``   eigen muziekrenderer, noten met VSA;
 * ``musescore``  de MuseScore-SVG naast de bron.
 
-De eigen renderer tekent alleen partituren uit een ``.mvsa``. Een ``.vsa``,
-``.mscz``, handmatig print-blad of stuk met ``schrift=`` ziet er in elke stand
-hetzelfde uit.
+Een ``.mvsa`` opent in de stand Noten (``is_eigen``). Een ``.vsa`` zonder
+``.mvsa`` ernaast opent in VSA-notatie, maar krijgt in de standen Noten en
+Noten + VSA een eenstemmige partituur van de eigen renderer (``tekent_vsa``,
+dezelfde regel als ``build_scherm_svg.extra_bronnen``). Een ``.mscz``,
+handmatig print-blad of stuk met ``schrift=`` ziet er in elke stand hetzelfde
+uit.
 """
 
 from __future__ import annotations
@@ -52,6 +55,28 @@ def is_eigen(source: Path) -> bool:
         return False
     # Een map met een handmatig print-blad toont dat blad; niet zelf tekenen.
     return not any(source.parent.glob("*.print.*"))
+
+
+def tekent_vsa(source: Path) -> bool:
+    """Tekent de eigen renderer deze ``.vsa`` in de standen Noten en Noten + VSA?
+
+    Zoals op het scherm (``build_scherm_svg.extra_bronnen``): een ``.vsa``
+    (geen ``.syl.vsa``) in een map zonder ``.mvsa`` en zonder print-blad.
+    """
+    naam = source.name.lower()
+    if not naam.endswith(".vsa") or naam.endswith(".syl.vsa"):
+        return False
+    if not source.is_file():
+        return False
+    map_ = source.parent
+    if any(map_.glob("*.print.*")):
+        return False
+    return not any(p.name.lower().endswith(".mvsa") for p in map_.iterdir())
+
+
+def tekent(source: Path) -> bool:
+    """Kan de eigen renderer dit stuk op de blad-PDF tekenen (in enige stand)?"""
+    return is_eigen(source) or tekent_vsa(source)
 
 
 def renderer_bestanden() -> list[Path]:
@@ -98,19 +123,20 @@ def plaatje(
     sleutel = (source.resolve(), sectie, stand, keuze, breedte, source.stat().st_mtime_ns)
     if sleutel in _cache:
         return _cache[sleutel]
-    from vsa.eigen_svg import export_mvsa_to_eigen_svg
+    from vsa.eigen_svg import export_mvsa_to_eigen_svg, export_vsa_to_eigen_svg
 
     doel = _werkmap() / f"{len(_cache)}.svg"
+    opties = dict(
+        view=_BEELD[stand],
+        translit=keuze is not None,
+        translit_modus=None if keuze in (None, "both") else keuze,
+        system_width=breedte,
+    )
     try:
-        export_mvsa_to_eigen_svg(
-            source,
-            doel,
-            view=_BEELD[stand],
-            section_id=sectie,
-            translit=keuze is not None,
-            translit_modus=None if keuze in (None, "both") else keuze,
-            system_width=breedte,
-        )
+        if source.suffix.lower() == ".vsa":
+            export_vsa_to_eigen_svg(source, doel, **opties)
+        else:
+            export_mvsa_to_eigen_svg(source, doel, section_id=sectie, **opties)
     except Exception as exc:  # noqa: BLE001 - één stuk mag de bouw niet stoppen
         meld(
             f"  WAARSCHUWING: de eigen muziekrenderer kan {source.name} niet tekenen "

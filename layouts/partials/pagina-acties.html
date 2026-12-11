@@ -160,12 +160,13 @@
   {{- $standPdfs := dict -}}
   {{- if $paginaPdf -}}
     {{- /* Ook hier uit de pagina zelf lezen, niet uit .Store (zie hierboven). */ -}}
-    {{- $vast := gt (len (findRE `data-scherm-root data-weergave="[a-z]+" data-eigen-standaard` .Content)) 0 -}}
+    {{- $vast := gt (len (findRE `data-scherm-root data-weergave="[a-z]+" data-eigen-(standaard|vsa)` .Content)) 0 -}}
     {{- $eigenWissel := slice -}}
     {{- range findRE `data-scherm-root data-weergave="[a-z]+" data-wisselbaar( data-eigen-standaard)?` .Content -}}
       {{- $eigenWissel = $eigenWissel | append (cond (strings.HasSuffix . "data-eigen-standaard") "1" "0") -}}
     {{- end -}}
-    {{- $standAnders := gt (len (findRE `data-scherm-root [^>]*data-stand-standaard=` .Content)) 0 -}}
+    {{- /* Een .vsa met Noten-plaatjes (data-eigen-vsa) opent in VSA-notatie: ook dan een Noten-PDF. */ -}}
+    {{- $standAnders := gt (len (findRE `data-scherm-root [^>]*data-(stand-standaard=|eigen-vsa)` .Content)) 0 -}}
     {{- $codes := slice "" -}}
     {{- range $code, $_ := $varianten -}}
       {{- $codes = $codes | append $code -}}

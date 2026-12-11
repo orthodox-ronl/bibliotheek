@@ -362,6 +362,15 @@
 {{- if and (not $schrift) $eigenNoten -}}
   {{- $eigenStandaard = partial "score-eigen-standaard.html" (dict "dir" $dir "sectie" $sectie) -}}
 {{- end -}}
+{{- /* Een .vsa (zonder .mvsa) opent in VSA-notatie, maar heeft Noten-plaatjes:
+     dan bestaan er ook blad-PDF's voor Noten en Noten + VSA. Zelfde regel als
+     scripts/pdf_eigen.tekent_vsa. */ -}}
+{{- $eigenVsa := false -}}
+{{- if and (not $schrift) (not $eigenStandaard) -}}
+  {{- range $eigenNoten -}}
+    {{- if strings.HasSuffix (lower .) ".vsa.eigen-notes.svg" -}}{{- $eigenVsa = true -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
 {{- $standAnders := "" -}}
 {{- if $eigenStandaard -}}
   {{- $standAnders = $gevraagdeStand -}}
@@ -419,7 +428,7 @@
   {{- end -}}
 </div>
 {{- else }}
-<div class="score-partituur" data-scherm-root data-weergave="{{ $weergave }}"{{ if $wisselbaar }} data-wisselbaar{{ end }}{{ if $eigenStandaard }} data-eigen-standaard{{ end }}{{ with $standAnders }} data-stand-standaard="{{ . }}"{{ end }}>
+<div class="score-partituur" data-scherm-root data-weergave="{{ $weergave }}"{{ if $wisselbaar }} data-wisselbaar{{ end }}{{ if $eigenStandaard }} data-eigen-standaard{{ end }}{{ if $eigenVsa }} data-eigen-vsa{{ end }}{{ with $standAnders }} data-stand-standaard="{{ . }}"{{ end }}>
 {{- $hasSvgView := or (gt (len $musicSvgs) 0) (gt (len $staticSvgs) 0) (gt (len $musicSvgsTranslitAny) 0) -}}
 {{- $hasEigenView := or (gt (len $eigenNoten) 0) (gt (len $eigenVsaNoten) 0) -}}
 {{- $hasTranslit := gt (len $musicSvgsTranslitAny) 0 -}}
