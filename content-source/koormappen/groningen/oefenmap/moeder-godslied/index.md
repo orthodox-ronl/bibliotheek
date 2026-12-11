@@ -8,4 +8,4 @@ automatische_inhoud: false
 
 {{< kop >}}Verhef o mijn ziel met jubelzang{{< /kop >}}
 
-{{< bieb id="moeder-godslied/verhef-o-mijn-ziel-met-jubelzang/pancakescrawlspace" />}}
+{{< bieb id="moeder-godslied/geboorte-moeder-gods/pancakescrawlspace" />}}
