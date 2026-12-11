@@ -173,10 +173,11 @@ def test_bronnen_tonen_de_brontekst_en_terug_naar_de_partituur(bezoeker, adres):
     assert pg.page.locator(".score-bron-panel:not([hidden])").count() == 1
     assert pg.page.locator(".score-bron-panel:not([hidden])").first.inner_text().strip(), "lege brontekst"
     assert pg.page.locator(".score-partituur").first.is_hidden()
-    # Terug: via een weergavekeuze in hetzelfde menu.
-    if pg.page.locator("[data-schermstand-switch]").count():
+    # Terug: via een standkeuze (de stand waarin het stuk opent) in hetzelfde menu.
+    if bundle.locator("[data-schermstand-switch]").count():
         open_menu(pg, "summary.score-bron-tip-trigger")
-        pg.page.locator('[data-schermstand-switch][data-schermstand="svg"]').click()
+        stand = bundle.locator("[data-scherm-root]").get_attribute("data-stand-open")
+        bundle.locator(f'[data-schermstand-switch][data-schermstand="{stand}"]').click()
         assert "is-bron-view" not in (bundle.get_attribute("class") or "")
         assert pg.page.locator(".score-partituur").first.is_visible()
 

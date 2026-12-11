@@ -84,7 +84,7 @@ KNOPPEN: tuple[Knop, ...] = (
         "a[data-pagina-pdf-download]",
         ("test_transliteratie.py::test_downloadknop_volgt_de_transliteratie",
          "test_transliteratie.py::test_klik_op_download_levert_een_pdf",
-         "test_schermstand_weergave.py::test_downloadknop_volgt_de_weergave"),
+         "test_schermstand_weergave.py::test_downloadknop_volgt_de_schermstand"),
         "welke PDF bij welke transliteratiestand en weergave; echte klik levert een .pdf-bestand op (elke stand)",
     ),
     Knop(

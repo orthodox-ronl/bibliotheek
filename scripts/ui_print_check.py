@@ -1,8 +1,8 @@
 """UI-controle: handmatige ``*.print.*``-bladen blijven altijd zichtbaar.
 
 ``….print.mscz.svg`` is handmatig werk (ook translit gebeurt handmatig). Bij elke
-schermstand (niets gekozen / svg / noten / vsa-noten), elke translit-knop en elke weergave
-(VSA / Partituur) moet het print-plaatje op catalogus én koormap te zien zijn en
+schermstand (niets gekozen / vsa / noten / vsa-noten) en elke translit-knop moet
+het print-plaatje op catalogus én koormap te zien zijn en
 mag er geen melding "Geen plaatje" staan.
 
 Gebruik (site eerst bouwen, bv. ``hugo -d public``):
@@ -28,9 +28,8 @@ CONTENT = REPO / "content-source"
 CATALOGUS = CONTENT / "catalogus"
 KOORMAPPEN = CONTENT / "koormappen"
 
-STANDEN = ("", "svg", "noten", "vsa-noten")  # "" = standaard (niets gekozen)
+STANDEN = ("", "vsa", "noten", "vsa-noten")  # "" = standaard (niets gekozen)
 TRANSLIT = ("uit", "latn", "cyrl", "beide")
-WEERGAVEN = ("vsa", "partituur")
 
 
 def print_bladen() -> dict[str, str]:
@@ -95,26 +94,19 @@ def main(argv: list[str] | None = None) -> int:
                         )
                         page.reload()
                         page.wait_for_timeout(250)
-                        for weergave in WEERGAVEN:
-                            knop = page.locator(f'[data-weergave-kies="{weergave}"]:visible')
-                            if knop.count():
-                                knop.first.click()
-                                page.wait_for_timeout(120)
-                            # De schermstand wordt niet onthouden: zet hem hier op de pagina.
-                            page.evaluate(
-                                "s => window.__bibliotheekApplySchermstandTemporary?.(s)", stand
-                            )
-                            zichtbaar = page.evaluate(
-                                "() => [...document.querySelectorAll('img.vsa-notation')]"
-                                ".filter(i => i.offsetParent !== null && i.getBoundingClientRect().height > 50)"
-                                ".map(i => i.src.split('/').pop())"
-                            )
-                            melding = page.locator(".score-scherm-missing:visible").count()
-                            if weergave == "partituur" or not knop.count():
-                                if naam not in zichtbaar:
-                                    fouten.append(f"{url} [{stand}/{tr}/{weergave}]: {naam} niet zichtbaar ({zichtbaar})")
-                            if melding:
-                                fouten.append(f"{url} [{stand}/{tr}/{weergave}]: melding 'Geen plaatje'")
+                        # De schermstand wordt niet onthouden: zet hem hier op de pagina.
+                        page.evaluate(
+                            "s => s && window.__bibliotheekApplySchermstandTemporary?.(s)", stand
+                        )
+                        zichtbaar = page.evaluate(
+                            "() => [...document.querySelectorAll('img.vsa-notation')]"
+                            ".filter(i => i.offsetParent !== null && i.getBoundingClientRect().height > 50)"
+                            ".map(i => i.src.split('/').pop())"
+                        )
+                        if naam not in zichtbaar:
+                            fouten.append(f"{url} [{stand}/{tr}]: {naam} niet zichtbaar ({zichtbaar})")
+                        if page.locator(".score-scherm-missing:visible").count():
+                            fouten.append(f"{url} [{stand}/{tr}]: melding 'Geen plaatje'")
             browser.close()
         httpd.shutdown()
     for f in fouten:
