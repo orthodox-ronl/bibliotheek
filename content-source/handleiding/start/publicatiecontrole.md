@@ -309,15 +309,15 @@ Op bibliotheek-bladermappen: icoon **♪** (linksboven op de partituur)
 opent **Oefenen** en **Beluisteren** (Beluisteren bij elke bron met
 passende `.mp3`). **Oefenen** volgt dezelfde translit-stand als de
 navigatieknoppen: uit → gewone Coria-`.mxl`; Ксл→Latn, Nls→Кирл of beide aan →
-sibling `…translit.mxl` (geen aparte keuzelijst daarvoor). Heeft een muziekstuk twee weergaven, dan staat naast **♪** de knop
-**VSA | Partituur** (VSA is de streepjesnotatie). Welke weergave eerst
-zichtbaar is, staat in `weergave: vsa` of `weergave: partituur` bovenin de
-`index.md` van de uitvoeringsvorm (zonder die regel: `vsa`). Alleen in de
-catalogus: icoon **{}** (rechtsboven) opent **Bronnen** (het echte
-`.vsa`- en `.mvsa`-/`.vsa.mvsa`-bestand als tekst) en eventueel de keuze
-**Weergave** (Noten, Noten + VSA, MuseScore). Een partituur staat standaard op
-**Noten**. In de navigatie:
-**download-icoon** (volgt translit-stand en weergave-keuze) en icoonknoppen **Ксл→Latn**
+sibling `…translit.mxl` (geen aparte keuzelijst daarvoor). Icoon **{}**
+(rechtsboven) heeft de standen van het stuk: **VSA** (streepjesnotatie),
+**Noten** en **Noten + VSA** (eigen muziekrenderer); de keuze geldt voor de
+hele pagina. Welke stand eerst zichtbaar is, staat in `weergave: vsa` of
+`weergave: partituur` bovenin de `index.md` van de uitvoeringsvorm (zonder die
+regel: VSA als die er is, anders Noten). Alleen in de catalogus staat in **{}**
+ook **Bronnen** (het echte `.vsa`- en `.mvsa`-/`.vsa.mvsa`-bestand als tekst).
+MuseScore-plaatjes staan niet op de site, behalve een handgemaakt print-blad.
+In de navigatie: **download-icoon** (volgt translit-stand en schermstand) en icoonknoppen **Ксл→Latn**
 en **Nls→Кирл**. Bij
 alleen een `.mscz` (geen VSA-tekst) ontbreekt **Bronnen** in **{}**.
 

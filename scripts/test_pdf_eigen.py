@@ -35,65 +35,90 @@ def _bron(tmp_path: Path, naam: str = "lied.mvsa") -> Path:
 
 @pytest.mark.parametrize(
     ("naam", "eigen"),
-    [("lied.mvsa", True), ("lied.vsa.mvsa", True), ("lied.mscz.mvsa", False), ("lied.vsa", False)],
+    [
+        ("lied.mvsa", "lied.mvsa"),
+        ("lied.vsa.mvsa", "lied.vsa.mvsa"),
+        ("lied.mscz.mvsa", "lied.mscz.mvsa"),
+        ("lied.vsa", "lied.vsa"),
+        ("lied.syl.vsa", None),
+    ],
 )
 def test_welke_bron_tekent_de_eigen_renderer(tmp_path, naam, eigen):
-    assert pdf_eigen.is_eigen(_bron(tmp_path, naam)) is eigen
+    gevonden = pdf_eigen.noten_bron(_bron(tmp_path, naam))
+    assert (gevonden.name if gevonden else None) == eigen
+
+
+def test_vsa_met_vsa_mvsa_tekent_uit_de_mvsa(tmp_path):
+    bron = _vsa(tmp_path)
+    (tmp_path / "lied.vsa.mvsa").write_text(MVSA, encoding="utf-8")
+    assert pdf_eigen.noten_bron(bron) == tmp_path / "lied.vsa.mvsa"
+
+
+def test_mscz_tekent_uit_de_import(tmp_path):
+    mscz = tmp_path / "lied.mscz"
+    mscz.write_bytes(b"x")
+    assert pdf_eigen.noten_bron(mscz) is None
+    _bron(tmp_path, "lied.mscz.mvsa")
+    assert pdf_eigen.noten_bron(mscz) == tmp_path / "lied.mscz.mvsa"
+
+
+def test_vsa_op_verzoek_tekent_uit_de_mvsa(tmp_path):
+    mvsa = _bron(tmp_path)
+    op_verzoek = tmp_path / "lied.mvsa.vsa"
+    op_verzoek.write_text(VSA, encoding="utf-8")
+    assert pdf_eigen.noten_bron(op_verzoek) == mvsa
 
 
 def test_map_met_print_blad_niet_zelf_tekenen(tmp_path):
     bron = _bron(tmp_path)
     (tmp_path / "lied.print.mscz.svg").write_text("<svg/>", encoding="utf-8")
-    assert not pdf_eigen.is_eigen(bron)
+    assert pdf_eigen.noten_bron(bron) is None
 
 
 def test_namen_van_de_standen(tmp_path):
     md = tmp_path / "index.md"
     namen = [
-        weergave.variant_pad(md, keuzes, stand).name
-        for keuzes in (None, ["partituur"])
+        weergave.variant_pad(md, stand).name
         for stand in (pdf_eigen.STANDAARD, *pdf_eigen.STANDEN)
     ]
     assert namen == [
         "index.md.pdf",
+        "index.md.weergave-vsa.pdf",
         "index.md.weergave-noten.pdf",
         "index.md.weergave-vsanoten.pdf",
-        "index.md.weergave-musescore.pdf",
-        "index.md.weergave-p.pdf",
-        "index.md.weergave-p-noten.pdf",
-        "index.md.weergave-p-vsanoten.pdf",
-        "index.md.weergave-p-musescore.pdf",
     ]
 
 
 @pytest.mark.parametrize(
-    ("waarde", "soort", "stand"),
+    ("waarde", "stand"),
     [
-        ("vsa", "vsa", "noten"),
-        ("partituur", "partituur", "noten"),
-        ("Noten-VSA", "partituur", "vsanoten"),
-        ("musescore", "partituur", "musescore"),
+        ("vsa", "vsa"),
+        ("partituur", "noten"),
+        ("Noten-VSA", "vsanoten"),
+        ("musescore", "noten"),
     ],
 )
-def test_waarden_van_weergave(waarde, soort, stand):
-    gelezen = weergave.controleer(waarde, "proef")
-    assert weergave.soort(gelezen) == soort
-    assert weergave.stand(gelezen) == stand
+def test_waarden_van_weergave(waarde, stand):
+    assert weergave.stand(weergave.controleer(waarde, "proef")) == stand
 
 
-def test_blad_dat_anders_opent_krijgt_ook_een_noten_pdf(tmp_path):
+def _namen(md, *items):
+    return [
+        dest.name
+        for dest, _blad, _stand in pdf.blad_varianten(md, [pdf.PageFlow(items=list(items))])
+    ]
+
+
+def test_mvsa_blad_krijgt_een_pdf_per_andere_stand(tmp_path):
     bron = _bron(tmp_path)
     md = tmp_path / "index.md"
-    for waarde, extra in ((None, False), ("musescore", True), ("noten-vsa", True)):
+    for waarde, extra in (
+        (None, "index.md.weergave-vsanoten.pdf"),
+        ("musescore", "index.md.weergave-vsanoten.pdf"),
+        ("noten-vsa", "index.md.weergave-noten.pdf"),
+    ):
         item = pdf.MusicItem("x/y", compact=False, source=bron, weergave=waarde)
-        namen = [
-            dest.name
-            for dest, _blad, _stand in pdf.blad_varianten(
-                md, [pdf.PageFlow(items=[item])], []
-            )
-        ]
-        assert ("index.md.weergave-noten.pdf" in namen) is extra, (waarde, namen)
-        assert namen[0] == "index.md.pdf"
+        assert _namen(md, item) == ["index.md.pdf", extra], waarde
 
 
 @pytest.mark.parametrize("stand", [pdf_eigen.NOTEN, pdf_eigen.VSANOTEN])
@@ -134,34 +159,43 @@ def _vsa(tmp_path: Path) -> Path:
     return bron
 
 
-def test_vsa_zonder_mvsa_tekent_alleen_in_noten_standen(tmp_path):
-    bron = _vsa(tmp_path)
-    assert pdf_eigen.tekent_vsa(bron)
-    assert not pdf_eigen.is_eigen(bron)
-    (tmp_path / "lied.vsa.mvsa").write_text(MVSA, encoding="utf-8")
-    assert not pdf_eigen.tekent_vsa(bron)
+def test_vsa_opent_in_vsa_en_heeft_drie_standen(tmp_path):
+    item = pdf.MusicItem("x/y", compact=False, source=_vsa(tmp_path))
+    assert pdf.standen(item) == ("vsa", ("vsa", "noten", "vsanoten"))
+    item = pdf.MusicItem("x/y", compact=False, source=_vsa(tmp_path), weergave="partituur")
+    assert pdf.standen(item)[0] == "noten"
 
 
 def test_vsa_met_print_blad_niet_zelf_tekenen(tmp_path):
     bron = _vsa(tmp_path)
     (tmp_path / "lied.print.mscz.svg").write_text("<svg/>", encoding="utf-8")
-    assert not pdf_eigen.tekent_vsa(bron)
+    assert pdf_eigen.noten_bron(bron) is None
+    assert pdf.standen(pdf.MusicItem("x/y", compact=False, source=bron)) == ("vsa", ("vsa",))
 
 
 def test_vsa_blad_krijgt_noten_pdfs(tmp_path):
-    bron = _vsa(tmp_path)
     md = tmp_path / "index.md"
-    item = pdf.MusicItem("x/y", compact=False, source=bron)
-    namen = [
-        dest.name
-        for dest, _blad, _stand in pdf.blad_varianten(md, [pdf.PageFlow(items=[item])], [])
-    ]
-    assert namen == [
+    item = pdf.MusicItem("x/y", compact=False, source=_vsa(tmp_path))
+    assert _namen(md, item) == [
         "index.md.pdf",
-        "index.md.weergave-vsanoten.pdf",
-        "index.md.weergave-musescore.pdf",
         "index.md.weergave-noten.pdf",
+        "index.md.weergave-vsanoten.pdf",
     ]
+
+
+def test_gemengd_blad_krijgt_ook_een_vsa_pdf(tmp_path):
+    md = tmp_path / "index.md"
+    (tmp_path / "a").mkdir()
+    (tmp_path / "b").mkdir()
+    vsa = pdf.MusicItem("x/a", compact=False, source=_vsa(tmp_path / "a"), weergave="partituur")
+    mvsa = pdf.MusicItem("x/b", compact=False, source=_bron(tmp_path / "b"))
+    assert _namen(md, vsa, mvsa) == [
+        "index.md.pdf",
+        "index.md.weergave-vsa.pdf",
+        "index.md.weergave-vsanoten.pdf",
+    ]
+    assert pdf.tekenstand(mvsa, "vsa") == "noten"
+    assert pdf.tekenstand(vsa, "vsa") == "vsa"
 
 
 @pytest.mark.parametrize("stand", [pdf_eigen.NOTEN, pdf_eigen.VSANOTEN])

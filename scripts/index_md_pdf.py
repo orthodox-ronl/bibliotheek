@@ -29,7 +29,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
-from dataclasses import dataclass, field, replace
+from dataclasses import dataclass, field
 from pathlib import Path
 
 _SCRIPTS = Path(__file__).resolve().parent
@@ -192,7 +192,7 @@ class MusicItem:
     compact: bool
     align: str = "links"  # links | midden | rechts (alleen bij smallere SVG)
     weergave: str | None = None  # weergave= op bieb/muziek
-    source: Path | None = None  # gekozen bron bij een wisselbaar stuk
+    source: Path | None = None  # vaste bron (tests); anders uit de catalogus
     schrift: str | None = None  # schrift= op bieb/muziek: .vsa vast in dat schrift
     breedte: float | None = None  # regelbreedte= (eigen renderer; standaard 1150)
     systemen: int | None = None  # systemen= : gewenst aantal systemen
@@ -200,7 +200,7 @@ class MusicItem:
     @property
     def key(self) -> str:
         key = str(self.source) if self.source else self.uv_id
-        if weergave.stand(self.weergave) != pdf_eigen.NOTEN:
+        if self.weergave:
             key = f"{key}|{self.weergave}"
         return f"{key}#{self.schrift}" if self.schrift else key
 
@@ -763,55 +763,6 @@ def _leaf_dir(uv_id: str) -> Path:
     return _bronnen._leaf_dir(CATALOGUS, uv_id)
 
 
-def wisselbare_stukken(flows: list[PageFlow]) -> list[weergave.Wisselbaar]:
-    """Wisselbare muziekstukken in documentvolgorde (nooit een ``@sectie``)."""
-    out: list[weergave.Wisselbaar] = []
-    for flow in flows:
-        for item in flow.items:
-            if (
-                isinstance(item, MusicItem)
-                and not item.schrift
-                and not _ref_sectie(item.uv_id)
-            ):
-                stuk = weergave.wisselbaar(_leaf_dir(item.uv_id), item.weergave)
-                if stuk:
-                    out.append(stuk)
-    return out
-
-
-def flows_met_keuzes(flows: list[PageFlow], keuzes: list[str]) -> list[PageFlow]:
-    """Kopie van *flows* met per wisselbaar stuk de gekozen bron."""
-    volgende = iter(keuzes)
-    out: list[PageFlow] = []
-    for flow in flows:
-        items: list[FlowItem] = []
-        for item in flow.items:
-            if (
-                isinstance(item, MusicItem)
-                and not item.schrift
-                and not _ref_sectie(item.uv_id)
-            ):
-                stuk = weergave.wisselbaar(_leaf_dir(item.uv_id), item.weergave)
-                if stuk:
-                    item = replace(item, source=stuk.bronnen[next(volgende)])
-            items.append(item)
-        out.append(PageFlow(items=items))
-    return out
-
-
-def _wissel_deps(stukken: list[weergave.Wisselbaar]) -> list[Path]:
-    """Alles waarvan een wisselbaar blad ook afhangt (versheid)."""
-    deps: list[Path] = []
-    for stuk in stukken:
-        deps.append(stuk.leaf / "index.md")
-        for src in stuk.bronnen.values():
-            deps += [src, product_svg_path(src)]
-            noten = inzet_bron(src)
-            if noten and noten != src:
-                deps.append(noten)
-    return deps
-
-
 def _flow_sources(flows: list[PageFlow]) -> list[Path]:
     return [
         item.bron()
@@ -819,6 +770,20 @@ def _flow_sources(flows: list[PageFlow]) -> list[Path]:
         for item in flow.items
         if isinstance(item, MusicItem)
     ]
+
+
+def _muziek_deps(flows: list[PageFlow]) -> list[Path]:
+    """Bronnen en plaatjes waarvan de muziek op het blad afhangt (versheid)."""
+    deps: list[Path] = []
+    for src in _flow_sources(flows):
+        deps += [src, product_svg_path(src)]
+        noten = inzet_bron(src)
+        if noten and noten != src:
+            deps.append(noten)
+        teken = pdf_eigen.noten_bron(src)
+        if teken and teken != src:
+            deps.append(teken)
+    return deps
 
 
 def _knoppen_bronnen(flows: list[PageFlow]) -> list[Path]:
@@ -870,64 +835,69 @@ def _sectie_translit_svgs(flows: list[PageFlow]) -> list[tuple[Path, str, Path]]
     return out
 
 
-def _heeft_eigen(flows: list[PageFlow]) -> bool:
-    """Staat er op dit blad een stuk dat de eigen muziekrenderer tekent?"""
-    return any(
-        isinstance(item, MusicItem)
-        and not item.schrift
-        and pdf_eigen.tekent(item.bron())
-        for flow in flows
-        for item in flow.items
-    )
+def standen(item: MusicItem) -> tuple[str, tuple[str, ...]]:
+    """(stand waarin het stuk opent, standen die het stuk heeft).
 
+    Zelfde regel als het scherm (``bieb-score.html``, schermpartituur §2.1/§2.2):
 
-def _open_stand(item: MusicItem) -> str:
-    """Stand waarin dit stuk opent: ``weergave=``, anders de blad-``index.md``."""
-    waarde = item.weergave or weergave.blad_weergave(_leaf_dir(item.uv_id))
-    return weergave.stand(waarde)
-
-
-def _opent_anders(flows: list[PageFlow]) -> bool:
-    """Opent een stuk van de eigen renderer niet in de stand Noten?
-
-    Een ``.vsa`` (``tekent_vsa``) opent altijd in VSA-notatie.
+    * ``vsa`` als de bron een ``.vsa`` is (ook ``schrift=`` en de VSA-weergave
+      op verzoek) of een handmatig print-blad;
+    * ``noten`` en ``vsanoten`` als de eigen renderer iets kan tekenen
+      (``pdf_eigen.noten_bron``);
+    * openen: ``weergave=`` (of de blad-``index.md``), anders ``vsa`` als dat
+      kan, anders ``noten``.
     """
+    if item.schrift:
+        return pdf_eigen.VSA, (pdf_eigen.VSA,)
+    bron = item.bron()
+    heeft: list[str] = []
+    if not _ref_sectie(item.uv_id) and (
+        bron.suffix.lower() == ".vsa" or ".print." in bron.name.lower()
+    ):
+        heeft.append(pdf_eigen.VSA)
+    if pdf_eigen.noten_bron(bron) is not None:
+        heeft += [pdf_eigen.NOTEN, pdf_eigen.VSANOTEN]
+    if not heeft:
+        # Niets te tekenen en geen VSA: het bestaande plaatje (zoals het was).
+        return pdf_eigen.VSA, (pdf_eigen.VSA,)
+    gevraagd = weergave.stand(item.weergave or weergave.blad_weergave(_leaf_dir(item.uv_id)))
+    if gevraagd not in heeft:
+        gevraagd = heeft[0]
+    return gevraagd, tuple(heeft)
+
+
+def tekenstand(item: MusicItem, stand: str) -> str:
+    """Stand waarin dit stuk op een blad in *stand* staat (``""`` = zoals het opent)."""
+    open_, heeft = standen(item)
+    return stand if stand in heeft else open_
+
+
+def _heeft_eigen(flows: list[PageFlow]) -> bool:
+    """Staat er op dit blad een stuk dat de eigen muziekrenderer kan tekenen?"""
     return any(
         isinstance(item, MusicItem)
-        and not item.schrift
-        and (
-            pdf_eigen.tekent_vsa(item.bron())
-            or (
-                pdf_eigen.is_eigen(item.bron())
-                and _open_stand(item) != pdf_eigen.NOTEN
-            )
-        )
+        and pdf_eigen.NOTEN in standen(item)[1]
         for flow in flows
         for item in flow.items
     )
 
 
 def blad_varianten(
-    md_path: Path, flows: list[PageFlow], stukken: list[weergave.Wisselbaar]
+    md_path: Path, flows: list[PageFlow]
 ) -> list[tuple[Path, list[PageFlow], str]]:
-    """Alle blad-PDF's (zonder translit): (bestand, flows, stand); standaard eerst."""
-    standaard = flows_met_keuzes(flows, [s.standaard for s in stukken])
-    keuzes: list[tuple[list[str] | None, list[PageFlow]]] = [(None, standaard)]
-    keuzes += [
-        (c, flows_met_keuzes(flows, c)) for c in weergave.andere_combinaties(stukken)
-    ]
-    uit: list[tuple[Path, list[PageFlow], str]] = []
-    for combinatie, blad in keuzes:
-        standen = [pdf_eigen.STANDAARD]
-        if _heeft_eigen(blad):
-            standen += [pdf_eigen.VSANOTEN, pdf_eigen.MUSESCORE]
-            # Alleen als de standaard niet al helemaal Noten is.
-            if _opent_anders(blad):
-                standen.append(pdf_eigen.NOTEN)
-        uit += [
-            (weergave.variant_pad(md_path, combinatie, stand), blad, stand)
-            for stand in standen
-        ]
+    """Alle blad-PDF's (zonder translit): (bestand, flows, stand); standaard eerst.
+
+    Een stand krijgt een eigen PDF als er een stuk is dat die stand heeft en
+    anders opent. Zelfde regel als ``layouts/partials/pagina-acties.html``.
+    """
+    items = [i for f in flows for i in f.items if isinstance(i, MusicItem)]
+    uit = [(weergave.variant_pad(md_path), flows, pdf_eigen.STANDAARD)]
+    for stand in pdf_eigen.STANDEN:
+        if any(
+            stand in heeft and open_ != stand
+            for open_, heeft in (standen(i) for i in items)
+        ):
+            uit.append((weergave.variant_pad(md_path, stand), flows, stand))
     return uit
 
 
@@ -968,8 +938,7 @@ class PaginaPdfJob:
     md_path: Path
     out_path: Path
     deps: tuple[Path, ...]
-    variants: tuple[Path, ...] = ()  # andere weergave-keuzes van hetzelfde blad
-    wisselbaar: int = 0  # aantal wisselbare muziekstukken
+    variants: tuple[Path, ...] = ()  # andere standen van hetzelfde blad
 
 
 def pagina_pdf_job(md_path: Path) -> PaginaPdfJob | None:
@@ -999,26 +968,17 @@ def pagina_pdf_job(md_path: Path) -> PaginaPdfJob | None:
         return None
 
     deps: list[Path] = [md_path]
-    stukken = wisselbare_stukken(flows)
     try:
-        for src in _flow_sources(
-            flows_met_keuzes(flows, [s.standaard for s in stukken])
-        ):
-            deps.append(src)
-            deps.append(product_svg_path(src))
-            noten = inzet_bron(src)
-            if noten and noten != src:
-                deps.append(noten)
+        deps += _muziek_deps(flows)
         deps += [svg for _src, _modus, svg in _sectie_translit_svgs(flows)]
         deps += _vaste_schrift_svgs(flows)
-        varianten = blad_varianten(md_path, flows, stukken)
+        varianten = blad_varianten(md_path, flows)
     except FileNotFoundError:
         return None
-    deps += _wissel_deps(stukken)
-    if any(_heeft_eigen(blad) for _dest, blad, _stand in varianten):
+    if _heeft_eigen(flows):
         deps += pdf_eigen.renderer_bestanden()
     variants = tuple(dest for dest, _blad, _stand in varianten if dest != out)
-    return PaginaPdfJob(md_path, out, tuple(deps), variants, len(stukken))
+    return PaginaPdfJob(md_path, out, tuple(deps), variants)
 
 
 def iter_bladermap_index_md() -> list[Path]:
@@ -1889,23 +1849,15 @@ def _compose_flow_svg(
             from input_paths import rel_for_log
 
             detail(f"  bron {rel_for_log(source, repo_root=ROOT)}")
-            tekenstand = pdf_eigen.MUSESCORE
-            if not item.schrift and pdf_eigen.is_eigen(source):
-                tekenstand = stand or _open_stand(item)
-            elif (
-                not item.schrift
-                and stand in (pdf_eigen.NOTEN, pdf_eigen.VSANOTEN)
-                and pdf_eigen.tekent_vsa(source)
-            ):
-                # .vsa opent in VSA-notatie; alleen Noten / Noten + VSA tekenen.
-                tekenstand = stand
-            if tekenstand != pdf_eigen.MUSESCORE:
+            teken = tekenstand(item, stand)
+            if teken in (pdf_eigen.NOTEN, pdf_eigen.VSANOTEN):
                 sectie = _ref_sectie(item.uv_id)
-                proef = pdf_eigen.plaatje(
-                    source, sectie, tekenstand, translit_modus, pdf_eigen.BREEDTE, info
+                noten = pdf_eigen.noten_bron(source)
+                proef = noten and pdf_eigen.plaatje(
+                    noten, sectie, teken, translit_modus, pdf_eigen.BREEDTE, info
                 )
                 if proef:
-                    eigen[key] = (source, sectie, translit_modus, tekenstand)
+                    eigen[key] = (noten, sectie, translit_modus, teken)
                     svg_series[key] = [proef]
                     continue
             # Inzetregel alleen boven VSA-notatie (§2.5), niet boven een partituur
@@ -2457,34 +2409,15 @@ def build_one(md_path: Path, *, force: bool = False) -> Path | None:
 
     # Bronnen + product-SVG’s voor versheid (geen catalogus-PDF).
     # Inline ::: vsa zit in de Markdown: mtime van index.md dekt die al.
-    stukken = wisselbare_stukken(flows)
-    standaard = [s.standaard for s in stukken]
-    eerste = flows_met_keuzes(flows, standaard)
-    _maak_vsa_op_verzoek(eerste)
-    if len(stukken) > weergave.MAX_WISSELBAAR:
-        info(
-            f"  GRENS: {len(stukken)} wisselbare stukken op {md_path.parent.name} "
-            f"(grens {weergave.MAX_WISSELBAAR}); alleen de standaard-PDF. "
-            "Eerst opnieuw overleggen (schermpartituur.md §2.1)."
-        )
+    _maak_vsa_op_verzoek(flows)
+    alle_bronnen = _knoppen_bronnen(flows)
 
-    # Translit-standen: over alle weergaven samen, zodat elke combinatie
-    # dezelfde set bestanden heeft.
-    alle_bronnen = _knoppen_bronnen(eerste)
-    for stuk in stukken:
-        alle_bronnen += [p for p in stuk.bronnen.values() if p not in alle_bronnen]
+    deps = [md_path, *_muziek_deps(flows)]
+    deps += [svg for _src, _modus, svg in _sectie_translit_svgs(flows)]
+    deps += _vaste_schrift_svgs(flows)
 
-    deps = [md_path, *_wissel_deps(stukken)]
-    for src in _flow_sources(eerste):
-        deps += [src, product_svg_path(src)]
-        noten = inzet_bron(src)
-        if noten and noten != src:
-            deps.append(noten)
-    deps += [svg for _src, _modus, svg in _sectie_translit_svgs(eerste)]
-    deps += _vaste_schrift_svgs(eerste)
-
-    bladen = blad_varianten(md_path, flows, stukken)
-    if any(_heeft_eigen(blad) for _dest, blad, _stand in bladen):
+    bladen = blad_varianten(md_path, flows)
+    if _heeft_eigen(flows):
         deps += pdf_eigen.renderer_bestanden()
 
     # Verouderde combinaties (andere standaard of andere stukken) opruimen.
@@ -2493,21 +2426,19 @@ def build_one(md_path: Path, *, force: bool = False) -> Path | None:
         if oud.name[: -len(".pdf")].split(".translit-")[0] not in stems:
             oud.unlink()
 
-    # Stukken met schrift=: hun plaatjes eerst op orde.
+    # Eerst de VSA-plaatjes op orde (ook die met schrift=), dan pas PDF's
+    # schrijven: anders maakt een latere variant een eerdere PDF weer verouderd.
+    # Partituren tekent de eigen renderer zelf; MuseScore-plaatjes zijn niet nodig.
     _ververs_svgs(
         [
             i.bron()
-            for f in eerste
+            for f in flows
             for i in f.items
-            if isinstance(i, MusicItem) and i.schrift
+            if isinstance(i, MusicItem) and i.bron().suffix.lower() == ".vsa"
         ]
     )
-    if stukken:
-        # Eerst alle product-SVG's op orde, dan pas PDF's schrijven: anders
-        # maakt een latere variant een eerdere PDF meteen weer verouderd.
-        _ververs_svgs(alle_bronnen)
     # Zelfde reden voor de translit-SVG's per @sectie: eerst SVG, dan PDF.
-    _ververs_sectie_translit_svgs(eerste)
+    _ververs_sectie_translit_svgs(flows)
 
     for dest, blad, stand in bladen:
         if not _build_pagina_pdf(dest, blad, deps=deps, force=force, stand=stand):
@@ -2775,7 +2706,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument(
         "--alle-weergaven",
         action="store_true",
-        help="Met --proef: ook de weergave-varianten (Noten, Noten + VSA, MuseScore)",
+        help="Met --proef: ook de varianten per schermstand (VSA, Noten, Noten + VSA)",
     )
     ap.add_argument(
         "--niet-openen",

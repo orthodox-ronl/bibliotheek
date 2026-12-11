@@ -1,19 +1,17 @@
 """Muziek op de blad-PDF met de eigen muziekrenderer van VSA-tooling.
 
-Een blad-PDF bestaat in drie standen, dezelfde als het ``{}``-menu op het scherm
+Een blad heeft dezelfde standen als het ``{}``-menu op het scherm
 (docs/specs/schermpartituur.md §2.2):
 
-* ``noten``      eigen muziekrenderer, alleen de noten (zo opent een stuk,
-  tenzij ``weergave:`` iets anders zegt);
-* ``vsanoten``   eigen muziekrenderer, noten met VSA;
-* ``musescore``  de MuseScore-SVG naast de bron.
+* ``vsa``        de VSA-notatie (het ``.vsa``-plaatje);
+* ``noten``      eigen muziekrenderer, alleen de noten;
+* ``vsanoten``   eigen muziekrenderer, noten met VSA.
 
-Een ``.mvsa`` opent in de stand Noten (``is_eigen``). Een ``.vsa`` zonder
-``.mvsa`` ernaast opent in VSA-notatie, maar krijgt in de standen Noten en
-Noten + VSA een eenstemmige partituur van de eigen renderer (``tekent_vsa``,
-dezelfde regel als ``build_scherm_svg.extra_bronnen``). Een ``.mscz``,
-handmatig print-blad of stuk met ``schrift=`` ziet er in elke stand hetzelfde
-uit.
+Elk stuk heeft een deel van die standen (``noten_bron``: is er iets om te
+tekenen; een ``.vsa``-bron: is er VSA-notatie). Een stuk zonder de gekozen
+stand blijft in de stand waarin het opent. MuseScore-plaatjes komen niet meer
+op het blad, behalve een handmatig print-blad (``*.print.*``), dat altijd zo
+blijft.
 """
 
 from __future__ import annotations
@@ -23,10 +21,10 @@ import shutil
 import tempfile
 from pathlib import Path
 
+VSA = "vsa"
 NOTEN = "noten"
 VSANOTEN = "vsanoten"
-MUSESCORE = "musescore"
-STANDEN = (NOTEN, VSANOTEN, MUSESCORE)
+STANDEN = (VSA, NOTEN, VSANOTEN)
 # De blad-PDF zonder keuze van de lezer: elk stuk in de stand waarin het opent.
 STANDAARD = ""
 _BEELD = {NOTEN: "notes", VSANOTEN: "vsa-notes"}
@@ -46,37 +44,48 @@ _cache: dict[tuple, Path | None] = {}
 _map: Path | None = None
 
 
-def is_eigen(source: Path) -> bool:
-    """Tekent de eigen renderer dit stuk op de blad-PDF (en standaard op het scherm)?"""
-    naam = source.name.lower()
-    if not naam.endswith(".mvsa") or naam.endswith(".mscz.mvsa"):
-        return False
-    if not source.is_file():
-        return False
-    # Een map met een handmatig print-blad toont dat blad; niet zelf tekenen.
-    return not any(source.parent.glob("*.print.*"))
+def heeft_print(map_: Path) -> bool:
+    """Handmatig print-blad in de map: daar tekent de build nooit zelf."""
+    return any(map_.glob("*.print.*"))
 
 
-def tekent_vsa(source: Path) -> bool:
-    """Tekent de eigen renderer deze ``.vsa`` in de standen Noten en Noten + VSA?
+def noten_bron(source: Path) -> Path | None:
+    """Bron voor Noten / Noten + VSA bij dit stuk, of ``None`` (niets te tekenen).
 
-    Zoals op het scherm (``build_scherm_svg.extra_bronnen``): een ``.vsa``
-    (geen ``.syl.vsa``) in een map zonder ``.mvsa`` en zonder print-blad.
+    Zelfde regel als ``scripts/build_scherm_svg.py`` (scherm):
+
+    * een ``.mvsa`` tekent zichzelf (ook een ``@sectie`` en een ``.vsa.mvsa``);
+    * een VSA-weergave op verzoek (``.mvsa.vsa``): de ``.mvsa`` waar hij uit komt;
+    * bij een ``.vsa``: de ``.vsa.mvsa`` ernaast (meerstemmig, uit een template),
+      anders een import-``.mscz.mvsa`` in de map, anders de ``.vsa`` zelf (eenstemmig);
+    * bij een ``.mscz``: de import-``.mscz.mvsa`` ernaast;
+    * nooit in een map met een handmatig print-blad.
     """
+    if not source.is_file() or heeft_print(source.parent):
+        return None
     naam = source.name.lower()
-    if not naam.endswith(".vsa") or naam.endswith(".syl.vsa"):
-        return False
-    if not source.is_file():
-        return False
-    map_ = source.parent
-    if any(map_.glob("*.print.*")):
-        return False
-    return not any(p.name.lower().endswith(".mvsa") for p in map_.iterdir())
+    if naam.endswith(".mvsa"):
+        return source
+    if naam.endswith(".mvsa.vsa"):
+        # VSA-weergave op verzoek: de partituur komt uit de .mvsa zelf.
+        mvsa = source.with_name(source.name[: -len(".vsa")])
+        return mvsa if mvsa.is_file() else None
+    if naam.endswith(".vsa") and not naam.endswith(".syl.vsa"):
+        schets = source.with_name(source.name + ".mvsa")
+        if schets.is_file():
+            return schets
+        imports = sorted(source.parent.glob("*.mscz.mvsa"))
+        return imports[0] if imports else source
+    if naam.endswith(".mscz"):
+        # Import-bewerkvorm van een MuseScore-bestand.
+        ingelezen = source.with_name(source.name + ".mvsa")
+        return ingelezen if ingelezen.is_file() else None
+    return None
 
 
 def tekent(source: Path) -> bool:
     """Kan de eigen renderer dit stuk op de blad-PDF tekenen (in enige stand)?"""
-    return is_eigen(source) or tekent_vsa(source)
+    return noten_bron(source) is not None
 
 
 def renderer_bestanden() -> list[Path]:
@@ -140,7 +149,8 @@ def plaatje(
     except Exception as exc:  # noqa: BLE001 - één stuk mag de bouw niet stoppen
         meld(
             f"  WAARSCHUWING: de eigen muziekrenderer kan {source.name} niet tekenen "
-            f"({type(exc).__name__}: {exc}). Op de PDF staat de MuseScore-versie. "
+            f"({type(exc).__name__}: {exc}). Op de PDF staat de VSA-notatie, of "
+            "anders het bestaande plaatje. "
             "Oplossing: herstel de bron, of meld de fout bij VSA-tooling."
         )
         doel = None

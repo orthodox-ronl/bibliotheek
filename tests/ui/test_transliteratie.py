@@ -82,8 +82,6 @@ def test_downloadknop_volgt_de_transliteratie(bezoeker, adres):
     pg.gaan(adres)
     knop = pg.page.locator("[data-pagina-pdf-download]").first
     attrs = knop.evaluate("e => Object.fromEntries([...e.attributes].map(a => [a.name, a.value]))")
-    if "data-weergave-pdfs" in attrs:
-        pytest.skip("deze pagina kiest de PDF ook op weergave; dat staat in test_weergave.py")
     for stand in STANDEN:
         kies_translit(pg, stand)
         href, naam = _verwachte_pdf(attrs, stand)

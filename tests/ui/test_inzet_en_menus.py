@@ -86,20 +86,21 @@ def test_inzetregel_knop_schakelt_de_regel(bezoeker, adres):
     assert pg.page.locator("[data-inzetregel-keuze]").is_checked() == (not start), "keuze Inzetregel ging verloren"
 
 
-@pytest.mark.parametrize("adres", params("inzetregel", 3))
-def test_inzetregel_staat_ook_bij_weergave_partituur(bezoeker, adres):
+@pytest.mark.parametrize("adres", params("inzetregel", 3, en=("schermstand",)))
+def test_inzetregel_staat_ook_bij_stand_noten(bezoeker, adres):
     pg = bezoeker
     pg.gaan(adres)
-    knop = pg.page.locator('[data-weergave-kies="partituur"]:visible')
-    if not knop.count() or not pg.page.locator(".score-inzetregel").count():
-        pytest.skip("pagina heeft geen wisselbare weergave met inzetregel")
+    menu = pg.page.locator('details.score-bron-tip:has([data-schermstand="noten"])')
+    if not menu.count() or not pg.page.locator(".score-inzetregel").count():
+        pytest.skip("pagina heeft geen stand Noten met inzetregel")
     vink = pg.page.locator("[data-inzetregel-keuze]")
     if not vink.is_checked():
         pg.page.locator("label:has([data-inzetregel-keuze])").click()
-    knop.first.click()
+    menu.first.locator("summary.score-bron-tip-trigger").click()
+    menu.first.locator('[data-schermstand="noten"]').click()
     pg.page.wait_for_timeout(300)
     regel = pg.page.locator(".score-inzetregel:visible")
-    assert regel.count() >= 1, "inzetregel ontbreekt bij weergave partituur"
+    assert regel.count() >= 1, "inzetregel ontbreekt bij stand Noten"
     pg.page.locator("label:has([data-inzetregel-keuze])").click()
     pg.page.wait_for_timeout(200)
     assert pg.page.locator(".score-inzetregel:visible").count() == 0, "knop Inzetregel uit moet de regel weghalen"
