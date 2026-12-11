@@ -12,7 +12,6 @@ import os
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
-import weergave
 from index_md_pdf import (
     ROOT,
     PaginaPdfJob,
@@ -27,7 +26,7 @@ FIX_PAGE = "/handleiding/scripts/pdf/"
 
 @dataclass
 class Issue:
-    kind: str  # missing_pdf | stale_pdf | parse_error | grens_weergave
+    kind: str  # missing_pdf | stale_pdf | parse_error
     file: str
     detail: str
 
@@ -99,19 +98,9 @@ def check_job(job: PaginaPdfJob) -> FolderStatus:
                 Issue(
                     "stale_pdf",
                     _rel(variant),
-                    "PDF voor een andere weergave-keuze is verouderd",
+                    "PDF voor een andere schermstand is verouderd",
                 )
             )
-    if job.wisselbaar > weergave.MAX_WISSELBAAR:
-        issues.append(
-            Issue(
-                "grens_weergave",
-                _rel(job.md_path),
-                f"{job.wisselbaar} wisselbare stukken (vsa/partituur) op één blad; "
-                f"grens is {weergave.MAX_WISSELBAAR}. Download volgt de keuze "
-                "niet. Eerst opnieuw overleggen (schermpartituur.md §2.1).",
-            )
-        )
     from ci_producten import WACHT_OP_CI, splits_issues
 
     issues, wacht = splits_issues("pdf", issues)

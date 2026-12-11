@@ -5,11 +5,11 @@ bibliotheek-site (catalogusblad en koormap-slot via `bieb` / `muziek`).
 Doel: beheerders en bouwers toetsen dezelfde checklist; QA vóór
 `development` → `main` gebruikt dit document.
 
-**Eén pakket voor beide schermgeneratoren:** de SVG naast de bron
-(MuseScore/`mvsa svg`, VSA-SVG, mscz-SVG) én de **eigen muziekrenderer** van
-VSA-tooling (`mvsa svg --engine eigen`, Score-IR → SVG) met de keuzes
-**Noten** (standaard bij partituren uit `.mvsa`) en **Noten + VSA**,
-geschakeld via het **{}**-menu. Semantiek +
+**Eén pakket voor beide schermgeneratoren:** de VSA-SVG naast de bron én de
+**eigen muziekrenderer** van VSA-tooling (`mvsa svg --engine eigen`,
+Score-IR → SVG) met de standen **Noten** en **Noten + VSA**, geschakeld via het
+**{}**-menu (§2.1). MuseScore-SVG's (`.mvsa.svg`, `.mscz.svg`) worden nog
+gemaakt, maar staan niet meer op de site; alleen een handmatig print-blad wel. Semantiek +
 deze lookregels zijn bindend; pixel-perfecte gelijkheid tussen de ketens is
 dat niet (besluit 2). De regels voor cues, maatverdeling en wit (§4.2–4.3)
 zijn ontleend aan wat de muziekrenderer doet (O2, O3, O6, O7).
@@ -66,55 +66,67 @@ horen bij de Hugo-pagina (catalogus-H1) of bij koormap-`kop` / Markdown.
 
 ## 2. Welk plaatje op het scherm
 
-### 2.1 Weergave: VSA of partituur
+### 2.1 Standen: VSA, Noten, Noten + VSA
 
-Een uitvoeringsvorm kan twee schermplaatjes hebben. De laatste
-bronextensie in de bestandsnaam bepaalt de soort; welke uit welke is
-gemaakt doet er niet toe.
+Een muziekstuk heeft hooguit drie **standen**. Er staan geen
+MuseScore-plaatjes op de site (scherm en blad-PDF), met één uitzondering: een
+handmatig print-blad (`*.print.*`, §2.2).
 
-| Weergave      | Op scherm                                                                        |
-| ------------- | -------------------------------------------------------------------------------- |
-| **vsa**       | `{stam}.vsa.svg` of `{stam}.mvsa.vsa.svg` (streepjesnotatie); altijd SVG         |
-| **partituur** | `{stam}.mvsa.svg` / `.vsa.mvsa.svg` / `.mscz.svg`; Noten/Noten + VSA mag (muziekrenderer) |
+| Stand           | Op scherm en op de blad-PDF                                                                     |
+| --------------- | ------------------------------------------------------------------------------------------------ |
+| **VSA**         | `{stam}.vsa.svg` of `{stam}.mvsa.vsa.svg` (streepjesnotatie), of het handmatige print-blad; plus translit-siblings |
+| **Noten**       | eigen muziekrenderer, alleen de noten (§2.2)                                                     |
+| **Noten + VSA** | eigen muziekrenderer, noten met VSA (§2.2)                                                        |
 
-VSA staat voor Vereenvoudigde Slavische Accentnotatie.
+VSA staat voor Vereenvoudigde Slavische Accentnotatie. Een stuk heeft de stand
+VSA als er een VSA-plaatje (of print-blad) is, en Noten / Noten + VSA als de
+eigen renderer het stuk kan tekenen (§2.2). Bij een `.vsa` met een
+`.vsa.mvsa` (troparen, kondaken, stichiren uit een template) komt de VSA uit de
+`.vsa` en komen Noten / Noten + VSA uit de `.vsa.mvsa`.
 
-**Eerste keuze**, in deze volgorde:
+**Waarmee een stuk opent**, in deze volgorde:
 
 1. `weergave="…"` op `bieb` / `muziek` (koormap);
-2. frontmatter `weergave: …` in de blad-`index.md` van de uitvoeringsvorm;
-3. anders `vsa`.
+2. frontmatter `weergave: …` in de blad-`index.md` van de uitvoeringsvorm
+   (niet bij een `@sectie`);
+3. VSA als het stuk die stand heeft, anders Noten.
 
-De waarde is `vsa`, `partituur`, `noten-vsa` of `musescore`; iets anders is
-een bouwfout. De laatste twee zijn de partituur, maar dan geopend in de stand
-*Noten + VSA* of *MuseScore* (§2.2). Wie
-uitdrukkelijk een weergave vraagt die ontbreekt terwijl de andere er wel
-is, krijgt ook een bouwfout. Zonder uitdrukkelijke keuze toont de site wat
-er is.
+`weergave` is `vsa` (VSA), `partituur` (Noten), `noten-vsa` (Noten + VSA) of
+`musescore` (oude waarde; opent nu als Noten). Iets anders is een bouwfout.
+Vraagt een plek uitdrukkelijk `vsa` terwijl het stuk alleen Noten heeft, dan is
+dat ook een bouwfout (`fix` maakt de VSA-weergave op verzoek, §2.1a). Vraagt
+een plek Noten terwijl er (nog) geen plaatje van de renderer is, dan geeft Hugo
+een waarschuwing en opent het stuk in VSA.
 
-Zijn **beide** er, dan staat naast **♪** de knop **VSA | Partituur**
-(catalogus én koormap). De keuze van de lezer geldt voor dat ene
-muziekstuk, zolang de pagina open is; er wordt niets onthouden.
-Implementatie: `static/js/score-scorebron.js`.
+**Kiezen** gaat in het menu **{}** (§2.2), op catalogus én koormap. Het menu
+toont alleen de standen die het stuk heeft, en alleen als er iets te kiezen
+is. Een keuze geldt voor de **hele pagina**: elk stuk dat die stand heeft gaat
+erin; een stuk zonder die stand blijft in de stand waarin het opende. Niets
+wordt onthouden (niet na herladen, niet op andere pagina's). Er zijn geen
+losse knoppen *VSA | Partituur* meer.
 
-Translit-knoppen en ♪ (Coria / Beluisteren) blijven werken. Ontbreekt in
-een translit-stand de gekozen weergave, dan blijft de andere zichtbaar.
+Implementatie: `layouts/partials/bieb-score.html` (root `data-scherm-root`
+met `data-stand-open` en `data-standen`), `layouts/partials/score-noten-bron.html`,
+`static/js/score-schermstand.js`. De blad-PDF volgt dezelfde regel in
+`scripts/index_md_pdf.py` (`standen`, `tekenstand`); houd ze gelijk.
 
-**Download volgt de keuze.** `pdf.cmd` maakt per combinatie van wisselbare
-stukken een kant-en-klare PDF; de pagina-download (nav-pijl) wijst naar de
-PDF die bij de knoppen past (niets daarvan wordt onthouden na herladen).
+**Download volgt de stand.** De pagina-download (nav-pijl) wijst naar de PDF
+die bij de gekozen stand past:
 
-- De standaardkeuze van het blad blijft `index.md.pdf` (plus translit).
-- Elke andere keuze: `index.md.weergave-<letters>.pdf` (en
-  `….translit-<stand>.pdf`), met één letter `v` (VSA) of `p` (partituur) per
-  wisselbaar stuk in documentvolgorde.
-- Wisselbaar: `muziek` (geen `@sectie`) waarvan de catalogusmap zowel een
-  VSA- als een partituur-SVG heeft. `scripts/weergave.py` en
-  `bieb-score.html` volgen dezelfde regel.
-- **Grens: 4 wisselbare stukken per pagina** (16 combinaties). Daarboven
-  bouwt `pdf.cmd` alleen de standaard-PDF, volgt de download de keuze niet,
-  geeft Hugo een waarschuwing en meldt `check` een probleem. Wordt de grens
-  geraakt: eerst opnieuw overleggen, niet stilzwijgend verhogen.
+| Keuze         | Bestand                          |
+| ------------- | -------------------------------- |
+| niets gekozen | `index.md.pdf`: elk stuk zoals het opent |
+| VSA           | `index.md.weergave-vsa.pdf`      |
+| Noten         | `index.md.weergave-noten.pdf`    |
+| Noten + VSA   | `index.md.weergave-vsanoten.pdf` |
+
+Plus `….translit-latn|cyrl|beide.pdf` waar de standaard die ook heeft. In zo'n
+PDF staat elk stuk in de gekozen stand als het die heeft, anders zoals het
+opent. Een stand krijgt alleen een eigen PDF als er op het blad een stuk is
+dat die stand heeft **en** anders opent; anders is het `index.md.pdf`. Zo zijn
+er per blad hooguit vier PDF's (plus translit). `pagina-acties.html` en
+`index_md_pdf.blad_varianten` volgen die regel; `check` meldt een ontbrekende
+of verouderde variant.
 
 ### 2.1a VSA-weergave op verzoek (stuk met alleen een `.mvsa`)
 
@@ -143,92 +155,65 @@ Code: `scripts/vsa_op_verzoek.py` (enige plek die bepaalt of er gevraagd
 wordt), spoor `mvsa` in `scripts/plan.py`; regressie:
 `scripts/test_vsa_op_verzoek.py`.
 
-### 2.2 Tekenketen: Noten ↔ Noten + VSA ↔ MuseScore
+### 2.2 Tekenketen: eigen muziekrenderer (Noten, Noten + VSA)
 
-**Waarmee een pagina opent**, in deze volgorde:
+**Noten** en **Noten + VSA** tekent de eigen muziekrenderer (VSA-tooling),
+zonder MuseScore. Welke bron hij tekent (zelfde regel in
+`layouts/partials/score-noten-bron.html`, `scripts/build_scherm_svg.py` en
+`scripts/pdf_eigen.py` `noten_bron`):
 
-1. wat `weergave` zegt (§2.1: op `bieb` / `muziek`, anders in de blad-`index.md`);
-2. een stuk met een `.vsa`-bron: de VSA-notatie;
-3. een stuk met een `.mvsa`-bron: de partituur in de stand **Noten**.
+1. een `.mvsa` (ook bij een `@sectie`);
+2. anders een `.vsa.mvsa`;
+3. anders een import-`.mscz.mvsa` (plaatje heet `{stam}.mscz.eigen-…`);
+4. anders de `.vsa` zelf, eenstemmig.
 
-**Noten** is de eigen muziekrenderer. Hij tekent partituren uit `.mvsa` en
-`.vsa.mvsa`. Andere bladen (alleen `.vsa`, `.mscz`, handmatig print-blad) tonen
-hun eigen SVG. Een map met een `*.print.*`-bestand
-krijgt nooit standaard Noten. De regel staat in
-`layouts/partials/score-eigen-standaard.html` en, voor de blad-PDF, in
-`scripts/pdf_eigen.py` (`is_eigen`); houd die twee gelijk.
+Een map met een `*.print.*`-bestand tekent hij nooit. Een eenstemmige `.vsa`
+krijgt één balk; elke bronregel een maat, korte maten samen op één regel;
+`refrein` en strofenummers boven de balk. Zo'n partituur volgt de gewone regels
+voor eenstemmige zangmuziek: stokken naar de middelste lijn, melismabogen aan
+de kant van de noten, en een balk alleen tussen noten op één lettergreep
+(andere achtsten krijgen een vlaggetje); zie VSA-tooling `eigen-partituur-svg`
+O35/O36, O38 en O40.
 
 Op **catalogus**-bladen staat in **{}** één platte lijst gewone knoppen: per
 bronbestand *Bron (mvsa)* of *Bron (vsa)* (brontekst, die onder de knoppenrij
-begint en het hele bestand toont), daarna bij een blad met standaard Noten
-*Noten*, *Noten + VSA*, *MuseScore*, en anders *Standaard SVG*, *Noten*,
-*Noten + VSA*. De getoonde keuze heeft een groene achtergrond (`aria-pressed`);
-elke keuze sluit de brontekst. *Noten* en *Noten + VSA* zetten het blad op de
-weergave partituur. Downloaden en printen zitten niet in dit menu.
+begint en het hele bestand toont), daarna de standen van het stuk: *VSA*,
+*Noten*, *Noten + VSA* (§2.1). De getoonde stand heeft een groene achtergrond
+(`aria-pressed`); elke keuze sluit de brontekst. Downloaden en printen zitten
+niet in dit menu. Op **koormap** staat **{}** ook (dezelfde standen), maar
+zonder Bronnen-lijst; heeft een stuk maar één stand, dan staat er geen {}.
 Het ♪-menu is ook een platte lijst: *Oefenen* (Coria), en *Beluister* (één
 audiobron) of *Beluister (melodie)* en *Beluister (meerstemmig)* (beide). Geen
-koppen, hints of hover-submenu, dus ook op een tablet bruikbaar. Op **koormap**
-staat **{}** ook (dezelfde standen), maar zonder Bronnen-lijst.
+koppen, hints of hover-submenu, dus ook op een tablet bruikbaar.
+
+| Stand           | Bron op scherm |
+| --------------- | -------------- |
+| **VSA**         | `{stam}.vsa.svg` / `{stam}.mvsa.vsa.svg`, anders legacy bladermap-SVG, of het handmatige `….print.mscz.svg`. Met actieve translit-knop: bijbehorende `.translit-*.svg`. |
+| **Noten**       | Muziekrenderer, beeld `notes`: `static/scherm/<pad>/{naam}.eigen-notes.svg`. Bouwresultaat (niet in git): `scripts/build_scherm_svg.py` (ook in `serve.cmd` en de Pages-build). |
+| **Noten + VSA** | Muziekrenderer, beeld `vsa-notes`: `…eigen-vsa-notes.svg`, zelfde herkomst. |
+
 De plaatjes voor *Noten* en *Noten + VSA* volgen de translit-knoppen: per stuk
 bestaan `….eigen-notes.translit-latn|cyrl|beide.svg` (en idem `vsa-notes`),
-gemaakt door `scripts/build_scherm_svg.py` voor dezelfde schriften als de
-translit-SVG's. Ontbreekt een schrift voor een stuk, dan toont het blok het
-gewone plaatje. Bronnen: `.mvsa`, `.vsa.mvsa`, een import-`.mscz.mvsa` en een
-`.vsa` zonder `.vsa.mvsa`. Zo'n `.vsa` wordt rechtstreeks eenstemmig getekend
-(één balk; elke bronregel een maat, korte maten samen op één regel; `refrein`
-en strofenummers boven de balk), zonder MuseScore. Zo'n eenstemmige partituur
-volgt de gewone regels voor eenstemmige zangmuziek: stokken naar de middelste
-lijn, melismabogen aan de kant van de noten, en een balk alleen tussen noten
-op één lettergreep (andere achtsten krijgen een vlaggetje); zie VSA-tooling
-`eigen-partituur-svg` O35/O36, O38 en O40. **Print-bronnen
-(`*.print.*`) zijn handmatig werk**: de build tekent daar nooit iets van en maakt
-geen translit-plaatjes. Het handmatige `….print.mscz.svg` blijft op catalogus en
-koormap altijd zichtbaar, bij elke schermstand en elke translit-knop (translit
-voor zo'n blad gebeurt handmatig). Een Noten-/Noten + VSA-paneel bestaat alleen
-als het plaatje er is; anders toont het blad gewoon het standaard-SVG, ook bij een andere
-gekozen schermstand. Bij een blad met meer plaatjes (bijv. `.vsa.svg` mét
+gemaakt voor dezelfde schriften als de translit-SVG's. Ontbreekt een schrift
+voor een stuk, dan toont het blok het gewone plaatje.
+
+**Print-bronnen (`*.print.*`) zijn handmatig werk**: de build tekent daar
+nooit iets van en maakt geen translit-plaatjes. Het handmatige
+`….print.mscz.svg` is de stand VSA van dat stuk (de enige stand), blijft bij
+elke keuze en elke translit-knop zichtbaar, en staat zo ook op de blad-PDF.
+Voorbeeld: kleine-intocht `zo-wk-mg` (drie tekstregels in één systeem; later
+misschien in `.mvsa`). Bij een blad met meer plaatjes (bijv. `.vsa.svg` mét
 translit en `.print.mscz.svg` zonder) toont elke translit-stand per plaatje het
 translit-zusje als dat bestaat, anders het gewone plaatje.
-Een keuze in **{}** geldt voor alle stukken op die pagina en wordt **niet
-onthouden** (niet na herladen, niet op andere pagina's)
-([`bieb-score.html`](../../layouts/partials/bieb-score.html) +
-`static/js/score-schermstand.js`).
 
-| Stand             | Bron op scherm |
-| ----------------- | -------------- |
-| **Noten**         | Muziekrenderer, beeld `notes` (alleen de noten): `static/scherm/<pad>/{stam}.mvsa.eigen-notes.svg`. Bouwresultaat (niet in git): `scripts/build_scherm_svg.py`. Alleen bij weergave **partituur**. |
-| **Noten + VSA**   | Muziekrenderer, beeld `vsa-notes` (noten met VSA-notatie): `…eigen-vsa-notes.svg`, zelfde herkomst en voorwaarden. |
-| **MuseScore** / **Standaard SVG** | Sibling van de actieve weergave: `{stam}.mvsa.svg` / `.vsa.mvsa.svg` / `.vsa.svg` / `.mscz.svg` (geen ketting `*.mvsa.mscz.svg`); anders legacy bladermap-SVG. Met actieve translit-knop: bijbehorende `.translit-*.svg`. |
+Een stuk waarvoor de muziekrenderer een fout geeft, krijgt een waarschuwing bij
+het bouwen; op de blad-PDF staat dan de VSA-notatie (of het bestaande plaatje).
 
-*Standaard SVG* (bij een stuk zonder standaard Noten) zet de pagina weer terug
-zoals ze opende. Geen automatische wissel tussen de standen (ook niet bij S8-recite
-of bij translit-knoppen). Ontbreekt het product voor de gekozen stand (bijv. een
-handmatig print-blad), dan toont het blad de SVG. De keuzes Noten en
-Noten + VSA staan alleen in het menu als het plaatje bestaat. Een stuk waarvoor
-de muziekrenderer een fout geeft, krijgt een waarschuwing bij het bouwen en
-toont alleen de SVG.
-
-**Blad-PDF per stand.** De download volgt de schermstand:
-
-| Stand | Bestand | Muziek op papier |
-| ----- | ------- | ---------------- |
-| niets gekozen | `index.md.pdf` | elk stuk zoals de pagina opent (meestal eigen muziekrenderer, alleen de noten) |
-| Noten | `index.md.pdf`, of `index.md.weergave-noten.pdf` als een stuk anders opent | eigen muziekrenderer, alleen de noten |
-| Noten + VSA | `index.md.weergave-vsanoten.pdf` | eigen muziekrenderer, noten met VSA |
-| MuseScore | `index.md.weergave-musescore.pdf` | de MuseScore-SVG |
-
-Bij een andere weergave-keuze (§2.1) komt de lettercode ervoor
-(`index.md.weergave-p-vsanoten.pdf`); translit-varianten krijgen
-`.translit-latn|cyrl|beide.pdf`. De extra standen bestaan alleen als er op het
-blad een stuk staat dat de eigen renderer tekent. Een `.vsa` zonder `.mvsa` en
-zonder print-blad in de map opent in VSA-notatie, maar staat in de standen
-Noten en Noten + VSA als eenstemmige partituur op het blad (zelfde regel als
-het scherm; `pdf_eigen.tekent_vsa`). Op het scherm krijgt zo'n blok
-`data-eigen-vsa`, zodat de download ook dan de stand volgt. Een `.mscz`,
-print-blad of stuk met `schrift=` ziet er in elke stand hetzelfde uit. Op
-papier is de regelbreedte van de renderer iets smaller dan op het scherm
-(grotere letters); binnen `pdf-bijelkaar` kiest `pdf.cmd` de regelbreedte met de
-grootste letters ([koormap-paginataal](koormap-paginataal.md) §9).
+**Blad-PDF.** Zie §2.1 voor de bestanden per stand. Een stuk met `schrift=`
+ziet er in elke stand hetzelfde uit (alleen VSA). Op papier is de regelbreedte
+van de renderer iets smaller dan op het scherm (grotere letters); binnen
+`pdf-bijelkaar` kiest `pdf.cmd` de regelbreedte met de grootste letters
+([koormap-paginataal](koormap-paginataal.md) §9).
 Code: `scripts/pdf_eigen.py` en `scripts/index_md_pdf.py`.
 
 **Translit** (nav: icoonknoppen **Ксл→Latn** en **Nls→Кирл**,
@@ -312,7 +297,7 @@ of lager dan genoteerd.
 
 | Eis | Toelichting |
 | --- | --- |
-| Knop | **Inzet** met daarnaast het instelknopje (**±**, of de verschuiving), direct rechts van **VSA \| Partituur** (zonder die knop: rechts van **♪**), catalogus en koormap. Smal scherm met **VSA \| Partituur**: eigen regel direct eronder. Niet in print. |
+| Knop | **Inzet** met daarnaast het instelknopje (**±**, of de verschuiving), direct rechts van **♪**, catalogus en koormap. Niet in print. |
 | Vier stemmen | Als het stuk een `….from-ir.musicxml` heeft (bij `@sectie`: die van de sectie). Eerste klinkende noot per stem: deel 1 `voice` 1 = S, `voice` 2 = A; deel 2 `voice` 1 = T, `voice` 2 = B. Rusten tellen niet. |
 | Alleen melodie | Alleen `.vsa` en geen from-ir: knop **Inzet 1 stem**, het paneel zegt dat alleen de melodie bekend is, en er klinkt één toon. De noot komt uit `data/inzet-melodie.json` (`scripts/build_inzet_melodie.py`, rekent met VSA-tooling; niet in git). |
 | Partituur | Geen from-ir maar wel een `{stam}.mscz.mxl`: zelfde knop en keuzes. Vier delen = S, A, T, B; eerste klinkende noot van `voice` 1 per deel. De pagina leest de XML uit `static/inzet/` (`scripts/build_inzet_melodie.py` pakt de `.mxl` uit; niet in git). Gaat vóór «alleen melodie». |
@@ -379,7 +364,7 @@ Nieuwe popups volgen deze regels (`static/css/site.css` blok «Popups», `static
 | Catalogusblad           | Precies **één** zichtbare hoofdtitel (template-H1 uit afgeleide catalogustitel). Geen tweede dezelfde titel via `bieb titel` of een Markdown-`#` met dezelfde tekst.                                                                                                                                                                                                                                   |
 | Koormap-slot            | **Geen** template-H1. Bladtitel en rubrieken via `kop` (of afgesproken Markdown). Geen dubbele titel naast `bieb titel`.                                                                                                                                                                                                                                                                               |
 | In de partituurtekening | Geen titel/ondertitel/componist/lyricist/credits — alleen muziek (**muziekrenderer én SVG**, besluit 1). Catalogus-PDF-op-scherm mag wel een titel in het PDF-blad hebben (nood-fallback = printlook).                                                                                                                                                                                                           |
-| Download/Print          | Nav **download-icoon** volgt translit-knoppen (`index.md.pdf` of `index.md.translit-*.pdf`). Per muziekblok: ♪-menu oefenen/beluisteren (beide weergaven als die er zijn); knop VSA/Partituur bij twee weergaven; catalogus **{}** ook Bronnen + Weergave (Standaard SVG / Noten / Noten + VSA). **Oefenen** wisselt Coria-URL mee met translit (gewoon `.mxl` ↔ `…translit.mxl`). Geen score-Download naar product-PDF. |
+| Download/Print          | Nav **download-icoon** volgt translit-knoppen (`index.md.pdf` of `index.md.translit-*.pdf`). Volgt ook de schermstand (§2.1). Per muziekblok: ♪-menu oefenen/beluisteren; **{}** met de standen van het stuk (VSA / Noten / Noten + VSA), in de catalogus ook Bronnen. **Oefenen** wisselt Coria-URL mee met translit (gewoon `.mxl` ↔ `…translit.mxl`). Geen score-Download naar product-PDF. |
 
 ---
 
@@ -476,7 +461,7 @@ Repro-voorbeeld volta: catalogus
 
 | Eis       | Toelichting |
 | --------- | ----------- |
-| Bron      | Sibling `{stam}.mvsa` → `scripts/build_scherm_svg.py` → `static/scherm/<pad>/{stam}.mvsa.eigen-notes.svg` en `.eigen-vsa-notes.svg` (ook per `@sectie`). Niet in git; herbouwd als bron of tooling veranderd is. |
+| Bron      | Volgens §2.2 (`.mvsa`, `.vsa.mvsa`, import-`.mscz.mvsa`, `.vsa`) → `scripts/build_scherm_svg.py` → `static/scherm/<pad>/{naam}.eigen-notes.svg` en `.eigen-vsa-notes.svg` (ook per `@sectie`). Niet in git; herbouwd als bron of tooling veranderd is. |
 | Gedrag    | Volgt §4; bron van waarheid: [eigen-partituur-svg](https://github.com/orthodox-ronl/VSA-tooling/blob/main/docs/formats/eigen-partituur-svg.md). |
 | S8-recite | Eisen staan in eigen-partituur-svg (§ Recite (S8)) en worden door de muziekrenderer getest; op het **scherm** beslist alleen de {}-stand. |
 | Lettertypen | Source Sans 3 en Edwin zitten ingebed in elke SVG (nodig omdat de SVG via `<img>` getoond wordt). |
@@ -485,8 +470,8 @@ Repro-voorbeeld volta: catalogus
 
 | Eis        | Toelichting                                                                                                                                                                                                                                                                                                                |
 | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Bron       | Sibling `{stam}.mvsa.svg` of `{stam}.vsa.svg` (preferred); legacy bladermap-SVG alleen zolang de sibling ontbreekt.                                                                                                                                                                                                        |
-| Rol        | Standaard voor `.vsa` en basispartituur-`.mscz`; bij `.mvsa` de keuze *MuseScore* in het {}-menu.                                                                                                                                                                                                                        |
+| Bron       | Sibling `{stam}.vsa.svg` (preferred); legacy bladermap-SVG alleen zolang de sibling ontbreekt. `{stam}.mvsa.svg` / `.mscz.svg` worden nog gemaakt (CI), maar niet getoond. |
+| Rol        | De stand *VSA* (§2.1). Een handmatig print-blad (`….print.mscz.svg`) is de enige MuseScore-SVG op de site.                                                                                                                                                                                                                        |
 | Look       | Zelfde pakket als §4 (titel/chrome uit, Source Sans 3, maatnummers, cues, speelplan-nav). Export: VSA-tooling layout `muziek` / MuseScore 4. Cues, maatverdeling en wit volgen §4.2–4.3. |
 | Kolom      | Breedte volgt de contentkolom; geen horizontale overflow buiten de kolom op oefenhoek-pagina’s (`overflow-x` begrensd).                                                                                                                                                                                                    |
 | Site-titel | Het onderdeel `muziek` zet geen extra HTML-titel.                                                                                                                                                                                                                                                                          |
@@ -499,8 +484,8 @@ gap-audit: VSA-tooling
 [`docs/plans/schermeisen-vereniging.md`](https://github.com/orthodox-ronl/VSA-tooling/blob/main/docs/plans/schermeisen-vereniging.md).
 
 **Steekproef (S8 / schermstand):** catalogus `alleluia/toon-8-kiev/groningen` —
-standaard **Noten** (muziekrenderer); via {} kun je **Noten + VSA** en
-**MuseScore** (sibling `.mvsa.svg`) kiezen om te vergelijken.
+standaard **Noten** (muziekrenderer); via {} kun je **Noten + VSA** kiezen.
+Om met MuseScore te vergelijken: open de sibling `.mvsa.svg` zelf.
 
 Als MuseScore een §4-regel die **wel** voor beide ketens bindend is nog
 niet haalt: documenteer de gap of open een VSA-tooling-ticket — versoepel
@@ -512,7 +497,7 @@ de eis hier niet stilzwijgend.
 
 | Eis                    | Toelichting                                                                                                              |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| Voorkeur keten         | Zelfde volgorde als §2: default is de standaard SVG (`.mvsa.svg`); Noten/Noten + VSA zijn keuzes; anders PDF van het mscz-spoor. |
+| Voorkeur keten         | Zelfde volgorde als §2: Noten uit de import-`.mscz.mvsa`; anders PDF van het mscz-spoor. Geen MuseScore-SVG op de site. |
 | Alleen `.mscz` (+ PDF) | Scherm toont vaak de catalogus-PDF als blad — dat is **nood-fallback**, niet de eindlook.                                |
 | Titel                  | Geen tweede Hugo-titel; PDF mag wel eigen bladkop hebben. SVG van dit spoor volgt §4 zodra die export er is.             |
 

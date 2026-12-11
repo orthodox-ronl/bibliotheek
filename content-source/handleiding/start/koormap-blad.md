@@ -91,17 +91,19 @@ stuk met een `.mvsa` in noten. Wil je op jouw koormap iets anders, zet het erbij
 | `weergave="vsa"` | VSA (streepjesnotatie) |
 | `weergave="partituur"` | de partituur: **Noten** |
 | `weergave="noten-vsa"` | de partituur: **Noten + VSA** |
-| `weergave="musescore"` | de partituur: **MuseScore** |
+| `weergave="musescore"` | oude waarde: de partituur, **Noten** |
 
 Hetzelfde kan in de `index.md` van een muziekstuk, bovenin tussen de strepen
 `---`, bijvoorbeeld `weergave: noten-vsa`.
 
-De zanger kan op de website zelf wisselen met de knop **VSA | Partituur**.
-Het download-icoon volgt die keuze: `pdf.cmd` maakt daarvoor naast
-`index.md.pdf` voor elke andere keuze een bestand
-`index.md.weergave-....pdf`. Zet niet meer dan **4** wisselbare stukken op één
-pagina; bij meer meldt `check` een probleem en moet er eerst opnieuw over
-nagedacht worden.
+De zanger kan op de website zelf wisselen in het menu **{}** bij de muziek:
+**VSA**, **Noten** of **Noten + VSA** (alleen de standen die het stuk heeft).
+Die keuze geldt voor de hele pagina; een stuk zonder die stand blijft zoals
+het was. Het download-icoon volgt de keuze: `pdf.cmd` maakt daarvoor naast
+`index.md.pdf` hooguit drie bestanden, `index.md.weergave-vsa.pdf`,
+`index.md.weergave-noten.pdf` en `index.md.weergave-vsanoten.pdf`.
+MuseScore-plaatjes staan niet meer op de site (behalve een handgemaakt
+print-blad, zoals bij de kleine intocht `zo-wk-mg`).
 
 #### Schrift: Latijns of Cyrillisch
 
@@ -202,8 +204,7 @@ smal betekent grotere letters. Wil je zelf de breedte bepalen, gebruik dan
 
 Goed om te weten:
 - Het geldt alleen voor de **download** en alleen voor de eigen weergave
-  (partituur, Noten + VSA). Op het scherm en in de MuseScore-weergave bepaalt
-  de bron de regels.
+  (Noten, Noten + VSA). Op het scherm bepaalt de bron de regels.
 - Past het aantal systemen niet (bijvoorbeeld 1 bij een zeer lang stuk), dan
   krijg je een foutmelding met wat wel kan.
 - Met `scripts\pdf.cmd <pad> --proef` zie je meteen hoe het uitpakt.
@@ -258,8 +259,7 @@ weten, want je kunt het niet voor de zanger vastzetten (behalve `weergave` en
 | --- | --- | --- |
 | **Ксл→Latn** | Bovenaan, in de navigatie | Kerkslavisch in Latijns schrift tonen, om mee te lezen |
 | **Nls→Кирл** | Bovenaan, in de navigatie | Nederlands in Cyrillisch schrift tonen |
-| **VSA \| Partituur** | Boven de muziek, bij stukken met beide weergaven | Wisselt tussen streepjesnotatie en notenbalken |
-| **Noten** / **Noten + VSA** | Het menu bij de schermstand | Schermplaatje van de eigen muziekrenderer, met of zonder streepjes |
+| **VSA** / **Noten** / **Noten + VSA** | Het menu **{}** bij de muziek | Streepjesnotatie, of notenbalken van de eigen muziekrenderer, met of zonder streepjes; geldt voor de hele pagina |
 | **Inzet** | Boven de muziek | De beginnoten klinken na elkaar |
 | Download-icoon | Bovenaan | PDF van deze pagina, volgens de gekozen schrift- en weergavestand |
 

@@ -109,20 +109,26 @@ def schrijf_met_stempel(doel: Path, bron_sha: str, tool_sha: str) -> None:
 
 
 def extra_bronnen(canoniek: list[Path]) -> list[Path]:
-    """Import-``.mscz.mvsa`` en ``.vsa`` (zonder ``.vsa.mvsa``) in mappen zonder ``.mvsa``."""
+    """Bronnen in mappen zonder ``.mvsa``: de import-``.mscz.mvsa``, anders de ``.vsa``.
+
+    Zelfde voorkeur als ``pdf_eigen.noten_bron``. Mappen met een handmatig
+    print-blad slaat de eigen renderer over.
+    """
     met_mvsa = {m.parent for m in canoniek}
     uit: list[Path] = []
     for d in sorted({p.parent for p in CATALOGUS.rglob("*") if p.suffix.lower() in {".vsa", ".mvsa"}}):
         if d in met_mvsa:
             continue
         namen = {p.name for p in d.iterdir() if p.is_file()}
+        if any(".print." in n.lower() for n in namen):
+            continue
         imports = sorted(n for n in namen if n.lower().endswith(".mscz.mvsa"))
         if imports:
             uit.extend(d / n for n in imports)
             continue
         for n in sorted(namen):
             low = n.lower()
-            if low.endswith(".vsa") and not low.endswith(".syl.vsa"):
+            if low.endswith(".vsa") and not low.endswith((".syl.vsa", ".mvsa.vsa")):
                 uit.append(d / n)
     return uit
 

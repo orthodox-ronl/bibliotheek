@@ -17,7 +17,7 @@ def _view_block(html: str, modus: str) -> str:
     if modus == "beide":
         m = re.search(
             r'data-translit-for-modus="beide"[^>]*>(.*?)</div>\s*'
-            r'</div>\s*\{\{-\s*range \(slice \(dict "scherm" "noten"',
+            r'</div>\s*\{\{-\s*end\s*-\}\}\s*\{\{-\s*range \(slice \(dict "scherm" "noten"',
             html,
             flags=re.S,
         )

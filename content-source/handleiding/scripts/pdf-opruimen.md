@@ -18,7 +18,7 @@ scripts\pdf-opruimen.cmd [--apply] [pad\naar\index.md|map]
 
 Een blad-PDF blijft liggen als het blad, de weergave of de transliteratie
 waar hij bij hoorde is veranderd, bijvoorbeeld `index.md.translit-ksl.pdf`
-of `index.md.weergave-p.pdf`. `pdf.cmd` maakt zulke bestanden niet meer en
+of `index.md.weergave-p.pdf` of `index.md.weergave-musescore.pdf`. `pdf.cmd` maakt zulke bestanden niet meer en
 ruimt ze alleen deels zelf op.
 
 Dit commando vergelijkt per blad wat de bouw nu verwacht (`index.md.pdf`, de

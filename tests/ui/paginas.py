@@ -19,7 +19,6 @@ KENMERKEN: dict[str, re.Pattern[str]] = {
     # Elk blad waarop de eigen muziekrenderer een Noten-paneel heeft (ook koormappen).
     "schermpaneel": re.compile(r"data-scherm=[\"']?noten"),
     "schermstand-svg-knop": re.compile(r"data-schermstand-switch"),
-    "weergave": re.compile(r"data-weergave-kies"),
     "inzet": re.compile(r"score-inzet-speel"),
     "inzetregel": re.compile(r"data-inzetregel-keuze"),
     "audio": re.compile(r"score-audio-play"),

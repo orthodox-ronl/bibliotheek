@@ -109,104 +109,42 @@
     {{- $dlNameCyrl = printf "%s (translit Cyrl).pdf" $dlBase -}}
     {{- $dlNameBeide = printf "%s (translit beide).pdf" $dlBase -}}
   {{- end -}}
-  {{- /* PDF's voor andere weergave-keuzes (schermpartituur §2.1). */ -}}
-  {{- /* Tellen in de pagina zelf, in documentvolgorde (net als de knoppen in
-         translit-toggle.js). Geen teller in .Store: die loopt bij elke herbouw
+  {{- /* PDF's per schermstand (schermpartituur §2.2): VSA, Noten, Noten + VSA.
+         Een stand krijgt een eigen PDF als een stuk op de pagina die stand heeft
+         en anders opent. Zelfde regel als scripts/index_md_pdf.blad_varianten.
+         Gelezen uit de pagina zelf, niet uit .Store: die loopt bij elke herbouw
          van hugo server verder op. */ -}}
-  {{- $letters := slice -}}
-  {{- range findRE `data-scherm-root data-weergave="[a-z]+" data-wisselbaar` .Content -}}
-    {{- $letters = $letters | append (substr (index (split . `"`) 1) 0 1) -}}
-  {{- end -}}
-  {{- $aantal := len $letters -}}
-  {{- $standaard := delimit $letters "" -}}
-  {{- $varianten := dict -}}
-  {{- if gt $aantal 4 -}}
-    {{- warnf "%s: %d wisselbare stukken (vsa/partituur) op één blad; de grens is 4. De download volgt de keuze hier niet. Eerst opnieuw overleggen (docs/specs/schermpartituur.md §2.1)." .File.Path $aantal -}}
-  {{- else if and (gt $aantal 0) $paginaPdf -}}
-    {{- $codes := slice "" -}}
-    {{- range $letters -}}
-      {{- $next := slice -}}
-      {{- range $codes -}}
-        {{- $next = $next | append (printf "%sv" .) (printf "%sp" .) -}}
+  {{- $standPdfs := dict -}}
+  {{- if $paginaPdf -}}
+    {{- $nodig := dict -}}
+    {{- range findRE `data-scherm-root data-stand-open="[a-z-]+" data-standen="[a-z -]*"` .Content -}}
+      {{- $delen := split . `"` -}}
+      {{- $open := index $delen 1 -}}
+      {{- range split (index $delen 3) " " -}}
+        {{- if and . (ne . $open) -}}{{- $nodig = merge $nodig (dict . true) -}}{{- end -}}
       {{- end -}}
-      {{- $codes = $next -}}
     {{- end -}}
-    {{- range $code := $codes -}}
-      {{- if ne $code $standaard -}}
-        {{- $set := dict -}}
-        {{- range $stand := slice "uit" "latn" "cyrl" "beide" -}}
-          {{- $naam := printf "index.md.weergave-%s.pdf" $code -}}
-          {{- if ne $stand "uit" -}}
-            {{- $naam = printf "index.md.weergave-%s.translit-%s.pdf" $code $stand -}}
-          {{- end -}}
+    {{- $bestand := dict "vsa" "vsa" "noten" "noten" "vsa-noten" "vsanoten" -}}
+    {{- range $stand, $_ := $nodig -}}
+      {{- $stam := printf "index.md.weergave-%s" (index $bestand $stand) -}}
+      {{- $set := dict -}}
+      {{- range $translitStand := slice "uit" "latn" "cyrl" "beide" -}}
+        {{- $naam := printf "%s.pdf" $stam -}}
+        {{- if ne $translitStand "uit" -}}
+          {{- $naam = printf "%s.translit-%s.pdf" $stam $translitStand -}}
+        {{- end -}}
+        {{- /* Translit alleen als de standaard die stand ook heeft. */ -}}
+        {{- $heeft := dict "uit" $paginaPdf "latn" $paginaPdfLatn "cyrl" $paginaPdfCyrl "beide" $paginaPdfBeide -}}
+        {{- if index $heeft $translitStand -}}
           {{- $lokaal := "" -}}
           {{- if and $preferLocal (fileExists (printf "content-source/%s%s" (replace $.File.Dir "\\" "/") $naam)) -}}
             {{- $lokaal = printf "%s%s" $.RelPermalink $naam -}}
           {{- end -}}
-          {{- /* Translit alleen als de standaard die stand ook heeft. */ -}}
-          {{- $heeft := dict "uit" $paginaPdf "latn" $paginaPdfLatn "cyrl" $paginaPdfCyrl "beide" $paginaPdfBeide -}}
-          {{- if index $heeft $stand -}}
-            {{- $url := partial "pdf-asset-url.html" (dict "page" $ "local" $lokaal "filename" $naam) -}}
-            {{- $set = merge $set (dict $stand $url) -}}
-          {{- end -}}
-        {{- end -}}
-        {{- $varianten = merge $varianten (dict $code $set) -}}
-      {{- end -}}
-    {{- end -}}
-  {{- end -}}
-  {{- /* PDF's voor Noten + VSA en MuseScore (schermpartituur §2.2): per
-       weergave-keuze waarop een stuk van de eigen renderer staat. De sleutel ""
-       is de standaard-keuze van het blad. Zelfde regel als index_md_pdf. */ -}}
-  {{- $standPdfs := dict -}}
-  {{- if $paginaPdf -}}
-    {{- /* Ook hier uit de pagina zelf lezen, niet uit .Store (zie hierboven). */ -}}
-    {{- $vast := gt (len (findRE `data-scherm-root data-weergave="[a-z]+" data-eigen-(standaard|vsa)` .Content)) 0 -}}
-    {{- $eigenWissel := slice -}}
-    {{- range findRE `data-scherm-root data-weergave="[a-z]+" data-wisselbaar( data-eigen-standaard)?` .Content -}}
-      {{- $eigenWissel = $eigenWissel | append (cond (strings.HasSuffix . "data-eigen-standaard") "1" "0") -}}
-    {{- end -}}
-    {{- /* Een .vsa met Noten-plaatjes (data-eigen-vsa) opent in VSA-notatie: ook dan een Noten-PDF. */ -}}
-    {{- $standAnders := gt (len (findRE `data-scherm-root [^>]*data-(stand-standaard=|eigen-vsa)` .Content)) 0 -}}
-    {{- $codes := slice "" -}}
-    {{- range $code, $_ := $varianten -}}
-      {{- $codes = $codes | append $code -}}
-    {{- end -}}
-    {{- range $code := $codes -}}
-      {{- $letterRij := $code | default $standaard -}}
-      {{- $heeftEigen := $vast -}}
-      {{- range $i, $e := $eigenWissel -}}
-        {{- if and (eq $e "1") (lt $i (len $letterRij)) (eq (substr $letterRij $i 1) "p") -}}
-          {{- $heeftEigen = true -}}
+          {{- $url := partial "pdf-asset-url.html" (dict "page" $ "local" $lokaal "filename" $naam) -}}
+          {{- $set = merge $set (dict $translitStand $url) -}}
         {{- end -}}
       {{- end -}}
-      {{- if $heeftEigen -}}
-        {{- $perStand := dict -}}
-        {{- /* Noten apart: alleen als een stuk op deze pagina anders opent. */ -}}
-        {{- $standen := slice "vsanoten" "musescore" -}}
-        {{- if $standAnders -}}{{- $standen = $standen | append "noten" -}}{{- end -}}
-        {{- range $stand := $standen -}}
-          {{- $stam := printf "index.md.weergave-%s" $stand -}}
-          {{- if $code -}}{{- $stam = printf "index.md.weergave-%s-%s" $code $stand -}}{{- end -}}
-          {{- $set := dict -}}
-          {{- range $translitStand := slice "uit" "latn" "cyrl" "beide" -}}
-            {{- $naam := printf "%s.pdf" $stam -}}
-            {{- if ne $translitStand "uit" -}}
-              {{- $naam = printf "%s.translit-%s.pdf" $stam $translitStand -}}
-            {{- end -}}
-            {{- $heeft := dict "uit" $paginaPdf "latn" $paginaPdfLatn "cyrl" $paginaPdfCyrl "beide" $paginaPdfBeide -}}
-            {{- if index $heeft $translitStand -}}
-              {{- $lokaal := "" -}}
-              {{- if and $preferLocal (fileExists (printf "content-source/%s%s" (replace $.File.Dir "\\" "/") $naam)) -}}
-                {{- $lokaal = printf "%s%s" $.RelPermalink $naam -}}
-              {{- end -}}
-              {{- $url := partial "pdf-asset-url.html" (dict "page" $ "local" $lokaal "filename" $naam) -}}
-              {{- $set = merge $set (dict $translitStand $url) -}}
-            {{- end -}}
-          {{- end -}}
-          {{- $perStand = merge $perStand (dict $stand $set) -}}
-        {{- end -}}
-        {{- $standPdfs = merge $standPdfs (dict (or $code "standaard") $perStand) -}}
-      {{- end -}}
+      {{- $standPdfs = merge $standPdfs (dict $stand $set) -}}
     {{- end -}}
   {{- end -}}
   <div class="pagina-acties" role="group" aria-label="Pagina-acties">
@@ -218,7 +156,6 @@
       download="{{ or $dlName $dlNameLatn $dlNameCyrl $dlNameBeide }}"
       aria-label="Pagina als PDF downloaden"
       data-pagina-pdf-download
-      {{- if $varianten }} data-weergave-standaard="{{ $standaard }}" data-weergave-pdfs="{{ jsonify $varianten }}"{{ end }}
       {{- if $standPdfs }} data-stand-pdfs="{{ jsonify $standPdfs }}"{{ end }}
       {{- if $paginaPdf }} data-pdf-uit="{{ $paginaPdf }}" data-pdf-name-uit="{{ $dlName }}"{{- end }}
       {{- if $paginaPdfLatn }} data-pdf-latn="{{ $paginaPdfLatn }}" data-pdf-name-latn="{{ $dlNameLatn }}"{{- end }}

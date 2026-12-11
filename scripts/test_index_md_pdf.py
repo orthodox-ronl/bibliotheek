@@ -1201,7 +1201,7 @@ def _muziek(text: str):
     return flows, [i for f in flows for i in f.items if isinstance(i, pp.MusicItem)]
 
 
-def test_schrift_kiest_vsa_en_is_niet_wisselbaar(tmp_path, monkeypatch) -> None:
+def test_schrift_kiest_vsa_en_heeft_geen_andere_standen(tmp_path, monkeypatch) -> None:
     cat = tmp_path / "catalogus"
     leaf = _vsa_leaf(cat, "a/b/c")
     monkeypatch.setattr(pp, "CATALOGUS", cat)
@@ -1211,11 +1211,9 @@ def test_schrift_kiest_vsa_en_is_niet_wisselbaar(tmp_path, monkeypatch) -> None:
     assert [m.schrift for m in music] == [None, "cyrl"]
     assert music[0].key != music[1].key
     assert music[1].bron() == leaf / "x.vsa"
-    assert len(pp.wisselbare_stukken(flows)) == 1
     assert pp._vaste_schrift_svgs(flows) == [leaf / "x.vsa.translit-cyrl.svg"]
-    gekozen = pp.flows_met_keuzes(flows, ["partituur"])
-    bronnen = [i.bron().name for f in gekozen for i in f.items]
-    assert bronnen == ["x.vsa.mvsa", "x.vsa"]
+    assert pp.standen(music[0]) == ("vsa", ("vsa", "noten", "vsanoten"))
+    assert pp.standen(music[1]) == ("vsa", ("vsa",))
 
 
 def test_schrift_erft_van_blok(tmp_path, monkeypatch) -> None:
