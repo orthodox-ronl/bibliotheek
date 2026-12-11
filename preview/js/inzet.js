@@ -560,6 +560,10 @@
     bewaar();
     tekenPaneel();
   });
+  /* Andere schermstand ({}-menu): het plaatje verandert, de regel opnieuw plaatsen. */
+  document.addEventListener("bibliotheek:schermstand", function () {
+    window.setTimeout(werkRegelsBij, 0);
+  });
   document.addEventListener("click", function (event) {
     var doel = event.target;
     if (paneel && paneel.contains(doel)) {
@@ -567,8 +571,6 @@
       if (actie) doe(actie.getAttribute("data-inzet-actie"));
       return;
     }
-    /* VSA | Partituur: de regel hoort bij VSA (score-scorebron.js eerst). */
-    if (doel.closest("[data-weergave-kies]")) window.setTimeout(werkRegelsBij, 0);
     var speelknop = doel.closest("[data-inzet-speel]");
     if (speelknop) {
       start(speelknop);

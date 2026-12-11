@@ -279,7 +279,7 @@ catalogus-product-PDF van één uitvoeringsvorm.&lt;/p&gt;</description></item><
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h1 id="description"&gt;DESCRIPTION&lt;/h1&gt;
 &lt;p&gt;Een blad-PDF blijft liggen als het blad, de weergave of de transliteratie
 waar hij bij hoorde is veranderd, bijvoorbeeld &lt;code&gt;index.md.translit-ksl.pdf&lt;/code&gt;
-of &lt;code&gt;index.md.weergave-p.pdf&lt;/code&gt;. &lt;code&gt;pdf.cmd&lt;/code&gt; maakt zulke bestanden niet meer en
+of &lt;code&gt;index.md.weergave-p.pdf&lt;/code&gt; of &lt;code&gt;index.md.weergave-musescore.pdf&lt;/code&gt;. &lt;code&gt;pdf.cmd&lt;/code&gt; maakt zulke bestanden niet meer en
 ruimt ze alleen deels zelf op.&lt;/p&gt;
 &lt;p&gt;Dit commando vergelijkt per blad wat de bouw nu verwacht (&lt;code&gt;index.md.pdf&lt;/code&gt;, de
 &lt;code&gt;weergave-&lt;/code&gt;-varianten en de transliteraties latn, cyrl en beide) met wat er
