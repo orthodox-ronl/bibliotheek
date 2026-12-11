@@ -118,22 +118,32 @@ def test_schermstand_samen_met_elke_transliteratiestand(bezoeker, adres, stand):
         assert all(ok for _, ok in plaatjes), f"{stand} + translit {t}: kapotte plaatjes"
 
 
+# Een stuk (score-bundle) met zowel de knop Partituur als de knop VSA.
+STUK_MET_WEERGAVE = (
+    '.score-bundle:has(.score-weergave [data-weergave-kies="partituur"])'
+    ':has(.score-weergave [data-weergave-kies="vsa"])'
+)
+
+
 @pytest.mark.parametrize("adres", params("weergave", 3))
 def test_weergave_vsa_en_partituur(bezoeker, adres):
     pg = bezoeker
     pg.gaan(adres)
-    knoppen = pg.page.locator(".score-weergave [data-weergave-kies]")
+    # De keuze geldt per stuk: kijk alleen naar het eerste stuk met beide knoppen
+    # (een koormap-pagina kan meer stukken onder elkaar hebben).
+    stuk = pg.page.locator(STUK_MET_WEERGAVE).first
+    knoppen = stuk.locator(".score-weergave [data-weergave-kies]")
     assert knoppen.count() >= 2
     for bron in ["partituur", "vsa", "partituur", "vsa"]:
-        pg.page.locator(f'.score-weergave [data-weergave-kies="{bron}"]').first.click()
-        pressed = pg.page.evaluate(
-            "() => [...document.querySelectorAll('.score-weergave [data-weergave-kies]')]"
+        stuk.locator(f'.score-weergave [data-weergave-kies="{bron}"]').first.click()
+        pressed = stuk.evaluate(
+            "(s) => [...s.querySelectorAll('.score-weergave [data-weergave-kies]')]"
             ".filter(b => b.getAttribute('aria-pressed') === 'true').map(b => b.dataset.weergaveKies)"
         )
         assert pressed == [bron], f"na klik op {bron}: ingedrukt {pressed}"
         # Noten / Noten + VSA (eigen muziekrenderer) zijn ook de partituur.
-        zichtbaar = pg.page.evaluate(
-            "() => [...new Set([...document.querySelectorAll('.vsa-container')]"
+        zichtbaar = stuk.evaluate(
+            "(s) => [...new Set([...s.querySelectorAll('.vsa-container')]"
             ".filter(b => !b.hidden && !b.closest('[hidden]'))"
             ".map(b => b.closest('[data-scherm=\"noten\"], [data-scherm=\"vsa-noten\"]') ? 'partituur' : b.dataset.scorebron)"
             ".filter(Boolean))]"
@@ -146,13 +156,14 @@ def test_weergave_vsa_en_partituur(bezoeker, adres):
 def test_weergave_samen_met_elke_transliteratiestand(bezoeker, adres, bron):
     pg = bezoeker
     pg.gaan(adres)
-    pg.page.locator(f'.score-weergave [data-weergave-kies="{bron}"]').first.click()
+    stuk = pg.page.locator(STUK_MET_WEERGAVE).first
+    stuk.locator(f'.score-weergave [data-weergave-kies="{bron}"]').first.click()
     for t in TRANSLIT:
         kies_translit(pg, t)
         # Per zichtbaar translit-paneel: de gekozen weergave, of (als dat paneel die niet
         # heeft) wat er wel is. Zo staat het ook in score-scorebron.js.
-        fouten = pg.page.evaluate(
-            """(bron) => [...document.querySelectorAll('[data-translit-view]')]
+        fouten = stuk.evaluate(
+            """(s, bron) => [...s.querySelectorAll('[data-translit-view]')]
               .filter(p => !p.hidden && !p.closest('[hidden]'))
               .map(p => {
                 const boxes = [...p.querySelectorAll('.vsa-container[data-scorebron]')];
@@ -165,8 +176,8 @@ def test_weergave_samen_met_elke_transliteratiestand(bezoeker, adres, bron):
             bron,
         )
         assert not fouten, f"{bron} + translit {t}: {fouten}"
-        pressed = pg.page.evaluate(
-            "() => [...document.querySelectorAll('.score-weergave [data-weergave-kies]')]"
+        pressed = stuk.evaluate(
+            "(s) => [...s.querySelectorAll('.score-weergave [data-weergave-kies]')]"
             ".filter(b => b.getAttribute('aria-pressed') === 'true').map(b => b.dataset.weergaveKies)"
         )
         assert pressed == [bron]

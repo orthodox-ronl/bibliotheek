@@ -94,7 +94,7 @@ scherm = `.mscz.pdf`:
 | `catalogus/eerste-antifoon/zondag/hemelum` |
 | `catalogus/eucharistische-canon/19a-feofan/hemelum` |
 | `catalogus/moeder-godslied/20d-in-waarheid/hemelum` |
-| `catalogus/moeder-godslied/verhef-o-mijn-ziel-met-jubelzang/pancakescrawlspace` |
+| `catalogus/moeder-godslied/geboorte-moeder-gods/pancakescrawlspace` |
 | `catalogus/onder-uwe-hoede/default/groningen` |
 | `catalogus/vriendelijk-licht/default/groningen` |
 
