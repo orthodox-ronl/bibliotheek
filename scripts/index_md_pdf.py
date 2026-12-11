@@ -875,7 +875,7 @@ def _heeft_eigen(flows: list[PageFlow]) -> bool:
     return any(
         isinstance(item, MusicItem)
         and not item.schrift
-        and pdf_eigen.is_eigen(item.bron())
+        and pdf_eigen.tekent(item.bron())
         for flow in flows
         for item in flow.items
     )
@@ -888,12 +888,20 @@ def _open_stand(item: MusicItem) -> str:
 
 
 def _opent_anders(flows: list[PageFlow]) -> bool:
-    """Opent een stuk van de eigen renderer niet in de stand Noten?"""
+    """Opent een stuk van de eigen renderer niet in de stand Noten?
+
+    Een ``.vsa`` (``tekent_vsa``) opent altijd in VSA-notatie.
+    """
     return any(
         isinstance(item, MusicItem)
         and not item.schrift
-        and pdf_eigen.is_eigen(item.bron())
-        and _open_stand(item) != pdf_eigen.NOTEN
+        and (
+            pdf_eigen.tekent_vsa(item.bron())
+            or (
+                pdf_eigen.is_eigen(item.bron())
+                and _open_stand(item) != pdf_eigen.NOTEN
+            )
+        )
         for flow in flows
         for item in flow.items
     )
@@ -1878,15 +1886,19 @@ def _compose_flow_svg(
             if key in svg_series:
                 continue
             source = item.bron()
-            regel = None if _ref_sectie(item.uv_id) else inzet_regel(source)
-            if regel:
-                inzetten[key] = regel
             from input_paths import rel_for_log
 
             detail(f"  bron {rel_for_log(source, repo_root=ROOT)}")
             tekenstand = pdf_eigen.MUSESCORE
             if not item.schrift and pdf_eigen.is_eigen(source):
                 tekenstand = stand or _open_stand(item)
+            elif (
+                not item.schrift
+                and stand in (pdf_eigen.NOTEN, pdf_eigen.VSANOTEN)
+                and pdf_eigen.tekent_vsa(source)
+            ):
+                # .vsa opent in VSA-notatie; alleen Noten / Noten + VSA tekenen.
+                tekenstand = stand
             if tekenstand != pdf_eigen.MUSESCORE:
                 sectie = _ref_sectie(item.uv_id)
                 proef = pdf_eigen.plaatje(
@@ -1896,6 +1908,11 @@ def _compose_flow_svg(
                     eigen[key] = (source, sectie, translit_modus, tekenstand)
                     svg_series[key] = [proef]
                     continue
+            # Inzetregel alleen boven VSA-notatie (§2.5), niet boven een partituur
+            # van de eigen renderer.
+            regel = None if _ref_sectie(item.uv_id) else inzet_regel(source)
+            if regel:
+                inzetten[key] = regel
             svg_series[key] = resolve_svgs_for_pdf(
                 source,
                 work,
