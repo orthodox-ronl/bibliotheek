@@ -175,8 +175,12 @@ gemaakt door `scripts/build_scherm_svg.py` voor dezelfde schriften als de
 translit-SVG's. Ontbreekt een schrift voor een stuk, dan toont het blok het
 gewone plaatje. Bronnen: `.mvsa`, `.vsa.mvsa`, een import-`.mscz.mvsa` en een
 `.vsa` zonder `.vsa.mvsa`. Zo'n `.vsa` wordt rechtstreeks eenstemmig getekend
-(één balk, een regel per bronregel, `refrein` en strofenummers boven de balk),
-zonder MuseScore; zie VSA-tooling `eigen-partituur-svg` O35/O36. **Print-bronnen
+(één balk; elke bronregel een maat, korte maten samen op één regel; `refrein`
+en strofenummers boven de balk), zonder MuseScore. Zo'n eenstemmige partituur
+volgt de gewone regels voor eenstemmige zangmuziek: stokken naar de middelste
+lijn, melismabogen aan de kant van de noten, en een balk alleen tussen noten
+op één lettergreep (andere achtsten krijgen een vlaggetje); zie VSA-tooling
+`eigen-partituur-svg` O35/O36, O38 en O40. **Print-bronnen
 (`*.print.*`) zijn handmatig werk**: de build tekent daar nooit iets van en maakt
 geen translit-plaatjes. Het handmatige `….print.mscz.svg` blijft op catalogus en
 koormap altijd zichtbaar, bij elke schermstand en elke translit-knop (translit
@@ -216,7 +220,11 @@ toont alleen de SVG.
 Bij een andere weergave-keuze (§2.1) komt de lettercode ervoor
 (`index.md.weergave-p-vsanoten.pdf`); translit-varianten krijgen
 `.translit-latn|cyrl|beide.pdf`. De extra standen bestaan alleen als er op het
-blad een stuk staat dat de eigen renderer tekent. Een `.vsa`, `.mscz`,
+blad een stuk staat dat de eigen renderer tekent. Een `.vsa` zonder `.mvsa` en
+zonder print-blad in de map opent in VSA-notatie, maar staat in de standen
+Noten en Noten + VSA als eenstemmige partituur op het blad (zelfde regel als
+het scherm; `pdf_eigen.tekent_vsa`). Op het scherm krijgt zo'n blok
+`data-eigen-vsa`, zodat de download ook dan de stand volgt. Een `.mscz`,
 print-blad of stuk met `schrift=` ziet er in elke stand hetzelfde uit. Op
 papier is de regelbreedte van de renderer iets smaller dan op het scherm
 (grotere letters); binnen `pdf-bijelkaar` kiest `pdf.cmd` de regelbreedte met de
@@ -341,7 +349,7 @@ tussen haakjes de laddergraden.
 | Op het scherm | Staat **Inzetregel** aan, dan staat dezelfde regel (toonhoogte zoals in de download) bij elk stuk waarvoor een inzet te geven is (ook als de download of de VSA-weergave ontbreekt): op de hoogte van de knop **Inzet**, rechts ervan; past dat niet, dan eronder. Ook in partituurweergave (uitzetten kan met de knop Inzetregel); niet in print. Zonder knop Inzetregel op de pagina geen regel. |
 | Octaaftekens | `+` of `-` achter notennaam én laddergraad: een octaaf boven of onder het do-octaaf (van do tot en met ti); twee octaven: `++`, `--`. Do-octaaf: bij vier stemmen vanaf do in het octaaf van de centrale C (C4–B4); bij alleen melodie vanaf de `do` van de `.vsa`. Kent de tooling het octaaf nog niet, dan geen teken. |
 | Toonsoort | Vooraan, vóór de notennamen (zo is de `F` van `F majeur` geen stemhoogte), uit dezelfde bron als de noten (`vsa.beginnoten`, VSA-tooling from-ir.md §Beginnoten). Kent de tooling die nog niet, dan blijft de toonsoort weg. |
-| Wanneer | Alleen als de bron op het blad een `.vsa` is (ook bij de weergavekeuze en translit). Niet bij partituur, `@sectie`, inline `::: vsa` of tekstblad. |
+| Wanneer | Alleen als de bron op het blad een `.vsa` is (ook bij de weergavekeuze en translit). Niet bij partituur (ook niet een `.vsa` in de stand Noten of Noten + VSA), `@sectie`, inline `::: vsa` of tekstblad. |
 | Noten | Voor VSA-stukken dezelfde bronkeuze als de knop **Inzet** (§2.4), berekend door VSA-tooling `vsa.beginnoten` ([from-ir §Beginnoten](https://github.com/orthodox-ronl/VSA-tooling/blob/main/docs/formats/from-ir.md)). |
 | Toonhoogte | Zoals genoteerd; de instellingen van de koorleider op het scherm (ook TB octaaf hoger) tellen niet. |
 | Plaats | Op dezelfde bladzijde als het eerste systeem van het stuk. |

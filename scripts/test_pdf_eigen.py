@@ -115,3 +115,69 @@ def test_blad_pdf_bevat_de_tekst_van_de_eigen_renderer(tmp_path):
     with pymupdf.open(uit) as doc:
         assert len(doc) == 1
         assert "Heer" in doc[0].get_text()
+
+
+VSA = """---
+titel: Proef
+taal: nl
+do: F4
+mode: major
+---
+
+[/:] {Heer_} {/ont}{/ferm_} [:]
+"""
+
+
+def _vsa(tmp_path: Path) -> Path:
+    bron = tmp_path / "lied.vsa"
+    bron.write_text(VSA, encoding="utf-8")
+    return bron
+
+
+def test_vsa_zonder_mvsa_tekent_alleen_in_noten_standen(tmp_path):
+    bron = _vsa(tmp_path)
+    assert pdf_eigen.tekent_vsa(bron)
+    assert not pdf_eigen.is_eigen(bron)
+    (tmp_path / "lied.vsa.mvsa").write_text(MVSA, encoding="utf-8")
+    assert not pdf_eigen.tekent_vsa(bron)
+
+
+def test_vsa_met_print_blad_niet_zelf_tekenen(tmp_path):
+    bron = _vsa(tmp_path)
+    (tmp_path / "lied.print.mscz.svg").write_text("<svg/>", encoding="utf-8")
+    assert not pdf_eigen.tekent_vsa(bron)
+
+
+def test_vsa_blad_krijgt_noten_pdfs(tmp_path):
+    bron = _vsa(tmp_path)
+    md = tmp_path / "index.md"
+    item = pdf.MusicItem("x/y", compact=False, source=bron)
+    namen = [
+        dest.name
+        for dest, _blad, _stand in pdf.blad_varianten(md, [pdf.PageFlow(items=[item])], [])
+    ]
+    assert namen == [
+        "index.md.pdf",
+        "index.md.weergave-vsanoten.pdf",
+        "index.md.weergave-musescore.pdf",
+        "index.md.weergave-noten.pdf",
+    ]
+
+
+@pytest.mark.parametrize("stand", [pdf_eigen.NOTEN, pdf_eigen.VSANOTEN])
+def test_vsa_wordt_getekend(tmp_path, stand):
+    svg = pdf_eigen.plaatje(_vsa(tmp_path), None, stand, None, pdf_eigen.BREEDTE, pytest.fail)
+    tekst = svg.read_text(encoding="utf-8")
+    assert 'class="system"' in tekst and "Heer" in tekst
+
+
+def test_blad_pdf_vsa_in_stand_noten_is_partituur(tmp_path):
+    pymupdf = pytest.importorskip("pymupdf")
+    bron = _vsa(tmp_path)
+    flow = pdf.PageFlow(items=[pdf.MusicItem("x/y", compact=True, source=bron)])
+    uit = tmp_path / "blad.pdf"
+    pdf._compose_flow_svg(flow, uit, work=tmp_path / "w", stand=pdf_eigen.NOTEN)
+    with pymupdf.open(uit) as doc:
+        assert "Heer" in doc[0].get_text()
+        # Een partituur heeft lijnen (notenbalk); de VSA-notatie niet.
+        assert len(doc[0].get_drawings()) > 5
