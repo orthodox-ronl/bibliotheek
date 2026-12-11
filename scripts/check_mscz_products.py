@@ -1,6 +1,6 @@
 """Controleer basispartituur-``.mscz`` vs sibling MXL/SVG (partituur-sha).
 
-Doelvorm: ``{stam}.mscz.mxl`` / ``{stam}.mscz.svg``. Legacy ``{stam}.mxl``
+Doelvorm: ``{stam}.mscz.mxl`` (de MuseScore-plaatjes ``.mscz.svg`` zijn vervallen). Legacy ``{stam}.mxl``
 (en ``.partituur.mxl``) nog toegestaan tot migratie. Product-``.mscz.pdf``
 niet meer verplicht (blad = ``index.md.pdf``).
 
@@ -17,10 +17,8 @@ from pathlib import Path
 
 from product_meta import (
     FIELD_GENERATED_AT,
-    FIELD_SOURCE_SHA,
     partituur_sha256,
     read_mxl_stamp,
-    read_svg_stamp,
     stamp_sha_from_dict,
 )
 from fix_cmds import products_fix_cmd
@@ -29,13 +27,12 @@ from sync_mscz_products import (
     DEFAULT_ROOT,
     collect_mscz,
     legacy_mxl_for_mscz,
-    mscz_svg_outputs,
     product_mxl_for_mscz,
-    product_svg_for_mscz,
 )
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 STATUS_PATH = REPO_ROOT / "data" / "mscz-product-status.json"
+_LOKAAL: list[str] = []  # bronnen waarvan de mxl alleen lokaal gemaakt wordt
 FIX_PAGE = "/handleiding/mscz/pdf-en-coria/"
 
 
@@ -114,47 +111,12 @@ def _stamp_issues(mscz: Path, digest: str) -> list[Issue]:
                 )
             )
 
-    svg_canon = product_svg_for_mscz(mscz)
-    svg_outs = mscz_svg_outputs(mscz)
-    if not svg_outs:
-        issues.append(
-            Issue(
-                "missing_svg",
-                _rel(svg_canon),
-                "Scherm-.mscz.svg ontbreekt naast de basispartituur-.mscz",
-            )
-        )
-    else:
-        for svg in svg_outs:
-            stamp = read_svg_stamp(svg)
-            got = stamp.get(FIELD_SOURCE_SHA) or stamp_sha_from_dict(stamp)
-            if not got:
-                issues.append(
-                    Issue(
-                        "unstamped_svg",
-                        _rel(svg),
-                        "SVG heeft geen vsa-source-sha256 (opnieuw genereren)",
-                    )
-                )
-            elif got != digest:
-                when = stamp.get(FIELD_GENERATED_AT, "?")
-                issues.append(
-                    Issue(
-                        "stale_svg",
-                        _rel(svg),
-                        f"SVG-partituur-hash wijkt af (gegenereerd {when}); "
-                        f"basispartituur is gewijzigd",
-                    )
-                )
     return issues
 
 
 def _mscz_meta_keys(mscz: Path) -> set[str]:
     """Zelfde keys als ``sync_mscz_products`` (geen verplichte product-PDF)."""
-    svg_outs = mscz_svg_outputs(mscz)
-    if len(svg_outs) <= 1:
-        return {"mxl", "svg"}
-    return {"mxl", "svg-1"}
+    return {"mxl"}
 
 
 def check_one(mscz: Path) -> FolderStatus:
@@ -164,7 +126,7 @@ def check_one(mscz: Path) -> FolderStatus:
     from vsa.products_meta import strip_retired_product_keys
 
     strip_retired_product_keys(mscz)
-    # Alleen mxl/svg: verouderde meta-keys mogen niet eindeloos meta_missing
+    # Alleen mxl: verouderde meta-keys mogen niet eindeloos meta_missing
     # blijven triggeren na products --kinds mscz.
     issues = issues_from_meta_or(
         mscz,
@@ -174,11 +136,13 @@ def check_one(mscz: Path) -> FolderStatus:
         issue_cls=Issue,
         stamp_fallback=True,  # .mscz: partituur-hash in de stempel
     )
-    from ci_producten import WACHT_OP_CI, splits_issues
+    # MuseScore maakt de .mscz.mxl alleen op de pc van de beheerder: in de CI
+    # is een ontbrekende of verouderde .mscz.mxl een melding, geen fout.
+    from ci_producten import in_ci
 
-    issues, wacht = splits_issues("mscz", issues)
-    if wacht:
-        WACHT_OP_CI.append(_rel(mscz))
+    if in_ci() and issues:
+        _LOKAAL.append(_rel(mscz))
+        issues = []
     return FolderStatus(
         dir=_bladermap_key(mscz),
         mscz=_rel(mscz),
@@ -251,12 +215,11 @@ def main() -> int:
     write_status_json(statuses)
     bad = [s for s in statuses if not s.ok]
     from check_report import print_check_findings
-    from ci_producten import WACHT_OP_CI
 
-    if WACHT_OP_CI:
+    if _LOKAAL:
         print(
-            f"MSCZ-producten: {len(WACHT_OP_CI)} bron(nen) met MuseScore-producten "
-            "die de CI maakt (geen lokale fout)."
+            f"MSCZ-producten: {len(_LOKAAL)} bron(nen) zonder verse .mscz.mxl "
+            "(geen fout in de CI: MuseScore draait alleen op de pc van de beheerder)."
         )
 
     print_check_findings(
@@ -264,7 +227,7 @@ def main() -> int:
             f"MSCZ-producten: {len(statuses) - len(bad)} ok, {len(bad)} probleem "
             f"({_rel(STATUS_PATH)})"
         ),
-        what="Controle: of .mscz-afgeleiden (mxl/svg/…) bij de bron passen",
+        what="Controle: of .mscz-afgeleiden (mxl) bij de bron passen",
         bad=bad,
         fix_page=FIX_PAGE,
     )
