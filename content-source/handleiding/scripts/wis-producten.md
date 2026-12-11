@@ -28,7 +28,7 @@ extensie; dezelfde definitie als bij [seed-repo](../seed-repo/)):
 
 - producten naast een bron: `{stam}.vsa.svg`, `{stam}.vsa.mp3`,
   `{stam}.vsa.mxl`, `{stam}.vsa.mscz`, `{stam}.vsa.mvsa`,
-  `{stam}.mvsa.mxl`, `{stam}.mvsa.score-ir.json`, `{stam}.mscz.svg`, …
+  `{stam}.mvsa.mxl`, `{stam}.mvsa.score-ir.json`, …
 - bijbehorende `*.products-meta.json` en `*.lyrics.txt`
 - blad-PDF’s: `index.md.pdf` en `index.md.translit-*.pdf` (ook als git ze
   negeert)

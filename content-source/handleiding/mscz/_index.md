@@ -28,7 +28,7 @@ worden het plaatje voor de pagina en het bestand voor {{< begrip "coria" >}} gem
 
 {{< niveau opties >}}
 `.mscz` is de canonieke bron per catalogusleaf voor MuseScore-werk. Afgeleiden:
-`{stam}.mscz.mxl` (Coria) en `{stam}.mscz.svg` (scherm); beide maakt de CI. Bewerkvorm voor
+`{stam}.mscz.mxl` (Coria; maakt `fix` op je pc met MuseScore). Een `.mscz.svg` bestaat niet meer. Bewerkvorm voor
 tekst: `{stam}.mscz.mvsa` (niet ongewijzigd in de catalogus). Pijplijn:
 [Basispartituur](../werktrajecten/basispartituur/).
 {{< /niveau >}}

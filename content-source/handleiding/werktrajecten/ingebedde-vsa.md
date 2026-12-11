@@ -13,7 +13,7 @@ Notatie op de bibliotheek-site komt uit een catalogusbron.
 | Bron in de catalogus | Plaatje op het scherm | Commando |
 | --- | --- | --- |
 | `{stam}.vsa` | `{stam}.vsa.svg` ernaast | [products (vsa)](../../scripts/vsa-products/) |
-| `{stam}.mvsa` | `{stam}.mvsa.svg` ernaast | [products (mvsa)](../../scripts/mvsa-products/) |
+| `{stam}.mvsa` | geen bestand: de eigen muziekrenderer tekent het plaatje | [products (mvsa)](../../scripts/mvsa-products/) |
 
 Zolang `{stam}.vsa.svg` ontbreekt, vult `python scripts\sync_oefenhoek_index.py --svg` nog een
 legacy-plaatje onder `static\vsa\bladermap\`. Dat is een fallback, geen

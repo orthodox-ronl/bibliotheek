@@ -28,13 +28,13 @@ Daarna leg je het `.mvsa` samen met de nieuwe bestanden vast ({{< begrip "commit
 | {{< formaat "mxl" "MusicXML (.mxl, Coria)" >}} | `mvsa mxl [--section S] [--translit]` | `--translit-modus latn\|cyrl`, `--translit-as-parts` |
 | {{< formaat "mscz" "MuseScore (.mscz)" >}} | `mvsa mscz [--layout PROFIEL] ...` | Nodig MuseScore 4; opmaakopties voor afstanden en lettertypen |
 | {{< formaat "pdf" "PDF" >}} | `mvsa pdf` | Los gereedschap; de blad-PDF van de site bouwt de Pages-bouw |
-| {{< formaat "svg" "SVG" >}} | `mvsa svg [--engine musescore\|eigen] [--view notes\|vsa-notes\|vsa] [--transparent]` | `--engine eigen` is de eigen muziekrenderer (zonder MuseScore, met `--view` voor de weergave); `musescore` (standaard) door de CI gemaakt (ook transliteratie en secties), lokaal alleen met `--force-musescore` of `BIEB_MUSESCORE_LOKAAL=1` |
+| {{< formaat "svg" "SVG" >}} | `mvsa svg [--engine musescore\|eigen] [--view notes\|vsa-notes\|vsa] [--transparent]` | `--engine eigen` is de eigen muziekrenderer (zonder MuseScore, met `--view` voor de weergave) en wat de site gebruikt; `musescore` (standaard van dit losse commando) is alleen nog om te vergelijken. De bibliotheek maakt geen `.mvsa.svg` meer |
 | {{< formaat "mp3" "Audio" >}} | `mvsa mp3 \| ogg \| wav` | |
 | {{< formaat "score-ir" "Score-IR" >}} | `mvsa score-ir` | Lokaal; tijdelijk tussenbestand van de schermpartituur, staat niet in git |
 | {{< formaat "lyrics" "Platte tekst" >}} | `mvsa text` | Zoekindex |
 | {{< formaat "mvsa-vsa" "Eenstemmige .vsa" >}} | `mvsa vsa [--voice S\|all]` | Product `{stam}.mvsa.vsa`, geen tweede bron |
 | Genormaliseerd / getransponeerd | `mvsa normalize`, `mvsa transpose` | |
-| Alle producten van een bron | `scripts\products.cmd --kinds mvsa` | Afgeleiden: `.mvsa.mxl`, `.mvsa.from-ir.musicxml`, `.mvsa.svg` |
+| Alle producten van een bron | `scripts\products.cmd --kinds mvsa` | Afgeleiden: `.mvsa.mxl`, `.mvsa.from-ir.musicxml` |
 
 Verlies: alleen de eerste lyrics-laag (`L`) gaat naar MusicXML; blokhergebruik wordt niet uitgevoerd. Een `.mscz` dat je hier
 uit haalt is een afgeleide; de bron blijft de `.mvsa`. Alle opties: [Naslag](../naslag/#commandos).

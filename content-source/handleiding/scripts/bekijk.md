@@ -16,9 +16,9 @@ bekijk [pad ...] [--eenmalig] [--opnieuw] [--dry-run]
 
 # DESCRIPTION
 
-De plaatjes en andere producten naast een `.mvsa` maakt de CI (de computer van
-GitHub). Je krijgt ze met `git pull`. Tot die tijd laat `serve` bij een
-gewijzigde `.mvsa` nog het oude plaatje zien.
+De notenplaatjes tekent de eigen muziekrenderer, ook voor een gewijzigde `.mvsa`.
+De producten naast een `.mvsa` (`.mxl`, `from-ir.musicxml`) maak je zelf met
+`fix`. Tot dat gebeurd is, laat `serve` het oude product zien.
 
 `bekijk` lost dat op. Het start de lokale site en maakt van elke gewijzigde
 `.mvsa` zelf een **proefproduct**. Proefproducten staan in
@@ -42,13 +42,10 @@ Wat de site toont:
 | Je wijzigt daarna weer iets | een nieuw proefproduct |
 | Er zit een fout in je bron | de oude officiële versie; het venster noemt de fout |
 
-Commit alleen je bron (zie [commit](../commit/)). De officiële producten maakt
-de CI. Op een eigen branch (bijvoorbeeld `werkplaats`) maakt de CI niets: daar
-blijf je je proefproducten zien tot de bron via `development` is verwerkt.
+Commit alleen je bron (zie [commit](../commit/)); de officiële producten maak je daarna met `fix`.
 
-`bekijk` maakt proefproducten voor het plaatje (ook de transliteraties en de
-`@sectie`-plaatjes), `.mxl` en `from-ir.musicxml`. Voor het plaatje is
-MuseScore nodig.
+`bekijk` maakt proefproducten voor `.mxl` en `from-ir.musicxml` (ook voor een
+`@sectie`). MuseScore is er niet voor nodig.
 
 Niet via `bekijk`:
 
