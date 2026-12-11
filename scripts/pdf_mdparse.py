@@ -92,6 +92,24 @@ def _parse_systemen(params: str) -> int | None:
     return waarde
 
 
+_TUSSENRUIMTE = re.compile(
+    r"""\btussenruimte\s*=\s*["'`]?([0-9]+(?:[.,][0-9]+)?)\s*%?["'`]?""", re.IGNORECASE
+)
+
+
+def _parse_tussenruimte(params: str) -> float | None:
+    """``tussenruimte="50%"`` op ``pdf-bijelkaar``: deel (0 tot 1) van de extra witruimte."""
+    m = _TUSSENRUIMTE.search(params)
+    if not m:
+        return None
+    pct = float(m.group(1).replace(",", "."))
+    if not 0.0 <= pct <= 100.0:
+        raise ValueError(
+            f'tussenruimte="{m.group(1)}" onbekend; kies een getal van 0 tot 100 (procent)'
+        )
+    return pct / 100.0
+
+
 def _parse_weergave(params: str) -> str | None:
     m = re.search(r"""\bweergave\s*=\s*["'`]([^"'`]*)["'`]""", params)
     return weergave.controleer(m.group(1), "bieb/muziek") if m else None

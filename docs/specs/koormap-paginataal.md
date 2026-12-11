@@ -264,6 +264,16 @@ rekent dezelfde sleutel uit.
 :::
 ```
 
+#### `tussenruimte` op `pdf-bijelkaar` — witruimte tussen VSA-regels
+
+`{{< pdf-bijelkaar tussenruimte="50%" >}}` (0 tot 100, standaard 100) laat dat deel
+over van de **extra** ruimte tussen VSA-regels: een afstand groter dan 1,5x de
+kleinste regelafstand (lege regel tussen stichen of rond het refrein) wordt
+ingekort tot `basis + (afstand - basis) * deel`. Alleen lege ruimte midden tussen
+twee regels vervalt (`pdf_systemen.inkort_stroken`). Het effect zit in
+`scripts\pdf.cmd`, alleen bij een puur `.vsa`-plaatje in een compact blok; de
+kleinere hoogte geeft meer schaal. Het scherm is ongewijzigd.
+
 #### `schrift` — .vsa vast in Latijns of Cyrillisch schrift
 
 Op `bieb` (met `id`) of `muziek` mag `schrift="latn"` of `schrift="cyrl"`
@@ -444,7 +454,10 @@ MuseScore-SVG: `Bracket`; snede via ``StaffLines``). De snede valt in de
 ruimte tussen die systemen, nooit tussen de sopraan- en de basbalk van
 hetzelfde systeem. Zonder accolade is elke notenbalk een systeem. Een
 pure `.vsa.svg` (geen MuseScore-notenbalken) snijdt tussen de tekstregels
-(`vsa-line`). Ontbreekt of is de SVG verouderd: alleen lokaal opnieuw
+(`vsa-line`), maar alleen bij een lege regel (afstand groter dan 1,5x de
+gewone regelafstand), omdat de accenttekens boven hun regel staan en een
+snede tussen de twee regels van een stichos ze van hun tekst zou scheiden.
+Zijn er geen lege regels, dan blijft elke regel een snijpunt. Ontbreekt of is de SVG verouderd: alleen lokaal opnieuw
 exporteren (en stempelen). Versheid van `index.md.pdf` hangt ook van die
 sibling-SVG af. Zie
 [VSA-tooling — kale-muziek-svg-en-uitgaven](https://github.com/orthodox-ronl/VSA-tooling/blob/main/docs/plans/kale-muziek-svg-en-uitgaven.md)

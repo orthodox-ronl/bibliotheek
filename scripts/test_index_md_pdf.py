@@ -794,6 +794,22 @@ def test_resolve_svgs_exports_when_stale(tmp_path, monkeypatch) -> None:
     assert pp.product_svg_stamp_ok(source, product)
 
 
+def test_svg_zonder_stempel_telt_als_vers_via_products_meta(tmp_path) -> None:
+    """CI-SVG zonder stempel maar met kloppende meta: geen MuseScore-export."""
+    from street_meta import write_products_meta
+
+    source = tmp_path / "lied.mvsa"
+    source.write_text("[:] Amen. [:]\n", encoding="utf-8")
+    svg = tmp_path / "lied.mvsa.svg"
+    svg.write_text("<svg>ci</svg>", encoding="utf-8")
+    assert not pp.product_svg_stamp_ok(source, svg)  # nog geen meta
+    write_products_meta(source, {"svg": svg})
+    assert pp.product_svg_stamp_ok(source, svg)
+    # Bron verandert -> meta verouderd -> opnieuw exporteren.
+    source.write_text("[:] Amen, amen. [:]\n", encoding="utf-8")
+    assert not pp.product_svg_stamp_ok(source, svg)
+
+
 def test_system_cut_points_between_staff_clusters(tmp_path: Path) -> None:
     """Snijpunten vallen in de gap tussen systemen, niet midden in een balk."""
     # Twee systemen: staflijnen ~100–140 en ~400–440 (gap > 200)
@@ -1288,3 +1304,57 @@ def test_vsa_blok_opties_uitlijning_en_regelbreedte() -> None:
         if isinstance(i, pp.InlineVsaItem)
     ]
     assert [(i.align, i.breedte) for i in items] == [("midden", 500.0), ("links", None)]
+
+
+def _vsa_svg(tmp_path, ys):
+    regels = "".join(
+        f'<g class="vsa-line"><text x="0" y="{y}">a</text></g>' for y in ys
+    )
+    svg = tmp_path / "v.svg"
+    svg.write_text(
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 400">{regels}</svg>',
+        encoding="utf-8",
+    )
+    return svg
+
+
+def test_vsa_snijdt_niet_tussen_regels_van_een_stichos(tmp_path) -> None:
+    """Accenttekens staan boven hun regel: alleen snijden bij een lege regel."""
+    # paren (30,64), (132,166), (234,268): afstand 34 binnen, 68 ertussen
+    svg = _vsa_svg(tmp_path, [30, 64, 132, 166, 234, 268])
+    cuts = pp.system_cut_points_pdf(svg, 400.0)
+    assert cuts == [98.0, 200.0, 400.0]
+
+
+def test_vsa_zonder_lege_regels_snijdt_overal(tmp_path) -> None:
+    svg = _vsa_svg(tmp_path, [30, 64, 98, 132])
+    cuts = pp.system_cut_points_pdf(svg, 400.0)
+    assert cuts[:3] == [47.0, 81.0, 115.0]
+
+
+def test_tussenruimte_op_pdf_bijelkaar(tmp_path, monkeypatch) -> None:
+    cat = tmp_path / "catalogus" / "a" / "b" / "c"
+    cat.mkdir(parents=True)
+    (cat / "x.mvsa").write_text("@do C4\nL: a |\nS: c |\n", encoding="utf-8")
+    monkeypatch.setattr(pp, "CATALOGUS", tmp_path / "catalogus")
+    text = """---
+title: "Demo"
+---
+
+{{< pdf-bijelkaar tussenruimte="40%" >}}
+{{< bieb id="a/b/c" />}}
+{{< /pdf-bijelkaar >}}
+
+{{< pdf-bijelkaar >}}
+{{< bieb id="a/b/c" />}}
+{{< /pdf-bijelkaar >}}
+"""
+    flows = pp.parse_page_flows(text)
+    assert [f.tussenruimte for f in flows] == [0.4, 1.0]
+
+
+def test_tussenruimte_buiten_bereik() -> None:
+    with pytest.raises(ValueError, match="tussenruimte"):
+        pp._parse_tussenruimte('tussenruimte="150"')
+    assert pp._parse_tussenruimte('tussenruimte="0"') == 0.0
+    assert pp._parse_tussenruimte("x") is None

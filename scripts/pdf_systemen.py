@@ -286,6 +286,65 @@ def _score_systems(svg_text: str) -> list[tuple[float, float]]:
     return _vsa_line_systems(svg_text)
 
 
+# Afstand (t.o.v. de gewone regelafstand) vanaf waar een VSA-snede is toegestaan.
+VSA_GROTE_AFSTAND = 1.5
+
+
+def _is_puur_vsa(svg_text: str) -> bool:
+    """``.vsa``-plaatje: VSA-regels, geen eigen systemen en geen notenbalken."""
+    return (
+        "vsa-line" in svg_text
+        and not _eigen_systems(svg_text)
+        and not _staff_line_ys(svg_text)
+    )
+
+
+def vsa_regel_posities_pdf(svg_path: Path, pdf_height: float) -> list[float] | None:
+    """Y van elke VSA-regel in PDF-coördinaten, of ``None`` als dit geen puur VSA-blad is.
+
+    Alleen voor een ``.vsa``-plaatje (elke regel is een "systeem" zonder hoogte):
+    daar kan de witruimte tussen de regels worden ingekort.
+    """
+    text = svg_path.read_text(encoding="utf-8")
+    vb_m = re.search(r'viewBox="([^"]+)"', text)
+    if not vb_m:
+        return None
+    vb = [float(x) for x in vb_m.group(1).split()]
+    if vb[3] <= 0 or _eigen_systems(text) or _staff_line_ys(text):
+        return None
+    regels = _vsa_line_systems(text)
+    if len(regels) < 2 or any(abs(b - a) > 1e-6 for a, b in regels):
+        return None
+    return [(a - vb[1]) / vb[3] * pdf_height for a, _ in regels]
+
+
+def inkort_stroken(
+    posities: list[float], hoogte: float, behoud: float
+) -> tuple[list[tuple[float, float]], float]:
+    """Stroken van de bron die blijven, en hoeveel hoogte er in totaal vervalt.
+
+    Gewone regelafstand = de kleinste afstand tussen twee regels. Een grotere
+    afstand (meer dan 1,5x) is een lege regel tussen twee stichen of rond het
+    refrein; daarvan blijft het deel ``behoud`` (0 tot 1) van de extra ruimte
+    staan. Er wordt alleen lege ruimte midden tussen twee regels weggehaald.
+    """
+    afstanden = [b - a for a, b in zip(posities, posities[1:])]
+    basis = min(a for a in afstanden if a > 1e-6)
+    stroken: list[tuple[float, float]] = []
+    start = 0.0
+    weg = 0.0
+    for a, b in zip(posities, posities[1:]):
+        afstand = b - a
+        if afstand > 1.5 * basis:
+            verwijder = (afstand - basis) * (1.0 - behoud)
+            mid = (a + b) / 2.0
+            stroken.append((start, mid - verwijder / 2.0))
+            start = mid + verwijder / 2.0
+            weg += verwijder
+    stroken.append((start, hoogte))
+    return stroken, weg
+
+
 def system_cut_points_pdf(svg_path: Path, pdf_height: float) -> list[float]:
     """Y-snijpunten in PDF-coördinaten (na SVG→PDF), tussen systemen.
 
@@ -310,8 +369,24 @@ def system_cut_points_pdf(svg_path: Path, pdf_height: float) -> list[float]:
     if not systems:
         return [pdf_height]
 
+    # Puur VSA: de accenttekens van een regel staan boven die regel, in de
+    # ruimte tegen de regel erboven. Een snede tussen twee regels van hetzelfde
+    # stichos (gewone regelafstand) scheidt ze van hun tekst; daarom alleen
+    # snijden bij een grotere afstand (lege regel tussen stichen / refrein).
+    alleen_groot = _is_puur_vsa(text) and len(systems) > 2
+    if alleen_groot:
+        afstanden = [b[0] - a[0] for a, b in zip(systems, systems[1:])]
+        basis = min((x for x in afstanden if x > 1e-6), default=0.0)
+        alleen_groot = basis > 0 and any(x > VSA_GROTE_AFSTAND * basis for x in afstanden)
+
     cuts: list[float] = []
     for i, (_top, bottom) in enumerate(systems):
+        if (
+            alleen_groot
+            and i + 1 < len(systems)
+            and systems[i + 1][0] - systems[i][0] <= VSA_GROTE_AFSTAND * basis
+        ):
+            continue
         if i + 1 < len(systems):
             next_top = systems[i + 1][0]
             if next_top > bottom:

@@ -66,6 +66,7 @@ from pdf_mdparse import (  # noqa: E402,F401  (stap 10: namen blijven hier impor
     _parse_schrift,
     _parse_regelbreedte,
     _parse_systemen,
+    _parse_tussenruimte,
     _parse_uitlijning,
     _parse_weergave,
     _parse_yaml_block,
@@ -100,7 +101,9 @@ from pdf_systemen import (  # noqa: E402,F401  (stap 10: namen blijven hier impo
     _score_systems,
     _staff_line_ys,
     _vsa_line_systems,
+    inkort_stroken,
     system_cut_points_pdf,
+    vsa_regel_posities_pdf,
 )
 from pdf_svg_tekst import (  # noqa: E402,F401  (stap 10: namen blijven hier importeerbaar)
     _IDENTITY,
@@ -241,6 +244,8 @@ class PageFlow:
     """Eén PDF-bladgroep (pdf-pagina of apart pdf-bijelkaar-blok)."""
 
     items: list[FlowItem] = field(default_factory=list)
+    # tussenruimte= op pdf-bijelkaar: deel van de extra witruimte tussen VSA-regels
+    tussenruimte: float = 1.0
 
     @property
     def music_ids(self) -> list[str]:
@@ -573,6 +578,9 @@ def parse_page_flows(text: str) -> list[PageFlow]:
             # Bladkop(pen) vóór dit eerste bijelkaar alleen hier injecteren
             drain_pending()
             bijelkaar += 1
+            ruimte = _parse_tussenruimte(params)
+            if ruimte is not None:
+                current.tussenruimte = ruimte
             continue
 
         if name == "muziek":
@@ -1135,8 +1143,8 @@ def compose_tekstblad_pagina_pdf_from_body(
             raise RuntimeError(f"pagina-titel past niet: {title!r}")
         y += title_h + 10.0
 
-        for note in notes:
-            plain, style = _md_inline_plain_and_style(note)
+        for note_tekst in notes:
+            plain, style = _md_inline_plain_and_style(note_tekst)
             if not plain:
                 continue
             note_font, note_fname = _font_for_md_style(style)
@@ -1530,7 +1538,24 @@ def product_svg_stamp_ok(source: Path, svg: Path) -> bool:
         return False
     stamp = read_svg_stamp(svg)
     got = stamp.get(FIELD_SOURCE_SHA) or stamp_sha_from_dict(stamp)
-    return got == notation_digest(source)
+    if got:
+        return got == notation_digest(source)
+    # Geen stempel in het bestand (bv. een door CI gemaakte MuseScore-SVG):
+    # products-meta is leidend voor versheid. Zonder deze terugval zou de
+    # PDF-stap MuseScore willen starten, en dat bestaat niet op de runner.
+    return _svg_fresh_in_meta(source, svg)
+
+
+def _svg_fresh_in_meta(source: Path, svg: Path) -> bool:
+    """True als *svg* het hele-stuk-product ``svg`` is en meta het vers noemt."""
+    try:
+        if svg.resolve() != product_svg_path(source).resolve():
+            return False
+        from street_meta import meta_ok
+
+        return meta_ok(source, required_keys={"svg"})
+    except Exception:  # noqa: BLE001
+        return False
 
 
 def stamp_sibling_svg(source: Path, svg: Path) -> None:
@@ -1892,6 +1917,9 @@ def _compose_flow_svg(
     sizes: dict[str, list[tuple[float, float]]] = {}
     cuts_map: dict[str, list[list[float]]] = {}
     systemen_van: dict[str, int] = {}
+    # tussenruimte=: per SVG de stroken die blijven (None = niets inkorten)
+    stroken_map: dict[str, list[list[tuple[float, float]] | None]] = {}
+    weg_map: dict[str, list[float]] = {}
 
     def _open(key: str, paths: list[Path]) -> None:
         for src in svg_pdfs.get(key, []):
@@ -1899,6 +1927,8 @@ def _compose_flow_svg(
         docs: list[object] = []
         dims: list[tuple[float, float]] = []
         cuts_list: list[list[float]] = []
+        stroken_lijst: list[list[tuple[float, float]] | None] = []
+        weg_lijst: list[float] = []
         systemen_van[key] = 0
         for svg_path in paths:
             systemen_van[key] += len(
@@ -1912,9 +1942,23 @@ def _compose_flow_svg(
             docs.append(src)
             dims.append((sw, sh))
             cuts_list.append(system_cut_points_pdf(svg_path, sh))
+            posities = (
+                vsa_regel_posities_pdf(svg_path, sh)
+                if flow.tussenruimte < 1.0 and flow.any_compact
+                else None
+            )
+            if posities:
+                stroken, weg = inkort_stroken(posities, sh, flow.tussenruimte)
+                stroken_lijst.append(stroken)
+                weg_lijst.append(weg)
+            else:
+                stroken_lijst.append(None)
+                weg_lijst.append(0.0)
         svg_pdfs[key] = docs
         sizes[key] = dims
         cuts_map[key] = cuts_list
+        stroken_map[key] = stroken_lijst
+        weg_map[key] = weg_lijst
         n_cuts = sum(len(c) for c in cuts_list)
         detail(
             f"  systeemsnee {key}: {n_cuts} snijpunt(en) "
@@ -1991,7 +2035,11 @@ def _compose_flow_svg(
                     natuurlijk[k] = s_w if flow.any_compact else min(s_w, 1.0)
             krimp = 1.0
             if flow.any_compact:
-                hoogte = sum(natuurlijk[k] * h for k in music_keys for _, h in sizes[k])
+                hoogte = sum(
+                    natuurlijk[k] * (h - w)
+                    for k in music_keys
+                    for (_, h), w in zip(sizes[k], weg_map[k])
+                )
                 if hoogte > 1e-6:
                     krimp = min(1.0, (avail - fixed) / hoogte)
             schaal = {k: max(0.12, v * krimp) for k, v in natuurlijk.items()}
@@ -2166,12 +2214,30 @@ def _compose_flow_svg(
             use_cuts: bool,
             scale: float,
             align: str = "links",
+            stroken: list[tuple[float, float]] | None = None,
         ) -> None:
             """Plaats één SVG-strip; bij ``use_cuts`` pack op systeembrenzen."""
             nonlocal y
             draw_w = sw * scale
             spare = max(0.0, content_w - draw_w)
             x_off = 0.0 if align == "links" else spare if align == "rechts" else spare / 2
+            if stroken and not use_cuts:
+                draw_h = sum(b - a for a, b in stroken) * scale
+                if y + draw_h > _A4_H - _MARGIN and y > _MARGIN + 1:
+                    new_page()
+                x0 = _MARGIN + x_off
+                for a, b in stroken:
+                    hoogte_strook = (b - a) * scale
+                    if hoogte_strook <= 1e-6:
+                        continue
+                    page.show_pdf_page(
+                        pymupdf.Rect(x0, y, x0 + draw_w, y + hoogte_strook),
+                        src,
+                        0,
+                        clip=pymupdf.Rect(0, a, sw, b),
+                    )
+                    y += hoogte_strook
+                return
             if not use_cuts or len(cuts) <= 1:
                 draw_h = sh * scale
                 if y + draw_h > _A4_H - _MARGIN and y > _MARGIN + 1:
@@ -2296,6 +2362,7 @@ def _compose_flow_svg(
                         use_cuts=use_cuts,
                         scale=scale,
                         align=getattr(item, "align", "links"),
+                        stroken=stroken_map[key][page_i],
                     )
                     if page_i < len(docs) - 1:
                         y += gap
