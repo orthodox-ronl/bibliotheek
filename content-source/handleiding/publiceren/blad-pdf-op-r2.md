@@ -51,6 +51,23 @@ noodmiddel, voor als GitHub het niet kan. Die scripts lezen de sleutels uit
 | Anders / main-build | Download = R2 `production/…` |
 | Preview-banier | Verschijnt als het manifest niet leeg is |
 
+## Opruimen van oude PDF's
+
+Na elke geslaagde publicatie van `main` draait de workflow **R2 opruimen**
+(`.github/workflows/r2-opruimen.yml`) vanzelf:
+
+- alle PDF's onder `development/` worden gewist (na een release zijn ze
+  overbodig; de eerstvolgende development-bouw zet alleen terug wat echt van
+  productie verschilt; `development/_bouwstaat.json` blijft staan);
+- alle `production/`-PDF's waar de echte site niet meer naar verwijst worden
+  gewist (`scripts/r2_verouderde_sleutels.py`; stopt als er verdacht weinig
+  PDF's in gebruik lijken te zijn; `production/_bouwstaat.json` blijft).
+
+Met de hand: GitHub, tabblad Actions, **R2 opruimen**, Run workflow. Zonder het
+vakje «echt wissen» is het een droge run: de log laat zien wat er gewist zou
+worden. Met het vakje wordt er echt gewist en daarna wordt development
+opnieuw gebouwd.
+
 ## Wat je moet bewaren (niet in git)
 
 In `scripts\r2-env.cmd` of `scripts\r2-env.ps1`:
