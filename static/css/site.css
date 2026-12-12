@@ -250,7 +250,7 @@ body {
   border-color: #9aabbc;
 }
 
-/* Richting die op deze pagina niets doet: doorgestreept en met stippelrand,
+/* Richting die op deze pagina niets doet: grijs doorgekruist en met stippelrand,
    zodat ze niet op "uit" (grijs) lijkt. */
 .pagina-acties-translit-nvt {
   display: inline-flex;
@@ -265,22 +265,19 @@ body {
 
 .pagina-acties-translit-nvt .pagina-acties-translit-modus-text {
   position: relative;
-  color: #6a7785;
+  color: #96a1ac;
   background: #fff;
-  border: 1px dashed #8b98a6;
+  border: 1px dashed #b3bcc6;
 }
 
+/* Kruis: beide diagonalen, grijs zodat de knop niet opvalt. */
 .pagina-acties-translit-nvt .pagina-acties-translit-modus-text::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    to top right,
-    transparent calc(50% - 1px),
-    #9b2c2c calc(50% - 1px),
-    #9b2c2c calc(50% + 1px),
-    transparent calc(50% + 1px)
-  );
+  background:
+    linear-gradient(to top right, transparent calc(50% - 0.6px), #a7b1bb calc(50% - 0.6px), #a7b1bb calc(50% + 0.6px), transparent calc(50% + 0.6px)),
+    linear-gradient(to bottom right, transparent calc(50% - 0.6px), #a7b1bb calc(50% - 0.6px), #a7b1bb calc(50% + 0.6px), transparent calc(50% + 0.6px));
   pointer-events: none;
 }
 
