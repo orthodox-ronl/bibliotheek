@@ -4,6 +4,11 @@ Elke canonieke ``.mvsa``, basispartituur-``.mscz`` en ``.vsa`` (zelfde
 scope als de Coria-MXL-sporen) moet een passende ``.mp3`` hebben met
 herkomststempel. Orphan-``.mp3`` zonder bron faalt ook.
 
+Audio is een lokaal product (MuseScore draait alleen op de pc van de beheerder,
+niet in de CI). Daarom telt een ontbrekende of verouderde ``.mp3`` op de pc als
+probleem, maar in de CI (``CI=true``) alleen als melding. Een ``.mp3`` zonder
+bron (orphan) blijft overal een fout.
+
 Schrijft ``data/audio-product-status.json``. Exit 1 bij problemen tenzij
 ``--warn-only``.
 """
@@ -273,6 +278,17 @@ def collect_statuses(root: Path) -> list[FolderStatus]:
     return statuses
 
 
+def scheid_lokaal(
+    bad: list[FolderStatus], *, ci: bool
+) -> tuple[list[FolderStatus], list[FolderStatus]]:
+    """(fouten, melding-only). In de CI zijn ontbrekende/verouderde mp3's geen fout."""
+    if not ci:
+        return bad, []
+    fouten = [s for s in bad if not s.source]  # orphan-mp3: altijd een fout
+    lokaal = [s for s in bad if s.source]
+    return fouten, lokaal
+
+
 def write_status_json(statuses: list[FolderStatus], path: Path = STATUS_PATH) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     payload = {
@@ -319,10 +335,20 @@ def main() -> int:
     write_status_json(statuses)
     bad = [s for s in statuses if not s.ok]
     from check_report import print_check_findings
+    from ci_producten import in_ci
+
+    bad, lokaal = scheid_lokaal(bad, ci=in_ci())
+    if lokaal:
+        print(
+            f"Audio-producten: {len(lokaal)} bron(nen) zonder verse mp3 "
+            "(geen fout in de CI: MuseScore draait alleen op de pc van de beheerder). "
+            r"Maak ze lokaal met scripts\products.cmd --kinds audio en commit ze mee."
+        )
 
     print_check_findings(
         headline=(
-            f"Audio-producten: {len(statuses) - len(bad)} ok, {len(bad)} probleem "
+            f"Audio-producten: {len(statuses) - len(bad) - len(lokaal)} ok, "
+            f"{len(bad)} probleem "
             f"({_rel(STATUS_PATH)})"
         ),
         what="Controle: of preview-.mp3 bij de notatiebron past",
