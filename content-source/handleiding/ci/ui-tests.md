@@ -33,6 +33,7 @@ een telefoonscherm.
 | ? in het zoekvenster | zoekvenster | Klapt open (aria-expanded) en sluit met Escape. | `test_navigatie.py` |
 | Afspelen, snelheid en id in een zoekresultaat | zoekvenster en zoekpagina | Snelheidskeuze, afspeelknop, id-knop (alleen als de build audio bevat). | `test_audio.py` |
 | Transliteratie (Ксл→Latn en Nls→Кирл) | catalogus en koormappen | Alle vier de standen (uit, Latijns, Cyrillisch, beide) en alle 12 overgangen; getoonde tekst; blijft na herladen en op andere pagina; samen met Noten, Weergave en Inzetregel. | `test_transliteratie.py` |
+| Doorgestreepte transliteratieknop (niet beschikbaar) | catalogus en koormappen | Uitleg bij aanwijzen, klik en tik; de bewaarde keuze blijft behouden. | `test_transliteratie.py` |
 | Pagina als PDF downloaden | catalogus en koormappen | Welke PDF bij welke transliteratiestand en weergave; echte klik levert een .pdf-bestand op (elke stand). | `test_schermstand_weergave.py`, `test_transliteratie.py` |
 | Inzetregel (vinkje) | catalogus en koormappen met een inzet | Standaard uit; aan/uit, blijft na herladen, samen met elke transliteratiestand. | `test_inzet_en_menus.py` |
 | Inzet (beginnoten laten horen) en ± instellingen | stukken met VSA | Speelt en stopt; paneel opent/sluit (knop, Escape, klik ernaast); elke knop in het paneel; wijziging blijft na herladen. | `test_inzet_en_menus.py` |

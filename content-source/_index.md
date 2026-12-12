@@ -80,6 +80,8 @@ uitleg.
   helpen je meelezen als je het schrift van de tekst nog niet goed kent. Grijs
   is uit, blauw is aan. Je mag ze allebei aanzetten. De download volgt wat je
   gekozen hebt.
+- Is een van die knoppen **doorgestreept**, dan staat op de pagina geen tekst
+  die de knop kan omzetten. De uitleg bij de knop zegt waarom.
 - **VSA** betekent Vereenvoudigde Slavische Accentnotatie, ook wel
   streepjesnotatie. Boeken zoals het Liturgikon gebruiken die vaak, en ze is
   makkelijker te leren lezen dan notenbalken.
