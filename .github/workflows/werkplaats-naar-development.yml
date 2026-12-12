@@ -1,4 +1,8 @@
-# Elke push naar werkplaats wordt meteen in development gemerged.
+# Elke push naar werkplaats wordt via een pull request in development gemerged
+# (development vereist een PR en de controle "Build and deploy"; een directe
+# push wordt geweigerd). De workflow maakt of hergebruikt de PR werkplaats ->
+# development en zet automatisch mergen aan: GitHub merget zodra de controle
+# groen is.
 # werkplaats = inhoudelijk werk (catalogus, koormappen) van de beheerder.
 # Eén richting: werkplaats -> development. development -> werkplaats merget
 # de beheerder zelf lokaal.
@@ -7,11 +11,10 @@
 # branch staat. Dit bestand werkt dus pas zodra het ook in werkplaats zit
 # (merge development in werkplaats).
 #
-# Push met het token van de producten-App (zie producten-ci.yml), niet met
-# GITHUB_TOKEN: alleen dan starten de workflows op development (site-preview,
-# producten-CI).
-# Bij een merge-conflict faalt deze workflow zonder iets te wijzigen; los het
-# lokaal op (merge development in werkplaats, push).
+# Token van de producten-App (zie producten-ci.yml), niet GITHUB_TOKEN: alleen
+# dan starten de workflows op development na het mergen (site-preview, producten-CI).
+# Bij een merge-conflict toont de PR dat; los het lokaal op (merge development
+# in werkplaats, push).
 
 name: werkplaats naar development
 
@@ -27,7 +30,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  merge:
+  pr:
     runs-on: ubuntu-latest
     steps:
       - name: Token van de producten-App
@@ -37,6 +40,7 @@ jobs:
           client-id: ${{ vars.PRODUCTEN_APP_CLIENT_ID }}
           private-key: ${{ secrets.PRODUCTEN_APP_PRIVATE_KEY }}
           permission-contents: write
+          permission-pull-requests: write
 
       - uses: actions/checkout@v5
         with:
@@ -44,29 +48,25 @@ jobs:
           fetch-depth: 0
           token: ${{ steps.app.outputs.token }}
 
-      - name: Merge werkplaats in development
+      - name: PR werkplaats naar development, met automatisch mergen
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
         run: |
           set -euo pipefail
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for poging in 1 2 3; do
-            git fetch origin development werkplaats
-            git reset -q --hard origin/development
-            if git merge-base --is-ancestor origin/werkplaats HEAD; then
-              echo "werkplaats zit al in development: niets te doen."
-              exit 0
-            fi
-            if ! git merge --no-ff origin/werkplaats \
-                 -m "merge werkplaats into development (automatisch)"; then
-              git merge --abort || true
-              echo "::error title=Merge-conflict::werkplaats kan niet automatisch in development. Merge development in werkplaats (lokaal), los het conflict op en push."
-              exit 1
-            fi
-            if git push origin HEAD:development; then
-              echo "werkplaats is gemerged in development."
-              exit 0
-            fi
-            echo "Push mislukt (development is intussen veranderd), poging $poging."
-          done
-          echo "::error::Na 3 pogingen niet gelukt."
-          exit 1
+          git fetch origin development werkplaats
+          if git merge-base --is-ancestor origin/werkplaats origin/development; then
+            echo "werkplaats zit al in development: niets te doen."
+            exit 0
+          fi
+          nr=$(gh pr list --head werkplaats --base development --state open --json number --jq '.[0].number // empty')
+          if [[ -z "$nr" ]]; then
+            nr=$(gh pr create --head werkplaats --base development \
+              --title "werkplaats naar development (automatisch)" \
+              --body "Automatisch gemaakt bij een push naar werkplaats. Wordt vanzelf gemerged zodra de controle Build and deploy groen is." \
+              | grep -o '[0-9]*$')
+            echo "PR #$nr gemaakt."
+          else
+            echo "PR #$nr bestaat al."
+          fi
+          gh pr merge "$nr" --auto --merge
+          echo "Automatisch mergen staat aan voor PR #$nr."
