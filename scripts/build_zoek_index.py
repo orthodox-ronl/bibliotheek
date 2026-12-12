@@ -29,7 +29,7 @@ from sync_lyrics_products import (
 )
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from catalogus import (  # noqa: E402
+from catalogus_root import (  # noqa: E402
     INTERN_ID,
     uiterlijk_id,
     derived_leaf_link_title,
@@ -175,7 +175,7 @@ def _lyric_sources_in_dir(leaf_dir: Path) -> list[Path]:
             continue
         # Afgeleide notatie is geen tekstbron: ``{stam}.vsa.mvsa`` (schets uit .vsa)
         # en ``{stam}.mscz.mvsa`` (importvorm). Zie docs/catalogus-notatiebron.md.
-        if name.endswith((".vsa.mvsa", ".mscz.mvsa")):
+        if name.endswith((".vsa.mvsa", ".mscz.mvsa", ".mvsa.vsa")):
             continue
         if suf == ".mscz" and is_print_mscz(path):
             continue
@@ -377,6 +377,10 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
     root = args.root if args.root.is_absolute() else REPO_ROOT / args.root
+    # Zoeken in de handleiding heeft een eigen index (brontekst, per kopje).
+    import handleiding_zoekindex
+
+    handleiding_zoekindex.main([])
     synonyms = _load_synonyms()
     entries = build_entries(root)
     payload = {
@@ -401,4 +405,6 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    import vangnet_hulp
+
+    raise SystemExit(vangnet_hulp.run(main, command="build_zoek_index"))

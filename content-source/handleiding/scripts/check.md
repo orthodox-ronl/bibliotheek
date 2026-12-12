@@ -36,7 +36,7 @@ Of: `scripts\check.cmd` vanuit de repo-root.
    ontbrekende import-siblings zijn geen fout
 6. MVSA-publicatiecontrole — of elke catalogus-`.mvsa` (inclusief
    afgeleide `.vsa.mvsa`, geen `.mscz.mvsa`) passende siblings
-   (o.a. `{stam}.mvsa.mxl`, score-ir/from-ir; svg optioneel bij from-ir)
+   (o.a. `{stam}.mvsa.mxl`, from-ir; svg optioneel bij from-ir)
    heeft met herkomststempel / products-meta
 7. Audio-publicatiecontrole — of elke canonieke `.mvsa` / basis-`.mscz` /
    `.vsa` een passende preview-`.mp3` heeft met herkomststempel
@@ -57,7 +57,7 @@ Of: `scripts\check.cmd` vanuit de repo-root.
     (leaf/variant/zangstuk, met overerving); waarschuwing als SVG of
     `index.md.pdf` de stempel mist terwijl de markering aan staat (fout
     met `--strict`). Handleiding:
-    [Status en check](../../publiceren/2-status-en-check/)
+    [Status en check](../../publiceren/status-en-check/)
     Stempel- en watermerkproblemen komen ook in `data\check-fixlist.json`
     (via `python scripts\check_gebreken.py --write-status`, vóór de
     fixlist-stap) en worden door `fix` afgewerkt: SVG-stempels met
@@ -161,5 +161,5 @@ genoeg (die runt fingerprints + Hugo-server, zonder validate/publicatiecontrole)
 - [build](../build/)
 - [Zangstuk hernoemen](/handleiding/werktrajecten/zangstuk-hernoemen/)
 - [Wat heb je nodig](/handleiding/start/wat-heb-je-nodig/)
-- [Status en check](/handleiding/publiceren/2-status-en-check/)
+- [Status en check](/handleiding/publiceren/status-en-check/)
 - [Publicatiecontrole](/handleiding/start/publicatiecontrole/)

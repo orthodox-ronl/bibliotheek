@@ -223,7 +223,7 @@ def test_yes_skips_hard_limit_double_confirm(
     out = capsys.readouterr().out
     assert "-y/--yes" in out
     assert "HEEL zeker" not in out
-    assert "Dubbele bevestiging ok" not in out
+    assert "dubbele bevestiging" not in out
 
 
 def test_hard_limit_double_confirm(tmp_path: Path, monkeypatch, capsys) -> None:
@@ -238,7 +238,7 @@ def test_hard_limit_double_confirm(tmp_path: Path, monkeypatch, capsys) -> None:
         yes=False,
     )
     out = capsys.readouterr().out
-    assert "Dubbele bevestiging ok" in out
+    assert "dubbele bevestiging" in out
 
 
 def test_hard_limit_abort_on_second(tmp_path: Path, monkeypatch) -> None:

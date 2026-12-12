@@ -39,4 +39,4 @@ draaien.
 - [werkbank-status](../werkbank-status/)
 - [check](../check/)
 - [Werkbank](/handleiding/start/werkbank/)
-- Workflow: [Binnenhalen](/handleiding/partituur/1-binnenhalen/)
+- Workflow: [Binnenhalen](/handleiding/mscz/ruw-materiaal-binnenhalen/)

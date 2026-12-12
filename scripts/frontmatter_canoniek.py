@@ -11,7 +11,6 @@ from __future__ import annotations
 
 import argparse
 import re
-import sys
 from pathlib import Path
 
 try:
@@ -365,4 +364,6 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    import vangnet_hulp
+
+    raise SystemExit(vangnet_hulp.run(main, command="frontmatter_canoniek"))

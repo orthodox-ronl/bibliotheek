@@ -17,14 +17,13 @@ worden niet aangepast (afgeleid bij de bouw; zie docs/catalogus-titels.md).
 
 from __future__ import annotations
 
-import argparse
 import re
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bieb_fs  # noqa: E402
-from catalogus import (  # noqa: E402
+from catalogus_root import (  # noqa: E402
     AmbiguousRefError,
     REPO_ROOT,
     complete_new_ref,

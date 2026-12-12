@@ -255,7 +255,75 @@
       return regels;
     });
   }
-  window.__bibliotheekInzet = { verschovenRegels: verschovenRegels };
+  /*
+   * Inzetregel op het scherm, zolang de knop Inzetregel aan staat. Naast de
+   * knop Inzet; past dat niet, dan op een eigen regel eronder.
+   */
+  function plaatsRegel(vak) {
+    var bundel = vak.parentNode;
+    var regel = bundel.querySelector(":scope > .score-inzetregel");
+    var blad = bundel.querySelector(":scope > .score-partituur");
+    if (!regel || !blad) return;
+    blad.style.paddingTop = "";
+    if (regel.hidden) return;
+    regel.classList.remove("score-inzetregel--onder");
+    var links = vak.offsetLeft + vak.offsetWidth + 10;
+    regel.style.left = links + "px";
+    regel.style.top = vak.offsetTop + "px";
+    if (links + regel.offsetWidth <= bundel.clientWidth) return;
+    regel.classList.add("score-inzetregel--onder");
+    var boven = vak.offsetTop + vak.offsetHeight + 4;
+    regel.style.left = "";
+    regel.style.top = boven + "px";
+    blad.style.paddingTop = boven + regel.offsetHeight + 4 + "px";
+  }
+
+  function werkRegelsBij() {
+    var keuzevak = document.querySelector("[data-inzetregel-keuze]");
+    document.querySelectorAll("[data-inzet]").forEach(function (vak) {
+      var bundel = vak.parentNode;
+      var regel = bundel.querySelector(":scope > .score-inzetregel");
+      if (!regel) return;
+      if (!keuzevak || !keuzevak.checked) {
+        regel.hidden = true;
+        plaatsRegel(vak);
+        return;
+      }
+      gegevens(vak).then(
+        function (uit) {
+          if (!keuzevak.checked) return;
+          regel.textContent = Kern.bladRegel(uit, keuzeVan(vak));
+          regel.hidden = false;
+          plaatsRegel(vak);
+        },
+        function (fout) {
+          if (window.console) console.warn("Inzetregel:", fout);
+        }
+      );
+    });
+  }
+
+  /* Opnieuw plaatsen als de breedte verandert (draaien, tabblad openen). */
+  if (window.ResizeObserver) {
+    var breedtes = new WeakMap();
+    var kijker = new ResizeObserver(function (lijst) {
+      lijst.forEach(function (item) {
+        var breed = item.contentRect.width;
+        if (breedtes.get(item.target) === breed) return;
+        breedtes.set(item.target, breed);
+        var vak = item.target.querySelector(":scope > [data-inzet]");
+        if (vak) plaatsRegel(vak);
+      });
+    });
+    document.querySelectorAll("[data-inzet]").forEach(function (vak) {
+      kijker.observe(vak.parentNode);
+    });
+  }
+
+  window.__bibliotheekInzet = {
+    verschovenRegels: verschovenRegels,
+    werkRegelsBij: werkRegelsBij,
+  };
 
   /* Knopje naast Inzet: toont de verschuiving; oranje = eigen instelling. */
   function werkKnoppenBij() {
@@ -273,6 +341,7 @@
           (eigen ? ", eigen instelling voor dit stuk" : ", algemene instelling")
       );
     });
+    werkRegelsBij();
   }
 
   function element(tag, klasse, tekst) {
@@ -490,6 +559,10 @@
     Kern.zet(stand, paneel.parentNode.getAttribute("data-inzet-id"), veld, event.target.value);
     bewaar();
     tekenPaneel();
+  });
+  /* Andere schermstand ({}-menu): het plaatje verandert, de regel opnieuw plaatsen. */
+  document.addEventListener("bibliotheek:schermstand", function () {
+    window.setTimeout(werkRegelsBij, 0);
   });
   document.addEventListener("click", function (event) {
     var doel = event.target;

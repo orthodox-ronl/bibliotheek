@@ -1,22 +1,29 @@
-"""Weergave (vsa of partituur) op blad-PDF's: welke stukken zijn wisselbaar.
+"""Weergave van een muziekstuk: in welke stand een stuk opent.
 
-Zelfde regels als ``layouts/partials/bieb-score.html``
-(docs/specs/schermpartituur.md §2.1): beslissend zijn de schermplaatjes die
-in de catalogusmap staan.
+Een stuk heeft hooguit drie standen: ``vsa`` (VSA-notatie), ``noten`` en
+``vsanoten`` (eigen muziekrenderer). ``weergave=`` op bieb/muziek, of
+``weergave:`` in de blad-``index.md``, zegt waarmee het opent
+(docs/specs/schermpartituur.md §2.1). Zelfde regels als
+``layouts/partials/bieb-score.html``.
 """
 
 from __future__ import annotations
 
-import itertools
 import re
-from dataclasses import dataclass
 from pathlib import Path
+
+from score_filenames import is_afgeleide_vsa
 
 VSA = "vsa"
 PARTITUUR = "partituur"
-WEERGAVEN = (VSA, PARTITUUR)
-# Meer wisselbare stukken op één blad: eerst opnieuw overleggen (2^n PDF's).
-MAX_WISSELBAAR = 4
+# Waarden die ``weergave:`` / ``weergave=`` ook mag hebben: een partituur die
+# opent in de stand Noten + VSA. ``musescore`` is een oude waarde: die opent
+# nu in de stand Noten (er staan geen MuseScore-plaatjes meer op de site).
+NOTEN_VSA = "noten-vsa"
+MUSESCORE = "musescore"
+WAARDEN = (VSA, PARTITUUR, NOTEN_VSA, MUSESCORE)
+# Waarde -> stand (zelfde namen als pdf_eigen: vsa, noten, vsanoten).
+_STAND = {VSA: "vsa", PARTITUUR: "noten", NOTEN_VSA: "vsanoten", MUSESCORE: "noten"}
 
 VARIANT_GLOB = "index.md.weergave-*.pdf"
 _FRONT = re.compile(r"\A﻿?---\r?\n(.*?)\r?\n---", re.S)
@@ -50,7 +57,8 @@ def bronnen_per_weergave(leaf: Path) -> dict[str, Path]:
     for svg in leaf.glob("*.svg"):
         soort = soort_van_svg(svg.name)
         source = svg.with_name(svg.name[: -len(".svg")])
-        if soort and source.is_file():
+        # Een VSA-weergave op verzoek telt alleen waar de plek erom vraagt.
+        if soort and source.is_file() and not is_afgeleide_vsa(source):
             found.setdefault(soort, []).append(source)
     return {soort: min(paths, key=_rang) for soort, paths in found.items()}
 
@@ -69,47 +77,26 @@ def blad_weergave(leaf: Path) -> str | None:
 
 def controleer(value: str, waar: str) -> str:
     v = value.strip().lower()
-    if v not in WEERGAVEN:
+    if v not in WAARDEN:
         raise ValueError(
-            f"{waar}: weergave={value!r} onbekend. Oplossing: kies vsa of partituur."
+            f"{waar}: weergave={value!r} onbekend. "
+            f"Oplossing: kies {', '.join(WAARDEN[:-1])} of {WAARDEN[-1]}."
         )
     return v
 
 
-@dataclass(frozen=True)
-class Wisselbaar:
-    """Eén wisselbaar muziekstuk op een blad (documentvolgorde)."""
-
-    standaard: str
-    bronnen: dict[str, Path]
-    leaf: Path
+def soort(waarde: str) -> str:
+    """``vsa`` of ``partituur``: welk plaatje bij een gevraagde waarde hoort."""
+    return VSA if waarde == VSA else PARTITUUR
 
 
-def wisselbaar(leaf: Path, gevraagd: str | None) -> Wisselbaar | None:
-    if not leaf.is_dir():
-        return None
-    bronnen = bronnen_per_weergave(leaf)
-    if len(bronnen) < 2:
-        return None
-    return Wisselbaar(gevraagd or blad_weergave(leaf) or VSA, bronnen, leaf)
+def stand(waarde: str | None) -> str | None:
+    """Stand waarmee een stuk opent bij deze waarde; ``None`` = niets gevraagd."""
+    return _STAND.get(waarde or "")
 
 
-def code(keuzes: list[str]) -> str:
-    """``['vsa', 'partituur']`` → ``'vp'`` (zelfde letters als de website)."""
-    return "".join(k[0] for k in keuzes)
-
-
-def andere_combinaties(stukken: list[Wisselbaar]) -> list[list[str]]:
-    """Alle keuzes behalve de standaard; leeg boven de grens."""
-    if not stukken or len(stukken) > MAX_WISSELBAAR:
-        return []
-    standaard = tuple(s.standaard for s in stukken)
-    return [
-        list(c)
-        for c in itertools.product(WEERGAVEN, repeat=len(stukken))
-        if c != standaard
-    ]
-
-
-def variant_pad(md_path: Path, keuzes: list[str]) -> Path:
-    return md_path.with_name(f"{md_path.name}.weergave-{code(keuzes)}.pdf")
+def variant_pad(md_path: Path, stand: str = "") -> Path:
+    """Blad-PDF voor een schermstand; ``""`` is de standaard (elk stuk zoals het opent)."""
+    if not stand:
+        return md_path.with_name(f"{md_path.name}.pdf")
+    return md_path.with_name(f"{md_path.name}.weergave-{stand}.pdf")

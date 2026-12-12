@@ -76,7 +76,7 @@ verwijst alleen:
 {{</* bieb id="zangstuk/variant/uitvoeringsvorm" */>}}
 ```
 
-Zie [Catalogus en koormap](../../publiceren/1-bladermap/). Een
+Zie [Catalogus en koormap](../../publiceren/bladermap/). Een
 uitvoeringsvorm mag in de catalogus staan zonder koormap (special page
 [Ongerefereerd](/overzichten/speciaal/ongerefereerd/)).
 
@@ -85,7 +85,7 @@ uitvoeringsvorm mag in de catalogus staan zonder koormap (special page
 Op `index.md` (bibliotheek én koormap): `voorzien`, `concept`,
 `reviewable`, `productie`. Na `bieb accepteer` staat meestal
 `reviewable`. `productie` alleen bewust. Detail:
-[Status en check](../../publiceren/2-status-en-check/).
+[Status en check](../../publiceren/status-en-check/).
 
 ## Kopieerbaar blok (na bronwijziging)
 

@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import argparse
 import hashlib
-import sys
 
 import r2_pdf_upload as r2
 
@@ -80,4 +79,6 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    import vangnet_hulp
+
+    raise SystemExit(vangnet_hulp.run(main, command="r2_pdf_promote"))

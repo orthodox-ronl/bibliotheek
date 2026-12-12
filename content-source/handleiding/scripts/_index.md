@@ -29,6 +29,7 @@ tonen paden onder `content-source` zonder die prefix. Zie
 | `fix` | Auto-fixbare check-problemen afwerken (`--check` = eerst `check --strict`; `--dry-run` = alleen tonen). | [fix](fix/) |
 | `build` | Bouwt de site naar `generated\site`. | [build](build/) |
 | `serve` | Lokale preview op http://127.0.0.1:18732/ (niet 1313, niet 18731). | [serve](serve/) |
+| `bekijk` | Als `serve`, maar dan met proefproducten van je gewijzigde `.mvsa`-bronnen, tot de CI-versie er is. | [bekijk](bekijk/) |
 | `products` | Catalogus-afgeleiden bouwen (`--kinds vsa,mvsa,mscz,audio,lyrics,…` of `all`). | [products](products/) |
 | `products-changed` | Alleen producten (+ koormap-`index.md.pdf`) voor git-gewijzigde bronnen onder `content-source` (missing+stale). | [products-changed](products-changed/) |
 | `commit` | Commit gewijzigde bronnen onder catalogus + koormappen (geen afgeleiden); optioneel `--vsa` / `--mvsa` / `--mscz` / `--md` / `--tekstblad`, of `--all` (hele repo minus afgeleiden/product-JSON). | [commit](commit/) |
@@ -38,11 +39,15 @@ tonen paden onder `content-source` zonder die prefix. Zie
 | `products --kinds tekstblad` | Tekstblad-kind (blad-PDF via [pdf](pdf/)). | [products (tekstblad)](tekstblad-products/) |
 | `taal` | Ontbrekende `taal` in de kop van `.vsa` / `.mvsa` invullen; ook via `check` en `fix`. | [taal](taal/) |
 | `import-mvsa` | Maakt/vernieuwt bewerkvorm `{stam}.mscz.mvsa` naast een basispartituur-`.mscz` (alleen bestaande siblings, tenzij pad/`--create`). | [import-mvsa](import-mvsa/) |
-| `products --kinds mvsa` | MXL, Score-IR, from-ir (+ optioneel SVG) bij catalogus-`.mvsa`. | [products (mvsa)](mvsa-products/) |
+| `products --kinds mvsa` | MXL, from-ir (+ optioneel SVG) bij catalogus-`.mvsa`. | [products (mvsa)](mvsa-products/) |
 | `products --kinds audio` | Preview-`{stam}.{bron}.mp3` (Beluisteren). | [products (audio)](audio-products/) |
 | `products --kinds lyrics` | `{stam}.….lyrics.txt` (zoektekst). | [products (lyrics)](lyrics-products/) |
-| `build_zoek_index.py` | Bouwt `static\zoek\index.json`, de index achter [Zoeken](/overzichten/zoeken/) op de site (draait ook in `check`, `products` en bij elke Pages-deploy). | [zoek-index](zoek-index/) |
+| `build_zoek_index.py` | Bouwt `static\zoek\index.json`, de index achter [Zoeken](/overzichten/zoeken/) op de site, en `static\zoek\handleiding.json`, de index achter [Zoeken in de handleiding](/handleiding/start/zoeken-in-de-handleiding/) (draait ook in `check`, `products` en bij elke Pages-deploy). | [zoek-index](zoek-index/) |
 | `build_inzet_melodie.py` | Zet de gegevens klaar voor de knop **Inzet** bij partituren en bij stukken met alleen een melodie (draait in `check`, `build`, `serve` en bij elke Pages-deploy). | [inzet-melodie](inzet-melodie/) |
+| `build_scherm_svg.py` | Maakt de schermplaatjes van de eigen muziekrenderer voor de keuzes **Noten** en **Noten + VSA** in het {} -menu (onder `static/scherm/`, niet in git). Draait mee in `build`, `serve`, `check` en de Pages-bouw; `python scripts\build_scherm_svg.py --force` maakt alles opnieuw. |
+| `branches-opruimen` | Verwijdert branches waarvan alle commits al in `development` of `main` zitten, lokaal en op GitHub. Zonder opties is het een proefrun (alleen tonen); `branches-opruimen ja` verwijdert echt. Dezelfde `.cmd` staat ook in VSA-tooling. | [branches-opruimen](branches-opruimen/) |
+| `plan` | Toont leesbaar wat er per productstraat gemaakt gaat worden, zonder iets te wijzigen (`--lijst`, `--vergelijk`). | [plan](plan/) |
+| `frontmatter-canoniek` | Haalt lege en niet-gedocumenteerde velden uit de frontmatter van `.vsa` / `.mvsa` (`--check`, `--in-place`). | [frontmatter-canoniek](frontmatter-canoniek/) |
 | `layout` | Past de basispartituur-standaard toe op `.mscz` of `.mxl` (tooling-layoutprofiel `partituur`). | [layout](layout/) |
 | `ensure-bibliotheek-id` | Zet of controleert de colofonregel `Bibliotheek-id:` op basispartituur-`.mscz`. | [ensure-bibliotheek-id](ensure-bibliotheek-id/) |
 | `bump-vsa-tooling-pin` | Zet `vsa-tooling.pin` op de tip van VSA-tooling (productie-pin); commit/PR zelf. | [bump-vsa-tooling-pin](bump-vsa-tooling-pin/) |
@@ -57,6 +62,7 @@ tonen paden onder `content-source` zonder die prefix. Zie
 | `werkbank-status` | Overzicht open werkbank-cases; schrijft `data\werkbank-status.json`. | [werkbank-status](werkbank-status/) |
 | `lifecycle-grenzen` | Spaties/ruwe formats in catalogusmappen melden (optioneel `--fail`). | [lifecycle-grenzen](lifecycle-grenzen/) |
 | `pdf.cmd` | Maakt `index.md.pdf` (+ translit-PDF’s) voor het download-icoon uit kale blad-SVG’s + Markdown-koppen (`pdf-bijelkaar` → compact). | [pdf](pdf/) |
+| `pdf-opruimen` | Toont (of met `--apply` wist) blad-PDF’s die de bouw niet meer maakt, zoals `index.md.translit-ksl.pdf`. | [pdf-opruimen](pdf-opruimen/) |
 | `r2-pdf-upload` | Blad-PDF’s naar R2: `production/` of `development/` (alleen diff); laadt `r2-env`. | [r2-pdf-upload](r2-pdf-upload/) |
 | `r2-pdf-promote` | Noodmiddel: `development/` → `production/`, legen + leeg manifest. | [r2-pdf-promote](r2-pdf-promote/) |
 | `r2-pdf-opschonen` | Optioneel: wis lokale blad-PDF’s die gelijk zijn aan `production/` (`--apply`). | [r2-pdf-opschonen](r2-pdf-opschonen/) |

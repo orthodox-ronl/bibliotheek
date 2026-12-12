@@ -16,11 +16,24 @@
   {{- $segs := split $dir "/" -}}
   {{- /* Alleen onder een concrete koormap (koormappen/<locatie>/<map>/…). */ -}}
   {{- if ge (len $segs) 3 -}}
-    {{- $seq := partial "koormap-liturgie-nav-siblings.html" $page -}}
+    {{- /* Staat de pagina alleen in zijn map (geen siblings), dan lopen de pijlen
+         mee met de map erboven (bv. 8a onder (8) Trisagion: naar 7d en 9a),
+         zolang dat nog onder een concrete koormap is (koormappen/<locatie>/<map>/…). */ -}}
+    {{- $anker := $page -}}
+    {{- $seq := partial "koormap-liturgie-nav-siblings.html" $anker -}}
+    {{- range seq 3 -}}
+      {{- if and (eq (len $seq) 1) $anker.Parent $anker.Parent.File -}}
+        {{- $parentDir := strings.TrimSuffix "/" (replace $anker.Parent.File.Dir "\\" "/") -}}
+        {{- if ge (len (split $parentDir "/")) 3 -}}
+          {{- $anker = $anker.Parent -}}
+          {{- $seq = partial "koormap-liturgie-nav-siblings.html" $anker -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
     {{- if gt (len $seq) 0 -}}
       {{- $idx := -1 -}}
       {{- range $i, $p := $seq -}}
-        {{- if $p.Eq $page -}}
+        {{- if $p.Eq $anker -}}
           {{- $idx = $i -}}
         {{- end -}}
       {{- end -}}

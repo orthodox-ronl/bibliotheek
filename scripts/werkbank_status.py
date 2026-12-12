@@ -10,12 +10,11 @@ Geen VSA-logica; alleen paden + markdown-tabel.
 from __future__ import annotations
 
 import argparse
-import json
 import re
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
-from catalogus import CATALOGUS_ROOT, REPO_ROOT, leaf_folders, parse_id
+from catalogus_root import REPO_ROOT, leaf_folders, parse_id
 from score_filenames import is_tekstblad_md
 
 INPUT = REPO_ROOT / "content-source" / "input"
@@ -255,4 +254,6 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    import vangnet_hulp
+
+    raise SystemExit(vangnet_hulp.run(main, command="werkbank_status"))

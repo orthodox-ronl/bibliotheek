@@ -1,4 +1,4 @@
-"""Controleer bibliotheek-``.mvsa`` vs MXL/SVG/Score-IR/from-ir.
+"""Controleer bibliotheek-``.mvsa`` vs MXL/SVG/from-ir.
 
 Product-``.mvsa.pdf`` niet meer verplicht. Slaat import-siblings
 ``*.mscz.mvsa`` over. Schrijft ``data/mvsa-product-status.json``.
@@ -11,7 +11,6 @@ Exit 1 bij problemen tenzij ``--warn-only``.
 from __future__ import annotations
 
 import argparse
-import json
 import os
 from collections.abc import Callable
 from dataclasses import asdict, dataclass
@@ -24,11 +23,11 @@ from product_meta import (
     SOURCE_KIND_MVSA,
     read_from_ir_musicxml_stamp,
     read_mxl_stamp,
-    read_score_ir_stamp,
     read_svg_stamp,
     source_sha256,
 )
 from street_meta import issues_from_meta_or
+import vsa_op_verzoek
 from fix_cmds import products_fix_cmd
 from sync_mvsa_products import (
     DEFAULT_ROOT,
@@ -37,7 +36,6 @@ from sync_mvsa_products import (
     collect_mvsa,
     product_from_ir_musicxml_for_mvsa,
     product_mxl_for_mvsa,
-    product_score_ir_for_mvsa,
     product_svg_for_mvsa,
 )
 
@@ -132,30 +130,19 @@ def _stamp_issues(mvsa: Path, digest: str) -> list[Issue]:
         label="MXL",
         read_stamp=read_mxl_stamp,
     )
-    _check_stamped_product(
-        issues,
-        path=product_score_ir_for_mvsa(mvsa),
-        digest=digest,
-        missing_kind="missing_score_ir",
-        missing_detail="Score-IR (.mvsa.score-ir.json) ontbreekt naast de .mvsa",
-        unstamped_kind="unstamped_score_ir",
-        stale_kind="stale_score_ir",
-        label="Score-IR",
-        read_stamp=read_score_ir_stamp,
-    )
     from_ir = product_from_ir_musicxml_for_mvsa(mvsa)
     _check_stamped_product(
         issues,
         path=from_ir,
         digest=digest,
         missing_kind="missing_from_ir",
-        missing_detail="OSMD-MusicXML (.mvsa.from-ir.musicxml) ontbreekt naast de .mvsa",
+        missing_detail="MusicXML voor de Inzet-knop (.mvsa.from-ir.musicxml) ontbreekt naast de .mvsa",
         unstamped_kind="unstamped_from_ir",
         stale_kind="stale_from_ir",
         label="from-ir MusicXML",
         read_stamp=read_from_ir_musicxml_stamp,
     )
-    # Scherm: OSMD via from-ir. .mvsa.svg is fallback — niet verplicht als
+    # Scherm: .mvsa.svg is de standaard; from-ir (Inzet-knop) zonder SVG — niet verplicht als
     # from-ir met geldige herkomststempel aanwezig is (o.a. multipagina-stukken).
     svg = product_svg_for_mvsa(mvsa)
     if _stamp_ok_from_ir(from_ir, digest):
@@ -179,7 +166,7 @@ def _stamp_issues(mvsa: Path, digest: str) -> list[Issue]:
             missing_kind="missing_svg",
             missing_detail=(
                 "Koormap-SVG ontbreekt naast de .mvsa "
-                "(en geen bruikbare .from-ir.musicxml voor OSMD)"
+                "(en geen bruikbare .from-ir.musicxml)"
             ),
             unstamped_kind="unstamped_svg",
             stale_kind="stale_svg",
@@ -286,6 +273,29 @@ def _append_sectie_issues(
             )
 
 
+def _append_weergave_issues(issues: list[Issue], mvsa: Path) -> None:
+    """VSA-weergave op verzoek (``{stam}.mvsa.vsa`` + plaatjes)."""
+    vsa = vsa_op_verzoek.afgeleid_pad(mvsa)
+    aanwezig = vsa_op_verzoek.bestanden(mvsa)
+    if vsa_op_verzoek.is_gevraagd(mvsa):
+        if not vsa.is_file():
+            issues.append(
+                Issue(
+                    "missing_weergave_vsa",
+                    _rel(vsa),
+                    "Een pagina vraagt weergave=\"vsa\" of schrift=, maar het VSA-plaatje ontbreekt",
+                )
+            )
+        elif not vsa_op_verzoek.is_vers(mvsa):
+            issues.append(
+                Issue("stale_weergave_vsa", _rel(vsa), "VSA-plaatje ouder dan de .mvsa of onvolledig")
+            )
+    elif aanwezig:
+        issues.append(
+            Issue("unused_weergave_vsa", _rel(aanwezig[0]), "Geen pagina vraagt deze VSA-weergave meer")
+        )
+
+
 def check_one(
     mvsa: Path, *, sectie_refs: dict[str, set[str]] | None = None
 ) -> FolderStatus:
@@ -294,7 +304,7 @@ def check_one(
     refs = sectie_refs if sectie_refs is not None else {}
 
     # Sectie-SVG/from-ir staan niet in products-meta-keys; altijd apart
-    # controleren — ook als meta voor mxl/score-ir/from-ir «ok» is.
+    # controleren — ook als meta voor mxl/from-ir «ok» is.
     issues = issues_from_meta_or(
         mvsa,
         required_keys=set(_MVSA_META_KEYS),
@@ -305,6 +315,7 @@ def check_one(
     if not issues:
         _append_svg_issues(issues, mvsa, digest)
     _append_sectie_issues(issues, mvsa, digest, refs)
+    _append_weergave_issues(issues, mvsa)
     from ci_producten import WACHT_OP_CI, splits_issues
 
     issues, wacht = splits_issues("mvsa", issues)
@@ -393,6 +404,12 @@ def main() -> int:
 
     if not bad:
         return 0
+    # Een overgebleven VSA-weergave is rommel, geen reden om de publicatie
+    # tegen te houden; lokaal ruimt fix hem op.
+    if os.environ.get("GITHUB_ACTIONS", "").strip().lower() == "true" and all(
+        i.kind == "unused_weergave_vsa" for s in bad for i in s.issues
+    ):
+        return 0
     if args.warn_only:
         return 0
     if args.fail:
@@ -416,4 +433,6 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    import vangnet_hulp
+
+    raise SystemExit(vangnet_hulp.run(main, command="check_mvsa_products"))

@@ -15,7 +15,7 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-from catalogus import (
+from catalogus_root import (
     CATALOGUS_ROOT,
     REPO_ROOT,
     id_from_path,
@@ -745,4 +745,6 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    import vangnet_hulp
+
+    raise SystemExit(vangnet_hulp.run(main, command="gebreken"))

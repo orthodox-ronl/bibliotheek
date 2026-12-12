@@ -36,8 +36,11 @@ __pycache__/
 .pytest_cache/
 .ensure-stamp
 
-# Node (OSMD-navigatie-steekproef)
+# Node
 node_modules/
+
+# Schermplaatjes eigen muziekrenderer (scripts/build_scherm_svg.py)
+/static/scherm/
 
 # Vendor checkouts (later)
 vendor/
@@ -64,3 +67,26 @@ content-source/**/index.md.pdf
 content-source/**/index.md.translit*.pdf
 content-source/**/index.md.weergave-*.pdf
 
+r2-verouderd.txt
+# Lijst van PDF's op R2 development/; wordt per serve/CI-build opnieuw gemaakt.
+data/pdf-r2-development.json
+static/zoek/index.json
+static/zoek/handleiding.json
+data/check-fixlist.json
+
+# Uitkomst van check/fix: bij elke run opnieuw gemaakt, niet meecommitten.
+# (vsa-product-status, partituur-product-status en werkbank-status blijven in git:
+# de site leest ze.)
+data/audio-product-status.json
+data/lyrics-product-status.json
+data/mvsa-product-status.json
+data/mscz-product-status.json
+data/tekstblad-product-status.json
+data/pdf-status.json
+data/taal-status.json
+data/mxl-playback-contract-status.json
+data/import-mvsa-status.json
+data/gebreken-status.json
+
+# Score-IR: tijdelijk tussenbestand van from-ir; niemand leest de inhoud
+*.score-ir.json

@@ -15,6 +15,7 @@ import sys
 from pathlib import Path
 
 from cli_style import add_verbose_argument, detail, info, set_verbose
+import vangnet_hulp
 from score_filenames import (
     is_chained_product_name,
     is_derived_mscz,
@@ -112,6 +113,17 @@ HELP_REMOTE = """
 Git remote-URL voor origin, of leeg laten voor geen remote.
 Voorbeeld: https://github.com/orthodox-ronl/parochie-demo.git
 """.strip()
+
+
+
+def _stop(code: str, wat: str, oplossing: str, **plaats: object) -> "SystemExit":
+    """Meld een fout volgens F1-F4 en geef de SystemExit terug (exitcode 2).
+
+    Gebruik: ``raise _stop(...)``. De melding is dan al geschreven; ``main``
+    toont bij een gewone exitcode niets meer.
+    """
+    vangnet_hulp.meld_fout(code, wat, oplossing, **plaats)
+    return SystemExit(2)
 
 
 def prompt_line(message: str) -> str:
@@ -313,8 +325,11 @@ def resolve_identity(
     repo = (args.repo_name or "").strip()
     if not repo:
         if dry_run or not is_tty():
-            raise SystemExit(
-                "ERROR: --repo-name ontbreekt (of gebruik --configure op een TTY)."
+            raise _stop(
+                "VSA-TOOL-COMMANDO",
+                "--repo-name ontbreekt.",
+                "Geef --repo-name <naam> mee, of gebruik --configure in een "
+                "gewoon terminalvenster.",
             )
         print(HELP_CONFIGURE, flush=True)
         raw = prompt_until("Repo-naam (slug) (? voor uitleg): ", HELP_REPO_NAME)
@@ -323,17 +338,22 @@ def resolve_identity(
         repo = raw
     validated = validate_repo_slug(repo)
     if not validated:
-        raise SystemExit(
-            f"ERROR: ongeldige repo-naam {repo!r} "
-            "(gebruik [a-z0-9_-]+, begin/eindig niet met streepje)."
+        raise _stop(
+            "VSA-TOOL-COMMANDO",
+            f"De repo-naam {repo!r} is ongeldig.",
+            "Gebruik alleen kleine letters, cijfers, _ en -, en begin of "
+            "eindig niet met een streepje.",
         )
     repo = validated
 
     title = (args.site_title or "").strip()
     if not title:
         if dry_run or not is_tty():
-            raise SystemExit(
-                "ERROR: --site-title ontbreekt (of gebruik --configure op een TTY)."
+            raise _stop(
+                "VSA-TOOL-COMMANDO",
+                "--site-title ontbreekt.",
+                "Geef --site-title <titel> mee, of gebruik --configure in een "
+                "gewoon terminalvenster.",
             )
         raw = prompt_until("Site-titel (? voor uitleg): ", HELP_SITE_TITLE)
         if raw is None:
@@ -425,7 +445,11 @@ def resolve_git_options(
 
     remote = (args.remote_url or "").strip()
     if args.remote_url is not None and not git_init:
-        raise SystemExit("ERROR: --remote-url alleen samen met --git-init.")
+        raise _stop(
+            "VSA-TOOL-COMMANDO",
+            "--remote-url werkt alleen samen met --git-init.",
+            "Voeg --git-init toe, of laat --remote-url weg.",
+        )
 
     if git_init and not remote:
         if identity:
@@ -523,7 +547,12 @@ def rewrite_hugo_toml(path: Path, identity: dict[str, str]) -> None:
         count=1,
     )
     if n1 + n2 + n3 == 0:
-        raise SystemExit(f"ERROR: kon hugo.toml niet herschrijven: {path}")
+        raise _stop(
+            "VSA-TOOL-BESTAND",
+            "hugo.toml bevat geen regels die ik kan herschrijven.",
+            "Controleer of dit de hugo.toml van de bibliotheek is.",
+            pad=str(path),
+        )
     from cli_style import atomic_write_text
 
     atomic_write_text(path, text)
@@ -534,8 +563,11 @@ def rewrite_pages_yml(path: Path, identity: dict[str, str]) -> None:
     old = OLD_PAGES_ROOT
     new = identity["pages_root"]
     if old not in text:
-        raise SystemExit(
-            f"ERROR: verwachtte {old!r} in {path}, niets vervangen."
+        raise _stop(
+            "VSA-TOOL-BESTAND",
+            f"Verwachtte {old!r} in dit bestand, niets vervangen.",
+            "Controleer of dit het pages.yml van de bibliotheek is.",
+            pad=str(path),
         )
     from cli_style import atomic_write_text
 
@@ -549,7 +581,12 @@ def rewrite_fingerprint(path: Path, identity: dict[str, str]) -> None:
         rf'\g<1>"{new_root}"', text, count=1
     )
     if n != 1:
-        raise SystemExit(f"ERROR: PAGES_ROOT niet gevonden in {path}")
+        raise _stop(
+            "VSA-TOOL-BESTAND",
+            "PAGES_ROOT staat niet in dit bestand.",
+            "Controleer of dit fingerprint_coria_mxl.py van de bibliotheek is.",
+            pad=str(path),
+        )
 
     new_slug = identity["repo_name"]
     if new_slug != OLD_REPO_SLUG:
@@ -600,7 +637,12 @@ def run_git(
         )
         if proc.returncode != 0:
             err = (proc.stderr or proc.stdout or "").strip()
-            raise SystemExit(f"ERROR: git {' '.join(git_args)} mislukt: {err}")
+            raise _stop(
+                "VSA-TOOL-OMGEVING",
+                f"git {' '.join(git_args)} is mislukt: {err}",
+                "Controleer of git is geïnstalleerd en de doelmap bruikbaar is.",
+                pad=str(dest_root),
+            )
 
     git("init")
     if remote_url:
@@ -620,9 +662,11 @@ def run_git(
         )
         if proc.returncode != 0:
             err = (proc.stderr or proc.stdout or "").strip()
-            raise SystemExit(
-                "ERROR: git commit mislukt "
-                f"(zet user.name/user.email): {err}"
+            raise _stop(
+                "VSA-TOOL-OMGEVING",
+                f"git commit is mislukt: {err}",
+                "Zet git config user.name en user.email en probeer opnieuw.",
+                pad=str(dest_root),
             )
 
 
@@ -632,15 +676,23 @@ def run_ensure(dest_root: Path, *, dry_run: bool) -> None:
         info(f"[dry-run] python {ensure_py} --hugo --vsa-tool")
         return
     if not ensure_py.is_file():
-        raise SystemExit(f"ERROR: ontbreekt {ensure_py}")
+        raise _stop(
+            "VSA-TOOL-BESTAND",
+            "Dit bestand ontbreekt in de doelmap.",
+            "Controleer of het kopiëren is gelukt, en draai dan opnieuw.",
+            pad=str(ensure_py),
+        )
     proc = subprocess.run(
         [sys.executable, str(ensure_py), "--hugo", "--vsa-tool"],
         cwd=dest_root,
         text=True,
     )
     if proc.returncode != 0:
-        raise SystemExit(
-            f"ERROR: _ensure in doelmap mislukt (exit {proc.returncode})."
+        raise _stop(
+            "VSA-TOOL-OMGEVING",
+            f"_ensure in de doelmap is mislukt (exitcode {proc.returncode}).",
+            "Lees de uitvoer hierboven, los het op en draai _ensure opnieuw.",
+            pad=str(ensure_py),
         )
 
 
@@ -742,23 +794,45 @@ def main(argv: list[str] | None = None) -> int:
     dest_root = args.dest.expanduser().resolve()
 
     if not source_root.is_dir():
-        info(f"ERROR: bron bestaat niet: {source_root}")
+        vangnet_hulp.meld_fout(
+            "VSA-TOOL-NIET-GEVONDEN",
+            "De bronmap bestaat niet.",
+            "Controleer --source, of laat het weg om deze repo te gebruiken.",
+            pad=str(source_root),
+        )
         return 2
     if not (source_root / "hugo.toml").is_file():
-        info(f"ERROR: geen hugo.toml in bron: {source_root}")
+        vangnet_hulp.meld_fout(
+            "VSA-TOOL-BESTAND",
+            "In de bronmap staat geen hugo.toml.",
+            "Geef als --source de map van de bibliotheek op.",
+            pad=str(source_root),
+        )
         return 2
     if dest_root == source_root:
-        info("ERROR: doelmap mag niet gelijk zijn aan de bron.")
+        vangnet_hulp.meld_fout(
+            "VSA-TOOL-COMMANDO",
+            "De doelmap is gelijk aan de bronmap.",
+            "Kies een andere, lege doelmap.",
+            pad=str(dest_root),
+        )
         return 2
     if dest_is_inside_source(source_root, dest_root):
-        info("ERROR: doelmap mag niet binnen de bron-repo liggen.")
+        vangnet_hulp.meld_fout(
+            "VSA-TOOL-COMMANDO",
+            "De doelmap ligt binnen de bron-repo.",
+            "Kies een doelmap buiten deze repo.",
+            pad=str(dest_root),
+        )
         return 2
 
     if dest_root.exists():
         if any(dest_root.iterdir()) and not args.force:
-            info(
-                f"ERROR: doelmap is niet leeg: {dest_root}\n"
-                "Gebruik --force om toch te schrijven."
+            vangnet_hulp.meld_fout(
+                "VSA-TOOL-COMMANDO",
+                "De doelmap is niet leeg.",
+                "Kies een lege map, of gebruik --force om toch te schrijven.",
+                pad=str(dest_root),
             )
             return 2
     elif not args.dry_run:
@@ -769,8 +843,6 @@ def main(argv: list[str] | None = None) -> int:
         if code in (None, 0):
             return 0
         if isinstance(code, int):
-            if exc.args:
-                info(str(exc.args[0]))
             return code
         info(str(code))
         return 2
@@ -854,4 +926,4 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(vangnet_hulp.run(main, command="seed_repo"))

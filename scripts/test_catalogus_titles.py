@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from catalogus import (
+from catalogus_root import (
     UITVOERINGSVORM_LINK_TITLES,
     derived_leaf_link_title,
     derived_leaf_title,
@@ -65,7 +65,7 @@ def test_uv_data_file_matches_python() -> None:
 
 
 def test_publicatiestam_zonder_intern_default():
-    from catalogus import slash_to_stem, stem
+    from catalogus_root import slash_to_stem, stem
 
     assert stem("onze-vader/default/hemelum-ksl") == "onze-vader-hemelum-ksl"
     assert stem("trisagion/gewoon/groningen") == "trisagion-gewoon-groningen"
@@ -74,7 +74,7 @@ def test_publicatiestam_zonder_intern_default():
 
 
 def test_uiterlijke_vorm_zonder_default():
-    from catalogus import (
+    from catalogus_root import (
         inwendig_id,
         parse_id,
         uiterlijk_id,

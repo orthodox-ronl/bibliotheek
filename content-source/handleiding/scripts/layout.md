@@ -35,7 +35,7 @@ of een map (recursief die extensies). `-o` en `--id` alleen bij precies
   **in-place**. Opnieuw draaien mag en hoort na elke inhoudelijke editslag
   in MuseScore.
 - Bestanden die eindigen op `.print.mscz` worden geweigerd (printvel:
-  [Print-.mscz](/handleiding/partituur/7-print-mscz/)).
+  [Print-.mscz](/handleiding/mscz/print-mscz/)).
 - **Bronvermelding:** met `--bron` (of automatisch uit
   `bron.uitgangspunt` van een sibling `.vsa`/`.mvsa`) schrijft het
   script MuseScore-meta `source` en de colofonregel “Bron: …”. Korte
@@ -85,4 +85,4 @@ na elke inhoudelijke editslag, vóór [products (mscz)](../mscz-products/).
 - [opkuisen](../opkuisen/)
 - [products (mscz)](../mscz-products/)
 - [ensure-bibliotheek-id](../ensure-bibliotheek-id/)
-- Workflow: [Standaard-.mscz](/handleiding/partituur/3-standaard-mscz/)
+- Workflow: [Standaard-.mscz](/handleiding/mscz/standaard-mscz/)

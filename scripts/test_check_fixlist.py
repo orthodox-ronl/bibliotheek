@@ -299,6 +299,7 @@ def test_fix_run_removes_success(tmp_path: Path, monkeypatch):
         path=path,
     )
     monkeypatch.setattr(fix_mod, "load_fixlist", lambda: load_fixlist(path))
+    monkeypatch.setattr(fix_mod, "FIXLIST_PATH", path)
     monkeypatch.setattr(
         fix_mod,
         "save_fixlist",
@@ -344,6 +345,7 @@ def test_fix_skips_duplicate_fix_cmd(tmp_path: Path, monkeypatch):
         return 0, ""
 
     monkeypatch.setattr(fix_mod, "load_fixlist", lambda: load_fixlist(path))
+    monkeypatch.setattr(fix_mod, "FIXLIST_PATH", path)
     monkeypatch.setattr(
         fix_mod,
         "save_fixlist",
@@ -386,6 +388,7 @@ def test_fix_failure_summary_is_grouped(tmp_path: Path, monkeypatch, capsys):
         return 1, "meerdere templates voor soort='tropaar' toon=4: a, b."
 
     monkeypatch.setattr(fix_mod, "load_fixlist", lambda: load_fixlist(path))
+    monkeypatch.setattr(fix_mod, "FIXLIST_PATH", path)
     monkeypatch.setattr(
         fix_mod,
         "save_fixlist",
@@ -439,6 +442,7 @@ def test_fix_verbose_writes_detail_log(tmp_path: Path, monkeypatch, capsys):
 
     open_orig = fix_mod._open_fix_log
     monkeypatch.setattr(fix_mod, "load_fixlist", lambda: load_fixlist(path))
+    monkeypatch.setattr(fix_mod, "FIXLIST_PATH", path)
     monkeypatch.setattr(
         fix_mod,
         "save_fixlist",
@@ -459,7 +463,9 @@ def test_fix_verbose_writes_detail_log(tmp_path: Path, monkeypatch, capsys):
 
 def test_fix_volgorde_pdf_na_producten() -> None:
     """pdf moet ná de producten (anders is de pdf direct weer stale)."""
-    mk = lambda c: FixItem(id=f"{c}:x", checker=c, summary="s", fix_cmd="c")
+    def mk(c):
+        return FixItem(id=f"{c}:x", checker=c, summary="s", fix_cmd="c")
+
     items = [mk("pdf"), mk("audio"), mk("mvsa"), mk("vsa"), mk("mxl-contract")]
     assert [i.checker for i in sorted(items, key=fix_sort_key)] == [
         "vsa",

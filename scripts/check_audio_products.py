@@ -11,9 +11,7 @@ Schrijft ``data/audio-product-status.json``. Exit 1 bij problemen tenzij
 from __future__ import annotations
 
 import argparse
-import json
 import os
-import sys
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
@@ -357,4 +355,6 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    import vangnet_hulp
+
+    raise SystemExit(vangnet_hulp.run(main, command="check_audio_products"))

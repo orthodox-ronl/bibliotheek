@@ -7,4 +7,4 @@ automatische_inhoud: false
 ---
 
 {{< kop >}}{{< param title >}}{{< /kop >}}
-{{< bieb id="onder-uwe-hoede/default/pancakescrawlspace" />}}
+{{< bieb id="onder-uwe-hoede/default/groningen" />}}

@@ -17,7 +17,7 @@ def _view_block(html: str, modus: str) -> str:
     if modus == "beide":
         m = re.search(
             r'data-translit-for-modus="beide"[^>]*>(.*?)</div>\s*'
-            r'<div class="score-scherm score-scherm--osmg"',
+            r'</div>\s*\{\{-\s*end\s*-\}\}\s*\{\{-\s*range \(slice \(dict "scherm" "noten"',
             html,
             flags=re.S,
         )
@@ -49,17 +49,41 @@ class HybridTranslitViewTests(unittest.TestCase):
         )
         self.assertRegex(
             block,
-            r"\{\{\-\s*if\s+\$musicSvgsTranslitCyrl\s*\-\}\}",
+            r"if and \$musicSvgsTranslitCyrl \$musicSvgs",
         )
 
     def test_beide_view_prefers_translit_beide_svg(self) -> None:
         html = PARTIAL.read_text(encoding="utf-8")
         block = _view_block(html, "beide")
-        self.assertRegex(
-            block,
-            r"\{\{\-\s*if\s+\$musicSvgsTranslitBeide\s*\-\}\}",
-            msg="Beide knoppen op hybride: eerst .translit.svg",
+        self.assertIn("$musicSvgsTranslitBeide", block)
+        self.assertIn('"modus" "beide"', block)
+        partial = (REPO / "layouts" / "partials" / "score-translit-svgs.html").read_text(
+            encoding="utf-8"
         )
+        self.assertIn(
+            'slice ".translit.svg" ".translit-latn.svg" ".translit-cyrl.svg"',
+            partial,
+            msg="Beide knoppen: eerst .translit.svg, dan latn, dan cyrl",
+        )
+
+    def test_blad_zonder_translit_plaatje_blijft_zichtbaar(self) -> None:
+        """Een handmatig .print.mscz.svg naast een .vsa.svg met translit verdwijnt niet."""
+        html = PARTIAL.read_text(encoding="utf-8")
+        for modus in ("latn", "cyrl", "beide"):
+            self.assertIn(f'"svgs" $musicSvgs "modus" "{modus}"', html)
+        partial = (REPO / "layouts" / "partials" / "score-translit-svgs.html").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("$gekozen := .", partial)  # standaard: het kale plaatje zelf
+
+    def test_noten_paneel_alleen_met_plaatje(self) -> None:
+        """Geen leeg Noten-paneel (bv. handmatig print-blad): standaard-SVG blijft staan."""
+        html = PARTIAL.read_text(encoding="utf-8")
+        self.assertRegex(
+            html,
+            r'\{\{-\s*if \$kaal -\}\}\n<div class="score-scherm score-scherm--\{\{ \.scherm \}\}"',
+        )
+        self.assertNotIn("score-scherm-missing\">{{ .leeg }}", html)
 
     def test_translit_svg_not_classified_as_nls(self) -> None:
         """``.translit.svg`` mag niet in de nls-lijst belanden (HasSuffix-val)."""

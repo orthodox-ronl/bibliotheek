@@ -1,0 +1,9 @@
+{{- /* Bestandsformaat met uitleg-popup en link naar de formaatpagina in VSA-tooling:
+       {{< formaat "score-ir" >}}  of  {{< formaat "svg" "lied.mvsa.svg" >}}.
+       Gegevens: data/formaten.yaml (naam, uitleg, doc = pad onder docs/ zonder .md). */ -}}
+{{- $id := .Get 0 -}}
+{{- $f := index hugo.Data.formaten $id -}}
+{{- if not $f -}}{{- errorf "formaat %q staat niet in data/formaten.yaml (%s)" $id .Position -}}{{- end -}}
+{{- $tekst := or (.Get 1) $f.naam -}}
+{{- $url := printf "%s%s/" site.Params.linksVsaTooling $f.doc -}}
+<a class="uitleg formaat" href="{{ $url }}" title="{{ replace ($f.uitleg | plainify) "`" "" }}"><code>{{ $tekst }}</code></a>

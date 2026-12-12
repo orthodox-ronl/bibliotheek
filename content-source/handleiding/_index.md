@@ -25,10 +25,16 @@ Detail: [Wat heb je nodig](start/wat-heb-je-nodig/).
 | [Start](start/) | Beginnende beheerder: programma’s, mappen, woorden, model bibliotheek/koormap |
 | [Levenscyclus](start/levenscyclus/) | Werkbank vs catalogus: status per uitvoeringsvorm, overgang, scripts |
 | [Werktrajecten](werktrajecten/) | Per productpijplijn: waartoe, eindresultaat, wanneer wel/niet |
-| [Partituur](partituur/) | Stapsgewijze HOW in MuseScore |
-| [VSA](vsa/) | HOW: `.vsa` schrijven |
+| [Welk brontype?](welk-brontype/) | Keuzehulp: wat heb je, welke sectie hoort erbij |
+| [Zoeken in de handleiding](start/zoeken-in-de-handleiding/) | Zoeken op woorden en op syntax zoals `@tekst` of `{{</* bieb */>}}`, met categorieen |
+| [Overzichten](start/overzichten/) | De automatische lijsten voor beheerders: werkbank, voorzien, ongerefereerd, oefenbaar |
+| [Frontmatter-sleutels](start/frontmatter-sleutels/) | Alle sleutels bovenin een bestand (`weergave:`, `soort:`, ...): wat ze doen en welke waarden mogen |
+| [Begrippen](begrippen/) | Woorden uit de handleiding in gewone taal |
+| [VSA](vsa/), [mvsa](mvsa/), [MuseScore](mscz/), [MusicXML](mxl/), [Handmatig](handmatig/), [Tekstblad](tekstblad/) | Per brontype: maken, binnenhalen, omzetten, publiceren, naslag |
+| [Omzetten: van-naar](omzetten/) | Alle omzettingen tussen bestandsvormen |
 | [Publiceren](publiceren/) | Opnemen met `bieb accepteer`, koormap-slot, publicatiestatus |
 | [Scripts](scripts/) | Man-pages van `scripts\….cmd` |
+| [Wat doet de CI](ci/) | Welke controles GitHub automatisch draait, en welke knoppen de UI-tests bedienen |
 
 **Bibliotheek** = catalogus van oefenbestanden. **Koormap** = geordende
 route (nu vooral de Hemelum-liturgiemap) met slots die via `bieb`

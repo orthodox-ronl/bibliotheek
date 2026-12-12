@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "tropaar-zaterdag-gestorvenen-toon-2-hemelum.vsa",
   "bron_sha256": "cb23d86c0dff1f5ff3723d1f779dc80ecac3a5a8b2e87d7d98bd0dcff1633c9d",
-  "generated_at": "2026-11-27T15:29:43+00:00",
+  "invoer": {
+    "bron": "cb23d86c0dff1f5ff3723d1f779dc80ecac3a5a8b2e87d7d98bd0dcff1633c9d",
+    "woorden": "e36378bd2502f5def843f9a4cf973a6691c686203cacff3166b7aeae37ef5a11",
+    "template": "a24b7090ac0f6c5352442ecd3b5b96deaa0ee647839b2da5c03766e92ff2e2b8",
+    "recept": 2,
+    "sha256": "792b2e8c67abbf485a3801736e688ce01650cf7bd8faa5b95e6b68cb2fced0e8"
+  },
+  "generated_at": "2026-12-07T08:55:00+00:00",
   "products": {
     "lyrics": {
       "file": "tropaar-zaterdag-gestorvenen-toon-2-hemelum.vsa.lyrics.txt",
@@ -19,15 +26,20 @@
       "sha256": "604fb0a06b0e487e24163c92f9fac45b35ea4e5f4d7ede72ed5366b9ccf133ad",
       "generated_at": "2026-11-24T12:20:16+00:00"
     },
+    "mxl": {
+      "file": "tropaar-zaterdag-gestorvenen-toon-2-hemelum.vsa.mxl",
+      "sha256": "6d56907b90ca6c470efd3324d4eddd24765d693a9167b92fcf4b57ac990888f8",
+      "generated_at": "2026-12-07T08:55:00+00:00"
+    },
     "svg": {
       "file": "tropaar-zaterdag-gestorvenen-toon-2-hemelum.vsa.svg",
       "sha256": "30fa5435db45980e2399e1e924149225e4b76f46432ccce0272e3a2fe0c86ea8",
-      "generated_at": "2026-11-27T15:29:43+00:00"
+      "generated_at": "2026-12-03T21:44:10+00:00"
     },
     "svg-translit-cyrl": {
       "file": "tropaar-zaterdag-gestorvenen-toon-2-hemelum.vsa.translit-cyrl.svg",
-      "sha256": "1aaa452d8d127a93e23bae162a1a0797d978bb54620a998eb625f996587742f1",
-      "generated_at": "2026-11-27T15:23:30+00:00"
+      "sha256": "91648230a2f9f4727df2a93b31a3405b4512150328b258303663ad469ff1d988",
+      "generated_at": "2026-12-03T21:44:10+00:00"
     }
   }
 }

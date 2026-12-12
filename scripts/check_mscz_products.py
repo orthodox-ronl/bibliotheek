@@ -11,9 +11,7 @@ Schrijft ``data/mscz-product-status.json``. Exit 1 bij problemen tenzij
 from __future__ import annotations
 
 import argparse
-import json
 import os
-import sys
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
@@ -38,7 +36,7 @@ from sync_mscz_products import (
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 STATUS_PATH = REPO_ROOT / "data" / "mscz-product-status.json"
-FIX_PAGE = "/handleiding/partituur/5-pdf-en-coria/"
+FIX_PAGE = "/handleiding/mscz/pdf-en-coria/"
 
 
 @dataclass
@@ -296,4 +294,6 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    import vangnet_hulp
+
+    raise SystemExit(vangnet_hulp.run(main, command="check_mscz_products"))

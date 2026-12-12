@@ -1,0 +1,30 @@
+{{- /*
+  Plaatjes voor één translit-stand van het standaard-SVG-paneel.
+  Per kaal plaatje (.svg) het translit-zusje als dat bestaat, anders het kale
+  plaatje zelf. Zo verdwijnt een stuk zonder translit-plaatje (bv. een handmatig
+  .print.mscz.svg naast een .vsa.svg met translit) nooit uit beeld.
+  Context: dict "svgs" (kale plaatjes), "modus" ("latn"|"cyrl"|"beide"),
+  "alle" (alle translit-URL's van dit blad).
+*/ -}}
+{{- $alle := .alle -}}
+{{- $kandidaten := slice ".translit-latn.svg" -}}
+{{- if eq .modus "cyrl" -}}
+  {{- $kandidaten = slice ".translit-cyrl.svg" -}}
+{{- else if eq .modus "beide" -}}
+  {{- $kandidaten = slice ".translit.svg" ".translit-latn.svg" ".translit-cyrl.svg" -}}
+{{- end -}}
+{{- $uit := slice -}}
+{{- range .svgs -}}
+  {{- $gekozen := . -}}
+  {{- $basis := strings.TrimSuffix ".svg" . -}}
+  {{- $gevonden := false -}}
+  {{- range $kandidaten -}}
+    {{- $url := printf "%s%s" $basis . -}}
+    {{- if and (not $gevonden) (in $alle $url) -}}
+      {{- $gekozen = $url -}}
+      {{- $gevonden = true -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $uit = $uit | append $gekozen -}}
+{{- end -}}
+{{- return $uit -}}

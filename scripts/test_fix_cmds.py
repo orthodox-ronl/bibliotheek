@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-from pathlib import Path
 
 from fix_cmds import (
     REPO_ROOT,
@@ -39,7 +38,7 @@ def test_products_only_invalid_picks_kind():
 
 
 def test_coria_source_for_mxl():
-    mxl = Path(r"C:\tmp\lied.mvsa.mxl")
+    mxl = REPO_ROOT / "tmp" / "lied.mvsa.mxl"
     src = coria_source_for_mxl(mxl)
     assert src is not None
     assert src.name == "lied.mvsa"
@@ -48,7 +47,7 @@ def test_coria_source_for_mxl():
 def test_import_mvsa_fix_cmd():
     mscz = REPO_ROOT / "content-source" / "catalogus" / "a" / "a.mscz"
     cmd = import_mvsa_fix_cmd(mscz)
-    assert cmd == rf"scripts\import-mvsa.cmd catalogus\a\a.mscz"
+    assert cmd == r"scripts\import-mvsa.cmd catalogus\a\a.mscz"
 
 
 def test_is_products_fix_cmd():

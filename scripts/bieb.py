@@ -54,7 +54,7 @@ def _load_handler(canonical: str):
             f"FAIL: bieb kan module {mod_name!r} niet laden: {exc}\n"
             "Oplossing: zorg dat alle bestanden onder scripts\\ bij dezelfde "
             "versie horen (niet half gekopieerd tussen mappen). "
-            "Werk scripts\\catalogus.py en de bieb_*.py bij vanuit één checkout, "
+            "Werk scripts\\catalogus_root.py en de bieb_*.py bij vanuit één checkout, "
             "of vraag na.",
             file=sys.stderr,
         )

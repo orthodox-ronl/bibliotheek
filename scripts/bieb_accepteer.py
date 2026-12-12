@@ -6,7 +6,7 @@ die niet in de bibliotheek horen.
 
 Niet in check. Geen volledige muzikale opkuis; wel poorten (id, formaat,
 vsa validate). Zie scripts/h.cmd bieb-accepteer en de handleiding
-publiceren/1-opnemen-in-catalogus.
+publiceren/opnemen-in-catalogus.
 """
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bieb_fs  # noqa: E402
-from catalogus import (  # noqa: E402
+from catalogus_root import (  # noqa: E402
     leaf_url_regel,
     CATALOGUS_ROOT,
     REPO_ROOT,
@@ -75,7 +75,7 @@ def _fm_value(text: str, key: str) -> str | None:
 
 def default_title(ident: str) -> str:
     """Leaf-titel uit id (compat); zie ``catalogus.derived_leaf_title_from_id``."""
-    from catalogus import derived_leaf_title_from_id
+    from catalogus_root import derived_leaf_title_from_id
 
     return derived_leaf_title_from_id(ident)
 
@@ -88,7 +88,6 @@ def classify_source(path: Path) -> str:
     """Geef soort: partituur_mscz | print_mscz | vsa | mvsa | tekstblad | pdf | mxl | refuse:..."""
     if not path.is_file():
         return f"refuse:bestaat niet ({path})"
-    name = path.name.lower()
     if is_print_mscz(path):
         return "print_mscz"
     if is_tekstblad_md(path):

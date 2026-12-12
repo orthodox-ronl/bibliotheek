@@ -10,19 +10,19 @@ from __future__ import annotations
 
 import os
 import re
-import sys
 import zipfile
 from pathlib import Path
 
-from catalogus import uiterlijk_id
+from catalogus_root import uiterlijk_id
 from sync_mscz_products import collect_mscz, is_print_mscz
 from sync_vsa_products import folder_is_handmatig
+from vangnet_hulp import meld_fout
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_ROOT = REPO_ROOT / "content-source" / "catalogus"
 _BIB_ID_LABEL = "Bibliotheek-id:"
 _ID_PART = re.compile(r"^[a-z0-9_-]+$")
-FIX_PAGE = "/handleiding/partituur/3-standaard-mscz/"
+FIX_PAGE = "/handleiding/mscz/standaard-mscz/"
 
 
 def _running_in_ci() -> bool:
@@ -129,7 +129,13 @@ def _fix(mscz: Path, expected: str) -> None:
             bibliotheek_id=expected,
         )
     except MsczPartituurError as exc:
-        raise SystemExit(f"{mscz}: ERROR: {exc}") from exc
+        meld_fout(
+            "VSA-TOOL-BESTAND",
+            str(exc),
+            "Open het bestand in MuseScore en controleer het, of maak het opnieuw.",
+            pad=str(mscz),
+        )
+        raise SystemExit(1) from exc
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -178,7 +184,11 @@ def main(argv: list[str] | None = None) -> int:
     try:
         root = resolve_user_path(args.root, repo_root=REPO_ROOT)
     except InputPathError as exc:
-        print(f"FAIL: {exc}", file=sys.stderr)
+        meld_fout(
+            "VSA-TOOL-NIET-GEVONDEN",
+            str(exc),
+            "Geef een bestaande map of laat het standaardpad staan.",
+        )
         return 1
     items = collect_basispartituren(root)
     write = not args.check_only and not _running_in_ci()
@@ -224,4 +234,6 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    import vangnet_hulp
+
+    raise SystemExit(vangnet_hulp.run(main, command="ensure_bibliotheek_id"))

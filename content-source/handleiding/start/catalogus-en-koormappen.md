@@ -80,7 +80,7 @@ bladtitel; anders uit de mapnaam. Bij elk muziekblok: tip-icoon **♪** voor
 **Oefenen** / **Beluisteren** van **dat** stuk. **Oefenen** opent Coria
 met de gewone of de translit-MusicXML, automatisch volgens de
 translit-knoppen (geen keuze «gewoon / translit» in het ♪-menu).
-Boven de muziek, naast **VSA | Partituur**, staat de knop **Inzet**: de eerste noot van sopraan, alt,
+Boven de muziek, naast **♪**, staat de knop **Inzet**: de eerste noot van sopraan, alt,
 tenor en bas klinkt na elkaar. Dit werkt bij VSA-notatie en bij
 partituren. Bij een stuk met alleen een `.vsa` heet de knop
 **Inzet 1 stem** en klinkt alleen de beginnoot van de melodie.
@@ -173,7 +173,7 @@ Elke catalogus-pagina (`_index.md` of leaf-`index.md`) heeft minstens:
 | ---------------------- | --------------------------------------------------------------------------------------------------------------- |
 | `publicatiestatus`     | Wat koorleden mogen verwachten (`voorzien` / `concept` / `reviewable` / `productie`)                            |
 | `automatische_inhoud`  | Sectie: meestal `true` (kindlijst). Leaf: altijd `false` (score via `bieb`)                                     |
-| `gebreken`             | Optioneel op leaf, variant- of zangstuk-`_index`: ernstige gebreken; overerft naar leaves ([Status en check](../../publiceren/2-status-en-check/)) |
+| `gebreken`             | Optioneel op leaf, variant- of zangstuk-`_index`: ernstige gebreken; overerft naar leaves ([Status en check](../../publiceren/status-en-check/)) |
 | `gebreken_toelichting` | Optioneel bij `gebreken`: korte uitleg; dichtstbijzijnde wint                                                   |
 
 Ids komen uit het **pad** (`zangstuk/variant/uitvoeringsvorm`). Tooling en
@@ -233,7 +233,7 @@ Extra bij (enige) `default`/`standaard`:
 `scripts\check.cmd` (met `--strict`: hard) controleert via
 `check_catalogus_leaf_titles` dat
 `data/uitvoeringsvorm-link-titles.yaml` gelijk blijft aan de labels in
-`scripts/catalogus.py` (Hugo en Python dezelfde namen). Geen eis meer op
+`scripts/catalogus_root.py` (Hugo en Python dezelfde namen). Geen eis meer op
 handmatige leaf-`title`.
 
 Nog **niet** door `check`: een volledig frontmatter-schema of verplichte

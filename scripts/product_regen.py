@@ -240,7 +240,7 @@ KIND_HELP = {
     "vsa": ".vsa.svg + .vsa.mvsa (+ cascade mvsa)",
     "mscz": ".mscz.mxl + .mscz.svg",
     "tekstblad": ".tekstblad.scherm.html + block-SVG’s bij ::: vsa-notatie",
-    "mvsa": ".mvsa.mxl + .mvsa.svg + score-ir/from-ir",
+    "mvsa": ".mvsa.mxl + .mvsa.svg + from-ir",
     "import": "bestaande .mscz.mvsa-siblings",
     "audio": "preview-.mp3",
     "lyrics": ".lyrics.txt zoektekst",

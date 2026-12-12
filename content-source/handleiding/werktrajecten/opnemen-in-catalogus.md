@@ -64,7 +64,7 @@ horen bij [Basispartituur](../basispartituur/) of [VSA](../vsa/).
 > **Let op:** opkuisen is fase-afhankelijk — in de
 > [Werkbank](../../start/werkbank/) zwaar (Capella → `_werk`), in de
 > [Catalogus](../../start/catalogus/) alleen gericht herstel. HOW’s:
-> [Partituur](../../partituur/) en [VSA](../../vsa/).
+> [Partituur](../../mscz/) en [VSA](../../vsa/).
 
 1. Kopieer het bestand naar
    `content-source\input\<herkomst>\`
@@ -105,11 +105,11 @@ bieb accepteer
    shortcode `bieb` (leesbare `title` + `linkTitle`), en kopieert naar
    de publicatiestam.
 8. Daarna: het juiste publicatiespoor (PDF/Coria of print-PDF), daarna
-   eventueel een [koormap](../../publiceren/1-bladermap/)-slot, daarna
+   eventueel een [koormap](../../publiceren/bladermap/)-slot, daarna
    [Site-build](../site-build/).
 
 Stapsgewijze HOW voor stap 7:
-[Opnemen in de catalogus (Publiceren)](../../publiceren/1-opnemen-in-catalogus/).
+[Opnemen in de catalogus (Publiceren)](../../publiceren/opnemen-in-catalogus/).
 
 ## Automatisch (CI)
 
@@ -130,9 +130,9 @@ productbestanden moet jij lokaal maken en **meecommitten**.
 
 ## Zie ook
 
-- HOW: [Ruw materiaal binnenhalen (Partituur)](../../partituur/1-binnenhalen/)
+- HOW: [Ruw materiaal binnenhalen (Partituur)](../../mscz/ruw-materiaal-binnenhalen/)
   (doorverwijzing; canonieke plek is deze werktrajectpagina)
-- HOW: [Opnemen (Publiceren)](../../publiceren/1-opnemen-in-catalogus/)
+- HOW: [Opnemen (Publiceren)](../../publiceren/opnemen-in-catalogus/)
 - [Zoeken](/overzichten/zoeken/) (bestaand id); [Id-register](/overzichten/id-register/) (Hemelum-naslag)
 - Namen/publicatiecontrole: [Publicatiecontrole](/handleiding/start/publicatiecontrole/)
 

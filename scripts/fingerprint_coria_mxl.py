@@ -14,6 +14,9 @@ Bronnen:
 - content-source/**/*.mxl (niet input/) — page-bundle Coria-.mxl
 - static/mxl/** (legacy/extra, niet static/mxl/c/)
 - static/vsa/mxl/** (later: vsa musicxml)
+- generated/proef/content/** (proefproducten van ``scripts\\bekijk.cmd``; alleen
+  namen die niet in content-source staan, anders breekt de lokale site op een
+  nieuw stuk zonder officiële ``.mxl``)
 """
 
 from __future__ import annotations
@@ -32,6 +35,7 @@ DATA_FILE = REPO_ROOT / "data" / "coria-fp.json"
 PUBLIC_BASE_FILE = REPO_ROOT / "data" / "coria-public-base.json"
 DEST_ROOT = REPO_ROOT / "static" / "mxl" / "c"
 CONTENT_SOURCE = REPO_ROOT / "content-source"
+PROEF_CONTENT = REPO_ROOT / "generated" / "proef" / "content"
 URL_PREFIX = "mxl/c"
 SUFFIXES = {".mxl", ".musicxml"}
 SOURCE_TREES = (
@@ -199,15 +203,17 @@ def _iter_source_files() -> list[tuple[str, Path]]:
         seen_keys.add(key)
         files.append((key, path))
 
-    if CONTENT_SOURCE.is_dir():
-        for path in sorted(CONTENT_SOURCE.rglob("*")):
+    # content-source eerst: bij dezelfde naam telt het officiële bestand.
+    for tree in (CONTENT_SOURCE, PROEF_CONTENT):
+        if not tree.is_dir():
+            continue
+        for path in sorted(tree.rglob("*")):
             if not path.is_file() or path.suffix.lower() not in SUFFIXES:
                 continue
-            relative = path.relative_to(CONTENT_SOURCE)
+            relative = path.relative_to(tree)
             if "input" in relative.parts:
                 continue
-            key = f"mxl/{relative.as_posix()}".replace("/", "__")
-            add(key, path)
+            add(content_key(relative.as_posix()), path)
 
     for root, prefix in SOURCE_TREES:
         if not root.is_dir():
@@ -224,9 +230,56 @@ def _iter_source_files() -> list[tuple[str, Path]]:
     return files
 
 
+def content_key(relative: str) -> str:
+    """Sleutel in ``coria-fp.json`` voor een bestand onder content-source."""
+    return f"mxl/{relative}".replace("/", "__")
+
+
+def add_missing(
+    files: list[tuple[str, Path]], *, data_file: Path, dest_root: Path
+) -> int:
+    """Zet ontbrekende sleutels erbij (voor ``bekijk`` terwijl de site draait).
+
+    Bestaande sleutels blijven zoals ze zijn. Zonder ``coria-fp.json`` gebeurt
+    niets: ``serve`` maakt dat bestand zelf, inclusief de proefmap.
+    """
+    try:
+        mapping = json.loads(data_file.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return 0
+    from cli_style import atomic_write_bytes, atomic_write_json
+
+    added = 0
+    for key, path in files:
+        if key in mapping or path.suffix.lower() not in SUFFIXES:
+            continue
+        payload = _payload_for_coria(path)
+        fp = _fingerprint(payload)
+        dest_root.mkdir(parents=True, exist_ok=True)
+        atomic_write_bytes(dest_root / f"{fp}.musicxml", payload)
+        mapping[key] = f"{URL_PREFIX}/{fp}.musicxml"
+        added += 1
+    if added:
+        atomic_write_json(data_file, mapping, sort_keys=True)
+    return added
+
+
+def remove_obsolete(dest_root: Path, keep: set[str]) -> None:
+    """Verwijder alleen wat niet meer nodig is.
+
+    Niet de hele map wissen en opnieuw vullen: draait ``serve`` ernaast, dan
+    krijgt Hugo honderden wijzigingen tegelijk te verwerken.
+    """
+    for path in dest_root.iterdir():
+        if path.name in keep:
+            continue
+        if path.is_dir():
+            shutil.rmtree(path)
+        else:
+            path.unlink()
+
+
 def main() -> int:
-    if DEST_ROOT.exists():
-        shutil.rmtree(DEST_ROOT)
     DEST_ROOT.mkdir(parents=True, exist_ok=True)
 
     mapping: dict[str, str] = {}
@@ -239,6 +292,8 @@ def main() -> int:
 
             atomic_write_bytes(target, payload)
         mapping[key] = f"{URL_PREFIX}/{fp}.musicxml"
+
+    remove_obsolete(DEST_ROOT, {Path(url).name for url in mapping.values()})
 
     from cli_style import atomic_write_json
 
@@ -253,4 +308,6 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    import vangnet_hulp
+
+    raise SystemExit(vangnet_hulp.run(main, command="fingerprint_coria_mxl"))

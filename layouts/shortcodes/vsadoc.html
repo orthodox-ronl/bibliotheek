@@ -1,0 +1,7 @@
+{{- /* Link naar een document in VSA-tooling: {{< vsadoc "specification-mvsa/keywords" "keywords.md" >}}
+       of met anker: {{< vsadoc "specification-mvsa/keywords" "@tekst" "tekst" >}}.
+       Pad = pad onder docs/ zonder .md. */ -}}
+{{- $pad := .Get 0 -}}
+{{- $tekst := or (.Get 1) $pad -}}
+{{- $anker := .Get 2 -}}
+<a class="vsadoc" href="{{ site.Params.linksVsaTooling }}{{ $pad }}/{{ if $anker }}#{{ $anker }}{{ end }}">{{ $tekst }}</a>

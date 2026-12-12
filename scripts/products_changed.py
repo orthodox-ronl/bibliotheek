@@ -148,6 +148,8 @@ def kinds_for_source(rel: str) -> tuple[str, ...] | None:
         return ("import",)
     if name.endswith(".mvsa"):
         return ("mvsa", "audio", "lyrics")
+    if name.endswith(".mvsa.vsa"):
+        return None  # afgeleid van de .mvsa
     if name.endswith(".vsa"):
         return ("vsa", "audio", "lyrics")
     if name.endswith(".mscz"):
@@ -448,4 +450,6 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    import vangnet_hulp
+
+    raise SystemExit(vangnet_hulp.run(main, command="products_changed"))

@@ -16,7 +16,7 @@ import argparse
 import re
 from pathlib import Path
 
-from score_filenames import is_derived_mscz, is_print_mscz, is_vsa_source
+from score_filenames import is_afgeleide_vsa, is_derived_mscz, is_print_mscz, is_vsa_source
 
 REPO = Path(__file__).resolve().parents[1]
 CONTENT = REPO / "content-source"
@@ -167,7 +167,7 @@ def render_svgs(*, verbose: bool) -> int:
         if msczs:
             continue
         for vsa in sorted(folder.glob("*.vsa")):
-            if not is_vsa_source(vsa):
+            if not is_vsa_source(vsa) or is_afgeleide_vsa(vsa):
                 continue
             rel = vsa.relative_to(CONTENT).with_suffix(".svg")
             dest = SVG_ROOT / rel
@@ -219,4 +219,6 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    import vangnet_hulp
+
+    raise SystemExit(vangnet_hulp.run(main, command="sync_oefenhoek_index"))

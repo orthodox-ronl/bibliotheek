@@ -3,7 +3,9 @@
 
   Context: dict "score" (Page), optioneel "viewer" (pagina van de shortcode),
   optioneel "position" (shortcode-Position), optioneel "sectie" (@sectie-id),
-  optioneel "weergave" (vsa|partituur van bieb/muziek).
+  optioneel "weergave" (vsa|partituur|noten-vsa|musescore; musescore opent nu als
+  partituur), optioneel "schrift"
+  (latn|cyrl van bieb/muziek: alleen de .vsa, vast in dat schrift).
 */ -}}
 {{- $p := .score -}}
 {{- $viewer := or .viewer $p -}}
@@ -39,6 +41,7 @@
     {{- end -}}
   {{- end -}}
   {{- range $p.Resources.Match "*.vsa" -}}
+    {{- if strings.HasSuffix (lower .Name) ".mvsa.vsa" -}}{{- continue -}}{{- end -}}
     {{- $text := "" -}}
     {{- if $dir -}}
       {{- $srcPath := printf "content-source/%s/%s" $dir .Name -}}
@@ -56,12 +59,14 @@
   {{- end -}}
 {{- end -}}
 <div class="score-bundle score-uitlijning-{{ .uitlijning | default "links" }}">
-{{ partial "oefenhoek-score-acties.html" (dict "score" $p "viewer" $viewer "position" .position) }}
 {{- /*
-  Scherm: SVG (default) en OSMG (experimenteel, from-ir) naast elkaar.
-  Translit (§5a): sibling-SVG’s `.translit-latn.svg` / `.translit-cyrl.svg`
-  in het SVG-paneel; niet via OSMG. Keuze SVG|OSMG via {}-menu →
-  localStorage. Print/blad: index.md.pdf (+ translit-PDF’s) in de nav.
+  Scherm (schermpartituur §2.1/§2.2): hooguit drie standen per stuk.
+  - VSA: het .vsa-plaatje (of de VSA-weergave op verzoek, of een handmatig
+    print-blad), met translit-siblings.
+  - Noten / Noten + VSA: eigen muziekrenderer (bouwresultaat static/scherm/,
+    scripts/build_scherm_svg.py; bron volgens score-noten-bron.html).
+  Geen MuseScore-plaatjes. Keuze via het {}-menu, voor de hele pagina.
+  Print/blad: index.md.pdf (+ standen en translit-PDF's) in de nav.
 */ -}}
 {{- $pdf := "" -}}
 {{- $fromIrPlain := slice -}}
@@ -74,7 +79,7 @@
 {{- $vsas := slice -}}
 {{- $hasMscz := false -}}
 {{- /* SVG: kale siblings vs translit-latn/cyrl/beide (.translit.svg).
-       from-ir: alleen kale (OSMG). Met sectie: alleen ``*.mvsa@sectie.svg`` /
+       from-ir: alleen kale (Inzet-knop). Met sectie: alleen ``*.mvsa@sectie.svg`` /
        ``*.mvsa@sectie.from-ir.musicxml``. */ -}}
 {{- $sectieSvgSuffix := "" -}}
 {{- $sectieFromIrSuffix := "" -}}
@@ -204,11 +209,77 @@
     {{- end -}}
   {{- end -}}
 {{- end -}}
+{{- /* VSA-weergave op verzoek (schermpartituur §2.1a): {stam}.mvsa.vsa.* telt
+       alleen op een plek die om vsa of schrift= vraagt en geen eigen .vsa
+       heeft; dan tellen alleen die plaatjes. Overal elders doen ze niet mee. */ -}}
+{{- $gevraagd := lower (strings.TrimSpace (printf "%s" (.weergave | default ($p.Params.weergave | default "")))) -}}
+{{- $eigenVsa := false -}}
+{{- $opVerzoekAanwezig := false -}}
+{{- range $musicSvgs -}}
+  {{- $n := lower . -}}
+  {{- if strings.Contains $n ".mvsa.vsa." -}}
+    {{- $opVerzoekAanwezig = true -}}
+  {{- else if and (strings.HasSuffix $n ".vsa.svg") (not (strings.Contains $n ".vsa.mvsa.")) -}}
+    {{- $eigenVsa = true -}}
+  {{- end -}}
+{{- end -}}
+{{- $opVerzoek := false -}}
+{{- if and (not $sectie) (not $eigenVsa) $opVerzoekAanwezig (or .schrift (eq $gevraagd "vsa")) -}}
+  {{- $opVerzoek = true -}}
+{{- end -}}
+{{- $houd := slice -}}
+{{- range $musicSvgs -}}{{- if eq (strings.Contains (lower .) ".mvsa.vsa.") $opVerzoek -}}{{- $houd = $houd | append . -}}{{- end -}}{{- end -}}
+{{- $musicSvgs = $houd -}}
+{{- $houd = slice -}}
+{{- range $musicSvgsTranslitLatn -}}{{- if eq (strings.Contains (lower .) ".mvsa.vsa.") $opVerzoek -}}{{- $houd = $houd | append . -}}{{- end -}}{{- end -}}
+{{- $musicSvgsTranslitLatn = $houd -}}
+{{- $houd = slice -}}
+{{- range $musicSvgsTranslitCyrl -}}{{- if eq (strings.Contains (lower .) ".mvsa.vsa.") $opVerzoek -}}{{- $houd = $houd | append . -}}{{- end -}}{{- end -}}
+{{- $musicSvgsTranslitCyrl = $houd -}}
+{{- $houd = slice -}}
+{{- range $musicSvgsTranslitBeide -}}{{- if eq (strings.Contains (lower .) ".mvsa.vsa.") $opVerzoek -}}{{- $houd = $houd | append . -}}{{- end -}}{{- end -}}
+{{- $musicSvgsTranslitBeide = $houd -}}
+{{- $houd = slice -}}
+{{- range $vsas -}}{{- if not (strings.HasSuffix (lower .) ".mvsa.vsa") -}}{{- $houd = $houd | append . -}}{{- end -}}{{- end -}}
+{{- $vsas = $houd -}}
 {{- if and $sectie (eq (len $musicSvgs) 0) (eq (len $fromIrPlain) 0) -}}
   {{- errorf "%s: geen sectie-product voor @sectie %q (verwacht sibling *.mvsa@%s.svg of *.mvsa@%s.from-ir.musicxml). Oplossing: scripts\\products.cmd --kinds mvsa (genereert alleen gerefereerde secties)." $loc $sectie $sectie $sectie -}}
 {{- end -}}
 {{- $staticSvgs := slice -}}
 {{- $fromIrAny := $fromIrPlain -}}
+{{- /* Eigen muziekrenderer: static/scherm/<dir>/<stam>.eigen-notes.svg en
+       .eigen-vsa-notes.svg (+ .translit-latn/cyrl/beide.svg), naast elke
+       kale .svg (of @sectie.svg). Zie partial score-eigen-plaatjes.html. */ -}}
+{{- $eigenNoten := slice -}}
+{{- $eigenVsaNoten := slice -}}
+{{- $notenSvgs := slice -}}
+{{- if and $dir (not .schrift) -}}
+  {{- with partial "score-noten-bron.html" (dict "dir" $dir "sectie" $sectie) -}}
+    {{- $notenSvgs = slice (printf "%s.svg" .) -}}
+  {{- end -}}
+  {{- $eigenNoten = partial "score-eigen-plaatjes.html" (dict "dir" $dir "svgs" $notenSvgs "beeld" "notes" "modus" "uit") -}}
+  {{- $eigenVsaNoten = partial "score-eigen-plaatjes.html" (dict "dir" $dir "svgs" $notenSvgs "beeld" "vsa-notes" "modus" "uit") -}}
+{{- end -}}
+{{- /* Stand VSA: alleen VSA-plaatjes (.vsa.svg, .mvsa.vsa.svg) en een handmatig
+       print-blad, met hun translit-siblings. Geen MuseScore-plaatjes
+       (.mvsa.svg, .vsa.mvsa.svg, .mscz.svg, @sectie). */ -}}
+{{- $lijsten := dict "kaal" $musicSvgs "latn" $musicSvgsTranslitLatn "cyrl" $musicSvgsTranslitCyrl "beide" $musicSvgsTranslitBeide -}}
+{{- $gefilterd := dict -}}
+{{- range $k, $lijst := $lijsten -}}
+  {{- $houd := slice -}}
+  {{- range $lijst -}}
+    {{- $n := lower (path.Base .) -}}
+    {{- $isVsa := and (or (strings.HasSuffix $n ".vsa.svg") (strings.Contains $n ".vsa.translit")) (not (strings.Contains $n ".vsa.mvsa.")) -}}
+    {{- if and (not (strings.Contains $n "@")) (or $isVsa (strings.Contains $n ".print.")) -}}
+      {{- $houd = $houd | append . -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $gefilterd = merge $gefilterd (dict $k $houd) -}}
+{{- end -}}
+{{- $musicSvgs = index $gefilterd "kaal" -}}
+{{- $musicSvgsTranslitLatn = index $gefilterd "latn" -}}
+{{- $musicSvgsTranslitCyrl = index $gefilterd "cyrl" -}}
+{{- $musicSvgsTranslitBeide = index $gefilterd "beide" -}}
 {{- $musicSvgsTranslitAny := $musicSvgsTranslitLatn | append $musicSvgsTranslitCyrl | append $musicSvgsTranslitBeide -}}
 {{- if and $vsas (not $hasMscz) $dir (not $sectie) -}}
   {{- range $vsas -}}
@@ -217,67 +288,103 @@
     {{- if fileExists $svgFile -}}
       {{- $staticSvgs = $staticSvgs | append (printf "vsa/bladermap/%s" $rel) -}}
     {{- else if and (not $musicSvgs) (not $fromIrAny) -}}
-      {{- warnf "%s: SVG ontbreekt voor %s. Verwacht sibling .vsa.svg naast de .vsa (scripts\\products.cmd --kinds vsa). Zolang die sibling er niet is, zoekt de site ook %s (legacy: scripts\\oefenhoek-index.cmd --svg). Zie /handleiding/vsa/1-vsa-schrijven/." $loc $p.RelPermalink $svgFile -}}
+      {{- warnf "%s: SVG ontbreekt voor %s. Verwacht sibling .vsa.svg naast de .vsa (scripts\\products.cmd --kinds vsa). Zolang die sibling er niet is, zoekt de site ook %s (legacy: scripts\\oefenhoek-index.cmd --svg). Zie /handleiding/vsa/maken-en-wijzigen/." $loc $p.RelPermalink $svgFile -}}
     {{- end -}}
   {{- end -}}
 {{- end -}}
 {{- $alt := partial "display-title.html" $p -}}
-{{- /* Weergave (schermpartituur §2.1): bieb/muziek > blad-index.md > vsa.
-     De laatste bronextensie bepaalt de soort: .vsa.svg / .mvsa.vsa.svg = vsa;
-     .mvsa.svg / .vsa.mvsa.svg / .mscz.svg / from-ir = partituur. */ -}}
-{{- $heeftVsa := gt (len $staticSvgs) 0 -}}
-{{- $heeftPartituur := gt (len $fromIrPlain) 0 -}}
-{{- range $musicSvgs -}}
-  {{- $n := lower . -}}
-  {{- if and (strings.HasSuffix $n ".vsa.svg") (not (strings.Contains $n ".vsa.mvsa.")) -}}
-    {{- $heeftVsa = true -}}
-  {{- else -}}
-    {{- $heeftPartituur = true -}}
-  {{- end -}}
-{{- end -}}
+{{- /* Standen van dit stuk en waarmee het opent (schermpartituur §2.1/§2.2).
+     Zelfde regel als scripts/index_md_pdf.standen:
+     bieb/muziek weergave= > blad-index.md weergave: > VSA als die er is > Noten.
+     vsa → vsa, partituur/musescore → noten, noten-vsa → vsa-noten. */ -}}
+{{- $heeftVsa := or (gt (len $musicSvgs) 0) (gt (len $staticSvgs) 0) -}}
+{{- $heeftNoten := gt (len $eigenNoten) 0 -}}
+{{- $standen := slice -}}
+{{- if $heeftVsa -}}{{- $standen = $standen | append "vsa" -}}{{- end -}}
+{{- if $heeftNoten -}}{{- $standen = $standen | append "noten" "vsa-noten" -}}{{- end -}}
 {{- $vanPlek := lower (strings.TrimSpace (printf "%s" (.weergave | default ""))) -}}
 {{- $vanBlad := lower (strings.TrimSpace (printf "%s" ($p.Params.weergave | default ""))) -}}
-{{- if and $vanBlad (not (in (slice "vsa" "partituur") $vanBlad)) -}}
-  {{- errorf "%s: frontmatter weergave=%q onbekend in %s. Oplossing: kies vsa of partituur." $loc $vanBlad $p.RelPermalink -}}
+{{- $waarden := slice "vsa" "partituur" "noten-vsa" "musescore" -}}
+{{- if and $vanBlad (not (in $waarden $vanBlad)) -}}
+  {{- errorf "%s: frontmatter weergave=%q onbekend in %s. Oplossing: kies vsa, partituur, noten-vsa of musescore." $loc $vanBlad $p.RelPermalink -}}
 {{- end -}}
-{{- $weergave := or $vanPlek $vanBlad "vsa" -}}
-{{- /* Alleen een uitdrukkelijke keuze is een fout als die weergave ontbreekt
-     terwijl de andere er wel is. Een @sectie is altijd partituur: daar telt
-     alleen wat bieb/muziek zelf vraagt. */ -}}
+{{- $naarStand := dict "vsa" "vsa" "partituur" "noten" "musescore" "noten" "noten-vsa" "vsa-noten" -}}
+{{- /* Een @sectie is altijd partituur: daar telt alleen wat bieb/muziek zelf vraagt. */ -}}
 {{- $uitdrukkelijk := $vanPlek -}}
 {{- if and (not $uitdrukkelijk) (not $sectie) -}}
   {{- $uitdrukkelijk = $vanBlad -}}
 {{- end -}}
-{{- if or (and (eq $uitdrukkelijk "vsa") (not $heeftVsa) $heeftPartituur) (and (eq $uitdrukkelijk "partituur") (not $heeftPartituur) $heeftVsa) -}}
-  {{- errorf "%s: weergave %q gevraagd, maar %s heeft die niet. Oplossing: kies de andere weergave of maak het ontbrekende plaatje (scripts\\products.cmd)." $loc $uitdrukkelijk $p.RelPermalink -}}
+{{- $standOpen := "" -}}
+{{- with $uitdrukkelijk -}}
+  {{- $gevraagd := index $naarStand . -}}
+  {{- if in $standen $gevraagd -}}
+    {{- $standOpen = $gevraagd -}}
+  {{- else if and (eq $gevraagd "vsa") $heeftNoten -}}
+    {{- errorf "%s: weergave %q gevraagd, maar %s heeft geen VSA-plaatje. Oplossing: draai scripts\\fix.cmd (maakt het ontbrekende plaatje), of kies een andere weergave." $loc . $p.RelPermalink -}}
+  {{- else if and (ne $gevraagd "vsa") $heeftVsa (not .schrift) -}}
+    {{- warnf "%s: weergave %q gevraagd, maar %s heeft (nog) geen plaatje van de eigen muziekrenderer; het stuk opent in VSA. Oplossing: draai scripts\\build_scherm_svg.py (serve.cmd doet dat ook)." $loc . $p.RelPermalink -}}
+  {{- end -}}
 {{- end -}}
-{{- /* Wisselbaar: beide schermplaatjes (zelfde regel als scripts/weergave.py).
-     De pagina-download telt de stukken in documentvolgorde. */ -}}
-{{- $wisselbaar := false -}}
-{{- if not $sectie -}}
-  {{- $heeftVsaSvg := false -}}
-  {{- $heeftPartSvg := false -}}
-  {{- range $musicSvgs -}}
+{{- if not $standOpen -}}
+  {{- $standOpen = cond $heeftVsa "vsa" "noten" -}}
+{{- end -}}
+{{- /* Vast schrift (koormap-paginataal `schrift=`): alleen het .vsa-plaatje.
+     Het translit-plaatje van een .vsa vervangt de brontekst; staat het stuk al
+     in dat schrift, dan bestaat het niet en telt het gewone .vsa-plaatje. */ -}}
+{{- $schrift := .schrift | default "" -}}
+{{- $vastSvgs := slice -}}
+{{- if $schrift -}}
+  {{- if $sectie -}}
+    {{- errorf "%s: schrift=%q kan niet bij een @sectie (dat is een partituur). Oplossing: laat schrift weg." $loc $schrift -}}
+  {{- end -}}
+  {{- if eq $vanPlek "partituur" -}}
+    {{- errorf "%s: schrift=%q kan niet samen met weergave=\"partituur\". Oplossing: laat een van beide weg." $loc $schrift -}}
+  {{- end -}}
+  {{- $translitSvgs := $musicSvgsTranslitLatn -}}
+  {{- if eq $schrift "cyrl" -}}
+    {{- $translitSvgs = $musicSvgsTranslitCyrl -}}
+  {{- end -}}
+  {{- range $translitSvgs -}}
     {{- $n := lower . -}}
-    {{- if and (strings.HasSuffix $n ".vsa.svg") (not (strings.Contains $n ".vsa.mvsa.")) -}}
-      {{- $heeftVsaSvg = true -}}
-    {{- else -}}
-      {{- $heeftPartSvg = true -}}
+    {{- if and (strings.HasSuffix $n (printf ".vsa.translit-%s.svg" $schrift)) (not (strings.Contains $n ".vsa.mvsa.")) -}}
+      {{- $vastSvgs = $vastSvgs | append . -}}
     {{- end -}}
   {{- end -}}
-  {{- $wisselbaar = and $heeftVsaSvg $heeftPartSvg -}}
-{{- end -}}
-{{- if $wisselbaar -}}
-  {{- $viewer.Store.Add "weergaveWissel" (slice (substr $weergave 0 1)) -}}
+  {{- if not $vastSvgs -}}
+    {{- range $musicSvgs -}}
+      {{- $n := lower . -}}
+      {{- if and (strings.HasSuffix $n ".vsa.svg") (not (strings.Contains $n ".vsa.mvsa.")) -}}
+        {{- $vastSvgs = $vastSvgs | append . -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if not $vastSvgs -}}
+    {{- errorf "%s: schrift=%q gevraagd, maar %s heeft geen .vsa-plaatje. Oplossing: draai scripts\\fix.cmd (bij een stuk met een .mvsa maakt die het plaatje), of laat schrift weg." $loc $schrift $p.RelPermalink -}}
+  {{- end -}}
 {{- end -}}
 {{- /* Welke translit-blad-PDF's horen bij deze pagina (pagina-acties). Zelfde
      regel als scripts/pdf.cmd: een richting bestaat als een muziekstuk op de
      pagina daarvoor een translit-SVG heeft. */ -}}
-{{- if $musicSvgsTranslitLatn -}}
+{{- if and $musicSvgsTranslitLatn (not $schrift) -}}
   {{- $viewer.Store.Add "translitPdf" (slice "latn") -}}
 {{- end -}}
-{{- if $musicSvgsTranslitCyrl -}}
+{{- if and $musicSvgsTranslitCyrl (not $schrift) -}}
   {{- $viewer.Store.Add "translitPdf" (slice "cyrl") -}}
+{{- end -}}
+{{- /* Ook een stuk dat alleen in de eigen notenweergave bestaat (een .mvsa zonder
+       .vsa-plaatje, zoals trisagion 8a-slav) heeft translit-PDF's: de PDF-bouw
+       kijkt naar de gezongen tekst van de bron. Hier: bestaat er een eigen
+       translit-plaatje voor die richting? Zo niet, dan viel de download-knop
+       terug op de PDF zonder translit. */ -}}
+{{- if and $notenSvgs (not $schrift) -}}
+  {{- range $richting := slice "latn" "cyrl" -}}
+    {{- $eigenRichting := partial "score-eigen-plaatjes.html" (dict "dir" $dir "svgs" $notenSvgs "beeld" "notes" "modus" $richting) -}}
+    {{- range $eigenRichting -}}
+      {{- if strings.Contains . (printf ".translit-%s.svg" $richting) -}}
+        {{- $viewer.Store.Add "translitPdf" (slice $richting) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
 {{- end -}}
 {{- /* Knop Inzet (schermpartituur §2.4): vierstemmige from-ir, anders de
      partituur (.mscz.mxl), anders de beginnoot van de melodie
@@ -306,15 +413,29 @@
     {{- $melodie = false -}}
   {{- end -}}
 {{- end -}}
+{{- /* Kan er een inzet gegeven worden (1 stem of meer), dan toont pagina-acties de
+     keuze "Inzetregel", ook zonder PDF-download of VSA-weergave (§2.4/§2.5). */ -}}
+{{- if or $inzetSrc $melodie -}}
+  {{- $viewer.Store.Set "inzetregelPdf" true -}}
+{{- end -}}
+{{ partial "oefenhoek-score-acties.html" (dict "score" $p "viewer" $viewer "position" .position "standen" (cond (or $schrift (eq (len $standen) 0)) (slice) $standen) "standOpen" $standOpen) }}
 {{- if or $inzetSrc $melodie }}
 <div class="score-inzet" data-inzet data-inzet-id="{{ $inzetId }}"{{ if $inzetSrc }} data-inzet-src="{{ $inzetSrc }}"{{ else }} data-inzet-midi="{{ $melodie.midi }}" data-inzet-noot="{{ $melodie.noot }}" data-inzet-do="{{ $melodie.do }}" data-inzet-mode="{{ $melodie.mode }}"{{ end }}><button type="button" class="score-inzet-speel" data-inzet-speel aria-pressed="false" title="{{ if $inzetSrc }}Beginnoten S, A, T, B laten horen{{ else }}Alleen de melodie: beginnoot laten horen{{ end }}">{{ if $inzetSrc }}Inzet{{ else }}Inzet 1 stem{{ end }}</button><button type="button" class="score-inzet-kies" data-inzet-kies aria-expanded="false" aria-label="Inzet instellen">±</button></div>
+  {{- /* Op het scherm bij de knop Inzetregel; zelfde stukken als in de PDF. */ -}}
+<span class="score-inzetregel" hidden></span>
 {{- end }}
-<div class="score-partituur" data-scherm-root data-weergave="{{ $weergave }}"{{ if $wisselbaar }} data-wisselbaar{{ end }}>
-{{- $hasSvgView := or (gt (len $musicSvgs) 0) (gt (len $staticSvgs) 0) (gt (len $musicSvgsTranslitAny) 0) -}}
-{{- $hasOsmgView := gt (len $fromIrAny) 0 -}}
+{{- if $schrift }}
+<div class="score-partituur" data-schrift="{{ $schrift }}">
+  {{- range $vastSvgs -}}
+<div class="vsa-container"><img class="vsa-notation" src="{{ . }}" alt="{{ $alt }} ({{ if eq $schrift "cyrl" }}Cyrillisch{{ else }}Latijns{{ end }} schrift)"></div>
+  {{- end -}}
+</div>
+{{- else }}
+<div class="score-partituur" data-scherm-root data-stand-open="{{ $standOpen }}" data-standen="{{ delimit $standen " " }}">
 {{- $hasTranslit := gt (len $musicSvgsTranslitAny) 0 -}}
-{{- if or $hasSvgView $hasOsmgView -}}
-<div class="score-scherm score-scherm--svg" data-scherm="svg"{{ if $hasTranslit }} data-has-translit-svg{{ end }}>
+{{- if or $heeftVsa $heeftNoten -}}
+{{- if $heeftVsa -}}
+<div class="score-scherm score-scherm--vsa" data-scherm="vsa"{{ if $hasTranslit }} data-has-translit-svg{{ end }}{{ if ne $standOpen "vsa" }} hidden{{ end }}>
   <div data-translit-view="uit">
   {{- if $musicSvgs -}}
     {{- range $musicSvgs -}}
@@ -325,7 +446,7 @@
 <div class="vsa-container"><img class="vsa-notation" src="{{ . | relURL }}" alt="{{ $alt }}"></div>
     {{- end -}}
   {{- else -}}
-<p class="score-scherm-missing">Geen SVG-product voor dit blad. Kies OSMG in {} of vernieuw met <code>scripts\products.cmd</code>.</p>
+<p class="score-scherm-missing">Geen SVG-product voor dit blad. Vernieuw met <code>scripts\products.cmd</code>.</p>
   {{- end -}}
   </div>
   {{- /* Translit-modus per knop, per UV (schermpartituur § Translit):
@@ -336,7 +457,11 @@
          latn- else cyrl-sibling (puur UV op gemengd blad).
        «missing» alleen als er überhaupt geen SVG is. */ -}}
   <div data-translit-view="aan" data-translit-for-modus="latn" hidden>
-  {{- if $musicSvgsTranslitLatn -}}
+  {{- if and $musicSvgsTranslitLatn $musicSvgs -}}
+    {{- range (partial "score-translit-svgs.html" (dict "svgs" $musicSvgs "modus" "latn" "alle" $musicSvgsTranslitAny)) -}}
+<div class="vsa-container"><img class="vsa-notation" src="{{ . }}" alt="{{ $alt }} (transliteratie in Latijns schrift)"></div>
+    {{- end -}}
+  {{- else if $musicSvgsTranslitLatn -}}
     {{- range $musicSvgsTranslitLatn -}}
 <div class="vsa-container"><img class="vsa-notation" src="{{ . }}" alt="{{ $alt }} (transliteratie in Latijns schrift)"></div>
     {{- end -}}
@@ -353,7 +478,11 @@
   {{- end -}}
   </div>
   <div data-translit-view="aan" data-translit-for-modus="cyrl" hidden>
-  {{- if $musicSvgsTranslitCyrl -}}
+  {{- if and $musicSvgsTranslitCyrl $musicSvgs -}}
+    {{- range (partial "score-translit-svgs.html" (dict "svgs" $musicSvgs "modus" "cyrl" "alle" $musicSvgsTranslitAny)) -}}
+<div class="vsa-container"><img class="vsa-notation" src="{{ . }}" alt="{{ $alt }} (transliteratie in Cyrillisch schrift)"></div>
+    {{- end -}}
+  {{- else if $musicSvgsTranslitCyrl -}}
     {{- range $musicSvgsTranslitCyrl -}}
 <div class="vsa-container"><img class="vsa-notation" src="{{ . }}" alt="{{ $alt }} (transliteratie in Cyrillisch schrift)"></div>
     {{- end -}}
@@ -370,7 +499,11 @@
   {{- end -}}
   </div>
   <div data-translit-view="aan" data-translit-for-modus="beide" hidden>
-  {{- if $musicSvgsTranslitBeide -}}
+  {{- if and (or $musicSvgsTranslitBeide $musicSvgsTranslitLatn $musicSvgsTranslitCyrl) $musicSvgs -}}
+    {{- range (partial "score-translit-svgs.html" (dict "svgs" $musicSvgs "modus" "beide" "alle" $musicSvgsTranslitAny)) -}}
+<div class="vsa-container"><img class="vsa-notation" src="{{ . }}" alt="{{ $alt }} (translit beide)"></div>
+    {{- end -}}
+  {{- else if $musicSvgsTranslitBeide -}}
     {{- range $musicSvgsTranslitBeide -}}
 <div class="vsa-container"><img class="vsa-notation" src="{{ . }}" alt="{{ $alt }} (translit beide)"></div>
     {{- end -}}
@@ -395,17 +528,33 @@
   {{- end -}}
   </div>
 </div>
-<div class="score-scherm score-scherm--osmg" data-scherm="osmg" hidden>
-  {{- if $fromIrPlain -}}
-    {{- range $fromIrPlain -}}
-<div class="vsa-container osmd-container" data-osmd-src="{{ . }}" role="img" aria-label="{{ $alt }}">
-  <p class="osmd-status">Partituur laden…</p>
-</div>
+{{- end -}}
+{{- range (slice (dict "scherm" "noten" "beeld" "notes" "alt" "alleen de noten" "leeg" "Geen plaatje met alleen de noten voor dit blad.") (dict "scherm" "vsa-noten" "beeld" "vsa-notes" "alt" "noten met VSA" "leeg" "Geen plaatje met noten en VSA voor dit blad.") ) -}}
+{{- $kaal := cond (eq .beeld "notes") $eigenNoten $eigenVsaNoten -}}
+{{- $beeld := .beeld -}}
+{{- $alt2 := .alt -}}
+{{- /* Alleen een Noten-/Noten+VSA-blad als het plaatje bestaat. Een stuk zonder
+       (bv. handmatig print-blad) blijft in de stand VSA. */ -}}
+{{- if $kaal -}}
+<div class="score-scherm score-scherm--{{ .scherm }}" data-scherm="{{ .scherm }}"{{ if ne $standOpen .scherm }} hidden{{ end }}>
+  {{- if $kaal -}}
+  <div data-translit-view="uit">
+    {{- range $kaal -}}
+<div class="vsa-container"><img class="vsa-notation" src="{{ . }}" alt="{{ $alt }} ({{ $alt2 }})" loading="lazy"></div>
     {{- end -}}
-  {{- else -}}
-<p class="score-scherm-missing">Geen <code>.from-ir.musicxml</code> voor OSMG. Kies SVG of vernieuw met <code>scripts\products.cmd --kinds mvsa</code>.</p>
+  </div>
+    {{- range (slice (dict "m" "latn" "t" "Latijns schrift") (dict "m" "cyrl" "t" "Cyrillisch schrift") (dict "m" "beide" "t" "beide schriften")) -}}
+  <div data-translit-view="aan" data-translit-for-modus="{{ .m }}" hidden>
+      {{- $t := .t -}}
+      {{- range (partial "score-eigen-plaatjes.html" (dict "dir" $dir "svgs" $notenSvgs "beeld" $beeld "modus" .m)) -}}
+<div class="vsa-container"><img class="vsa-notation" src="{{ . }}" alt="{{ $alt }} ({{ $alt2 }}, transliteratie: {{ $t }})" loading="lazy"></div>
+      {{- end -}}
+  </div>
+    {{- end -}}
   {{- end -}}
 </div>
+{{- end -}}
+{{- end -}}
 {{- else if or $tekstbladScherm $tekstbladBody -}}
   {{- if and $tekstbladBody (not $tekstbladScherm) (findRE `(?i):::[\t ]*vsa-notatie` $tekstbladBody) -}}
     {{- warnf "%s: tekstblad heeft ::: vsa-notatie zonder .tekstblad.scherm.html (ruwe bron op scherm). Vernieuw met scripts\\products.cmd --kinds tekstblad. Zie /handleiding/werktrajecten/tekstblad/." $loc -}}
@@ -424,6 +573,7 @@
 </div>
 {{- end -}}
 </div>
+{{- end }}
 {{- range $bronPanels -}}
 <div class="score-bron-panel" data-bron-panel="{{ .key }}" data-bron-href="{{ .href }}" hidden>
   <pre class="score-bron-text">{{ .text }}</pre>

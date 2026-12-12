@@ -44,7 +44,7 @@ Coria-fingerprints. Zelfde nabewerking (niet bij `--dry-run` /
 `--skip-post`): gebreken-stempels op sibling-SVG’s onder de root,
 volgens effectieve frontmatter `gebreken` op leaf, variant- of
 zangstuk-`_index` (overerving; zie
-[Status en check](../../publiceren/2-status-en-check/)).
+[Status en check](../../publiceren/status-en-check/)).
 
 **Logging:** standaard beknopt (tellingen vooraan, kleurenrollen uit
 [repo-scripts](https://github.com/orthodox-ronl/bron/blob/main/docs/specs/repo-scripts.md)).

@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "prokimen-9a-dinsdag-groningen.vsa",
   "bron_sha256": "036fc5a5d3eef530fd1681267219902207f0f03f3cb272530d8b2dda6ce61ef6",
-  "generated_at": "2026-11-27T15:28:58+00:00",
+  "invoer": {
+    "bron": "036fc5a5d3eef530fd1681267219902207f0f03f3cb272530d8b2dda6ce61ef6",
+    "woorden": "6a1b7d9332cbab4d1366419adff29172f2308a18b5fdd13ce1cadc5fb3dfcd8b",
+    "template": "onbekend",
+    "recept": 2,
+    "sha256": "1d90e1f0cae8976ff7ee80a5de7457071b554c22cd23433e2da80ad59cc4cca3"
+  },
+  "generated_at": "2026-12-12T09:18:35+00:00",
   "products": {
     "lyrics": {
       "file": "prokimen-9a-dinsdag-groningen.vsa.lyrics.txt",
@@ -14,15 +21,20 @@
       "sha256": "8d5d410b104854034375351f209e87076b636135235b1aed46702eb58f719b26",
       "generated_at": "2026-11-27T15:21:53+00:00"
     },
+    "mxl": {
+      "file": "prokimen-9a-dinsdag-groningen.vsa.mxl",
+      "sha256": "8a4012162ed46990cfd122c584e3415e0a62766f5bee7060bd777d9aa3090656",
+      "generated_at": "2026-12-12T09:18:35+00:00"
+    },
     "svg": {
       "file": "prokimen-9a-dinsdag-groningen.vsa.svg",
-      "sha256": "97872cf79b0f031f8056ae0414984c4b8cbca623518d851b8ccdd4a989e12502",
-      "generated_at": "2026-11-27T15:28:58+00:00"
+      "sha256": "fe2c99689df8c502dc73b592b5f55909d4e6f5bd7f1abd013df73d18f65c7bd8",
+      "generated_at": "2026-12-12T09:18:35+00:00"
     },
     "svg-translit-cyrl": {
       "file": "prokimen-9a-dinsdag-groningen.vsa.translit-cyrl.svg",
-      "sha256": "db718056b2bfa447f9839887ed8a5677cbfe0a51251a20dfe21982133935764f",
-      "generated_at": "2026-11-27T15:21:53+00:00"
+      "sha256": "c2eaa577157d4a38dc4e75236ef98a7acfdf60fabf9be21e01f1ea1a9795630a",
+      "generated_at": "2026-12-12T09:18:35+00:00"
     }
   }
 }

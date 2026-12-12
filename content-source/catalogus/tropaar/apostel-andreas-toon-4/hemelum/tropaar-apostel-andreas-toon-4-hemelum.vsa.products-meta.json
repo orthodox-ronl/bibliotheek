@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "tropaar-apostel-andreas-toon-4-hemelum.vsa",
   "bron_sha256": "5cc4fc64792d2cb43e7174f54d551d3023d4093e076d03ec5e488c16b6d1eb76",
-  "generated_at": "2026-11-28T20:07:25+00:00",
+  "invoer": {
+    "bron": "5cc4fc64792d2cb43e7174f54d551d3023d4093e076d03ec5e488c16b6d1eb76",
+    "woorden": "25b8a39c6ca9d817982f0e9c389fa06b283f7b6aacebcf9cdb4c051211650939",
+    "template": "c06117ddd5b1914d95f210d5fb6f272e544f6d3cb5bd548929d6fdf7305a2bd4",
+    "recept": 2,
+    "sha256": "16a359cedc824576b1bee3b701b4010e357bead7a7b743966ee9a91bbb01401c"
+  },
+  "generated_at": "2026-12-07T08:54:46+00:00",
   "products": {
     "lyrics": {
       "file": "tropaar-apostel-andreas-toon-4-hemelum.vsa.lyrics.txt",
@@ -19,15 +26,20 @@
       "sha256": "d00530cee3df9cabd7c4c3b60628b7006f214fa848573863dc39cde85d578d89",
       "generated_at": "2026-11-28T20:01:55+00:00"
     },
+    "mxl": {
+      "file": "tropaar-apostel-andreas-toon-4-hemelum.vsa.mxl",
+      "sha256": "1564d3546c9c7ccd6390db60b63dc5fcc24344bc77fb2489aa4fc7d13009503f",
+      "generated_at": "2026-12-07T08:54:46+00:00"
+    },
     "svg": {
       "file": "tropaar-apostel-andreas-toon-4-hemelum.vsa.svg",
       "sha256": "a99673ed4ca8e832c0d3e3d8957fab0d2c5c09015669948c0ca717f38de83cce",
-      "generated_at": "2026-11-28T20:07:25+00:00"
+      "generated_at": "2026-12-03T21:44:01+00:00"
     },
     "svg-translit-cyrl": {
       "file": "tropaar-apostel-andreas-toon-4-hemelum.vsa.translit-cyrl.svg",
-      "sha256": "eefa6ef15f0cf86e1a104e0602aa1f9577280ee2e6ef0dca7f4e27d370f095e5",
-      "generated_at": "2026-11-28T20:01:56+00:00"
+      "sha256": "99f01725c87e7c428d6f7a40605608e401f80f6ac42491edc71f1e51ba10a379",
+      "generated_at": "2026-12-03T21:44:01+00:00"
     }
   }
 }

@@ -83,28 +83,19 @@
   }
 
   /**
-   * Letters van de huidige weergave-keuze (v/p per wisselbaar stuk,
-   * documentvolgorde); "" als dit de standaard van het blad is.
+   * Download-URL's voor de schermstand van de pagina (VSA, Noten, Noten + VSA);
+   * null = de standaard-PDF (elk stuk zoals het opent). Zie pagina-acties.html.
    */
-  function weergaveCode(a) {
-    var standaard = a.getAttribute("data-weergave-standaard") || "";
-    if (!standaard) return "";
-    var code = "";
-    document.querySelectorAll("[data-scherm-root][data-wisselbaar]").forEach(function (root) {
-      var keuze = root.__weergaveKeuze || root.getAttribute("data-weergave") || "vsa";
-      code += keuze.charAt(0);
-    });
-    return code === standaard || code.length !== standaard.length ? "" : code;
-  }
-
-  /** Download-URL's voor de huidige weergave-keuze. */
   function weergaveUrls(a) {
-    var code = weergaveCode(a);
-    if (!code) return null;
+    var stand =
+      typeof window.__bibliotheekSchermstand === "function"
+        ? window.__bibliotheekSchermstand()
+        : "";
+    if (!stand) return null;
     try {
-      return JSON.parse(a.getAttribute("data-weergave-pdfs") || "{}")[code] || {};
+      return JSON.parse(a.getAttribute("data-stand-pdfs") || "{}")[stand] || null;
     } catch (e) {
-      return {};
+      return null; /* kapot attribuut: val terug op de standaard */
     }
   }
 
@@ -368,13 +359,14 @@
     });
   }
 
-  /* Weergave-knop (VSA | Partituur): download volgt de keuze. */
-  document.addEventListener("vsa:scorebron", function () {
+  /* Schermstand ({}-menu): download volgt de keuze. */
+  function volgKeuze() {
     var flags = flagsFromDom();
     var stored = document.querySelector("[data-translit-modus]") ? flags : readStoredFlags();
     var modus = modusFromFlags(stored.latn, stored.cyrl);
     applyPaginaPdfDownload(!!(stored.latn || stored.cyrl), modus === "uit" ? "latn" : modus);
-  });
+  }
+  document.addEventListener("bibliotheek:schermstand", volgKeuze);
 
   var initial = readStoredFlags();
   applyState(initial.latn, initial.cyrl);

@@ -71,8 +71,17 @@ def is_canonical_mvsa(path: Path | str) -> bool:
     return not lower.endswith((".vsa.mvsa", ".mscz.mvsa"))
 
 
+def is_afgeleide_vsa(path: Path | str) -> bool:
+    """``{stam}.mvsa.vsa``: VSA-weergave op verzoek (``vsa_op_verzoek``), geen bron."""
+    name = path.name if isinstance(path, Path) else Path(path).name
+    return name.lower().endswith(".mvsa.vsa")
+
+
 def is_chained_product_name(name: str) -> bool:
     """True voor ketting-afgeleiden zoals ``{stam}.mvsa.mscz.mp3``."""
+    # Uitzondering: de plaatjes bij de VSA-weergave op verzoek.
+    if re.search(r"(?i)(?<!\.vsa)(?<!\.mscz)(?<!\.mvsa)\.mvsa\.vsa\.(?:svg|translit(?:-latn|-cyrl)?\.svg|products-meta\.json)$", name):
+        return False
     return _CHAINED_PRODUCT.search(name) is not None
 
 

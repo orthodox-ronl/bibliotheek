@@ -1,0 +1,33 @@
+{{- /* Zoeken in de handleiding (alleen op handleiding-pagina's). Staat los van de
+     catalogus-zoekfunctie: eigen index (zoek/handleiding.json, gemaakt door
+     scripts/handleiding_zoekindex.py) met
+     de brontekst, zodat ook syntax zoals {{< pdf of ppp te vinden is. */ -}}
+<div class="site-zoek handleiding-zoek" data-index="{{ "zoek/handleiding.json" | relURL }}" data-basis="{{ "" | relURL }}" data-catalogus="{{ "overzichten/zoeken/" | relURL }}">
+  <span class="site-chrome-tip site-chrome-tip--end">
+    <button type="button" class="site-zoek-toggle" aria-expanded="false" aria-controls="handleiding-zoek-panel" aria-label="Zoeken in de handleiding">
+      <svg class="site-zoek-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+      <span class="site-zoek-toggle-label">Zoeken in de handleiding</span>
+    </button>
+    {{ partial "site-chrome-tip-panel.html" (dict "html" `<p><strong>Zoeken in de handleiding.</strong> Dit zoekt alleen in de handleiding, niet in de catalogus. Gewone woorden: alle woorden moeten voorkomen, beginstukken en synoniemen tellen mee (<code>kuis</code> vindt opkuisen). Syntax: typ het letterlijk, bijvoorbeeld <code>@tekst</code>, <code>{{&lt; bieb</code> of <code>--strict</code>. Handig: <code>"vaste zin"</code>, <code>-woord</code> om uit te sluiten, <code>soort:naslag</code>.</p>` "end" true "interactive" true) }}
+  </span>
+  <div id="handleiding-zoek-panel" class="site-zoek-panel" hidden>
+    <div class="site-zoek-backdrop" data-site-zoek-close tabindex="-1" aria-hidden="true"></div>
+    <div class="site-zoek-dialog" role="dialog" aria-modal="true" aria-labelledby="handleiding-zoek-heading">
+      <div class="site-zoek-dialog-head">
+        <h2 id="handleiding-zoek-heading" class="site-zoek-heading">Zoeken in de handleiding</h2>
+        <button type="button" class="site-zoek-close" data-site-zoek-close aria-label="Zoeken sluiten">&times;</button>
+      </div>
+      <form class="site-zoek-form" action="#" method="get" role="search">
+        <label class="site-zoek-label" for="handleiding-zoek-q">Zoekterm</label>
+        <div class="catalogus-zoek-rij">
+          <input id="handleiding-zoek-q" class="catalogus-zoek-input" name="q" type="search" autocomplete="off" placeholder="bijv. @tekst, {{ "{{< bieb" }}, speelplan, kuis">
+          <button type="submit">Zoeken</button>
+        </div>
+      </form>
+      <p class="catalogus-zoek-meta handleiding-zoek-meta" aria-live="polite"></p>
+      <div class="handleiding-zoek-voorbeelden" hidden></div>
+      <div class="handleiding-zoek-resultaten"></div>
+      <p class="handleiding-zoek-catalogus" hidden><a class="handleiding-zoek-catalogus-knop" href="#">Zoek ook in de catalogus</a></p>
+    </div>
+  </div>
+</div>

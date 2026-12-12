@@ -72,6 +72,9 @@ Zonder `.pdf` in die waarde wordt die extensie toegevoegd. Tekens die in
 bestandsnamen niet mogen (`\ / : * ? " < > |`) worden door een streepje
 vervangen.
 
+Optioneel veld `pdf_inzetregel: true|false`: of de inzetregel standaard aan staat (zonder veld: uit; op het scherm en in de
+download) ([schermpartituur §2.5](schermpartituur.md)).
+
 Voorbeeld (expliciete downloadnaam, anders dan de paginatitel):
 
 ```yaml
@@ -177,7 +180,7 @@ Twee schrijfwijzen zijn **gelijkwaardig** wanneer er een openstaande
 | Onderdeel   | Aliassen | Betekenis                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | ----------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `titel`     | `title`  | Catalogustitel van de uitvoeringsvorm, als platte tekst (geschikt in een Markdown-kop of binnen `kop`).                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| `muziek`    | —        | Partituurweergave (+ tip-icoon **♪** bij dat blok). Geen paginatitel forceren. **Schermketen en look:** [schermpartituur.md](schermpartituur.md) (normatief). Kort: default tall SVG (``.mvsa.svg`` / ``.vsa.svg`` / ``.mscz.svg``; bij actieve translit-knop: ``.translit-latn.svg`` / ``.translit-cyrl.svg``); OSMG/from-ir experimenteel via {}; tekstblad-md of PDF alleen als nood-fallback. Blad download: nav **download-icoon** volgt translit-knoppen. Artifact Score-IR: `vsa mvsa score-ir … --musicxml` in VSA-tooling. |
+| `muziek`    | —        | Partituurweergave (+ tip-icoon **♪** bij dat blok). Geen paginatitel forceren. **Schermketen en look:** [schermpartituur.md](schermpartituur.md) (normatief). Kort: default tall SVG (``.mvsa.svg`` / ``.vsa.svg`` / ``.mscz.svg``; bij actieve translit-knop: ``.translit-latn.svg`` / ``.translit-cyrl.svg``); Noten en Noten + VSA (muziekrenderer) via {}; tekstblad-md of PDF alleen als nood-fallback. Blad download: nav **download-icoon** volgt translit-knoppen. Artifact Score-IR: `vsa mvsa score-ir … --musicxml` in VSA-tooling. |
 | `bron`      | —        | Korte bronvermelding van de uitvoeringsvorm.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | `copyright` | —        | Korte copyright-/licentieregel (footer-achtig), alleen als de beheerder dit zet. Verwijst vaak naar het colofon («zie colofon»).                                                                                                                                                                                                                                                                                                                                                                                                  |
 | `colofon`   | —        | Volledige colofontekst: uit MuseScore-colofon-VBox indien aanwezig; anders opgebouwd uit copyright-notice, eredienst-kopieertoestemming, Bron en Bibliotheek-id. Scherm én `index.md.pdf`.                                                                                                                                                                                                                                                                                                                                        |
@@ -206,8 +209,8 @@ Zie VSA-tooling [keywords `@sectie`](https://github.com/orthodox-ronl/VSA-toolin
 
 #### `weergave` — VSA of partituur
 
-Op `bieb` (met `id`) of `muziek` mag `weergave="vsa"` of
-`weergave="partituur"` staan. De waarde is de eerste keuze op deze pagina en
+Op `bieb` (met `id`) of `muziek` mag `weergave="vsa"`,
+`weergave="partituur"`, `weergave="noten-vsa"` of `weergave="musescore"` staan. De waarde is de eerste keuze op deze pagina en
 gaat vóór `weergave:` in de blad-`index.md` van de uitvoeringsvorm. Op een
 openend `bieb`-blok geldt de waarde voor alle `muziek` erin, tenzij `muziek`
 een eigen waarde heeft. De waarde geldt voor het scherm en voor de standaard
@@ -228,6 +231,67 @@ muziek-bundel); standaard staat de muziek daar ook links.
 
 ```markdown
 {{< bieb id="kondak/johannes-de-barmhartige-toon-2/hemelum" uitlijning="links" />}}
+```
+
+#### `regelbreedte` en `systemen` — breedte van de notenregel in de PDF
+
+Op `bieb` (met `id`) of `muziek` mag `regelbreedte="1300"` (200 tot 4000,
+tekeneenheden van `vsa.eigen_svg`; standaard 1150) of `systemen="2"` (1 tot 12)
+staan; samen op één stuk is een fout. Het effect zit alleen in `scripts\pdf.cmd`
+en alleen voor stukken die de eigen muziekrenderer tekent (partituur,
+Noten + VSA): `regelbreedte` is de vaste `system_width`; `systemen=N` zoekt per
+PDF-variant (gewoon, latn, cyrl, beide) de **smalste** breedte tussen 700 en 2400
+(stap 25) met precies N systemen (binair zoeken; het aantal daalt met de
+breedte). Lukt dat niet, dan is het een fout met een oplossing. Bij de
+MuseScore-weergave worden beide genegeerd. Binnen `pdf-bijelkaar` houden de
+andere stukken de gewone breedtezoektocht. Een stuk dat twee keer op de
+pagina staat moet dezelfde waarden hebben. Op openend `bieb`-blok geldt de
+waarde voor alle `muziek` erin. Het scherm gebruikt de catalogus-SVG en wordt
+niet beïnvloed.
+
+#### `::: vsa` — `uitlijning` en `regelbreedte`
+
+Achter `::: vsa` (of `::: vsa-notatie`) mogen `uitlijning="links|midden|rechts"`
+en `regelbreedte="500"` staan (200 tot 4000; standaard 800 van `vsa svg
+--max-line-width`). Ze gelden voor scherm en PDF. De scherm-SVG's van
+`sync_inline_vsa.py` krijgen sleutel `md5("<optieregel>\n<inhoud>")` zodra er
+opties staan (zonder opties blijft het `md5(inhoud)`); `content-met-vsa.html`
+rekent dezelfde sleutel uit.
+
+```markdown
+::: vsa uitlijning="midden" regelbreedte="500"
+[:] ... [:]
+:::
+```
+
+#### `tussenruimte` op `pdf-bijelkaar` — witruimte tussen VSA-regels
+
+`{{< pdf-bijelkaar tussenruimte="50%" >}}` (0 tot 100, standaard 100) laat dat deel
+over van de **extra** ruimte tussen VSA-regels: een afstand groter dan 1,5x de
+kleinste regelafstand (lege regel tussen stichen of rond het refrein) wordt
+ingekort tot `basis + (afstand - basis) * deel`. Alleen lege ruimte midden tussen
+twee regels vervalt (`pdf_systemen.inkort_stroken`). Het effect zit in
+`scripts\pdf.cmd`, alleen bij een puur `.vsa`-plaatje in een compact blok; de
+kleinere hoogte geeft meer schaal. Het scherm is ongewijzigd.
+
+#### `schrift` — .vsa vast in Latijns of Cyrillisch schrift
+
+Op `bieb` (met `id`) of `muziek` mag `schrift="latn"` of `schrift="cyrl"`
+staan. De pagina en de pagina-PDF tonen dan de `.vsa` (streepjesnotatie) van
+dat stuk helemaal in dat schrift: de transliteratie staat op de plaats van de
+brontekst. Wat al in dat schrift staat, blijft gelijk. Op een openend
+`bieb`-blok geldt de waarde voor alle `muziek` erin, tenzij `muziek` een eigen
+waarde heeft.
+
+Zo'n stuk verandert niet door de translit-knoppen, telt niet mee voor het
+tonen van die knoppen en kan niet naar partituur wisselen. Fouten: een andere
+waarde, `weergave="partituur"` erbij, een `@sectie`, of een stuk zonder
+`.vsa`-plaatje.
+
+```markdown
+{{< bieb id="kondak/moeder-gods-toon-6/hemelum" />}}
+
+{{< bieb id="kondak/moeder-gods-toon-6/hemelum" schrift="cyrl" />}}
 ```
 
 #### `muziek` — latere parameters (gereserveerd)
@@ -368,8 +432,14 @@ blad mogen staan (bijv. NL en KSL elk een eigen blad).
 ## 8a. Relatie tot kale muziek-SVG en Score-IR
 
 **Schermlook (normatief in deze repo):** [schermpartituur.md](schermpartituur.md)
-— keten OSMD → SVG → PDF-fallback, titels, OSMD-cues/centreren, en wat
+— keten SVG → PDF-fallback, de muziekrenderer (Noten, Noten + VSA), titels, cues/centreren, en wat
 SVG/mscz/tekstblad wél en nog niet eisen.
+
+Een partituur uit `.mvsa` komt standaard uit de **eigen muziekrenderer** op de
+blad-PDF; de MuseScore-versie is een aparte download-stand
+([schermpartituur.md](schermpartituur.md) §2.2, *Blad-PDF per stand*). De
+renderer tekent tijdens het bouwen; snijden gebeurt tussen zijn systemen
+(`data-top`/`data-bottom`, VSA-tooling O37).
 
 Org-/tooling-richting (print vs scherm): kale tall-SVG (catalogusproduct)
 voor scherm-fallback én print-bouwsteen. `pdf.cmd` bouwt `index.md.pdf` uit
@@ -384,7 +454,10 @@ MuseScore-SVG: `Bracket`; snede via ``StaffLines``). De snede valt in de
 ruimte tussen die systemen, nooit tussen de sopraan- en de basbalk van
 hetzelfde systeem. Zonder accolade is elke notenbalk een systeem. Een
 pure `.vsa.svg` (geen MuseScore-notenbalken) snijdt tussen de tekstregels
-(`vsa-line`). Ontbreekt of is de SVG verouderd: alleen lokaal opnieuw
+(`vsa-line`), maar alleen bij een lege regel (afstand groter dan 1,5x de
+gewone regelafstand), omdat de accenttekens boven hun regel staan en een
+snede tussen de twee regels van een stichos ze van hun tekst zou scheiden.
+Zijn er geen lege regels, dan blijft elke regel een snijpunt. Ontbreekt of is de SVG verouderd: alleen lokaal opnieuw
 exporteren (en stempelen). Versheid van `index.md.pdf` hangt ook van die
 sibling-SVG af. Zie
 [VSA-tooling — kale-muziek-svg-en-uitgaven](https://github.com/orthodox-ronl/VSA-tooling/blob/main/docs/plans/kale-muziek-svg-en-uitgaven.md)
@@ -415,6 +488,11 @@ Markdown geen `kop`/`#` meer heeft — plan
 | ------------------------------- | ------------------------------------------------------------ |
 | Web                             | Geen speciale bladwerking; inhoud compact onder elkaar.      |
 | PDF van deze pagina (`pdf.cmd`) | Streef ernaar alles binnen het blok op **één** A4 te houden. |
+
+Bij stukken van de eigen muziekrenderer probeert `pdf.cmd` verschillende
+regelbreedtes en neemt die met de grootste letters die nog op één blad past.
+Hoe meer er in het blok staat (transliteratie, Noten + VSA), hoe kleiner de
+letters.
 
 Dit is een **koormap-keuze**, geen cataloguswijziging. De canonieke
 catalogus-producten (`.mvsa.pdf` / `.mvsa.svg` zonder compact) blijven het

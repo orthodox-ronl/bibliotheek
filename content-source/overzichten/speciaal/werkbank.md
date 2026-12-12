@@ -8,6 +8,8 @@ aliases:
   - /catalogus/speciaal/werkbank/
 ---
 
+# Werkbank
+
 **Onder handen werk** voor beheerders: uitvoeringsvormen die nog in de
 lifecycle-fase [Werkbank](/handleiding/start/werkbank/) zitten (open
 inputs in de werkvoorraad, stubs zonder canonieke bron). Lokale

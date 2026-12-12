@@ -1,5 +1,7 @@
 # Besluit: catalogus-product-PDF afbouwen
 
+> Historisch: dit plan noemt OSMD. OSMD is vervangen door de eigen muziekrenderer (zie [schermpartituur.md](../specs/schermpartituur.md)); 'OSMD (from-ir)' leest als 'standaard SVG'.
+
 Status: **afbouw rond** — VSA/mvsa/mscz/tekstblad: product-PDF niet meer
 verplicht. Tekstblad-`pdf.cmd` uit `.md` via `vsa pdf` (tijdelijke
 body). Geen bulk-delete van bestaande product-PDF’s.
@@ -89,11 +91,10 @@ scherm = `.mscz.pdf`:
 
 | Pad |
 | --- |
-| `catalogus/communievers/moeder-gods/pancakescrawlspace` |
 | `catalogus/eerste-antifoon/zondag/hemelum` |
 | `catalogus/eucharistische-canon/19a-feofan/hemelum` |
 | `catalogus/moeder-godslied/20d-in-waarheid/hemelum` |
-| `catalogus/moeder-godslied/verhef-o-mijn-ziel-met-jubelzang/pancakescrawlspace` |
+| `catalogus/moeder-godslied/geboorte-moeder-gods/pancakescrawlspace` |
 | `catalogus/onder-uwe-hoede/default/groningen` |
 | `catalogus/vriendelijk-licht/default/groningen` |
 

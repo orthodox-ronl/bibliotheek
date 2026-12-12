@@ -20,6 +20,7 @@ import argparse
 import re
 import sys
 from pathlib import Path
+from vangnet_hulp import meld_fout
 
 ROOT = Path(__file__).resolve().parents[1]
 _DEFAULT_OUT = (
@@ -79,7 +80,7 @@ def collect_review_words(catalogus: Path) -> tuple[list[str], int, list[str]]:
     """Retourneert (gesorteerde woorden, aantal bestanden, foutpaden)."""
     words: set[str] = set()
     errors: list[str] = []
-    files = sorted(catalogus.rglob("*.vsa"))
+    files = sorted(p for p in catalogus.rglob("*.vsa") if not p.name.endswith(".mvsa.vsa"))
     for path in files:
         try:
             text = path.read_text(encoding="utf-8")
@@ -115,7 +116,11 @@ def main(argv: list[str] | None = None) -> int:
     _ensure_vsa_import()
     catalogus = args.catalogus
     if not catalogus.is_dir():
-        print(f"Catalogusmap ontbreekt: {catalogus}", file=sys.stderr)
+        meld_fout(
+            "VSA-TOOL-NIET-GEVONDEN",
+            f"De catalogusmap ontbreekt: {catalogus}",
+            "Controleer de naam, of laat het standaardpad staan.",
+        )
         return 1
 
     words, n_files, errors = collect_review_words(catalogus)
@@ -150,4 +155,6 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    import vangnet_hulp
+
+    raise SystemExit(vangnet_hulp.run(main, command="syllabe_woordlijst"))

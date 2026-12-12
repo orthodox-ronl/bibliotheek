@@ -11,10 +11,9 @@ Geen VSA-parserlogica.
 from __future__ import annotations
 
 import argparse
-import sys
 from pathlib import Path
 
-from catalogus import CATALOGUS_ROOT, REPO_ROOT
+from catalogus_root import CATALOGUS_ROOT, REPO_ROOT
 
 RAW_SUFFIXES = frozenset({".cap", ".capx", ".musicxml", ".xml"})
 # Sibling-producten eindigen zo; kale .mxl hoort niet als catalogus-bron.
@@ -111,4 +110,6 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    import vangnet_hulp
+
+    raise SystemExit(vangnet_hulp.run(main, command="lifecycle_grenzen"))

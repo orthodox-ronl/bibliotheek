@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "tropaar-maandag-toon-4-hemelum.vsa",
   "bron_sha256": "56f114768c1969ee2e28d55c0656248dcdc4a6493e4f651e2d6bdbaae2ddcc81",
-  "generated_at": "2026-11-28T20:07:43+00:00",
+  "invoer": {
+    "bron": "56f114768c1969ee2e28d55c0656248dcdc4a6493e4f651e2d6bdbaae2ddcc81",
+    "woorden": "9b5d6be882afd09218341edb1f9ec7a6fe02bb50443a3bfa5851d3419eec1ee1",
+    "template": "c06117ddd5b1914d95f210d5fb6f272e544f6d3cb5bd548929d6fdf7305a2bd4",
+    "recept": 2,
+    "sha256": "dd9472b6479012ed6f83064f1cd729d0cb4da2c755c7604b67b7790fe122440b"
+  },
+  "generated_at": "2026-12-12T09:19:20+00:00",
   "products": {
     "lyrics": {
       "file": "tropaar-maandag-toon-4-hemelum.vsa.lyrics.txt",
@@ -19,15 +26,20 @@
       "sha256": "f9484fdd91111920cc9aaa0a200b41da114d990debf0722e5be11eb5aa44a74c",
       "generated_at": "2026-11-28T20:02:46+00:00"
     },
+    "mxl": {
+      "file": "tropaar-maandag-toon-4-hemelum.vsa.mxl",
+      "sha256": "7ce441d82ac3349d9595fc78ac83ac3d30f2639ae6cf9f3c0a906e34239883c3",
+      "generated_at": "2026-12-12T09:19:19+00:00"
+    },
     "svg": {
       "file": "tropaar-maandag-toon-4-hemelum.vsa.svg",
-      "sha256": "fe203daa884907a3afb5188bf3453ec78ceb54f221ddbc22788b54ea12a476ef",
-      "generated_at": "2026-11-28T20:07:43+00:00"
+      "sha256": "3a8a529bdfd600cf45a18e0c678aff92e0eff341264dcd3d83de23bd880f6799",
+      "generated_at": "2026-12-12T09:19:20+00:00"
     },
     "svg-translit-cyrl": {
       "file": "tropaar-maandag-toon-4-hemelum.vsa.translit-cyrl.svg",
-      "sha256": "7e092813f3167650e6f477089a6d8899a63dc4d24fc74b11bdcc8c22181a0f69",
-      "generated_at": "2026-11-28T20:02:46+00:00"
+      "sha256": "8ffab99e36a290b1107aa1e827239e3d508f1a678b9023cf94c3ee5175257db2",
+      "generated_at": "2026-12-12T09:19:20+00:00"
     }
   }
 }

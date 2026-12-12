@@ -35,9 +35,6 @@ class CollectTests(unittest.TestCase):
         self.assertEqual(sync.product_pdf_for_mvsa(mvsa).name, "lied.mvsa.pdf")
         self.assertEqual(sync.product_svg_for_mvsa(mvsa).name, "lied.mvsa.svg")
         self.assertEqual(
-            sync.product_score_ir_for_mvsa(mvsa).name, "lied.mvsa.score-ir.json"
-        )
-        self.assertEqual(
             sync.product_from_ir_musicxml_for_mvsa(mvsa).name,
             "lied.mvsa.from-ir.musicxml",
         )
@@ -50,7 +47,6 @@ class SyncCallsToolingProductsTests(unittest.TestCase):
             mvsa = root / "lied.mvsa"
             mvsa.write_text("L: a\nS: a\nA: a\nT: a\nB: a\n", encoding="utf-8")
             mxl = sync.product_mxl_for_mvsa(mvsa)
-            score_ir = sync.product_score_ir_for_mvsa(mvsa)
             from_ir = sync.product_from_ir_musicxml_for_mvsa(mvsa)
             calls: list[str] = []
 
@@ -58,10 +54,8 @@ class SyncCallsToolingProductsTests(unittest.TestCase):
                 calls.append("mxl")
                 mxl.write_bytes(b"PK\x03\x04fake")
 
-            def fake_ir(path: Path, *, with_from_ir: bool) -> None:
-                self.assertTrue(with_from_ir)
+            def fake_ir(path: Path) -> None:
                 calls.append("ir")
-                score_ir.write_text('{"format":"score-ir"}\n', encoding="utf-8")
                 from_ir.write_text(
                     '<?xml version="1.0"?>\n<score-partwise/>\n',
                     encoding="utf-8",
@@ -70,7 +64,7 @@ class SyncCallsToolingProductsTests(unittest.TestCase):
             with (
                 mock.patch.object(sync, "REPO_ROOT", root),
                 mock.patch.object(sync, "_run_mvsa_mxl", side_effect=fake_mxl),
-                mock.patch.object(sync, "_run_mvsa_score_ir", side_effect=fake_ir),
+                mock.patch.object(sync, "_run_mvsa_from_ir", side_effect=fake_ir),
                 mock.patch.object(sync, "_run_mvsa_svg") as run_svg,
                 mock.patch.object(sync, "write_products_meta") as write_meta,
                 mock.patch.object(sync, "sync_translit_svgs") as sync_translit_svg,
@@ -81,7 +75,6 @@ class SyncCallsToolingProductsTests(unittest.TestCase):
                     need_mxl=True,
                     need_pdf=False,
                     need_svg=False,
-                    need_score_ir=True,
                     need_from_ir=True,
                     dry_run=False,
                 )
@@ -90,7 +83,7 @@ class SyncCallsToolingProductsTests(unittest.TestCase):
             run_svg.assert_not_called()
             write_meta.assert_called_once_with(
                 mvsa,
-                {"mxl": mxl, "score-ir": score_ir, "from-ir": from_ir},
+                {"mxl": mxl, "from-ir": from_ir},
                 merge=True,
             )
             sync_translit_svg.assert_not_called()
@@ -122,7 +115,7 @@ class SyncCallsToolingProductsTests(unittest.TestCase):
             with (
                 mock.patch.object(sync, "REPO_ROOT", root),
                 mock.patch.object(sync, "_run_mvsa_mxl") as run_mxl,
-                mock.patch.object(sync, "_run_mvsa_score_ir") as run_ir,
+                mock.patch.object(sync, "_run_mvsa_from_ir") as run_ir,
                 mock.patch.object(sync, "_run_mvsa_svg", side_effect=fake_svg),
                 mock.patch.object(sync, "write_products_meta") as write_meta,
                 mock.patch.object(sync, "sync_translit_svgs") as sync_translit_svg,
@@ -133,7 +126,6 @@ class SyncCallsToolingProductsTests(unittest.TestCase):
                     need_mxl=False,
                     need_pdf=False,
                     need_svg=True,
-                    need_score_ir=False,
                     need_from_ir=False,
                     dry_run=False,
                 )
@@ -152,10 +144,9 @@ class StampOkTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             mvsa = Path(tmp) / "x.mvsa"
             mvsa.write_text("L: a\n", encoding="utf-8")
-            need_mxl, need_svg, need_ir, need_from = sync.is_stale(mvsa)
+            need_mxl, need_svg, need_from = sync.is_stale(mvsa)
             self.assertTrue(need_mxl)
             self.assertTrue(need_svg)
-            self.assertTrue(need_ir)
             self.assertTrue(need_from)
 
     def test_ok_with_stamps(self) -> None:
@@ -165,13 +156,12 @@ class StampOkTests(unittest.TestCase):
             digest = pm.source_sha256(mvsa)
             with mock.patch.object(sync, "_stamp_ok_mxl", return_value=True), mock.patch.object(
                 sync, "_stamp_ok_svg", return_value=True
-            ), mock.patch.object(sync, "_stamp_ok_score_ir", return_value=True), mock.patch.object(
+            ), mock.patch.object(
                 sync, "_stamp_ok_from_ir", return_value=True
             ):
-                need_mxl, need_svg, need_ir, need_from = sync.is_stale(mvsa)
+                need_mxl, need_svg, need_from = sync.is_stale(mvsa)
             self.assertFalse(need_mxl)
             self.assertFalse(need_svg)
-            self.assertFalse(need_ir)
             self.assertFalse(need_from)
             self.assertTrue(digest)
 
@@ -212,31 +202,17 @@ class StampOkTests(unittest.TestCase):
                 generated_at="2026-01-01T00:00:00+00:00",
                 generator=pm.GENERATOR_MVSA,
             )
-            with mock.patch.object(sync, "_stamp_ok_mxl", return_value=True), mock.patch.object(
-                sync, "_stamp_ok_score_ir", return_value=True
-            ):
-                _need_mxl, need_svg, _need_ir, need_from = sync.is_stale(mvsa)
+            with mock.patch.object(sync, "_stamp_ok_mxl", return_value=True):
+                _need_mxl, need_svg, need_from = sync.is_stale(mvsa)
             self.assertFalse(need_svg)
             self.assertFalse(need_from)
 
-    def test_score_ir_and_from_ir_stamp_roundtrip(self) -> None:
+    def test_from_ir_stamp_roundtrip(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
-            ir = Path(tmp) / "x.mvsa.score-ir.json"
-            ir.write_text(
-                '{"format": "score-ir", "version": "0.1", "meta": {}}\n',
-                encoding="utf-8",
-            )
             mxl = Path(tmp) / "x.mvsa.from-ir.musicxml"
             mxl.write_text(
                 '<?xml version="1.0"?>\n<score-partwise/>\n',
                 encoding="utf-8",
-            )
-            pm.stamp_score_ir_json(
-                ir,
-                source_hash="abc123",
-                source_kind=pm.SOURCE_KIND_MVSA,
-                generated_at="2026-01-01T00:00:00+00:00",
-                generator=pm.GENERATOR_MVSA,
             )
             pm.stamp_from_ir_musicxml(
                 mxl,
@@ -245,13 +221,11 @@ class StampOkTests(unittest.TestCase):
                 generated_at="2026-01-01T00:00:00+00:00",
                 generator=pm.GENERATOR_MVSA,
             )
-            self.assertTrue(sync._stamp_ok_score_ir(ir, "abc123"))
-            self.assertFalse(sync._stamp_ok_score_ir(ir, "other"))
             self.assertTrue(sync._stamp_ok_from_ir(mxl, "abc123"))
             self.assertFalse(sync._stamp_ok_from_ir(mxl, "other"))
 
     def test_sectie_ir_gets_bibliotheek_stamp(self) -> None:
-        """Na sectie score-ir: from-ir/score-ir moeten gestempeld zijn."""
+        """Na sectie score-ir: from-ir moet gestempeld zijn."""
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             content = root / "content-source"
@@ -265,13 +239,11 @@ class StampOkTests(unittest.TestCase):
                 encoding="utf-8",
             )
             digest = pm.source_sha256(mvsa)
-            score_ir = leaf / "lied.mvsa@a.score-ir.json"
             from_ir = leaf / "lied.mvsa@a.from-ir.musicxml"
             svg = leaf / "lied.mvsa@a.svg"
 
             def fake_ir(path: Path, section: str) -> None:
                 self.assertEqual(section, "a")
-                score_ir.write_text('{"format":"score-ir"}\n', encoding="utf-8")
                 from_ir.write_text(
                     '<?xml version="1.0"?>\n<score-partwise/>\n',
                     encoding="utf-8",
@@ -299,11 +271,10 @@ class StampOkTests(unittest.TestCase):
                 )
             self.assertGreaterEqual(n, 1)
             self.assertTrue(sync._stamp_ok_svg(svg, digest))
-            self.assertTrue(sync._stamp_ok_score_ir(score_ir, digest))
             self.assertTrue(sync._stamp_ok_from_ir(from_ir, digest))
 
     def test_sectie_ir_restores_whole_piece_meta(self) -> None:
-        """Sectie-export mag meta from-ir/score-ir niet op @sectie laten staan."""
+        """Sectie-export mag meta from-ir niet op @sectie laten staan."""
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             content = root / "content-source"
@@ -316,9 +287,7 @@ class StampOkTests(unittest.TestCase):
                 '{{< bieb id="z/v/u@a" >}}\n',
                 encoding="utf-8",
             )
-            whole_ir = sync.product_score_ir_for_mvsa(mvsa)
             whole_from = sync.product_from_ir_musicxml_for_mvsa(mvsa)
-            whole_ir.write_text('{"format":"score-ir","whole":true}\n', encoding="utf-8")
             whole_from.write_text(
                 '<?xml version="1.0"?>\n<score-partwise id="whole"/>\n',
                 encoding="utf-8",
@@ -327,16 +296,12 @@ class StampOkTests(unittest.TestCase):
             sync.write_products_meta(
                 mvsa,
                 {
-                    "score-ir": leaf / "lied.mvsa@a.score-ir.json",
                     "from-ir": leaf / "lied.mvsa@a.from-ir.musicxml",
                 },
                 merge=False,
             )
 
             def fake_ir(path: Path, section: str) -> None:
-                (leaf / f"lied.mvsa@{section}.score-ir.json").write_text(
-                    '{"format":"score-ir"}\n', encoding="utf-8"
-                )
                 (leaf / f"lied.mvsa@{section}.from-ir.musicxml").write_text(
                     '<?xml version="1.0"?>\n<score-partwise/>\n',
                     encoding="utf-8",
@@ -344,7 +309,6 @@ class StampOkTests(unittest.TestCase):
                 sync.write_products_meta(
                     mvsa,
                     {
-                        "score-ir": leaf / f"lied.mvsa@{section}.score-ir.json",
                         "from-ir": leaf / f"lied.mvsa@{section}.from-ir.musicxml",
                     },
                     merge=True,
@@ -373,7 +337,7 @@ class StampOkTests(unittest.TestCase):
             meta = json.loads(
                 (leaf / "lied.mvsa.products-meta.json").read_text(encoding="utf-8")
             )
-            self.assertEqual(meta["products"]["score-ir"]["file"], whole_ir.name)
+            self.assertNotIn("score-ir", meta["products"])
             self.assertEqual(meta["products"]["from-ir"]["file"], whole_from.name)
 
     def test_sectie_sync_blijft_binnen_map_en_herschrijft_niets(self) -> None:
@@ -401,7 +365,6 @@ class StampOkTests(unittest.TestCase):
                 # Wel in bereik, maar alles al vers: niets schrijven.
                 with (
                     mock.patch.object(sync, "_stamp_ok_svg", return_value=True),
-                    mock.patch.object(sync, "_stamp_ok_score_ir", return_value=True),
                     mock.patch.object(sync, "_stamp_ok_from_ir", return_value=True),
                 ):
                     for scope in (leaf, leaf / "lied.mvsa", content / "catalogus"):
@@ -426,7 +389,6 @@ class SvgViaMetaTests(unittest.TestCase):
             mvsa.write_text("L: a\n", encoding="utf-8")
             producten = {
                 "mxl": sync.product_mxl_for_mvsa(mvsa),
-                "score-ir": sync.product_score_ir_for_mvsa(mvsa),
                 "from-ir": sync.product_from_ir_musicxml_for_mvsa(mvsa),
                 "svg": sync.product_svg_for_mvsa(mvsa),
             }
@@ -458,7 +420,6 @@ class CheckSvgBuitenSidecarTests(unittest.TestCase):
             mvsa.write_text("L: a\n", encoding="utf-8")
             sidecar = {
                 "mxl": sync.product_mxl_for_mvsa(mvsa),
-                "score-ir": sync.product_score_ir_for_mvsa(mvsa),
                 "from-ir": sync.product_from_ir_musicxml_for_mvsa(mvsa),
             }
             for pad in sidecar.values():

@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "derde-antifoon-kruisverheffing-hemelum.vsa",
   "bron_sha256": "d5133d9426cd7d3b5702692f5185615e886b029563c945bcad9b05aa193af916",
-  "generated_at": "2026-11-27T19:47:23+00:00",
+  "invoer": {
+    "bron": "d5133d9426cd7d3b5702692f5185615e886b029563c945bcad9b05aa193af916",
+    "woorden": "126900446b121d435556a22f993dfd128517da3fbbc0db8dc7df21ff60ee6d34",
+    "template": "onbekend",
+    "recept": 2,
+    "sha256": "f5a258ca4839ca551dceffd85e7e5df13592e022c5a9b1a4251a7055617e6e85"
+  },
+  "generated_at": "2026-12-12T09:16:50+00:00",
   "products": {
     "lyrics": {
       "file": "derde-antifoon-kruisverheffing-hemelum.vsa.lyrics.txt",
@@ -14,15 +21,20 @@
       "sha256": "987390dced2a4c2b151fb54c01d827eb9df2792908793628015180d81e14d278",
       "generated_at": "2026-11-27T19:43:32+00:00"
     },
+    "mxl": {
+      "file": "derde-antifoon-kruisverheffing-hemelum.vsa.mxl",
+      "sha256": "abe04e55c305d108e980bf3bd60f32d639c1d9ca4f1a9b7897e30750c232370a",
+      "generated_at": "2026-12-12T09:16:50+00:00"
+    },
     "svg": {
       "file": "derde-antifoon-kruisverheffing-hemelum.vsa.svg",
-      "sha256": "339c014688bb7efe2949061060e376410cbd1a17946bb1d0a75d582754e8de99",
-      "generated_at": "2026-11-27T19:47:23+00:00"
+      "sha256": "12475e3a733130bf62f0ad6030c5ff34a99902eb790713f220c20a6285fcf648",
+      "generated_at": "2026-12-12T09:16:50+00:00"
     },
     "svg-translit-cyrl": {
       "file": "derde-antifoon-kruisverheffing-hemelum.vsa.translit-cyrl.svg",
-      "sha256": "8548f655f8e35c60b4ab12882a231155950331ca7f8dc9faac1bda79ea3f5419",
-      "generated_at": "2026-11-27T19:43:33+00:00"
+      "sha256": "f25e4e33b4e6ad91c2664281674f32dd5d1db3e755a67ac7a222b042fde68542",
+      "generated_at": "2026-12-12T09:16:50+00:00"
     }
   }
 }

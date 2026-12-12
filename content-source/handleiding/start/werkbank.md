@@ -52,7 +52,7 @@ bewuste stub. Zie [Waar ligt wat](../waar-ligt-wat/).
 | Grenzen | `scripts\lifecycle-grenzen.cmd` | Waarschuwt als werkbank/catalogus door elkaar lopen |
 | Opkuisen (zwaar) | `scripts\opkuisen.cmd` | Herkomstanalyse + inhoudsfixes; uitvoer naar `_werk\` |
 | Layout | `scripts\layout.cmd` | Basispartituur-standaard → `_werk\<stam>\…mscz` |
-| Review | MuseScore + [Reviewen](../../partituur/4-reviewen/) | Menselijke check |
+| Review | MuseScore + [Reviewen](../../mscz/reviewen/) | Menselijke check |
 | VSA schrijven | [VSA](../../vsa/) | Mag in `_werk` of klaar bestand klaarzetten voor acceptatie |
 | Proefproducten | Optioneel `products --kinds mscz` / `products --kinds vsa` op een **proefpad** | Alleen om te kijken; catalogus-producten horen ná acceptatie |
 
@@ -100,7 +100,7 @@ bieb accepteer
 Daarna fase [Catalogus](../catalogus/): producten maken en
 `scripts\check.cmd --strict`.
 
-HOW: [Opnemen in de catalogus](../../publiceren/1-opnemen-in-catalogus/).
+HOW: [Opnemen in de catalogus](../../publiceren/opnemen-in-catalogus/).
 Werktraject: [Opnemen](../../werktrajecten/opnemen-in-catalogus/).
 
 ## Overzicht op de site

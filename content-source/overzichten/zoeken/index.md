@@ -10,6 +10,8 @@ aliases:
   - /catalogus/zoeken/
 ---
 
+# Zoeken in de catalogus
+
 {{< zoek-formulier >}}
 
 ## Zo vind je een stuk

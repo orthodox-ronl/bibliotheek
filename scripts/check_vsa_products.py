@@ -1,8 +1,7 @@
-"""Controleer ``.vsa`` vs siblings ``.vsa.svg`` (+ optioneel ``.vsa.mvsa``).
+"""Controleer ``.vsa`` vs siblings ``.vsa.mxl``, ``.vsa.svg`` (+ optioneel ``.vsa.mvsa``).
 
-Geen verplichte Coria-``.vsa.mxl`` meer: playback-MXL hoort bij de
-afgeleide ``.vsa.mvsa`` (dan ``check_mvsa_products`` / Coria-contract).
-Templatekeuze T1: geen default → geen eis op ``.vsa.mvsa``; ongeldige
+Coria-``.vsa.mxl`` is **verplicht** bij elke ``.vsa`` (Oefenen); de afgeleide
+``.vsa.mvsa`` heeft geen eigen MXL. Templatekeuze T1: geen default → geen eis op ``.vsa.mvsa``; ongeldige
 ``formule:`` of andere harde T1-fout → issue. Product-``.vsa.pdf`` niet
 verplicht. Schrijft ``data/vsa-product-status.json``. Slaat
 ``manueel/manual`` over. Exit 1 bij problemen tenzij ``--warn-only``.
@@ -20,6 +19,7 @@ from product_meta import (
     FIELD_SOURCE_KIND,
     FIELD_SOURCE_SHA,
     SOURCE_KIND_VSA,
+    read_mxl_stamp,
     read_svg_stamp,
     source_sha256,
 )
@@ -30,12 +30,13 @@ from sync_vsa_products import (
     classify_vsa_mvsa_template,
     collect_vsa,
     product_mvsa_for_vsa,
+    product_path_for_vsa,
     product_svg_for_vsa,
 )
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 STATUS_PATH = REPO_ROOT / "data" / "vsa-product-status.json"
-FIX_PAGE = "/handleiding/vsa/1-vsa-schrijven/"
+FIX_PAGE = "/handleiding/vsa/maken-en-wijzigen/"
 
 
 @dataclass
@@ -64,6 +65,47 @@ def _bladermap_key(vsa: Path) -> str:
     from input_paths import rel_for_log
 
     return rel_for_log(vsa.parent, repo_root=REPO_ROOT)
+
+
+def _stamp_issues_mxl(vsa: Path, src_hash: str) -> list[Issue]:
+    mxl = product_path_for_vsa(vsa)
+    if not mxl.is_file():
+        return [
+            Issue(
+                "missing_mxl",
+                _rel(mxl),
+                "Coria-.vsa.mxl ontbreekt naast de bibliotheek-.vsa (Oefenen)",
+            )
+        ]
+    stamp = read_mxl_stamp(mxl)
+    kind = stamp.get(FIELD_SOURCE_KIND, "")
+    got = stamp.get(FIELD_SOURCE_SHA, "")
+    if not got:
+        return [
+            Issue(
+                "unstamped_mxl",
+                _rel(mxl),
+                "MXL mist vsa-source-sha256 (opnieuw products --kinds vsa)",
+            )
+        ]
+    if kind and kind != SOURCE_KIND_VSA:
+        return [
+            Issue(
+                "wrong_kind_mxl",
+                _rel(mxl),
+                f"MXL source-kind is {kind!r}, verwacht {SOURCE_KIND_VSA!r}",
+            )
+        ]
+    if got != src_hash:
+        when = stamp.get(FIELD_GENERATED_AT, "?")
+        return [
+            Issue(
+                "stale_mxl",
+                _rel(mxl),
+                f"MXL-source-hash wijkt af (gegenereerd {when}); .vsa is gewijzigd",
+            )
+        ]
+    return []
 
 
 def _stamp_issues_svg(vsa: Path, src_hash: str) -> list[Issue]:
@@ -146,12 +188,13 @@ def check_one(vsa: Path) -> FolderStatus:
     decision, template_issues = _template_decision(vsa)
     # soft_skip: alleen svg. hard (T1-fout): svg + template-issue, geen
     # aparte missing_mvsa. ok: svg + .vsa.mvsa.
-    required: set[str] = {"svg"}
+    required: set[str] = {"mxl", "svg"}
     if decision == "ok":
         required.add("mvsa")
 
     def _stamps() -> list[Issue]:
-        out = _stamp_issues_svg(vsa, src_hash)
+        out = _stamp_issues_mxl(vsa, src_hash)
+        out.extend(_stamp_issues_svg(vsa, src_hash))
         if "mvsa" in required:
             out.extend(_stamp_issues_mvsa(vsa))
         return out
@@ -275,4 +318,6 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    import vangnet_hulp
+
+    raise SystemExit(vangnet_hulp.run(main, command="check_vsa_products"))

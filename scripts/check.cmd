@@ -20,7 +20,7 @@ if errorlevel 1 exit /b 1
 call scripts\_msg.cmd section "=== bibliotheek check (validate + producten + Hugo + Coria) ==="
 where vsa >nul 2>&1
 if errorlevel 1 (
-  call scripts\_msg.cmd hard "ERROR  vsa not on PATH after _ensure --vsa-tool"
+  call scripts\_msg.cmd hard "VSA-TOOL-OMGEVING: het commando vsa is niet gevonden. Oplossing: draai scripts\_ensure.cmd --vsa-tool"
   exit /b 1
 )
 vsa --version
@@ -187,7 +187,7 @@ REM Relatieve TOC-links moeten bestaan (anders Hugo-404 na hernoem).
 python scripts\check_koormap_slot_links.py --fail
 if errorlevel 1 exit /b 1
 
-REM Catalogus-titels: UV-labels data synchroon met catalogus.py (Hugo/zoek).
+REM Catalogus-titels: UV-labels data synchroon met catalogus_root.py (Hugo/zoek).
 if defined STRICT (
   python scripts\check_catalogus_leaf_titles.py --fail
 ) else (
@@ -225,6 +225,7 @@ if errorlevel 1 exit /b 1
 
 REM Beginnoot voor de knop Inzet bij stukken met alleen een melodie.
 python scripts\build_inzet_melodie.py
+python scripts\build_scherm_svg.py
 if errorlevel 1 exit /b 1
 
 python scripts\write_build_stamp.py
@@ -237,7 +238,7 @@ hugo ^
   --destination generated\site ^
   --config hugo.toml
 if errorlevel 1 (
-  call scripts\_msg.cmd hard "ERROR  hugo build failed"
+  call scripts\_msg.cmd hard "SITE-BOUW-MISLUKT: zie de Hugo-melding hierboven. Oplossing: herstel de genoemde pagina of het sjabloon en draai check opnieuw"
   exit /b 1
 )
 call scripts\_msg.cmd ok "OK  hugo build"

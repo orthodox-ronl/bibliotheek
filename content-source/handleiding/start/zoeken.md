@@ -5,6 +5,8 @@ weight: 85
 nav_sort: weight
 ---
 
+# Zoeken in de catalogus
+
 Met **Zoeken** vind je een uitvoeringsvorm in de catalogus: op titel, op
 catalogus-id, of op een stukje gezongen tekst. Je opent Zoeken via de knop
 in de site-kop, of via [Catalogus → Zoeken](/overzichten/zoeken/).
@@ -272,7 +274,7 @@ na, in deze volgorde:
 
 - [products (lyrics)](/handleiding/scripts/lyrics-products/) — gezongen tekst als sibling
 - [Catalogus en koormappen](/handleiding/start/catalogus-en-koormappen/) — model en `bieb`
-- [Publicatiestatus](/handleiding/publiceren/2-status-en-check/) — betekenis van statuslabels
+- [Publicatiestatus](/handleiding/publiceren/status-en-check/) — betekenis van statuslabels
 - [Zangstuk-soorten](/handleiding/start/zangstuk-soorten/) — o.a. synoniem litanie/ektinia
 
 {{< navbuttons "Catalogus|/handleiding/start/catalogus/" "Catalogus en koormappen|/handleiding/start/catalogus-en-koormappen/" >}}

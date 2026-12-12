@@ -1,5 +1,7 @@
 # Plan: catalogusblad + `index.md.pdf`
 
+> Historisch: dit plan noemt OSMD. OSMD is vervangen door de eigen muziekrenderer (zie [schermpartituur.md](../specs/schermpartituur.md)); 'OSMD (from-ir)' leest als 'standaard SVG'.
+
 Status: **index.md.pdf-traject + voorzien-placeholders** — 181 muziek-PDF’s;
 stub/voorzien zonder notatie → A4 «Voorzien» (`compose_voorzien_pdf`);
 `bieb accepteer --stub` schrijft die mee. Dialoog/tekstblad (§4) nog open.
@@ -45,7 +47,7 @@ automatische_inhoud: false
 
 - Precies **één** hoofdtitel: template-H1 via afgeleide catalogustitel
   (`display-title`; geen frontmatter-`title`).
-- Muziek via `bieb`: keten uit schermpartituur (OSMD → SVG → PDF-fallback).
+- Muziek via `bieb`: keten uit schermpartituur (SVG → PDF-fallback; muziekrenderer als keuze).
 - Nav **download-icoon** (en translit-PDF’s) zodra `index.md.pdf`
   bestaat (page resource).
 - Score-Download/Print naar product-PDF: buiten scope van *dit* plan;

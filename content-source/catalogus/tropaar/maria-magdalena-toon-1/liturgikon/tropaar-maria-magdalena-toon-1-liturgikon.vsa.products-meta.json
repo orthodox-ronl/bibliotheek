@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "tropaar-maria-magdalena-toon-1-liturgikon.vsa",
   "bron_sha256": "5af088eb831d9dedac5838315cf569044daafa9e7a1ad69940e69ef91a47bd39",
-  "generated_at": "2026-11-27T15:29:32+00:00",
+  "invoer": {
+    "bron": "5af088eb831d9dedac5838315cf569044daafa9e7a1ad69940e69ef91a47bd39",
+    "woorden": "0635df0e76843a52fd9c7ae41ec7861cb63b2b8e75b604d0091e1e0be7692850",
+    "template": "4ac64b2452f2bbcc0dfdeca89af7b1701c5e257b0939741a567aa9ba6497bf2d",
+    "recept": 2,
+    "sha256": "d312cbb7b95ae99d4cf713f758db9ac1226092ceec76a440ac192cfdbe8795d4"
+  },
+  "generated_at": "2026-12-12T09:19:35+00:00",
   "products": {
     "lyrics": {
       "file": "tropaar-maria-magdalena-toon-1-liturgikon.vsa.lyrics.txt",
@@ -19,15 +26,20 @@
       "sha256": "396c612a6f83dcaded31d62b22849a907b227f350da24a26a043780fbdf2b18d",
       "generated_at": "2026-11-24T12:17:06+00:00"
     },
+    "mxl": {
+      "file": "tropaar-maria-magdalena-toon-1-liturgikon.vsa.mxl",
+      "sha256": "d9e01c36f6ae4f8b301efdf21013300964ea3087e4256bc31ee660346265da5c",
+      "generated_at": "2026-12-12T09:19:35+00:00"
+    },
     "svg": {
       "file": "tropaar-maria-magdalena-toon-1-liturgikon.vsa.svg",
-      "sha256": "2d14bf36c4a545bb3180a9a2b5cbf23ab4711f8bbf1942163210a2960159f515",
-      "generated_at": "2026-11-27T15:29:32+00:00"
+      "sha256": "c947587c0bc9ff883cb23b8a61aa905d0d586f5b2d274174954f4e1d9832d724",
+      "generated_at": "2026-12-12T09:19:35+00:00"
     },
     "svg-translit-cyrl": {
       "file": "tropaar-maria-magdalena-toon-1-liturgikon.vsa.translit-cyrl.svg",
-      "sha256": "1aab3cf8af955ef9e85dcbb6f7f27c65a040dcd459de6493854c97363a1951f8",
-      "generated_at": "2026-11-27T15:23:01+00:00"
+      "sha256": "4658ee8679a85f0feb360969677ec9097735f0d43379f03bee7f218385044015",
+      "generated_at": "2026-12-12T09:19:35+00:00"
     }
   }
 }

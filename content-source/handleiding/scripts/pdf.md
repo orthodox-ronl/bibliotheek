@@ -15,6 +15,7 @@ catalogus-product-PDF’s plakken)
 ```cmd
 scripts\pdf.cmd <pad\naar\index.md|map> [--force] [-y] [--verbose]
 scripts\pdf.cmd --all-koormappen [--force] [-y] [--verbose]
+scripts\pdf.cmd <pad\naar\index.md|map> --proef [--alle-weergaven] [--niet-openen]
 ```
 
 # DESCRIPTION
@@ -63,6 +64,23 @@ MuseScore 4 is
 nodig voor `.mvsa`/`.mscz`-SVG-export (en dus zodra de pagina zulke
 bronnen of `pdf-bijelkaar` gebruikt).
 
+**Proef (`--proef`).** Wil je snel zien hoe een `index.md` als PDF uitpakt,
+draai dan `scripts\pdf.cmd <pad> --proef`. Het commando bouwt de PDF's
+opnieuw en laat zien:
+
+* een **plaatje** met alle varianten naast elkaar (gewoon, latn, cyrl, beide)
+  in `generated\proef\<mapnaam>.png`; het opent vanzelf op Windows
+  (`--niet-openen` slaat dat over);
+* een **tabel** per variant: bladzijden, lettergrootte (eigen renderer) en per
+  stuk het aantal systemen (`sys`) en de regelbreedte (`@1150`);
+* **LET OP-regels** bij een andere indeling per variant, letters kleiner dan
+  10 pt, een `pdf-bijelkaar`-blad dat niet op één bladzijde past, of een
+  verschillend aantal bladzijden per variant.
+
+Met `--alle-weergaven` komen ook de varianten Noten, Noten + VSA en MuseScore
+in de proef. Er wordt niets in de bronnen gewijzigd. Verouderde PDF's ruim je
+op met [pdf-opruimen](../pdf-opruimen/).
+
 **Uitvoer:** standaard tellingen vooraan (`  3  pdf-geschreven`,
 `  1  overgeslagen`, `  0  mislukt`) en `OK  pdf`. Per-PDF-regels en
 tussenstappen alleen met `--verbose`. Bewuste skips: magenta `SKIP`.
@@ -76,7 +94,7 @@ heeft, zet `pdf.cmd` op elke pagina van `index.md.pdf` en van de
 translit-PDF’s een kopstrook plus watermark met de vaste tekst
 «Gebreken - niet als definitief gebruiken». Eerst sibling-SVG’s via
 [products](../products/) vernieuwen, dan pas `pdf.cmd`. Handleiding:
-[Status en check](../../publiceren/2-status-en-check/).
+[Status en check](../../publiceren/status-en-check/).
 
 Het **download-icoon** gebruikt die PDF’s. De site stelt een bestandsnaam voor:
 frontmatter `pdf_bestandsnaam`; anders op een koormap `title`, op een catalogus-blad
@@ -153,6 +171,22 @@ VSA-tooling bij en draai `pdf.cmd` met `--force`.
 Wie op de site de toonhoogte van Inzet verschuift, krijgt bij de downloadknop
 de verschoven regel; de browser past de PDF dan aan. Het gebouwde bestand
 verandert niet.
+
+### Met of zonder inzetregel
+
+Naast de downloadknop staat bij een pagina met een stuk in VSA-notatie de knop
+**Inzetregel**: blauw = regel aan (scherm en download), grijs = uit. Wat er
+standaard aan staat, regel je in de frontmatter van de `index.md` van die
+pagina:
+
+```yaml
+pdf_inzetregel: true
+```
+
+`true` = standaard met regel, `false` = standaard zonder regel. Zonder deze
+regel in de frontmatter geldt `false`. Je hoeft de PDF niet opnieuw te maken.
+De keuze werkt bij de downloadknop op de site; het bestand `index.md.pdf` zelf
+bevat de regel altijd.
 
 # OPTIONS
 

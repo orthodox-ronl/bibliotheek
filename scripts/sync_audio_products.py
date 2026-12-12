@@ -93,7 +93,7 @@ def collect_audio_jobs(root: Path) -> list[AudioJob]:
             require_no_spaces(path)
             jobs.append(AudioJob(path, SOURCE_KIND_PARTITUUR))
         elif suffix == ".vsa":
-            if name.endswith(".syl.vsa"):
+            if name.endswith((".syl.vsa", ".mvsa.vsa")):
                 continue
             require_no_spaces(path)
             jobs.append(AudioJob(path, SOURCE_KIND_VSA))
@@ -234,4 +234,6 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    import vangnet_hulp
+
+    raise SystemExit(vangnet_hulp.run(main, command="sync_audio_products"))

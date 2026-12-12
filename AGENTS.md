@@ -51,6 +51,11 @@ Onderscheid: **bibliotheek** = deze repository / de site als geheel;
    Bibliotheek: `scripts\input_paths.py` → `resolve_user_path` /
    `collect_cli_sources` (geen ad-hoc pad-lookup). Handleiding:
    [Invoer: bestand of map](content-source/handleiding/scripts/invoer-bestand-of-map.md).
+5. **Foutmeldingen voor de beheerder (F1-F10):** plaats, gewone taal, oplossing,
+   nooit een traceback. Norm: VSA-tooling `docs/specification/error-handling.md`.
+   Elk startbaar script: `import vangnet_hulp` + `vangnet_hulp.run(main, ...)`; meldingen
+   met `vangnet_hulp.formatteer_fout`. Uitleg per foutcode:
+   [Foutmeldingen](content-source/handleiding/scripts/foutmeldingen.md).
 
 ---
 
@@ -88,6 +93,18 @@ uitvoeringsvormen (`groningen-1`, …) + verzamel-`.vsa` — handleiding
 
 ---
 
+## Branches
+
+- Een branch (feature, fix, docs, ...) die naar `development` is gemerged, wordt
+  meteen opgeruimd: lokaal door de agent, op GitHub door de workflow
+  `branch-opruimen.yml`. Nooit: `werkplaats`, `development`, `main`, `gh-pages`.
+- `werkplaats` is de branch van de beheerder voor inhoud (catalogus,
+  koormappen). Elke push daarop wordt automatisch in `development` gemerged.
+  Features, documentatie en tooling gaan via eigen branches naar `development`.
+- Detail: `.cursor/rules/branches-en-werkplaats.mdc`.
+
+---
+
 ## Worktrees (lokaal)
 
 Alles in **`C:\Git\orthodox-ronl\bibliotheek`** (site, bronnen, producten).
@@ -107,7 +124,7 @@ serve
 Preview: **http://127.0.0.1:18732/** — nooit poort **1313**, niet **18731** (VSA-demo).
 
 `check` = validate + publicatiecontrole (VSA inclusief `.vsa.svg`, MSCZ,
-tekstblad, mvsa inclusief Score-IR/from-ir MusicXML, audio, lyrics,
+tekstblad, mvsa inclusief from-ir MusicXML, audio, lyrics,
 import) + bibliotheek-id-colofon (`Bibliotheek-id:`) + Coria-fingerprints
 + legacy bladermap-SVG + Hugo. `check` schrijft geen catalogusproducten.
 Vernieuwen: `scripts\products.cmd` (of los `products --kinds vsa` /

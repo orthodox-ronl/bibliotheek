@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "kondak-apostel-evangelist-mattheus-toon-4-hemelum.vsa",
   "bron_sha256": "1f08c7d13b6857ed12cf8ecc2eadab3179714947fa5ac2aa36e4701dfd43ab23",
-  "generated_at": "2026-11-27T15:28:09+00:00",
+  "invoer": {
+    "bron": "1f08c7d13b6857ed12cf8ecc2eadab3179714947fa5ac2aa36e4701dfd43ab23",
+    "woorden": "7eee52e5ee096fa88b11569a4ba945fe12d95d2c47bd932f166820fa4e2bd13d",
+    "template": "c06117ddd5b1914d95f210d5fb6f272e544f6d3cb5bd548929d6fdf7305a2bd4",
+    "recept": 2,
+    "sha256": "9f15f270c5edd3d20480ca84f0180a93fecce1335d53adf2c269de7bac8a5b21"
+  },
+  "generated_at": "2026-12-07T08:54:22+00:00",
   "products": {
     "lyrics": {
       "file": "kondak-apostel-evangelist-mattheus-toon-4-hemelum.vsa.lyrics.txt",
@@ -19,15 +26,20 @@
       "sha256": "e63526a2f31d0e092ac3d8786b5d484aa4331ac2db2871b9327afecc281f8786",
       "generated_at": "2026-11-27T10:39:13+00:00"
     },
+    "mxl": {
+      "file": "kondak-apostel-evangelist-mattheus-toon-4-hemelum.vsa.mxl",
+      "sha256": "1a49c415c91bf9dfcf0f3aa9d5a024d813b83a32dfa2db2e8f131f9ee00f7472",
+      "generated_at": "2026-12-07T08:54:22+00:00"
+    },
     "svg": {
       "file": "kondak-apostel-evangelist-mattheus-toon-4-hemelum.vsa.svg",
       "sha256": "50f1a6e69a69770dc95a23cb05e566a74d5edc5f8d8cddf02835fa1508ac1b02",
-      "generated_at": "2026-11-27T15:28:09+00:00"
+      "generated_at": "2026-12-03T21:43:42+00:00"
     },
     "svg-translit-cyrl": {
       "file": "kondak-apostel-evangelist-mattheus-toon-4-hemelum.vsa.translit-cyrl.svg",
-      "sha256": "c1b172c7301378b7b1a1ec3b181640fa23d99d8230c31b4b5942d0e688d1f346",
-      "generated_at": "2026-11-27T15:20:00+00:00"
+      "sha256": "999df0e27fa95319fd0160983629c258431e276bba88a3bd31e508bb35138b8e",
+      "generated_at": "2026-12-03T21:43:42+00:00"
     }
   }
 }

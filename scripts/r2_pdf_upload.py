@@ -20,14 +20,18 @@ import hashlib
 import json
 import os
 import sys
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from catalogus import uiterlijk_pad  # noqa: E402
+from catalogus_root import uiterlijk_pad  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTENT = ROOT / "content-source"
 MANIFEST_PATH = ROOT / "data" / "pdf-r2-development.json"
+# Zoveel PDF's tegelijk vergelijken/uploaden (bijna alle tijd is wachten op R2).
+GELIJKTIJDIG = 16
 R2_ENV_PRODUCTION = "production"
 R2_ENV_DEVELOPMENT = "development"
 ALLOWED_ENVS = frozenset({R2_ENV_PRODUCTION, R2_ENV_DEVELOPMENT})
@@ -212,7 +216,7 @@ def r2_client():
         aws_access_key_id=key,
         aws_secret_access_key=secret,
         region_name="auto",
-        config=Config(signature_version="s3v4"),
+        config=Config(signature_version="s3v4", max_pool_connections=GELIJKTIJDIG),
     )
     return client, bucket, endpoint, account
 
@@ -300,6 +304,21 @@ def _upload_file(client, bucket: str, pdf: Path, key: str, digest: str) -> None:
             "Metadata": {"sha256": digest},
         },
     )
+
+
+def _verwerk(taak, pdfs: list[Path]) -> Counter:
+    """Voer *taak* gelijktijdig uit; meldingen in de volgorde van *pdfs*.
+
+    *taak* geeft ``(soort, regels)``. Een fout (ook ``_die``) in een van de
+    taken komt hier naar boven en stopt de rest.
+    """
+    tel: Counter = Counter()
+    with ThreadPoolExecutor(max_workers=GELIJKTIJDIG) as pool:
+        for soort, regels in pool.map(taak, pdfs):
+            tel[soort] += 1
+            for regel in regels:
+                print(regel, flush=True)
+    return tel
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -491,32 +510,24 @@ def main(argv: list[str] | None = None) -> int:
                 "diagnose: --list-buckets"
             )
 
-    ok = 0
-    skipped_same = 0
-    unchanged_dev = 0
-    removed_dev = 0
-
     if env == R2_ENV_PRODUCTION:
-        for pdf in pdfs:
+
+        def naar_production(pdf: Path) -> tuple[str, list[str]]:
             key = object_key(pdf, env)
             digest = sha256_file(pdf)
             if args.dry_run:
-                print(f"DRY  {key} sha256={digest[:12]}…")
-                ok += 1
-                continue
+                return "put", [f"DRY  {key} sha256={digest[:12]}…"]
             assert client is not None and bucket is not None
             if r2_object_sha256(client, bucket, key) == digest:
-                skipped_same += 1
-                continue
+                return "gelijk", []
             try:
                 _upload_file(client, bucket, pdf, key, digest)
             except Exception as exc:
                 _die(f"Upload mislukt voor {key}:\n{exc}")
-            print(f"PUT  {key} sha256={digest[:12]}…", flush=True)
-            ok += 1
-            if ok % 25 == 0:
-                print(f"… {ok}/{len(pdfs)}", flush=True)
-        print(f"Klaar: put={ok} ongewijzigd={skipped_same}")
+            return "put", [f"PUT  {key} sha256={digest[:12]}…"]
+
+        tel = _verwerk(naar_production, pdfs)
+        print(f"Klaar: put={tel['put']} ongewijzigd={tel['gelijk']}")
         return 0
 
     # development: alleen diff t.o.v. production/
@@ -526,6 +537,7 @@ def main(argv: list[str] | None = None) -> int:
             "DRY development zonder credentials: toont alle lokale PDF’s "
             "als kandidaat (geen SHA-vergelijking met production/)."
         )
+        ok = 0
         for pdf in pdfs:
             key = object_key(pdf, R2_ENV_DEVELOPMENT)
             digest = sha256_file(pdf)
@@ -535,43 +547,40 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     assert client is not None and bucket is not None
-    for pdf in pdfs:
+
+    def naar_development(pdf: Path) -> tuple[str, list[str]]:
         rel = content_rel(pdf)
         digest = sha256_file(pdf)
         prod_key = f"{R2_ENV_PRODUCTION}/{rel}"
         dev_key = f"{R2_ENV_DEVELOPMENT}/{rel}"
         prod_sha = r2_object_sha256(client, bucket, prod_key)
         if prod_sha == digest:
-            skipped_same += 1
             # Geen override meer: development-key weg als die er nog staat.
             try:
                 client.head_object(Bucket=bucket, Key=dev_key)
             except Exception:
-                continue
+                return "gelijk", []
             if args.dry_run:
-                print(f"DRY  delete {dev_key} (gelijk aan production)")
-            else:
-                client.delete_object(Bucket=bucket, Key=dev_key)
-                print(f"DEL  {dev_key} (gelijk aan production)", flush=True)
-            removed_dev += 1
-            continue
+                return "gelijk-weg", [f"DRY  delete {dev_key} (gelijk aan production)"]
+            client.delete_object(Bucket=bucket, Key=dev_key)
+            return "gelijk-weg", [f"DEL  {dev_key} (gelijk aan production)"]
         if args.dry_run:
             why = "missing-on-production" if prod_sha is None else "diff"
-            print(f"DRY  {dev_key} ({why}) sha256={digest[:12]}…")
-            ok += 1
-            continue
+            return "put", [f"DRY  {dev_key} ({why}) sha256={digest[:12]}…"]
         # Al zo op development/ (CI bouwt elke keer alles opnieuw): overslaan.
         if r2_object_sha256(client, bucket, dev_key) == digest:
-            unchanged_dev += 1
-            continue
+            return "al-op-dev", []
         try:
             _upload_file(client, bucket, pdf, dev_key, digest)
         except Exception as exc:
             _die(f"Upload mislukt voor {dev_key}:\n{exc}")
-        print(f"PUT  {dev_key} sha256={digest[:12]}…", flush=True)
-        ok += 1
-        if ok % 25 == 0:
-            print(f"… put={ok} skip={skipped_same}", flush=True)
+        return "put", [f"PUT  {dev_key} sha256={digest[:12]}…"]
+
+    tel = _verwerk(naar_development, pdfs)
+    ok = tel["put"]
+    unchanged_dev = tel["al-op-dev"]
+    removed_dev = tel["gelijk-weg"]
+    skipped_same = tel["gelijk"] + removed_dev
 
     if not args.dry_run:
         keys = list_keys(client, bucket, f"{R2_ENV_DEVELOPMENT}/")
@@ -585,4 +594,6 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    import vangnet_hulp
+
+    raise SystemExit(vangnet_hulp.run(main, command="r2_pdf_upload"))

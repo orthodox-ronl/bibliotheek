@@ -1,0 +1,14 @@
+{{- /* Tekst voor een van twee publieken in de handleiding.
+     Gebruik: {{< niveau stap >}} ... {{< /niveau >}}  (Stap voor stap, beginner)
+              {{< niveau opties >}} ... {{< /niveau >}} (Alle opties, gevorderd)
+     Zonder JavaScript en op papier staan beide blokken zichtbaar, elk met een label.
+     static/js/niveau.js zet de schakelaar bovenaan en verbergt het andere blok. */ -}}
+{{- $n := .Get 0 -}}
+{{- if not (in (slice "stap" "opties") $n) -}}
+  {{- errorf "%s: shortcode niveau vraagt 'stap' of 'opties'" (partial "diag-location.html" (dict "page" .Page "position" .Position)) -}}
+{{- end -}}
+{{- $label := cond (eq $n "stap") "Stap voor stap" "Alle opties" -}}
+<section class="niveau-blok niveau-{{ $n }}" data-niveau="{{ $n }}">
+<p class="niveau-label">{{ $label }}</p>
+{{ .Inner | .Page.RenderString (dict "display" "block") }}
+</section>

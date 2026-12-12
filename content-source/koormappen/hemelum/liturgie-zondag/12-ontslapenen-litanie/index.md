@@ -7,7 +7,7 @@ automatische_inhoud: false
 
 {{< kop >}}{{< param title >}}{{< /kop >}}
 
-{{< kop midden klein >}}Facultatief: alleen als het in de instructie staat{{< /kop >}}
+{{< kop links klein >}}Facultatief: alleen als het in de instructie staat{{< /kop >}}
 
 {{< bieb id="ektinia/ontslapenen/hemelum" />}}
 

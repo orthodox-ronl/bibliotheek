@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "kondak-onthoofding-johannes-de-doper-toon-5-hemelum.vsa",
   "bron_sha256": "0e334f93f4f68b9d9cb6cb1ac817426dac520bdff906ac825c2de29bc977640d",
-  "generated_at": "2026-11-27T15:28:30+00:00",
+  "invoer": {
+    "bron": "0e334f93f4f68b9d9cb6cb1ac817426dac520bdff906ac825c2de29bc977640d",
+    "woorden": "ddd25a762b9675fc58a66223522281c6ac832b1514a84cd95ebc88ccb96651b3",
+    "template": "27e511311985fe593e654d61362e6f550067bff4195f542d17bf4b03fdbe2557",
+    "recept": 2,
+    "sha256": "7af8e82285bc7f0b74ac1d68010eedc6e830f7d5bdebdd58efad4ca23ec94270"
+  },
+  "generated_at": "2026-12-07T08:54:30+00:00",
   "products": {
     "lyrics": {
       "file": "kondak-onthoofding-johannes-de-doper-toon-5-hemelum.vsa.lyrics.txt",
@@ -19,15 +26,20 @@
       "sha256": "fd4aef1a418fb5c88165efa6d9883e034c8824e67d5d07dfa93d9f409759e9da",
       "generated_at": "2026-11-24T12:04:30+00:00"
     },
+    "mxl": {
+      "file": "kondak-onthoofding-johannes-de-doper-toon-5-hemelum.vsa.mxl",
+      "sha256": "0a8be6a89c18e00e42776e75c6bf722c70fab3cd22509ad79c7b3e70d872d055",
+      "generated_at": "2026-12-07T08:54:30+00:00"
+    },
     "svg": {
       "file": "kondak-onthoofding-johannes-de-doper-toon-5-hemelum.vsa.svg",
       "sha256": "72ac66785e55141eeb13b1af3a858b62ac817de98ddb4b6eca93bf48f3d39105",
-      "generated_at": "2026-11-27T15:28:30+00:00"
+      "generated_at": "2026-12-03T21:43:48+00:00"
     },
     "svg-translit-cyrl": {
       "file": "kondak-onthoofding-johannes-de-doper-toon-5-hemelum.vsa.translit-cyrl.svg",
-      "sha256": "f9d43975fa1084281b058ba222fe9211bc43297e0687673165473221de72660e",
-      "generated_at": "2026-11-27T15:21:11+00:00"
+      "sha256": "6f488eb1230c196ba18d39a5a1ed205838a7e369431e22c87c97e70bb473adbc",
+      "generated_at": "2026-12-03T21:43:48+00:00"
     }
   }
 }

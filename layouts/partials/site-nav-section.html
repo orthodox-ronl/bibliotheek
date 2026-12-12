@@ -79,3 +79,7 @@
         {{ partial "site-chrome-tip-panel.html" (dict "text" $helpText) }}
         </span>
 {{- end }}
+{{- /* Handleiding: plek voor de niveau-knoppen (Stap voor stap / Alle opties), gevuld door js/niveau.js. */ -}}
+{{- if and (eq $secId "handleiding") $current }}
+        <span class="niveau-nav" data-niveau-nav hidden></span>
+{{- end }}

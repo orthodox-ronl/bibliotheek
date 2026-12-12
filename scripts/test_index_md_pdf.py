@@ -743,7 +743,9 @@ def test_resolve_svgs_exports_when_missing(tmp_path, monkeypatch) -> None:
     exported: list[Path] = []
     meta_calls: list[tuple] = []
 
-    def fake_export(src: Path, dest: Path, *, compact: bool = False):
+    def fake_export(
+        src: Path, dest: Path, *, compact: bool = False, section: str | None = None
+    ):
         exported.append(dest)
         dest.write_text("<svg/>", encoding="utf-8")
         return [dest]
@@ -777,7 +779,9 @@ def test_resolve_svgs_exports_when_stale(tmp_path, monkeypatch) -> None:
     )
     exported: list[Path] = []
 
-    def fake_export(src: Path, dest: Path, *, compact: bool = False):
+    def fake_export(
+        src: Path, dest: Path, *, compact: bool = False, section: str | None = None
+    ):
         exported.append(dest)
         dest.write_text("<svg>nieuw</svg>", encoding="utf-8")
         return [dest]
@@ -788,6 +792,22 @@ def test_resolve_svgs_exports_when_stale(tmp_path, monkeypatch) -> None:
     assert paths == [product]
     assert exported == [product]
     assert pp.product_svg_stamp_ok(source, product)
+
+
+def test_svg_zonder_stempel_telt_als_vers_via_products_meta(tmp_path) -> None:
+    """CI-SVG zonder stempel maar met kloppende meta: geen MuseScore-export."""
+    from street_meta import write_products_meta
+
+    source = tmp_path / "lied.mvsa"
+    source.write_text("[:] Amen. [:]\n", encoding="utf-8")
+    svg = tmp_path / "lied.mvsa.svg"
+    svg.write_text("<svg>ci</svg>", encoding="utf-8")
+    assert not pp.product_svg_stamp_ok(source, svg)  # nog geen meta
+    write_products_meta(source, {"svg": svg})
+    assert pp.product_svg_stamp_ok(source, svg)
+    # Bron verandert -> meta verouderd -> opnieuw exporteren.
+    source.write_text("[:] Amen, amen. [:]\n", encoding="utf-8")
+    assert not pp.product_svg_stamp_ok(source, svg)
 
 
 def test_system_cut_points_between_staff_clusters(tmp_path: Path) -> None:
@@ -1012,7 +1032,6 @@ def test_system_cut_real_eerste_antifoon_hemelum_keeps_grand_staff() -> None:
 
 def test_open_svg_as_pdf_uses_dejavu_not_times(tmp_path: Path) -> None:
     """VSA-SVG-tekst moet DejaVu houden (geen Times-substitutie van MuPDF)."""
-    import pymupdf
 
     font = pp._notation_font_file("DejaVu Sans")
     if font is None:
@@ -1164,3 +1183,176 @@ def test_muziek_uitlijning_in_pdf(tmp_path, monkeypatch) -> None:
     assert links < midden < rechts
     assert abs(links - pp._MARGIN) < 3.0
     assert rechts > pp._A4_W - pp._MARGIN - 200 - 3.0
+
+
+def _vsa_leaf(cat: Path, uv: str) -> Path:
+    """Uitvoeringsvorm met .vsa- én partituurplaatje (dus normaal wisselbaar)."""
+    leaf = cat.joinpath(*uv.split("/"))
+    leaf.mkdir(parents=True)
+    (leaf / "x.vsa").write_text("---\ntaal: nl\n---\nHeer\n", encoding="utf-8")
+    (leaf / "x.vsa.svg").write_text("<svg/>", encoding="utf-8")
+    (leaf / "x.vsa.mvsa").write_text("@do C4\nL: Heer |\nS: c |\n", encoding="utf-8")
+    (leaf / "x.vsa.mvsa.svg").write_text("<svg/>", encoding="utf-8")
+    return leaf
+
+
+def _muziek(text: str):
+    flows = pp.parse_page_flows(text)
+    return flows, [i for f in flows for i in f.items if isinstance(i, pp.MusicItem)]
+
+
+def test_schrift_kiest_vsa_en_heeft_geen_andere_standen(tmp_path, monkeypatch) -> None:
+    cat = tmp_path / "catalogus"
+    leaf = _vsa_leaf(cat, "a/b/c")
+    monkeypatch.setattr(pp, "CATALOGUS", cat)
+    flows, music = _muziek(
+        '{{< bieb id="a/b/c" />}}\n\n{{< bieb id="a/b/c" schrift="cyrl" />}}\n'
+    )
+    assert [m.schrift for m in music] == [None, "cyrl"]
+    assert music[0].key != music[1].key
+    assert music[1].bron() == leaf / "x.vsa"
+    assert pp._vaste_schrift_svgs(flows) == [leaf / "x.vsa.translit-cyrl.svg"]
+    assert pp.standen(music[0]) == ("vsa", ("vsa", "noten", "vsanoten"))
+    assert pp.standen(music[1]) == ("vsa", ("vsa",))
+
+
+def test_schrift_erft_van_blok(tmp_path, monkeypatch) -> None:
+    cat = tmp_path / "catalogus"
+    _vsa_leaf(cat, "a/b/c")
+    monkeypatch.setattr(pp, "CATALOGUS", cat)
+    _flows, music = _muziek(
+        '{{< bieb id="a/b/c" schrift="cyrl" >}}\n{{< muziek >}}\n'
+        '{{< muziek schrift="latn" >}}\n{{< /bieb >}}\n'
+    )
+    assert [m.schrift for m in music] == ["cyrl", "latn"]
+
+
+@pytest.mark.parametrize(
+    "params", ['schrift="grieks"', 'schrift="cyrl" weergave="partituur"']
+)
+def test_schrift_fouten(tmp_path, monkeypatch, params) -> None:
+    cat = tmp_path / "catalogus"
+    _vsa_leaf(cat, "a/b/c")
+    monkeypatch.setattr(pp, "CATALOGUS", cat)
+    with pytest.raises(ValueError, match="schrift"):
+        pp.parse_page_flows(f'{{{{< bieb id="a/b/c" {params} />}}}}\n')
+
+
+def test_parse_regelbreedte_en_systemen(tmp_path, monkeypatch) -> None:
+    """``regelbreedte=``/``systemen=`` op bieb/muziek; blokwaarde wordt geërfd."""
+    cat = tmp_path / "catalogus"
+    for uv in ("a/b/c", "a/b/d", "a/b/e"):
+        leaf = cat.joinpath(*uv.split("/"))
+        leaf.mkdir(parents=True)
+        (leaf / "x.mvsa").write_text("@do C4\nL: a |\nS: c |\n", encoding="utf-8")
+    monkeypatch.setattr(pp, "CATALOGUS", cat)
+    text = """---
+title: "Demo"
+---
+
+{{< bieb id="a/b/c" regelbreedte="1300" />}}
+
+{{< bieb id="a/b/d" systemen="2" />}}
+
+{{< bieb id="a/b/e" systemen="3" >}}
+{{< muziek >}}
+{{< muziek systemen="1" >}}
+{{< /bieb >}}
+"""
+    flows = pp.parse_page_flows(text)
+    music = [i for f in flows for i in f.items if isinstance(i, pp.MusicItem)]
+    assert [(m.breedte, m.systemen) for m in music] == [
+        (1300.0, None),
+        (None, 2),
+        (None, 3),
+        (None, 1),
+    ]
+
+
+def test_regelbreedte_en_systemen_samen_geeft_fout(tmp_path, monkeypatch) -> None:
+    cat = tmp_path / "catalogus"
+    leaf = cat / "a" / "b" / "c"
+    leaf.mkdir(parents=True)
+    (leaf / "x.mvsa").write_text("@do C4\nL: a |\nS: c |\n", encoding="utf-8")
+    monkeypatch.setattr(pp, "CATALOGUS", cat)
+    text = '{{< bieb id="a/b/c" regelbreedte="1300" systemen="2" />}}\n'
+    with pytest.raises(ValueError, match="allebei"):
+        pp.parse_page_flows(text)
+
+
+def test_regelbreedte_en_systemen_buiten_bereik() -> None:
+    with pytest.raises(ValueError, match="regelbreedte"):
+        pp._parse_regelbreedte('regelbreedte="50"')
+    with pytest.raises(ValueError, match="systemen"):
+        pp._parse_systemen('systemen="0"')
+    assert pp._parse_regelbreedte('regelbreedte="1300,5"') == 1300.5
+    assert pp._parse_regelbreedte("id=x") is None
+
+
+def test_vsa_blok_opties_uitlijning_en_regelbreedte() -> None:
+    text = (
+        "# T\n\n"
+        '::: vsa uitlijning="midden" regelbreedte="500"\n[:] een [:]\n:::\n\n'
+        "::: vsa\n[:] twee [:]\n:::\n"
+    )
+    items = [
+        i
+        for f in pp.parse_page_flows(text)
+        for i in f.items
+        if isinstance(i, pp.InlineVsaItem)
+    ]
+    assert [(i.align, i.breedte) for i in items] == [("midden", 500.0), ("links", None)]
+
+
+def _vsa_svg(tmp_path, ys):
+    regels = "".join(
+        f'<g class="vsa-line"><text x="0" y="{y}">a</text></g>' for y in ys
+    )
+    svg = tmp_path / "v.svg"
+    svg.write_text(
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 400">{regels}</svg>',
+        encoding="utf-8",
+    )
+    return svg
+
+
+def test_vsa_snijdt_niet_tussen_regels_van_een_stichos(tmp_path) -> None:
+    """Accenttekens staan boven hun regel: alleen snijden bij een lege regel."""
+    # paren (30,64), (132,166), (234,268): afstand 34 binnen, 68 ertussen
+    svg = _vsa_svg(tmp_path, [30, 64, 132, 166, 234, 268])
+    cuts = pp.system_cut_points_pdf(svg, 400.0)
+    assert cuts == [98.0, 200.0, 400.0]
+
+
+def test_vsa_zonder_lege_regels_snijdt_overal(tmp_path) -> None:
+    svg = _vsa_svg(tmp_path, [30, 64, 98, 132])
+    cuts = pp.system_cut_points_pdf(svg, 400.0)
+    assert cuts[:3] == [47.0, 81.0, 115.0]
+
+
+def test_tussenruimte_op_pdf_bijelkaar(tmp_path, monkeypatch) -> None:
+    cat = tmp_path / "catalogus" / "a" / "b" / "c"
+    cat.mkdir(parents=True)
+    (cat / "x.mvsa").write_text("@do C4\nL: a |\nS: c |\n", encoding="utf-8")
+    monkeypatch.setattr(pp, "CATALOGUS", tmp_path / "catalogus")
+    text = """---
+title: "Demo"
+---
+
+{{< pdf-bijelkaar tussenruimte="40%" >}}
+{{< bieb id="a/b/c" />}}
+{{< /pdf-bijelkaar >}}
+
+{{< pdf-bijelkaar >}}
+{{< bieb id="a/b/c" />}}
+{{< /pdf-bijelkaar >}}
+"""
+    flows = pp.parse_page_flows(text)
+    assert [f.tussenruimte for f in flows] == [0.4, 1.0]
+
+
+def test_tussenruimte_buiten_bereik() -> None:
+    with pytest.raises(ValueError, match="tussenruimte"):
+        pp._parse_tussenruimte('tussenruimte="150"')
+    assert pp._parse_tussenruimte('tussenruimte="0"') == 0.0
+    assert pp._parse_tussenruimte("x") is None

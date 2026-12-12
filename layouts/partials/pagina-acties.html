@@ -19,6 +19,16 @@
 */ -}}
 {{- $bladermap := in (slice "catalogus" "koormappen") .Section -}}
 {{- if and $bladermap (not .IsSection) .File -}}
+  {{- /* Standaard voor de inzetregel in de download (§2.5). */ -}}
+  {{- $inzetregelStandaard := false -}}
+  {{- if isset .Params "pdf_inzetregel" -}}
+    {{- $waarde := .Params.pdf_inzetregel -}}
+    {{- if ne (printf "%T" $waarde) "bool" -}}
+      {{- errorf "%s: frontmatter pdf_inzetregel=%v onbekend. Oplossing: kies true (regel standaard aan) of false (standaard uit)." .File.Path $waarde -}}
+    {{- else -}}
+      {{- $inzetregelStandaard = $waarde -}}
+    {{- end -}}
+  {{- end -}}
   {{- $paginaPdf := "" -}}
   {{- $paginaPdfLatn := "" -}}
   {{- $paginaPdfCyrl := "" -}}
@@ -56,8 +66,8 @@
   {{- $preferLocal := true -}}
   {{- if isset $pdfCfg "preferlocal" -}}{{- $preferLocal = $pdfCfg.preferlocal -}}{{- end -}}
   {{- $paginaPdf = partial "pdf-asset-url.html" (dict "page" . "local" $paginaPdf "filename" "index.md.pdf") -}}
-  {{- /* .Content eerst: dan heeft bieb-score de translit-richtingen en de
-       wisselbare stukken van deze pagina geteld. Welke translit-PDF's er horen
+  {{- /* .Content eerst: dan heeft bieb-score de translit-richtingen van deze pagina geteld en staan de
+       wisselbare stukken erin. Welke translit-PDF's er horen
        te zijn volgt uit de pagina, niet uit lokale bestanden: op de gebouwde
        site staan de blad-PDF's alleen op R2 (docs/plans/pdf-r2.md). */ -}}
   {{- $_ := .Content -}}
@@ -99,43 +109,42 @@
     {{- $dlNameCyrl = printf "%s (translit Cyrl).pdf" $dlBase -}}
     {{- $dlNameBeide = printf "%s (translit beide).pdf" $dlBase -}}
   {{- end -}}
-  {{- /* PDF's voor andere weergave-keuzes (schermpartituur §2.1). */ -}}
-  {{- $letters := .Store.Get "weergaveWissel" | default slice -}}
-  {{- $aantal := len $letters -}}
-  {{- $standaard := delimit $letters "" -}}
-  {{- $varianten := dict -}}
-  {{- if gt $aantal 4 -}}
-    {{- warnf "%s: %d wisselbare stukken (vsa/partituur) op één blad; de grens is 4. De download volgt de keuze hier niet. Eerst opnieuw overleggen (docs/specs/schermpartituur.md §2.1)." .File.Path $aantal -}}
-  {{- else if and (gt $aantal 0) $paginaPdf -}}
-    {{- $codes := slice "" -}}
-    {{- range $letters -}}
-      {{- $next := slice -}}
-      {{- range $codes -}}
-        {{- $next = $next | append (printf "%sv" .) (printf "%sp" .) -}}
+  {{- /* PDF's per schermstand (schermpartituur §2.2): VSA, Noten, Noten + VSA.
+         Een stand krijgt een eigen PDF als een stuk op de pagina die stand heeft
+         en anders opent. Zelfde regel als scripts/index_md_pdf.blad_varianten.
+         Gelezen uit de pagina zelf, niet uit .Store: die loopt bij elke herbouw
+         van hugo server verder op. */ -}}
+  {{- $standPdfs := dict -}}
+  {{- if $paginaPdf -}}
+    {{- $nodig := dict -}}
+    {{- range findRE `data-scherm-root data-stand-open="[a-z-]+" data-standen="[a-z -]*"` .Content -}}
+      {{- $delen := split . `"` -}}
+      {{- $open := index $delen 1 -}}
+      {{- range split (index $delen 3) " " -}}
+        {{- if and . (ne . $open) -}}{{- $nodig = merge $nodig (dict . true) -}}{{- end -}}
       {{- end -}}
-      {{- $codes = $next -}}
     {{- end -}}
-    {{- range $code := $codes -}}
-      {{- if ne $code $standaard -}}
-        {{- $set := dict -}}
-        {{- range $stand := slice "uit" "latn" "cyrl" "beide" -}}
-          {{- $naam := printf "index.md.weergave-%s.pdf" $code -}}
-          {{- if ne $stand "uit" -}}
-            {{- $naam = printf "index.md.weergave-%s.translit-%s.pdf" $code $stand -}}
-          {{- end -}}
+    {{- $bestand := dict "vsa" "vsa" "noten" "noten" "vsa-noten" "vsanoten" -}}
+    {{- range $stand, $_ := $nodig -}}
+      {{- $stam := printf "index.md.weergave-%s" (index $bestand $stand) -}}
+      {{- $set := dict -}}
+      {{- range $translitStand := slice "uit" "latn" "cyrl" "beide" -}}
+        {{- $naam := printf "%s.pdf" $stam -}}
+        {{- if ne $translitStand "uit" -}}
+          {{- $naam = printf "%s.translit-%s.pdf" $stam $translitStand -}}
+        {{- end -}}
+        {{- /* Translit alleen als de standaard die stand ook heeft. */ -}}
+        {{- $heeft := dict "uit" $paginaPdf "latn" $paginaPdfLatn "cyrl" $paginaPdfCyrl "beide" $paginaPdfBeide -}}
+        {{- if index $heeft $translitStand -}}
           {{- $lokaal := "" -}}
           {{- if and $preferLocal (fileExists (printf "content-source/%s%s" (replace $.File.Dir "\\" "/") $naam)) -}}
             {{- $lokaal = printf "%s%s" $.RelPermalink $naam -}}
           {{- end -}}
-          {{- /* Translit alleen als de standaard die stand ook heeft. */ -}}
-          {{- $heeft := dict "uit" $paginaPdf "latn" $paginaPdfLatn "cyrl" $paginaPdfCyrl "beide" $paginaPdfBeide -}}
-          {{- if index $heeft $stand -}}
-            {{- $url := partial "pdf-asset-url.html" (dict "page" $ "local" $lokaal "filename" $naam) -}}
-            {{- $set = merge $set (dict $stand $url) -}}
-          {{- end -}}
+          {{- $url := partial "pdf-asset-url.html" (dict "page" $ "local" $lokaal "filename" $naam) -}}
+          {{- $set = merge $set (dict $translitStand $url) -}}
         {{- end -}}
-        {{- $varianten = merge $varianten (dict $code $set) -}}
       {{- end -}}
+      {{- $standPdfs = merge $standPdfs (dict $stand $set) -}}
     {{- end -}}
   {{- end -}}
   <div class="pagina-acties" role="group" aria-label="Pagina-acties">
@@ -147,7 +156,7 @@
       download="{{ or $dlName $dlNameLatn $dlNameCyrl $dlNameBeide }}"
       aria-label="Pagina als PDF downloaden"
       data-pagina-pdf-download
-      {{- if $varianten }} data-weergave-standaard="{{ $standaard }}" data-weergave-pdfs="{{ jsonify $varianten }}"{{ end }}
+      {{- if $standPdfs }} data-stand-pdfs="{{ jsonify $standPdfs }}"{{ end }}
       {{- if $paginaPdf }} data-pdf-uit="{{ $paginaPdf }}" data-pdf-name-uit="{{ $dlName }}"{{- end }}
       {{- if $paginaPdfLatn }} data-pdf-latn="{{ $paginaPdfLatn }}" data-pdf-name-latn="{{ $dlNameLatn }}"{{- end }}
       {{- if $paginaPdfCyrl }} data-pdf-cyrl="{{ $paginaPdfCyrl }}" data-pdf-name-cyrl="{{ $dlNameCyrl }}"{{- end }}
@@ -160,9 +169,29 @@
         />
       </svg>
     </a>
-    {{ partial "site-chrome-tip-panel.html" (dict "text" "Download de PDF van deze pagina. Staat transliteratie aan, dan volgt de PDF die stand (één richting, of beide richtingen als beide knoppen aan staan). Boven stukken in VSA-notatie staat de inzet (de beginnoten)." "end" true) }}
+    {{ partial "site-chrome-tip-panel.html" (dict "text" "Download de PDF van deze pagina. Staat transliteratie aan, dan volgt de PDF die stand (één richting, of beide richtingen als beide knoppen aan staan). Boven stukken in VSA-notatie staat de inzet (de beginnoten), tenzij de knop Inzetregel uit staat." "end" true) }}
     </span>
     {{- end -}}
+    {{- if .Store.Get "inzetregelPdf" }}
+    <div class="pagina-acties-translit pagina-acties-inzetregel">
+      <div class="pagina-acties-translit-modus">
+        <span class="site-chrome-tip site-chrome-tip--end">
+        <label class="pagina-acties-translit-modus-opt">
+          <input
+            type="checkbox"
+            class="pagina-acties-translit-modus-input"
+            data-inzetregel-keuze
+            data-standaard="{{ if $inzetregelStandaard }}aan{{ else }}uit{{ end }}"
+            aria-label="Inzetregel op het scherm en in de PDF-download"
+            {{- if $inzetregelStandaard }} checked{{ end }}
+          >
+          <span class="pagina-acties-translit-modus-text">Inzetregel</span>
+        </label>
+        {{ partial "site-chrome-tip-panel.html" (dict "text" "De regel met beginnoten bij elk stuk waarvoor een inzet te geven is, op het scherm en in de PDF-download. Grijs = zonder, blauw = met." "end" true) }}
+        </span>
+      </div>
+    </div>
+    {{- end }}
     <div
       class="pagina-acties-translit"
       data-translit-controls

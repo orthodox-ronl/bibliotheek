@@ -62,7 +62,7 @@ def collect_lyric_sources(root: Path) -> list[Path]:
         if suf not in {".vsa", ".mvsa", ".mscz"}:
             continue
         name = path.name.lower()
-        if name.endswith(".syl.vsa"):
+        if name.endswith((".syl.vsa", ".mvsa.vsa")):
             continue
         if name.endswith(".mscz.mvsa"):
             continue
@@ -238,4 +238,6 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    import vangnet_hulp
+
+    raise SystemExit(vangnet_hulp.run(main, command="sync_lyrics_products"))

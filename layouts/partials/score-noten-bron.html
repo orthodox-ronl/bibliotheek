@@ -1,0 +1,41 @@
+{{- /* Naam (kale svg-naam, zonder .svg) waar de plaatjes van de eigen
+     muziekrenderer voor dit stuk naar heten, of "" (geen Noten / Noten + VSA).
+     Zelfde regel als scripts/pdf_eigen.noten_bron en scripts/build_scherm_svg.py:
+     een .mvsa gaat voor een .vsa.mvsa, die voor een import (.mscz.mvsa, plaatje
+     heet {stam}.mscz), die voor een .vsa. Nooit in een map met een handmatig
+     print-blad. Met sectie: {stam}.mvsa@{sectie}.
+     Parameters: dir (uitvoeringsvorm-map), sectie (optioneel). */ -}}
+{{- $dir := .dir -}}
+{{- $sectie := lower (.sectie | default "") -}}
+{{- $gekozen := "" -}}
+{{- $print := false -}}
+{{- if and $dir (fileExists (printf "content-source/%s" $dir)) -}}
+  {{- range os.ReadDir (printf "content-source/%s" $dir) -}}
+    {{- if strings.Contains (lower .Name) ".print." -}}{{- $print = true -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if and $dir (not $print) (fileExists (printf "static/scherm/%s" $dir)) -}}
+  {{- $beste := 9 -}}
+  {{- range os.ReadDir (printf "static/scherm/%s" $dir) -}}
+    {{- $naam := .Name -}}
+    {{- $n := lower $naam -}}
+    {{- if strings.HasSuffix $n ".eigen-notes.svg" -}}
+      {{- $stam := strings.TrimSuffix ".eigen-notes.svg" $naam -}}
+      {{- $s := lower $stam -}}
+      {{- $rang := 9 -}}
+      {{- if $sectie -}}
+        {{- if strings.HasSuffix $s (printf ".mvsa@%s" $sectie) -}}{{- $rang = 0 -}}{{- end -}}
+      {{- else if strings.Contains $s "@" -}}
+      {{- else if strings.HasSuffix $s ".vsa.mvsa" -}}{{- $rang = 1 -}}
+      {{- else if strings.HasSuffix $s ".mvsa" -}}{{- $rang = 0 -}}
+      {{- else if strings.HasSuffix $s ".mscz" -}}{{- $rang = 2 -}}
+      {{- else if strings.HasSuffix $s ".vsa" -}}{{- $rang = 3 -}}
+      {{- end -}}
+      {{- if lt $rang $beste -}}
+        {{- $beste = $rang -}}
+        {{- $gekozen = $stam -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $gekozen -}}

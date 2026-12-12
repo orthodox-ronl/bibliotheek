@@ -1,0 +1,8 @@
+{{- /* Woord met uitleg: {{< begrip "bron" >}} of {{< begrip "bron" "tekst op de pagina" >}}.
+       Gegevens: data/begrippen.yaml. Onbekend woord = bouwfout.
+       De uitleg verschijnt als popup (static/js/uitleg.js); de link gaat naar de begrippenlijst. */ -}}
+{{- $id := .Get 0 -}}
+{{- $b := index hugo.Data.begrippen $id -}}
+{{- if not $b -}}{{- errorf "begrip %q staat niet in data/begrippen.yaml (%s)" $id .Position -}}{{- end -}}
+{{- $tekst := or (.Get 1) $b.term -}}
+<a class="begrip uitleg" href="{{ "handleiding/begrippen/" | relURL }}#{{ $id }}" title="{{ replace ($b.uitleg | plainify) "`" "" }}">{{ $tekst }}</a>

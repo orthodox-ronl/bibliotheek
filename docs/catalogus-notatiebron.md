@@ -40,6 +40,7 @@ Per catalogus-leaf geldt voor **notatie** precies **één** canonieke bron:
 | Afgeleiden van die bron                  | `{stam}.mvsa.svg`, `{stam}.mvsa.mscz`, `{stam}.mscz.mxl`, … | Producten (één laag; geen product-van-product)                                                       |
 | Schets-MVSA bij **alleen** `.vsa`        | `{stam}.vsa.mvsa`                                           | Product van `vsa mvsa` (T1); daarna mvsa-bron voor mxl/svg/IR/audio — **geen** tweede canonieke bron |
 | Import-bewerkvorm bij **alleen** `.mscz` | `{stam}.mscz.mvsa`                                          | Bewerk-/importvorm, **geen** tweede canonieke bron                                                   |
+| VSA-weergave op verzoek bij `.mvsa`      | `{stam}.mvsa.vsa`                                           | Product, alleen als een pagina erom vraagt ([schermpartituur §2.1a](specs/schermpartituur.md)); nooit zelf bewerken |
 | Tekstblad                                | `{stam}.tekstblad.md`                                       | Eigen spoor (dialoog e.d.); geen notatie-SVG                                                         |
 
 `{stam}.mvsa.mscz` / `{stam}.vsa.mscz` is een **product** van mvsa/vsa,
@@ -53,7 +54,7 @@ nooit de gezongen tekst voor de zoekindex; zie
 ### Voorkeur bij nieuwe of blijvende bron
 
 Nieuwe of omgezette notatie bij voorkeur **`.mvsa`** (één keten met
-SVG/OSMD). Een aangeleverde `.mscz` mag de enige bron blijven tot
+SVG/muziekrenderer). Een aangeleverde `.mscz` mag de enige bron blijven tot
 omzetting nuttig is — zie [product-pdf-afbouw.md](plans/product-pdf-afbouw.md).
 
 ## Oude MuseScore-bron bewaren
