@@ -4,17 +4,37 @@
   "bron_sha256": "c51c01b7331b45dae1e490e017c6bf8587704150623f7168643228f0118db774",
   "invoer": {
     "bron": "c51c01b7331b45dae1e490e017c6bf8587704150623f7168643228f0118db774",
-    "woorden": "93e91dcabc6bd3bd00a8d95a7a73a29a9b0a53c75b6801e10210dd3e614e5028",
+    "woorden": "616bf63d82295a362627bd88a6a41dc1addf7479ccfa56c7ac90ae254e722153",
     "template": "onbekend",
     "recept": 2,
-    "sha256": "d7aded08392d2250f6121a06d5ea3e76a0cbe0e9259f2306ae1840b822ef4f9b"
+    "sha256": "f4958e9840fcaf6619bbe1227c4f2aaf9c316b17ce09d3931bb2d9ec7c09431a"
   },
-  "generated_at": "2026-12-12T15:40:57+00:00",
+  "generated_at": "2026-12-07T08:54:40+00:00",
   "products": {
+    "lyrics": {
+      "file": "prijslied-gregorios-van-utrecht-hemelum-ksl.vsa.lyrics.txt",
+      "sha256": "e1dd1c6b4af70299029fe382989378f6f602c69f92614748d9381e78eb11dcf5",
+      "generated_at": "2026-11-27T15:21:46+00:00"
+    },
     "mp3": {
       "file": "prijslied-gregorios-van-utrecht-hemelum-ksl.vsa.mp3",
       "sha256": "27421ba02477e30c42a7983902b00a36bf4fd534d03090745c83ed1d19d7d415",
       "generated_at": "2026-12-12T15:40:57+00:00"
+    },
+    "mxl": {
+      "file": "prijslied-gregorios-van-utrecht-hemelum-ksl.vsa.mxl",
+      "sha256": "49434fb94c75cf6f481ac316833029dd24de3c630150a54179992a325d90799c",
+      "generated_at": "2026-12-07T08:54:40+00:00"
+    },
+    "svg": {
+      "file": "prijslied-gregorios-van-utrecht-hemelum-ksl.vsa.svg",
+      "sha256": "f51115d3a09e4f69fd93c94c967f5375d25396f31a0ec18fd78c7038cffb3938",
+      "generated_at": "2026-12-03T21:43:55+00:00"
+    },
+    "svg-translit-latn": {
+      "file": "prijslied-gregorios-van-utrecht-hemelum-ksl.vsa.translit-latn.svg",
+      "sha256": "d936bfe3b883bc595ae66e329461257e6f9fa24d8461a3e46da4d36c5e0d82f3",
+      "generated_at": "2026-12-03T21:43:55+00:00"
     }
   }
 }
