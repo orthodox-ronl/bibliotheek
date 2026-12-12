@@ -87,7 +87,7 @@ Op een compositieblad mag je **meerdere** `bieb`-shortcodes
 zetten (elk met een eigen catalogus-id). Elke shortcode zet bij dat blok
 een tip-icoon **♪** (menu **Oefenen** / **Beluisteren**) en daarna de
 partituur (SVG/muziekrenderer). Download van het hele blad: **download-icoon** in
-de navigatie (plus translit-icoonknoppen). Een doorgestreepte translit-knop
+de navigatie (plus translit-icoonknoppen). Een doorgekruiste translit-knop
 betekent dat op de pagina niets in die richting om te zetten is. De uitleg bij
 de knop (muis erop, of tik op een telefoon) zegt waarom.
 

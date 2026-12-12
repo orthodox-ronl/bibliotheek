@@ -244,7 +244,7 @@ alleen op lyrics-regels, nooit op stemregels, nooit midden in een lettergreep en
 | Token | Effect bij afspelen en oefenen |
 | --- | --- |
 | `[//]` | Alle stemmen rusten; duur uit de ELM achter `//` (standaard een kwart). Geen tekst bij die rust |
-| `[adem]`, `[ferm]` | Nu nog geen effect op de klank in Coria (MuseScore-audio verlengt de fermate wel) |
+| `[adem]`, `[ferm]` | Nu nog geen effect op de klank in Coria en in de mp3 |
 | Dynamiek en haken | De aanduiding blijft staan; het volume wordt niet gegarandeerd aangepast |
 | `[rit]`, `[atempo]` | Woorden blijven staan; geen geleidelijke vertraging |
 | Sprongtekens | In versie 1 geen sprong: het stuk speelt door in bronvolgorde. Voor echte herhalingen gebruik je een speelplan |

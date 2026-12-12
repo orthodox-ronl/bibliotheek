@@ -85,7 +85,7 @@ look: [schermpartituur.md](specs/schermpartituur.md) §1.
 | Coria-contract             | bestaande `.vsa.mxl` (mono) / `.mscz.mxl` / `.mvsa.mxl` (satb, incl. `….vsa.mvsa.mxl`) | `mxl validate` (mono / satb)                                                                                                                                                                                       | **Actief** (`check_mxl_playback_contract`)                                                                                                       |
 | VSA-SVG (legacy pad)       | `.vsa`                                                                                    | `static/vsa/bladermap/….svg`                                                                                                                                                                                       | **Legacy**; scherm gebruikt sibling `.vsa.svg` (zie VSA hierboven). Optioneel nog `python scripts\sync_oefenhoek_index.py --svg`                 |
 
-CI genereert geen MuseScore-/audio-producten, geen product-PDF’s en geen sibling-SVG
+CI genereert geen audio-producten, geen product-PDF’s en geen sibling-SVG
 (`.vsa.svg`); partituren (`.mvsa`) tekent de eigen muziekrenderer bij het bouwen. Een ontbrekende of
 verouderde mp3 of `.mscz.mxl` is in de CI alleen een melding. Wel, vóór Hugo, een legacy bladermap-plaatje
 uit `.vsa` (`python scripts\sync_oefenhoek_index.py --svg`) voor het geval de sibling-SVG nog

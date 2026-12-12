@@ -9,7 +9,7 @@ weight: 18
 {{< cue >}}
 - Na een wijziging in een bron: `scripts\fix.cmd --strict` (twee keer; de tweede keer meldt niets).
 - Notenplaatjes maakt niemand als bestand: de site tekent ze zelf bij het bouwen (eigen muziekrenderer).
-- Alleen audio (`.mp3`) heeft MuseScore nodig; die maak je op je eigen pc en commit je mee.
+- Audio (`.mp3`) maak je op je eigen pc en commit je mee. Dat gaat met de eigen audio-generator van VSA-tooling, dus zonder MuseScore.
 {{< /cue >}}
 
 **Wat je nu doet:** begrijpen welk werk je pc doet en welk werk GitHub
@@ -33,7 +33,7 @@ MuseScore en het blijft zoals jij het maakt.
 | Wat | Wie |
 | --- | --- |
 | MusicXML, score-IR, lyrics, blad-PDF's, zoekindex | **Je pc**, met `scripts\fix.cmd --strict` (blad-pdf's bouwt ook de Pages-bouw) |
-| Geluid (`.mp3`) | **Je pc**, met MuseScore; daarna commit je de mp3 mee |
+| Geluid (`.mp3`) | **Je pc** (eigen generator); daarna commit je de mp3 mee |
 | Notenplaatjes op de site en in de blad-pdf | **De eigen muziekrenderer**, bij het bouwen |
 | Het stuk zelf (`.vsa`, `.mvsa`) | **Jij** |
 | Een `.mscz` van iemand anders omzetten naar `.mvsa` | **Jij**, met `mscz mvsa` (MuseScore op je pc) |
@@ -54,7 +54,7 @@ MuseScore en het blijft zoals jij het maakt.
 
 ## Audio: de mp3
 
-De mp3 maakt MuseScore, en MuseScore draait alleen op jouw pc. `fix` maakt
+De mp3 maakt de eigen audio-generator van VSA-tooling, op jouw pc (de piano komt uit de klanken in `static/inzet-klanken`, dezelfde als bij de inzet). `fix` maakt
 ontbrekende of verouderde mp3's voor je. Heb je een stuk gewijzigd en heb je
 de mp3 nog niet vernieuwd, dan meldt `check` dat op je pc als probleem. In de
 CI op GitHub is dat alleen een melding: de bouw blijft doorgaan.

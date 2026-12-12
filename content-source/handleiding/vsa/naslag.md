@@ -279,7 +279,7 @@ Een {{< formaat "pdf" "partituur-PDF" >}} voor jezelf. Geen onderdeel van de sit
 Opties: `-o`, `--musescore`.
 {{< /commando >}}
 {{< commando "vsa audio" "maakt een beluisterbestand" >}}
-Maakt {{< formaat "mp3" >}}, {{< formaat "ogg" >}} of {{< formaat "wav" >}}; MuseScore is nodig.
+Maakt {{< formaat "mp3" >}}, {{< formaat "ogg" >}} of {{< formaat "wav" >}} met de eigen audio-generator; MuseScore is niet nodig.
 
 ```cmd
 vsa audio lied.vsa --format mp3
@@ -338,7 +338,7 @@ bibliotheek [Scripts](../../scripts/).
 | {{< formaat "vsa-svg" >}} | `vsa svg` | Geen lettergreepstreepjes op het plaatje |
 | {{< formaat "vsa-mvsa" >}} | `vsa mvsa` | Schets; formule bepaald door `template`, `formule` of `soort` + `toon` |
 | {{< formaat "mxl" "MusicXML" >}} | `vsa mxl` | Zingdeling hoort in de bron |
-| {{< formaat "mp3" "Audio" >}} | `vsa audio` | MuseScore nodig |
+| {{< formaat "mp3" "Audio" >}} | `vsa audio` | eigen generator |
 | {{< formaat "pdf" "PDF" >}} | `vsa pdf` | Los gereedschap |
 | {{< formaat "mvsa-vsa" "Terug uit .mvsa" >}} | `mvsa vsa --voice` | Een stem; regels E1-E6 |
 

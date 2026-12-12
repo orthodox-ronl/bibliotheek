@@ -79,12 +79,12 @@ KNOPPEN: tuple[Knop, ...] = (
     ),
     Knop(
         "translit-nvt",
-        "Doorgestreepte transliteratieknop (niet beschikbaar)",
+        "Doorgekruiste transliteratieknop (niet beschikbaar)",
         "catalogus en koormappen",
         "button[data-translit-nvt]",
-        ("test_transliteratie.py::test_richting_niet_beschikbaar_is_doorgestreept_en_keuze_blijft",
-         "test_transliteratie.py::test_pagina_zonder_transliteratie_heeft_een_doorgestreepte_knop",
-         "test_transliteratie.py::test_uitleg_van_doorgestreepte_knop_op_aanraakscherm"),
+        ("test_transliteratie.py::test_richting_niet_beschikbaar_is_doorgekruist_en_keuze_blijft",
+         "test_transliteratie.py::test_pagina_zonder_transliteratie_heeft_een_doorgekruiste_knop",
+         "test_transliteratie.py::test_uitleg_van_doorgekruiste_knop_op_aanraakscherm"),
         "uitleg bij aanwijzen, klik en tik; de bewaarde keuze blijft behouden",
     ),
     Knop(

@@ -37,7 +37,7 @@ niet hetzelfde als losse gereedschappen (bijvoorbeeld `vsa pdf`).
 | Product | Waar |
 | --- | --- |
 | Notenplaatjes van een `.mvsa` (scherm en blad-pdf, ook transliteratie en secties) | De eigen muziekrenderer, bij het bouwen. Er is geen `.mvsa.svg` meer. |
-| Geluid (`.mp3`) | Je eigen pc, met MuseScore. `fix` maakt het; in de CI is een ontbrekende mp3 alleen een melding. |
+| Geluid (`.mp3`) | Je eigen pc (eigen generator, geen MuseScore). `fix` maakt het; in de CI is een ontbrekende mp3 alleen een melding. |
 | Blad-PDF's (`index.md.pdf`) | De Pages-bouw (GitHub). Lokaal alleen met `scripts\pdf.cmd` of `BIEB_PDF_LOKAAL=1`. |
 | Overige producten (o.a. {{< formaat "vsa-svg" >}}, {{< formaat "vsa-mvsa" >}}, de schermpartituur {{< formaat "from-ir" >}} uit `.mvsa`) | Lokaal met `scripts\products.cmd`; daarna bron en producten samen committen. |
 
@@ -51,7 +51,7 @@ op jouw pc nog moet gebeuren, laat `scripts\plan.cmd` zien.
 | {{< formaat "vsa-svg" >}} | Het plaatje op de pagina | `vsa svg` (standaard via `products --kinds vsa`) | Opties voor transliteratie: `--translit`, `--translit-modus`, `--translit-alleen` |
 | {{< formaat "vsa-mvsa" >}} | Meerstemmige schets (SATB) voor Oefenen en Beluisteren | `vsa mvsa --template ...` | Schets: controleren; `--melody` kiest de melodiestem |
 | {{< formaat "mxl" "MusicXML (.mxl)" >}} | Playback, bijvoorbeeld voor Coria | `vsa mxl` | Optioneel `--syllabify` |
-| {{< formaat "mp3" >}} (ook {{< formaat "ogg" >}}, {{< formaat "wav" >}}) | Beluisteren | `vsa audio` (standaard via `products --kinds audio`) | Gebruikt MuseScore |
+| {{< formaat "mp3" >}} (ook {{< formaat "ogg" >}}, {{< formaat "wav" >}}) | Beluisteren | `vsa audio` (standaard via `products --kinds audio`) | Eigen generator, geen MuseScore |
 | {{< formaat "pdf" "PDF" >}} (partituur) | Een afdruk voor jezelf | `vsa pdf` | Los gereedschap, geen standaardproduct |
 
 ## Van `.mvsa`

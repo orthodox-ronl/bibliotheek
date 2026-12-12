@@ -2,7 +2,10 @@
 
 Per brontype een eigen product: ``{stam}.mvsa.mp3``, ``{stam}.mscz.mp3``,
 ``{stam}.vsa.mp3``. Straat-puur: ``mvsa mp3`` / ``mscz mp3`` / ``vsa mp3``
-(MuseScore). Bij ``.vsa`` eerst tijdelijk syllabifyen (zelfde als
+(eigen audio-generator van VSA-tooling, geen MuseScore; alleen een
+``.mscz``-bron heeft MuseScore nodig voor ``.mscz`` -> ``.mxl``). De piano
+komt uit de samples in ``static/inzet-klanken`` (zelfde klanken als de inzet
+in de browser). Bij ``.vsa`` eerst tijdelijk syllabifyen (zelfde als
 ``products --kinds vsa`` / Coria-``.vsa.mxl``), zodat preview-audio dezelfde
 lettergreep-notatie krijgt. Zet herkomststempel in ID3
 (``vsa-source-sha256`` of ``vsa-partituur-sha256``).
@@ -16,6 +19,7 @@ lokaal met ``scripts\\products.cmd --kinds audio``.
 
 from __future__ import annotations
 
+import os
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Sequence
@@ -142,8 +146,15 @@ def _audio_cli_cmd(job: AudioJob, mp3: Path) -> list[str]:
     return ["vsa", "mp3", str(job.source), "-o", str(mp3)]
 
 
+#: Map met instrument-samples voor de eigen audio-generator (zie VSA-tooling
+#: ``--klanken``); dezelfde klanken als ``static/js/inzet.js``.
+KLANKEN_DIR = REPO_ROOT / "static" / "inzet-klanken"
+
+
 def _run_audio(job: AudioJob, mp3: Path) -> None:
-    check_call(_audio_cli_cmd(job, mp3), cwd=str(REPO_ROOT))
+    env = dict(os.environ)
+    env["VSA_KLANKEN_DIR"] = str(KLANKEN_DIR)
+    check_call(_audio_cli_cmd(job, mp3), cwd=str(REPO_ROOT), env=env)
 
 
 def sync_one(job: AudioJob, *, dry_run: bool) -> None:
@@ -212,7 +223,8 @@ class AudioKind:
                 exists=exists,
                 stamp_ok=stamp_ok,
                 contract_ok=None,
-                needs_musescore=True,
+                # Alleen .mscz-bronnen hebben MuseScore nodig (.mscz -> .mxl).
+                needs_musescore=job.kind == SOURCE_KIND_PARTITUUR,
             )
         ]
 

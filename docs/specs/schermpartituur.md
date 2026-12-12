@@ -225,9 +225,9 @@ bibliotheek-products **geen** translit-SVG-siblings.)
 
 **Richting niet beschikbaar.** Een knop is alleen aan te zetten als minstens
 één stuk op de pagina in die richting een translit-plaatje heeft (dezelfde
-telling als voor de translit-PDF's). Anders staat de knop doorgestreept, met
+telling als voor de translit-PDF's). Anders staat de knop doorgekruist, met
 een stippelrand en de reden in de uitleg (op een aanraakscherm: tik). Zijn
-beide richtingen niet beschikbaar, dan staat er één doorgestreepte knop
+beide richtingen niet beschikbaar, dan staat er één doorgekruiste knop
 **Translit**; bij een handgemaakt blad of een vast schrift
 (`schrift=`) noemt de uitleg dat. De bewaarde keuze
 van de bezoeker blijft behouden en geldt weer op een pagina waar de richting
