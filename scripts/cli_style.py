@@ -682,17 +682,23 @@ def explain_sync_failure(exc: BaseException) -> FailureExplain:
 _CMD_RE = re.compile(r"^Command\s+'\[", re.I)
 
 
-def check_call(cmd: Sequence[str], *, cwd: str | None = None) -> None:
+def check_call(
+    cmd: Sequence[str],
+    *,
+    cwd: str | None = None,
+    env: dict[str, str] | None = None,
+) -> None:
     """subprocess.check_call; dempt stdout/stderr tenzij verbose.
 
     Bij falen: RuntimeError met CLI-tekst (zodat explain_sync_failure werkt).
     """
     if is_verbose():
-        subprocess.check_call(list(cmd), cwd=cwd)
+        subprocess.check_call(list(cmd), cwd=cwd, env=env)
         return
     proc = subprocess.run(
         list(cmd),
         cwd=cwd,
+        env=env,
         capture_output=True,
         text=True,
         check=False,

@@ -279,7 +279,7 @@ of **stale**. Ontbreekt het sibling-bestand → **missing**.
 | Koormap-/catalogus-blad `index.md.pdf`                     | waarschuwing; met `--strict` fout    | fout (`--fail`)              |
 | Coria-fingerprints + Hugo                                  | ja                                   | ja                           |
 
-CI **genereert geen** MuseScore-/audio-producten en geen product-PDF's; een ontbrekende mp3 of
+CI **genereert geen** audio-producten en geen product-PDF's; een ontbrekende mp3 of
 `.mscz.mxl` is in de CI alleen een melding. Vernieuw die lokaal
 (`products --kinds all`, of apart `products --kinds vsa`, `mscz`,
 `tekstblad`, `mvsa`, `audio`, eventueel `import-mvsa`) en commit

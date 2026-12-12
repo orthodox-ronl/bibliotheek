@@ -26,7 +26,7 @@ stemkeuze (dat blijft Coria via **Oefenen**) en niet het printblad
 
 Meerdere bronnen in één bladermap mogen elk hun eigen mp3 hebben. De
 Beluisteren-knop toont dan een keuzelijst (meerstemmig `.mvsa` eerst,
-daarna MuseScore, daarna eenstemmig `.vsa`).
+daarna `.mscz`, daarna eenstemmig `.vsa`).
 
 ## Wanneer wel / wanneer niet
 
@@ -47,7 +47,7 @@ De canonieke `.vsa` (en het SVG) blijven zonder orthografische `-`.
 
 ## CI / handmatig
 
-CI genereert geen MuseScore-audio. Vernieuw lokaal met `products --kinds audio`
+CI genereert geen audio. Vernieuw lokaal met `products --kinds audio`
 of `products --kinds all`, commit bron én `.mp3`.
 
 {{< navbuttons "mvsa|/handleiding/werktrajecten/mvsa/" "Werktrajecten|/handleiding/werktrajecten/" >}}

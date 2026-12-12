@@ -100,7 +100,7 @@ of met [products (vsa)](../vsa-products/),
 import-siblings met [import-mvsa](../import-mvsa/); vul een ontbrekende `taal` in
 de kop in met [taal](../taal/) (`check` meldt die ook); herstel id’s met
 [ensure-bibliotheek-id](../ensure-bibliotheek-id/) of
-[layout](../layout/). CI genereert geen MuseScore-/audio-/lyrics-producten en geen product-PDF’s (en maakt
+[layout](../layout/). CI genereert geen audio-/lyrics-producten en geen product-PDF’s (en maakt
 geen `.mvsa.svg`: de eigen muziekrenderer tekent partituren bij het bouwen); een ontbrekende
 mp3 of `.mscz.mxl` is in de CI alleen een melding. Wel de zoekindex en de legacy
 bladermap-SVG bij elke site-deploy.
