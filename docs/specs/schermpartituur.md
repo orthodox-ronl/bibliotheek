@@ -223,6 +223,16 @@ Latijns schrift, `cyrl` = Cyrillisch schrift). Bouwen: `products --kinds vsa` /
 `mvsa` + `pdf.cmd`. (``.mscz`` als notatiebron krijgt via
 bibliotheek-products **geen** translit-SVG-siblings.)
 
+**Richting niet beschikbaar.** Een knop is alleen aan te zetten als minstens
+één stuk op de pagina in die richting een translit-plaatje heeft (dezelfde
+telling als voor de translit-PDF's). Anders staat de knop doorgestreept, met
+een stippelrand en de reden in de uitleg (op een aanraakscherm: tik). Zijn
+beide richtingen niet beschikbaar, dan staat er één doorgestreepte knop
+**Translit**; bij een handgemaakt blad of een vast schrift
+(`schrift=`) noemt de uitleg dat. De bewaarde keuze
+van de bezoeker blijft behouden en geldt weer op een pagina waar de richting
+wel bestaat. Regressie: `tests/ui/test_transliteratie.py`.
+
 **Vorm per bronsoort:** bij `.vsa` vervangt de transliteratie in
 `.translit-latn.svg` / `.translit-cyrl.svg` de brontekst (geen tweede regel;
 `vsa svg --translit-alleen`). Bij `.mvsa` staat ze onder de brontekst. De

@@ -7,8 +7,15 @@ Combinaties: uit, alleen Latijns, alleen Cyrillisch, beide.
 from __future__ import annotations
 
 import pytest
-from hulp import kies_translit, translit_stand, translit_vinkjes, zichtbare_translit_panelen
-from paginas import params
+from conftest import BASIS
+from hulp import (
+    kies_translit,
+    translit_label,
+    translit_stand,
+    translit_vinkjes,
+    zichtbare_translit_panelen,
+)
+from paginas import paginas_met, params
 
 STANDEN = ["uit", "latn", "cyrl", "beide"]
 VERWACHT_PANEEL = {"uit": "uit", "latn": "latn", "cyrl": "cyrl", "beide": "beide"}
@@ -48,8 +55,6 @@ def test_keuze_blijft_na_herladen_en_op_andere_pagina(bezoeker, adres, stand):
     assert translit_stand(pg) == stand, "keuze ging verloren bij herladen"
     assert translit_vinkjes(pg) == {"latn": stand in ("latn", "beide"), "cyrl": stand in ("cyrl", "beide")}
     # Ook op een andere pagina (sitebrede keuze).
-    from paginas import paginas_met
-
     andere = [a for a in paginas_met("translit", 3) if a != adres]
     if andere:
         pg.gaan(andere[0])
@@ -76,7 +81,7 @@ def _verwachte_pdf(a: dict, stand: str) -> tuple[str, str]:
     return "", ""
 
 
-@pytest.mark.parametrize("adres", params("download", 4))
+@pytest.mark.parametrize("adres", params("download", 4, en=("translit",)))
 def test_downloadknop_volgt_de_transliteratie(bezoeker, adres):
     pg = bezoeker
     pg.gaan(adres)
@@ -97,7 +102,7 @@ def test_downloadknop_volgt_de_transliteratie(bezoeker, adres):
             assert "transliteratie" in titel.lower() or "translit" in titel.lower(), f"titel {titel!r}"
 
 
-@pytest.mark.parametrize("adres", params("download", 3))
+@pytest.mark.parametrize("adres", params("download", 3, en=("translit",)))
 @pytest.mark.parametrize("stand", STANDEN)
 def test_klik_op_download_levert_een_pdf(bezoeker, adres, stand):
     """De echte klik: er moet een .pdf-bestand binnenkomen (de PDF zelf is hier een nepbestand)."""
@@ -128,3 +133,74 @@ def test_oefenen_link_volgt_de_transliteratie(bezoeker, adres):
         kies_translit(pg, stand)
         verwacht = uit if stand == "uit" else (translit or uit)
         assert links.first.get_attribute("href") == verwacht, f"Oefenen-link verkeerd bij stand {stand}"
+
+
+# Doorgestreepte knoppen (schermpartituur §2.2, *Richting niet beschikbaar*).
+NVT = [("translit-zonder-latn", "latn", "cyrl"), ("translit-zonder-cyrl", "cyrl", "latn")]
+
+
+@pytest.mark.parametrize(
+    "adres,weg,wel",
+    [(p.values[0], weg, wel) for kenmerk, weg, wel in NVT for p in params(kenmerk, 2) if p.values[0]],
+)
+def test_richting_niet_beschikbaar_is_doorgestreept_en_keuze_blijft(bezoeker, adres, weg, wel):
+    pg = bezoeker
+    ander = paginas_met("translit", 1)[0]
+    pg.gaan(ander)
+    kies_translit(pg, "beide")
+    pg.gaan(adres)
+    knop = pg.page.locator(f'[data-translit-nvt="{weg}"]')
+    assert knop.get_attribute("aria-disabled") == "true"
+    assert pg.page.locator(f'input[data-translit-modus="{weg}"]').count() == 0
+    assert translit_stand(pg) == wel, "alleen de beschikbare richting hoort aan te staan"
+    # Uitleg bij aanwijzen en na een klik.
+    tip = pg.page.locator(f'.site-chrome-tip:has([data-translit-nvt="{weg}"]) [role=tooltip]')
+    knop.hover()
+    tip.wait_for(state="visible")
+    assert "geen" in tip.inner_text()
+    knop.click(force=True)  # aria-disabled: Playwright wacht anders tot hij "aan" gaat
+    assert tip.is_visible(), "uitleg verdween na een klik"
+    # De andere knop uit- en aanzetten wist de bewaarde keuze niet.
+    translit_label(pg, wel).click()
+    translit_label(pg, wel).click()
+    pg.gaan(ander)
+    assert translit_stand(pg) == "beide", "bewaarde keuze ging verloren"
+
+
+@pytest.mark.parametrize("adres", params("translit-geen", 3))
+def test_pagina_zonder_transliteratie_heeft_een_doorgestreepte_knop(bezoeker, adres):
+    pg = bezoeker
+    ander = paginas_met("translit", 1)[0]
+    pg.gaan(ander)
+    kies_translit(pg, "beide")
+    pg.gaan(adres)
+    assert pg.page.locator("input[data-translit-modus]").count() == 0
+    assert pg.page.locator('[data-translit-nvt="geen"]').count() == 1
+    assert translit_stand(pg) == "uit"
+    pg.gaan(ander)
+    assert translit_stand(pg) == "beide", "bewaarde keuze ging verloren"
+
+
+def test_uitleg_van_doorgestreepte_knop_op_aanraakscherm(browser, server):
+    from conftest import _controleer, _maak_pagina
+
+    adres = paginas_met("translit-geen", 1)
+    if not adres:
+        pytest.skip("geen pagina zonder transliteratie in deze build")
+    pg = _maak_pagina(browser, {"width": 390, "height": 800})
+    ctx = browser.new_context(viewport={"width": 390, "height": 800}, has_touch=True, is_mobile=True)
+    try:
+        page = ctx.new_page()
+        page.goto(BASIS + adres[0])
+        knop = page.locator('[data-translit-nvt="geen"]')
+        tip = page.locator('.site-chrome-tip:has([data-translit-nvt="geen"]) [role=tooltip]')
+        assert not tip.is_visible()
+        knop.tap(force=True)
+        tip.wait_for(state="visible")
+        vak = tip.bounding_box()
+        assert vak["x"] >= 0 and vak["x"] + vak["width"] <= 391, f"uitleg valt buiten beeld: {vak}"
+        page.locator("main").tap(position={"x": 10, "y": 300}, force=True)
+        tip.wait_for(state="hidden")
+    finally:
+        ctx.close()
+        _controleer(pg)

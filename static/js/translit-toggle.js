@@ -53,6 +53,24 @@
     }
   }
 
+  /**
+   * Welke richtingen heeft deze pagina (pagina-acties.html)? null = pagina
+   * zonder knoppen, dan geldt de bewaarde keuze onveranderd.
+   */
+  function beschikbaar() {
+    var box = document.querySelector("[data-translit-beschikbaar]");
+    if (!box) return null;
+    var lijst = (box.getAttribute("data-translit-beschikbaar") || "").split(/\s+/);
+    return { latn: lijst.indexOf("latn") >= 0, cyrl: lijst.indexOf("cyrl") >= 0 };
+  }
+
+  /* Wat op deze pagina niet kan, staat hier uit (de bewaarde keuze blijft). */
+  function masker(flags) {
+    var kan = beschikbaar();
+    if (!kan) return flags;
+    return { latn: !!(flags.latn && kan.latn), cyrl: !!(flags.cyrl && kan.cyrl) };
+  }
+
   function setHidden(el, hidden) {
     if (!el) return;
     if (hidden) el.setAttribute("hidden", "");
@@ -302,8 +320,9 @@
   }
 
   function applyState(latn, cyrl) {
-    latn = !!latn;
-    cyrl = !!cyrl;
+    var flags = masker({ latn: !!latn, cyrl: !!cyrl });
+    latn = flags.latn;
+    cyrl = flags.cyrl;
     var aan = latn || cyrl;
     var modus = modusFromFlags(latn, cyrl);
     var root = document.documentElement;
@@ -353,16 +372,42 @@
       input.__translitModusBound = true;
       input.addEventListener("change", function () {
         var flags = flagsFromDom();
+        /* Een doorgestreepte richting niet als "uit" bewaren. */
+        var kan = beschikbaar();
+        var bewaard = readStoredFlags();
+        if (kan && !kan.latn) flags.latn = bewaard.latn;
+        if (kan && !kan.cyrl) flags.cyrl = bewaard.cyrl;
         applyState(flags.latn, flags.cyrl);
         writeStoredFlags(flags.latn, flags.cyrl);
       });
     });
   }
 
+  /* Doorgestreepte knop: op een aanraakscherm is er geen hover, dus de
+     uitleg gaat open met een tik en dicht met een tik ernaast of Escape. */
+  function sluitUitleg(behalve) {
+    document.querySelectorAll(".site-chrome-tip.tip-open").forEach(function (tip) {
+      if (tip !== behalve) tip.classList.remove("tip-open");
+    });
+  }
+  document.addEventListener("click", function (ev) {
+    var knop = ev.target.closest("[data-translit-nvt]");
+    var tip = knop ? knop.closest(".site-chrome-tip") : null;
+    sluitUitleg(tip);
+    if (!tip) return;
+    tip.classList.remove("tip-weg");
+    tip.classList.add("tip-open");
+    /* site-nav.js zet de uitleg op zijn plek bij focusin. */
+    tip.dispatchEvent(new Event("focusin"));
+  });
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape") sluitUitleg(null);
+  });
+
   /* Schermstand ({}-menu): download volgt de keuze. */
   function volgKeuze() {
     var flags = flagsFromDom();
-    var stored = document.querySelector("[data-translit-modus]") ? flags : readStoredFlags();
+    var stored = document.querySelector("[data-translit-modus]") ? flags : masker(readStoredFlags());
     var modus = modusFromFlags(stored.latn, stored.cyrl);
     applyPaginaPdfDownload(!!(stored.latn || stored.cyrl), modus === "uit" ? "latn" : modus);
   }

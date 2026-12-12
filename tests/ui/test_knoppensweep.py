@@ -73,6 +73,8 @@ def test_elke_knop_aanklikken_laat_niets_omvallen(browser, server, breedte):
                     elif el.evaluate("e => e.tagName === 'INPUT' && ['checkbox','radio'].includes(e.type)"):
                         # Het vinkje zelf is onzichtbaar; een bezoeker klikt op het label ernaast.
                         el.locator("xpath=ancestor::label[1]").click(timeout=3000)
+                    elif el.evaluate("e => e.getAttribute('aria-disabled') === 'true'"):
+                        el.click(timeout=3000, force=True)  # doorgestreepte knop: toont alleen uitleg
                     else:
                         el.click(timeout=3000)
                 except Exception as e:  # noqa: BLE001
