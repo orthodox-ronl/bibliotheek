@@ -20,6 +20,12 @@ class PaginaTranslitDownloadTests(unittest.TestCase):
         for stand in ("latn", "cyrl"):
             self.assertIn(f'.Store.Add "translitPdf" (slice "{stand}")', text)
 
+    def test_score_registers_directions_of_own_notes_renderer(self) -> None:
+        """Een stuk met alleen een .mvsa (geen .vsa-plaatje) heeft ook translit-PDF's."""
+        text = (PARTIALS / "bieb-score.html").read_text(encoding="utf-8")
+        self.assertIn('"beeld" "notes" "modus" $richting', text)
+        self.assertIn('.Store.Add "translitPdf" (slice $richting)', text)
+
     def test_download_links_follow_page_content(self) -> None:
         text = (PARTIALS / "pagina-acties.html").read_text(encoding="utf-8")
         self.assertIn("if or $paginaPdfLatn $metLatn", text)
