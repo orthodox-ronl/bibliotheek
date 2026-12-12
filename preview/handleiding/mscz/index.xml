@@ -67,11 +67,10 @@ controleren, daarna &lt;a href="../standaard-mscz/"&gt;normaliseren&lt;/a&gt;
 ).&lt;/p&gt;
 &lt;section class="niveau-blok niveau-stap" data-niveau="stap"&gt;
 &lt;p class="niveau-label"&gt;Stap voor stap&lt;/p&gt;
-&lt;p&gt;Meestal hoef je niets om te zetten: het plaatje (&lt;code&gt;.mscz.svg&lt;/code&gt;) en het bestand voor &lt;a class="begrip uitleg" href="https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/begrippen/#coria" title="De speler op de site waarmee zangers online oefenen en beluisteren (via het icoon ♪). Hij speelt een MusicXML-bestand af."&gt;Coria&lt;/a&gt;
-(&lt;code&gt;.mscz.mxl&lt;/code&gt;)
-maakt de &lt;a class="begrip uitleg" href="https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/begrippen/#ci" title="De automatische controle- en bouwstraat op GitHub (GitHub Actions). Hij draait bij elke wijziging, controleert de bibliotheek en maakt de producten die je lokaal niet maakt (zoals de plaatjes uit MuseScore)."&gt;CI&lt;/a&gt;
-, zodra je je wijziging op GitHub hebt gezet. Lokaal slaan &lt;code&gt;fix&lt;/code&gt; en &lt;code&gt;products&lt;/code&gt; die over en
-meldt &lt;code&gt;check&lt;/code&gt; &amp;ldquo;wacht op CI&amp;rdquo;; dat is normaal. Wat op jouw pc nog moet gebeuren, laat &lt;code&gt;scripts\plan.cmd&lt;/code&gt; zien.&lt;/p&gt;</description></item><item><title>Standaard-.mscz maken</title><link>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/mscz/standaard-mscz/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/mscz/standaard-mscz/</guid><description>&lt;h1 id="standaard---basispartituur-mscz-maken-normaliseren--layouten"&gt;Standaard- / basispartituur-&lt;code&gt;.mscz&lt;/code&gt; maken (normaliseren / layouten)&lt;/h1&gt;
+&lt;p&gt;Een nieuwe &lt;code&gt;.mscz&lt;/code&gt; zet je om naar een &lt;code&gt;.mvsa&lt;/code&gt; (&lt;code&gt;mscz mvsa&lt;/code&gt;): daaruit tekent de eigen muziekrenderer het plaatje en
+maakt &lt;code&gt;fix&lt;/code&gt; de rest. Het bestand voor &lt;a class="begrip uitleg" href="https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/begrippen/#coria" title="De speler op de site waarmee zangers online oefenen en beluisteren (via het icoon ♪). Hij speelt een MusicXML-bestand af."&gt;Coria&lt;/a&gt;
+(&lt;code&gt;.mscz.mxl&lt;/code&gt;) maakt MuseScore op jouw pc. Wat op jouw pc
+nog moet gebeuren, laat &lt;code&gt;scripts\plan.cmd&lt;/code&gt; zien.&lt;/p&gt;</description></item><item><title>Standaard-.mscz maken</title><link>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/mscz/standaard-mscz/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/mscz/standaard-mscz/</guid><description>&lt;h1 id="standaard---basispartituur-mscz-maken-normaliseren--layouten"&gt;Standaard- / basispartituur-&lt;code&gt;.mscz&lt;/code&gt; maken (normaliseren / layouten)&lt;/h1&gt;
 &lt;aside class="handleiding-cue"&gt;
  &lt;p class="handleiding-cue-label"&gt;Snel (als je het al eens deed)&lt;/p&gt;
  &lt;div class="handleiding-cue-body"&gt;
@@ -143,14 +142,9 @@ publiceren: &lt;a href="../../publiceren/als-het-misgaat/"&gt;Als het misgaat&lt
  &lt;/thead&gt;
  &lt;tbody&gt;
  &lt;tr&gt;
- &lt;td&gt;&lt;code&gt;check&lt;/code&gt; meldt &amp;ldquo;wacht op CI&amp;rdquo;&lt;/td&gt;
- &lt;td&gt;Het plaatje en het Coria-bestand maakt de CI, niet jouw pc&lt;/td&gt;
- &lt;td&gt;Niets; zet je wijziging op GitHub&lt;/td&gt;
- &lt;/tr&gt;
- &lt;tr&gt;
  &lt;td&gt;Rode banner &amp;ldquo;Basispartituur-afgeleiden niet in orde&amp;rdquo;&lt;/td&gt;
- &lt;td&gt;&lt;code&gt;.mscz.mxl&lt;/code&gt; of &lt;code&gt;.mscz.svg&lt;/code&gt; ontbreekt of is ouder dan het &lt;code&gt;.mscz&lt;/code&gt;&lt;/td&gt;
- &lt;td&gt;Eerst normaliseren (&lt;code&gt;scripts\layout.cmd&lt;/code&gt;), dan op GitHub zetten; de CI maakt ze opnieuw&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;.mscz.mxl&lt;/code&gt; ontbreekt of is ouder dan het &lt;code&gt;.mscz&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;Eerst normaliseren (&lt;code&gt;scripts\layout.cmd&lt;/code&gt;), dan &lt;code&gt;scripts\fix.cmd --strict&lt;/code&gt; op je pc&lt;/td&gt;
  &lt;/tr&gt;
  &lt;tr&gt;
  &lt;td&gt;&lt;code&gt;scripts\layout.cmd&lt;/code&gt; weigert een bestand&lt;/td&gt;
@@ -170,12 +164,12 @@ publiceren: &lt;a href="../../publiceren/als-het-misgaat/"&gt;Als het misgaat&lt
 
 &lt;section class="niveau-blok niveau-opties" data-niveau="opties"&gt;
 &lt;p class="niveau-label"&gt;Alle opties&lt;/p&gt;</description></item><item><title>Coria-.mxl en SVG maken</title><link>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/mscz/pdf-en-coria/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/mscz/pdf-en-coria/</guid><description>&lt;h1 id="coria-mxl-en-svg-maken"&gt;Coria-.mxl en SVG maken&lt;/h1&gt;
-&lt;p&gt;&lt;strong&gt;Let op (CI-regel):&lt;/strong&gt; de Coria-&lt;code&gt;.mxl&lt;/code&gt; en de scherm-SVG van een &lt;code&gt;.mscz&lt;/code&gt; maakt normaal de workflow
-«Producten in CI» op GitHub, niet je pc; het resultaat komt als pull request die je zelf merget
-(zie &lt;a href="../../start/producten-pc-en-github/"&gt;Pc en GitHub&lt;/a&gt;
-). Lokaal slaat &lt;code&gt;products --kinds mscz&lt;/code&gt; ze over en meldt &lt;code&gt;check&lt;/code&gt;
-«wacht op CI». Wil je het toch lokaal: &lt;code&gt;--force-musescore&lt;/code&gt; of &lt;code&gt;BIEB_MUSESCORE_LOKAAL=1&lt;/code&gt;. Waar deze pagina
-hieronder lokaal draaien noemt, geldt dat dus als uitzondering.&lt;/p&gt;</description></item><item><title>.mscz naslag</title><link>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/mscz/naslag/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/mscz/naslag/</guid><description>&lt;h1 id="mscz-naslag"&gt;.mscz naslag&lt;/h1&gt;
+&lt;p&gt;&lt;strong&gt;Let op:&lt;/strong&gt; een &lt;code&gt;.mscz&lt;/code&gt; is geen gewone catalogus-bron meer. Het plaatje op de site tekent de eigen
+muziekrenderer uit een &lt;code&gt;.mvsa&lt;/code&gt;; zet een &lt;code&gt;.mscz&lt;/code&gt; daarom om met &lt;code&gt;mscz mvsa&lt;/code&gt; (MuseScore op je pc) en bewaar het
+origineel in &lt;code&gt;input\archief-bronnen&lt;/code&gt;. Een &lt;code&gt;.mscz.svg&lt;/code&gt; wordt niet meer gemaakt (alleen een handgemaakt
+print-blad houdt zijn &lt;code&gt;.print.mscz.svg&lt;/code&gt;). De Coria-&lt;code&gt;.mxl&lt;/code&gt; van een &lt;code&gt;.mscz&lt;/code&gt; maakt &lt;code&gt;fix&lt;/code&gt; op je eigen pc, met MuseScore.
+Zie &lt;a href="../../start/producten-pc-en-github/"&gt;Pc en GitHub&lt;/a&gt;
+.&lt;/p&gt;</description></item><item><title>.mscz naslag</title><link>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/mscz/naslag/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/mscz/naslag/</guid><description>&lt;h1 id="mscz-naslag"&gt;.mscz naslag&lt;/h1&gt;
 &lt;p&gt;Referentie voor &lt;code&gt;.mscz&lt;/code&gt;: bestand, instellingen, begrippen en commando&amp;rsquo;s in tabellen. Deze pagina is voor iedereen
 hetzelfde. Bij verschil met de scripts of de tooling-documentatie wint de bron.&lt;/p&gt;
 &lt;p&gt;Op deze pagina: &lt;a href="#bestand"&gt;Bestand&lt;/a&gt;
@@ -224,18 +218,18 @@ hetzelfde. Bij verschil met de scripts of de tooling-documentatie wint de bron.&
  &lt;/tr&gt;
  &lt;tr&gt;
  &lt;td&gt;Afgeleiden&lt;/td&gt;
- &lt;td&gt;&lt;code&gt;{stam}.mscz.mxl&lt;/code&gt; (Coria), &lt;code&gt;{stam}.mscz.svg&lt;/code&gt; (scherm); &lt;code&gt;{stam}.mscz.mvsa&lt;/code&gt; is een bewerkvorm&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;{stam}.mscz.mxl&lt;/code&gt; (Coria); &lt;code&gt;{stam}.mscz.mvsa&lt;/code&gt; is een bewerkvorm. Een &lt;code&gt;.mscz.svg&lt;/code&gt; wordt niet meer gemaakt&lt;/td&gt;
  &lt;/tr&gt;
  &lt;/tbody&gt;
 &lt;/table&gt;
 &lt;h2 id="instellingen-op-de-pagina"&gt;Instellingen op de pagina&lt;/h2&gt;
 &lt;p&gt;Deze staan op de catalogus-&lt;code&gt;index.md&lt;/code&gt;, niet in het &lt;code&gt;.mscz&lt;/code&gt;.&lt;/p&gt;</description></item><item><title>Afgeleiden bijwerken</title><link>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/mscz/afgeleiden/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/mscz/afgeleiden/</guid><description>&lt;h1 id="afgeleiden-bijwerken"&gt;Afgeleiden bijwerken&lt;/h1&gt;
-&lt;p&gt;&lt;strong&gt;Let op (CI-regel):&lt;/strong&gt; de Coria-&lt;code&gt;.mxl&lt;/code&gt; en de scherm-SVG van een &lt;code&gt;.mscz&lt;/code&gt; maakt normaal de workflow
-«Producten in CI» op GitHub, niet je pc; het resultaat komt als pull request die je zelf merget
-(zie &lt;a href="../../start/producten-pc-en-github/"&gt;Pc en GitHub&lt;/a&gt;
-). Lokaal slaat &lt;code&gt;products --kinds mscz&lt;/code&gt; ze over en meldt &lt;code&gt;check&lt;/code&gt;
-«wacht op CI». Wil je het toch lokaal: &lt;code&gt;--force-musescore&lt;/code&gt; of &lt;code&gt;BIEB_MUSESCORE_LOKAAL=1&lt;/code&gt;. Waar deze pagina
-hieronder lokaal draaien noemt, geldt dat dus als uitzondering.&lt;/p&gt;</description></item><item><title>Print-.mscz (koormap-vel)</title><link>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/mscz/print-mscz/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/mscz/print-mscz/</guid><description>&lt;h1 id="print-mscz-koormap-vel"&gt;Print-&lt;code&gt;.mscz&lt;/code&gt; (koormap-vel)&lt;/h1&gt;
+&lt;p&gt;&lt;strong&gt;Let op:&lt;/strong&gt; een &lt;code&gt;.mscz&lt;/code&gt; is geen gewone catalogus-bron meer. Het plaatje op de site tekent de eigen
+muziekrenderer uit een &lt;code&gt;.mvsa&lt;/code&gt;; zet een &lt;code&gt;.mscz&lt;/code&gt; daarom om met &lt;code&gt;mscz mvsa&lt;/code&gt; (MuseScore op je pc) en bewaar het
+origineel in &lt;code&gt;input\archief-bronnen&lt;/code&gt;. Een &lt;code&gt;.mscz.svg&lt;/code&gt; wordt niet meer gemaakt (alleen een handgemaakt
+print-blad houdt zijn &lt;code&gt;.print.mscz.svg&lt;/code&gt;). De Coria-&lt;code&gt;.mxl&lt;/code&gt; van een &lt;code&gt;.mscz&lt;/code&gt; maakt &lt;code&gt;fix&lt;/code&gt; op je eigen pc, met MuseScore.
+Zie &lt;a href="../../start/producten-pc-en-github/"&gt;Pc en GitHub&lt;/a&gt;
+.&lt;/p&gt;</description></item><item><title>Print-.mscz (koormap-vel)</title><link>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/mscz/print-mscz/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/mscz/print-mscz/</guid><description>&lt;h1 id="print-mscz-koormap-vel"&gt;Print-&lt;code&gt;.mscz&lt;/code&gt; (koormap-vel)&lt;/h1&gt;
 &lt;p&gt;&lt;strong&gt;Werktraject&lt;/strong&gt; (waartoe, criteria, CI):
 &lt;a href="https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/werktrajecten/print-vel/"&gt;Print-vel&lt;/a&gt;
 .
