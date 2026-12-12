@@ -14,13 +14,13 @@ weight: 25
 (zie [Maken en wijzigen](../maken-en-wijzigen/) en [Binnenhalen](../binnenhalen/)).
 
 {{< niveau stap >}}
-Meestal hoef je niets om te zetten: het plaatje (`.mscz.svg`) en het bestand voor {{< begrip "coria" >}} (`.mscz.mxl`)
-maakt de {{< begrip "ci" >}}, zodra je je wijziging op GitHub hebt gezet. Lokaal slaan `fix` en `products` die over en
-meldt `check` "wacht op CI"; dat is normaal. Wat op jouw pc nog moet gebeuren, laat `scripts\plan.cmd` zien.
+Een nieuwe `.mscz` zet je om naar een `.mvsa` (`mscz mvsa`): daaruit tekent de eigen muziekrenderer het plaatje en
+maakt `fix` de rest. Het bestand voor {{< begrip "coria" >}} (`.mscz.mxl`) maakt MuseScore op jouw pc. Wat op jouw pc
+nog moet gebeuren, laat `scripts\plan.cmd` zien.
 
 | Je wilt... | Waarom | Wat je doet |
 | --- | --- | --- |
-| Het plaatje en Coria op de site | Koorleden zien en oefenen het stuk | Normaliseren (`scripts\layout.cmd`), opslaan, op GitHub zetten; de CI maakt de rest |
+| Het plaatje en Coria op de site | Koorleden zien en oefenen het stuk | Omzetten naar `.mvsa` (`mscz mvsa`), daarna `scripts\fix.cmd --strict` en op GitHub zetten |
 | Alleen even een PDF voor jezelf | Proefdruk | In MuseScore: Bestand, Exporteren, PDF |
 | De tekst bewerken als tekstbestand | Sneller typen of vergelijken | `mscz mvsa` (zie hieronder, *Alle opties*) |
 {{< /niveau >}}
@@ -29,8 +29,8 @@ meldt `check` "wacht op CI"; dat is normaal. Wat op jouw pc nog moet gebeuren, l
 | Naar | Commando | Opmerking |
 | --- | --- | --- |
 | {{< formaat "mscz" >}} (opnieuw) | `mscz normalize` (in de bibliotheek: `scripts\layout.cmd`) | Na elke MuseScore-wijziging |
-| {{< formaat "mxl" "MusicXML (.mxl)" >}} | `mscz mxl` | Maakt de CI; lokaal alleen met `--force-musescore` of `BIEB_MUSESCORE_LOKAAL=1` |
-| {{< formaat "svg" "SVG" >}} | `mscz svg` | Idem (CI) |
+| {{< formaat "mxl" "MusicXML (.mxl)" >}} | `mscz mxl` | MuseScore op je pc (`fix` doet het) |
+| {{< formaat "svg" "SVG" >}} | `mscz svg` | Los gereedschap; geen vast product meer |
 | {{< formaat "pdf" "PDF" >}} | `mscz pdf` | Los gereedschap; de blad-PDF van de site bouwt de Pages-bouw |
 | {{< formaat "mp3" "Audio" >}} | `mscz mp3` | Voor Beluisteren; standaard via `products --kinds audio` |
 | {{< formaat "mvsa" >}} | `mscz mvsa` | **Bewerkvorm**: niet ongewijzigd in de catalogus; sibling `.mscz.mvsa` via `scripts\import-mvsa.cmd` |

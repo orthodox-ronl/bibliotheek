@@ -69,9 +69,10 @@ Zonder `--check` moet `data\check-fixlist.json` al bestaan (na een
 eerdere `check` of `fix --check`). Ontbreekt het bestand: duidelijke
 foutmelding.
 
-**Notenplaatjes maakt de CI.** `fix` slaat de MuseScore-producten (svg's van
-`.mscz` en `.mvsa`) lokaal over; die maakt GitHub («Producten in CI»). `check`
-meldt ze als «wacht op CI», niet als fout. Zie
+**Geen notenplaatjes meer als bestand.** De eigen muziekrenderer tekent ze bij
+het bouwen van de site; `fix` hoeft er niets voor te maken. MuseScore is alleen
+nog nodig voor audio (`.mp3`): die maakt `fix` op je eigen pc, en in de CI is
+een ontbrekende mp3 alleen een melding. Zie
 [Wat doet je pc, wat doet GitHub](../../start/producten-pc-en-github/).
 
 Niet op de lijst: validate- of Hugo-fouten zonder `fix_cmd` — die blijven

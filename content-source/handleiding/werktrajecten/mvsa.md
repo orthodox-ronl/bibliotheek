@@ -8,7 +8,7 @@ weight: 80
 
 **mvsa** (meerstemmige VSA) is een **actief** publicatiespoor: canonieke
 bron `{stam}.mvsa`, afgeleiden onder meer `{stam}.mvsa.mxl` (Coria),
-`{stam}.mvsa.from-ir.musicxml` (scherm) en `{stam}.mvsa.svg` (koormap-web).
+`{stam}.mvsa.from-ir.musicxml` (scherm). Het notenplaatje tekent de eigen muziekrenderer.
 
 ## Waartoe
 
@@ -23,7 +23,6 @@ soort siblings als bij [VSA](../vsa/) (Coria) en
 | Canonieke bron | `{stam}.mvsa` |
 | Coria | `{stam}.mvsa.mxl` + `vsa-source-sha256` |
 | Schermpartituur (Inzet) | `{stam}.mvsa.from-ir.musicxml` |
-| Koormap-SVG | `{stam}.mvsa.svg` + `vsa-source-sha256` (muziek-only; shortcode `muziek`) |
 
 In één bladermap mag ook een basispartituur-`.mscz` staan; elk spoor houdt
 eigen siblings bij. Import-siblings `{stam}.mscz.mvsa` horen bij
@@ -43,7 +42,7 @@ alleen MuseScore → [Basispartituur](../basispartituur/).
 
 ## CI / handmatig
 
-De notenplaatjes (SVG) maakt de CI (workflow «Producten in CI», resultaat als pull request); `.mxl`
+De notenplaatjes tekent de eigen muziekrenderer bij het bouwen (geen bestand, geen CI-stap); `.mxl`
 en schermpartituur vernieuw je lokaal met `products --kinds mvsa`. Commit bron én siblings. Syntax: VSA-tooling
 (`docs/specification-mvsa/`).
 

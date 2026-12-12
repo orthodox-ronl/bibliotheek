@@ -14,7 +14,6 @@ Algemeen over meldingen: [Foutmeldingen](../../scripts/foutmeldingen/). Meer ove
 | `mvsa validate` meldt een error over aantallen | In een maat hebben de regels niet evenveel posities | Tel per maat de lettergrepen op `L:` en de noten op elke stem; houd de maatstrepen onder elkaar |
 | Error over een regel | De regel begint niet met een geldige naam gevolgd door `:` | Controleer `L:`, `S:`, `A:`, `T:`, `B:` |
 | Error: lege regel midden in een systeem | Een lege regel sluit het systeem af | Haal de lege regel tussen `L:` en `S:` weg |
-| `check` meldt "wacht op CI" voor een SVG | De CI maakt die | Niets; zet je wijziging op GitHub |
 {{< /niveau >}}
 
 {{< niveau opties >}}

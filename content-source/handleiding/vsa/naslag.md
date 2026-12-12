@@ -321,7 +321,7 @@ Opties: `--force`, `--dry-run`. In de bibliotheek gebruik je `scripts\products.c
 Opties van dat script: `--only-missing`, `--only-stale`, `--force`, `--dry-run`, `--verbose`.
 {{< /commando >}}
 {{< commando "scripts\check.cmd --strict" "controleert producten en bouwt de site" >}}
-Schrijft zelf geen producten; meldt wat ontbreekt. "wacht op CI" is geen fout.
+Schrijft zelf geen producten; meldt wat ontbreekt. Een blad-pdf die de Pages-bouw nog moet maken ("wacht op CI") is geen fout.
 {{< /commando >}}
 {{< commando "scripts\frontmatter-canoniek.cmd" "zet de frontmatter in de canonieke vorm" >}}
 Opties: `--check` (alleen kijken), `--in-place` (bestand wijzigen).

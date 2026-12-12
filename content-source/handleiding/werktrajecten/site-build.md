@@ -71,7 +71,7 @@ content-source (bronnen + product-siblings)
 
 Productpipelines (`products --kinds vsa`, `products --kinds mscz`, `products --kinds mvsa`, …)
 draai je lokaal; CI controleert versheid maar schrijft die producten niet.
-Het schermplaatje is de sibling `{stam}.vsa.svg` of `{stam}.mvsa.svg`.
+Het schermplaatje is de sibling `{stam}.vsa.svg`, of voor een `.mvsa` de tekening van de eigen muziekrenderer.
 De bladermap-SVG is alleen de fallback zolang `{stam}.vsa.svg` ontbreekt.
 Het koormap-blad `index.md.pdf` maak je met `pdf.cmd`, ook lokaal;
 de site-build controleert dat bestand niet.
