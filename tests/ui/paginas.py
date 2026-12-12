@@ -13,7 +13,12 @@ from functools import lru_cache
 from conftest import SITE_DIR
 
 KENMERKEN: dict[str, re.Pattern[str]] = {
-    "translit": re.compile(r"data-translit-controls"),
+    # Beide transliteratieknoppen werken op de pagina.
+    "translit": re.compile(r"data-translit-beschikbaar=[\"']latn cyrl[\"']"),
+    # Een richting (of allebei) is doorgestreept.
+    "translit-zonder-latn": re.compile(r"data-translit-nvt=[\"']?latn"),
+    "translit-zonder-cyrl": re.compile(r"data-translit-nvt=[\"']?cyrl"),
+    "translit-geen": re.compile(r"data-translit-nvt=[\"']?geen"),
     # De knoppen Noten / Noten + VSA in het menu {}.
     "schermstand": re.compile(r"data-schermstand=[\"']?noten"),
     # Elk blad waarop de eigen muziekrenderer een Noten-paneel heeft (ook koormappen).

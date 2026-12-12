@@ -429,6 +429,8 @@
     el.addEventListener("focusout", terug);
     el.addEventListener("click", function (event) {
       /* Klikken in een uitleg met links laat die staan. */
+      /* Een doorgestreepte translit-knop doet niets: die uitleg blijft juist staan. */
+      if (event.target.closest("[data-translit-nvt]")) return;
       if (!event.target.closest(".site-chrome-tip-panel")) el.classList.add("tip-weg");
     });
   });
