@@ -4,7 +4,7 @@ Elke canonieke ``.mvsa``, basispartituur-``.mscz`` en ``.vsa`` (zelfde
 scope als de Coria-MXL-sporen) moet een passende ``.mp3`` hebben met
 herkomststempel. Orphan-``.mp3`` zonder bron faalt ook.
 
-Audio is een lokaal product (MuseScore draait alleen op de pc van de beheerder,
+Audio is een lokaal product (audio maak je lokaal op de pc van de beheerder,
 niet in de CI). Daarom telt een ontbrekende of verouderde ``.mp3`` op de pc als
 probleem, maar in de CI (``CI=true``) alleen als melding. Een ``.mp3`` zonder
 bron (orphan) blijft overal een fout.
@@ -341,7 +341,7 @@ def main() -> int:
     if lokaal:
         print(
             f"Audio-producten: {len(lokaal)} bron(nen) zonder verse mp3 "
-            "(geen fout in de CI: MuseScore draait alleen op de pc van de beheerder). "
+            "(geen fout in de CI: audio maak je lokaal op de pc van de beheerder). "
             r"Maak ze lokaal met scripts\products.cmd --kinds audio en commit ze mee."
         )
 

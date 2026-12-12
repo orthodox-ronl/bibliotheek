@@ -8,7 +8,7 @@ Condities (default: alle drie):
 
 ``--force`` negeert condities en regenereert altijd.
 ``--force-musescore`` doet dat alleen voor producten die MuseScore nodig hebben
-(audio, .mscz binnenhalen); alles wat zonder MuseScore kan volgt de gewone condities.
+(.mscz binnenhalen); alles wat zonder MuseScore kan volgt de gewone condities.
 """
 
 from __future__ import annotations
@@ -59,7 +59,7 @@ def add_regen_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument(
         "--force-musescore",
         action="store_true",
-        help="Regenereer alle producten die MuseScore nodig hebben (audio, .mscz binnenhalen); "
+        help="Regenereer alle producten die MuseScore nodig hebben (.mscz binnenhalen); "
         "de rest volgt de gewone condities.",
     )
     only = parser.add_mutually_exclusive_group()
