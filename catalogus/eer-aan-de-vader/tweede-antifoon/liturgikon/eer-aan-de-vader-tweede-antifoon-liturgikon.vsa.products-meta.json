@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "eer-aan-de-vader-tweede-antifoon-liturgikon.vsa",
   "bron_sha256": "90f606f32a1f29da220931a99b0931df071314fadb0fbb3fa3092775e2610eca",
-  "generated_at": "2026-11-27T15:27:57+00:00",
+  "invoer": {
+    "bron": "90f606f32a1f29da220931a99b0931df071314fadb0fbb3fa3092775e2610eca",
+    "woorden": "9ab52cdda5790ef87a4b81c95ada662ce2e84938e3e140395141f9b8e5bae063",
+    "template": "onbekend",
+    "recept": 2,
+    "sha256": "f3a95ac7a9abb4b2b03002f7477deaf8ecbb3b3b18b5d19652537d6298194a22"
+  },
+  "generated_at": "2026-12-07T08:54:17+00:00",
   "products": {
     "lyrics": {
       "file": "eer-aan-de-vader-tweede-antifoon-liturgikon.vsa.lyrics.txt",
@@ -14,15 +21,20 @@
       "sha256": "a331b8a1d8ac2b39bcf2b38c387c968013eaff971414f1bd6d15ec27909220bd",
       "generated_at": "2026-11-27T15:19:35+00:00"
     },
+    "mxl": {
+      "file": "eer-aan-de-vader-tweede-antifoon-liturgikon.vsa.mxl",
+      "sha256": "0c5ad4713448a3a32d75418abaaea58cfee0caec8ba3252bd82c2b3a58c5321d",
+      "generated_at": "2026-12-07T08:54:17+00:00"
+    },
     "svg": {
       "file": "eer-aan-de-vader-tweede-antifoon-liturgikon.vsa.svg",
       "sha256": "260d10c84088a6dd01b468fc4035f946af047b6d48a7810de01cc8f1a8038f8f",
-      "generated_at": "2026-11-27T15:27:57+00:00"
+      "generated_at": "2026-12-03T21:43:39+00:00"
     },
     "svg-translit-cyrl": {
       "file": "eer-aan-de-vader-tweede-antifoon-liturgikon.vsa.translit-cyrl.svg",
-      "sha256": "a8db7f62faf441f2824d7b2ba0fa5ccec780a5ec1ea36f1ba68afc3c343e7740",
-      "generated_at": "2026-11-27T15:19:36+00:00"
+      "sha256": "b797d94e0c93f649eb64319b51a083ac9380db6742adf944a0ff61e5d07bdaba",
+      "generated_at": "2026-12-03T21:43:39+00:00"
     }
   }
 }

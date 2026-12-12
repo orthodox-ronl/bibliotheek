@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "kondak-zondag-toon-4-groningen.vsa",
   "bron_sha256": "1316efaf2187a043e33914579b5a8c454a68d9e3ae3d3e0645ec135154ff5cd0",
-  "generated_at": "2026-11-27T15:28:44+00:00",
+  "invoer": {
+    "bron": "1316efaf2187a043e33914579b5a8c454a68d9e3ae3d3e0645ec135154ff5cd0",
+    "woorden": "74305959db81418d610e949b475b16733cd2d7b27152a9e278eef335ded3aaa5",
+    "template": "fc3f8d998bca6ad7d27d990aa7e7792055518ffd6c7c830de1a5b09e16f7a37f",
+    "recept": 2,
+    "sha256": "9577a74091ca807f50a63cd5d8af3820ab65b376fac1568a8ba09a7dd93e82ec"
+  },
+  "generated_at": "2026-12-07T08:54:36+00:00",
   "products": {
     "lyrics": {
       "file": "kondak-zondag-toon-4-groningen.vsa.lyrics.txt",
@@ -19,15 +26,20 @@
       "sha256": "4296dc016c0d4cf9e584acd0c1919f148bceb1cf9cf2cd98e8ae944613606848",
       "generated_at": "2026-11-24T12:08:20+00:00"
     },
+    "mxl": {
+      "file": "kondak-zondag-toon-4-groningen.vsa.mxl",
+      "sha256": "feca77b1df130e3c62feec681eae4e4d296adf9e2209c7e3bdb5b1ae6dad80c7",
+      "generated_at": "2026-12-07T08:54:36+00:00"
+    },
     "svg": {
       "file": "kondak-zondag-toon-4-groningen.vsa.svg",
       "sha256": "87df4ee5223640b441f1dbe79c92416f2f631003f8697c60793f4d4529ec02d9",
-      "generated_at": "2026-11-27T15:28:44+00:00"
+      "generated_at": "2026-12-03T21:43:52+00:00"
     },
     "svg-translit-cyrl": {
       "file": "kondak-zondag-toon-4-groningen.vsa.translit-cyrl.svg",
-      "sha256": "6e044e47e7791a28d3c1ec3b0b2c25fc0853427255b6d1791d3ef90511e719cc",
-      "generated_at": "2026-11-27T15:21:33+00:00"
+      "sha256": "2bbc0a3120452cac02adc3c4a24f509975dd548069b6bc3ea29bcddbddd36a80",
+      "generated_at": "2026-12-03T21:43:52+00:00"
     }
   }
 }

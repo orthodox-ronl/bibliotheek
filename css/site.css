@@ -250,6 +250,11 @@ body {
   border-color: #9aabbc;
 }
 
+/* Keuze Inzetregel: één knop, dus rondom dezelfde hoeken. */
+.pagina-acties-inzetregel .pagina-acties-translit-modus > .site-chrome-tip .pagina-acties-translit-modus-text {
+  border-radius: 2px;
+}
+
 .score-scherm-translit-hint {
   margin: 0.75rem 0 0;
   font-size: 0.9rem;
@@ -1304,41 +1309,6 @@ svg:not(.site-jump-icon),
   box-sizing: border-box;
 }
 
-.osmd-container .osmd-status {
-  margin: 0;
-  padding: 0.75rem;
-  color: var(--muted, #555);
-  font-size: 0.95rem;
-}
-
-.osmd-container .osmd-mount {
-  width: 100%;
-  box-sizing: border-box;
-  overflow-x: auto;
-}
-
-.osmd-container .osmd-mount svg {
-  max-width: 100%;
-  height: auto;
-}
-
-/* S8 print-spacer: kop/stok verborgen via score-osmd.js (path.vf-notehead!). */
-.osmd-container .osmd-mount .vf-stavenote[data-osmd-spacer="1"] .vf-note,
-.osmd-container .osmd-mount .vf-stavenote[data-osmd-spacer="1"] .vf-note *,
-.osmd-container .osmd-mount .vf-stavenote[data-osmd-spacer="1"] .vf-beam,
-.osmd-container .osmd-mount .vf-stavenote[data-osmd-spacer="1"] .vf-modifiers,
-.osmd-container .osmd-mount .vf-stavenote[data-osmd-spacer="1"] .vf-stem {
-  visibility: hidden !important;
-  display: none !important;
-}
-
-/* S8 recite: breve «le» (OSMD tekent vaak als ronde kwart). */
-.osmd-container .osmd-mount .vf-stavenote[data-osmd-breve="1"] .vf-notehead,
-.osmd-container .osmd-mount .vf-stavenote[data-osmd-breve="1"] path.vf-notehead {
-  transform: scaleX(1.85);
-  transform-origin: center center;
-}
-
 .pdf-sheet-pages {
   overflow: hidden;
   min-width: 0;
@@ -1359,8 +1329,7 @@ svg:not(.site-jump-icon),
   margin: 0.75rem 0 0;
 }
 
-.score-actions,
-.mxl-download {
+.score-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem 0.75rem;
@@ -1371,8 +1340,7 @@ svg:not(.site-jump-icon),
 .score-actions .btn,
 .score-actions .score-action-menu-trigger,
 a.btn.coria-play,
-.pdf-sheet-actions a,
-.mxl-download a {
+.pdf-sheet-actions a {
   display: inline-flex;
   justify-content: center;
   align-items: center;
@@ -1400,8 +1368,7 @@ a.btn.coria-play {
 .score-actions .btn,
 .score-actions .score-action-menu-trigger,
 a.btn.coria-play,
-.pdf-sheet-actions a,
-.mxl-download a {
+.pdf-sheet-actions a {
   background: #e8f1fa;
   border: 2px solid #003366;
   color: #003366;
@@ -1414,9 +1381,7 @@ a.btn.coria-play,
 a.btn.coria-play:hover,
 a.btn.coria-play:focus,
 .pdf-sheet-actions a:hover,
-.pdf-sheet-actions a:focus,
-.mxl-download a:hover,
-.mxl-download a:focus {
+.pdf-sheet-actions a:focus {
   background: #d4e6f7;
   color: #003366;
   text-decoration: none;
@@ -1562,23 +1527,19 @@ a.btn.coria-play:focus,
   display: none;
 }
 
-.score-action-menu--bron-mode {
-  display: none;
-}
-
-.score-bundle.is-bron-view .score-action-menu--bron-mode {
-  display: flex;
-}
-
 .score-bron-panel {
   margin: 0.75rem 0 1.25rem;
   max-width: 100%;
 }
 
+/* De knoppenrij (♪, VSA|Partituur, Inzet, {}) ligt over de bovenrand van de
+   bundel; de bron begint eronder, net als de partituur (.score-partituur). */
+.score-bundle:has(> .score-oefen-tip, > .score-weergave, > .score-inzet, > .score-bron-tip) > .score-bron-panel {
+  padding-top: 2.4rem;
+}
+
 .score-bron-text {
   margin: 0;
-  max-height: min(70vh, 40rem);
-  overflow: auto;
   white-space: pre-wrap;
   word-break: break-word;
   font-family: Consolas, "Courier New", monospace;
@@ -2157,6 +2118,27 @@ body.score-audio-bar-open {
   left: calc(0.45rem + 8.4rem + 0.4rem);
 }
 
+/* Inzetregel op het scherm (knop Inzetregel); plaats zet inzet.js. */
+.score-inzetregel {
+  position: absolute;
+  z-index: 6;
+  width: max-content;
+  color: #1a1a1a;
+  font: 400 0.85rem/30px system-ui, sans-serif;
+  white-space: pre;
+}
+
+.score-inzetregel[hidden] {
+  display: none;
+}
+
+.score-inzetregel--onder {
+  left: 0.45rem;
+  max-width: calc(100% - 0.9rem);
+  line-height: 1.4;
+  white-space: pre-wrap;
+}
+
 /* Eigen instelling voor dit stuk: oranje, en het woord «eigen» op de knop. */
 .score-inzet--eigen {
   --inzet-kleur: #a84300;
@@ -2279,7 +2261,7 @@ body.score-audio-bar-open {
 }
 
 .inzet-tonen {
-  white-space: pre-line;
+  white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 
@@ -2312,12 +2294,13 @@ body.score-audio-bar-open {
 }
 
 @media print {
-  .score-inzet {
+  .score-inzet,
+  .score-inzetregel {
     display: none;
   }
 
   .score-bundle:has(> .score-inzet) > .score-partituur {
-    padding-top: 0;
+    padding-top: 0 !important;
   }
 }
 
@@ -3652,3 +3635,290 @@ body.score-audio-bar-open {
     display: none;
   }
 }
+
+/* Niveau-schakelaar in de handleiding (shortcode niveau, js/niveau.js).
+ * In de navigatiebalk (.niveau-nav, naast "Handleiding") in groen, zodat het niet
+ * lijkt op de blauwe navigatieknoppen; terugval: een balk boven de pagina. */
+.niveau-nav {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 0.35rem;
+}
+
+.niveau-nav[hidden] {
+  display: none;
+}
+
+.niveau-nav-knoppen {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding-left: 0.5rem;
+  border-left: 2px solid #1f6f4a;
+}
+
+.niveau-nav-knoppen .niveau-balk-tekst {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #1f6f4a;
+}
+
+.niveau-nav-knoppen button {
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.2;
+  min-height: 1.85rem;
+  padding: 0.25rem 0.5rem;
+  color: #1f6f4a;
+  background: #fff;
+  border: 1px solid #1f6f4a;
+  border-radius: 3px;
+  cursor: pointer;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+.niveau-nav-knoppen button:hover,
+.niveau-nav-knoppen button:focus {
+  background: #e6f3ec;
+}
+
+.niveau-nav-knoppen button[aria-pressed="true"] {
+  color: #fff;
+  background: #1f6f4a;
+}
+
+.niveau-balk {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 1rem;
+  padding: 0.4rem 0.6rem;
+  background: #eef5fb;
+  border: 1px solid #b7cadc;
+  border-radius: 6px;
+}
+
+.niveau-balk-tekst {
+  font-weight: 600;
+  color: #003366;
+}
+
+.niveau-balk button {
+  font: inherit;
+  font-weight: 600;
+  color: #003366;
+  background: #fff;
+  border: 1px solid #b7cadc;
+  border-radius: 6px;
+  padding: 0.3rem 0.8rem;
+  cursor: pointer;
+}
+
+.niveau-balk button:hover {
+  background: #dfeaf5;
+}
+
+.niveau-balk button[aria-pressed="true"] {
+  color: #fff;
+  background: #2f5d8a;
+  border-color: #2f5d8a;
+}
+
+.niveau-blok {
+  margin: 1rem 0;
+  padding: 0.1rem 1rem 0.1rem 0.9rem;
+  border-left: 4px solid #2f5d8a;
+}
+
+.niveau-opties {
+  border-left-color: #8a5d2f;
+}
+
+.niveau-label {
+  margin: 0.5rem 0 0.25rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #2f5d8a;
+}
+
+.niveau-opties .niveau-label {
+  color: #8a5d2f;
+}
+
+.niveau-actief .niveau-label {
+  display: none;
+}
+
+.niveau-blok[hidden] {
+  display: none;
+}
+
+@media print {
+  .niveau-balk,
+  .niveau-nav {
+    display: none;
+  }
+
+  .niveau-blok[hidden] {
+    display: block !important;
+  }
+
+  .niveau-actief .niveau-label {
+    display: block;
+  }
+}
+
+/* Woorden uit de begrippenlijst (shortcode begrip). */
+a.begrip {
+  color: inherit;
+  text-decoration: underline dotted #2f5d8a;
+  text-underline-offset: 0.18em;
+  cursor: help;
+}
+
+a.begrip:hover,
+a.begrip:focus {
+  text-decoration-style: solid;
+}
+
+table.begrippen th[scope="row"] {
+  white-space: nowrap;
+  text-align: left;
+  vertical-align: top;
+}
+
+/* Zoeken in de handleiding */
+.handleiding-zoek-treffer {
+  padding: 0.45rem 0;
+  border-top: 1px solid var(--border-color, #ddd);
+  font-size: 0.92rem;
+}
+.handleiding-zoek-sectie {
+  font-size: 0.78rem;
+  color: #555;
+}
+.handleiding-zoek-fragment {
+  color: #333;
+  overflow-wrap: anywhere;
+}
+.handleiding-zoek-fragment mark {
+  background: #fff3a8;
+  padding: 0 0.1em;
+}
+
+/* Uitleg-popups (begrip, formaat) */
+a.uitleg.formaat {
+  color: inherit;
+  text-decoration: underline dotted #2f5d8a;
+  text-underline-offset: 0.18em;
+  cursor: help;
+}
+a.uitleg.formaat:hover,
+a.uitleg.formaat:focus {
+  text-decoration-style: solid;
+}
+.uitleg-popup {
+  position: fixed;
+  z-index: 200;
+  max-width: min(24rem, calc(100vw - 1rem));
+  padding: 0.55rem 0.7rem;
+  background: #fff;
+  color: #222;
+  border: 1px solid #2f5d8a;
+  border-radius: 4px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+  font-size: 0.85rem;
+  line-height: 1.4;
+  pointer-events: none;
+}
+.uitleg-popup[hidden] {
+  display: none;
+}
+
+/* Commando's: uitklapbaar */
+.commandos-knop {
+  margin: 0 0 0.5rem;
+}
+details.commando {
+  border: 1px solid var(--border-color, #ccc);
+  border-radius: 4px;
+  margin: 0.35rem 0;
+  background: #fff;
+}
+details.commando > summary {
+  cursor: pointer;
+  padding: 0.45rem 0.7rem;
+}
+details.commando[open] > summary {
+  background: #eef3f8;
+  border-bottom: 1px solid var(--border-color, #ccc);
+}
+.commando-kort {
+  color: #444;
+}
+.commando-inhoud {
+  padding: 0.2rem 0.9rem 0.6rem;
+}
+
+/* Handleiding: tabellen zonder eigen scrollbalk (breed mag zijwaarts schuiven) */
+body[data-sectie="handleiding"] .table-scroll {
+  max-height: none;
+  overflow-y: visible;
+  scrollbar-gutter: auto;
+}
+body[data-sectie="handleiding"] .table-scroll thead th {
+  position: static;
+}
+
+/* Keuzelijst in het ♪- en {}-menu: gewone knoppen onder elkaar, geen
+   hover-submenu (werkt ook op tablets). */
+.score-action-menu--lijst {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.2rem;
+}
+
+.score-action-menu--lijst .btn {
+  padding-block: 0.3rem;
+  text-align: left;
+}
+
+.score-action-menu-titel {
+  color: #445566;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+/* Getoonde keuze: groene achtergrond (geen omkadering, zodat de lijst compact blijft). */
+.score-action-menu--lijst .btn[aria-pressed="true"] {
+  background: #d4ecd6;
+  border-color: #1b5e20;
+  color: #11381a;
+  font-weight: 700;
+}
+
+.handleiding-zoek-voorbeelden { margin: 0.5rem 0; font-size: 0.9rem; }
+.handleiding-zoek-chip { margin: 0 0.15rem; padding: 0.1rem 0.45rem; cursor: pointer; }
+.handleiding-zoek-niveau { font-size: 0.8rem; font-style: italic; }
+.handleiding-zoek-catalogus { margin: 0.75rem 0 0; }
+.handleiding-zoek-cats { margin: 0.25rem 0 0.5rem; display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.handleiding-zoek-cat { padding: 0.1rem 0.6rem; border-radius: 1rem; cursor: pointer; font-size: 0.85rem; }
+.handleiding-zoek-cat.is-actief { font-weight: bold; text-decoration: underline; }
+.handleiding-zoek-cats { align-items: center; }
+.handleiding-zoek-cats-lead { font-size: 0.85rem; }
+.handleiding-zoek-cat { border: 1px solid #2f5d8a; background: #fff; color: #2f5d8a; }
+.handleiding-zoek-cat.is-actief { background: #2f5d8a; color: #fff; font-weight: bold; text-decoration: none; }
+.handleiding-zoek-cats-status { flex-basis: 100%; margin: 0.25rem 0 0; font-size: 0.85rem; }
+.handleiding-zoek-gesch-knop { padding: 0 0.5rem; cursor: pointer; }
+.handleiding-zoek-gesch { list-style: none; margin: 0.25rem 0 0.5rem; padding: 0.25rem; border: 1px solid #2f5d8a; border-radius: 4px; background: #fff; max-height: 14rem; overflow-y: auto; }
+.handleiding-zoek-gesch li { margin: 0; }
+.handleiding-zoek-gesch button { display: block; width: 100%; text-align: left; border: 0; background: none; padding: 0.25rem 0.4rem; cursor: pointer; font: inherit; }
+.handleiding-zoek-gesch button:hover, .handleiding-zoek-gesch button:focus { background: #e8f0f8; }
+.handleiding-zoek-gesch-wis { font-style: italic; border-top: 1px solid #ccc !important; }
+.handleiding-zoek-gesch-knop { align-self: stretch; font: inherit; padding: 0 0.7rem; }

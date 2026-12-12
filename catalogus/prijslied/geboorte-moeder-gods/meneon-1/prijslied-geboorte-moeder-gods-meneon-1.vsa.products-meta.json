@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "prijslied-geboorte-moeder-gods-meneon-1.vsa",
   "bron_sha256": "5307b5fe07d750a32fdef4f482157573f79c85eb358132768be984843faac909",
-  "generated_at": "2026-11-27T15:28:52+00:00",
+  "invoer": {
+    "bron": "5307b5fe07d750a32fdef4f482157573f79c85eb358132768be984843faac909",
+    "woorden": "7e21f01fc31e3a8a2d7213fafb6e664e2712d26f3a5fcf9ad91d6ff56f8b9cbe",
+    "template": "onbekend",
+    "recept": 2,
+    "sha256": "c53fc138eaa50150e9c71b47265eb5c04a0ef89d10ef20d7112ce83335ec0f5a"
+  },
+  "generated_at": "2026-12-07T08:54:39+00:00",
   "products": {
     "lyrics": {
       "file": "prijslied-geboorte-moeder-gods-meneon-1.vsa.lyrics.txt",
@@ -14,15 +21,20 @@
       "sha256": "37e05d08d9c5fa06ab3a0604b8c666338866ec5c5e1eb3589c149e0872ce36f5",
       "generated_at": "2026-11-27T15:21:44+00:00"
     },
+    "mxl": {
+      "file": "prijslied-geboorte-moeder-gods-meneon-1.vsa.mxl",
+      "sha256": "b34e12f5c557f2441dd791982d00a1c76ed24c7211f7b55516bcb693b3365e35",
+      "generated_at": "2026-12-07T08:54:39+00:00"
+    },
     "svg": {
       "file": "prijslied-geboorte-moeder-gods-meneon-1.vsa.svg",
       "sha256": "edbe12d97684d481f57251335f2c203e004f84024f590a635e4fb96064c1297a",
-      "generated_at": "2026-11-27T15:28:52+00:00"
+      "generated_at": "2026-12-03T21:43:55+00:00"
     },
     "svg-translit-cyrl": {
       "file": "prijslied-geboorte-moeder-gods-meneon-1.vsa.translit-cyrl.svg",
-      "sha256": "27480781e55eff923199dafebd0bf16b331a0ebb0cc321f52256183e0aecd5aa",
-      "generated_at": "2026-11-27T15:21:45+00:00"
+      "sha256": "a7d35b0d1a6efd0a878bbc00e40c9b8dce88c37cf401fa725cd70b8ac93b12bd",
+      "generated_at": "2026-12-03T21:43:55+00:00"
     }
   }
 }

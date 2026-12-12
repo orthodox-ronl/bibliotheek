@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "kondak-apostel-andreas-toon-2-hemelum.vsa",
   "bron_sha256": "27f680e7ecf658b1bf641e7f925d1a019086aa5164d0ed7635ff86adff43474b",
-  "generated_at": "2026-11-27T15:28:07+00:00",
+  "invoer": {
+    "bron": "27f680e7ecf658b1bf641e7f925d1a019086aa5164d0ed7635ff86adff43474b",
+    "woorden": "19e47c32aaf9af11d397f46d8fe960f812e4e3b96aa27b53c7ed9e20678960b6",
+    "template": "d618d1fcba915095cebb2bde36afcaccc1735d994bec8a03e3555eef2e08790f",
+    "recept": 2,
+    "sha256": "23e8a035f53229fdb15fa516f954dbb240f5142fb58ff4d271bb8222073fd3d3"
+  },
+  "generated_at": "2026-12-12T09:17:22+00:00",
   "products": {
     "lyrics": {
       "file": "kondak-apostel-andreas-toon-2-hemelum.vsa.lyrics.txt",
@@ -19,15 +26,20 @@
       "sha256": "cedad69049ac206502256e87deb2b48dab5fa6ded138c7441160c15792a1a1a8",
       "generated_at": "2026-11-24T11:59:35+00:00"
     },
+    "mxl": {
+      "file": "kondak-apostel-andreas-toon-2-hemelum.vsa.mxl",
+      "sha256": "8c31aeeeb48885b933a010351cd09d44c0070edeed2244ccf9cbbc0b8d161bae",
+      "generated_at": "2026-12-12T09:17:22+00:00"
+    },
     "svg": {
       "file": "kondak-apostel-andreas-toon-2-hemelum.vsa.svg",
-      "sha256": "1885b3f7ec396c0a7ece42d827d0a28f6ec4fca579a05551668a47c13d33f96d",
-      "generated_at": "2026-11-27T15:28:07+00:00"
+      "sha256": "d0e8a7c764b92e2af1b41e2454123ea1079434c6e835eacca81e66500ae8920f",
+      "generated_at": "2026-12-12T09:17:22+00:00"
     },
     "svg-translit-cyrl": {
       "file": "kondak-apostel-andreas-toon-2-hemelum.vsa.translit-cyrl.svg",
-      "sha256": "2a3d520d9e467b382ccc43636549549809fbb9829371564b75d447dc47f574b4",
-      "generated_at": "2026-11-27T15:19:57+00:00"
+      "sha256": "f25cd396ebd0eb798e64c95310671e3b6d3d0b2fe0a42529fb0999a6cbbadaaa",
+      "generated_at": "2026-12-12T09:17:22+00:00"
     }
   }
 }

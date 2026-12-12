@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "tropaar-nikolaas-van-myra-toon-4-hemelum.vsa",
   "bron_sha256": "4ccce4e1befd3a7ec6a6c074eb0bb9b6df32a3e2b0dde7ab73aed75b1b393bf3",
-  "generated_at": "2026-11-28T14:16:48+00:00",
+  "invoer": {
+    "bron": "4ccce4e1befd3a7ec6a6c074eb0bb9b6df32a3e2b0dde7ab73aed75b1b393bf3",
+    "woorden": "dd42c96402058ea34a95b844b4f70dfbf90af163d749f01cf6d37c631ce8877b",
+    "template": "c06117ddd5b1914d95f210d5fb6f272e544f6d3cb5bd548929d6fdf7305a2bd4",
+    "recept": 2,
+    "sha256": "3d5818c53b6ce66d77f48156cb6240bd05ab3249723c7a4097ba71f119b78fdd"
+  },
+  "generated_at": "2026-12-12T09:19:39+00:00",
   "products": {
     "lyrics": {
       "file": "tropaar-nikolaas-van-myra-toon-4-hemelum.vsa.lyrics.txt",
@@ -19,15 +26,20 @@
       "sha256": "ea6adde1f35d0db5555a95f4227c408f81c10f46f2d87b16b7f86913def05fd7",
       "generated_at": "2026-11-28T13:57:50+00:00"
     },
+    "mxl": {
+      "file": "tropaar-nikolaas-van-myra-toon-4-hemelum.vsa.mxl",
+      "sha256": "703685e2bcd6337b73c6493c76bb4616c3c8add71e21854e218b33193df844e9",
+      "generated_at": "2026-12-12T09:19:39+00:00"
+    },
     "svg": {
       "file": "tropaar-nikolaas-van-myra-toon-4-hemelum.vsa.svg",
-      "sha256": "92b8dee3fe559194dc0851b236a89b305d268914c4e0277ed65efd55ab6a1467",
-      "generated_at": "2026-11-28T14:16:48+00:00"
+      "sha256": "dd14deeaaa067349f4b23711b09c6bb78b2fa6572dd4eee0bb1ff33512b6c98c",
+      "generated_at": "2026-12-12T09:19:39+00:00"
     },
     "svg-translit-cyrl": {
       "file": "tropaar-nikolaas-van-myra-toon-4-hemelum.vsa.translit-cyrl.svg",
-      "sha256": "4183c800277d285b790ebe5542dd8389119dfc0b9c6b3a94b779498cbc60ea30",
-      "generated_at": "2026-11-28T13:57:50+00:00"
+      "sha256": "d8ee947f17d3596b0e8600d4f4efaf2c18301fe777686bf62d6c7c5a6e549530",
+      "generated_at": "2026-12-12T09:19:39+00:00"
     }
   }
 }

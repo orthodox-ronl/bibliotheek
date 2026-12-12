@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "derde-antifoon-geboorte-moeder-gods-liturgikon.vsa",
   "bron_sha256": "6844781710bfea35aff7ff5c8a84330917e27b329a0121952ab76ba29d34ae8d",
-  "generated_at": "2026-11-27T15:27:47+00:00",
+  "invoer": {
+    "bron": "6844781710bfea35aff7ff5c8a84330917e27b329a0121952ab76ba29d34ae8d",
+    "woorden": "9b4cc1dddc38ac97112324c14568ad9db6e5bcff12810d91b55dd7ab154f41ed",
+    "template": "onbekend",
+    "recept": 2,
+    "sha256": "0d6ff03bd7b5080e939ea76e88b11f829ff4588fab240e79345d7909ca906546"
+  },
+  "generated_at": "2026-12-07T08:54:14+00:00",
   "products": {
     "lyrics": {
       "file": "derde-antifoon-geboorte-moeder-gods-liturgikon.vsa.lyrics.txt",
@@ -14,15 +21,20 @@
       "sha256": "955965350592cc5d850010d30465605d2d7ba6f93f0dc72b4b2dd9937bad1bbb",
       "generated_at": "2026-11-27T15:19:03+00:00"
     },
+    "mxl": {
+      "file": "derde-antifoon-geboorte-moeder-gods-liturgikon.vsa.mxl",
+      "sha256": "f5a0e5a03e5f68fca5d115fcd3e41333ca4cb0ad80ef276163baed9ed0f80d45",
+      "generated_at": "2026-12-07T08:54:14+00:00"
+    },
     "svg": {
       "file": "derde-antifoon-geboorte-moeder-gods-liturgikon.vsa.svg",
       "sha256": "7db33a95349be426df42b59efd6bf8a592b61674f11ff60a17c5bb694210fdea",
-      "generated_at": "2026-11-27T15:27:47+00:00"
+      "generated_at": "2026-12-03T21:43:37+00:00"
     },
     "svg-translit-cyrl": {
       "file": "derde-antifoon-geboorte-moeder-gods-liturgikon.vsa.translit-cyrl.svg",
-      "sha256": "fd96374fa9709fc05232017caec061a71e144219164020cf13c7ee210fbe2e89",
-      "generated_at": "2026-11-27T15:19:05+00:00"
+      "sha256": "c59838627ca1f371882b2b068d5915a0a9e5eeca9c0aafddb6d26d726fbfc79c",
+      "generated_at": "2026-12-03T21:43:37+00:00"
     }
   }
 }

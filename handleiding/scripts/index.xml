@@ -16,7 +16,28 @@ worden meegenomen.&lt;/li&gt;
 &lt;p&gt;Lege map (geen treffers) → duidelijke fout. Een enkelvoudig uitvoerpad
 (&lt;code&gt;-o&lt;/code&gt; / &lt;code&gt;--output&lt;/code&gt;) mag alleen bij precies &lt;strong&gt;één&lt;/strong&gt; bronbestand.
 Schrijvende scripts tonen defaults in &lt;code&gt;-h&lt;/code&gt; en kennen waar van toepassing
-&lt;code&gt;--dry-run&lt;/code&gt; (geen schrijven).&lt;/p&gt;</description></item><item><title>h</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/h/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/h/</guid><description>&lt;h1 id="name"&gt;NAME&lt;/h1&gt;
+&lt;code&gt;--dry-run&lt;/code&gt; (geen schrijven).&lt;/p&gt;</description></item><item><title>Foutmeldingen</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/foutmeldingen/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/foutmeldingen/</guid><description>&lt;h1 id="foutmeldingen-lezen-en-oplossen"&gt;Foutmeldingen lezen en oplossen&lt;/h1&gt;
+&lt;p&gt;Een foutmelding van de scripts en commando&amp;rsquo;s (&lt;code&gt;check&lt;/code&gt;, &lt;code&gt;fix&lt;/code&gt;, &lt;code&gt;products&lt;/code&gt;,
+&lt;code&gt;vsa&lt;/code&gt;, &lt;code&gt;mvsa&lt;/code&gt;, &lt;code&gt;mxl&lt;/code&gt;, &lt;code&gt;mscz&lt;/code&gt;, &amp;hellip;) heeft altijd dezelfde opbouw:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;content-source\input\_werk\voorbeeld.mvsa:7: FOUTCODE
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; Wat er mis is, in gewone taal.
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; Oplossing: wat je kunt doen.
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; Meer uitleg: link naar deze pagina
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Eerste regel:&lt;/strong&gt; het bestand en de regel waar het misgaat. In de terminal
+van VS Code houd je &lt;code&gt;Ctrl&lt;/code&gt; ingedrukt en klik je op het pad om het bestand op
+die regel te openen. Het korte deel van het pad (bijvoorbeeld
+&lt;code&gt;input\_werk\voorbeeld.mvsa&lt;/code&gt;) heeft een opvallende kleur; het voorste deel is
+gedimd.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Foutcode:&lt;/strong&gt; zoek die hieronder op voor meer uitleg.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;--verbose&lt;/code&gt;:&lt;/strong&gt; achter het commando gezet geeft meer details, bijvoorbeeld
+de technische oorzaak.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Ctrl+C:&lt;/strong&gt; stopt het commando met &amp;ldquo;Afgebroken&amp;rdquo;. Wat nog niet klaar was, is
+niet af: draai het commando opnieuw.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Een Python-melding met &lt;code&gt;Traceback&lt;/code&gt; hoort een beheerder niet te zien. Ziet je
+die toch, meld het dan; met &lt;code&gt;VSA_TRACE=1&lt;/code&gt; (cmd: &lt;code&gt;set VSA_TRACE=1&lt;/code&gt;) krijgt een
+ontwikkelaar de volledige technische uitvoer.&lt;/p&gt;</description></item><item><title>h</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/h/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/h/</guid><description>&lt;h1 id="name"&gt;NAME&lt;/h1&gt;
 &lt;p&gt;&lt;code&gt;scripts\h.cmd&lt;/code&gt; — overzicht van commando’s, of doorverwijzen naar &lt;code&gt;-h&lt;/code&gt;&lt;/p&gt;
 &lt;h1 id="synopsis"&gt;SYNOPSIS&lt;/h1&gt;
 &lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-cmd" data-lang="cmd"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;scripts\h.cmd
@@ -97,7 +118,7 @@ bijbehorende basispartituur-&lt;code&gt;.mscz&lt;/code&gt; past (&lt;code&gt;vsa
 ontbrekende import-siblings zijn geen fout&lt;/li&gt;
 &lt;li&gt;MVSA-publicatiecontrole — of elke catalogus-&lt;code&gt;.mvsa&lt;/code&gt; (inclusief
 afgeleide &lt;code&gt;.vsa.mvsa&lt;/code&gt;, geen &lt;code&gt;.mscz.mvsa&lt;/code&gt;) passende siblings
-(o.a. &lt;code&gt;{stam}.mvsa.mxl&lt;/code&gt;, score-ir/from-ir; svg optioneel bij from-ir)
+(o.a. &lt;code&gt;{stam}.mvsa.mxl&lt;/code&gt;, from-ir; svg optioneel bij from-ir)
 heeft met herkomststempel / products-meta&lt;/li&gt;
 &lt;li&gt;Audio-publicatiecontrole — of elke canonieke &lt;code&gt;.mvsa&lt;/code&gt; / basis-&lt;code&gt;.mscz&lt;/code&gt; /
 &lt;code&gt;.vsa&lt;/code&gt; een passende preview-&lt;code&gt;.mp3&lt;/code&gt; heeft met herkomststempel&lt;/li&gt;
@@ -117,7 +138,7 @@ uitvoeringsvorm-label is (waarschuwing; met &lt;code&gt;--strict&lt;/code&gt; fo
 (leaf/variant/zangstuk, met overerving); waarschuwing als SVG of
 &lt;code&gt;index.md.pdf&lt;/code&gt; de stempel mist terwijl de markering aan staat (fout
 met &lt;code&gt;--strict&lt;/code&gt;). Handleiding:
-&lt;a href="../../publiceren/2-status-en-check/"&gt;Status en check&lt;/a&gt;
+&lt;a href="../../publiceren/status-en-check/"&gt;Status en check&lt;/a&gt;
 
 Stempel- en watermerkproblemen komen ook in &lt;code&gt;data\check-fixlist.json&lt;/code&gt;
 (via &lt;code&gt;python scripts\check_gebreken.py --write-status&lt;/code&gt;, vóór de
@@ -186,7 +207,7 @@ geen catalogus-siblings en geen &lt;code&gt;index.md.pdf&lt;/code&gt;. Commit &l
 en &lt;code&gt;static\mxl\&lt;/code&gt; niet (gitignore).&lt;/p&gt;</description></item><item><title>serve</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/serve/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/serve/</guid><description>&lt;h1 id="name"&gt;NAME&lt;/h1&gt;
 &lt;p&gt;&lt;code&gt;scripts\serve.cmd&lt;/code&gt; — lokale website-preview in de browser&lt;/p&gt;
 &lt;h1 id="synopsis"&gt;SYNOPSIS&lt;/h1&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-cmd" data-lang="cmd"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;serve
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-cmd" data-lang="cmd"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;serve [--r2 production|development]
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h1 id="description"&gt;DESCRIPTION&lt;/h1&gt;
 &lt;p&gt;Maakt Coria-fingerprints, doet een Coria-fetch-probe (waarschuwing als beide
 hosts falen), ververst het legacy bladermap-plaatje uit
@@ -195,19 +216,27 @@ hosts falen), ververst het legacy bladermap-plaatje uit
 Open daarna &lt;strong&gt;http://127.0.0.1:18732/&lt;/strong&gt;. Niet poort &lt;strong&gt;1313&lt;/strong&gt; (lokaal
 gereserveerd), niet &lt;strong&gt;18731&lt;/strong&gt; (VSA-demo). &lt;code&gt;serve&lt;/code&gt; maakt geen
 catalogus-siblings en geen &lt;code&gt;index.md.pdf&lt;/code&gt;, en controleert die
-bestanden niet.&lt;/p&gt;
-&lt;h1 id="examples"&gt;EXAMPLES&lt;/h1&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-cmd" data-lang="cmd"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#66d9ef"&gt;cd&lt;/span&gt; /d C:\Git\orthodox-ronl\bibliotheek
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;serve
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h1 id="when"&gt;WHEN&lt;/h1&gt;
-&lt;p&gt;Als je in de browser wilt zien hoe bibliotheek, koormappen en handleiding
-eruitzien tijdens beheerwerk.&lt;/p&gt;</description></item><item><title>pdf</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/pdf/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/pdf/</guid><description>&lt;h1 id="name"&gt;NAME&lt;/h1&gt;
+bestanden niet. Wil je een gewijzigde &lt;code&gt;.mvsa&lt;/code&gt; zien voordat de CI geweest is,
+gebruik dan &lt;a href="../bekijk/"&gt;bekijk&lt;/a&gt;
+.&lt;/p&gt;</description></item><item><title>bekijk</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/bekijk/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/bekijk/</guid><description>&lt;h1 id="name"&gt;NAME&lt;/h1&gt;
+&lt;p&gt;&lt;code&gt;scripts\bekijk.cmd&lt;/code&gt; — je eigen wijzigingen zien in de lokale site&lt;/p&gt;
+&lt;h1 id="synopsis"&gt;SYNOPSIS&lt;/h1&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-cmd" data-lang="cmd"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;bekijk [pad ...] [--eenmalig] [--opnieuw] [--dry-run]
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h1 id="description"&gt;DESCRIPTION&lt;/h1&gt;
+&lt;p&gt;De plaatjes en andere producten naast een &lt;code&gt;.mvsa&lt;/code&gt; maakt de CI (de computer van
+GitHub). Je krijgt ze met &lt;code&gt;git pull&lt;/code&gt;. Tot die tijd laat &lt;code&gt;serve&lt;/code&gt; bij een
+gewijzigde &lt;code&gt;.mvsa&lt;/code&gt; nog het oude plaatje zien.&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;bekijk&lt;/code&gt; lost dat op. Het start de lokale site en maakt van elke gewijzigde
+&lt;code&gt;.mvsa&lt;/code&gt; zelf een &lt;strong&gt;proefproduct&lt;/strong&gt;. Proefproducten staan in
+&lt;code&gt;generated\proef\&lt;/code&gt;. Die map komt niet in git. &lt;code&gt;bekijk&lt;/code&gt; verandert niets in
+&lt;code&gt;content-source&lt;/code&gt;.&lt;/p&gt;</description></item><item><title>pdf</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/pdf/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/pdf/</guid><description>&lt;h1 id="name"&gt;NAME&lt;/h1&gt;
 &lt;p&gt;&lt;code&gt;scripts\pdf.cmd&lt;/code&gt; — PDF van een koormap- of cataloguspagina
 samenstellen uit kale blad-SVG’s en Markdown-koppen (geen
 catalogus-product-PDF’s plakken)&lt;/p&gt;
 &lt;h1 id="synopsis"&gt;SYNOPSIS&lt;/h1&gt;
 &lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-cmd" data-lang="cmd"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;scripts\pdf.cmd &amp;lt;pad\naar\index.md|map&amp;gt; [--force] [-y] [--verbose]
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;scripts\pdf.cmd --all-koormappen [--force] [-y] [--verbose]
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;scripts\pdf.cmd &amp;lt;pad\naar\index.md|map&amp;gt; --proef [--alle-weergaven] [--niet-openen]
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h1 id="description"&gt;DESCRIPTION&lt;/h1&gt;
 &lt;p&gt;Maakt de PDF achter het &lt;strong&gt;download-icoon&lt;/strong&gt; in de navigatie: eerst altijd
 &lt;code&gt;index.md.pdf&lt;/code&gt; naast de Markdown van een bladermap-pagina (Hugo page
@@ -243,7 +272,19 @@ catalogus-product-PDF van één uitvoeringsvorm.&lt;/p&gt;</description></item><
 &lt;/table&gt;
 &lt;p&gt;&lt;code&gt;--env preview&lt;/code&gt; wordt geweigerd (gebruik &lt;code&gt;development&lt;/code&gt;).&lt;/p&gt;
 &lt;p&gt;Laadt &lt;code&gt;scripts\r2-env.cmd&lt;/code&gt; / &lt;code&gt;.ps1&lt;/code&gt; automatisch. EU:
-&lt;code&gt;R2_JURISDICTION=eu&lt;/code&gt;.&lt;/p&gt;</description></item><item><title>r2-pdf-promote</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/r2-pdf-promote/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/r2-pdf-promote/</guid><description>&lt;h1 id="name"&gt;NAME&lt;/h1&gt;
+&lt;code&gt;R2_JURISDICTION=eu&lt;/code&gt;.&lt;/p&gt;</description></item><item><title>pdf-opruimen</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/pdf-opruimen/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/pdf-opruimen/</guid><description>&lt;h1 id="name"&gt;NAME&lt;/h1&gt;
+&lt;p&gt;&lt;code&gt;scripts\pdf-opruimen.cmd&lt;/code&gt; — verouderde blad-PDF’s naast de &lt;code&gt;index.md&lt;/code&gt; tonen of wissen&lt;/p&gt;
+&lt;h1 id="synopsis"&gt;SYNOPSIS&lt;/h1&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-cmd" data-lang="cmd"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;scripts\pdf-opruimen.cmd [--apply] [pad\naar\index.md|map]
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h1 id="description"&gt;DESCRIPTION&lt;/h1&gt;
+&lt;p&gt;Een blad-PDF blijft liggen als het blad, de weergave of de transliteratie
+waar hij bij hoorde is veranderd, bijvoorbeeld &lt;code&gt;index.md.translit-ksl.pdf&lt;/code&gt;
+of &lt;code&gt;index.md.weergave-p.pdf&lt;/code&gt; of &lt;code&gt;index.md.weergave-musescore.pdf&lt;/code&gt;. &lt;code&gt;pdf.cmd&lt;/code&gt; maakt zulke bestanden niet meer en
+ruimt ze alleen deels zelf op.&lt;/p&gt;
+&lt;p&gt;Dit commando vergelijkt per blad wat de bouw nu verwacht (&lt;code&gt;index.md.pdf&lt;/code&gt;, de
+&lt;code&gt;weergave-&lt;/code&gt;-varianten en de transliteraties latn, cyrl en beide) met wat er
+ligt. Wat er niet bij hoort, wordt getoond. Ook een PDF waarvan de &lt;code&gt;index.md&lt;/code&gt;
+niet meer bestaat, wordt getoond.&lt;/p&gt;</description></item><item><title>r2-pdf-promote</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/r2-pdf-promote/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/r2-pdf-promote/</guid><description>&lt;h1 id="name"&gt;NAME&lt;/h1&gt;
 &lt;p&gt;&lt;code&gt;scripts\r2-pdf-promote.cmd&lt;/code&gt; — R2 &lt;code&gt;development/&lt;/code&gt; naar &lt;code&gt;production/&lt;/code&gt;&lt;/p&gt;
 &lt;h1 id="synopsis"&gt;SYNOPSIS&lt;/h1&gt;
 &lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-cmd" data-lang="cmd"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;scripts\r2-pdf-promote.cmd [--dry-run]
@@ -341,7 +382,7 @@ Coria-fingerprints. Zelfde nabewerking (niet bij &lt;code&gt;--dry-run&lt;/code&
 &lt;code&gt;--skip-post&lt;/code&gt;): gebreken-stempels op sibling-SVG’s onder de root,
 volgens effectieve frontmatter &lt;code&gt;gebreken&lt;/code&gt; op leaf, variant- of
 zangstuk-&lt;code&gt;_index&lt;/code&gt; (overerving; zie
-&lt;a href="../../publiceren/2-status-en-check/"&gt;Status en check&lt;/a&gt;
+&lt;a href="../../publiceren/status-en-check/"&gt;Status en check&lt;/a&gt;
 ).&lt;/p&gt;</description></item><item><title>products — mscz</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/mscz-products/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/mscz-products/</guid><description>&lt;h1 id="name"&gt;NAME&lt;/h1&gt;
 &lt;p&gt;&lt;code&gt;scripts\products.cmd --kinds mscz&lt;/code&gt; — Coria-&lt;code&gt;.mxl&lt;/code&gt; en scherm-SVG maken bij een basispartituur-&lt;code&gt;.mscz&lt;/code&gt;&lt;/p&gt;
 &lt;h1 id="synopsis"&gt;SYNOPSIS&lt;/h1&gt;
@@ -441,7 +482,7 @@ de &lt;code&gt;.mscz&lt;/code&gt;, dan draait eerst &lt;code&gt;mscz mxl&lt;/cod
 ). Lukt dat niet, dan valt tooling terug
 op een tijdelijke export uit de &lt;code&gt;.mscz&lt;/code&gt; (geen &lt;code&gt;.mscz.mvsa&lt;/code&gt;).&lt;/p&gt;</description></item><item><title>products — mvsa</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/mvsa-products/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/mvsa-products/</guid><description>&lt;h1 id="name"&gt;NAME&lt;/h1&gt;
 &lt;p&gt;&lt;code&gt;scripts\products.cmd --kinds mvsa&lt;/code&gt; — Coria-&lt;code&gt;.mxl&lt;/code&gt;, A4-PDF, koormap-SVG en
-Score-IR/OSMD-MusicXML maken bij een catalogus-&lt;code&gt;.mvsa&lt;/code&gt;&lt;/p&gt;
+MusicXML (voor de knop Inzet) maken bij een catalogus-&lt;code&gt;.mvsa&lt;/code&gt;&lt;/p&gt;
 &lt;h1 id="synopsis"&gt;SYNOPSIS&lt;/h1&gt;
 &lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-cmd" data-lang="cmd"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;scripts\products.cmd --kinds mvsa [pad] [--force] [--dry-run]
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h1 id="description"&gt;DESCRIPTION&lt;/h1&gt;
@@ -464,17 +505,12 @@ koorleden en de site gebruiken:&lt;/p&gt;
  &lt;tr&gt;
  &lt;td&gt;Koormap-SVG&lt;/td&gt;
  &lt;td&gt;&lt;code&gt;{stam}.mvsa.svg&lt;/code&gt;&lt;/td&gt;
- &lt;td&gt;Scherm-fallback zonder OSMD; &lt;code&gt;check&lt;/code&gt; eist dit niet als from-ir er is&lt;/td&gt;
+ &lt;td&gt;Standaard scherm-SVG; &lt;code&gt;check&lt;/code&gt; eist dit niet als from-ir er is&lt;/td&gt;
  &lt;/tr&gt;
  &lt;tr&gt;
- &lt;td&gt;Score-IR&lt;/td&gt;
- &lt;td&gt;&lt;code&gt;{stam}.mvsa.score-ir.json&lt;/code&gt;&lt;/td&gt;
- &lt;td&gt;Brug naar scherm/CoriB&lt;/td&gt;
- &lt;/tr&gt;
- &lt;tr&gt;
- &lt;td&gt;OSMD-MusicXML&lt;/td&gt;
+ &lt;td&gt;Inzet-MusicXML&lt;/td&gt;
  &lt;td&gt;&lt;code&gt;{stam}.mvsa.from-ir.musicxml&lt;/code&gt;&lt;/td&gt;
- &lt;td&gt;Schermpartituur via OSMD&lt;/td&gt;
+ &lt;td&gt;Bron voor de knop Inzet (beginnoten)&lt;/td&gt;
  &lt;/tr&gt;
  &lt;/tbody&gt;
 &lt;/table&gt;
@@ -637,7 +673,64 @@ Dit script haalt via &lt;code&gt;gh&lt;/code&gt; de SHA van &lt;code&gt;orthodox
 de tip van &lt;code&gt;main&lt;/code&gt;) en schrijft die naar het pin-bestand.&lt;/p&gt;
 &lt;p&gt;Het script &lt;strong&gt;commit niet&lt;/strong&gt;. Na een bump: commit + PR naar bibliotheek-&lt;code&gt;main&lt;/code&gt;.&lt;/p&gt;
 &lt;p&gt;Branch &lt;strong&gt;&lt;code&gt;development&lt;/code&gt;&lt;/strong&gt; floatt al op tooling-&lt;code&gt;development&lt;/code&gt;; daar hoef je de pin niet
-te zetten voor preview.&lt;/p&gt;</description></item><item><title>update-werkvoorraad</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/update-werkvoorraad/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/update-werkvoorraad/</guid><description>&lt;h1 id="name"&gt;NAME&lt;/h1&gt;
+te zetten voor preview.&lt;/p&gt;</description></item><item><title>plan</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/plan/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/plan/</guid><description>&lt;h1 id="name"&gt;NAME&lt;/h1&gt;
+&lt;p&gt;&lt;code&gt;scripts\plan.cmd&lt;/code&gt; - leesbaar overzicht van alle productstraten (alleen lezen)&lt;/p&gt;
+&lt;h1 id="synopsis"&gt;SYNOPSIS&lt;/h1&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-cmd" data-lang="cmd"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;scripts\plan.cmd
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;scripts\plan.cmd --lijst
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;scripts\plan.cmd --vergelijk
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;scripts\plan.cmd --json plan.json
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;scripts\plan.cmd [root] [--contract] [--geen-pdf]
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h1 id="description"&gt;DESCRIPTION&lt;/h1&gt;
+&lt;p&gt;&lt;code&gt;plan&lt;/code&gt; laat zien &lt;strong&gt;wat er gemaakt gaat worden&lt;/strong&gt;, zonder iets te maken of te
+wijzigen. Het loopt de catalogus langs per productstraat (bijvoorbeeld &lt;code&gt;.vsa&lt;/code&gt;
+naar SVG, &lt;code&gt;.mvsa&lt;/code&gt; naar MusicXML, &lt;code&gt;.mscz&lt;/code&gt; naar MusicXML en SVG) en telt per
+straat hoeveel producten ontbreken of verouderd zijn. Gebruik het vooral
+&lt;strong&gt;voordat&lt;/strong&gt; je &lt;a href="../products/"&gt;products&lt;/a&gt;
+ of &lt;a href="../fix/"&gt;fix&lt;/a&gt;
+ draait: dan weet je
+hoe groot het werk is en kun je beslissen of je het nu doet.&lt;/p&gt;</description></item><item><title>frontmatter-canoniek</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/frontmatter-canoniek/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/frontmatter-canoniek/</guid><description>&lt;h1 id="name"&gt;NAME&lt;/h1&gt;
+&lt;p&gt;&lt;code&gt;scripts\frontmatter-canoniek.cmd&lt;/code&gt; - frontmatter van &lt;code&gt;.vsa&lt;/code&gt; / &lt;code&gt;.mvsa&lt;/code&gt; in de canonieke vorm zetten&lt;/p&gt;
+&lt;h1 id="synopsis"&gt;SYNOPSIS&lt;/h1&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-cmd" data-lang="cmd"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;scripts\frontmatter-canoniek.cmd pad\naar\bestand.vsa
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;scripts\frontmatter-canoniek.cmd --check pad\*.vsa
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;scripts\frontmatter-canoniek.cmd --in-place pad\naar\bestand.vsa
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h1 id="description"&gt;DESCRIPTION&lt;/h1&gt;
+&lt;p&gt;De &lt;a class="begrip uitleg" href="https://orthodox-ronl.github.io/bibliotheek/handleiding/begrippen/#frontmatter" title="De regels tussen twee streepjesregels (---) bovenaan een bestand met instellingen en gegevens, zoals do, mode en tempo. Het is geen muziek, maar vertelt het programma hoe het de muziek moet lezen."&gt;YAML-kop&lt;/a&gt;
+ bovenaan een &lt;code&gt;.vsa&lt;/code&gt; of &lt;code&gt;.mvsa&lt;/code&gt;
+heeft een vaste, gedocumenteerde vorm (zie de spec
+&lt;code&gt;docs\specs\vsa-frontmatter.md&lt;/code&gt;). Dit script brengt een bestand in die
+canonieke vorm: het &lt;strong&gt;haalt lege velden en niet-gedocumenteerde velden weg&lt;/strong&gt;.
+Het voegt zelf geen inhoud toe en wijzigt de noten of de gezongen tekst niet.&lt;/p&gt;</description></item><item><title>branches-opruimen</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/branches-opruimen/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/branches-opruimen/</guid><description>&lt;h1 id="name"&gt;NAME&lt;/h1&gt;
+&lt;p&gt;&lt;code&gt;scripts\branches-opruimen.cmd&lt;/code&gt; - afgewerkte git-branches opruimen&lt;/p&gt;
+&lt;h1 id="synopsis"&gt;SYNOPSIS&lt;/h1&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-cmd" data-lang="cmd"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;scripts\branches-opruimen.cmd
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;scripts\branches-opruimen.cmd ja
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h1 id="description"&gt;DESCRIPTION&lt;/h1&gt;
+&lt;p&gt;Na elke afgeronde wijziging blijft er een branch achter, lokaal en op GitHub.
+Dit script ruimt de branches op &lt;strong&gt;waarvan alle commits al in
+&lt;code&gt;origin/development&lt;/code&gt; of &lt;code&gt;origin/main&lt;/code&gt; zitten&lt;/strong&gt;. Het werkt in elke git-map, dus
+zowel in &lt;code&gt;bibliotheek&lt;/code&gt; als in VSA-tooling.&lt;/p&gt;
+&lt;table&gt;
+ &lt;thead&gt;
+ &lt;tr&gt;
+ &lt;th&gt;Aanroep&lt;/th&gt;
+ &lt;th&gt;Wat er gebeurt&lt;/th&gt;
+ &lt;/tr&gt;
+ &lt;/thead&gt;
+ &lt;tbody&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;scripts\branches-opruimen.cmd&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;&lt;strong&gt;Proefrun&lt;/strong&gt;: toont alleen wat weg zou gaan en wat blijft staan&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;scripts\branches-opruimen.cmd ja&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;Verwijdert echt, lokaal en op GitHub&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Eerst haalt het script de laatste stand van GitHub op (&lt;code&gt;git fetch --prune&lt;/code&gt;),
+zodat verwijzingen naar al verwijderde branches ook verdwijnen.&lt;/p&gt;</description></item><item><title>update-werkvoorraad</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/update-werkvoorraad/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/update-werkvoorraad/</guid><description>&lt;h1 id="name"&gt;NAME&lt;/h1&gt;
 &lt;p&gt;&lt;code&gt;scripts\update-werkvoorraad.cmd&lt;/code&gt; — tabel «werkvoorraad» laten aansluiten op &lt;code&gt;input\&lt;/code&gt;&lt;/p&gt;
 &lt;h1 id="synopsis"&gt;SYNOPSIS&lt;/h1&gt;
 &lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-cmd" data-lang="cmd"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;scripts\update-werkvoorraad.cmd
@@ -678,9 +771,8 @@ per ongeluk als catalogus-bron geldt:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;bestandsnamen &lt;strong&gt;met spaties&lt;/strong&gt;;&lt;/li&gt;
 &lt;li&gt;ruwe formats (&lt;code&gt;.cap&lt;/code&gt;, &lt;code&gt;.capx&lt;/code&gt;, &lt;code&gt;.musicxml&lt;/code&gt;, &lt;code&gt;.xml&lt;/code&gt;);&lt;/li&gt;
-&lt;li&gt;een kale &lt;code&gt;.mxl&lt;/code&gt; die geen product-sibling is (&lt;code&gt;.mscz.mxl&lt;/code&gt; / &lt;code&gt;.vsa.mxl&lt;/code&gt; /
-&lt;code&gt;.mvsa.mxl&lt;/code&gt;), of een &lt;strong&gt;verouderde&lt;/strong&gt; &lt;code&gt;{stam}.mxl&lt;/code&gt; naast een &lt;code&gt;.vsa&lt;/code&gt;/&lt;code&gt;.mscz&lt;/code&gt;
-(hoort &lt;code&gt;{stam}.vsa.mxl&lt;/code&gt; / &lt;code&gt;{stam}.mscz.mxl&lt;/code&gt;).&lt;/li&gt;
+&lt;li&gt;een kale &lt;code&gt;.mxl&lt;/code&gt; die geen product-sibling is (&lt;code&gt;.mscz.mxl&lt;/code&gt; / &lt;code&gt;.mvsa.mxl&lt;/code&gt;), of een &lt;strong&gt;verouderde&lt;/strong&gt; &lt;code&gt;{stam}.mxl&lt;/code&gt; naast een &lt;code&gt;.vsa&lt;/code&gt;/&lt;code&gt;.mscz&lt;/code&gt;
+(hoort &lt;code&gt;{stam}.mscz.mxl&lt;/code&gt;; bij een &lt;code&gt;.vsa&lt;/code&gt; is dat &lt;code&gt;{stam}.vsa.mvsa.mxl&lt;/code&gt;).&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;Default: print problemen en eindigt met exitcode 0. Met &lt;code&gt;--fail&lt;/code&gt;: exitcode
 1 als er minstens één probleem is (handig vóór een strenge commit).&lt;/p&gt;</description></item><item><title>bieb accepteer</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/bieb-accepteer/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/bieb-accepteer/</guid><description>&lt;h1 id="name"&gt;NAME&lt;/h1&gt;

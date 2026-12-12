@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>MuseScore on Bibliotheek</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/mscz/</link><description>Recent content in MuseScore on Bibliotheek</description><generator>Hugo</generator><language>nl</language><atom:link href="https://orthodox-ronl.github.io/bibliotheek/handleiding/mscz/index.xml" rel="self" type="application/rss+xml"/><item><title>Ruw materiaal binnenhalen</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/mscz/ruw-materiaal-binnenhalen/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/mscz/ruw-materiaal-binnenhalen/</guid><description>&lt;h1 id="ruw-materiaal-binnenhalen"&gt;Ruw materiaal binnenhalen&lt;/h1&gt;
+&lt;p&gt;De canonieke beschrijving staat onder het werktraject
+&lt;a href="../../werktrajecten/opnemen-in-catalogus/"&gt;Opnemen in de catalogus&lt;/a&gt;
+
+(sectie &lt;em&gt;Ruw materiaal binnenhalen&lt;/em&gt;). Die pagina is de poort naar de
+catalogus; een generieke opkuiser volgt later.&lt;/p&gt;
+&lt;aside class="handleiding-cue"&gt;
+ &lt;p class="handleiding-cue-label"&gt;Snel (als je het al eens deed)&lt;/p&gt;
+ &lt;div class="handleiding-cue-body"&gt;
+ &lt;ol&gt;
+&lt;li&gt;Zet het bestand in &lt;code&gt;content-source\input\&amp;lt;herkomst&amp;gt;\&lt;/code&gt; (of eerst &lt;code&gt;_inbox\&lt;/code&gt;).&lt;/li&gt;
+&lt;li&gt;Laat de originele bestandsnaam staan.&lt;/li&gt;
+&lt;li&gt;Draai &lt;code&gt;scripts\update-werkvoorraad.cmd&lt;/code&gt; of &lt;code&gt;scripts\check.cmd&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Vul in &lt;code&gt;input\werkvoorraad.md&lt;/code&gt; het &lt;strong&gt;doel-id&lt;/strong&gt; in als die kolom leeg is — niet raden, vragen.&lt;/li&gt;
+&lt;/ol&gt;
+
+ &lt;/div&gt;
+&lt;/aside&gt;
+
+&lt;p&gt;&lt;strong&gt;Wat je nu doet:&lt;/strong&gt; het ruwe bestand bewaren op de afgesproken plek en in
+de werkvoorraad zetten, nog zonder te converteren. Volledige criteria,
+CI en vervolgstappen: &lt;a href="../../werktrajecten/opnemen-in-catalogus/"&gt;Opnemen&lt;/a&gt;
+.&lt;/p&gt;</description></item><item><title>.mscz maken en wijzigen</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/mscz/maken-en-wijzigen/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/mscz/maken-en-wijzigen/</guid><description>&lt;h1 id="mscz-maken-en-wijzigen"&gt;.mscz maken en wijzigen&lt;/h1&gt;
+&lt;p&gt;&lt;strong&gt;Wat je nu doet:&lt;/strong&gt; een &lt;a class="begrip uitleg" href="https://orthodox-ronl.github.io/bibliotheek/handleiding/begrippen/#basispartituur" title="De MuseScore-partituur (.mscz) die bron is voor een zangstuk, in de standaardopmaak van de bibliotheek."&gt;basispartituur&lt;/a&gt;
+ in MuseScore bewerken en de vaste opmaak van de
+bibliotheek erop zetten.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Dit gaat ervan uit dat&lt;/strong&gt; je MuseScore &lt;strong&gt;4&lt;/strong&gt; hebt (niet 3), in de map &lt;code&gt;bibliotheek&lt;/code&gt; op je pc werkt, in het
+opdrachtvenster (&lt;a href="../../start/wat-heb-je-nodig/"&gt;Wat heb je nodig&lt;/a&gt;
+), en dat het &lt;code&gt;.mscz&lt;/code&gt; in de catalogus staat, in
+&lt;code&gt;content-source\catalogus\&amp;lt;zangstuk&amp;gt;\&amp;lt;variant&amp;gt;\&amp;lt;uitvoeringsvorm&amp;gt;\&lt;/code&gt;. Heb je zo&amp;rsquo;n bestand nog niet, of komt het van
+elders: &lt;a href="../binnenhalen/"&gt;Binnenhalen&lt;/a&gt;
+.&lt;/p&gt;</description></item><item><title>.mscz binnenhalen</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/mscz/binnenhalen/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/mscz/binnenhalen/</guid><description>&lt;h1 id="mscz-binnenhalen"&gt;.mscz binnenhalen&lt;/h1&gt;
+&lt;p&gt;&lt;strong&gt;Wat je nu doet:&lt;/strong&gt; een MuseScore-bestand of een partituur uit een ander programma, die je van elders hebt,
+geschikt maken voor de bibliotheek. Het maakt niet uit waar het vandaan komt: van jezelf, van een andere
+parochie, van een site, uit een andere repository of uit een ander notatieprogramma.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Dit gaat ervan uit dat&lt;/strong&gt; je MuseScore &lt;strong&gt;4&lt;/strong&gt; hebt en in de map &lt;code&gt;bibliotheek&lt;/code&gt; op je pc werkt
+(&lt;a href="../../start/wat-heb-je-nodig/"&gt;Wat heb je nodig&lt;/a&gt;
+), en dat je weet welk stuk het wordt (het &lt;a class="begrip uitleg" href="https://orthodox-ronl.github.io/bibliotheek/handleiding/begrippen/#doel-id" title="De catalogus-id waar een binnengehaald bestand naartoe moet. Je vult hem in werkvoorraad.md in; niet raden, vraag het als je het niet weet."&gt;doel-id&lt;/a&gt;
+).&lt;/p&gt;</description></item><item><title>Opkuisen</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/mscz/opkuisen/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/mscz/opkuisen/</guid><description>&lt;h1 id="opkuisen"&gt;Opkuisen&lt;/h1&gt;
+&lt;aside class="handleiding-cue"&gt;
+ &lt;p class="handleiding-cue-label"&gt;Snel (als je het al eens deed)&lt;/p&gt;
+ &lt;div class="handleiding-cue-body"&gt;
+ &lt;p&gt;Snel (Capella-&lt;code&gt;.mxl&lt;/code&gt; → schone &lt;code&gt;.mxl&lt;/code&gt; in &lt;code&gt;_werk&lt;/code&gt;; origineel in &lt;code&gt;capella\&lt;/code&gt; blijft):&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-cmd" data-lang="cmd"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;scripts\opkuisen.cmd &lt;span style="color:#e6db74"&gt;&amp;#34;content-source\input\capella\NAAM.mxl&amp;#34;&lt;/span&gt; -o content-source\input\_werk\STAM\STAM.mxl
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Alleen herkomst + rapport (geen schrijven; &lt;code&gt;--analyze&lt;/code&gt; en &lt;code&gt;--dry-run&lt;/code&gt; zijn
+hetzelfde):&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-cmd" data-lang="cmd"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;scripts\opkuisen.cmd content-source\input\capella --analyze
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;&lt;code&gt;STAM&lt;/code&gt; = publicatiestam uit de catalogus-id, zonder spaties
+(voorbeeld: id &lt;code&gt;trisagion/8a-nederlands/hemelum&lt;/code&gt; →
+&lt;code&gt;trisagion-8a-nederlands-hemelum&lt;/code&gt;).
+Volledige man-page (hoeken, manieren wel/niet, exitcodes):
+&lt;a href="../../scripts/opkuisen/"&gt;opkuisen&lt;/a&gt;
+.
+Ruwe &lt;code&gt;.mscz&lt;/code&gt;: &lt;code&gt;scripts\opkuisen.cmd pad\naar\bestand.mscz&lt;/code&gt; doet
+inhoudsfixes; stemmen/checklist hieronder blijf je in MuseScore 4
+controleren, daarna &lt;a href="../standaard-mscz/"&gt;normaliseren&lt;/a&gt;
+ of
+&lt;code&gt;opkuisen … --layout&lt;/code&gt;.&lt;/p&gt;</description></item><item><title>.mscz omzetten</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/mscz/omzetten/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/mscz/omzetten/</guid><description>&lt;h1 id="mscz-omzetten"&gt;.mscz omzetten&lt;/h1&gt;
+&lt;p&gt;&lt;strong&gt;Wat je nu doet:&lt;/strong&gt; uit een &lt;code&gt;.mscz&lt;/code&gt; andere vormen laten maken. Het totaaloverzicht van alle bestandsvormen staat op
+&lt;a href="../../omzetten/#van-mscz"&gt;Omzetten: van-naar&lt;/a&gt;
+.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Dit gaat ervan uit dat&lt;/strong&gt; je MuseScore &lt;strong&gt;4&lt;/strong&gt; hebt, in de map &lt;code&gt;bibliotheek&lt;/code&gt; op je pc werkt
+(&lt;a href="../../start/wat-heb-je-nodig/"&gt;Wat heb je nodig&lt;/a&gt;
+) en dat je &lt;code&gt;.mscz&lt;/code&gt; in de catalogus staat
+(zie &lt;a href="../maken-en-wijzigen/"&gt;Maken en wijzigen&lt;/a&gt;
+ en &lt;a href="../binnenhalen/"&gt;Binnenhalen&lt;/a&gt;
+).&lt;/p&gt;
+&lt;section class="niveau-blok niveau-stap" data-niveau="stap"&gt;
+&lt;p class="niveau-label"&gt;Stap voor stap&lt;/p&gt;
+&lt;p&gt;Meestal hoef je niets om te zetten: het plaatje (&lt;code&gt;.mscz.svg&lt;/code&gt;) en het bestand voor &lt;a class="begrip uitleg" href="https://orthodox-ronl.github.io/bibliotheek/handleiding/begrippen/#coria" title="De speler op de site waarmee zangers online oefenen en beluisteren (via het icoon ♪). Hij speelt een MusicXML-bestand af."&gt;Coria&lt;/a&gt;
+(&lt;code&gt;.mscz.mxl&lt;/code&gt;)
+maakt de &lt;a class="begrip uitleg" href="https://orthodox-ronl.github.io/bibliotheek/handleiding/begrippen/#ci" title="De automatische controle- en bouwstraat op GitHub (GitHub Actions). Hij draait bij elke wijziging, controleert de bibliotheek en maakt de producten die je lokaal niet maakt (zoals de plaatjes uit MuseScore)."&gt;CI&lt;/a&gt;
+, zodra je je wijziging op GitHub hebt gezet. Lokaal slaan &lt;code&gt;fix&lt;/code&gt; en &lt;code&gt;products&lt;/code&gt; die over en
+meldt &lt;code&gt;check&lt;/code&gt; &amp;ldquo;wacht op CI&amp;rdquo;; dat is normaal. Wat op jouw pc nog moet gebeuren, laat &lt;code&gt;scripts\plan.cmd&lt;/code&gt; zien.&lt;/p&gt;</description></item><item><title>Standaard-.mscz maken</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/mscz/standaard-mscz/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/mscz/standaard-mscz/</guid><description>&lt;h1 id="standaard---basispartituur-mscz-maken-normaliseren--layouten"&gt;Standaard- / basispartituur-&lt;code&gt;.mscz&lt;/code&gt; maken (normaliseren / layouten)&lt;/h1&gt;
+&lt;aside class="handleiding-cue"&gt;
+ &lt;p class="handleiding-cue-label"&gt;Snel (als je het al eens deed)&lt;/p&gt;
+ &lt;div class="handleiding-cue-body"&gt;
+ &lt;p&gt;Van opgekuiste &lt;code&gt;.mxl&lt;/code&gt;:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-cmd" data-lang="cmd"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;scripts\layout.cmd content-source\input\_werk\STAM\STAM.mxl -o content-source\input\_werk\STAM\STAM.mscz
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Van ruwe &lt;code&gt;.mscz&lt;/code&gt; (VOW e.d.): zelfde script; invoer is die &lt;code&gt;.mscz&lt;/code&gt;; &lt;code&gt;-o&lt;/code&gt; naar
+&lt;code&gt;_werk\STAM\STAM.mscz&lt;/code&gt; (geen spaties in de bestandsnaam).
+Opnieuw op een bestaande basispartituur (in-place, na editslag):&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-cmd" data-lang="cmd"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;scripts\layout.cmd pad\naar\bestand.mscz
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Norm: bestand &lt;code&gt;scripts\mscz-partituur-contract.md&lt;/code&gt; in &lt;code&gt;bibliotheek&lt;/code&gt;. Weigert &lt;code&gt;*.print.mscz&lt;/code&gt;.
+Man-page: &lt;a href="../../scripts/layout/"&gt;layout&lt;/a&gt;
+.&lt;/p&gt;
+
+ &lt;/div&gt;
+&lt;/aside&gt;
+
+&lt;p&gt;&lt;strong&gt;Wat je nu doet:&lt;/strong&gt; &lt;strong&gt;normaliseren&lt;/strong&gt; — in gewone taal vaak &lt;strong&gt;layouten&lt;/strong&gt;
+genoemd. Je past de bibliotheek-basispartituur-standaard toe met
+&lt;code&gt;scripts\layout.cmd&lt;/code&gt;. Uitkomst: een &lt;strong&gt;basispartituur-&lt;code&gt;.mscz&lt;/code&gt;&lt;/strong&gt; (canonieke
+MuseScore-partituur) op A4, klaar om na te kijken en later PDF + Coria van te
+maken.&lt;/p&gt;</description></item><item><title>.mscz opnemen en publiceren</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/mscz/opnemen-en-publiceren/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/mscz/opnemen-en-publiceren/</guid><description>&lt;h1 id="mscz-opnemen-en-publiceren"&gt;.mscz opnemen en publiceren&lt;/h1&gt;
+&lt;p&gt;&lt;strong&gt;Wat je nu doet:&lt;/strong&gt; van &lt;a class="begrip uitleg" href="https://orthodox-ronl.github.io/bibliotheek/handleiding/begrippen/#werkbank" title="De plek (content-source\input en _werk) waar materiaal ligt dat nog niet in de catalogus staat: ruwe herkomst en werk in uitvoering."&gt;werkbank&lt;/a&gt;
+ naar &lt;a class="begrip uitleg" href="https://orthodox-ronl.github.io/bibliotheek/handleiding/begrippen/#catalogus" title="De map content-source\catalogus met alle zangstukken die officieel in de bibliotheek staan. Elk stuk heeft er een eigen map, volgens de catalogus-id."&gt;catalogus&lt;/a&gt;
+ en koormap. Dit is de korte weg voor een &lt;code&gt;.mscz&lt;/code&gt;; de
+volledige uitleg staat onder &lt;a href="../../publiceren/"&gt;Publiceren&lt;/a&gt;
+ en &lt;a href="../../start/levenscyclus/"&gt;Levenscyclus&lt;/a&gt;
+.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Dit gaat ervan uit dat&lt;/strong&gt; je in de map &lt;code&gt;bibliotheek&lt;/code&gt; op je pc werkt, dat je &lt;code&gt;.mscz&lt;/code&gt; in de werkbank staat en
+genormaliseerd is, en dat het &lt;a class="begrip uitleg" href="https://orthodox-ronl.github.io/bibliotheek/handleiding/begrippen/#doel-id" title="De catalogus-id waar een binnengehaald bestand naartoe moet. Je vult hem in werkvoorraad.md in; niet raden, vraag het als je het niet weet."&gt;doel-id&lt;/a&gt;
+ bekend is (zie &lt;a href="../binnenhalen/"&gt;Binnenhalen&lt;/a&gt;
+). Staat het al in
+de catalogus, begin dan bij stap 3.&lt;/p&gt;</description></item><item><title>Reviewen en opnieuw normaliseren</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/mscz/reviewen/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/mscz/reviewen/</guid><description>&lt;h1 id="reviewen-en-opnieuw-normaliseren"&gt;Reviewen en opnieuw normaliseren&lt;/h1&gt;
+&lt;aside class="handleiding-cue"&gt;
+ &lt;p class="handleiding-cue-label"&gt;Snel (als je het al eens deed)&lt;/p&gt;
+ &lt;div class="handleiding-cue-body"&gt;
+ &lt;ol&gt;
+&lt;li&gt;Open de basispartituur-&lt;code&gt;.mscz&lt;/code&gt; in MuseScore 4. Corrigeer noten, tekst, herhalingen,
+stemmen, cues — &lt;strong&gt;opslaan&lt;/strong&gt; (Ctrl+S). Exporteer niet naar MusicXML.&lt;/li&gt;
+&lt;li&gt;Opnieuw normaliseren (layouten):&lt;/li&gt;
+&lt;/ol&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-cmd" data-lang="cmd"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;scripts\layout.cmd pad\naar\bestand.mscz
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;ol start="3"&gt;
+&lt;li&gt;Open de &lt;code&gt;.mscz&lt;/code&gt; opnieuw in MuseScore 4. Herhaal 1–2 zo nodig.&lt;/li&gt;
+&lt;li&gt;Daarna pas &lt;a href="../pdf-en-coria/"&gt;Coria en SVG&lt;/a&gt;
+.&lt;/li&gt;
+&lt;/ol&gt;
+
+ &lt;/div&gt;
+&lt;/aside&gt;
+
+&lt;p&gt;&lt;strong&gt;Wat je nu doet:&lt;/strong&gt; de basispartituur-&lt;code&gt;.mscz&lt;/code&gt; inhoudelijk controleren en corrigeren, en
+daarna de basispartituur-standaard &lt;strong&gt;opnieuw&lt;/strong&gt; toepassen met
+&lt;code&gt;scripts\layout.cmd&lt;/code&gt; (normaliseren / layouten). Zonder die tweede slag
+blijven A4, fonts, reciteertoon-encoding of copyright uit de pas lopen met
+de rest van de catalogus-site.&lt;/p&gt;</description></item><item><title>.mscz: als het misgaat</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/mscz/als-het-misgaat/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/mscz/als-het-misgaat/</guid><description>&lt;h1 id="mscz-als-het-misgaat"&gt;.mscz: als het misgaat&lt;/h1&gt;
+&lt;p&gt;Algemene uitleg van de opbouw van een melding: &lt;a href="../../scripts/foutmeldingen/"&gt;Foutmeldingen&lt;/a&gt;
+. Meer storingen bij
+publiceren: &lt;a href="../../publiceren/als-het-misgaat/"&gt;Als het misgaat&lt;/a&gt;
+.&lt;/p&gt;
+&lt;section class="niveau-blok niveau-stap" data-niveau="stap"&gt;
+&lt;p class="niveau-label"&gt;Stap voor stap&lt;/p&gt;
+&lt;table&gt;
+ &lt;thead&gt;
+ &lt;tr&gt;
+ &lt;th&gt;Wat je ziet&lt;/th&gt;
+ &lt;th&gt;Wat er aan de hand is&lt;/th&gt;
+ &lt;th&gt;Wat je doet&lt;/th&gt;
+ &lt;/tr&gt;
+ &lt;/thead&gt;
+ &lt;tbody&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;check&lt;/code&gt; meldt &amp;ldquo;wacht op CI&amp;rdquo;&lt;/td&gt;
+ &lt;td&gt;Het plaatje en het Coria-bestand maakt de CI, niet jouw pc&lt;/td&gt;
+ &lt;td&gt;Niets; zet je wijziging op GitHub&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;Rode banner &amp;ldquo;Basispartituur-afgeleiden niet in orde&amp;rdquo;&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;.mscz.mxl&lt;/code&gt; of &lt;code&gt;.mscz.svg&lt;/code&gt; ontbreekt of is ouder dan het &lt;code&gt;.mscz&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;Eerst normaliseren (&lt;code&gt;scripts\layout.cmd&lt;/code&gt;), dan op GitHub zetten; de CI maakt ze opnieuw&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;scripts\layout.cmd&lt;/code&gt; weigert een bestand&lt;/td&gt;
+ &lt;td&gt;De naam eindigt op &lt;code&gt;.print.mscz&lt;/code&gt; (koormap-vel)&lt;/td&gt;
+ &lt;td&gt;Dat bestand normaliseer je niet; zie &lt;a href="../print-mscz/"&gt;Print-.mscz&lt;/a&gt;
+&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;Er komen geen producten bij een bestand&lt;/td&gt;
+ &lt;td&gt;Het staat in &lt;code&gt;input\&lt;/code&gt;, of de map heeft &lt;code&gt;manueel: true&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;Verplaats het naar de catalogus, of houd de afgeleiden zelf bij&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;/section&gt;
+
+&lt;section class="niveau-blok niveau-opties" data-niveau="opties"&gt;
+&lt;p class="niveau-label"&gt;Alle opties&lt;/p&gt;</description></item><item><title>Coria-.mxl en SVG maken</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/mscz/pdf-en-coria/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/mscz/pdf-en-coria/</guid><description>&lt;h1 id="coria-mxl-en-svg-maken"&gt;Coria-.mxl en SVG maken&lt;/h1&gt;
+&lt;p&gt;&lt;strong&gt;Let op (CI-regel):&lt;/strong&gt; de Coria-&lt;code&gt;.mxl&lt;/code&gt; en de scherm-SVG van een &lt;code&gt;.mscz&lt;/code&gt; maakt normaal de workflow
+«Producten in CI» op GitHub, niet je pc; het resultaat komt als pull request die je zelf merget
+(zie &lt;a href="../../start/producten-pc-en-github/"&gt;Pc en GitHub&lt;/a&gt;
+). Lokaal slaat &lt;code&gt;products --kinds mscz&lt;/code&gt; ze over en meldt &lt;code&gt;check&lt;/code&gt;
+«wacht op CI». Wil je het toch lokaal: &lt;code&gt;--force-musescore&lt;/code&gt; of &lt;code&gt;BIEB_MUSESCORE_LOKAAL=1&lt;/code&gt;. Waar deze pagina
+hieronder lokaal draaien noemt, geldt dat dus als uitzondering.&lt;/p&gt;</description></item><item><title>.mscz naslag</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/mscz/naslag/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/mscz/naslag/</guid><description>&lt;h1 id="mscz-naslag"&gt;.mscz naslag&lt;/h1&gt;
+&lt;p&gt;Referentie voor &lt;code&gt;.mscz&lt;/code&gt;: bestand, instellingen, begrippen en commando&amp;rsquo;s in tabellen. Deze pagina is voor iedereen
+hetzelfde. Bij verschil met de scripts of de tooling-documentatie wint de bron.&lt;/p&gt;
+&lt;p&gt;Op deze pagina: &lt;a href="#bestand"&gt;Bestand&lt;/a&gt;
+ - &lt;a href="#instellingen-op-de-pagina"&gt;Instellingen op de pagina&lt;/a&gt;
+ -
+&lt;a href="#drie-begrippen"&gt;Drie begrippen&lt;/a&gt;
+ - &lt;a href="#commandos"&gt;Commandos&lt;/a&gt;
+ - &lt;a href="#producten"&gt;Producten&lt;/a&gt;
+ -
+&lt;a href="#waardenlijsten"&gt;Waardenlijsten&lt;/a&gt;
+ - &lt;a href="#meldingen"&gt;Meldingen&lt;/a&gt;
+&lt;/p&gt;
+&lt;h2 id="bestand"&gt;Bestand&lt;/h2&gt;
+&lt;table&gt;
+ &lt;thead&gt;
+ &lt;tr&gt;
+ &lt;th&gt;Onderwerp&lt;/th&gt;
+ &lt;th&gt;Regel&lt;/th&gt;
+ &lt;/tr&gt;
+ &lt;/thead&gt;
+ &lt;tbody&gt;
+ &lt;tr&gt;
+ &lt;td&gt;Extensie&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;.mscz&lt;/code&gt; (MuseScore 4)&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;Rol&lt;/td&gt;
+ &lt;td&gt;Canonieke bron voor MuseScore-werk (geen afgeleide)&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;Naam&lt;/td&gt;
+ &lt;td&gt;Publicatiestam zonder spaties&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;Plaats&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;content-source\catalogus\&amp;lt;zangstuk&amp;gt;\&amp;lt;variant&amp;gt;\&amp;lt;uitvoeringsvorm&amp;gt;\&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;Basispartituur&lt;/td&gt;
+ &lt;td&gt;Een &lt;code&gt;.mscz&lt;/code&gt; in de standaardopmaak van de bibliotheek (na &lt;code&gt;scripts\layout.cmd&lt;/code&gt;)&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;Koormap-vel&lt;/td&gt;
+ &lt;td&gt;Naam eindigt op &lt;code&gt;.print.mscz&lt;/code&gt;: wordt niet genormaliseerd, zie &lt;a href="../print-mscz/"&gt;Print-.mscz&lt;/a&gt;
+&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;Afgeleiden&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;{stam}.mscz.mxl&lt;/code&gt; (Coria), &lt;code&gt;{stam}.mscz.svg&lt;/code&gt; (scherm); &lt;code&gt;{stam}.mscz.mvsa&lt;/code&gt; is een bewerkvorm&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="instellingen-op-de-pagina"&gt;Instellingen op de pagina&lt;/h2&gt;
+&lt;p&gt;Deze staan op de catalogus-&lt;code&gt;index.md&lt;/code&gt;, niet in het &lt;code&gt;.mscz&lt;/code&gt;.&lt;/p&gt;</description></item><item><title>Afgeleiden bijwerken</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/mscz/afgeleiden/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/mscz/afgeleiden/</guid><description>&lt;h1 id="afgeleiden-bijwerken"&gt;Afgeleiden bijwerken&lt;/h1&gt;
+&lt;p&gt;&lt;strong&gt;Let op (CI-regel):&lt;/strong&gt; de Coria-&lt;code&gt;.mxl&lt;/code&gt; en de scherm-SVG van een &lt;code&gt;.mscz&lt;/code&gt; maakt normaal de workflow
+«Producten in CI» op GitHub, niet je pc; het resultaat komt als pull request die je zelf merget
+(zie &lt;a href="../../start/producten-pc-en-github/"&gt;Pc en GitHub&lt;/a&gt;
+). Lokaal slaat &lt;code&gt;products --kinds mscz&lt;/code&gt; ze over en meldt &lt;code&gt;check&lt;/code&gt;
+«wacht op CI». Wil je het toch lokaal: &lt;code&gt;--force-musescore&lt;/code&gt; of &lt;code&gt;BIEB_MUSESCORE_LOKAAL=1&lt;/code&gt;. Waar deze pagina
+hieronder lokaal draaien noemt, geldt dat dus als uitzondering.&lt;/p&gt;</description></item><item><title>Print-.mscz (koormap-vel)</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/mscz/print-mscz/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/mscz/print-mscz/</guid><description>&lt;h1 id="print-mscz-koormap-vel"&gt;Print-&lt;code&gt;.mscz&lt;/code&gt; (koormap-vel)&lt;/h1&gt;
+&lt;p&gt;&lt;strong&gt;Werktraject&lt;/strong&gt; (waartoe, criteria, CI):
+&lt;a href="https://orthodox-ronl.github.io/bibliotheek/handleiding/werktrajecten/print-vel/"&gt;Print-vel&lt;/a&gt;
+.
+Deze pagina is de HOW.&lt;/p&gt;
+&lt;aside class="handleiding-cue"&gt;
+ &lt;p class="handleiding-cue-label"&gt;Snel (als je het al eens deed)&lt;/p&gt;
+ &lt;div class="handleiding-cue-body"&gt;
+ Bestandsnaam eindigt op &lt;strong&gt;&lt;code&gt;.print.mscz&lt;/code&gt;&lt;/strong&gt;. Geen &lt;code&gt;scripts\layout.cmd&lt;/code&gt;, geen
+&lt;code&gt;products --kinds mscz&lt;/code&gt;, geen Coria-eis uit dit MuseScore-bestand. PDF maak je zelf in
+MuseScore 4 (Bestand → Exporteren → PDF) en commit je naast het print-bestand
+&lt;strong&gt;in de catalogus&lt;/strong&gt;. Zet op de catalogus-&lt;code&gt;index.md&lt;/code&gt;
+&lt;code&gt;manueel: true&lt;/code&gt; (gele beheerdersbanner).
+ &lt;/div&gt;
+&lt;/aside&gt;
+
+&lt;p&gt;&lt;strong&gt;Wat je nu doet:&lt;/strong&gt; een MuseScore-bestand in de &lt;strong&gt;catalogus&lt;/strong&gt; zetten dat de
+basispartituur-pijplijn &lt;strong&gt;niet&lt;/strong&gt; mag aanpassen — typisch één A4-vel voor de koormap met
+layout of tekstregels die de basispartituur-normalisatie zou vernielen, of een
+template-SATB-blad dat jij handmatig bijhoudt. Het koormap-slot verwijst met
+&lt;code&gt;bieb&lt;/code&gt;.&lt;/p&gt;</description></item></channel></rss>

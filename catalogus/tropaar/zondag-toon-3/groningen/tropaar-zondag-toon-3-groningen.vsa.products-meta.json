@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "tropaar-zondag-toon-3-groningen.vsa",
   "bron_sha256": "4c8e44d03e507af385253b6fd27f069e5452c70bd29b51f44322dfeb45a53f37",
-  "generated_at": "2026-11-27T15:29:47+00:00",
+  "invoer": {
+    "bron": "4c8e44d03e507af385253b6fd27f069e5452c70bd29b51f44322dfeb45a53f37",
+    "woorden": "00798386a9141a3e256638797f5b46927a77c9d5944ffdbd9f948212e8051344",
+    "template": "69f98c25e7c20610db7410b6f421b8332f7f3172626e6da5fa8a632d4c9aec73",
+    "recept": 2,
+    "sha256": "3397ec69ab8b89b39318a4b3f5fa52296107cedfa0c9db2fe7c95483f34cabf4"
+  },
+  "generated_at": "2026-12-12T09:19:59+00:00",
   "products": {
     "lyrics": {
       "file": "tropaar-zondag-toon-3-groningen.vsa.lyrics.txt",
@@ -19,15 +26,20 @@
       "sha256": "96b452f31fd673a749b54e7c2d09c5bbb049079bfab481a27fd6dcb1668d6320",
       "generated_at": "2026-11-24T12:21:13+00:00"
     },
+    "mxl": {
+      "file": "tropaar-zondag-toon-3-groningen.vsa.mxl",
+      "sha256": "7c4951d24f4ca5515dad273875fe83b3e8b8362c6121a99f735cc8b1abf2ee5c",
+      "generated_at": "2026-12-12T09:19:58+00:00"
+    },
     "svg": {
       "file": "tropaar-zondag-toon-3-groningen.vsa.svg",
-      "sha256": "3fff61000e1dca8264a693dce40abee59fbb836255361f5b77008787627b01db",
-      "generated_at": "2026-11-27T15:29:47+00:00"
+      "sha256": "510dc59380b61259efd2fdb3baac6bf9e15fa946fdd9689f109f9afe4f8d8102",
+      "generated_at": "2026-12-12T09:19:59+00:00"
     },
     "svg-translit-cyrl": {
       "file": "tropaar-zondag-toon-3-groningen.vsa.translit-cyrl.svg",
-      "sha256": "71b976ee950748ccfc324d35828a183d0f02952794d701219828ba77e5585e74",
-      "generated_at": "2026-11-27T15:23:35+00:00"
+      "sha256": "285722c004ad4bae6c0724f6f0c2f9b81c62720731756a864484bcacfdfbcbd9",
+      "generated_at": "2026-12-12T09:19:59+00:00"
     }
   }
 }

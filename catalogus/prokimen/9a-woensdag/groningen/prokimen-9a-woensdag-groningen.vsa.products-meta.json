@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "prokimen-9a-woensdag-groningen.vsa",
   "bron_sha256": "b117e3431c03eecc7d956e7d530d88700b42912d495047579a5d964d07b3e33c",
-  "generated_at": "2026-11-27T15:29:02+00:00",
+  "invoer": {
+    "bron": "b117e3431c03eecc7d956e7d530d88700b42912d495047579a5d964d07b3e33c",
+    "woorden": "6fc8971eea1315da05b0f33dd9ce0aec9765889150f5aa43ccf855dc46d1770f",
+    "template": "onbekend",
+    "recept": 2,
+    "sha256": "e9b4a8a83e51b9e424f56ee996ba28ef6a15d9825809f5441e0d8117309436b5"
+  },
+  "generated_at": "2026-12-07T08:54:43+00:00",
   "products": {
     "lyrics": {
       "file": "prokimen-9a-woensdag-groningen.vsa.lyrics.txt",
@@ -14,15 +21,20 @@
       "sha256": "ad8e421f720c722b0a6ee67714d90cf470541244ae24ab1b7a8eafbbb9b7745f",
       "generated_at": "2026-11-27T15:21:58+00:00"
     },
+    "mxl": {
+      "file": "prokimen-9a-woensdag-groningen.vsa.mxl",
+      "sha256": "f718bfa9e88d336af9acb4413d4169fcafb59dc408a09bbaa8c7f807e11d088f",
+      "generated_at": "2026-12-07T08:54:43+00:00"
+    },
     "svg": {
       "file": "prokimen-9a-woensdag-groningen.vsa.svg",
       "sha256": "825956cf958c4216f026d2a7d54ea1809272a9b3a7033b9d4c6d77a2a853ff76",
-      "generated_at": "2026-11-27T15:29:02+00:00"
+      "generated_at": "2026-12-03T21:43:58+00:00"
     },
     "svg-translit-cyrl": {
       "file": "prokimen-9a-woensdag-groningen.vsa.translit-cyrl.svg",
-      "sha256": "65edbc13d05f00e0d8daeb2f9d897152ae6b06b4e36c3cd2628f2e04308af458",
-      "generated_at": "2026-11-27T15:21:58+00:00"
+      "sha256": "d3a3ff9285d34be856c6fa4f4afa04a5813ea6d9db7e5737577c90c586b0f1f8",
+      "generated_at": "2026-12-03T21:43:58+00:00"
     }
   }
 }

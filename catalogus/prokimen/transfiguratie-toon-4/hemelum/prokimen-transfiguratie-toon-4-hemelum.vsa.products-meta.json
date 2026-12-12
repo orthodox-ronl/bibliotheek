@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "prokimen-transfiguratie-toon-4-hemelum.vsa",
   "bron_sha256": "88791f5fa1afe72746f1e1bfee854f3e7b811f6b81d600fa1322b7c561632639",
-  "generated_at": "2026-11-27T15:29:04+00:00",
+  "invoer": {
+    "bron": "88791f5fa1afe72746f1e1bfee854f3e7b811f6b81d600fa1322b7c561632639",
+    "woorden": "cd855bda0cb23bbcf9834bb6033ded4d07fdbc7440ca18686b44e74d86316c7a",
+    "template": "onbekend",
+    "recept": 2,
+    "sha256": "147eb7ba01afd410323b5209dbfdf1553af04f852b19ca7c9c8f754892d4d8e0"
+  },
+  "generated_at": "2026-12-07T08:54:44+00:00",
   "products": {
     "lyrics": {
       "file": "prokimen-transfiguratie-toon-4-hemelum.vsa.lyrics.txt",
@@ -14,15 +21,20 @@
       "sha256": "ba4d2f08417b8c0f73a0f874b0de5b849dfb93eda0643a5a915bc738ac8ec97d",
       "generated_at": "2026-11-27T15:22:00+00:00"
     },
+    "mxl": {
+      "file": "prokimen-transfiguratie-toon-4-hemelum.vsa.mxl",
+      "sha256": "ceb21bfaeab1f3181f0c1505019b0e3f879bae4ce3bb30961976d948eee3c09c",
+      "generated_at": "2026-12-07T08:54:44+00:00"
+    },
     "svg": {
       "file": "prokimen-transfiguratie-toon-4-hemelum.vsa.svg",
       "sha256": "6a9541b347c201444c85bf792ebd01ca761a5750b2027da23522e1d2edfdbc5a",
-      "generated_at": "2026-11-27T15:29:04+00:00"
+      "generated_at": "2026-12-03T21:43:59+00:00"
     },
     "svg-translit-cyrl": {
       "file": "prokimen-transfiguratie-toon-4-hemelum.vsa.translit-cyrl.svg",
-      "sha256": "a339dd307296129b1df9b83ad3590c8933d4f9cab1ba34332c5a19916a3d01e7",
-      "generated_at": "2026-11-27T15:22:01+00:00"
+      "sha256": "4841b6cf150664c74ea608cd49aa14a960929ffb274c8895b384fef73b3d1155",
+      "generated_at": "2026-12-03T21:43:59+00:00"
     }
   }
 }

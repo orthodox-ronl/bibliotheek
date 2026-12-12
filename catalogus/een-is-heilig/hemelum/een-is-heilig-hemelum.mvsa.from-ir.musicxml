@@ -3,9 +3,6 @@
   "http://www.musicxml.org/dtds/partwise.dtd">
 <score-partwise version="3.1">
 <work><work-title>een-is-heilig-hemelum</work-title></work>
-<identification>
-<rights>Bibliotheek-id: content-source/catalogus/een-is-heilig</rights>
-</identification>
 <part-list>
 <part-group type="start" number="1"><group-symbol>bracket</group-symbol></part-group>
 <score-part id="P1">
@@ -54,7 +51,7 @@
 <voice>1</voice>
 <type>half</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>single</syllabic><text>hei</text></lyric>
+<lyric number="1"><syllabic>begin</syllabic><text>hei</text></lyric>
 </note>
 <note>
 <pitch><step>A</step><octave>4</octave></pitch>
@@ -63,6 +60,9 @@
 <type>half</type>
 <stem>up</stem>
 <lyric number="1"><syllabic>end</syllabic><text>lig</text></lyric>
+<notations>
+<articulations><caesura/></articulations>
+</notations>
 </note>
 <backup><duration>24</duration></backup>
 <note>
@@ -92,6 +92,9 @@
 <voice>2</voice>
 <type>half</type>
 <stem>down</stem>
+<notations>
+<articulations><caesura/></articulations>
+</notations>
 </note>
 <barline location="right"><bar-style>regular</bar-style></barline>
 </measure>
@@ -119,6 +122,9 @@
 <type>half</type>
 <stem>up</stem>
 <lyric number="1"><syllabic>single</syllabic><text>Heer,</text></lyric>
+<notations>
+<articulations><caesura/></articulations>
+</notations>
 </note>
 <backup><duration>16</duration></backup>
 <note>
@@ -141,6 +147,9 @@
 <voice>2</voice>
 <type>half</type>
 <stem>down</stem>
+<notations>
+<articulations><caesura/></articulations>
+</notations>
 </note>
 <barline location="right"><bar-style>regular</bar-style></barline>
 </measure>
@@ -151,7 +160,7 @@
 <voice>1</voice>
 <type>quarter</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>single</syllabic><text>Je</text></lyric>
+<lyric number="1"><syllabic>begin</syllabic><text>Je</text></lyric>
 </note>
 <note>
 <pitch><step>A</step><octave>4</octave></pitch>
@@ -167,7 +176,7 @@
 <voice>1</voice>
 <type>half</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>single</syllabic><text>Chris</text></lyric>
+<lyric number="1"><syllabic>begin</syllabic><text>Chris</text></lyric>
 </note>
 <note>
 <pitch><step>A</step><octave>4</octave></pitch>
@@ -176,6 +185,9 @@
 <type>half</type>
 <stem>up</stem>
 <lyric number="1"><syllabic>end</syllabic><text>tus</text></lyric>
+<notations>
+<articulations><caesura/></articulations>
+</notations>
 </note>
 <backup><duration>24</duration></backup>
 <note>
@@ -205,6 +217,9 @@
 <voice>2</voice>
 <type>half</type>
 <stem>down</stem>
+<notations>
+<articulations><caesura/></articulations>
+</notations>
 </note>
 <barline location="right"><bar-style>regular</bar-style></barline>
 </measure>
@@ -374,7 +389,7 @@
 <voice>1</voice>
 <type>whole</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>single</syllabic><text>A</text></lyric>
+<lyric number="1"><syllabic>begin</syllabic><text>A</text></lyric>
 </note>
 <note>
 <pitch><step>A</step><octave>4</octave></pitch>
@@ -450,6 +465,9 @@
 <voice>1</voice>
 <type>half</type>
 <stem>up</stem>
+<notations>
+<articulations><caesura/></articulations>
+</notations>
 </note>
 <backup><duration>24</duration></backup>
 <note>
@@ -479,6 +497,9 @@
 <voice>2</voice>
 <type>half</type>
 <stem>down</stem>
+<notations>
+<articulations><caesura/></articulations>
+</notations>
 </note>
 <barline location="right"><bar-style>regular</bar-style></barline>
 </measure>
@@ -503,6 +524,9 @@
 <voice>1</voice>
 <type>half</type>
 <stem>up</stem>
+<notations>
+<articulations><caesura/></articulations>
+</notations>
 </note>
 <backup><duration>16</duration></backup>
 <note>
@@ -525,6 +549,9 @@
 <voice>2</voice>
 <type>half</type>
 <stem>down</stem>
+<notations>
+<articulations><caesura/></articulations>
+</notations>
 </note>
 <barline location="right"><bar-style>regular</bar-style></barline>
 </measure>
@@ -556,6 +583,9 @@
 <voice>1</voice>
 <type>half</type>
 <stem>up</stem>
+<notations>
+<articulations><caesura/></articulations>
+</notations>
 </note>
 <backup><duration>24</duration></backup>
 <note>
@@ -585,6 +615,9 @@
 <voice>2</voice>
 <type>half</type>
 <stem>down</stem>
+<notations>
+<articulations><caesura/></articulations>
+</notations>
 </note>
 <barline location="right"><bar-style>regular</bar-style></barline>
 </measure>

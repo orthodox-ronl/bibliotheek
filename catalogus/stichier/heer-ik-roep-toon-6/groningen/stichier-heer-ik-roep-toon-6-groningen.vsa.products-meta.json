@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "stichier-heer-ik-roep-toon-6-groningen.vsa",
   "bron_sha256": "0fab6c8a44750220fa34bd739d2fb46730a725a8b0ec8ce7758f147370cee49b",
-  "generated_at": "2026-11-27T21:06:59+00:00",
+  "invoer": {
+    "bron": "0fab6c8a44750220fa34bd739d2fb46730a725a8b0ec8ce7758f147370cee49b",
+    "woorden": "e9697aaf6d9a85b346d7d2cb79658fa5f8127b8add4a3a63870f9d58215260c3",
+    "template": "afe42f4d23e0e1bac5fd001b6ac0ad9e7c50d1c26431a15e766f133fddcdb9f6",
+    "recept": 2,
+    "sha256": "a51fe2e0fee9c2a80d607bfaee86e9ebb6255238f5326cb44370301674f2041f"
+  },
+  "generated_at": "2026-12-12T09:18:49+00:00",
   "products": {
     "lyrics": {
       "file": "stichier-heer-ik-roep-toon-6-groningen.vsa.lyrics.txt",
@@ -19,15 +26,20 @@
       "sha256": "8cbd816ddcdbbb10131b3de3ace01e763d92b260313076916847e0185656b137",
       "generated_at": "2026-11-27T20:57:56+00:00"
     },
+    "mxl": {
+      "file": "stichier-heer-ik-roep-toon-6-groningen.vsa.mxl",
+      "sha256": "f3086eafc0a42204aaccc4afe555fdb2d1874d289327f445d5d86d6f4b382f16",
+      "generated_at": "2026-12-12T09:18:48+00:00"
+    },
     "svg": {
       "file": "stichier-heer-ik-roep-toon-6-groningen.vsa.svg",
-      "sha256": "28df0506f83f95ba64d359f38c84035d7fec6dfce99843a6d83e22d4963a43e8",
-      "generated_at": "2026-11-27T21:06:59+00:00"
+      "sha256": "c8a9fe6f4456e3091a5ceaf282344040c2ec9e231d617b1e59ca69bf0bf257f0",
+      "generated_at": "2026-12-12T09:18:49+00:00"
     },
     "svg-translit-cyrl": {
       "file": "stichier-heer-ik-roep-toon-6-groningen.vsa.translit-cyrl.svg",
-      "sha256": "d3872547c27b6e29964648e305fa99d4671b2cc8680ea5ebf06105c305b99ea5",
-      "generated_at": "2026-11-27T20:58:31+00:00"
+      "sha256": "e0cb60010b7110728c8aaf841b0f599570735dc33ced00c92d73f48d9d53ce10",
+      "generated_at": "2026-12-12T09:18:49+00:00"
     }
   }
 }

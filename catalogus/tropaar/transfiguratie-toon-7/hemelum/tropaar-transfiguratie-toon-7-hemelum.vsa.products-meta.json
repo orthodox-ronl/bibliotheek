@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "tropaar-transfiguratie-toon-7-hemelum.vsa",
   "bron_sha256": "12766c16ac3f974c79ecabe5cbd936001708942914957891b8a6362df7077441",
-  "generated_at": "2026-11-27T21:05:11+00:00",
+  "invoer": {
+    "bron": "12766c16ac3f974c79ecabe5cbd936001708942914957891b8a6362df7077441",
+    "woorden": "2022832386a60958170ef52aec8700f92e982e45dcb220957c3c4fb9bd9eff14",
+    "template": "2ed1ba88239a030bd164233d2b73c552c78d007c7b0101b06ffbed9bb9358fa0",
+    "recept": 2,
+    "sha256": "69bdc3435a2f186374c27845372329004f11ec404f75a0d7675f1ec56de5341d"
+  },
+  "generated_at": "2026-12-07T08:54:59+00:00",
   "products": {
     "lyrics": {
       "file": "tropaar-transfiguratie-toon-7-hemelum.vsa.lyrics.txt",
@@ -19,15 +26,20 @@
       "sha256": "81b5d6d4cd4778a565909c64e955f129960540310c9a0e4ca5209ec59003f11e",
       "generated_at": "2026-11-24T12:19:59+00:00"
     },
+    "mxl": {
+      "file": "tropaar-transfiguratie-toon-7-hemelum.vsa.mxl",
+      "sha256": "58f854766fccb721e3765520624c3772da2f6458c12cd0ffd8f1335548470e5b",
+      "generated_at": "2026-12-07T08:54:59+00:00"
+    },
     "svg": {
       "file": "tropaar-transfiguratie-toon-7-hemelum.vsa.svg",
       "sha256": "3c1d2b9f821572076ba2e92b7df1d7519ae76c566adac90bbb16f35be67a6cf8",
-      "generated_at": "2026-11-27T21:05:11+00:00"
+      "generated_at": "2026-12-03T21:44:10+00:00"
     },
     "svg-translit-cyrl": {
       "file": "tropaar-transfiguratie-toon-7-hemelum.vsa.translit-cyrl.svg",
-      "sha256": "7e1c78c12e01c731527f721d6783ced5948a91f4e5869f2fe2d8c920c607cef1",
-      "generated_at": "2026-11-27T15:23:18+00:00"
+      "sha256": "1e8dd990412fce259a27dc1eb3ffb4e2d5e979b6ef2e4067578cd3593c3572ac",
+      "generated_at": "2026-12-03T21:44:10+00:00"
     }
   }
 }

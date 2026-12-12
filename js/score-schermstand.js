@@ -1,28 +1,27 @@
 /**
- * Schermstand SVG | OSMG. Default: svg. Sitebreed via localStorage —
- * geldt op catalogus én koormap. De wisselknop staat alleen in {} op
- * catalogus-bladen (label = de ándere stand).
+ * Schermstand (docs/specs/schermpartituur.md §2.2): vsa (VSA-notatie), noten
+ * (eigen muziekrenderer, alleen de noten) of vsa-noten (noten met VSA).
+ *
+ * Elk stuk (data-scherm-root) zegt in data-standen welke standen het heeft en
+ * in data-stand-open waarmee het opent (``weergave=``, anders VSA als er een
+ * .vsa is, anders Noten). Een keuze in het {}-menu geldt voor de hele pagina;
+ * een stuk zonder die stand blijft in zijn eigen stand. De keuze wordt niet
+ * onthouden. De knop van de stand waarin het stuk nu staat heeft aria-pressed.
  */
 (function () {
-  var STORAGE_KEY = "bibliotheek-schermstand";
-  var DEFAULT_STAND = "svg";
+  var STANDEN = ["vsa", "noten", "vsa-noten"];
+  /* "" = niets gekozen: elk stuk in de stand waarin het opent. */
+  var huidig = "";
 
-  function readStand() {
-    try {
-      var v = (localStorage.getItem(STORAGE_KEY) || "").trim().toLowerCase();
-      if (v === "svg" || v === "osmg") return v;
-    } catch (e) {
-      /* private mode / blocked */
-    }
-    return DEFAULT_STAND;
+  function standenVan(root) {
+    return (root.getAttribute("data-standen") || "").split(" ").filter(Boolean);
   }
 
-  function writeStand(stand) {
-    try {
-      localStorage.setItem(STORAGE_KEY, stand);
-    } catch (e) {
-      /* ignore */
-    }
+  /** Stand waarin dit stuk staat bij keuze *keuze* ("" = zoals het opent). */
+  function standVoor(root, keuze) {
+    if (!root) return keuze || "vsa";
+    var open = root.getAttribute("data-stand-open") || "vsa";
+    return keuze && standenVan(root).indexOf(keuze) >= 0 ? keuze : open;
   }
 
   function setHidden(el, hidden) {
@@ -31,43 +30,19 @@
     else el.removeAttribute("hidden");
   }
 
-  function otherStand(stand) {
-    return stand === "osmg" ? "svg" : "osmg";
-  }
-
-  function labelFor(stand) {
-    return stand === "osmg" ? "OSMG" : "SVG";
-  }
-
-  function applyRoot(root, stand) {
-    if (!root) return;
+  function applyRoot(root, keuze) {
     var panels = root.querySelectorAll("[data-scherm]");
     if (!panels.length) return;
-    var scorebron = (root.getAttribute("data-scorebron-active") || "").toLowerCase();
-    /* VSA heeft geen from-ir: forceer SVG als de weergave vsa is. */
-    var want = stand;
-    if (
-      root.hasAttribute("data-scorebron-dual") &&
-      scorebron === "vsa"
-    ) {
-      want = "svg";
-    }
-    var hasStand = false;
+    var want = standVoor(root, keuze);
+    var heeft = false;
     panels.forEach(function (panel) {
-      var kind = (panel.getAttribute("data-scherm") || "").toLowerCase();
-      if (kind === want) hasStand = true;
+      if (panel.getAttribute("data-scherm") === want) heeft = true;
     });
-    var effective = hasStand
-      ? want
-      : panels[0].getAttribute("data-scherm") || DEFAULT_STAND;
+    var effective = heeft ? want : panels[0].getAttribute("data-scherm");
     panels.forEach(function (panel) {
-      var kind = (panel.getAttribute("data-scherm") || "").toLowerCase();
-      var show = kind === effective;
+      var show = panel.getAttribute("data-scherm") === effective;
       setHidden(panel, !show);
       if (show) {
-        if (kind === "osmg" && typeof window.__vsaEnsureOsmd === "function") {
-          window.__vsaEnsureOsmd(panel);
-        }
         try {
           document.dispatchEvent(
             new CustomEvent("vsa:schermstand", { detail: { root: panel, stand: effective } })
@@ -79,34 +54,32 @@
     });
   }
 
-  function applyButtons(stand) {
-    var next = otherStand(stand);
+  function applyButtons(keuze) {
     document.querySelectorAll("[data-schermstand-switch]").forEach(function (btn) {
-      btn.setAttribute("data-schermstand", next);
-      btn.textContent = labelFor(next);
-      btn.setAttribute(
-        "aria-label",
-        "Schermweergave wisselen naar " + labelFor(next)
-      );
+      var bundle = btn.closest(".score-bundle");
+      var root = bundle && bundle.querySelector("[data-scherm-root]");
+      var is = (btn.getAttribute("data-schermstand") || "") === standVoor(root, keuze);
+      btn.setAttribute("aria-pressed", is ? "true" : "false");
     });
   }
 
-  function applyAll(stand) {
+  function applyAll(keuze) {
     document.querySelectorAll("[data-scherm-root]").forEach(function (root) {
-      applyRoot(root, stand);
+      applyRoot(root, keuze);
     });
-    applyButtons(stand);
+    applyButtons(keuze);
+    document.dispatchEvent(new CustomEvent("bibliotheek:schermstand"));
   }
 
-  /** Toon stand zonder localStorage te wijzigen (tests / externe callers). */
+  /** Toon stand zonder de keuze van de lezer te wijzigen (tests / externe callers). */
   function applyTemporary(stand) {
-    if (stand !== "svg" && stand !== "osmg") return;
+    if (STANDEN.indexOf(stand) < 0) return;
     applyAll(stand);
   }
 
-  /** Herstel de opgeslagen (of default) schermstand. */
-  function applyStored() {
-    applyAll(readStand());
+  /** Herstel de gekozen (of default) schermstand van deze pagina. */
+  function applyHuidig() {
+    applyAll(huidig);
   }
 
   function onClick(event) {
@@ -114,24 +87,22 @@
     if (!btn) return;
     event.preventDefault();
     var stand = (btn.getAttribute("data-schermstand") || "").toLowerCase();
-    if (stand !== "svg" && stand !== "osmg") return;
-    writeStand(stand);
-    applyAll(stand);
+    if (STANDEN.indexOf(stand) < 0) return;
+    huidig = stand;
+    applyAll(huidig);
     var tip = btn.closest("details.score-bron-tip");
     if (tip) tip.open = false;
   }
 
   function init() {
     document.addEventListener("click", onClick);
-    window.addEventListener("storage", function (ev) {
-      if (ev.key !== STORAGE_KEY) return;
-      applyStored();
-    });
-    /* Translit blijft op SVG-siblings; forceren naar OSMG is niet meer nodig. */
-    applyStored();
+    applyHuidig();
   }
 
-  window.__bibliotheekApplySchermstand = applyStored;
+  window.__bibliotheekSchermstand = function () {
+    return huidig;
+  };
+  window.__bibliotheekApplySchermstand = applyHuidig;
   window.__bibliotheekApplySchermstandTemporary = applyTemporary;
 
   if (document.readyState === "loading") {

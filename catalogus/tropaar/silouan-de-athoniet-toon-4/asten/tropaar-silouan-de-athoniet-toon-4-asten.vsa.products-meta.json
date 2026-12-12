@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "tropaar-silouan-de-athoniet-toon-4-asten.vsa",
   "bron_sha256": "3e31f403389237279095323fe5f2223676968a243edad58886dc6846df1fb4d1",
-  "generated_at": "2026-11-27T15:29:41+00:00",
+  "invoer": {
+    "bron": "3e31f403389237279095323fe5f2223676968a243edad58886dc6846df1fb4d1",
+    "woorden": "a73f3705317cce1a4fc45bb02e49f09cfa60f4dd13219545e3c12906a689bb46",
+    "template": "c06117ddd5b1914d95f210d5fb6f272e544f6d3cb5bd548929d6fdf7305a2bd4",
+    "recept": 2,
+    "sha256": "de40bf62260f12291c02dcefa33221e27d4145d3b8efaca8238c05e745b1ebac"
+  },
+  "generated_at": "2026-12-07T08:54:59+00:00",
   "products": {
     "lyrics": {
       "file": "tropaar-silouan-de-athoniet-toon-4-asten.vsa.lyrics.txt",
@@ -19,15 +26,20 @@
       "sha256": "aa0a8246fc7087a2839b30059fbba18157861dae253f31943b0a9698609f7422",
       "generated_at": "2026-11-24T12:19:20+00:00"
     },
+    "mxl": {
+      "file": "tropaar-silouan-de-athoniet-toon-4-asten.vsa.mxl",
+      "sha256": "c1d2c3f98a6501acbd4cb066dbf4433b30e25743503c75851681a1cb80c968c2",
+      "generated_at": "2026-12-07T08:54:59+00:00"
+    },
     "svg": {
       "file": "tropaar-silouan-de-athoniet-toon-4-asten.vsa.svg",
       "sha256": "b0ffd9e61d66dd3674703173aa0432b5f6b9b9ff0ff59a94d12edb1b051c8a2d",
-      "generated_at": "2026-11-27T15:29:41+00:00"
+      "generated_at": "2026-12-03T21:44:09+00:00"
     },
     "svg-translit-cyrl": {
       "file": "tropaar-silouan-de-athoniet-toon-4-asten.vsa.translit-cyrl.svg",
-      "sha256": "c44b0f0d6302d6c7e0aa1629f2bcd08474943060493c4d7e005487db23be7c95",
-      "generated_at": "2026-11-27T15:23:15+00:00"
+      "sha256": "f794d80f95f09e98f2d48e57cd11129952fbd75f1f11cc6754fe143ea42f367b",
+      "generated_at": "2026-12-03T21:44:09+00:00"
     }
   }
 }

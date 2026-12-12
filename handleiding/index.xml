@@ -1,1 +1,148 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Handleiding voor beheerders on Bibliotheek</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/</link><description>Recent content in Handleiding voor beheerders on Bibliotheek</description><generator>Hugo</generator><language>nl</language><atom:link href="https://orthodox-ronl.github.io/bibliotheek/handleiding/index.xml" rel="self" type="application/rss+xml"/></channel></rss>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Handleiding voor beheerders on Bibliotheek</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/</link><description>Recent content in Handleiding voor beheerders on Bibliotheek</description><generator>Hugo</generator><language>nl</language><atom:link href="https://orthodox-ronl.github.io/bibliotheek/handleiding/index.xml" rel="self" type="application/rss+xml"/><item><title>Welk brontype?</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/welk-brontype/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/welk-brontype/</guid><description>&lt;h1 id="welk-brontype"&gt;Welk brontype?&lt;/h1&gt;
+&lt;p&gt;Een &lt;a class="begrip uitleg" href="https://orthodox-ronl.github.io/bibliotheek/handleiding/begrippen/#brontype" title="De soort bestand waarin je een zangstuk bijhoudt, herkenbaar aan de extensie (.vsa, .mvsa, .mscz, ...)."&gt;brontype&lt;/a&gt;
+ is de soort bestand waarin je het zangstuk bijhoudt. Het
+bestand dat je zelf bewerkt is de &lt;a class="begrip uitleg" href="https://orthodox-ronl.github.io/bibliotheek/handleiding/begrippen/#bron" title="Het bestand dat je zelf bewerkt en dat de enige echte &amp;#34;waarheid&amp;#34; is over het zangstuk (bijvoorbeeld een .vsa, .mvsa of .mscz). Alles wat de scripts ervan maken is een afgeleide."&gt;bron&lt;/a&gt;
+; alles wat de scripts eruit maken
+(plaatje, PDF, afspeelbestand) is een &lt;a class="begrip uitleg" href="https://orthodox-ronl.github.io/bibliotheek/handleiding/begrippen/#afgeleide" title="Een bestand dat de scripts uit de bron maken (plaatje, PDF, afspeelbestand, MusicXML). Niet zelf bewerken: bij de volgende keer maken de scripts het opnieuw. De naam is de stam plus de extensie van de bron plus de eigen extensie, bijvoorbeeld lied.vsa.svg."&gt;afgeleide&lt;/a&gt;
+. Zie
+&lt;a href="../start/publicatiecontrole/"&gt;Publicatiecontrole&lt;/a&gt;
+ voor de naamregels.&lt;/p&gt;</description></item><item><title>Begrippen</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/begrippen/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/begrippen/</guid><description>&lt;h1 id="begrippen"&gt;Begrippen&lt;/h1&gt;
+&lt;p&gt;Woorden uit de handleiding in gewone taal. In de teksten zijn ze gestippeld
+onderstreept: houd de muis erboven voor een korte uitleg, of klik om hier te
+komen. Het volledige overzicht van bestandssoorten en statussen staat op
+&lt;a href="../start/woorden/"&gt;Woorden en bestanden&lt;/a&gt;
+.&lt;/p&gt;
+&lt;table class="begrippen"&gt;
+ &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Woord&lt;/th&gt;&lt;th&gt;Wat het is&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+ &lt;tbody&gt;&lt;tr id="mscz"&gt;
+ &lt;th scope="row"&gt;.mscz&lt;/th&gt;
+ &lt;td&gt;Het bestandstype van het notatieprogramma MuseScore. Bron voor partituren die je in MuseScore maakt. &lt;a href="https://orthodox-ronl.github.io/bibliotheek/handleiding/mscz/"&gt;Meer&lt;/a&gt;&lt;/td&gt;
+ &lt;/tr&gt;&lt;tr id="mvsa"&gt;
+ &lt;th scope="row"&gt;.mvsa&lt;/th&gt;
+ &lt;td&gt;De meerstemmige tekstnotatie van de bibliotheek (stemmen sopraan, alt, tenor, bas). Verwant aan VSA, maar voor meer dan een stem. &lt;a href="https://orthodox-ronl.github.io/bibliotheek/handleiding/mvsa/"&gt;Meer&lt;/a&gt;&lt;/td&gt;
+ &lt;/tr&gt;&lt;tr id="afgeleide"&gt;
+ &lt;th scope="row"&gt;afgeleide&lt;/th&gt;
+ &lt;td&gt;Een bestand dat de scripts uit de bron maken (plaatje, PDF, afspeelbestand, MusicXML). Niet zelf bewerken: bij de volgende keer maken de scripts het opnieuw. De naam is de stam plus de extensie van de bron plus de eigen extensie, bijvoorbeeld &lt;code&gt;lied.vsa.svg&lt;/code&gt;. &lt;a href="https://orthodox-ronl.github.io/bibliotheek/handleiding/start/publicatiecontrole/"&gt;Meer&lt;/a&gt;&lt;/td&gt;
+ &lt;/tr&gt;&lt;tr id="basispartituur"&gt;
+ &lt;th scope="row"&gt;basispartituur&lt;/th&gt;
+ &lt;td&gt;De MuseScore-partituur (&lt;code&gt;.mscz&lt;/code&gt;) die bron is voor een zangstuk, in de standaardopmaak van de bibliotheek. &lt;a href="https://orthodox-ronl.github.io/bibliotheek/handleiding/start/woorden/"&gt;Meer&lt;/a&gt;&lt;/td&gt;
+ &lt;/tr&gt;&lt;tr id="bron"&gt;
+ &lt;th scope="row"&gt;bron&lt;/th&gt;
+ &lt;td&gt;Het bestand dat je zelf bewerkt en dat de enige echte &amp;ldquo;waarheid&amp;rdquo; is over het zangstuk (bijvoorbeeld een &lt;code&gt;.vsa&lt;/code&gt;, &lt;code&gt;.mvsa&lt;/code&gt; of &lt;code&gt;.mscz&lt;/code&gt;). Alles wat de scripts ervan maken is een afgeleide. &lt;a href="https://orthodox-ronl.github.io/bibliotheek/handleiding/welk-brontype/"&gt;Meer&lt;/a&gt;&lt;/td&gt;
+ &lt;/tr&gt;&lt;tr id="brontype"&gt;
+ &lt;th scope="row"&gt;brontype&lt;/th&gt;
+ &lt;td&gt;De soort bestand waarin je een zangstuk bijhoudt, herkenbaar aan de extensie (&lt;code&gt;.vsa&lt;/code&gt;, &lt;code&gt;.mvsa&lt;/code&gt;, &lt;code&gt;.mscz&lt;/code&gt;, &amp;hellip;). &lt;a href="https://orthodox-ronl.github.io/bibliotheek/handleiding/welk-brontype/"&gt;Meer&lt;/a&gt;&lt;/td&gt;
+ &lt;/tr&gt;&lt;tr id="catalogus"&gt;
+ &lt;th scope="row"&gt;catalogus&lt;/th&gt;
+ &lt;td&gt;De map &lt;code&gt;content-source\catalogus&lt;/code&gt; met alle zangstukken die officieel in de bibliotheek staan. Elk stuk heeft er een eigen map, volgens de catalogus-id. &lt;a href="https://orthodox-ronl.github.io/bibliotheek/handleiding/start/catalogus/"&gt;Meer&lt;/a&gt;&lt;/td&gt;
+ &lt;/tr&gt;&lt;tr id="catalogus-id"&gt;
+ &lt;th scope="row"&gt;catalogus-id&lt;/th&gt;
+ &lt;td&gt;Het adres van een zangstuk in drie delen, gescheiden door schuine strepen - zangstuk, variant, uitvoeringsvorm - bijvoorbeeld &lt;code&gt;eerste-antifoon/weekdagen/hemelum&lt;/code&gt;. Het is ook de mapnaam in de catalogus. &lt;a href="https://orthodox-ronl.github.io/bibliotheek/handleiding/start/catalogus-en-koormappen/"&gt;Meer&lt;/a&gt;&lt;/td&gt;
+ &lt;/tr&gt;&lt;tr id="ci"&gt;
+ &lt;th scope="row"&gt;CI&lt;/th&gt;
+ &lt;td&gt;De automatische controle- en bouwstraat op GitHub (GitHub Actions). Hij draait bij elke wijziging, controleert de bibliotheek en maakt de producten die je lokaal niet maakt (zoals de plaatjes uit MuseScore). &lt;a href="https://orthodox-ronl.github.io/bibliotheek/handleiding/omzetten/"&gt;Meer&lt;/a&gt;&lt;/td&gt;
+ &lt;/tr&gt;&lt;tr id="commit"&gt;
+ &lt;th scope="row"&gt;commit&lt;/th&gt;
+ &lt;td&gt;Je wijzigingen vastleggen in git, met een korte beschrijving. Pas na een commit en push kan de CI ze oppikken.&lt;/td&gt;
+ &lt;/tr&gt;&lt;tr id="coria"&gt;
+ &lt;th scope="row"&gt;Coria&lt;/th&gt;
+ &lt;td&gt;De speler op de site waarmee zangers online oefenen en beluisteren (via het icoon ♪). Hij speelt een MusicXML-bestand af.&lt;/td&gt;
+ &lt;/tr&gt;&lt;tr id="cue"&gt;
+ &lt;th scope="row"&gt;cue&lt;/th&gt;
+ &lt;td&gt;Een korte tekst boven het blad die hoort bij het volgende systeem, bijvoorbeeld wat de priester zegt voor een antwoord. In een &lt;code&gt;.mvsa&lt;/code&gt; met &lt;code&gt;@tekst&lt;/code&gt;. &lt;a href="https://orthodox-ronl.github.io/bibliotheek/handleiding/mvsa/naslag/#dir-tekst"&gt;Meer&lt;/a&gt;&lt;/td&gt;
+ &lt;/tr&gt;&lt;tr id="directive"&gt;
+ &lt;th scope="row"&gt;directive&lt;/th&gt;
+ &lt;td&gt;Een regel die met &lt;code&gt;@&lt;/code&gt; begint en iets instelt, zoals &lt;code&gt;@do F4&lt;/code&gt; of &lt;code&gt;@title &amp;quot;...&amp;quot;&lt;/code&gt;. Staat bovenaan, bij het begin van een sectie of tussen systemen, niet midden in een systeem. &lt;a href="https://orthodox-ronl.github.io/bibliotheek/handleiding/mvsa/naslag/#directives"&gt;Meer&lt;/a&gt;&lt;/td&gt;
+ &lt;/tr&gt;&lt;tr id="do-context"&gt;
+ &lt;th scope="row"&gt;do-context&lt;/th&gt;
+ &lt;td&gt;Welke toon in een stuk &lt;code&gt;do&lt;/code&gt; heet. Bij &lt;code&gt;@do F4&lt;/code&gt; is &lt;code&gt;do&lt;/code&gt; de F. Alle relatieve hoogtes (re, mi, &amp;hellip;) worden daar vanaf gerekend. &lt;a href="https://orthodox-ronl.github.io/bibliotheek/handleiding/mvsa/naslag/#directives"&gt;Meer&lt;/a&gt;&lt;/td&gt;
+ &lt;/tr&gt;&lt;tr id="doel-id"&gt;
+ &lt;th scope="row"&gt;doel-id&lt;/th&gt;
+ &lt;td&gt;De catalogus-id waar een binnengehaald bestand naartoe moet. Je vult hem in &lt;code&gt;werkvoorraad.md&lt;/code&gt; in; niet raden, vraag het als je het niet weet. &lt;a href="https://orthodox-ronl.github.io/bibliotheek/handleiding/start/werkbank/"&gt;Meer&lt;/a&gt;&lt;/td&gt;
+ &lt;/tr&gt;&lt;tr id="coria-pauze"&gt;
+ &lt;th scope="row"&gt;dubbele maatstreep&lt;/th&gt;
+ &lt;td&gt;&lt;code&gt;||&lt;/code&gt; aan het eind van een maat. Voor Coria betekent het een pauze tussen beurten; op het blad is het een dubbele maatstreep. &lt;a href="https://orthodox-ronl.github.io/bibliotheek/handleiding/mvsa/naslag/#maatstrepen-en-tekens"&gt;Meer&lt;/a&gt;&lt;/td&gt;
+ &lt;/tr&gt;&lt;tr id="ehm-elm"&gt;
+ &lt;th scope="row"&gt;EHM en ELM&lt;/th&gt;
+ &lt;td&gt;De tekens in de VSA-notatie voor hoogte (EHM, &amp;ldquo;hoogte-modifiers&amp;rdquo;) en lengte (ELM, &amp;ldquo;lengte-modifiers&amp;rdquo;) van een noot, bijvoorbeeld &lt;code&gt;/&lt;/code&gt; voor omhoog en &lt;code&gt;_&lt;/code&gt; voor langer. &lt;a href="https://orthodox-ronl.github.io/bibliotheek/handleiding/vsa/naslag/#notatie"&gt;Meer&lt;/a&gt;&lt;/td&gt;
+ &lt;/tr&gt;&lt;tr id="melisma"&gt;
+ &lt;th scope="row"&gt;melisma&lt;/th&gt;
+ &lt;td&gt;Een lettergreep die over meer noten wordt gezongen. In een &lt;code&gt;.mvsa&lt;/code&gt; sluit je dat af met &lt;code&gt;&amp;amp;&lt;/code&gt;. &lt;a href="https://orthodox-ronl.github.io/bibliotheek/handleiding/mvsa/naslag/#maatstrepen-en-tekens"&gt;Meer&lt;/a&gt;&lt;/td&gt;
+ &lt;/tr&gt;&lt;tr id="musicxml"&gt;
+ &lt;th scope="row"&gt;MusicXML&lt;/th&gt;
+ &lt;td&gt;Een uitwisselformaat voor muzieknotatie, dat bijna elk notatieprogramma kan lezen en schrijven (&lt;code&gt;.mxl&lt;/code&gt; is de ingepakte vorm). Handig om iets van een ander programma binnen te halen; in de bibliotheek ook de vorm waarin Coria afspeelt. &lt;a href="https://orthodox-ronl.github.io/bibliotheek/handleiding/mxl/"&gt;Meer&lt;/a&gt;&lt;/td&gt;
+ &lt;/tr&gt;&lt;tr id="kuisen"&gt;
+ &lt;th scope="row"&gt;opkuisen&lt;/th&gt;
+ &lt;td&gt;Een bestand van elders opschonen zodat het aan de normen van de bibliotheek voldoet (stemmen, notenbalken, lettergrepen bij de noten). Het script heet &lt;code&gt;scripts\opkuisen.cmd&lt;/code&gt;. &lt;a href="https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/opkuisen/"&gt;Meer&lt;/a&gt;&lt;/td&gt;
+ &lt;/tr&gt;&lt;tr id="publicatiecontrole"&gt;
+ &lt;th scope="row"&gt;publicatiecontrole&lt;/th&gt;
+ &lt;td&gt;De controle of de afgeleide bestanden nog bij hun bron passen (bestaan ze, en zijn ze gemaakt van de huidige versie van de bron?). &lt;a href="https://orthodox-ronl.github.io/bibliotheek/handleiding/start/publicatiecontrole/"&gt;Meer&lt;/a&gt;&lt;/td&gt;
+ &lt;/tr&gt;&lt;tr id="pull-request"&gt;
+ &lt;th scope="row"&gt;pull request&lt;/th&gt;
+ &lt;td&gt;Een voorstel op GitHub om een wijziging in de bibliotheek op te nemen. Anderen kunnen het bekijken voordat het wordt samengevoegd.&lt;/td&gt;
+ &lt;/tr&gt;&lt;tr id="recite"&gt;
+ &lt;th scope="row"&gt;reciteertoon&lt;/th&gt;
+ &lt;td&gt;Een tekst die op een toon wordt gezongen of gelezen, tussen haakjes &lt;code&gt;( ... )&lt;/code&gt;. Telt als een positie, ook als er veel woorden in staan. &lt;a href="https://orthodox-ronl.github.io/bibliotheek/handleiding/mvsa/naslag/#maatstrepen-en-tekens"&gt;Meer&lt;/a&gt;&lt;/td&gt;
+ &lt;/tr&gt;&lt;tr id="regelidentifier"&gt;
+ &lt;th scope="row"&gt;regelnaam&lt;/th&gt;
+ &lt;td&gt;Het stuk voor de dubbele punt aan het begin van een regel (&lt;code&gt;L:&lt;/code&gt;, &lt;code&gt;S-:&lt;/code&gt;, &lt;code&gt;T\6:&lt;/code&gt;). De naam zegt welke regel het is; een ehm erachter zegt waar de stem begint. &lt;a href="https://orthodox-ronl.github.io/bibliotheek/handleiding/mvsa/naslag/#regels"&gt;Meer&lt;/a&gt;&lt;/td&gt;
+ &lt;/tr&gt;&lt;tr id="repository"&gt;
+ &lt;th scope="row"&gt;repository (repo)&lt;/th&gt;
+ &lt;td&gt;De map met alle bestanden van een project onder versiebeheer (git). &amp;ldquo;bibliotheek&amp;rdquo; is de repository van deze site; &amp;ldquo;VSA-tooling&amp;rdquo; die van de programma&amp;rsquo;s.&lt;/td&gt;
+ &lt;/tr&gt;&lt;tr id="sectie"&gt;
+ &lt;th scope="row"&gt;sectie&lt;/th&gt;
+ &lt;td&gt;Een benoemd stuk van een &lt;code&gt;.mvsa&lt;/code&gt; (begint met &lt;code&gt;@sectie naam&lt;/code&gt;) dat je los kunt maken of insluiten, bijvoorbeeld de openingsfrase of een antwoord. Het loopt tot de volgende &lt;code&gt;@sectie&lt;/code&gt; of het einde. Zonder &lt;code&gt;@sectie&lt;/code&gt; is het hele bestand een sectie. Een sectie is iets anders dan een speelblok. &lt;a href="https://orthodox-ronl.github.io/bibliotheek/handleiding/mvsa/naslag/#sectie"&gt;Meer&lt;/a&gt;&lt;/td&gt;
+ &lt;/tr&gt;&lt;tr id="speelblok"&gt;
+ &lt;th scope="row"&gt;speelblok&lt;/th&gt;
+ &lt;td&gt;Een stukje muziek (&lt;code&gt;@blok naam&lt;/code&gt;) dat je een keer opschrijft en dat alleen dient voor een speelplan. Een speelblok kun je niet los exporteren; dat kan alleen bij een sectie. &lt;a href="https://orthodox-ronl.github.io/bibliotheek/handleiding/mvsa/naslag/#speelplan"&gt;Meer&lt;/a&gt;&lt;/td&gt;
+ &lt;/tr&gt;&lt;tr id="speelplan"&gt;
+ &lt;th scope="row"&gt;speelplan&lt;/th&gt;
+ &lt;td&gt;De volgorde waarin speelblokken klinken, bijvoorbeeld &lt;code&gt;@speelplan 1, 2, 1, 2, 1, 3&lt;/code&gt;. Het blad blijft compact (herhalingstekens of D.S.), terwijl Coria en het afspelen de hele volgorde uitspelen. &lt;a href="https://orthodox-ronl.github.io/bibliotheek/handleiding/mvsa/naslag/#speelplan"&gt;Meer&lt;/a&gt;&lt;/td&gt;
+ &lt;/tr&gt;&lt;tr id="stam"&gt;
+ &lt;th scope="row"&gt;stam (publicatiestam)&lt;/th&gt;
+ &lt;td&gt;De bestandsnaam zonder extensie, zonder spaties of bijzondere tekens. Alle bestanden van een zangstuk beginnen ermee, bijvoorbeeld &lt;code&gt;eerste-antifoon-weekdagen&lt;/code&gt;. &lt;a href="https://orthodox-ronl.github.io/bibliotheek/handleiding/start/publicatiecontrole/"&gt;Meer&lt;/a&gt;&lt;/td&gt;
+ &lt;/tr&gt;&lt;tr id="systeem"&gt;
+ &lt;th scope="row"&gt;systeem&lt;/th&gt;
+ &lt;td&gt;Een groep samenhorende regels van een &lt;code&gt;.mvsa&lt;/code&gt; (L, S, A, T, B) die samen een of meer maten vormen. Een lege regel sluit een systeem. Op het blad is het ook een regel notenbalken. &lt;a href="https://orthodox-ronl.github.io/bibliotheek/handleiding/mvsa/naslag/#bestand"&gt;Meer&lt;/a&gt;&lt;/td&gt;
+ &lt;/tr&gt;&lt;tr id="taal-schrift"&gt;
+ &lt;th scope="row"&gt;taal en schrift&lt;/th&gt;
+ &lt;td&gt;Taal is wat er gezongen wordt (Nederlands, Kerkslavisch); schrift zijn de letters (Latijns of Cyrillisch). Transliteratie verandert alleen het schrift, niet de taal. &lt;a href="https://orthodox-ronl.github.io/bibliotheek/handleiding/mvsa/naslag/#taal-en-schrift"&gt;Meer&lt;/a&gt;&lt;/td&gt;
+ &lt;/tr&gt;&lt;tr id="tekstblad"&gt;
+ &lt;th scope="row"&gt;tekstblad&lt;/th&gt;
+ &lt;td&gt;Een pagina met alleen tekst (geen muziek), zoals een dialoog of gebed, bijgehouden als &lt;code&gt;{stam}.tekstblad.md&lt;/code&gt;. &lt;a href="https://orthodox-ronl.github.io/bibliotheek/handleiding/tekstblad/"&gt;Meer&lt;/a&gt;&lt;/td&gt;
+ &lt;/tr&gt;&lt;tr id="transliteratie"&gt;
+ &lt;th scope="row"&gt;transliteratie&lt;/th&gt;
+ &lt;td&gt;Dezelfde tekst in het andere schrift, zodat zangers de tekst ook in vertrouwde letters zien. De taal blijft dezelfde. &lt;a href="https://orthodox-ronl.github.io/bibliotheek/handleiding/mvsa/naslag/#taal-en-schrift"&gt;Meer&lt;/a&gt;&lt;/td&gt;
+ &lt;/tr&gt;&lt;tr id="uitvoeraanwijzing"&gt;
+ &lt;th scope="row"&gt;uitvoeraanwijzing&lt;/th&gt;
+ &lt;td&gt;Een teken tussen vierkante haken op de tekstregel, zoals &lt;code&gt;[adem]&lt;/code&gt; of &lt;code&gt;[mf]&lt;/code&gt;, dat zegt hoe er gezongen wordt. Het telt niet als lettergreep. &lt;a href="https://orthodox-ronl.github.io/bibliotheek/handleiding/mvsa/naslag/#uitvoeraanwijzingen"&gt;Meer&lt;/a&gt;&lt;/td&gt;
+ &lt;/tr&gt;&lt;tr id="uitvoeringsvorm"&gt;
+ &lt;th scope="row"&gt;uitvoeringsvorm&lt;/th&gt;
+ &lt;td&gt;Het derde deel van de catalogus-id: een concrete uitvoering van een variant van een zangstuk (bijvoorbeeld &lt;code&gt;hemelum&lt;/code&gt;). &lt;a href="https://orthodox-ronl.github.io/bibliotheek/handleiding/start/catalogus-en-koormappen/"&gt;Meer&lt;/a&gt;&lt;/td&gt;
+ &lt;/tr&gt;&lt;tr id="valideren"&gt;
+ &lt;th scope="row"&gt;valideren&lt;/th&gt;
+ &lt;td&gt;Laten controleren of een bestand voldoet aan de regels van zijn formaat. Voor een &lt;code&gt;.vsa&lt;/code&gt; doe je dat met &lt;code&gt;vsa validate&lt;/code&gt;. Geen uitvoer betekent: goed. &lt;a href="https://orthodox-ronl.github.io/bibliotheek/handleiding/vsa/naslag/#commandos"&gt;Meer&lt;/a&gt;&lt;/td&gt;
+ &lt;/tr&gt;&lt;tr id="vsa-notatie"&gt;
+ &lt;th scope="row"&gt;VSA-notatie&lt;/th&gt;
+ &lt;td&gt;De tekstnotatie voor eenstemmige muziek met tekst in een gewoon tekstbestand (&lt;code&gt;.vsa&lt;/code&gt;): de gezongen woorden plus een paar tekens voor de melodie. &lt;a href="https://orthodox-ronl.github.io/bibliotheek/handleiding/vsa/naslag/#notatie"&gt;Meer&lt;/a&gt;&lt;/td&gt;
+ &lt;/tr&gt;&lt;tr id="werkbank"&gt;
+ &lt;th scope="row"&gt;werkbank&lt;/th&gt;
+ &lt;td&gt;De plek (&lt;code&gt;content-source\input&lt;/code&gt; en &lt;code&gt;_werk&lt;/code&gt;) waar materiaal ligt dat nog niet in de catalogus staat: ruwe herkomst en werk in uitvoering. &lt;a href="https://orthodox-ronl.github.io/bibliotheek/handleiding/start/werkbank/"&gt;Meer&lt;/a&gt;&lt;/td&gt;
+ &lt;/tr&gt;&lt;tr id="frontmatter"&gt;
+ &lt;th scope="row"&gt;YAML-kop (frontmatter)&lt;/th&gt;
+ &lt;td&gt;De regels tussen twee streepjesregels (&lt;code&gt;---&lt;/code&gt;) bovenaan een bestand met instellingen en gegevens, zoals &lt;code&gt;do&lt;/code&gt;, &lt;code&gt;mode&lt;/code&gt; en &lt;code&gt;tempo&lt;/code&gt;. Het is geen muziek, maar vertelt het programma hoe het de muziek moet lezen. &lt;a href="https://orthodox-ronl.github.io/bibliotheek/handleiding/vsa/naslag/#frontmatter"&gt;Meer&lt;/a&gt;&lt;/td&gt;
+ &lt;/tr&gt;&lt;tr id="zetting"&gt;
+ &lt;th scope="row"&gt;zetting&lt;/th&gt;
+ &lt;td&gt;Een meerstemmige uitwerking (bijvoorbeeld sopraan, alt, tenor en bas) van een eenstemmige melodie, zoals bij een tropaar. De bibliotheek maakt er een meerstemmige schets van om mee te oefenen. &lt;a href="https://orthodox-ronl.github.io/bibliotheek/handleiding/vsa/template-satb/"&gt;Meer&lt;/a&gt;&lt;/td&gt;
+ &lt;/tr&gt;&lt;/tbody&gt;
+&lt;/table&gt;</description></item><item><title>Omzetten: van-naar</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/omzetten/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/omzetten/</guid><description>&lt;h1 id="omzetten-van-naar"&gt;Omzetten: van-naar&lt;/h1&gt;
+&lt;p&gt;Overzicht van alle omzettingen tussen bestandsvormen. De commando&amp;rsquo;s gaan ervan uit
+dat je in de map &lt;code&gt;bibliotheek&lt;/code&gt; op je pc werkt (&lt;a href="../start/wat-heb-je-nodig/"&gt;Wat heb je nodig&lt;/a&gt;
+)
+en dat de bron in de catalogus staat of in de werkbank
+(&lt;a href="../welk-brontype/"&gt;Welk brontype?&lt;/a&gt;
+). De secties per
+brontype tonen alleen hun eigen rijen en verwijzen hierheen. Alle opties van
+een commando staan in de naslag van de sectie en in de tooling-documentatie
+(&lt;a href="https://orthodox-ronl.github.io/VSA-tooling/reference/cli/"&gt;commando-overzicht&lt;/a&gt;
+).&lt;/p&gt;</description></item></channel></rss>

@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "tweede-antifoon-kruisverheffing-liturgikon.vsa",
   "bron_sha256": "222007a5382d051868e08107cf6b627d1559fb8f25d2f04761d9b1f16fbd866e",
-  "generated_at": "2026-11-27T19:52:40+00:00",
+  "invoer": {
+    "bron": "222007a5382d051868e08107cf6b627d1559fb8f25d2f04761d9b1f16fbd866e",
+    "woorden": "d1f382f4950af8e8d2efc6a0ebdfbc44a1b7fedb97f362b0e25c1a9e59c2167a",
+    "template": "onbekend",
+    "recept": 2,
+    "sha256": "1c830b2fbf1c25ce1846c3ea05ad5c6710046401b99aad8dc8ebdf44b24e83ad"
+  },
+  "generated_at": "2026-12-12T09:20:22+00:00",
   "products": {
     "lyrics": {
       "file": "tweede-antifoon-kruisverheffing-liturgikon.vsa.lyrics.txt",
@@ -14,15 +21,20 @@
       "sha256": "e39655562be0b2a4d13ea601946f310647f3ceb2e9da0821b1b60b56c0c1f5c9",
       "generated_at": "2026-11-27T19:43:50+00:00"
     },
+    "mxl": {
+      "file": "tweede-antifoon-kruisverheffing-liturgikon.vsa.mxl",
+      "sha256": "367d164d6d8dfc71529d9231596b127df01576be5b557d45b0275518dbdf482b",
+      "generated_at": "2026-12-12T09:20:21+00:00"
+    },
     "svg": {
       "file": "tweede-antifoon-kruisverheffing-liturgikon.vsa.svg",
-      "sha256": "2b092f3a5181deaa759afbc084b63280ef9f64f04299d3f6381d3963a247ad2a",
-      "generated_at": "2026-11-27T19:52:40+00:00"
+      "sha256": "6db3e7b0e3ec23b2b1c12ebcddff2363bc8438a59a6f94fe6015db6f670d1a67",
+      "generated_at": "2026-12-12T09:20:22+00:00"
     },
     "svg-translit-cyrl": {
       "file": "tweede-antifoon-kruisverheffing-liturgikon.vsa.translit-cyrl.svg",
-      "sha256": "dc71db608d3c51e155e8596094cb4c6a797204aa99576b65a280625b9b1769db",
-      "generated_at": "2026-11-27T19:43:51+00:00"
+      "sha256": "7ba3dd0b2236a980bd409c9bace22c59db673008f9cb705faf1052eb90614fe9",
+      "generated_at": "2026-12-12T09:20:22+00:00"
     }
   }
 }

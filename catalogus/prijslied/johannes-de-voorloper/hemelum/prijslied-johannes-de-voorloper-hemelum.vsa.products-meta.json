@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "prijslied-johannes-de-voorloper-hemelum.vsa",
   "bron_sha256": "737662d0f7fbb8d573d1c69cb389859024fd3b2ae73ac16599bcb5025024c9d9",
-  "generated_at": "2026-11-27T15:28:57+00:00",
+  "invoer": {
+    "bron": "737662d0f7fbb8d573d1c69cb389859024fd3b2ae73ac16599bcb5025024c9d9",
+    "woorden": "06360c1e5e4c1fc88b3b2121ced5d856524bbce182a13eb4dbc35c6856cf4a17",
+    "template": "onbekend",
+    "recept": 2,
+    "sha256": "d7b21b24fb60420894c342800cd698f7c5bf445e70b1c03af855b87026a3fdaf"
+  },
+  "generated_at": "2026-12-12T09:18:33+00:00",
   "products": {
     "lyrics": {
       "file": "prijslied-johannes-de-voorloper-hemelum.vsa.lyrics.txt",
@@ -14,15 +21,20 @@
       "sha256": "653eea956091e331687ab734443887afa8c64c8b94264d18bc97c89ccea73bf5",
       "generated_at": "2026-11-27T15:21:51+00:00"
     },
+    "mxl": {
+      "file": "prijslied-johannes-de-voorloper-hemelum.vsa.mxl",
+      "sha256": "ea9c99401266abfac51a79754c3d43cfed3eeda09339e3ce9f9300172c71b7c8",
+      "generated_at": "2026-12-12T09:18:32+00:00"
+    },
     "svg": {
       "file": "prijslied-johannes-de-voorloper-hemelum.vsa.svg",
-      "sha256": "21a648ea22a6e5efb8be12db061863a46669275ac41abb81886fa86490de1043",
-      "generated_at": "2026-11-27T15:28:57+00:00"
+      "sha256": "146894844d6cd877b3142653fa292f125b013f2066361790cb0ee4915bd816c7",
+      "generated_at": "2026-12-12T09:18:33+00:00"
     },
     "svg-translit-cyrl": {
       "file": "prijslied-johannes-de-voorloper-hemelum.vsa.translit-cyrl.svg",
-      "sha256": "8fd7f5ba44ac0fa488315053b132502bcd08b875a778e8023743cee11ed1d8b9",
-      "generated_at": "2026-11-27T15:21:52+00:00"
+      "sha256": "2d8c5534c5cf93ad6add5e8992f8fa6654eff7fb8beb12c7e78e9c28bc0d163a",
+      "generated_at": "2026-12-12T09:18:33+00:00"
     }
   }
 }

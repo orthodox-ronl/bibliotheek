@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "kondak-ontslapen-moeder-gods-toon-2-liturgikon.vsa",
   "bron_sha256": "3b08234259ca1b58e3f7265a1f2c7d514b44f63753829ff1d2abb8a07ba98aa2",
-  "generated_at": "2026-11-27T15:28:31+00:00",
+  "invoer": {
+    "bron": "3b08234259ca1b58e3f7265a1f2c7d514b44f63753829ff1d2abb8a07ba98aa2",
+    "woorden": "e7146c667391dddc1924e39b6defb604a60fd16c2a9d44ff237c0b423ce0a37b",
+    "template": "d618d1fcba915095cebb2bde36afcaccc1735d994bec8a03e3555eef2e08790f",
+    "recept": 2,
+    "sha256": "9482517da2dc8d9cb6927b2c3d06b99fabf96393b5602c78fa7c12eb00ec2d4d"
+  },
+  "generated_at": "2026-12-12T09:17:53+00:00",
   "products": {
     "lyrics": {
       "file": "kondak-ontslapen-moeder-gods-toon-2-liturgikon.vsa.lyrics.txt",
@@ -19,15 +26,20 @@
       "sha256": "3d8ba35e6d7ad483db4878855fb9676c366a2bd23a4d3246d656c239faeeec2c",
       "generated_at": "2026-11-24T12:04:47+00:00"
     },
+    "mxl": {
+      "file": "kondak-ontslapen-moeder-gods-toon-2-liturgikon.vsa.mxl",
+      "sha256": "928e34999bec43ecad3df9e86bf7145ae26119c5c1c9842846989e28ee94db78",
+      "generated_at": "2026-12-12T09:17:52+00:00"
+    },
     "svg": {
       "file": "kondak-ontslapen-moeder-gods-toon-2-liturgikon.vsa.svg",
-      "sha256": "a0fac5570c83c5c4757752ef612136b0dc2a1334aaad0ba70b3e72335e710b2a",
-      "generated_at": "2026-11-27T15:28:31+00:00"
+      "sha256": "d9085dd2587acfcc2001f6c14cc2653d655283e2b6719a285a22d137f18dc795",
+      "generated_at": "2026-12-12T09:17:53+00:00"
     },
     "svg-translit-cyrl": {
       "file": "kondak-ontslapen-moeder-gods-toon-2-liturgikon.vsa.translit-cyrl.svg",
-      "sha256": "d7eda4ca51fed29dfb00a82cfdf415d0d304cb8427f1783e9bcb0aadb560716e",
-      "generated_at": "2026-11-27T15:21:13+00:00"
+      "sha256": "c0e38d63aa6c48b990e8da3696ce2a328a0e052ab9b5af1aa40475fc9b97371e",
+      "generated_at": "2026-12-12T09:17:53+00:00"
     }
   }
 }

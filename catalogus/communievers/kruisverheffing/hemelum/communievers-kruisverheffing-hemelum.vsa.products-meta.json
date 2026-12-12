@@ -1,8 +1,15 @@
 {
-  "schema": 2,
+  "schema": 3,
   "bron": "communievers-kruisverheffing-hemelum.vsa",
   "bron_sha256": "96d7d2d5fa8c1f942ee7b9026ab3873ce4ea2d4115824d6903bec82b65542b00",
-  "generated_at": "2026-11-27T15:27:43+00:00",
+  "invoer": {
+    "bron": "96d7d2d5fa8c1f942ee7b9026ab3873ce4ea2d4115824d6903bec82b65542b00",
+    "woorden": "61ae1d43460038566ef75cbd7d908ba77039e3d86091f03f3e6c7d4505ee89d5",
+    "template": "onbekend",
+    "recept": 2,
+    "sha256": "5d4c2cfaf880646ba2486abf4bc4241e30ca3376fe95f17848f42629d5436c88"
+  },
+  "generated_at": "2026-12-07T08:54:12+00:00",
   "products": {
     "lyrics": {
       "file": "communievers-kruisverheffing-hemelum.vsa.lyrics.txt",
@@ -14,15 +21,20 @@
       "sha256": "76c70e655317f6ba8af10fcb278f56e6c7140a1770f43f31f539680b962be920",
       "generated_at": "2026-11-27T15:18:52+00:00"
     },
+    "mxl": {
+      "file": "communievers-kruisverheffing-hemelum.vsa.mxl",
+      "sha256": "8b0e0864c8382be5dd6dab1ba07d5c5dd764144edfa4af596231137345be5565",
+      "generated_at": "2026-12-07T08:54:12+00:00"
+    },
     "svg": {
       "file": "communievers-kruisverheffing-hemelum.vsa.svg",
       "sha256": "938415ecda1592e83f362169880e2c3e51bbdb700423fad6f2136ba4b2b51724",
-      "generated_at": "2026-11-27T15:27:43+00:00"
+      "generated_at": "2026-12-03T21:43:36+00:00"
     },
     "svg-translit-cyrl": {
       "file": "communievers-kruisverheffing-hemelum.vsa.translit-cyrl.svg",
-      "sha256": "cac64c2ef2a70ac17a181c958d83d253af4a80f39bcdba55d427f7ae624d22f1",
-      "generated_at": "2026-11-27T15:18:53+00:00"
+      "sha256": "f4c00b4102ed5617c582d727b28502aabecf5022df762d9283acfc28804afe68",
+      "generated_at": "2026-12-03T21:43:36+00:00"
     }
   }
 }

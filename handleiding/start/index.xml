@@ -204,6 +204,7 @@ doet, zodat je weet wanneer je moet wachten en wanneer je iets moet doen.&lt;/p&
  &lt;ul&gt;
 &lt;li&gt;Input: &lt;code&gt;content-source\input\&amp;lt;herkomst&amp;gt;\&lt;/code&gt; (originele bestandsnaam mag spaties hebben)&lt;/li&gt;
 &lt;li&gt;Tussenwerk: &lt;code&gt;content-source\input\_werk\&amp;lt;stam&amp;gt;\&lt;/code&gt; (publicatiestam; alleen op jouw pc, niet in git)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;input&lt;/code&gt; komt nooit op de site&lt;/strong&gt; (ook niet als menu of pagina): Hugo slaat die map over. Het is alleen een werkplek voor beheerders; je mag je ruwe bestanden net zo goed in een map buiten de repo bewaren.&lt;/li&gt;
 &lt;li&gt;Catalogus: &lt;code&gt;content-source\catalogus\&amp;lt;zangstuk&amp;gt;\&amp;lt;variant&amp;gt;\&amp;lt;uitvoeringsvorm&amp;gt;\&lt;/code&gt; — &lt;strong&gt;geen spaties&lt;/strong&gt; in bestandsnamen&lt;/li&gt;
 &lt;li&gt;Koormap: &lt;code&gt;content-source\koormappen\hemelum\liturgie-zondag\&lt;/code&gt; of
 &lt;code&gt;liturgie-weekdagen\&lt;/code&gt; — sectie-&lt;code&gt;_index.md&lt;/code&gt; of slot-&lt;code&gt;index.md&lt;/code&gt; + &lt;code&gt;bieb&lt;/code&gt;
@@ -263,7 +264,7 @@ herkomststempel); CI genereert die niet, jij wel lokaal (de blad-PDF&amp;rsquo;s
 GitHub wel zelf)&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Gebreken&lt;/strong&gt; = &lt;code&gt;gebreken: true&lt;/code&gt; op catalogus-leaf of variant-/zangstuk-&lt;code&gt;_index&lt;/code&gt;
 (overerving; rode stempel op scherm/SVG/PDF) — zie
-&lt;a href="https://orthodox-ronl.github.io/bibliotheek/handleiding/publiceren/2-status-en-check/"&gt;Status en check&lt;/a&gt;
+&lt;a href="https://orthodox-ronl.github.io/bibliotheek/handleiding/publiceren/status-en-check/"&gt;Status en check&lt;/a&gt;
 ; niet hetzelfde
 als publicatiestatus of manueel&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Handmatig&lt;/strong&gt; = &lt;code&gt;manueel: true&lt;/code&gt; op &lt;code&gt;index.md&lt;/code&gt; (vervangt het
@@ -308,7 +309,8 @@ oude &lt;code&gt;.print.mscz&lt;/code&gt;-spoor)&lt;/li&gt;
  &lt;/tr&gt;
  &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;p&gt;Een &lt;strong&gt;publicatiecontrole&lt;/strong&gt; in &lt;code&gt;check&lt;/code&gt; / GitHub Actions doet dit:&lt;/p&gt;</description></item><item><title>Koormap-blad schrijven</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/start/koormap-blad/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/start/koormap-blad/</guid><description>&lt;p&gt;Op een &lt;strong&gt;slot-pagina&lt;/strong&gt; (&lt;code&gt;index.md&lt;/code&gt; onder &lt;code&gt;koormappen\…&lt;/code&gt;) zet je zelf de
+&lt;p&gt;Een &lt;strong&gt;publicatiecontrole&lt;/strong&gt; in &lt;code&gt;check&lt;/code&gt; / GitHub Actions doet dit:&lt;/p&gt;</description></item><item><title>Koormap-blad schrijven</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/start/koormap-blad/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/start/koormap-blad/</guid><description>&lt;h1 id="koormap-blad-schrijven"&gt;Koormap-blad schrijven&lt;/h1&gt;
+&lt;p&gt;Op een &lt;strong&gt;slot-pagina&lt;/strong&gt; (&lt;code&gt;index.md&lt;/code&gt; onder &lt;code&gt;koormappen\…&lt;/code&gt;) zet je zelf de
 volgorde, de titels en de uitleg. Muziek haal je uit de catalogus met
 &lt;code&gt;bieb&lt;/code&gt;. Bladindeling voor het &lt;strong&gt;download-icoon&lt;/strong&gt; (pagina-PDF) regel je
 met &lt;code&gt;pdf-…&lt;/code&gt;. Titels op het blad zet je met &lt;code&gt;kop&lt;/code&gt; — geen HTML.&lt;/p&gt;
@@ -317,7 +319,7 @@ met &lt;code&gt;pdf-…&lt;/code&gt;. Titels op het blad zet je met &lt;code&gt;
 . Normatieve details:
 &lt;code&gt;docs\specs\koormap-paginataal.md&lt;/code&gt; in de repository (shortcodes en
 paginacontract). Hoe de &lt;strong&gt;partituur op het scherm&lt;/strong&gt; eruit moet zien
-(OSMD, SVG, titels): &lt;code&gt;docs\specs\schermpartituur.md&lt;/code&gt;. Pagina-PDF bouwen:
+(muziekrenderer, SVG, titels): &lt;code&gt;docs\specs\schermpartituur.md&lt;/code&gt;. Pagina-PDF bouwen:
 &lt;a href="../../scripts/pdf/"&gt;pdf&lt;/a&gt;
 .&lt;/p&gt;</description></item><item><title>Zangstuk-soorten</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/start/zangstuk-soorten/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/start/zangstuk-soorten/</guid><description>&lt;h1 id="zangstuk-soorten"&gt;Zangstuk-soorten&lt;/h1&gt;
 &lt;p&gt;De bibliotheek gebruikt overal dezelfde drie lagen:
@@ -419,7 +421,7 @@ Navigatielabels: &lt;em&gt;Groningen 1&lt;/em&gt;, &lt;em&gt;Groningen 2&lt;/em&
 &lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;geldigheidscontrole&lt;/strong&gt; = &lt;code&gt;vsa validate&lt;/code&gt; / &lt;code&gt;mvsa validate&lt;/code&gt; / …&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;manueel&lt;/strong&gt; / &lt;strong&gt;manual&lt;/strong&gt; = frontmatter op catalogus-&lt;code&gt;index.md&lt;/code&gt; (&lt;code&gt;manueel: true&lt;/code&gt; of &lt;code&gt;manual: true&lt;/code&gt;): PDF/MXL niet auto-bijwerken&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;gebreken&lt;/strong&gt; = frontmatter op catalogus-leaf of variant-/zangstuk-&lt;code&gt;_index&lt;/code&gt; (&lt;code&gt;gebreken: true&lt;/code&gt; / &lt;code&gt;false&lt;/code&gt;): ernstige inhoudsfouten met overerving naar leaves; vaste stempel op scherm, SVG en &lt;code&gt;index.md.pdf&lt;/code&gt; — zie &lt;a href="https://orthodox-ronl.github.io/bibliotheek/handleiding/publiceren/2-status-en-check/"&gt;Status en check&lt;/a&gt;
+&lt;li&gt;&lt;strong&gt;gebreken&lt;/strong&gt; = frontmatter op catalogus-leaf of variant-/zangstuk-&lt;code&gt;_index&lt;/code&gt; (&lt;code&gt;gebreken: true&lt;/code&gt; / &lt;code&gt;false&lt;/code&gt;): ernstige inhoudsfouten met overerving naar leaves; vaste stempel op scherm, SVG en &lt;code&gt;index.md.pdf&lt;/code&gt; — zie &lt;a href="https://orthodox-ronl.github.io/bibliotheek/handleiding/publiceren/status-en-check/"&gt;Status en check&lt;/a&gt;
 &lt;/li&gt;
 &lt;li&gt;&lt;code&gt;.mxl&lt;/code&gt; / &lt;code&gt;.mvsa.mxl&lt;/code&gt; / &lt;code&gt;.mscz.mxl&lt;/code&gt; = MusicXML voor Coria (&lt;strong&gt;afgeleide&lt;/strong&gt;; niet terug importeren om te layouten)&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;index.md.pdf&lt;/code&gt; = de blad-PDF achter het &lt;strong&gt;download-icoon&lt;/strong&gt;; losse A4-PDF&amp;rsquo;s per uitvoeringsvorm worden niet meer gemaakt&lt;/li&gt;
@@ -463,7 +465,8 @@ naam hoort in &lt;code&gt;bron.uitgangspunt&lt;/code&gt; (of bij meerstemmig wer
 &lt;code&gt;@bron &amp;quot;…&amp;quot;&lt;/code&gt;). Deze pagina legt uit &lt;strong&gt;welke uitgave&lt;/strong&gt; zo’n korte naam
 bedoelt: titel, druk, jaar, uitgeverij — voor zover bekend.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Waartoe:&lt;/strong&gt; een lichte copyright-trace en duidelijkheid voor beheerders,
-zonder elke partituur vol te schrijven met ISBN’s.&lt;/p&gt;</description></item><item><title>Zoeken in de catalogus</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/start/zoeken/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/start/zoeken/</guid><description>&lt;p&gt;Met &lt;strong&gt;Zoeken&lt;/strong&gt; vind je een uitvoeringsvorm in de catalogus: op titel, op
+zonder elke partituur vol te schrijven met ISBN’s.&lt;/p&gt;</description></item><item><title>Zoeken in de catalogus</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/start/zoeken/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/start/zoeken/</guid><description>&lt;h1 id="zoeken-in-de-catalogus"&gt;Zoeken in de catalogus&lt;/h1&gt;
+&lt;p&gt;Met &lt;strong&gt;Zoeken&lt;/strong&gt; vind je een uitvoeringsvorm in de catalogus: op titel, op
 catalogus-id, of op een stukje gezongen tekst. Je opent Zoeken via de knop
 in de site-kop, of via &lt;a href="https://orthodox-ronl.github.io/bibliotheek/overzichten/zoeken/"&gt;Catalogus → Zoeken&lt;/a&gt;
 .&lt;/p&gt;
@@ -496,4 +499,78 @@ past bij wat jullie nodig hebben.&lt;/p&gt;
  &lt;/tbody&gt;
 &lt;/table&gt;
 &lt;aside class="handleiding-cue"&gt;
- &lt;p class="handleiding-cue-label"&gt;Snel (als je het al eens deed)&lt;/p&gt;</description></item></channel></rss>
+ &lt;p class="handleiding-cue-label"&gt;Snel (als je het al eens deed)&lt;/p&gt;</description></item><item><title>Zoeken in de handleiding</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/start/zoeken-in-de-handleiding/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/start/zoeken-in-de-handleiding/</guid><description>&lt;h1 id="zoeken-in-de-handleiding"&gt;Zoeken in de handleiding&lt;/h1&gt;
+&lt;p&gt;Op elke pagina van de handleiding staat rechtsboven een &lt;strong&gt;zoekknop&lt;/strong&gt;
+(vergrootglas). Die zoekt &lt;strong&gt;alleen in de handleiding&lt;/strong&gt;, niet in de catalogus.
+Zoek je een zangstuk of uitvoeringsvorm, gebruik dan
+&lt;a href="../zoeken/"&gt;Zoeken in de catalogus&lt;/a&gt;
+. In het zoekscherm staat daarvoor onderaan
+een knop &lt;strong&gt;Zoek &amp;hellip; ook in de catalogus&lt;/strong&gt;; die neemt je zoekterm mee.&lt;/p&gt;
+&lt;h2 id="twee-manieren-van-zoeken"&gt;Twee manieren van zoeken&lt;/h2&gt;
+&lt;p&gt;De zoekfunctie kiest zelf, aan de hand van wat je typt.&lt;/p&gt;</description></item><item><title>Overzichten voor beheerders</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/start/overzichten/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/start/overzichten/</guid><description>&lt;h1 id="overzichten-voor-beheerders"&gt;Overzichten voor beheerders&lt;/h1&gt;
+&lt;p&gt;Onder &lt;a href="https://orthodox-ronl.github.io/bibliotheek/overzichten/"&gt;Catalogus &amp;gt; Overzichten&lt;/a&gt;
+ staan lijsten die &lt;strong&gt;vanzelf&lt;/strong&gt;
+worden bijgehouden: bij elke bouw van de site worden ze opnieuw opgebouwd uit
+wat in de catalogus staat. Je hoeft ze dus niet zelf bij te werken. Ze
+helpen om te zien wat er nog moet gebeuren.&lt;/p&gt;
+&lt;h2 id="gewone-overzichten"&gt;Gewone overzichten&lt;/h2&gt;
+&lt;table&gt;
+ &lt;thead&gt;
+ &lt;tr&gt;
+ &lt;th&gt;Overzicht&lt;/th&gt;
+ &lt;th&gt;Waarvoor&lt;/th&gt;
+ &lt;/tr&gt;
+ &lt;/thead&gt;
+ &lt;tbody&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;a href="https://orthodox-ronl.github.io/bibliotheek/overzichten/alfabetisch/"&gt;Alfabetisch&lt;/a&gt;
+&lt;/td&gt;
+ &lt;td&gt;Alle zangstukken op alfabet&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;a href="https://orthodox-ronl.github.io/bibliotheek/overzichten/per-soort/"&gt;Per soort&lt;/a&gt;
+&lt;/td&gt;
+ &lt;td&gt;Zangstukken per soort (zie &lt;a href="../zangstuk-soorten/"&gt;Soorten zangstuk&lt;/a&gt;
+)&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;a href="https://orthodox-ronl.github.io/bibliotheek/overzichten/herkomst/"&gt;Herkomst&lt;/a&gt;
+&lt;/td&gt;
+ &lt;td&gt;Waar de bronnen vandaan komen&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;a href="https://orthodox-ronl.github.io/bibliotheek/overzichten/id-register/"&gt;Id-register&lt;/a&gt;
+&lt;/td&gt;
+ &lt;td&gt;Alle catalogus-id&amp;rsquo;s op een rij, om een id te zoeken of te kopieren&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;a href="https://orthodox-ronl.github.io/bibliotheek/overzichten/zoeken/"&gt;Zoeken&lt;/a&gt;
+&lt;/td&gt;
+ &lt;td&gt;Zoeken in de catalogus (&lt;a href="../zoeken/"&gt;uitleg&lt;/a&gt;
+)&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="speciale-lijsten"&gt;Speciale lijsten&lt;/h2&gt;
+&lt;p&gt;Onder &lt;a href="https://orthodox-ronl.github.io/bibliotheek/overzichten/speciaal/"&gt;Speciaal&lt;/a&gt;
+ staan lijsten voor beheerders, in de
+stijl van de &amp;ldquo;speciale pagina&amp;rsquo;s&amp;rdquo; van Wikipedia.&lt;/p&gt;</description></item><item><title>Frontmatter-sleutels</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/start/frontmatter-sleutels/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/start/frontmatter-sleutels/</guid><description>&lt;h1 id="frontmatter-sleutels"&gt;Frontmatter-sleutels&lt;/h1&gt;
+&lt;p&gt;&lt;strong&gt;Frontmatter&lt;/strong&gt; is het blokje bovenin een bestand, tussen twee regels met
+&lt;code&gt;---&lt;/code&gt;. Daar staan sleutels als &lt;code&gt;weergave:&lt;/code&gt; of &lt;code&gt;publicatiestatus:&lt;/code&gt; met een
+waarde erachter. Deze pagina zegt per sleutel wat hij doet en welke waarden
+mogen.&lt;/p&gt;
+&lt;p&gt;Zoek je in de &lt;a href="../zoeken-in-de-handleiding/"&gt;handleiding&lt;/a&gt;
+ op een sleutel
+(met of zonder dubbele punt, bijvoorbeeld &lt;code&gt;weergave&lt;/code&gt; of &lt;code&gt;weergave:&lt;/code&gt;), dan
+komt het kopje van die sleutel bovenaan.&lt;/p&gt;
+&lt;p&gt;Er zijn drie plekken waar frontmatter staat:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;in een &lt;strong&gt;&lt;code&gt;.vsa&lt;/code&gt; of &lt;code&gt;.mvsa&lt;/code&gt;&lt;/strong&gt;: wat het stuk &lt;em&gt;is&lt;/em&gt; (soort, toon, taal, bron);&lt;/li&gt;
+&lt;li&gt;in de &lt;strong&gt;&lt;code&gt;index.md&lt;/code&gt; van een uitvoeringsvorm&lt;/strong&gt;: hoe de pagina zich gedraagt
+(weergave, publicatiestatus, gebreken);&lt;/li&gt;
+&lt;li&gt;op &lt;strong&gt;elke pagina&lt;/strong&gt;: titel en volgorde in menu&amp;rsquo;s.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Welke sleutels in een &lt;code&gt;.vsa&lt;/code&gt; mogen staan, bepaalt
+&lt;code&gt;docs/specs/vsa-frontmatter.md&lt;/code&gt;; sleutels die daar niet staan worden door
+&lt;a href="../../scripts/frontmatter-canoniek/"&gt;frontmatter-canoniek&lt;/a&gt;
+ weggehaald.&lt;/p&gt;</description></item></channel></rss>

@@ -3,9 +3,6 @@
   "http://www.musicxml.org/dtds/partwise.dtd">
 <score-partwise version="3.1">
 <work><work-title>de-naam-des-heren-zij-gezegend-hemelum</work-title></work>
-<identification>
-<rights>Bibliotheek-id: content-source/catalogus/de-naam-des-heren-zij-gezegend</rights>
-</identification>
 <part-list>
 <part-group type="start" number="1"><group-symbol>bracket</group-symbol></part-group>
 <score-part id="P1">
@@ -39,7 +36,7 @@
 <voice>1</voice>
 <type>half</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>single</syllabic><text>A</text></lyric>
+<lyric number="1"><syllabic>begin</syllabic><text>A</text></lyric>
 </note>
 <note>
 <pitch><step>A</step><octave>4</octave></pitch>
@@ -143,6 +140,9 @@
 <type>half</type>
 <stem>up</stem>
 <lyric number="1"><syllabic>end</syllabic><text>gend</text></lyric>
+<notations>
+<articulations><caesura elm="."/></articulations>
+</notations>
 </note>
 <backup><duration>44</duration></backup>
 <note>
@@ -212,6 +212,9 @@
 <voice>2</voice>
 <type>half</type>
 <stem>down</stem>
+<notations>
+<articulations><caesura elm="."/></articulations>
+</notations>
 </note>
 <barline location="left"><bar-style>heavy-light</bar-style><repeat direction="forward"/></barline>
 <barline location="right"><bar-style>regular</bar-style></barline>
@@ -263,7 +266,7 @@
 <voice>1</voice>
 <type>half</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>single</syllabic><text>eeu</text></lyric>
+<lyric number="1"><syllabic>begin</syllabic><text>eeu</text></lyric>
 </note>
 <note>
 <pitch><step>A</step><octave>4</octave></pitch>
@@ -280,6 +283,9 @@
 <type>half</type><dot/>
 <stem>up</stem>
 <lyric number="1"><syllabic>end</syllabic><text>heid</text></lyric>
+<notations>
+<articulations><caesura elm="."/></articulations>
+</notations>
 </note>
 <backup><duration>44</duration></backup>
 <note>
@@ -337,6 +343,9 @@
 <voice>2</voice>
 <type>half</type><dot/>
 <stem>down</stem>
+<notations>
+<articulations><caesura elm="."/></articulations>
+</notations>
 </note>
 <barline location="right"><bar-style>light-heavy</bar-style><repeat direction="backward"/></barline>
 </measure>
@@ -417,6 +426,9 @@
 <type>half</type>
 <stem>up</stem>
 <lyric number="1"><syllabic>end</syllabic><text>gend</text></lyric>
+<notations>
+<articulations><caesura elm="."/></articulations>
+</notations>
 </note>
 <backup><duration>44</duration></backup>
 <note>
@@ -486,6 +498,9 @@
 <voice>2</voice>
 <type>half</type>
 <stem>down</stem>
+<notations>
+<articulations><caesura elm="."/></articulations>
+</notations>
 </note>
 <barline location="right"><bar-style>regular</bar-style></barline>
 </measure>
@@ -536,7 +551,7 @@
 <voice>1</voice>
 <type>half</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>single</syllabic><text>eeu</text></lyric>
+<lyric number="1"><syllabic>begin</syllabic><text>eeu</text></lyric>
 </note>
 <note>
 <pitch><step>B</step><alter>-1</alter><octave>4</octave></pitch>
@@ -626,7 +641,7 @@
 <voice>1</voice>
 <type>half</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>single</syllabic><text>A</text></lyric>
+<lyric number="1"><syllabic>begin</syllabic><text>A</text></lyric>
 </note>
 <note>
 <pitch><step>A</step><octave>4</octave></pitch>
@@ -991,7 +1006,7 @@
 <voice>1</voice>
 <type>half</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>single</syllabic><text>a</text></lyric>
+<lyric number="1"><syllabic>begin</syllabic><text>a</text></lyric>
 </note>
 <note>
 <pitch><step>A</step><octave>4</octave></pitch>
@@ -1319,7 +1334,7 @@
 <voice>1</voice>
 <type>quarter</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>single</syllabic><text>Va</text></lyric>
+<lyric number="1"><syllabic>begin</syllabic><text>Va</text></lyric>
 </note>
 <note>
 <pitch><step>A</step><octave>4</octave></pitch>
@@ -1335,7 +1350,7 @@
 <voice>1</voice>
 <type>whole</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>single</syllabic><text>ze</text></lyric>
+<lyric number="1"><syllabic>begin</syllabic><text>ze</text></lyric>
 </note>
 <note>
 <pitch><step>A</step><octave>4</octave></pitch>
@@ -1570,6 +1585,9 @@
 <voice>1</voice>
 <type>half</type>
 <stem>up</stem>
+<notations>
+<articulations><caesura elm="."/></articulations>
+</notations>
 </note>
 <backup><duration>44</duration></backup>
 <note>
@@ -1639,6 +1657,9 @@
 <voice>2</voice>
 <type>half</type>
 <stem>down</stem>
+<notations>
+<articulations><caesura elm="."/></articulations>
+</notations>
 </note>
 <barline location="left"><bar-style>heavy-light</bar-style><repeat direction="forward"/></barline>
 <barline location="right"><bar-style>regular</bar-style></barline>
@@ -1699,6 +1720,9 @@
 <voice>1</voice>
 <type>half</type><dot/>
 <stem>up</stem>
+<notations>
+<articulations><caesura elm="."/></articulations>
+</notations>
 </note>
 <backup><duration>44</duration></backup>
 <note>
@@ -1756,6 +1780,9 @@
 <voice>2</voice>
 <type>half</type><dot/>
 <stem>down</stem>
+<notations>
+<articulations><caesura elm="."/></articulations>
+</notations>
 </note>
 <barline location="right"><bar-style>light-heavy</bar-style><repeat direction="backward"/></barline>
 </measure>
@@ -1827,6 +1854,9 @@
 <voice>1</voice>
 <type>half</type>
 <stem>up</stem>
+<notations>
+<articulations><caesura elm="."/></articulations>
+</notations>
 </note>
 <backup><duration>44</duration></backup>
 <note>
@@ -1896,6 +1926,9 @@
 <voice>2</voice>
 <type>half</type>
 <stem>down</stem>
+<notations>
+<articulations><caesura elm="."/></articulations>
+</notations>
 </note>
 <barline location="right"><bar-style>regular</bar-style></barline>
 </measure>
