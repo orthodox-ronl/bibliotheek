@@ -135,7 +135,7 @@ def test_oefenen_link_volgt_de_transliteratie(bezoeker, adres):
         assert links.first.get_attribute("href") == verwacht, f"Oefenen-link verkeerd bij stand {stand}"
 
 
-# Doorgestreepte knoppen (schermpartituur §2.2, *Richting niet beschikbaar*).
+# Doorgekruiste knoppen (schermpartituur §2.2, *Richting niet beschikbaar*).
 NVT = [("translit-zonder-latn", "latn", "cyrl"), ("translit-zonder-cyrl", "cyrl", "latn")]
 
 
@@ -143,7 +143,7 @@ NVT = [("translit-zonder-latn", "latn", "cyrl"), ("translit-zonder-cyrl", "cyrl"
     "adres,weg,wel",
     [(p.values[0], weg, wel) for kenmerk, weg, wel in NVT for p in params(kenmerk, 2) if p.values[0]],
 )
-def test_richting_niet_beschikbaar_is_doorgestreept_en_keuze_blijft(bezoeker, adres, weg, wel):
+def test_richting_niet_beschikbaar_is_doorgekruist_en_keuze_blijft(bezoeker, adres, weg, wel):
     pg = bezoeker
     ander = paginas_met("translit", 1)[0]
     pg.gaan(ander)
@@ -168,7 +168,7 @@ def test_richting_niet_beschikbaar_is_doorgestreept_en_keuze_blijft(bezoeker, ad
 
 
 @pytest.mark.parametrize("adres", params("translit-geen", 3))
-def test_pagina_zonder_transliteratie_heeft_een_doorgestreepte_knop(bezoeker, adres):
+def test_pagina_zonder_transliteratie_heeft_een_doorgekruiste_knop(bezoeker, adres):
     pg = bezoeker
     ander = paginas_met("translit", 1)[0]
     pg.gaan(ander)
@@ -181,7 +181,7 @@ def test_pagina_zonder_transliteratie_heeft_een_doorgestreepte_knop(bezoeker, ad
     assert translit_stand(pg) == "beide", "bewaarde keuze ging verloren"
 
 
-def test_uitleg_van_doorgestreepte_knop_op_aanraakscherm(browser, server):
+def test_uitleg_van_doorgekruiste_knop_op_aanraakscherm(browser, server):
     from conftest import _controleer, _maak_pagina
 
     adres = paginas_met("translit-geen", 1)
