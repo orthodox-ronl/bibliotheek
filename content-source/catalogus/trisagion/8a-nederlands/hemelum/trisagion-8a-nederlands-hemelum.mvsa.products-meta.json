@@ -1,50 +1,40 @@
 {
   "schema": 3,
   "bron": "trisagion-8a-nederlands-hemelum.mvsa",
-  "bron_sha256": "26b53345990524d3c5a240a74c629157a6b3e828ab42e465dc5e257d43de2f27",
+  "bron_sha256": "1dd179de31be096c5a7cb50fdb41c715a8be453f4d370baebfd33c2b581eca13",
   "invoer": {
-    "bron": "26b53345990524d3c5a240a74c629157a6b3e828ab42e465dc5e257d43de2f27",
+    "bron": "1dd179de31be096c5a7cb50fdb41c715a8be453f4d370baebfd33c2b581eca13",
     "woorden": "e3cd4cc05c9d8e66141ddf485c3ce87eff10018222e9b2f5f321b9e4f6805aac",
     "template": "",
     "recept": 1,
-    "sha256": "de7aae1bc582a947d5fd7052af8f6e106b3b9fe757cece3cac87e1993667c201"
+    "sha256": "9fe0e17c49b94a3945198437aa491015ae5b3bd58876b3b5d482d1479236c389"
   },
-  "generated_at": "2026-12-11T17:12:25+00:00",
+  "generated_at": "2026-12-12T15:38:56+00:00",
   "products": {
     "from-ir": {
       "file": "trisagion-8a-nederlands-hemelum.mvsa.from-ir.musicxml",
-      "sha256": "8118d7e167d477adba45dd453aaa429cf93480af7e1e788e013dcfe616ab832b",
-      "generated_at": "2026-12-08T10:50:39+00:00"
+      "sha256": "4fd0ba7d5b4f606144927de866b440ce0bce89e6e8ee71e13c39611629c59557",
+      "generated_at": "2026-12-12T15:38:55+00:00"
     },
     "lyrics": {
       "file": "trisagion-8a-nederlands-hemelum.mvsa.lyrics.txt",
-      "sha256": "4de3b72df6708e2cbeb02ba232f073209bbc95fe4fb1a9f3c1c68898d2c2b112",
-      "generated_at": "2026-12-08T10:50:49+00:00"
+      "sha256": "c35fa956a92ffe088eb704c6de5c0c6d31f841c4cca2b111ab62c42e7db86ff1",
+      "generated_at": "2026-12-12T15:38:55+00:00"
     },
     "mp3": {
       "file": "trisagion-8a-nederlands-hemelum.mvsa.mp3",
-      "sha256": "7564cad0e7815996d64ae0f0262b2ab0a64bf4589be4c220991534a3fcb1352b",
-      "generated_at": "2026-12-08T10:50:49+00:00"
-    },
-    "mscz": {
-      "file": "trisagion-8a-nederlands-hemelum.mvsa.mscz",
-      "sha256": "8698c8ed92f2553fe4120f64e0dd15db14cd208e0a5cfe157924aa071f2045ba",
-      "generated_at": "2026-12-08T10:50:39+00:00"
+      "sha256": "6f3324fda649960af645cbb03ca58557817359d475cca01dfc2d15c214db42c5",
+      "generated_at": "2026-12-12T15:38:55+00:00"
     },
     "mxl": {
       "file": "trisagion-8a-nederlands-hemelum.mvsa.mxl",
-      "sha256": "f96f03cc7203d93f8087bdf4d27e7ef71caa98546b39dd131cfc355d617182cb",
-      "generated_at": "2026-12-08T10:50:55+00:00"
+      "sha256": "b5a070e1c1afb9f3832b4e8f004e073adf4ba2d3a6fb1526817ffb2fa1813e08",
+      "generated_at": "2026-12-12T15:38:56+00:00"
     },
     "mxl-translit": {
       "file": "trisagion-8a-nederlands-hemelum.mvsa.translit.mxl",
-      "sha256": "27afb3de53a8beafd24ee01a092e1019481ac63f26703458114e706828437fbf",
-      "generated_at": "2026-12-08T10:50:55+00:00"
-    },
-    "vsa": {
-      "file": "trisagion-8a-nederlands-hemelum.mvsa.vsa",
-      "sha256": "6273a79cf5774305198c04724024de0c76462ace2cec19c65f7392f14a1f130f",
-      "generated_at": "2026-12-08T10:50:39+00:00"
+      "sha256": "add48e1fe046b2c092ac644b68650c82b7bd943af61f2426ab4343affd7690b1",
+      "generated_at": "2026-12-12T15:38:56+00:00"
     }
   }
 }
