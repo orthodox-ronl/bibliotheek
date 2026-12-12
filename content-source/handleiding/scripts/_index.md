@@ -35,7 +35,7 @@ tonen paden onder `content-source` zonder die prefix. Zie
 | `commit` | Commit gewijzigde bronnen onder catalogus + koormappen (geen afgeleiden); optioneel `--vsa` / `--mvsa` / `--mscz` / `--md` / `--tekstblad`, of `--all` (hele repo minus afgeleiden/product-JSON). | [commit](commit/) |
 | `stage` | Zelfde selectie als `commit`, maar alleen `git add` (geen `-m`). | [stage](stage/) |
 | `products --kinds vsa` | `{stam}.vsa.svg` + (met zetting) `{stam}.vsa.mvsa` bij catalogus-`.vsa`. | [products (vsa)](vsa-products/) |
-| `products --kinds mscz` | `{stam}.mscz.mxl` + `{stam}.mscz.svg` bij basispartituur-`.mscz`. | [products (mscz)](mscz-products/) |
+| `products --kinds mscz` | `{stam}.mscz.mxl` bij basispartituur-`.mscz` (MuseScore, lokaal). | [products (mscz)](mscz-products/) |
 | `products --kinds tekstblad` | Tekstblad-kind (blad-PDF via [pdf](pdf/)). | [products (tekstblad)](tekstblad-products/) |
 | `taal` | Ontbrekende `taal` in de kop van `.vsa` / `.mvsa` invullen; ook via `check` en `fix`. | [taal](taal/) |
 | `import-mvsa` | Maakt/vernieuwt bewerkvorm `{stam}.mscz.mvsa` naast een basispartituur-`.mscz` (alleen bestaande siblings, tenzij pad/`--create`). | [import-mvsa](import-mvsa/) |

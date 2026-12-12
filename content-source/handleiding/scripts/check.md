@@ -27,8 +27,7 @@ Of: `scripts\check.cmd` vanuit de repo-root.
    `manueel` / `manual`) passende `{stam}.vsa.svg` heeft, en — als T1
    een formule kiest — ook `{stam}.vsa.mvsa` (geen `.vsa.mxl` meer)
 3. MSCZ-publicatiecontrole — of elke basispartituur-`.mscz` (behalve
-   handmatig/print) passende siblings `{stam}.mscz.mxl` en
-   `{stam}.mscz.svg` heeft
+   handmatig/print) een passende sibling `{stam}.mscz.mxl` heeft
 4. Tekstblad-publicatiecontrole — of elke `{stam}.tekstblad.md` een
    passende `{stam}.tekstblad.scherm.html` heeft
 5. Importcontrole — of elke **bestaande** `{stam}.mscz.mvsa` bij de
@@ -101,8 +100,9 @@ of met [products (vsa)](../vsa-products/),
 import-siblings met [import-mvsa](../import-mvsa/); vul een ontbrekende `taal` in
 de kop in met [taal](../taal/) (`check` meldt die ook); herstel id’s met
 [ensure-bibliotheek-id](../ensure-bibliotheek-id/) of
-[layout](../layout/). CI genereert geen MuseScore-/audio-/lyrics-producten, geen product-PDF’s en geen
-sibling-SVG (`.vsa.svg` / `.mvsa.svg`); wel de zoekindex en de legacy
+[layout](../layout/). CI genereert geen MuseScore-/audio-/lyrics-producten en geen product-PDF’s (en maakt
+geen `.mvsa.svg`: de eigen muziekrenderer tekent partituren bij het bouwen); een ontbrekende
+mp3 of `.mscz.mxl` is in de CI alleen een melding. Wel de zoekindex en de legacy
 bladermap-SVG bij elke site-deploy.
 
 GitHub bouwt de blad-PDF's zelf (op `development` en `main`, zie

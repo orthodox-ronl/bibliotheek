@@ -172,9 +172,8 @@ een MuseScore-partituur nooit op dezelfde korte naam.
 
 **Geen tweede laag:** maak geen afgeleide *van* een afgeleide
 (`….mvsa.mscz.mp3`, `….mscz.mscz…`). Score-IR en from-ir MusicXML horen
-alleen bij een canonieke `.mvsa` (Inzet-knop); bij alleen een
-basis-`.mscz` is het schermbeeld de `.mscz.svg` (of `-1.svg`, `-2.svg`,
-…). Zie [cleanup-chained-products](../../scripts/cleanup-chained-products/).
+alleen bij een canonieke `.mvsa` (Inzet-knop); een basis-`.mscz` heeft geen eigen schermbeeld meer (zet hem om naar `.mvsa`; alleen een handgemaakt
+print-blad houdt zijn `.print.mscz.svg`). Zie [cleanup-chained-products](../../scripts/cleanup-chained-products/).
 
 Deze regel sluit aan bij VSA-tooling (`stem.brontype.doeltype`). In de
 bibliotheek is die vorm **normatief voor nieuwe en vernieuwde producten**.
@@ -215,9 +214,9 @@ Vervangen MuseScore-bron bewaren in
 | ------------------------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- | ----------------------------------------------------------- | ----------------------------------------------------------------- |
 | **vsa**                   | `{stam}.vsa`                                     | `{stam}.vsa.svg` (scherm); schets-`{stam}.vsa.mvsa` via T1 (`formule:` / soort+toon; geen default → soft skip; check eist `.vsa.mvsa` alleen bij gekozen template); optioneel translit-SVG’s; **geen** `{stam}.vsa.mxl` / geen verplichte `.vsa.pdf`. Cascade: producten op de schets alsof die `.mvsa` de bron is | `vsa-source-sha256` / products-meta van de `.vsa`                       | `scripts\products.cmd --kinds vsa`                          | **Actief:** `check_vsa_products`                                  |
 | **lyrics** (zoektekst)    | `{stam}.vsa` / `.mvsa` / `.mscz`                 | `{stam}.vsa.lyrics.txt` / `.mvsa.lyrics.txt` / `.mscz.lyrics.txt`                                                                                             | `vsa-source-sha256` van de bron (`kind` = `vsa` / `mvsa` / `partituur`) | `scripts\products.cmd --kinds lyrics`                       | **Actief:** `check_lyrics_products`                               |
-| **mscz** (basispartituur) | `{stam}.mscz`                                    | `{stam}.mscz.mxl`, `{stam}.mscz.svg` (scherm; geen verplichte `.mscz.pdf`; geen translit-SVG via bibliotheek-products)                                        | `vsa-partituur-sha256` van de `.mscz`                                   | `scripts\products.cmd --kinds mscz`                         | **Actief:** `check_mscz_products`                                 |
+| **mscz** (basispartituur) | `{stam}.mscz`                                    | `{stam}.mscz.mxl` (geen `.mscz.svg` meer; geen verplichte `.mscz.pdf`)                                        | `vsa-partituur-sha256` van de `.mscz`                                   | `scripts\products.cmd --kinds mscz`                         | **Actief:** `check_mscz_products`                                 |
 | **import** (bewerkvorm)   | `{stam}.mscz`                                    | `{stam}.mscz.mvsa` (optioneel)                                                                                                                                | `vsa-partituur-sha256` in commentaren                                   | `scripts\import-mvsa.cmd`                                   | **Actief:** `check_import_mvsa` (alleen bestaande siblings)       |
-| **mvsa**                  | `{stam}.mvsa` of afgeleide `{stam}.vsa.mvsa`     | `{stam}.mvsa.mxl`, `{stam}.mvsa.from-ir.musicxml`; `{stam}.mvsa.svg` optioneel bij geldige from-ir; optioneel translit-SVG’s (zelfde matrix als vsa; check eist die nog niet; geen verplichte `.mvsa.pdf`) | `vsa-source-sha256` van die `.mvsa`                                     | `scripts\products.cmd --kinds mvsa` (of cascade vanuit vsa) | **Actief:** `check_mvsa_products`                                 |
+| **mvsa**                  | `{stam}.mvsa` of afgeleide `{stam}.vsa.mvsa`     | `{stam}.mvsa.mxl`, `{stam}.mvsa.from-ir.musicxml`; geen `.mvsa.svg` (de eigen muziekrenderer tekent het plaatje); geen verplichte `.mvsa.pdf` | `vsa-source-sha256` van die `.mvsa`                                     | `scripts\products.cmd --kinds mvsa` (of cascade vanuit vsa) | **Actief:** `check_mvsa_products`                                 |
 | **audio** (preview)       | `{stam}.mvsa` / `.mscz` / `.vsa` (incl. `.vsa.mvsa`) | `{stam}.mvsa.mp3` / `.mscz.mp3` / `.vsa.mp3` / `.vsa.mvsa.mp3`                                                                                            | hash van die bron in het mp3                                            | `scripts\products.cmd --kinds audio` (of cascade vanuit vsa) | **Actief:** `check_audio_products`                               |
 | **tekstblad**             | `{stam}.tekstblad.md`                            | geen verplichte product-PDF; blad = `index.md.pdf`                                                                                                            | —                                                                       | `scripts\pdf.cmd`                                           | **Actief:** `check_tekstblad_products` (bron)                     |
 | **Coria-contract**        | bestaande `.mscz.mxl` / `.mvsa.mxl` (incl. `….vsa.mvsa.mxl`; een oude `….vsa.mxl` wordt niet meer gemaakt) | (geen nieuw bestand; checklist op de sibling)                                                                                            | —                                                                       | `scripts\products.cmd --kinds mscz,mvsa,vsa --only-invalid` | **Actief:** `check_mxl_playback_contract`                         |
@@ -280,12 +279,12 @@ of **stale**. Ontbreekt het sibling-bestand → **missing**.
 | Koormap-/catalogus-blad `index.md.pdf`                     | waarschuwing; met `--strict` fout    | fout (`--fail`)              |
 | Coria-fingerprints + Hugo                                  | ja                                   | ja                           |
 
-CI **genereert geen** MuseScore-/audio-producten, geen product-PDF's en geen sibling-SVG
-(`.vsa.svg` / `.mvsa.svg` / translit-SVG). Vernieuw die lokaal
+CI **genereert geen** MuseScore-/audio-producten en geen product-PDF's; een ontbrekende mp3 of
+`.mscz.mxl` is in de CI alleen een melding. Vernieuw die lokaal
 (`products --kinds all`, of apart `products --kinds vsa`, `mscz`,
 `tekstblad`, `mvsa`, `audio`, eventueel `import-mvsa`) en commit
-siblings mee. Het scherm toont standaard `{stam}.vsa.svg` of
-`{stam}.mvsa.svg`. Met actieve translit-icoonknop in de navigatie: de
+siblings mee. Het scherm toont voor een `.vsa` `{stam}.vsa.svg`, voor een `.mvsa` het plaatje van de eigen
+muziekrenderer. Met actieve translit-icoonknop in de navigatie: de
 sibling `.translit-latn.svg` / `.translit-cyrl.svg` / (hybride)
 `.translit.svg` (zelfde `products`-run). Zolang de kale `.vsa.svg`
 ontbreekt, vult
@@ -301,7 +300,7 @@ dat vraagt. Ontbreekt of is een sibling-SVG verouderd, dan helpt
 controleert of de **basis**-`index.md.pdf` er is en niet ouder is dan
 de Markdown, de notatiebron of de product-SVG; translit-PDF’s eist
 `check` nog niet. Bij `pdf-bijelkaar` maakt `pdf.cmd` een tijdelijke
-compacte SVG; `{stam}.mvsa.svg` blijft het gewone webplaatje. Commit
+compacte SVG; de eigen muziekrenderer tekent het gewone webplaatje. Commit
 de blad-PDF’s mee, anders toont het **download-icoon** niet (of mist de
 translit-variant) en faalt `check --strict` zonder basis-PDF.
 

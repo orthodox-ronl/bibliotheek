@@ -12,8 +12,7 @@ publiceren: [Als het misgaat](../../publiceren/als-het-misgaat/).
 {{< niveau stap >}}
 | Wat je ziet | Wat er aan de hand is | Wat je doet |
 | --- | --- | --- |
-| `check` meldt "wacht op CI" | Het plaatje en het Coria-bestand maakt de CI, niet jouw pc | Niets; zet je wijziging op GitHub |
-| Rode banner "Basispartituur-afgeleiden niet in orde" | `.mscz.mxl` of `.mscz.svg` ontbreekt of is ouder dan het `.mscz` | Eerst normaliseren (`scripts\layout.cmd`), dan op GitHub zetten; de CI maakt ze opnieuw |
+| Rode banner "Basispartituur-afgeleiden niet in orde" | `.mscz.mxl` ontbreekt of is ouder dan het `.mscz` | Eerst normaliseren (`scripts\layout.cmd`), dan `scripts\fix.cmd --strict` op je pc |
 | `scripts\layout.cmd` weigert een bestand | De naam eindigt op `.print.mscz` (koormap-vel) | Dat bestand normaliseer je niet; zie [Print-.mscz](../print-mscz/) |
 | Er komen geen producten bij een bestand | Het staat in `input\`, of de map heeft `manueel: true` | Verplaats het naar de catalogus, of houd de afgeleiden zelf bij |
 {{< /niveau >}}

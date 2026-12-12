@@ -30,11 +30,9 @@ from product_kind import (
     main_for_kind,
 )
 from product_meta import (
-    FIELD_SOURCE_SHA,
     partituur_sha256,
     read_mxl_stamp,
     read_pdf_stamp,
-    read_svg_stamp,
     set_mxl_identification_source,
     stamp_pdf,
     stamp_sha_from_dict,
@@ -61,23 +59,12 @@ def product_mxl_for_mscz(mscz: Path) -> Path:
     return mscz.with_suffix(".mscz.mxl")
 
 
-def product_svg_for_mscz(mscz: Path) -> Path:
-    """``naam.mscz`` → ``naam.mscz.svg`` (tall compacte scherm-/print-SVG)."""
-    return mscz.with_suffix(".mscz.svg")
-
-
 def legacy_pdf_for_mscz(mscz: Path) -> Path:
     return mscz.with_suffix(".pdf")
 
 
 def legacy_mxl_for_mscz(mscz: Path) -> Path:
     return mscz.with_suffix(".mxl")
-
-
-def mscz_svg_outputs(mscz: Path) -> list[Path]:
-    """Bestaande tall scherm-SVG bij een ``.mscz`` (één sibling, geen bladreeks)."""
-    dest = product_svg_for_mscz(mscz)
-    return [dest] if dest.is_file() else []
 
 
 def is_print_mscz(path: Path) -> bool:
@@ -125,25 +112,6 @@ def _remove_chained_siblings(mscz: Path) -> None:
             path.unlink(missing_ok=True)
 
 
-def _stamp_mscz_svg(
-    mscz: Path, svg: Path, *, digest: str, generated_at: str
-) -> None:
-    """Bibliotheek-herkomststempel op ``.mscz.svg`` (vóór meta-hash)."""
-    from product_meta import (
-        GENERATOR_MSCZ,
-        SOURCE_KIND_PARTITUUR,
-        stamp_svg,
-    )
-
-    stamp_svg(
-        svg,
-        source_hash=digest,
-        source_kind=SOURCE_KIND_PARTITUUR,
-        generated_at=generated_at,
-        generator=GENERATOR_MSCZ,
-    )
-
-
 def _stamp_ok_pdf(pdf: Path, digest: str) -> bool:
     if not pdf.is_file():
         return False
@@ -156,30 +124,18 @@ def _stamp_ok_mxl(mxl: Path, digest: str) -> bool:
     return stamp_sha_from_dict(read_mxl_stamp(mxl)) == digest
 
 
-def _stamp_ok_svg(svg: Path, digest: str) -> bool:
-    if not svg.is_file():
-        return False
-    stamp = read_svg_stamp(svg)
-    got = stamp.get(FIELD_SOURCE_SHA) or stamp_sha_from_dict(stamp)
-    return got == digest
+def is_stale(mscz: Path) -> bool:
+    """True als ``.mscz.mxl`` ontbreekt of niet bij de bron past.
 
-
-def _svg_stamps_ok(mscz: Path, digest: str) -> bool:
-    outs = mscz_svg_outputs(mscz)
-    if not outs:
-        return False
-    return all(_stamp_ok_svg(p, digest) for p in outs)
-
-
-def is_stale(mscz: Path) -> tuple[bool, bool]:
-    """Return (need_mxl, need_svg) — product-PDF is geen sync-slot meer."""
+    De MuseScore-plaatjes (``.mscz.svg``) zijn vervallen: een bestaand
+    ``.mscz.svg`` blijft staan maar wordt niet meer gemaakt of gecontroleerd.
+    """
     digest = partituur_sha256(mscz)
     mxl = product_mxl_for_mscz(mscz)
     need_mxl = not _stamp_ok_mxl(mxl, digest)
-    need_svg = not _svg_stamps_ok(mscz, digest)
     if need_mxl and _stamp_ok_mxl(legacy_mxl_for_mscz(mscz), digest):
         need_mxl = False
-    return need_mxl, need_svg
+    return need_mxl
 
 
 def _run_mscz_mxl(mscz: Path) -> None:
@@ -197,23 +153,6 @@ def _run_mscz_mxl(mscz: Path) -> None:
     check_call(cmd, cwd=str(REPO_ROOT))
     if not mxl.is_file():
         raise RuntimeError(f"MXL ontbreekt na mscz mxl: {mxl}")
-
-
-def _run_mscz_svg(mscz: Path) -> None:
-    """Scherm-``.mscz.svg`` via ``mscz svg`` (sibling-pad)."""
-    svg = product_svg_for_mscz(mscz)
-    cmd = [
-        sys.executable,
-        "-m",
-        "vsa.cli_mscz",
-        "svg",
-        str(mscz),
-        "-o",
-        str(svg),
-    ]
-    check_call(cmd, cwd=str(REPO_ROOT))
-    if not mscz_svg_outputs(mscz):
-        raise RuntimeError(f"SVG ontbreekt na mscz svg: {svg}")
 
 
 def _export_pdf(mscz: Path, pdf: Path) -> None:
@@ -249,7 +188,6 @@ def sync_one(
     *,
     need_pdf: bool,
     need_mxl: bool,
-    need_svg: bool,
     dry_run: bool,
 ) -> None:
     from input_paths import rel_for_log
@@ -264,14 +202,11 @@ def sync_one(
     generated_at = utc_now_iso()
     pdf = product_pdf_for_mscz(mscz)
     mxl = product_mxl_for_mscz(mscz)
-    svg = product_svg_for_mscz(mscz)
 
     if need_pdf:
         detail(f"  PDF  {rel} -> {pdf.name}")
     if need_mxl:
         detail(f"  EXP  {rel} -> mscz mxl")
-    if need_svg:
-        detail(f"  EXP  {rel} -> mscz svg")
     if dry_run:
         return
 
@@ -291,11 +226,6 @@ def sync_one(
         _remove_legacy(mxl, legacy_mxl_for_mscz(mscz))
         _remove_legacy(mxl, mscz.with_suffix(".partituur.mxl"))
         meta_products["mxl"] = mxl
-    if need_svg:
-        _run_mscz_svg(mscz)
-        # Stempel vóór meta: anders herschrijft pdf.cmd de SVG en wordt meta stale.
-        _stamp_mscz_svg(mscz, svg, digest=digest, generated_at=generated_at)
-        meta_products["svg"] = svg
     if meta_products:
         # drop pdf/mscz: geen A4-.mscz.pdf; geen universele {stam}.mscz.mscz
         write_products_meta(
@@ -320,25 +250,15 @@ class MsczKind:
     def slots_for(self, source: Path, policy: RegenPolicy) -> list[ProductSlot]:
         digest = partituur_sha256(source)
         mxl = product_mxl_for_mscz(source)
-        svg = product_svg_for_mscz(source)
         mxl_exists = mxl.is_file() or legacy_mxl_for_mscz(source).is_file()
         mxl_stamp_ok = _stamp_ok_mxl(mxl, digest) or _stamp_ok_mxl(
             legacy_mxl_for_mscz(source), digest
         )
-        svg_outs = mscz_svg_outputs(source)
-        svg_exists = bool(svg_outs)
-        svg_stamp_ok = _svg_stamps_ok(source, digest)
-        meta_keys = {"mxl", "svg"} if len(svg_outs) <= 1 else {"mxl", "svg-1"}
+        meta_keys = {"mxl"}
         mxl_stamp_ok = stamp_ok_or_meta(
             source,
             required_keys=meta_keys,
             stamp_ok=mxl_stamp_ok,
-            stamp_fallback=True,
-        )
-        svg_stamp_ok = stamp_ok_or_meta(
-            source,
-            required_keys=meta_keys,
-            stamp_ok=svg_stamp_ok,
             stamp_fallback=True,
         )
         mxl_path = mxl if mxl.is_file() else legacy_mxl_for_mscz(source)
@@ -353,26 +273,12 @@ class MsczKind:
                 contract_ok=contract,
                 needs_musescore=True,
             ),
-            ProductSlot(
-                path=svg,
-                exists=svg_exists,
-                stamp_ok=svg_stamp_ok,
-                contract_ok=None,
-                needs_musescore=True,
-            ),
         ]
 
     def sync(self, source: Path, *, need: Sequence[bool], dry_run: bool) -> None:
         need_mxl = bool(need[0]) if len(need) > 0 else False
-        need_svg = bool(need[1]) if len(need) > 1 else False
-        if need_mxl or need_svg:
-            sync_one(
-                source,
-                need_pdf=False,
-                need_mxl=need_mxl,
-                need_svg=need_svg,
-                dry_run=dry_run,
-            )
+        if need_mxl:
+            sync_one(source, need_pdf=False, need_mxl=True, dry_run=dry_run)
 
 
 KIND = MsczKind()

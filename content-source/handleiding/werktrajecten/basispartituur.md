@@ -30,10 +30,9 @@ basispartituur.
 | Bestand (in de bladermap) | Rol |
 | --- | --- |
 | `{stam}.mscz` | Canonieke basispartituur |
-| `{stam}.mscz.svg` | Notatie op het scherm |
 | `{stam}.mscz.mxl` (doel) of legacy `{stam}.mxl` / `{stam}.partituur.mxl` | MusicXML voor Coria |
 
-**Klaar** als: MXL en SVG bij de huidige `.mscz` passen; de colofonregel **Bibliotheek-id:** klopt met het pad;
+**Klaar** als: de MXL bij de huidige `.mscz` passen; de colofonregel **Bibliotheek-id:** klopt met het pad;
 `check_mscz_products` (onderdeel van `check --strict`) is groen.
 Meerdere producten van hetzelfde type in één map → expliciete
 doelvorm (zie [Publicatiecontrole](/handleiding/start/publicatiecontrole/)).
@@ -85,12 +84,9 @@ Voorbeeldbladermap:
 Op GitHub Actions (workflow `pages.yml`):
 
 - **Wel:** `check_mscz_products.py` en `ensure_bibliotheek_id.py --check-only`
-  controleren of MXL/SVG bij de `.mscz` passen en of het catalogus-id
-  klopt.
-- **Niet:** MuseScore-export lokaal (`products --kinds mscz`). De workflow «Producten in CI» maakt
-  MXL en SVG voor een `.mscz` en zet ze in een pull request die jij merget; lokaal meldt `check`
-  «wacht op CI». Lokaal afdwingen kan met `--force-musescore` of `BIEB_MUSESCORE_LOKAAL=1`;
-  zie [Pc en GitHub](/handleiding/start/producten-pc-en-github/).
+  controleren of de MXL bij de `.mscz` past en of het catalogus-id klopt.
+- **MuseScore:** alleen op je eigen pc (`products --kinds mscz` voor de MXL). In de CI is een ontbrekende
+  of verouderde `.mscz.mxl` alleen een melding; zie [Pc en GitHub](/handleiding/start/producten-pc-en-github/).
 
 `check` schrijft die producten niet. Ontbrekende catalogus-ids zet je
 met `ensure-bibliotheek-id`; `check` meldt ze alleen.

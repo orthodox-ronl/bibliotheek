@@ -9,11 +9,11 @@ aliases:
 
 # Afgeleiden bijwerken
 
-**Let op (CI-regel):** de Coria-`.mxl` en de scherm-SVG van een `.mscz` maakt normaal de workflow
-«Producten in CI» op GitHub, niet je pc; het resultaat komt als pull request die je zelf merget
-(zie [Pc en GitHub](../../start/producten-pc-en-github/)). Lokaal slaat `products --kinds mscz` ze over en meldt `check`
-«wacht op CI». Wil je het toch lokaal: `--force-musescore` of `BIEB_MUSESCORE_LOKAAL=1`. Waar deze pagina
-hieronder lokaal draaien noemt, geldt dat dus als uitzondering.
+**Let op:** een `.mscz` is geen gewone catalogus-bron meer. Het plaatje op de site tekent de eigen
+muziekrenderer uit een `.mvsa`; zet een `.mscz` daarom om met `mscz mvsa` (MuseScore op je pc) en bewaar het
+origineel in `input\archief-bronnen`. Een `.mscz.svg` wordt niet meer gemaakt (alleen een handgemaakt
+print-blad houdt zijn `.print.mscz.svg`). De Coria-`.mxl` van een `.mscz` maakt `fix` op je eigen pc, met MuseScore.
+Zie [Pc en GitHub](../../start/producten-pc-en-github/).
 
 {{< cue >}}
 Na basispartituur-edit in de catalogus:
@@ -35,7 +35,7 @@ gewijzigd, en controleren of preview en `check` geen verouderde-afgeleiden-
 banner of -fout tonen.
 
 **Afgeleiden** = bestanden die uit een bron komen en niet zelf die bron zijn.
-Basispartituur: `{stam}.mscz.mxl` en `{stam}.mscz.svg`. VSA: `{stam}.vsa.svg`
+Basispartituur: `{stam}.mscz.mxl` (een `.mscz.svg` wordt niet meer gemaakt). VSA: `{stam}.vsa.svg`
 en eventueel `{stam}.vsa.mvsa`. De bron blijft de
 plek waar je editet (basispartituur-`.mscz` of `.vsa`).
 

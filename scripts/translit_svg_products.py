@@ -454,6 +454,12 @@ def sync_translit_mxl(
     dest = product_translit_mxl(source)
     fresh = _stamp_ok_translit_mxl(dest, digest)
     if fresh and not force:
+        # Bestand is vers maar de meta kent het nog niet: alleen de meta bijwerken.
+        # Zonder dit blijft de slot eeuwig "verouderd" terwijl fix niets doet.
+        from street_meta import meta_status
+
+        if not dry_run and meta_status(source, required_keys={META_KEY_MXL})[0] != "ok":
+            write_products_meta(source, {META_KEY_MXL: dest}, merge=True)
         return {META_KEY_MXL: dest}
 
     from input_paths import rel_for_log

@@ -32,11 +32,12 @@ De rijen volgen de conversiematrix in VSA-tooling
 niet hetzelfde als losse gereedschappen (bijvoorbeeld `vsa pdf`).
 {{< /niveau >}}
 
-## Wie maakt het: lokaal of de CI?
+## Wie maakt het: je pc, de renderer of de CI?
 
 | Product | Waar |
 | --- | --- |
-| Producten uit `.mscz` (Coria-`.mxl` en SVG) en SVG's uit `.mvsa` (ook transliteratie en secties) | Alleen de CI ("Producten in CI"). Lokaal slaan `fix` en `products` ze over en meldt `check` "wacht op CI". Overrides: `--force-musescore`, `BIEB_MUSESCORE_LOKAAL=1`. |
+| Notenplaatjes van een `.mvsa` (scherm en blad-pdf, ook transliteratie en secties) | De eigen muziekrenderer, bij het bouwen. Er is geen `.mvsa.svg` meer. |
+| Geluid (`.mp3`) | Je eigen pc, met MuseScore. `fix` maakt het; in de CI is een ontbrekende mp3 alleen een melding. |
 | Blad-PDF's (`index.md.pdf`) | De Pages-bouw (GitHub). Lokaal alleen met `scripts\pdf.cmd` of `BIEB_PDF_LOKAAL=1`. |
 | Overige producten (o.a. {{< formaat "vsa-svg" >}}, {{< formaat "vsa-mvsa" >}}, de schermpartituur {{< formaat "from-ir" >}} uit `.mvsa`) | Lokaal met `scripts\products.cmd`; daarna bron en producten samen committen. |
 
@@ -62,7 +63,7 @@ op jouw pc nog moet gebeuren, laat `scripts\plan.cmd` zien.
 | Schermpartituur ({{< formaat "from-ir" >}}) | Notatie op het scherm en de Inzet-knop | `mvsa score-ir --musicxml` | Lokaal; het tussenbestand {{< formaat "score-ir" >}} staat niet in git |
 | {{< formaat "mscz" >}} | In MuseScore verder werken | `mvsa mscz` | `--layout` kiest het profiel |
 | {{< formaat "pdf" "PDF" >}} | Afdruk | `mvsa pdf` | MuseScore nodig |
-| {{< formaat "svg" "SVG" >}} | Plaatje voor koormap | `mvsa svg` | Door de CI gemaakt (zie boven) |
+| {{< formaat "svg" "SVG" >}} | Plaatje om te bekijken | `mvsa svg --engine eigen` | Eigen muziekrenderer; geen vast product meer |
 | {{< formaat "mp3" >}} / {{< formaat "ogg" >}} / {{< formaat "wav" >}} | Beluisteren | `mvsa mp3` enz. | |
 | {{< formaat "vsa" >}} | Een stem als eenstemmig stuk ({{< formaat "mvsa-vsa" >}}) | `mvsa vsa --voice ID` | Regels E1-E6 |
 
@@ -71,7 +72,7 @@ op jouw pc nog moet gebeuren, laat `scripts\plan.cmd` zien.
 | Naar | Waarom | Commando | Let op |
 | --- | --- | --- | --- |
 | {{< formaat "mscz" >}} (opnieuw) | Layout volgens de basispartituur-norm | `mscz normalize` (in de bibliotheek: `scripts\layout.cmd`) | Na elke MuseScore-wijziging |
-| {{< formaat "mxl" "MusicXML (.mxl)" >}} | Coria | `mscz mxl` | Door de CI gemaakt (zie boven) |
+| {{< formaat "mxl" "MusicXML (.mxl)" >}} | Coria | `mscz mxl` | MuseScore op je pc |
 | {{< formaat "svg" "SVG" >}}, {{< formaat "pdf" "PDF" >}}, audio ({{< formaat "mp3" >}}) | Plaatje, afdruk, beluisteren | `mscz svg`, `pdf`, `mp3` | PDF is los gereedschap |
 | {{< formaat "mvsa" >}} | Als tekst bewerken | `mscz mvsa` | **Bewerkvorm**: niet ongewijzigd in de catalogus; sibling `.mscz.mvsa` via `scripts\import-mvsa.cmd` |
 | {{< formaat "lyrics" "Platte tekst" >}} | Zoekindex | `mscz text` | |

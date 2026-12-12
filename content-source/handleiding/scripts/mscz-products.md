@@ -16,9 +16,9 @@ scripts\products.cmd --kinds mscz [pad] [--force] [--dry-run]
 
 # DESCRIPTION
 
-Exporteert naast een **basispartituur-`.mscz`** de sibling-bestanden die
-de site gebruikt: een **Coria-`.mxl`** (`{stam}.mscz.mxl`) en een
-**scherm-SVG** (`{stam}.mscz.svg`). Het script schrijft ook
+Exporteert naast een **basispartituur-`.mscz`** de **Coria-`.mxl`**
+(`{stam}.mscz.mxl`). Een scherm-SVG (`{stam}.mscz.svg`) maakt het niet meer: de
+eigen muziekrenderer tekent het plaatje uit een `.mvsa`. Het script schrijft ook
 herkomstinformatie (`vsa-partituur-sha256`, `vsa-generated-at`) in die
 producten.
 
@@ -40,8 +40,8 @@ VSA-tooling-exportlogica.
 
 **Volgorde:** eerst [layout](../layout/), daarna eventueel een editslag in
 MuseScore 4, daarna dit commando — niet meteen producten maken als je nog gaat
-editen. De CI («Producten in CI») maakt deze producten normaal; lokaal slaat dit commando ze over,
-tenzij je `--force-musescore` (of `--force`) of `BIEB_MUSESCORE_LOKAAL=1` gebruikt; `check` meldt dan «wacht op CI».
+editen. MuseScore draait alleen op je eigen pc: daar maakt dit commando de MXL. In de CI is een ontbrekende
+of verouderde `.mscz.mxl` alleen een melding.
 Zie [Pc en GitHub](/handleiding/start/producten-pc-en-github/).
 
 # OPTIONS

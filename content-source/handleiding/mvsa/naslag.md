@@ -456,7 +456,7 @@ mvsa products lied.mvsa --dry-run
 ```
 
 Opties: `--force`, `--dry-run`, `--quiet`, `--skip-svg`, `--musescore`. In de bibliotheek gebruik je `scripts\products.cmd --kinds mvsa`: dat
-zet ook de stempels die `check` eist, en slaat over wat de CI maakt.
+zet ook de stempels die `check` eist.
 {{< /commando >}}
 {{< commando "scripts\import-mvsa.cmd" "bibliotheek: .mscz.mvsa naast een basispartituur" >}}
 Maakt of vernieuwt `{stam}.mscz.mvsa`, de bewerkvorm van een basispartituur. Standaard alleen bestaande exemplaren die verouderd zijn;
@@ -481,8 +481,7 @@ VSA-tooling.
 | {{< formaat "mxl" "{stam}.mvsa.mxl" >}} | Afspelen en oefenen in Coria | `mvsa mxl` | Lokaal |
 | {{< formaat "from-ir" "{stam}.mvsa.from-ir.musicxml" >}} | Schermpartituur en de Inzet-knop | `mvsa score-ir --musicxml` | Lokaal |
 | {{< formaat "score-ir" "{stam}.mvsa.score-ir.json" >}} | Tussenstap naar from-ir; staat niet in git | `mvsa score-ir` | Lokaal, tijdelijk |
-| {{< formaat "svg" "{stam}.mvsa.svg" >}} | Plaatje van de partituur op de pagina | `mvsa svg` | CI |
-| {{< formaat "translit-svg" "{stam}.mvsa.translit-latn.svg" >}} | Plaatje met transliteratie | `mvsa svg --translit` | CI |
+| Plaatje van de partituur (ook met transliteratie) | Op de pagina en in de blad-pdf | `mvsa svg --engine eigen` | Eigen muziekrenderer bij het bouwen; geen bestand in git |
 | {{< formaat "mscz" "{stam}.mvsa.mscz" >}} | MuseScore-partituur om na te kijken | `mvsa mscz` | Lokaal, op verzoek |
 | {{< formaat "pdf" "{stam}.pdf" >}} | Blad om te printen | `mvsa pdf` of Pages-bouw | Pc of Pages-bouw |
 | {{< formaat "mp3" "{stam}.mvsa.mp3" >}} | Beluisteren | `mvsa mp3` | Lokaal |
@@ -511,7 +510,7 @@ VSA-tooling.
 | warning: onbekend keyword (`MVSA-DIRECTIVE`) | Directive onbekend; export gaat door | [Als het misgaat](../als-het-misgaat/) |
 | `MVSA-SPEELPLAN-...` | Fout in speelplan of blokken (zie [Speelplan](#speelplan)) | [Als het misgaat](../als-het-misgaat/) |
 | `MVSA-MARK` | Fout bij een uitvoeraanwijzing | [Als het misgaat](../als-het-misgaat/) |
-| "wacht op CI" | SVG komt van de CI | [Als het misgaat](../als-het-misgaat/) |
+| "wacht op CI" | Alleen voor een blad-pdf: de Pages-bouw maakt die | [Als het misgaat](../als-het-misgaat/) |
 
 Alle codes met uitleg: {{< vsadoc "specification-mvsa/validation" "validatie" >}}.
 
