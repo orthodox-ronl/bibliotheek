@@ -371,6 +371,21 @@
 {{- if and $musicSvgsTranslitCyrl (not $schrift) -}}
   {{- $viewer.Store.Add "translitPdf" (slice "cyrl") -}}
 {{- end -}}
+{{- /* Ook een stuk dat alleen in de eigen notenweergave bestaat (een .mvsa zonder
+       .vsa-plaatje, zoals trisagion 8a-slav) heeft translit-PDF's: de PDF-bouw
+       kijkt naar de gezongen tekst van de bron. Hier: bestaat er een eigen
+       translit-plaatje voor die richting? Zo niet, dan viel de download-knop
+       terug op de PDF zonder translit. */ -}}
+{{- if and $notenSvgs (not $schrift) -}}
+  {{- range $richting := slice "latn" "cyrl" -}}
+    {{- $eigenRichting := partial "score-eigen-plaatjes.html" (dict "dir" $dir "svgs" $notenSvgs "beeld" "notes" "modus" $richting) -}}
+    {{- range $eigenRichting -}}
+      {{- if strings.Contains . (printf ".translit-%s.svg" $richting) -}}
+        {{- $viewer.Store.Add "translitPdf" (slice $richting) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
 {{- /* Knop Inzet (schermpartituur §2.4): vierstemmige from-ir, anders de
      partituur (.mscz.mxl), anders de beginnoot van de melodie
      (data/inzet-melodie.json).
