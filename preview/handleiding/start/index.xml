@@ -189,7 +189,7 @@ een ruwe dump “ernaast”).&lt;/li&gt;
  &lt;ul&gt;
 &lt;li&gt;Na een wijziging in een bron: &lt;code&gt;scripts\fix.cmd --strict&lt;/code&gt; (twee keer; de tweede keer meldt niets).&lt;/li&gt;
 &lt;li&gt;Notenplaatjes maakt niemand als bestand: de site tekent ze zelf bij het bouwen (eigen muziekrenderer).&lt;/li&gt;
-&lt;li&gt;Alleen audio (&lt;code&gt;.mp3&lt;/code&gt;) heeft MuseScore nodig; die maak je op je eigen pc en commit je mee.&lt;/li&gt;
+&lt;li&gt;Audio (&lt;code&gt;.mp3&lt;/code&gt;) maak je op je eigen pc en commit je mee. Dat gaat met de eigen audio-generator van VSA-tooling, dus zonder MuseScore.&lt;/li&gt;
 &lt;/ul&gt;
 
  &lt;/div&gt;

@@ -1958,7 +1958,7 @@ een ruwe dump “ernaast”).&lt;/li&gt;
  &lt;ul&gt;
 &lt;li&gt;Na een wijziging in een bron: &lt;code&gt;scripts\fix.cmd --strict&lt;/code&gt; (twee keer; de tweede keer meldt niets).&lt;/li&gt;
 &lt;li&gt;Notenplaatjes maakt niemand als bestand: de site tekent ze zelf bij het bouwen (eigen muziekrenderer).&lt;/li&gt;
-&lt;li&gt;Alleen audio (&lt;code&gt;.mp3&lt;/code&gt;) heeft MuseScore nodig; die maak je op je eigen pc en commit je mee.&lt;/li&gt;
+&lt;li&gt;Audio (&lt;code&gt;.mp3&lt;/code&gt;) maak je op je eigen pc en commit je mee. Dat gaat met de eigen audio-generator van VSA-tooling, dus zonder MuseScore.&lt;/li&gt;
 &lt;/ul&gt;
 
  &lt;/div&gt;
@@ -4534,7 +4534,7 @@ stemkeuze (dat blijft Coria via &lt;strong&gt;Oefenen&lt;/strong&gt;) en niet he
 &lt;/table&gt;
 &lt;p&gt;Meerdere bronnen in één bladermap mogen elk hun eigen mp3 hebben. De
 Beluisteren-knop toont dan een keuzelijst (meerstemmig &lt;code&gt;.mvsa&lt;/code&gt; eerst,
-daarna MuseScore, daarna eenstemmig &lt;code&gt;.vsa&lt;/code&gt;).&lt;/p&gt;</description></item><item><title>Uitgave-bronnen</title><link>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/start/uitgave-bronnen/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/start/uitgave-bronnen/</guid><description>&lt;h1 id="uitgave-bronnen-liturgikon-meneon-koormappen-"&gt;Uitgave-bronnen (Liturgikon, Meneon, koormappen, …)&lt;/h1&gt;
+daarna &lt;code&gt;.mscz&lt;/code&gt;, daarna eenstemmig &lt;code&gt;.vsa&lt;/code&gt;).&lt;/p&gt;</description></item><item><title>Uitgave-bronnen</title><link>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/start/uitgave-bronnen/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/start/uitgave-bronnen/</guid><description>&lt;h1 id="uitgave-bronnen-liturgikon-meneon-koormappen-"&gt;Uitgave-bronnen (Liturgikon, Meneon, koormappen, …)&lt;/h1&gt;
 &lt;p&gt;In een &lt;code&gt;.vsa&lt;/code&gt; of &lt;code&gt;.mvsa&lt;/code&gt; staat bij de herkomst vaak een &lt;strong&gt;korte naam&lt;/strong&gt;:
 &lt;code&gt;Liturgikon, p.58&lt;/code&gt;, &lt;code&gt;Meneon I, p.12-13&lt;/code&gt;, &lt;code&gt;Koormap Groningen&lt;/code&gt;. Die korte
 naam hoort in &lt;code&gt;bron.uitgangspunt&lt;/code&gt; (of bij meerstemmig werk in
