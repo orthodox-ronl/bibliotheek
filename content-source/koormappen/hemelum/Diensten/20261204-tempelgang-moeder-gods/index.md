@@ -1,5 +1,5 @@
 ---
-title: "20261204 - Ontvangenis van de Moeder Gods"
+title: "20261204 - Tempelgang van de Moeder Gods"
 weight: 20261204
 publicatiestatus: reviewable
 automatische_inhoud: false
@@ -9,7 +9,7 @@ automatische_inhoud: false
 
 ## Tropaar van het feest (t.4)
 
-{{< bieb id="tropaar/ontvangenis-moeder-gods-toon-4/hemelum" />}}
+{{< bieb id="tropaar/tempelgang-moeder-gods-toon-4/hemelum" />}}
 {{< witruimte klein >}}
 
 ## (Eer aan de Vader ...)
@@ -18,7 +18,7 @@ automatische_inhoud: false
 
 ## Kondak van het feest (t.4)
 
-{{< bieb id="kondak/ontvangenis-moeder-gods-toon-4/hemelum" />}}
+{{< bieb id="kondak/tempelgang-moeder-gods-toon-4/hemelum" />}}
 {{< witruimte klein >}}
 
 ## (Nu en altijd ...)
