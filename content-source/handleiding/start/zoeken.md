@@ -90,7 +90,7 @@ Daarnaast geldt:
 - **Een zoekwoord matcht vanaf het begin van een woord.** *eeuw* vindt
   *eeuwige*; *wige* vindt dat woord niet.
 - **Synoniemen** uit `data\zoek-synoniemen.yaml` (bijv. *alleluja* →
-  *alleluia*, *litanie* → *ektinia*) worden op zoekterm én op
+  *alleluia*, *litanie* → *ektinia*, *theotokos* → *moeder gods*) worden op zoekterm én op
   geïndexeerde tekst toegepast.
 
 ### Hoe staan de treffers op volgorde?
