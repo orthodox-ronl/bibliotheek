@@ -505,6 +505,28 @@
     return b.length ? '<span class="catalogus-zoek-badges">' + b.join("") + "</span>" : "";
   }
 
+  /** Waarom een stuk ook onder een andere naam of op een dag gevonden wordt. */
+  function namenHtml(e) {
+    const regels = [];
+    if (e.gelegenheid && e.gelegenheid.length) {
+      regels.push(["Gelegenheid", e.gelegenheid]);
+    }
+    if (e.ookBekendAls && e.ookBekendAls.length) {
+      regels.push(["Ook bekend als", e.ookBekendAls]);
+    }
+    return regels
+      .map(function (r) {
+        return (
+          '<div class="catalogus-zoek-namen">' +
+          r[0] +
+          ": " +
+          r[1].map(escapeHtml).join(" · ") +
+          "</div>"
+        );
+      })
+      .join("");
+  }
+
   /** Volledige tekst, uitklapbaar (koorleden willen meer dan de eerste regel). */
   function tekstHtml(e) {
     const regels = String(e.tekst || "")
@@ -556,6 +578,7 @@
       "</strong></a>" +
       (compact ? "" : badgesHtml(e)) +
       status +
+      (compact ? "" : namenHtml(e)) +
       incipit +
       tekstHtml(e) +
       '<div class="catalogus-zoek-id-rij">' +
@@ -645,6 +668,7 @@
           '<span class="catalogus-zoek-groep-aantal">' +
           g.rows.length +
           " uitvoeringsvormen</span></div>" +
+          namenHtml(eerste) +
           '<ul class="catalogus-zoek-groep-lijst">' +
           g.rows
             .map(function (r) {

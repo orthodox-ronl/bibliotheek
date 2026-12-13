@@ -8,7 +8,8 @@ nav_sort: weight
 # Zoeken in de catalogus
 
 Met **Zoeken** vind je een uitvoeringsvorm in de catalogus: op titel, op
-catalogus-id, of op een stukje gezongen tekst. Je opent Zoeken via de knop
+catalogus-id, op een stukje gezongen tekst, op een andere naam van het
+stuk, op de gelegenheid waarbij het gezongen wordt, of op de datum daarvan. Je opent Zoeken via de knop
 in de site-kop, of via [Catalogus → Zoeken](/overzichten/zoeken/).
 
 Deze pagina legt eerst uit wat een bezoeker mag verwachten. Daarna volgt
@@ -61,6 +62,22 @@ Je mag zoeken op:
    canonieke `.vsa` of `.mvsa`, dan wint die notatie — niet de (vaak
    langere) `.mscz`-lyrics met foute lettergreep-koppeling.
 
+4. **Andere naam.** *Tropaar woensdag* is een andere naam voor de tropaar
+   *Heer, red Uw volk*. Zo'n andere naam leg je vast met een alias-variant
+   (`alias_van`), zie
+   [Catalogus en koormappen](/handleiding/start/catalogus-en-koormappen/).
+5. **Gelegenheid**: de dag, het feest of de heiligen waarbij het stuk
+   gezongen wordt, bijvoorbeeld *woensdag*, *kruisverheffing* of
+   *koren der heiligen*. Zoeken leest daarvoor het veld `gelegenheid`
+   bovenin de `.vsa` of `.mvsa`. Een stuk kan meer gelegenheden hebben.
+6. **Datum** van de gelegenheid, zoals die in de bron staat. *14 september*,
+   *14 sep* en *14-9* vinden hetzelfde. Zoeken rekent niet om naar de dag
+   waarop de oude kalender in de wereldlijke kalender valt.
+
+Andere namen en gelegenheden gelden voor **alle uitvoeringsvormen van
+dezelfde variant**. Je hoeft een gelegenheid dus maar bij één
+uitvoeringsvorm in te vullen.
+
 Daarnaast geldt:
 
 - **Hoofdletters** doen niet mee.
@@ -86,9 +103,9 @@ Daarnaast geldt:
    langere zoektermen moet minstens de helft van de woorden voorkomen.
    Een zoekterm met alleen korte woordjes als *de* of *u* levert geen
    deeltreffers op.
-3. Bij evenveel gevonden woorden komt vóór wie je woorden **aaneen** en
-   **in de gezochte volgorde** bevat, en daarna wie ze in de titel of het
-   id heeft.
+3. Bij evenveel gevonden woorden komt eerst wie ze allemaal in de titel,
+   het id, de andere namen of de gelegenheid heeft. Daarna komt vóór wie je
+   woorden **aaneen** en **in de gezochte volgorde** bevat.
 
 De lijst toont telkens 40 treffers. Met de knop *Toon meer* zie je de
 volgende 40.
@@ -100,6 +117,7 @@ volgende 40.
 | Titel (link) | Gaat naar de cataloguspagina van die uitvoeringsvorm |
 | Publicatiestatus + **?** | Wat *concept* / *reviewable* / … betekent; feedback-links |
 | Labels | Soort, toon (alleen als het stuk er een heeft) en taal |
+| *Gelegenheid* en *Ook bekend als* | Waarom het stuk ook op een dag of onder een andere naam gevonden wordt. Staan bij een groep één keer onder de kop. |
 | Incipit | Eerste woorden van de gezongen tekst |
 | *Toon hele tekst* | Klapt de volledige gezongen tekst open (regel voor regel zoals in de `.lyrics.txt`) |
 | ▶ | Preview-audio beluisteren (als er een `.mp3` bij de bladermap staat) |
@@ -177,6 +195,8 @@ Uitvoer: `static\zoek\index.json` met o.a.:
 | `zangstukTitle` / `variantTitle` | Afgeleid uit de bovenliggende mapnamen |
 | `status` | `publicatiestatus` van de leaf |
 | `text` | Genormaliseerde zoekblob (titels + id-woorden + gezongen tekst) |
+| `namen` | Genormaliseerde andere namen, gelegenheden en datums; telt bij het zoeken als titel. Een datum staat er ook als `datumMMDD` in; de browser zet elke geschreven datum in de zoekterm daarin om. |
+| `gelegenheid` / `ookBekendAls` | Dezelfde gegevens leesbaar, voor de regels onder een treffer |
 | `variant` | `zangstuk/variant` (groepeert uitvoeringsvormen in de lijst) |
 | `soort` | Frontmatter `soort` van de canonieke `.mvsa`/`.vsa`, anders het zangstuk-id; kleine letters |
 | `toon` | `"1"`–`"8"` uit frontmatter `toon`, anders uit `toon-N` in het variant-id, anders leeg |
@@ -259,8 +279,19 @@ na, in deze volgorde:
 4. **Het veld `zoektekst` bovenin een `.vsa` of `.mvsa`** is bedoeld voor
    zoeken in de editor (bijvoorbeeld Ctrl+Shift+F in VS Code). De
    zoekfunctie op de site leest dat veld niet; die leest de lyrics-bestanden.
-5. **Spelling- of naamvarianten** (*alleluja*/*alleluia*, *litanie*/*ektinia*)
+5. **Vind je een stuk niet op dag of feest?** Vul dan `gelegenheid` in
+   bovenin de bron. **Vind je het niet onder een andere naam?** Maak dan een
+   alias-variant.
+6. **Spelling- of naamvarianten** (*alleluja*/*alleluia*, *litanie*/*ektinia*)
    los je op met een regel in `data\zoek-synoniemen.yaml`.
+
+### Beheer: proefzoekopdrachten
+
+In [`data/zoek-proefopdrachten.yaml`](https://github.com/orthodox-ronl/bibliotheek/blob/development/data/zoek-proefopdrachten.yaml)
+staat een lijstje van wat iemand intypt en welk stuk dan gevonden moet
+worden. De tests draaien dat lijstje bij elke bouw. Je mag zelf regels
+toevoegen. Hernoem je een stuk dat in het lijstje staat, pas dan het id in
+het lijstje ook aan, anders wordt de bouw rood.
 
 ### Beheer: synoniemen en lyrics bijwerken
 

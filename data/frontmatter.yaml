@@ -101,7 +101,7 @@ sleutels:
     sleutel: gelegenheid
     groep: vsa
     type: mapping of lijst
-    wat: "Feest of gebeurtenis waaraan het stuk inhoudelijk hangt. Per gelegenheid is naam verplicht; type, datum, periode en bron zijn optioneel. Weekdagliederen die alleen via een koormap worden gepland horen hier niet."
+    wat: "Feest of gebeurtenis waaraan het stuk inhoudelijk hangt. Per gelegenheid is naam verplicht; type, datum, periode en bron zijn optioneel. Weekdagliederen die alleen via een koormap worden gepland horen hier niet. Zoeken op de site vindt het stuk op naam en datum van de gelegenheid."
     waarden: "naam (verplicht), type, datum, periode, bron"
     voorbeeld: "gelegenheid: {naam: Kruisverheffing, type: feest, datum: 14 sept}"
   - id: gelegenheden

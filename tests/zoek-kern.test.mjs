@@ -183,3 +183,20 @@ test("gemengd stuk telt en filtert per taal", () => {
   assert.equal(s.search("heer", { taal: "ksl" }).rows.length, 1);
   assert.equal(s.search("heer", { taal: "nl" }).rows.length, 2);
 });
+
+test("andere namen tellen als titel; datum in elke schrijfwijze", () => {
+  const stuk = (id, extra) => ({ ...entry(id, id, id), ...extra });
+  const s = createSearcher(
+    [
+      stuk("a/x/y", { text: "kondak van de apostelen gezongen" }),
+      stuk("b/x/y", { title: "kondak", namen: "apostelen datum0914 14 september 14 sep" }),
+    ],
+    {}
+  );
+  const gevonden = (q) => s.search(q).rows.filter((r) => r.complete).map((r) => r.entry.id);
+  assert.equal(gevonden("kondak apostelen")[0], "b/x/y");
+  for (const q of ["14 september", "14 sept", "14-9", "14/09", "14 sep."]) {
+    assert.deepEqual(gevonden(q), ["b/x/y"], q);
+  }
+  assert.deepEqual(gevonden("15-9"), []);
+});
