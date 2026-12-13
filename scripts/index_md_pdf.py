@@ -154,7 +154,7 @@ _H1_HTML = re.compile(
     re.IGNORECASE | re.DOTALL,
 )
 # CSS ``koormap-kop--*`` (site.css): ~1.75rem / 1.25rem / 1rem bij 12 pt basis
-_KOP_FONT_PT = {"groot": 21.0, "middel": 15.0, "klein": 12.0}
+_KOP_FONT_PT = {"groot": 21.0, "middel": 15.0, "klein": 13.5}
 # Alias ``::: vsa`` ≡ ``::: vsa-notatie`` (VSA-tooling block_parser).
 _INLINE_VSA_FENCE = re.compile(
     r"(?ms)^[ \t]*:::[ \t]*(?:vsa-notatie|vsa)\b([^\n]*)\n"
@@ -412,6 +412,28 @@ def resolve_bieb_onderdeel(uv_id: str, onderdeel: str, *, veld_pad: str = "") ->
 
 
 _HTML_COMMENT = re.compile(r"<!--.*?-->", re.DOTALL)
+
+
+def _breek_af(text: str, fontfile: Path, fontsize: float, breedte: float) -> list[str]:
+    """Regels die op de bladbreedte passen; afbreken alleen bij spaties."""
+    import pymupdf
+
+    font = pymupdf.Font(fontfile=str(fontfile))
+    uit: list[str] = []
+    for regel in text.splitlines() or [text]:
+        if font.text_length(regel, fontsize=fontsize) <= breedte:
+            uit.append(regel)
+            continue
+        nu = ""
+        for woord in regel.split(" "):
+            proef = f"{nu} {woord}" if nu else woord
+            if nu and font.text_length(proef, fontsize=fontsize) > breedte:
+                uit.append(nu)
+                nu = woord
+            else:
+                nu = proef
+        uit.append(nu)
+    return uit
 
 
 def parse_page_flows(text: str) -> list[PageFlow]:
@@ -1929,12 +1951,30 @@ def _compose_flow_svg(
         avail = _A4_H - 2 * _MARGIN
         gap = 4.0  # strak, vergelijkbaar met scan-koormap
 
-        n_text = sum(1 for i in flow.items if isinstance(i, TextItem))
+        # Lange kop- en tekstregels breken af; tel die extra hoogte mee.
+        font_reg, font_bold = _title_font_files()
+        text_h = sum(
+            max(
+                36.0,
+                len(_breek_af(i.text, font_reg, _PROSE_PT, content_w))
+                * _PROSE_PT * 1.35 + 6.0,
+            )
+            for i in flow.items
+            if isinstance(i, TextItem)
+        )
         space_pts = sum(
             i.points for i in flow.items if isinstance(i, SpaceItem)
         )
         title_h = sum(
             _KOP_FONT_PT.get(i.size, 15.0) * 1.85 + 4.0
+            + _KOP_FONT_PT.get(i.size, 15.0) * 1.35 * (
+                len(_breek_af(
+                    i.text,
+                    font_reg if i.size == "groot" else font_bold,
+                    _KOP_FONT_PT.get(i.size, 15.0),
+                    content_w,
+                )) - 1
+            )
             for i in flow.items
             if isinstance(i, TitleItem)
         )
@@ -1947,7 +1987,7 @@ def _compose_flow_svg(
         # tall-SVG mag over meerdere A4 (snede op systeembrenzen).
         fixed = (
             title_h
-            + n_text * max(36.0, _PROSE_PT * 2.4)
+            + text_h
             + (n_gaps + n_page_gaps) * gap
             + space_pts
             + sum(_INZET_H for key in music_keys if key in inzetten)
@@ -2134,7 +2174,7 @@ def _compose_flow_svg(
             )
             if not koppelteken:
                 text = text.replace("-", "\u2013")
-            lines = text.splitlines() or [text]
+            lines = _breek_af(text, fontfile, fontsize, content_w)
             line_h = fontsize * 1.35
             need = line_h * len(lines) + pad
             if y + need > _A4_H - _MARGIN and y > _MARGIN + 1:
@@ -2768,7 +2808,6 @@ def main(argv: list[str] | None = None) -> int:
         for p in failed_paths:
             hard(f"  {p}")
     if args.proef and not failed:
-        import os
         import pdf_proef
 
         for md in targets:
@@ -2779,8 +2818,8 @@ def main(argv: list[str] | None = None) -> int:
             )
             if plaatje:
                 print(f"\nPlaatje: {plaatje}")
-                if sys.platform == "win32" and not args.niet_openen:
-                    os.startfile(plaatje)  # noqa: S606 - eigen bestand
+                if not args.niet_openen:
+                    pdf_proef.openen(plaatje)
     count(written, "pdf-geschreven", role="ok")
     count(skipped, "overgeslagen", role="refuse" if skipped else "info")
     count(failed, "mislukt", role="hard" if failed else "info")

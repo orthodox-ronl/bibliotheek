@@ -304,6 +304,15 @@ Gebruik geen `<h1 style=…>` en geen class-namen zoals
 `koormap-tussenkop`. Gewone Markdown-koppen (`#`, `##`) mag je gebruiken
 voor uitlegtekst; voor de bladtitel en rubrieken tussen partituren: `kop`.
 
+Voor een korte regel die moet opvallen, zoals «Eer aan de Vader ...», gebruik je
+`###` of `{{</* kop links klein */>}}`: vet, iets kleiner dan `##`.
+
+**Wat de download van Markdown kent:** koppen (`#`, `##`, `###`), gewone tekst
+(elke regel apart; een te lange regel breekt af) en `::: vsa`-blokken. Vet,
+schuin, links, lijsten, tabellen, citaten en streeplijnen kent de download
+**niet**: de tekens (`**`, `_`, `[..](..)`, `|`, `>`) komen letterlijk op het
+blad. Op de site werken ze wel.
+
 ### Witruimte tussen onderdelen
 
 Lege regels tussen shortcodes geven **geen** zichtbare ruimte. Zet expliciet:
