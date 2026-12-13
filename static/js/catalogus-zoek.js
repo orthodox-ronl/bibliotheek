@@ -4,7 +4,7 @@
  * Werkt op elke .catalogus-zoek-root (pagina-formulier én header-overlay).
  * Synoniemen uit index.json (data/zoek-synoniemen.yaml).
  * Trefferregel: afspelen .mp3 (snelheid via popover, default 1,5×,
- * sessionStorage) + klik op id kopieert {{< bieb id="…" >}}.
+ * sessionStorage) + klik op id kopieert {{< bieb id="…" />}}.
  */
 (function () {
   const roots = Array.from(document.querySelectorAll(".catalogus-zoek"));
@@ -193,7 +193,7 @@
   }
 
   function biebShortcode(id) {
-    return "{{< bieb id=\"" + id + "\" >}}";
+    return "{{< bieb id=\"" + id + "\" />}}";
   }
 
   const STATUS_MEANINGS = {

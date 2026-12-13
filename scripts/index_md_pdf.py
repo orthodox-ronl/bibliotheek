@@ -154,7 +154,7 @@ _H1_HTML = re.compile(
     re.IGNORECASE | re.DOTALL,
 )
 # CSS ``koormap-kop--*`` (site.css): ~1.75rem / 1.25rem / 1rem bij 12 pt basis
-_KOP_FONT_PT = {"groot": 21.0, "middel": 15.0, "klein": 13.5}
+_KOP_FONT_PT = {"groot": 21.0, "middel": 15.0, "klein": 12.0, "tussenregel": 13.5}
 # Alias ``::: vsa`` ≡ ``::: vsa-notatie`` (VSA-tooling block_parser).
 _INLINE_VSA_FENCE = re.compile(
     r"(?ms)^[ \t]*:::[ \t]*(?:vsa-notatie|vsa)\b([^\n]*)\n"
@@ -564,12 +564,15 @@ def parse_page_flows(text: str) -> list[PageFlow]:
         pos = m.end()
 
         if closing:
-            if name == "kop" and kop_stack:
+            if name in ("kop", "tussenregel") and kop_stack:
                 open_params, inner_start = kop_stack.pop()
                 raw = text[inner_start : m.start()]
                 label = _strip_tags(raw)
                 if label:
-                    align, size = _parse_kop_style(open_params)
+                    if name == "kop":
+                        align, size = _parse_kop_style(open_params)
+                    else:
+                        align, size = "links", "tussenregel"
                     add_title(TitleItem(label, size=size, align=align))
             elif name == "bieb" and stack:
                 stack.pop()
@@ -583,7 +586,7 @@ def parse_page_flows(text: str) -> list[PageFlow]:
                 bijelkaar -= 1
             continue
 
-        if name == "kop":
+        if name in ("kop", "tussenregel"):
             if params.rstrip().endswith("/"):
                 continue
             kop_stack.append((params, m.end()))
