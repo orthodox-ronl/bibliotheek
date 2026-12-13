@@ -411,6 +411,9 @@ def resolve_bieb_onderdeel(uv_id: str, onderdeel: str, *, veld_pad: str = "") ->
     )
 
 
+_HTML_COMMENT = re.compile(r"<!--.*?-->", re.DOTALL)
+
+
 def parse_page_flows(text: str) -> list[PageFlow]:
     """Bladgroepen: ``pdf-pagina`` of elk apart ``pdf-bijelkaar``-blok.
 
@@ -423,10 +426,14 @@ def parse_page_flows(text: str) -> list[PageFlow]:
     nooit alle groot-koppen vooraf bundelen vóór alle ``bieb``-blokken.
     """
     params = _hugo_page_params(text)
+    bronregels = text.splitlines()
     text = _expand_param_shortcodes(_body_without_frontmatter(text), params)
+    # ``<!-- ... -->`` is uitgezet: niet afdrukken en shortcodes erin negeren.
+    text = _HTML_COMMENT.sub("", text)
     finished: list[PageFlow] = []
     current = PageFlow()
     stack: list[str] = []
+    open_blokken: list[str] = []  # openingsregel per bieb-blok, voor de foutmelding
     align_stack: list[str | None] = []  # uitlijning van het openstaande bieb-blok
     maat_stack: list[tuple[float | None, int | None]] = []  # regelbreedte, systemen
     weergave_stack: list[str | None] = []  # idem voor weergave=
@@ -544,6 +551,7 @@ def parse_page_flows(text: str) -> list[PageFlow]:
                     add_title(TitleItem(label, size=size, align=align))
             elif name == "bieb" and stack:
                 stack.pop()
+                open_blokken.pop()
                 if align_stack:
                     align_stack.pop()
                     weergave_stack.pop()
@@ -610,6 +618,7 @@ def parse_page_flows(text: str) -> list[PageFlow]:
 
         if not self_closing and uv_id and onderdeel is None:
             stack.append(uv_id)
+            open_blokken.append(m.group(0))
             align_stack.append(_parse_uitlijning(params))
             weergave_stack.append(_parse_weergave(params))
             schrift_stack.append(_parse_schrift(params))
@@ -642,6 +651,17 @@ def parse_page_flows(text: str) -> list[PageFlow]:
                 onderdeel,
                 veld_pad=_veld_pad(params) or "",
             )
+
+    if open_blokken:
+        tag = open_blokken[-1]
+        regel = next((n for n, r in enumerate(bronregels, 1) if tag in r), None)
+        plaats = f"regel {regel}: " if regel else ""
+        goed = tag[: -len(">}}")].rstrip() + " />}}"
+        raise ValueError(
+            f"{plaats}{tag} wordt nergens afgesloten, dus het stuk zou "
+            "ontbreken in de PDF.\n"
+            f"Oplossing: zet een / voor het einde: {goed}"
+        )
 
     gap_before(len(text))
     flush_current()
