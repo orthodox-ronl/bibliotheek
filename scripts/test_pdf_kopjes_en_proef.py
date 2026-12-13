@@ -18,9 +18,22 @@ def test_lange_regel_breekt_af_binnen_de_breedte():
     assert all(meet.text_length(r, fontsize=11.0) <= 300.0 for r in regels)
 
 
-def test_kop_klein_zit_tussen_tekst_en_middel():
+def test_tussenregel_valt_op_maar_is_kleiner_dan_een_kopje():
     groottes = pdf._KOP_FONT_PT
-    assert pdf._PROSE_PT < groottes["klein"] < groottes["middel"]
+    assert pdf._PROSE_PT < groottes["klein"] < groottes["tussenregel"] < groottes["middel"]
+    (blad,) = pdf.parse_page_flows(
+        "{{< tussenregel >}}Eer aan de Vader ...{{< /tussenregel >}}\n"
+    )
+    (regel,) = blad.items
+    assert (regel.text, regel.size, regel.align) == (
+        "Eer aan de Vader ...", "tussenregel", "links"
+    )
+    assert not regel.prominent
+
+
+def test_zoekmenu_kopieert_zelfsluitend_bieb_statement():
+    js = (pdf.ROOT / "static" / "js" / "catalogus-zoek.js").read_text(encoding="utf-8")
+    assert 'return "{{< bieb id=\\"" + id + "\\" />}}";' in js
 
 
 def test_openen_in_vs_code(monkeypatch):

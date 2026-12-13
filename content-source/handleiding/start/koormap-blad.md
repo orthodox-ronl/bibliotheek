@@ -304,8 +304,12 @@ Gebruik geen `<h1 style=…>` en geen class-namen zoals
 `koormap-tussenkop`. Gewone Markdown-koppen (`#`, `##`) mag je gebruiken
 voor uitlegtekst; voor de bladtitel en rubrieken tussen partituren: `kop`.
 
-Voor een korte regel die moet opvallen, zoals «Eer aan de Vader ...», gebruik je
-`###` of `{{</* kop links klein */>}}`: vet, iets kleiner dan `##`.
+Voor een korte regel die moet opvallen, zoals «Eer aan de Vader ...», is er
+`tussenregel`: vet en iets groter, maar kleiner dan een `##`-kopje.
+
+```markdown
+{{</* tussenregel */>}}Eer aan de Vader ...{{</* /tussenregel */>}}
+```
 
 **Wat de download van Markdown kent:** koppen (`#`, `##`, `###`), gewone tekst
 (elke regel apart; een te lange regel breekt af) en `::: vsa`-blokken. Vet,
