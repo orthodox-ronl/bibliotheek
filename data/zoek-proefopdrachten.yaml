@@ -1,0 +1,41 @@
+# Proefzoekopdrachten voor Zoeken in de catalogus.
+#
+# De tests (scripts/test_zoek_proefopdrachten.py) draaien elke opdracht op de
+# echte catalogus. Wordt een stuk niet meer gevonden, dan is de bouw rood.
+#
+#   zoek:      wat iemand intypt
+#   vindt:     uitvoeringsvormen die bij de treffers met alle woorden moeten staan
+#   bovenaan:  (mag weg) deze uitvoeringsvorm moet de eerste treffer zijn
+#
+# Zelf aanvullen mag. Hernoem je een stuk, pas dan hier ook het id aan.
+
+- zoek: tropaar woensdag
+  vindt:
+    - tropaar/heer-red-uw-volk/hemelum
+    - tropaar/uw-heilig-kruis/hemelum
+- zoek: kondak vrijdag
+  vindt:
+    - kondak/heilig-kruis-toon-1/hemelum
+- zoek: tropaar heilige engelen
+  vindt:
+    - tropaar/maandag-toon-4/hemelum
+- zoek: koren der heiligen
+  vindt:
+    - tropaar/zaterdag-heiligen-toon-2/hemelum
+    - kondak/zaterdag-heiligen-toon-8/hemelum
+- zoek: kondak apostelen
+  bovenaan: kondak/donderdag-toon-2/hemelum
+  vindt:
+    - kondak/donderdag-toon-2/hemelum
+- zoek: 14 september
+  vindt:
+    - tropaar/heer-red-uw-volk/hemelum
+    - communievers/kruisverheffing/hemelum
+- zoek: 30-11
+  vindt:
+    - tropaar/apostel-andreas-toon-4/hemelum
+    - kondak/apostel-andreas-toon-2/hemelum
+- zoek: nicolaas
+  vindt:
+    - tropaar/nikolaas-van-myra-toon-4/hemelum
+    - kondak/nikolaas-van-myra-toon-3/hemelum

@@ -27,7 +27,9 @@ komen er in: titel, id, publicatiestatus, de eerste woorden van de
 gezongen tekst (incipit), de volledige tekst (voor uitklappen), soort, toon
 en taal, het pad naar een beluister-mp3 en één
 **zoektekst-blok**. Dat blok bevat de titel, de woorden uit het id en de
-volledige gezongen tekst, in een vaste schrijfwijze:
+volledige gezongen tekst, in een vaste schrijfwijze. In een tweede blok
+staan de andere namen (`alias_van`), de gelegenheden en hun datums. Die
+schrijfwijze is:
 
 - kleine letters, zonder accenten of trema’s (*Mysteriën* wordt *mysterien*);
 - zonder `_` (het melisma-streepje, bijvoorbeeld in *verhoor_*);

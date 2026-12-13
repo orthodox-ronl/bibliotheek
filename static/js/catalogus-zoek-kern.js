@@ -10,8 +10,12 @@
  *   mee: de zoekterm wordt ook zonder streepjes gezocht. In de index staat
  *   een samengesteld woord zowel los als aaneen (zie build_zoek_index.py).
  * - Een zoekwoord matcht vanaf het begin van een woord ("eeuw" vindt "eeuwige").
+ * - Andere namen (alias), gelegenheden en datums staan in entry.namen en tellen
+ *   als titel. Een datum ("14 september", "14-9") wordt het merkteken
+ *   datumMMDD (zie datum_zoekwoorden in build_zoek_index.py).
  * - Eerst komen de uitvoeringsvormen waarin alle woorden voorkomen; daarna
- *   die met zoveel mogelijk woorden. Binnen gelijke aantallen wint wie de
+ *   die met zoveel mogelijk woorden. Binnen gelijke aantallen wint wie alle
+ *   gevonden woorden in titel, id of namen heeft, daarna wie de
  *   woorden in de gezochte volgorde (en aaneen) bevat, daarna wie ze in de
  *   titel of het id heeft.
  */
@@ -31,7 +35,17 @@
   const KORT_WOORD = 2;
   /** Bovengrens aan combinaties van synoniemvarianten die als frase worden geprobeerd. */
   const MAX_FRASEN = 24;
-  const GEWICHT = { titel: 3, id: 2, tekst: 1 };
+  const GEWICHT = { titel: 3, namen: 3, id: 2, tekst: 1 };
+  const MAANDEN = [
+    "januari", "februari", "maart", "april", "mei", "juni",
+    "juli", "augustus", "september", "oktober", "november", "december",
+  ];
+  const MAAND_KORT = [
+    "jan", "feb", "mrt", "apr", "mei", "jun",
+    "jul", "aug", "sep", "okt", "nov", "dec",
+  ];
+  /** "14-9", "14/09" of "14 september" (ook "sep", "sept"). */
+  const DATUM = /(^|\s)(\d{1,2})(?:[-/](\d{1,2})|\s+([a-z]{3,})\.?)(?=\s|$)/g;
 
   const COMPOUND = /[\p{L}\p{N}_]+(?:-[\p{L}\p{N}_]+)+/gu;
   const NIET_WOORD = /[^\p{L}\p{N}_\s]+/gu;
@@ -65,6 +79,27 @@
       .join(" ");
   }
 
+  function maandNummer(woord) {
+    for (let i = 0; i < MAANDEN.length; i++) {
+      if (woord === MAAND_KORT[i] || MAANDEN[i].startsWith(woord)) return i + 1;
+    }
+    return 0;
+  }
+
+  function tweeCijfers(n) {
+    return (n < 10 ? "0" : "") + n;
+  }
+
+  /** Vervangt datums in de (al accentloze) zoekterm door datumMMDD. */
+  function vervangDatums(s) {
+    return s.replace(DATUM, function (alles, voor, dag, nummer, woord) {
+      const d = Number(dag);
+      const m = woord ? maandNummer(woord) : Number(nummer);
+      if (d < 1 || d > 31 || m < 1 || m > 12) return alles;
+      return voor + "datum" + tweeCijfers(m) + tweeCijfers(d);
+    });
+  }
+
   function createSearcher(entries, synonymsIn) {
     const synonyms = synonymsIn && typeof synonymsIn === "object" ? synonymsIn : {};
 
@@ -95,7 +130,7 @@
      * "eeu-wi-ge" -> ["eeuwige", "eeu wi ge"]; "alleluja" -> ["alleluia"].
      */
     function queryTokens(raw) {
-      const cleaned = stripAccents(raw)
+      const cleaned = vervangDatums(stripAccents(raw))
         .replace(/_/g, "")
         .replace(/[^\p{L}\p{N}_\s-]+/gu, " ")
         .replace(/(^|\s)-+/g, "$1")
@@ -150,6 +185,7 @@
         titel: " " + norm((entry.title || "") + " " + (entry.linkTitle || ""), synonyms) + " ",
         id: " " + norm(String(entry.id || "").replace(/[/-]+/g, " "), synonyms) + " ",
         tekst: " " + norm(entry.text || "", synonyms) + " ",
+        namen: " " + norm(entry.namen || "", synonyms) + " ",
       };
     });
 
@@ -180,7 +216,7 @@
             return passes(p.entry, filter);
           })
           .map(function (p) {
-            return { entry: p.entry, complete: true, hits: 0, frase: 0, volgorde: 0, gewicht: 0 };
+            return { entry: p.entry, complete: true, hits: 0, naam: 0, frase: 0, volgorde: 0, gewicht: 0 };
           })
           .sort(function (a, b) {
             return String(a.entry.id).localeCompare(String(b.entry.id));
@@ -199,14 +235,20 @@
         let hits = 0;
         let langeHits = 0;
         let gewicht = 0;
+        let naamHits = 0;
         const posities = [];
         tokens.forEach(function (tok) {
           let best = 0;
           let pos = -1;
+          let inNaam = false;
           tok.alts.forEach(function (alt) {
             const needle = " " + alt;
             if (p.titel.includes(needle)) best = Math.max(best, GEWICHT.titel);
+            if (p.namen.includes(needle)) best = Math.max(best, GEWICHT.namen);
             if (p.id.includes(needle)) best = Math.max(best, GEWICHT.id);
+            if (p.titel.includes(needle) || p.namen.includes(needle) || p.id.includes(needle)) {
+              inNaam = true;
+            }
             const at = p.tekst.indexOf(needle);
             if (at >= 0) {
               best = Math.max(best, GEWICHT.tekst);
@@ -218,6 +260,7 @@
             if (!tok.kort) langeHits += 1;
             gewicht += best;
           }
+          if (inNaam) naamHits += 1;
           posities.push(pos);
         });
         const complete = hits === n;
@@ -232,7 +275,10 @@
         const frase = frasen.some(function (ph) {
           const needle = " " + ph;
           return (
-            p.tekst.includes(needle) || p.titel.includes(needle) || p.id.includes(needle)
+            p.tekst.includes(needle) ||
+            p.titel.includes(needle) ||
+            p.namen.includes(needle) ||
+            p.id.includes(needle)
           );
         })
           ? 1
@@ -241,6 +287,7 @@
           entry: p.entry,
           complete: complete,
           hits: hits,
+          naam: hits && naamHits === hits ? 1 : 0,
           frase: frase,
           volgorde: volgorde,
           gewicht: gewicht,
@@ -250,6 +297,7 @@
       rows.sort(function (a, b) {
         return (
           b.hits - a.hits ||
+          b.naam - a.naam ||
           b.frase - a.frase ||
           b.volgorde - a.volgorde ||
           b.gewicht - a.gewicht ||

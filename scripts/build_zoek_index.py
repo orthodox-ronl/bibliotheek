@@ -4,6 +4,10 @@ Indexeert elke catalogus-uitvoeringsvorm (leaf ``index.md``) op titel, id en
 status — ook mappen met ``manueel: true`` / ``manual: true``. Gezongen tekst komt
 uit ``*.lyrics.txt`` / live ``vsa.text_export`` wanneer er een ``.vsa``,
 ``.mvsa`` of basis-``.mscz`` is.
+
+Daarnaast zijn stukken vindbaar onder hun andere namen (alias-varianten,
+``alias_van``) en op gelegenheid (frontmatter ``gelegenheid`` in de bron, met
+datum). Beide gelden voor alle uitvoeringsvormen van dezelfde variant.
 """
 
 from __future__ import annotations
@@ -269,6 +273,143 @@ def _plain_for_source(source: Path) -> str:
         return ""
 
 
+MAANDEN = (
+    "januari",
+    "februari",
+    "maart",
+    "april",
+    "mei",
+    "juni",
+    "juli",
+    "augustus",
+    "september",
+    "oktober",
+    "november",
+    "december",
+)
+_MAAND_KORT = (
+    "jan",
+    "feb",
+    "mrt",
+    "apr",
+    "mei",
+    "jun",
+    "jul",
+    "aug",
+    "sep",
+    "okt",
+    "nov",
+    "dec",
+)
+_DATUM_RE = re.compile(r"^\s*(\d{1,2})\s+([a-z]+)\.?\s*$")
+
+
+def datum_delen(datum: str) -> tuple[int, int] | None:
+    """``14 sep`` / ``8 sept`` / ``6 december`` -> ``(dag, maand)``, anders ``None``."""
+    m = _DATUM_RE.match(strip_accents(datum))
+    if not m:
+        return None
+    dag, woord = int(m.group(1)), m.group(2)
+    for nummer, (lang, kort) in enumerate(zip(MAANDEN, _MAAND_KORT), start=1):
+        if woord == kort or (len(woord) >= 3 and lang.startswith(woord)):
+            return (dag, nummer) if 1 <= dag <= 31 else None
+    return None
+
+
+def datum_zoekwoorden(datum: str) -> str:
+    """Zoekwoorden bij een datum.
+
+    ``datumMMDD`` is het merkteken waarnaar ``catalogus-zoek-kern.js`` elke
+    schrijfwijze in de zoekterm omzet (``14-9``, ``14 september``).
+    """
+    delen = datum_delen(datum)
+    if not delen:
+        return datum
+    dag, maand = delen
+    return (
+        f"datum{maand:02d}{dag:02d} {dag} {MAANDEN[maand - 1]} "
+        f"{dag} {_MAAND_KORT[maand - 1]}"
+    )
+
+
+def _yaml_frontmatter(path: Path) -> dict:
+    """Volledige YAML-frontmatter (``_fm`` leest alleen enkele regels)."""
+    if yaml is None:
+        raise SystemExit(
+            "de Python-module yaml ontbreekt. Oplossing: draai scripts\\_ensure.cmd --vsa-tool"
+        )
+    try:
+        text = path.read_text(encoding="utf-8-sig")
+    except OSError:
+        return {}
+    if not text.startswith("---"):
+        return {}
+    end = text.find("\n---", 3)
+    if end < 0:
+        return {}
+    try:
+        data = yaml.safe_load(text[3:end])
+    except yaml.YAMLError:
+        print(
+            f"waarschuwing: frontmatter niet leesbaar, gelegenheid overgeslagen: {path}",
+            file=sys.stderr,
+        )
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def _gelegenheden_in_bron(path: Path) -> list[tuple[str, str]]:
+    """``(naam, datum)`` uit ``gelegenheid``: tekst, mapping of lijst daarvan."""
+    waarde = _yaml_frontmatter(path).get("gelegenheid")
+    items = waarde if isinstance(waarde, list) else [waarde]
+    out: list[tuple[str, str]] = []
+    for item in items:
+        if isinstance(item, dict):
+            naam = str(item.get("naam") or "").strip()
+            datum = str(item.get("datum") or "").strip()
+        else:
+            naam, datum = str(item or "").strip(), ""
+        if naam:
+            out.append((naam, datum))
+    return out
+
+
+def gelegenheden_van_variant(variant_dir: Path) -> list[tuple[str, str]]:
+    """Alle gelegenheden van alle uitvoeringsvormen van één variant, zonder dubbele."""
+    gezien: set[tuple[str, object]] = set()
+    out: list[tuple[str, str]] = []
+    for leaf_dir in sorted(p for p in variant_dir.iterdir() if p.is_dir()):
+        for source in _lyric_sources_in_dir(leaf_dir):
+            if source.suffix.lower() == ".mscz":
+                continue
+            for naam, datum in _gelegenheden_in_bron(source):
+                sleutel = (strip_accents(naam), datum_delen(datum) or datum)
+                if sleutel not in gezien:
+                    gezien.add(sleutel)
+                    out.append((naam, datum))
+    return out
+
+
+def aliassen_per_variant(root: Path) -> dict[str, list[str]]:
+    """``zangstuk/variant`` -> alias-variant-id's (``alias_van`` op hun ``_index.md``)."""
+    out: dict[str, list[str]] = {}
+    for index in sorted(root.glob("*/*/_index.md")):
+        doel = _fm(index).get("alias_van")
+        if doel:
+            alias = f"{index.parent.parent.name}/{index.parent.name}"
+            out.setdefault(doel, []).append(alias)
+    return out
+
+
+def alias_naam(alias: str, zangstuk: str) -> str:
+    """Leesbare andere naam; met zangstuk erbij als dat een ander zangstuk is."""
+    alias_zangstuk, variant = alias.split("/")
+    naam = section_title(variant)
+    if alias_zangstuk != zangstuk:
+        naam = f"{section_title(alias_zangstuk)} {naam}"
+    return naam
+
+
 _TOON_IN_ID_RE = re.compile(r"(?:^|-)toon-([1-8])(?:-|$)")
 
 
@@ -308,7 +449,9 @@ def soort_toon_taal(ident: str, fm: dict[str, str]) -> tuple[str, str, list[str]
     return soort, toon, taal
 
 
-def _entry_for_leaf(leaf: Path, synonyms: dict[str, str]) -> dict | None:
+def _entry_for_leaf(
+    leaf: Path, synonyms: dict[str, str], aliassen: dict[str, list[str]]
+) -> dict | None:
     leaf_dir = leaf.parent
     ident = _catalogus_id_for_leaf_dir(leaf_dir)
     if not ident:
@@ -336,6 +479,16 @@ def _entry_for_leaf(leaf: Path, synonyms: dict[str, str]) -> dict | None:
         synonyms,
     )
     soort, toon, taal = soort_toon_taal(ident, _canonical_source_fm(leaf_dir))
+    andere_namen = aliassen.get(f"{zangstuk}/{variant}", [])
+    gelegenheden = gelegenheden_van_variant(leaf_dir.parent)
+    namen = normalize_text(
+        " ".join(
+            [alias.replace("/", " ").replace("-", " ") for alias in andere_namen]
+            + [naam for naam, _datum in gelegenheden]
+        ),
+        synonyms,
+    )
+    datums = " ".join(datum_zoekwoorden(d) for _naam, d in gelegenheden if d)
     return {
         "id": uiterlijk_id(ident),
         "variant": zangstuk if variant == INTERN_ID else f"{zangstuk}/{variant}",
@@ -349,6 +502,12 @@ def _entry_for_leaf(leaf: Path, synonyms: dict[str, str]) -> dict | None:
         "variantTitle": var_title,
         "status": leaf_fm.get("publicatiestatus") or "",
         "text": norm,
+        # Andere namen, gelegenheden en datums: tellen bij het zoeken als titel.
+        "namen": f"{namen} {datums}".strip(),
+        "ookBekendAls": [alias_naam(a, zangstuk) for a in andere_namen],
+        "gelegenheid": [
+            f"{naam} ({datum})" if datum else naam for naam, datum in gelegenheden
+        ],
         "incipit": " ".join(plain.split()[:12]),
         # Volledige gezongen tekst (regels zoals in .lyrics.txt) voor "Toon tekst".
         "tekst": plain,
@@ -359,8 +518,9 @@ def _entry_for_leaf(leaf: Path, synonyms: dict[str, str]) -> dict | None:
 def build_entries(root: Path) -> list[dict]:
     synonyms = _load_synonyms()
     by_id: dict[str, dict] = {}
+    aliassen = aliassen_per_variant(CATALOGUS_ROOT)
     for leaf in collect_leaf_index_mds(root):
-        entry = _entry_for_leaf(leaf, synonyms)
+        entry = _entry_for_leaf(leaf, synonyms, aliassen)
         if not entry:
             continue
         by_id[entry["id"]] = entry
