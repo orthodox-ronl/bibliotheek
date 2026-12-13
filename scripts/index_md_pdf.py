@@ -156,6 +156,32 @@ _H1_HTML = re.compile(
 )
 # CSS ``koormap-kop--*`` (site.css): ~1.75rem / 1.25rem / 1rem bij 12 pt basis
 _KOP_FONT_PT = {"groot": 21.0, "middel": 15.0, "klein": 12.0, "tussenregel": 13.5}
+# Insteekbladen (map ``Diensten``): vaste maten, schermpartituur/paginataal §9.3.
+# De gezongen tekst in VSA-notatie krijgt één grootte; koppen zijn daarop afgestemd.
+_INSTEEK_KOP_FONT_PT = {"groot": 21.0, "middel": 18.0, "klein": 13.0, "tussenregel": 17.0}
+_INSTEEK_TEKST_PT = 16.0
+_INSTEEK_BOVEN_KOP = 16.0  # extra ruimte boven een kop of tussenregel
+_SVG_VSA_LETTER = re.compile(r'<text\b[^>]*\bfont-size="([0-9.]+)"')
+_SVG_BREEDTE = re.compile(r'<svg\b[^>]*\bwidth="([0-9.]+)')
+
+
+def is_insteekblad(dest: Path) -> bool:
+    """True voor een blad in ``koormappen/<koor>/Diensten/``."""
+    delen = [d.lower() for d in Path(dest).parts]
+    return "koormappen" in delen and "diensten" in delen[delen.index("koormappen") :]
+
+
+def _vsa_letter_pt(svg: str, breedte_pt: float) -> float | None:
+    """Lettergrootte (punten, schaal 1) in een VSA-notatieplaatje; anders None."""
+    if 'class="vsa-svg"' not in svg:
+        return None
+    letter = _SVG_VSA_LETTER.search(svg)
+    breedte = _SVG_BREEDTE.search(svg)
+    if not letter or not breedte:
+        return None
+    return float(letter.group(1)) * breedte_pt / float(breedte.group(1))
+
+
 # Alias ``::: vsa`` ≡ ``::: vsa-notatie`` (VSA-tooling block_parser).
 _INLINE_VSA_FENCE = re.compile(
     r"(?ms)^[ \t]*:::[ \t]*(?:vsa-notatie|vsa)\b([^\n]*)\n"
@@ -1866,6 +1892,7 @@ def _compose_flow_svg(
     work: Path,
     translit_modus: str | None = None,
     stand: str = pdf_eigen.STANDAARD,
+    insteek: bool = False,
 ) -> None:
     """Zet titel(s) + kale muziek-SVG's op A4.
 
@@ -1939,6 +1966,8 @@ def _compose_flow_svg(
     sizes: dict[str, list[tuple[float, float]]] = {}
     cuts_map: dict[str, list[list[float]]] = {}
     systemen_van: dict[str, int] = {}
+    kop_pt = _INSTEEK_KOP_FONT_PT if insteek else _KOP_FONT_PT
+    letter_pt: dict[str, float] = {}  # stuk in VSA-notatie → letter bij schaal 1
     # tussenruimte=: per SVG de stroken die blijven (None = niets inkorten)
     stroken_map: dict[str, list[list[tuple[float, float]] | None]] = {}
     weg_map: dict[str, list[float]] = {}
@@ -1963,6 +1992,10 @@ def _compose_flow_svg(
                 raise RuntimeError(f"ongeldige SVG-afmeting: {svg_path}")
             docs.append(src)
             dims.append((sw, sh))
+            if insteek:
+                letter = _vsa_letter_pt(svg_path.read_text(encoding="utf-8"), sw)
+                if letter:
+                    letter_pt[key] = letter
             cuts_list.append(system_cut_points_pdf(svg_path, sh))
             posities = (
                 vsa_regel_posities_pdf(svg_path, sh)
@@ -2010,18 +2043,33 @@ def _compose_flow_svg(
             i.points for i in flow.items if isinstance(i, SpaceItem)
         )
         title_h = sum(
-            _KOP_FONT_PT.get(i.size, 15.0) * 1.85 + 4.0
-            + _KOP_FONT_PT.get(i.size, 15.0) * 1.35 * (
+            kop_pt.get(i.size, 15.0) * 1.85 + 4.0
+            + kop_pt.get(i.size, 15.0) * 1.35 * (
                 len(_breek_af(
                     i.text,
                     font_reg if i.size == "groot" else font_bold,
-                    _KOP_FONT_PT.get(i.size, 15.0),
+                    kop_pt.get(i.size, 15.0),
                     content_w,
                 )) - 1
             )
             for i in flow.items
             if isinstance(i, TitleItem)
         )
+        if insteek:
+            # Precies zoals er getekend wordt: een ruime schatting zou de
+            # muziek onnodig klein maken.
+            title_h = sum(
+                len(_breek_af(
+                    i.text,
+                    font_reg if i.size == "groot" else font_bold,
+                    kop_pt.get(i.size, 15.0),
+                    content_w,
+                )) * kop_pt.get(i.size, 15.0) * 1.35
+                + (6.0 if i.size == "groot" else 3.0)
+                + (_INSTEEK_BOVEN_KOP if n and i.size != "groot" else 0.0)
+                for n, i in enumerate(flow.items)
+                if isinstance(i, TitleItem)
+            ) + 4.0
         n_items = len(flow.items)
         n_gaps = max(0, n_items - 1)
         # Extra gaps tussen bladreeks-pagina's van hetzelfde stuk
@@ -2073,6 +2121,12 @@ def _compose_flow_svg(
                     natuurlijk[k] = content_w / breed
                 else:
                     natuurlijk[k] = s_w if flow.any_compact else min(s_w, 1.0)
+                    if k in letter_pt:
+                        # Vaste lettergrootte; alleen een te breed stuk krimpt.
+                        natuurlijk[k] = min(
+                            _INSTEEK_TEKST_PT / letter_pt[k],
+                            content_w / max(w for w, _ in sizes[k]),
+                        )
             krimp = 1.0
             if flow.any_compact:
                 hoogte = sum(
@@ -2326,9 +2380,30 @@ def _compose_flow_svg(
                     if (_A4_H - _MARGIN - y) < 36.0:
                         new_page()
 
+        def _hoogte_tot_en_met_muziek(vanaf: int) -> float:
+            """Hoogte van de kop(pen) vanaf *vanaf* plus het stuk eronder."""
+            totaal = 0.0
+            for it in flow.items[vanaf:]:
+                if isinstance(it, TitleItem):
+                    pt = kop_pt.get(it.size, 15.0)
+                    regels = _breek_af(it.text, font_bold, pt, content_w)
+                    totaal += _INSTEEK_BOVEN_KOP + pt * 1.35 * len(regels) + 3.0 + gap
+                    continue
+                if isinstance(it, (MusicItem, InlineVsaItem)):
+                    totaal += sum(h for _, h in sizes[it.key]) * schaal_van[it.key]
+                    totaal += _INZET_H if it.key in inzetten else 0.0
+                break
+            return totaal
+
         for idx, item in enumerate(flow.items):
+            if insteek and isinstance(item, TitleItem) and y > _MARGIN + 1:
+                nodig = _hoogte_tot_en_met_muziek(idx)
+                if y + nodig > _A4_H - _MARGIN and nodig <= avail:
+                    new_page()
             if isinstance(item, TitleItem):
-                fontsize = _KOP_FONT_PT.get(item.size, 15.0)
+                fontsize = kop_pt.get(item.size, 15.0)
+                if insteek and item.size != "groot" and y > _MARGIN + 1:
+                    y += _INSTEEK_BOVEN_KOP
                 pad = 6.0 if item.size == "groot" else 3.0
                 fontfile = font_bold if item.size != "groot" else font_reg
                 fontname = (
@@ -2336,6 +2411,9 @@ def _compose_flow_svg(
                     if item.size != "groot"
                     else "koormap-kop"
                 )
+                if item.size == "tussenregel":
+                    fontfile = _emphasis_font_files()[3]  # vet en schuin
+                    fontname = "koormap-tussenregel"
                 _draw_lines(
                     item.text,
                     fontsize=fontsize,
@@ -2369,6 +2447,8 @@ def _compose_flow_svg(
                 use_cuts = not item.compact
                 regel = inzetten.get(key)
                 scale = schaal_van[key]
+                if insteek and sum(h for _, h in dims) * scale <= avail:
+                    use_cuts = False  # een stuk niet over twee bladzijden
                 if regel:
                     # Samen met het eerste systeem op dezelfde bladzijde.
                     sh0 = dims[0][1]
@@ -2567,7 +2647,13 @@ def _build_pagina_pdf(
             if not flow.items:
                 continue
             part = work / f"flow-{i}.pdf"
-            _compose_flow_svg(flow, part, work=work / f"svg-{i}", stand=stand)
+            _compose_flow_svg(
+                flow,
+                part,
+                work=work / f"svg-{i}",
+                stand=stand,
+                insteek=is_insteekblad(out),
+            )
             parts.append(part)
         for meting in METINGEN[eerste_meting:]:
             meting["dest"] = out
@@ -2661,6 +2747,7 @@ def _build_translit_pagina_pdfs(
                     work=work / f"svg-{i}",
                     translit_modus=modus,
                     stand=stand,
+                    insteek=is_insteekblad(md_path),
                 )
                 parts.append(part)
             for meting in METINGEN[eerste_meting:]:
