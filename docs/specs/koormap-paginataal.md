@@ -154,6 +154,10 @@ horen bij het **buitenste** `bieb … /bieb`-blok.
 | Meerdere blokken | Op één pagina mogen meerdere `bieb`-blokken staan, elk met eigen `id`.            |
 | Overige Markdown | Koppen, tekst en shortcodes die géén onderdeel zijn, blijven gewone paginainhoud. |
 
+Een blok zonder sluitende `/bieb` (meestal: de `/` in `/>}}` vergeten bij de
+korte vorm) is een fout: `pdf.cmd` stopt met regelnummer en oplossing. Tekst en
+shortcodes binnen `<!-- … -->` komen niet in de PDF.
+
 ### 5.3 Onderdelen (met of zonder `bieb`-prefix)
 
 Twee schrijfwijzen zijn **gelijkwaardig** wanneer er een openstaande
