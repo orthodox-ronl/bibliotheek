@@ -9,11 +9,11 @@ aliases:
 
 # Coria-.mxl en SVG maken
 
-**Let op (CI-regel):** de Coria-`.mxl` en de scherm-SVG van een `.mscz` maakt normaal de workflow
-«Producten in CI» op GitHub, niet je pc; het resultaat komt als pull request die je zelf merget
-(zie [Pc en GitHub](../../start/producten-pc-en-github/)). Lokaal slaat `products --kinds mscz` ze over en meldt `check`
-«wacht op CI». Wil je het toch lokaal: `--force-musescore` of `BIEB_MUSESCORE_LOKAAL=1`. Waar deze pagina
-hieronder lokaal draaien noemt, geldt dat dus als uitzondering.
+**Let op:** een `.mscz` is geen gewone catalogus-bron meer. Het plaatje op de site tekent de eigen
+muziekrenderer uit een `.mvsa`; zet een `.mscz` daarom om met `mscz mvsa` (MuseScore op je pc) en bewaar het
+origineel in `input\archief-bronnen`. Een `.mscz.svg` wordt niet meer gemaakt (alleen een handgemaakt
+print-blad houdt zijn `.print.mscz.svg`). De Coria-`.mxl` van een `.mscz` maakt `fix` op je eigen pc, met MuseScore.
+Zie [Pc en GitHub](../../start/producten-pc-en-github/).
 
 **Werktraject** (waartoe, criteria, CI):
 [Basispartituur](/handleiding/werktrajecten/basispartituur/).
@@ -33,7 +33,6 @@ sibling-bestanden maken (de blad-PDF is iets anders: [pdf](../../scripts/pdf/)):
 
 | Bestand | Rol |
 | --- | --- |
-| `{stam}.mscz.svg` | Notatie op het **scherm** |
 | `{stam}.mscz.mxl` | MusicXML voor **Coria** (online oefenen) |
 
 De herkomst staat in `*.products-meta.json`, zodat `check` kan zien of MXL/SVG
@@ -92,8 +91,7 @@ scripts\products.cmd --kinds mscz content-source
 ```
 
 3. In die catalogus-map horen naast de `.mscz` ook
-   `trisagion-8a-nederlands-hemelum.mscz.mxl` en
-   `trisagion-8a-nederlands-hemelum.mscz.svg` (zelfde stam).
+   `trisagion-8a-nederlands-hemelum.mscz.mxl` (zelfde stam).
 
 4. Open de SVG even (bijvoorbeeld in je browser): is de notatie
    volledig en leesbaar?
@@ -119,8 +117,8 @@ scripts\products.cmd --kinds mscz content-source
 
 ## Klaar als
 
-In de catalogus liggen `.mscz`, `.mscz.mxl` en `.mscz.svg` met dezelfde
-publicatiestam; de SVG ziet er basispartituur-achtig uit; je kunt door naar
+In de catalogus liggen `.mscz` en `.mscz.mxl` met dezelfde
+publicatiestam; je kunt door naar
 [catalogus en koormap](../../publiceren/bladermap/).
 
 {{< navbuttons "Volgende: afgeleiden|/handleiding/mscz/afgeleiden/" >}}

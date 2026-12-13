@@ -279,7 +279,7 @@ Een {{< formaat "pdf" "partituur-PDF" >}} voor jezelf. Geen onderdeel van de sit
 Opties: `-o`, `--musescore`.
 {{< /commando >}}
 {{< commando "vsa audio" "maakt een beluisterbestand" >}}
-Maakt {{< formaat "mp3" >}}, {{< formaat "ogg" >}} of {{< formaat "wav" >}}; MuseScore is nodig.
+Maakt {{< formaat "mp3" >}}, {{< formaat "ogg" >}} of {{< formaat "wav" >}} met de eigen audio-generator; MuseScore is niet nodig.
 
 ```cmd
 vsa audio lied.vsa --format mp3
@@ -321,7 +321,7 @@ Opties: `--force`, `--dry-run`. In de bibliotheek gebruik je `scripts\products.c
 Opties van dat script: `--only-missing`, `--only-stale`, `--force`, `--dry-run`, `--verbose`.
 {{< /commando >}}
 {{< commando "scripts\check.cmd --strict" "controleert producten en bouwt de site" >}}
-Schrijft zelf geen producten; meldt wat ontbreekt. "wacht op CI" is geen fout.
+Schrijft zelf geen producten; meldt wat ontbreekt. Een blad-pdf die de Pages-bouw nog moet maken ("wacht op CI") is geen fout.
 {{< /commando >}}
 {{< commando "scripts\frontmatter-canoniek.cmd" "zet de frontmatter in de canonieke vorm" >}}
 Opties: `--check` (alleen kijken), `--in-place` (bestand wijzigen).
@@ -338,7 +338,7 @@ bibliotheek [Scripts](../../scripts/).
 | {{< formaat "vsa-svg" >}} | `vsa svg` | Geen lettergreepstreepjes op het plaatje |
 | {{< formaat "vsa-mvsa" >}} | `vsa mvsa` | Schets; formule bepaald door `template`, `formule` of `soort` + `toon` |
 | {{< formaat "mxl" "MusicXML" >}} | `vsa mxl` | Zingdeling hoort in de bron |
-| {{< formaat "mp3" "Audio" >}} | `vsa audio` | MuseScore nodig |
+| {{< formaat "mp3" "Audio" >}} | `vsa audio` | eigen generator |
 | {{< formaat "pdf" "PDF" >}} | `vsa pdf` | Los gereedschap |
 | {{< formaat "mvsa-vsa" "Terug uit .mvsa" >}} | `mvsa vsa --voice` | Een stem; regels E1-E6 |
 

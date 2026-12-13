@@ -10,9 +10,8 @@ import check_mvsa_products as check
 from check_fixlist import collect_items
 
 
-@mock.patch.dict("os.environ", {"CI": "true"})  # in CI meldt check svg-issues wel
 def test_check_one_reports_missing_sectie_when_meta_ok(tmp_path: Path) -> None:
-    """Meta voor hele-stuk-producten mag sectie-SVG/from-ir niet verbergen."""
+    """Meta voor hele-stuk-producten mag sectie-from-ir niet verbergen."""
     leaf = tmp_path / "content-source" / "catalogus" / "z" / "v" / "u"
     leaf.mkdir(parents=True)
     mvsa = leaf / "lied.mvsa"
@@ -35,7 +34,6 @@ def test_check_one_reports_missing_sectie_when_meta_ok(tmp_path: Path) -> None:
         )
 
     kinds = {i.kind for i in status.issues}
-    assert "missing_sectie_svg" in kinds
     assert "missing_sectie_from_ir" in kinds
     assert not status.ok
 

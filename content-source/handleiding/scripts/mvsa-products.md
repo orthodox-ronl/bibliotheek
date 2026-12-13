@@ -23,7 +23,6 @@ koorleden en de site gebruiken:
 | Product | Bestand | Waartoe |
 | --- | --- | --- |
 | Coria-MXL | `{stam}.mvsa.mxl` | Afspelen / Coria-contract |
-| Koormap-SVG | `{stam}.mvsa.svg` | Standaard scherm-SVG; `check` eist dit niet als from-ir er is |
 | Inzet-MusicXML | `{stam}.mvsa.from-ir.musicxml` | Bron voor de knop Inzet (beginnoten) |
 
 Het script schrijft herkomstinformatie (`vsa-source-sha256`,
@@ -47,10 +46,9 @@ de meta-hashes bij. Optionele A4-PDF nog via `mvsa pdf` (layout
 `partituur`, catalogus-id uit het bladermap-pad). Geen fork van
 VSA-tooling-exportlogica.
 
-De notenplaatjes (SVG, ook transliteratie en secties) maakt de CI; `.mxl` en from-ir maak je lokaal en
-commit je met de bron (zie [Pc en GitHub](/handleiding/start/producten-pc-en-github/)). Zonder
-MuseScore vernieuwt het script `.mxl` en from-ir (`--skip-svg`)
-en meldt het ontbrekende PDF’s en SVG’s.
+Notenplaatjes (ook transliteratie en secties) maakt dit script niet: de eigen muziekrenderer tekent ze
+bij het bouwen. `.mxl` en from-ir maak je lokaal en commit je met de bron (zie
+[Pc en GitHub](/handleiding/start/producten-pc-en-github/)). Het script heeft geen MuseScore nodig.
 
 # OPTIONS
 
@@ -68,11 +66,10 @@ scripts\products.cmd --kinds mvsa content-source\catalogus\ektinia\vrede\hemelum
 
 # WHEN
 
-Als een catalogus-`.mvsa` klaar is voor Coria, schermpartituur
-(Inzet) en eventueel koormap-SVG, of als `check --strict` meldt dat
+Als een catalogus-`.mvsa` klaar is voor Coria en schermpartituur
+(Inzet), of als `check --strict` meldt dat
 `.mvsa.mxl` / `.from-ir.musicxml`
-ontbreekt of verouderd is. Ontbrekende `.mvsa.svg` is geen fout zolang
-from-ir geldig is.
+ontbreekt of verouderd is.
 
 # SEE ALSO
 

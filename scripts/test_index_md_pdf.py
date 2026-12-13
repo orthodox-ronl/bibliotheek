@@ -675,39 +675,31 @@ def test_build_one_voorzien_without_bieb(tmp_path, monkeypatch) -> None:
     assert "Voorzien" in pymupdf.open(out)[0].get_text()
 
 
-def test_export_blad_svgs_mscz_uses_mscz_cli(tmp_path, monkeypatch) -> None:
-    source = tmp_path / "lied.mscz"
+def test_export_blad_svgs_weigert_musescore_bronnen(tmp_path) -> None:
+    """De pdf-bouw exporteert geen MuseScore-plaatjes meer voor .mvsa/.mscz."""
+    import pytest
+
+    for naam in ("lied.mscz", "lied.mvsa"):
+        source = tmp_path / naam
+        source.write_bytes(b"fake")
+        dest = tmp_path / f"{naam}.svg"
+        dest.write_text("<svg/>", encoding="utf-8")
+        with pytest.raises(RuntimeError, match="eigen muziekrenderer"):
+            pp.export_blad_svgs(source, dest)
+        # Het bestaande plaatje mag er niet door verdwijnen.
+        assert dest.is_file()
+
+
+def test_resolve_svgs_gebruikt_bestaand_printplaatje_ook_als_stempel_afwijkt(
+    tmp_path: Path,
+) -> None:
+    source = tmp_path / "lied.print.mscz"
     source.write_bytes(b"fake")
-    dest = tmp_path / "out.svg"
-    calls: list[list[str]] = []
-
-    def fake_call(cmd: list[str], cwd: str | None = None) -> None:
-        calls.append(list(cmd))
-        dest.write_text("<svg/>", encoding="utf-8")
-
-    monkeypatch.setattr(pp, "_mscz_cli", lambda: ["mscz"])
-    monkeypatch.setattr(pp.subprocess, "check_call", fake_call)
-    pages = pp.export_blad_svgs(source, dest)
-    assert pages == [dest]
-    assert calls[0][:2] == ["mscz", "svg"]
-    assert str(source) in calls[0]
-
-
-def test_export_blad_svgs_mvsa_uses_mvsa_cli(tmp_path, monkeypatch) -> None:
-    source = tmp_path / "lied.mvsa"
-    source.write_text("x", encoding="utf-8")
-    dest = tmp_path / "out.svg"
-    calls: list[list[str]] = []
-
-    def fake_call(cmd: list[str], cwd: str | None = None) -> None:
-        calls.append(list(cmd))
-        dest.write_text("<svg/>", encoding="utf-8")
-
-    monkeypatch.setattr(pp, "_mvsa_cli", lambda: ["mvsa"])
-    monkeypatch.setattr(pp.subprocess, "check_call", fake_call)
-    pp.export_blad_svgs(source, dest, compact=True)
-    assert calls[0][:2] == ["mvsa", "svg"]
-    assert "--compact" in calls[0]
+    product = tmp_path / "lied.print.mscz.svg"
+    product.write_text("<svg/>", encoding="utf-8")
+    pp.stamp_sibling_svg(source, product)
+    source.write_bytes(b"gewijzigd")  # stempel klopt nu niet meer
+    assert pp.resolve_svgs_for_pdf(source, tmp_path, uv_id="a/b") == [product]
 
 
 def test_resolve_svgs_prefers_product(tmp_path: Path) -> None:

@@ -44,7 +44,7 @@ commando’s en mappen kloppen.
 
 | Extensie | In het kort | Wat jij ermee doet |
 | --- | --- | --- |
-| basispartituur-`.mscz` | MuseScore 4-bestand; bron voor Coria en scherm-SVG | Openen, nakijken, opslaan; daarna `scripts\layout.cmd`; afgeleiden `{stam}.mscz.mxl` / `{stam}.mscz.svg` |
+| basispartituur-`.mscz` | MuseScore 4-bestand; bron voor Coria | Openen, nakijken, opslaan; daarna `scripts\layout.cmd`; afgeleide `{stam}.mscz.mxl`. Voor het plaatje op de site zet je hem om naar `.mvsa` (`mscz mvsa`) |
 | handmatig `.mscz` | Zelfde soort MuseScore-bestand, map met `manueel: true` | Alleen in MuseScore bewerken; PDF handmatig; geen automatische publicatiecontrole — zie [Publicatiecontrole](../publicatiecontrole/) |
 | `.mxl` / `.mvsa.mxl` / `.mscz.mxl` | Samengeperste MusicXML (**afgeleide**) | Naar Coria; of (na opkuisen) als start voor een nieuwe basispartituur. Nooit roundtrip: `.mscz` → `.mxl` → weer `.mscz` gooit de layout weg. |
 | `index.md.pdf` | Blad-PDF | **Download-icoon** in de nav; zie [pdf](/handleiding/scripts/pdf/) |
@@ -107,7 +107,7 @@ Pijplijnen: [Werktrajecten](/handleiding/werktrajecten/).
 
 Je kunt een mail “hier is de Capella” vertalen naar: input in
 `input\capella\`, later een basispartituur-`.mscz` in de catalogus, plus
-`{stam}.mscz.mxl` en `{stam}.mscz.svg` — slot-pagina met `bieb`. Voor een
+`{stam}.mscz.mxl` (of liever omgezet naar `.mvsa`) — slot-pagina met `bieb`. Voor een
 handmatig MuseScore-blad: `{stam}.mscz` + handmatige PDF (+
 `manueel: true`) in de catalogus, slot-pagina in de koormap.
 Voor een eenstemmige VSA: `.vsa` plus `.vsa.svg` (en met zetting `.vsa.mvsa`) via `products --kinds vsa` (daarna `check`).

@@ -343,37 +343,26 @@ def test_products_geeft_force_musescore_door() -> None:
     assert "--force-musescore" in inspect.getsource(products.main)
 
 
-class TestCiMaaktMuseScore:
-    def test_lokaal_slaat_mscz_en_mvsa_over_import_en_audio_niet(self) -> None:
+class TestCiMaaktGeenMuseScore:
+    def test_alleen_pdf_wacht_op_de_ci(self) -> None:
         import ci_producten as cp
         from unittest import mock
 
-        with mock.patch.dict("os.environ", {"CI": "", "BIEB_MUSESCORE_LOKAAL": ""}):
-            assert cp.ci_maakt("mscz")
-            assert cp.ci_maakt("mvsa")
-            assert not cp.ci_maakt("audio")
-            assert not cp.ci_maakt("import")
-            assert not cp.ci_maakt("mvsa", force=True)
-        with mock.patch.dict("os.environ", {"CI": "true"}):
-            assert not cp.ci_maakt("mscz")
-        with mock.patch.dict("os.environ", {"CI": "", "BIEB_MUSESCORE_LOKAAL": "1"}):
-            assert not cp.ci_maakt("mscz")
+        with mock.patch.dict("os.environ", {"CI": "", "BIEB_PDF_LOKAAL": ""}):
+            for soort in ("mscz", "mvsa", "audio", "import"):
+                assert not cp.ci_maakt(soort)
+            assert cp.ci_maakt("pdf")
 
-    def test_splits_issues_alleen_ci_issues(self) -> None:
+    def test_splits_issues_laat_niet_pdf_ongemoeid(self) -> None:
         import ci_producten as cp
         from unittest import mock
         from types import SimpleNamespace as NS
 
-        iss = [NS(kind="stale_svg"), NS(kind="stale_mxl"), NS(kind="meta_stale")]
+        iss = [NS(kind="stale_mxl"), NS(kind="meta_stale")]
         with mock.patch.dict("os.environ", {"CI": ""}):
-            blijft, wacht = cp.splits_issues("mvsa", iss)
-            assert [i.kind for i in wacht] == ["stale_svg"]
-            assert len(blijft) == 2
-            blijft, wacht = cp.splits_issues("mscz", iss)
-            assert len(wacht) == 3
-        with mock.patch.dict("os.environ", {"CI": "true"}):
-            blijft, wacht = cp.splits_issues("mscz", iss)
-            assert (len(blijft), len(wacht)) == (3, 0)
+            for soort in ("mvsa", "mscz"):
+                blijft, wacht = cp.splits_issues(soort, iss)
+                assert (len(blijft), len(wacht)) == (2, 0)
 
 
 class TestPdfDoorCi:

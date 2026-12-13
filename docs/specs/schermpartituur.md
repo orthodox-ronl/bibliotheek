@@ -8,8 +8,8 @@ Doel: beheerders en bouwers toetsen dezelfde checklist; QA vóór
 **Eén pakket voor beide schermgeneratoren:** de VSA-SVG naast de bron én de
 **eigen muziekrenderer** van VSA-tooling (`mvsa svg --engine eigen`,
 Score-IR → SVG) met de standen **Noten** en **Noten + VSA**, geschakeld via het
-**{}**-menu (§2.1). MuseScore-SVG's (`.mvsa.svg`, `.mscz.svg`) worden nog
-gemaakt, maar staan niet meer op de site; alleen een handmatig print-blad wel. Semantiek +
+**{}**-menu (§2.1). MuseScore-SVG's (`.mvsa.svg`, `.mscz.svg`) worden niet meer
+gemaakt (besluit 2026-12-11; de CI installeert geen MuseScore meer); alleen een handmatig print-blad staat nog op de site. Semantiek +
 deze lookregels zijn bindend; pixel-perfecte gelijkheid tussen de ketens is
 dat niet (besluit 2). De regels voor cues, maatverdeling en wit (§4.2–4.3)
 zijn ontleend aan wat de muziekrenderer doet (O2, O3, O6, O7).
@@ -222,6 +222,16 @@ sitebreed in `localStorage` (waarden en bestandsnamen: `latn` =
 Latijns schrift, `cyrl` = Cyrillisch schrift). Bouwen: `products --kinds vsa` /
 `mvsa` + `pdf.cmd`. (``.mscz`` als notatiebron krijgt via
 bibliotheek-products **geen** translit-SVG-siblings.)
+
+**Richting niet beschikbaar.** Een knop is alleen aan te zetten als minstens
+één stuk op de pagina in die richting een translit-plaatje heeft (dezelfde
+telling als voor de translit-PDF's). Anders staat de knop doorgekruist, met
+een stippelrand en de reden in de uitleg (op een aanraakscherm: tik). Zijn
+beide richtingen niet beschikbaar, dan staat er één doorgekruiste knop
+**Translit**; bij een handgemaakt blad of een vast schrift
+(`schrift=`) noemt de uitleg dat. De bewaarde keuze
+van de bezoeker blijft behouden en geldt weer op een pagina waar de richting
+wel bestaat. Regressie: `tests/ui/test_transliteratie.py`.
 
 **Vorm per bronsoort:** bij `.vsa` vervangt de transliteratie in
 `.translit-latn.svg` / `.translit-cyrl.svg` de brontekst (geen tweede regel;
@@ -470,7 +480,7 @@ Repro-voorbeeld volta: catalogus
 
 | Eis        | Toelichting                                                                                                                                                                                                                                                                                                                |
 | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Bron       | Sibling `{stam}.vsa.svg` (preferred); legacy bladermap-SVG alleen zolang de sibling ontbreekt. `{stam}.mvsa.svg` / `.mscz.svg` worden nog gemaakt (CI), maar niet getoond. |
+| Bron       | Sibling `{stam}.vsa.svg` (preferred); legacy bladermap-SVG alleen zolang de sibling ontbreekt. `{stam}.mvsa.svg` / `.mscz.svg` bestaan niet meer. |
 | Rol        | De stand *VSA* (§2.1). Een handmatig print-blad (`….print.mscz.svg`) is de enige MuseScore-SVG op de site.                                                                                                                                                                                                                        |
 | Look       | Zelfde pakket als §4 (titel/chrome uit, Source Sans 3, maatnummers, cues, speelplan-nav). Export: VSA-tooling layout `muziek` / MuseScore 4. Cues, maatverdeling en wit volgen §4.2–4.3. |
 | Kolom      | Breedte volgt de contentkolom; geen horizontale overflow buiten de kolom op oefenhoek-pagina’s (`overflow-x` begrensd).                                                                                                                                                                                                    |
@@ -485,7 +495,7 @@ gap-audit: VSA-tooling
 
 **Steekproef (S8 / schermstand):** catalogus `alleluia/toon-8-kiev/groningen` —
 standaard **Noten** (muziekrenderer); via {} kun je **Noten + VSA** kiezen.
-Om met MuseScore te vergelijken: open de sibling `.mvsa.svg` zelf.
+Om met MuseScore te vergelijken: `mvsa svg --engine musescore` (los gereedschap, geen product).
 
 Als MuseScore een §4-regel die **wel** voor beide ketens bindend is nog
 niet haalt: documenteer de gap of open een VSA-tooling-ticket — versoepel

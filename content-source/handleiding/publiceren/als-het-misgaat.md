@@ -162,8 +162,8 @@ catalogus-map + `index.md`, of corrigeer het id in het koormap-slot.
 
 ## Hugo-waarschuwing: SVG ontbreekt
 
-Shortcode `bieb` toont `{stam}.vsa.svg` of `{stam}.mvsa.svg` naast de
-bron. Ontbreekt die sibling, dan noemt de waarschuwing ook het
+Shortcode `bieb` toont `{stam}.vsa.svg` naast een `.vsa`-bron (een `.mvsa`
+tekent de eigen muziekrenderer). Ontbreekt die sibling, dan noemt de waarschuwing ook het
 legacy-pad `static\vsa\bladermap\…`.
 
 ```cmd

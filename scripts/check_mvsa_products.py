@@ -1,4 +1,4 @@
-"""Controleer bibliotheek-``.mvsa`` vs MXL/SVG/from-ir.
+"""Controleer bibliotheek-``.mvsa`` vs MXL/from-ir (en VSA-weergave op verzoek).
 
 Product-``.mvsa.pdf`` niet meer verplicht. Slaat import-siblings
 ``*.mscz.mvsa`` over. Schrijft ``data/mvsa-product-status.json``.
@@ -23,7 +23,6 @@ from product_meta import (
     SOURCE_KIND_MVSA,
     read_from_ir_musicxml_stamp,
     read_mxl_stamp,
-    read_svg_stamp,
     source_sha256,
 )
 from street_meta import issues_from_meta_or
@@ -32,11 +31,9 @@ from fix_cmds import products_fix_cmd
 from sync_mvsa_products import (
     DEFAULT_ROOT,
     _MVSA_META_KEYS,
-    _stamp_ok_from_ir,
     collect_mvsa,
     product_from_ir_musicxml_for_mvsa,
     product_mxl_for_mvsa,
-    product_svg_for_mvsa,
 )
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -142,68 +139,7 @@ def _stamp_issues(mvsa: Path, digest: str) -> list[Issue]:
         label="from-ir MusicXML",
         read_stamp=read_from_ir_musicxml_stamp,
     )
-    # Scherm: .mvsa.svg is de standaard; from-ir (Inzet-knop) zonder SVG — niet verplicht als
-    # from-ir met geldige herkomststempel aanwezig is (o.a. multipagina-stukken).
-    svg = product_svg_for_mvsa(mvsa)
-    if _stamp_ok_from_ir(from_ir, digest):
-        if svg.is_file():
-            _check_stamped_product(
-                issues,
-                path=svg,
-                digest=digest,
-                missing_kind="missing_svg",
-                missing_detail="Koormap-SVG ontbreekt naast de .mvsa",
-                unstamped_kind="unstamped_svg",
-                stale_kind="stale_svg",
-                label="SVG",
-                read_stamp=read_svg_stamp,
-            )
-    else:
-        _check_stamped_product(
-            issues,
-            path=svg,
-            digest=digest,
-            missing_kind="missing_svg",
-            missing_detail=(
-                "Koormap-SVG ontbreekt naast de .mvsa "
-                "(en geen bruikbare .from-ir.musicxml)"
-            ),
-            unstamped_kind="unstamped_svg",
-            stale_kind="stale_svg",
-            label="SVG",
-            read_stamp=read_svg_stamp,
-        )
     return issues
-
-
-def _append_svg_issues(issues: list[Issue], mvsa: Path, digest: str) -> None:
-    """svg en translit-svg staan niet (altijd) in de sidecar-sleutels.
-
-    Zelfde regels als ``sync_mvsa_products`` (``svg_fresh``/``translit_svgs_fresh``),
-    zodat check en plan niet uit elkaar lopen.
-    """
-    from sync_mvsa_products import svg_fresh
-    from translit_svg_products import translit_modi_for_source, translit_svgs_fresh
-
-    from sync_mvsa_products import mvsa_svg_outputs
-
-    if not mvsa_svg_outputs(mvsa):
-        issues.append(
-            Issue(
-                "missing_svg",
-                _rel(product_svg_for_mvsa(mvsa)),
-                "SVG ontbreekt (nodig voor de blad-PDF's; de CI maakt hem)",
-            )
-        )
-    elif not svg_fresh(mvsa, digest):
-        svg = product_svg_for_mvsa(mvsa)
-        issues.append(
-            Issue("stale_svg", _rel(svg), "SVG ouder dan bron (herkomststempel/sidecar)")
-        )
-    if translit_modi_for_source(mvsa) and not translit_svgs_fresh(mvsa, digest):
-        issues.append(
-            Issue("stale_svg", _rel(mvsa), "translit-SVG ouder dan bron of onvolledig")
-        )
 
 
 def _append_sectie_issues(
@@ -212,35 +148,14 @@ def _append_sectie_issues(
     digest: str,
     refs: dict[str, set[str]],
 ) -> None:
-    """Sectie-producten alleen als ergens ``bieb id=\"…@sectie\"`` staat."""
-    from catalogus_sectie import (
-        product_from_ir_for_sectie,
-        product_svg_for_sectie,
-    )
+    """Sectie-from-ir alleen als ergens ``bieb id=\"…@sectie\"`` staat."""
+    from catalogus_sectie import product_from_ir_for_sectie
     from ensure_bibliotheek_id import id_from_catalogus_path
-    from translit_svg_products import (
-        product_translit_svg,
-        translit_modi_for_source,
-    )
 
     bib = id_from_catalogus_path(mvsa)
     if not bib:
         return
     for sectie in sorted(refs.get(bib, ())):
-        _check_stamped_product(
-            issues,
-            path=product_svg_for_sectie(mvsa, sectie),
-            digest=digest,
-            missing_kind="missing_sectie_svg",
-            missing_detail=(
-                f"Sectie-SVG (.mvsa@{sectie}.svg) ontbreekt "
-                f"(gerefereerd in bieb-id)"
-            ),
-            unstamped_kind="unstamped_sectie_svg",
-            stale_kind="stale_sectie_svg",
-            label=f"SVG @{sectie}",
-            read_stamp=read_svg_stamp,
-        )
         _check_stamped_product(
             issues,
             path=product_from_ir_for_sectie(mvsa, sectie),
@@ -255,22 +170,6 @@ def _append_sectie_issues(
             label=f"from-ir @{sectie}",
             read_stamp=read_from_ir_musicxml_stamp,
         )
-        for modus in translit_modi_for_source(mvsa):
-            path = product_translit_svg(mvsa, modus, sectie)
-            _check_stamped_product(
-                issues,
-                path=path,
-                digest=digest,
-                missing_kind="missing_sectie_translit_svg",
-                missing_detail=(
-                    f"Sectie-translit-SVG ({path.name}) ontbreekt "
-                    f"(gerefereerd in bieb-id)"
-                ),
-                unstamped_kind="unstamped_sectie_translit_svg",
-                stale_kind="stale_sectie_translit_svg",
-                label=f"translit-{modus} @{sectie}",
-                read_stamp=read_svg_stamp,
-            )
 
 
 def _append_weergave_issues(issues: list[Issue], mvsa: Path) -> None:
@@ -312,15 +211,8 @@ def check_one(
         stamp_issues=lambda: _stamp_issues(mvsa, digest),
         issue_cls=Issue,
     )
-    if not issues:
-        _append_svg_issues(issues, mvsa, digest)
     _append_sectie_issues(issues, mvsa, digest, refs)
     _append_weergave_issues(issues, mvsa)
-    from ci_producten import WACHT_OP_CI, splits_issues
-
-    issues, wacht = splits_issues("mvsa", issues)
-    if wacht:
-        WACHT_OP_CI.append(_rel(mvsa))
     return FolderStatus(
         dir=_bladermap_key(mvsa),
         source=_rel(mvsa),
@@ -384,20 +276,12 @@ def main() -> int:
     write_status_json(statuses)
     bad = [s for s in statuses if not s.ok]
     from check_report import print_check_findings
-    from ci_producten import WACHT_OP_CI
-
-    if WACHT_OP_CI:
-        print(
-            f"MVSA-producten: {len(WACHT_OP_CI)} bron(nen) met MuseScore-producten "
-            "die de CI maakt (geen lokale fout)."
-        )
-
     print_check_findings(
         headline=(
             f"MVSA-producten: {len(statuses) - len(bad)} ok, {len(bad)} probleem "
             f"({_rel(STATUS_PATH)})"
         ),
-        what="Controle: of .mvsa-afgeleiden (mxl/svg/…) bij de bron passen",
+        what="Controle: of .mvsa-afgeleiden (mxl/from-ir) bij de bron passen",
         bad=bad,
         fix_page=FIX_PAGE,
     )

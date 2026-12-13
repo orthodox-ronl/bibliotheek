@@ -52,9 +52,9 @@ eist de translit-PDF’s nog niet; wél de basis-`index.md.pdf`.
 Dit commando hoort niet bij `products` of `products --kinds all`. Voor de
 site hoef je het niet zelf te draaien: GitHub bouwt de blad-PDF's met
 dezelfde code (zie [Op de site](#op-de-site)). **Volgorde:** eerst catalogus-siblings vernieuwen met
-[products](../products/) (`.mvsa.svg` / `.vsa.svg` / `.mscz.svg` en
-eventuele translit-SVG’s), daarna pas `pdf.cmd`. Zo gebruikt de
-pagina-PDF de verse product-SVG’s. Ontbreekt of is een sibling-SVG
+[products](../products/) (`.vsa.svg` en eventuele translit-SVG’s), daarna pas `pdf.cmd`. Zo gebruikt de
+pagina-PDF de verse product-SVG’s. Partituren (`.mvsa`) tekent de eigen muziekrenderer zelf; een
+handgemaakt print-blad (`.print.mscz.svg`) gebruikt `pdf.cmd` zoals het is. Ontbreekt of is een sibling-SVG
 verouderd (herkomststempel past niet bij de bron), dan exporteert
 `pdf.cmd` die SVG nog lokaal opnieuw — dat is noodhulp, geen vervanging
 van `products`. Gewijzigde koormap-`index.md` meenemen na een git-edit:
@@ -121,8 +121,8 @@ map (recursief alle `index.md`). Korte paden mogen (`hemelum\…`,
 `pdf-bijelkaar` betekent: streef naar **één A4** voor de inhoud van dat blok.
 Daarvoor exporteert de pijplijn de muziek in dat blok opnieuw met VSA-tooling
 **`--compact`** (dichtere systeemafstand en marges), en zet koppen uit de
-Markdown bij de notatie. De canonieke catalogus-`.mvsa.pdf` / `.mvsa.svg`
-blijven het losse oefenblad zonder die compact-override. Zie de specificatie
+Markdown bij de notatie. De canonieke catalogus-`.mvsa.pdf`
+blijft het losse oefenblad zonder die compact-override. Zie de specificatie
 `docs\specs\koormap-paginataal.md` (§9).
 
 **Afspraak (org):** kale muziek = SVG zonder catalogus-/titel-chrome;

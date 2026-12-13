@@ -111,11 +111,9 @@ bouw (`build`, `serve`, `check`, Pages-CI) onder `static/scherm/` — niet in
 git. Sibling ``.mvsa.from-ir.musicxml`` (plus ``.mvsa.score-ir.json``) via
 ``products --kinds mvsa`` blijft bestaan als bron voor de knop **Inzet**.
 Shortcode `muziek` / partial `bieb-score` toont bij een `.mvsa` standaard
-*Noten* (eigen muziekrenderer); de MuseScore-SVG (`.mvsa.svg`) is een keuze in
-het {}-menu. Lookafspraken (cues, titels, keten):
+*Noten* (eigen muziekrenderer). Er is geen MuseScore-SVG (`.mvsa.svg`) meer. Lookafspraken (cues, titels, keten):
 [schermpartituur.md](specs/schermpartituur.md).
-`check` eist ``.mvsa.svg`` **niet** wanneer from-ir met geldige
-herkomststempel aanwezig is. Na nieuwe from-ir-siblings lokaal:
+Na nieuwe from-ir-siblings lokaal:
 koormap-pagina’s even herbouwen (serve herstarten of de betreffende
 `index.md` aanraken) als je nog PDF ziet.
 

@@ -37,7 +37,6 @@ from typing import Callable
 from catalogus_sectie import (
     collect_sectie_refs,
     product_from_ir_for_sectie,
-    product_svg_for_sectie,
 )
 from cli_help import make_parser
 from cli_style import atomic_write_json, configure_stdio, error, info, note, ok, work
@@ -47,11 +46,6 @@ from product_kind import REPO_ROOT
 from product_meta import GENERATOR_MVSA, SOURCE_KIND_MVSA, stamp_svg, utc_now_iso
 from product_regen import RegenPolicy
 import sync_mvsa_products as mvsa_producten
-from translit_svg_products import (
-    export_one_translit_svg,
-    product_translit_svg,
-    translit_modi_for_source,
-)
 
 POORT = 18732
 PAUZE_SECONDEN = 2.0
@@ -186,28 +180,15 @@ class Proef:
         """
         digest = mvsa_producten.source_sha256(bron)
         slots = mvsa_producten.KIND.slots_for(bron, RegenPolicy(invalid=False))
-        modi = translit_modi_for_source(bron)
         uit: dict[str, tuple] = {}
         for index, slot in enumerate(slots):
             if slot.exists and slot.stamp_ok:
                 continue
-            if modi and index == 3:
-                for modus in modi:
-                    naam = product_translit_svg(bron, modus).name
-                    uit[naam] = ("slot", index, slot.needs_musescore)
-            else:
-                uit[slot.path.name] = ("slot", index, slot.needs_musescore)
+            uit[slot.path.name] = ("slot", index, slot.needs_musescore)
         for sectie in sorted(secties):
-            svg = product_svg_for_sectie(bron, sectie)
-            if not mvsa_producten._stamp_ok_svg(svg, digest):
-                uit[svg.name] = ("sectie-svg", sectie, True)
             from_ir = product_from_ir_for_sectie(bron, sectie)
             if not mvsa_producten._stamp_ok_from_ir(from_ir, digest):
                 uit[from_ir.name] = ("sectie-ir", sectie, False)
-            for modus in modi:
-                pad = product_translit_svg(bron, modus, sectie)
-                if not mvsa_producten._stamp_ok_svg(pad, digest):
-                    uit[pad.name] = ("sectie-translit", (sectie, modus), True)
         return uit
 
     # --- maken -----------------------------------------------------------
@@ -232,19 +213,13 @@ class Proef:
                 need = [i in slot_nodig for i in range(max(slot_nodig) + 1)]
                 mvsa_producten.KIND.sync(kopie, need=need, dry_run=False)
             for naam, (soort, wat, _ms) in gevraagd.items():
-                if soort == "sectie-svg":
-                    mvsa_producten._run_mvsa_svg(kopie, section=wat)
-                elif soort == "sectie-ir":
+                if soort == "sectie-ir":
                     mvsa_producten._run_mvsa_score_ir_section(kopie, wat)
-                elif soort == "sectie-translit":
-                    export_one_translit_svg(kopie, wat[1], wat[0])
 
             gemaakt: dict[str, list[str]] = {}
             doelmap.mkdir(parents=True, exist_ok=True)
             for naam, (soort, wat, _ms) in gevraagd.items():
                 uitvoer = [kopie.parent / naam]
-                if naam == mvsa_producten.product_svg_for_mvsa(kopie).name:
-                    uitvoer = mvsa_producten.mvsa_svg_outputs(kopie)
                 bestanden: list[str] = []
                 for pad in uitvoer:
                     if not pad.is_file():

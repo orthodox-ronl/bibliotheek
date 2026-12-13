@@ -1,32 +1,29 @@
 """Maak siblings bij catalogus-``.mvsa``.
 
-Export per slot: ``mvsa mxl``, ``mvsa svg``, ``mvsa score-ir --musicxml`` (from-ir)
-(+ ``--musicxml`` voor from-ir) — geen atomair ``mvsa products`` (dat zou
-ook mp3/pdf/mscz meenemen). Translit-SVG’s (``.translit-latn.svg`` /
-``.translit-cyrl.svg`` / hybride ``.translit.svg``) via ``mvsa svg
---translit-modus`` / ``--translit``; Coria ``{bron}.translit.mxl`` via
-``mvsa mxl --translit-as-parts`` (§5a).
+Export per slot: ``mvsa mxl`` en ``mvsa score-ir --musicxml`` (from-ir) —
+geen atomair ``mvsa products`` (dat zou ook mp3/pdf/mscz meenemen). Coria
+``{bron}.translit.mxl`` via ``mvsa mxl --translit-as-parts`` (§5a).
+Er zijn geen MuseScore-plaatjes (``.mvsa.svg``, translit-svg) meer: het scherm
+en de blad-pdf tekenen met de eigen muziekrenderer (``build_scherm_svg.py``,
+``pdf_eigen.py``).
 Bibliotheek merget die keys in products-meta. Geen in-file
 versheidstempels (versheid = meta). A4-``.mvsa.pdf`` is geen verplicht
 product (blad = ``index.md.pdf``); PDF-export blijft voor optioneel herstel.
 
 Slaat ``input/``, ``manueel/manual`` en import-siblings ``*.mscz.mvsa``
-over. CI genereert niet — alleen ``check_mvsa_products``; vernieuw lokaal met
+over. Alleen ``check_mvsa_products`` controleert; vernieuw lokaal met
 ``scripts\\products.cmd --kinds mvsa``.
 """
 
 from __future__ import annotations
 
 import json
-import re
 import sys
 import tempfile
 from pathlib import Path
 from typing import Sequence
 
 from cli_style import check_call, detail
-
-_SVG_PAGE_RE = re.compile(r"-(\d+)\.svg$", re.IGNORECASE)
 
 from coria_mxl import require_no_spaces
 from catalogus_root import uiterlijk_id
@@ -48,35 +45,25 @@ from product_meta import (
     read_from_ir_musicxml_stamp,
     read_mxl_stamp,
     read_pdf_stamp,
-    read_svg_stamp,
     source_sha256,
     stamp_from_ir_musicxml,
     stamp_pdf,
-    stamp_svg,
     utc_now_iso,
 )
 from product_regen import RegenPolicy, list_source_paths, mxl_contract_ok
 from street_consumer_stamps import restamp_after_street_products
 import vsa_op_verzoek
 from street_meta import (
-    meta_has_svg_product,
-    meta_ok,
     stamp_ok_or_meta,
     write_products_meta,
 )
 from sync_import_mvsa import is_import_mvsa
 from sync_vsa_products import folder_is_handmatig
 from translit_svg_products import (
-    export_one_translit_svg,
-    restore_whole_piece_svg_meta,
     expects_translit_mxl,
     product_translit_mxl,
-    product_translit_svg,
     sync_translit_mxl,
-    sync_translit_svgs,
-    translit_modi_for_source,
     translit_mxl_fresh,
-    translit_svgs_fresh,
 )
 
 _MVSA_META_KEYS = {"mxl", "from-ir"}
@@ -92,33 +79,9 @@ def product_pdf_for_mvsa(mvsa: Path) -> Path:
     return mvsa.with_suffix(".mvsa.pdf")
 
 
-def product_svg_for_mvsa(mvsa: Path) -> Path:
-    """``naam.mvsa`` → ``naam.mvsa.svg``."""
-    return mvsa.with_suffix(".mvsa.svg")
-
-
-
-
 def product_from_ir_musicxml_for_mvsa(mvsa: Path) -> Path:
     """``naam.mvsa`` → ``naam.mvsa.from-ir.musicxml``."""
     return mvsa.with_suffix(".mvsa.from-ir.musicxml")
-
-
-def _svg_page_index(path: Path) -> int:
-    match = _SVG_PAGE_RE.search(path.name)
-    return int(match.group(1)) if match else 0
-
-
-def mvsa_svg_outputs(mvsa: Path) -> list[Path]:
-    """Bestaande scherm-SVG('s) bij een ``.mvsa`` (enkel of bladreeks)."""
-    dest = product_svg_for_mvsa(mvsa)
-    pages = sorted(
-        dest.parent.glob(f"{dest.stem}-*.svg"),
-        key=_svg_page_index,
-    )
-    if dest.is_file():
-        return [dest, *pages] if pages else [dest]
-    return pages
 
 
 def collect_mvsa(root: Path) -> list[Path]:
@@ -162,18 +125,6 @@ def _stamp_ok_pdf(pdf: Path, source_hash: str) -> bool:
     return stamp.get(FIELD_SOURCE_SHA, "") == source_hash
 
 
-def _stamp_ok_svg(svg: Path, source_hash: str) -> bool:
-    if not svg.is_file():
-        return False
-    stamp = read_svg_stamp(svg)
-    if stamp.get(FIELD_SOURCE_KIND, SOURCE_KIND_MVSA) not in {
-        "",
-        SOURCE_KIND_MVSA,
-    }:
-        return False
-    return stamp.get(FIELD_SOURCE_SHA, "") == source_hash
-
-
 def _stamp_ok_from_ir(path: Path, source_hash: str) -> bool:
     if not path.is_file():
         return False
@@ -186,28 +137,17 @@ def _stamp_ok_from_ir(path: Path, source_hash: str) -> bool:
     return stamp.get(FIELD_SOURCE_SHA, "") == source_hash
 
 
-def _svg_stamps_ok(mvsa: Path, digest: str) -> bool:
-    outs = mvsa_svg_outputs(mvsa)
-    if not outs:
-        return False
-    return all(_stamp_ok_svg(p, digest) for p in outs)
+def is_stale(mvsa: Path) -> tuple[bool, bool]:
+    """Return (need_mxl, need_from_ir).
 
-
-def is_stale(mvsa: Path) -> tuple[bool, bool, bool]:
-    """Return (need_mxl, need_svg, need_from_ir).
-
-    Product-PDF is geen sync-slot meer.
+    Product-PDF is geen sync-slot meer; een scherm-svg bestaat niet meer.
     """
     digest = source_sha256(mvsa)
     need_mxl = not _stamp_ok_mxl(product_mxl_for_mvsa(mvsa), digest)
     need_from_ir = not _stamp_ok_from_ir(
         product_from_ir_musicxml_for_mvsa(mvsa), digest
     )
-    # SVG optioneel als from-ir scherm dekt (geen MuseScore-SVG forceren).
-    need_svg = (not _svg_stamps_ok(mvsa, digest)) and (
-        not _stamp_ok_from_ir(product_from_ir_musicxml_for_mvsa(mvsa), digest)
-    )
-    return need_mxl, need_svg, need_from_ir
+    return need_mxl, need_from_ir
 
 
 def _run_mvsa_mxl(mvsa: Path) -> None:
@@ -225,34 +165,6 @@ def _run_mvsa_mxl(mvsa: Path) -> None:
     check_call(cmd, cwd=str(REPO_ROOT))
     if not mxl.is_file():
         raise RuntimeError(f"MXL ontbreekt na mvsa mxl: {mxl}")
-
-
-def _run_mvsa_svg(mvsa: Path, *, section: str | None = None) -> None:
-    """Scherm-``.mvsa.svg`` (of ``.mvsa@sectie.svg``) via ``mvsa svg``."""
-    from catalogus_sectie import product_svg_for_sectie
-
-    svg = (
-        product_svg_for_sectie(mvsa, section)
-        if section
-        else product_svg_for_mvsa(mvsa)
-    )
-    cmd = [
-        sys.executable,
-        "-m",
-        "vsa.cli_mvsa",
-        "svg",
-        str(mvsa),
-        "-o",
-        str(svg),
-    ]
-    if section:
-        cmd.extend(["--section", section])
-    check_call(cmd, cwd=str(REPO_ROOT))
-    if section:
-        if not svg.is_file():
-            raise RuntimeError(f"SVG ontbreekt na mvsa svg --section: {svg}")
-    elif not mvsa_svg_outputs(mvsa):
-        raise RuntimeError(f"SVG ontbreekt na mvsa svg: {svg}")
 
 
 def _run_mvsa_score_ir_section(mvsa: Path, section: str) -> None:
@@ -284,7 +196,7 @@ def _run_mvsa_score_ir_section(mvsa: Path, section: str) -> None:
 def sync_referenced_sectie_products(
     root: Path, *, dry_run: bool = False
 ) -> int:
-    """Exporteer ``.mvsa@sectie.svg`` (+ from-ir) alleen bij bieb-refs.
+    """Exporteer ``.mvsa@sectie.from-ir.musicxml`` alleen bij bieb-refs.
 
     Alleen uitvoeringsvormen onder *root* (map of bronbestand), net als de
     rest van ``products``.
@@ -293,7 +205,6 @@ def sync_referenced_sectie_products(
         collect_sectie_refs,
         mvsa_in_uv_dir,
         product_from_ir_for_sectie,
-        product_svg_for_sectie,
     )
     from input_paths import rel_for_log
 
@@ -316,61 +227,25 @@ def sync_referenced_sectie_products(
         digest = source_sha256(mvsa)
         geexporteerd = False
         for sectie in sorted(secties):
-            svg = product_svg_for_sectie(mvsa, sectie)
             from_ir = product_from_ir_for_sectie(mvsa, sectie)
-            need_svg = not _stamp_ok_svg(svg, digest)
-            need_ir = not _stamp_ok_from_ir(from_ir, digest)
-            need_translit = [
-                m
-                for m in translit_modi_for_source(mvsa)
-                if not _stamp_ok_svg(product_translit_svg(mvsa, m, sectie), digest)
-            ]
-            if not need_svg and not need_ir and not need_translit:
+            if _stamp_ok_from_ir(from_ir, digest):
                 continue
             rel = rel_for_log(mvsa, repo_root=REPO_ROOT)
-            if need_svg:
-                detail(f"  EXP  {rel} --section {sectie} -> svg")
-            if need_ir:
-                detail(f"  EXP  {rel} --section {sectie} -> from-ir")
-            for modus in need_translit:
-                dest = product_translit_svg(mvsa, modus, sectie)
-                detail(f"  EXP  {rel} --section {sectie} -> {dest.name}")
+            detail(f"  EXP  {rel} --section {sectie} -> from-ir")
             n += 1
             if dry_run:
                 continue
             geexporteerd = True
-            for modus in need_translit:
-                dest = export_one_translit_svg(mvsa, modus, sectie)
-                stamp_svg(
-                    dest,
-                    source_hash=digest,
-                    source_kind=SOURCE_KIND_MVSA,
-                    generated_at=utc_now_iso(),
-                    generator=GENERATOR_MVSA,
-                )
-            if need_svg:
-                _run_mvsa_svg(mvsa, section=sectie)
-                if svg.is_file() and not _stamp_ok_svg(svg, digest):
-                    # MuseScore-export stampt niet altijd; bibliotheek-stempel.
-                    stamp_svg(
-                        svg,
-                        source_hash=digest,
-                        source_kind=SOURCE_KIND_MVSA,
-                        generated_at=utc_now_iso(),
-                        generator=GENERATOR_MVSA,
-                    )
-            if need_ir:
-                _run_mvsa_score_ir_section(mvsa, sectie)
-                # Tooling schrijft geen bibliotheek-stempels; sectie-from-ir zit
-                # niet in products-meta → hier stempelen (zelfde als SVG).
-                _ensure_sectie_ir_stamps(digest, from_ir=from_ir)
+            _run_mvsa_score_ir_section(mvsa, sectie)
+            # Tooling schrijft geen bibliotheek-stempels; sectie-from-ir zit
+            # niet in products-meta -> hier stempelen.
+            _ensure_sectie_ir_stamps(digest, from_ir=from_ir)
         # Niet herschrijven als er niets gemaakt is: anders verandert elke
         # run de tijdstippen in products-meta.
         if not dry_run and (geexporteerd or _meta_wijst_naar_sectie(mvsa)):
             # ``score-ir --section`` overschrijft meta-key from-ir
             # met een @sectie-pad; check verwacht de hele-stuk-siblings.
             _restore_whole_piece_ir_meta(mvsa)
-            restore_whole_piece_svg_meta(mvsa)
     return n
 
 
@@ -449,10 +324,8 @@ def sync_one(
     *,
     need_mxl: bool,
     need_pdf: bool,
-    need_svg: bool,
     need_from_ir: bool,
     dry_run: bool,
-    need_translit_svg: bool = False,
     need_translit_mxl: bool = False,
 ) -> None:
     from input_paths import rel_for_log
@@ -462,24 +335,18 @@ def sync_one(
     generated_at = utc_now_iso()
     pdf = product_pdf_for_mvsa(mvsa)
     mxl = product_mxl_for_mvsa(mvsa)
-    svg = product_svg_for_mvsa(mvsa)
     from_ir = product_from_ir_musicxml_for_mvsa(mvsa)
     bib = id_from_catalogus_path(mvsa)
 
-    want_translit_svg = need_translit_svg or need_svg
     # Na kale MXL-export altijd translit-MXL meenemen; anders alleen als stale.
     want_translit_mxl = need_translit_mxl or need_mxl
     if need_mxl:
         detail(f"  EXP  {rel} -> mvsa mxl")
     if need_from_ir:
         detail(f"  EXP  {rel} -> mvsa score-ir --musicxml (from-ir)")
-    if need_svg:
-        detail(f"  EXP  {rel} -> mvsa svg")
     if need_pdf:
         detail(f"  PDF  {rel} -> {pdf.name}")
     if dry_run:
-        if want_translit_svg:
-            sync_translit_svgs(mvsa, dry_run=True, force=need_svg)
         if want_translit_mxl:
             sync_translit_mxl(mvsa, dry_run=True, force=need_mxl)
         return
@@ -491,25 +358,10 @@ def sync_one(
     if need_from_ir:
         _run_mvsa_from_ir(mvsa)
         meta_products["from-ir"] = from_ir
-    if need_svg:
-        _run_mvsa_svg(mvsa)
-        if svg.is_file() and not _stamp_ok_svg(svg, digest):
-            # Tooling stampt niet altijd; zelfde herkomststempel als bij @sectie.
-            stamp_svg(
-                svg,
-                source_hash=digest,
-                source_kind=SOURCE_KIND_MVSA,
-                generated_at=utc_now_iso(),
-                generator=GENERATOR_MVSA,
-            )
-        meta_products["svg"] = svg
     if meta_products:
         write_products_meta(mvsa, meta_products, merge=True)
         # Bestaande lyrics/mp3 (van eerdere products-run) opnieuw stempelen.
         restamp_after_street_products(mvsa)
-
-    if want_translit_svg:
-        sync_translit_svgs(mvsa, dry_run=False, force=need_svg)
 
     if want_translit_mxl:
         sync_translit_mxl(mvsa, dry_run=False, force=need_mxl)
@@ -528,24 +380,6 @@ def sync_one(
         )
 
 
-def svg_fresh(source: Path, digest: str | None = None) -> bool:
-    """True als de bestaande ``.mvsa.svg``-uitvoer bij deze bron past.
-
-    Eén regel voor plan, sync en check: de stempel in het bestand klopt, of de
-    sidecar vermeldt de svg en klopt voor deze bron (zoals bij de andere
-    producten). Zonder svg-bestand: ``True`` (niets om te vergelijken).
-    """
-    outs = mvsa_svg_outputs(source)
-    if not outs:
-        return True
-    digest = digest or source_sha256(source)
-    if all(_stamp_ok_svg(p, digest) for p in outs):
-        return True
-    return meta_has_svg_product(source) and meta_ok(
-        source, required_keys=_MVSA_META_KEYS
-    )
-
-
 class MvsaKind:
     id = "mvsa"
     label = "MVSA-producten"
@@ -558,7 +392,6 @@ class MvsaKind:
     def slots_for(self, source: Path, policy: RegenPolicy) -> list[ProductSlot]:
         digest = source_sha256(source)
         mxl = product_mxl_for_mvsa(source)
-        svg = product_svg_for_mvsa(source)
         from_ir = product_from_ir_musicxml_for_mvsa(source)
         mxl_exists = mxl.is_file()
         contract = (
@@ -571,12 +404,6 @@ class MvsaKind:
             required_keys=_MVSA_META_KEYS,
             stamp_ok=_stamp_ok_from_ir(from_ir, digest),
         )
-        svg_outs = mvsa_svg_outputs(source)
-        svg_exists = bool(svg_outs)
-        # De SVG is verplicht: de blad-PDF's (Pages-bouw, zonder MuseScore) gebruiken
-        # hem altijd. Ontbreekt hij, dan maakt de CI hem (besluit 2026-12-01).
-        svg_covered = svg_exists
-        svg_stamp_ok = svg_fresh(source, digest) if svg_exists else False
         slots = [
             ProductSlot(
                 path=mxl,
@@ -590,13 +417,6 @@ class MvsaKind:
                 needs_musescore=False,
             ),
             ProductSlot(
-                path=svg,
-                exists=svg_covered,
-                stamp_ok=svg_stamp_ok,
-                contract_ok=None,
-                needs_musescore=True,
-            ),
-            ProductSlot(
                 path=from_ir,
                 exists=from_ir.is_file(),
                 stamp_ok=from_ir_ok,
@@ -604,23 +424,6 @@ class MvsaKind:
                 needs_musescore=False,
             ),
         ]
-        modi = translit_modi_for_source(source)
-        if modi:
-            first = product_translit_svg(source, modi[0])
-            fresh = translit_svgs_fresh(source, digest)
-            slots.append(
-                ProductSlot(
-                    path=first,
-                    exists=fresh
-                    or all(
-                        product_translit_svg(source, m).is_file() for m in modi
-                    ),
-                    stamp_ok=fresh,
-                    contract_ok=None,
-                    # MuseScore-keten (zelfde als kale mvsa svg).
-                    needs_musescore=True,
-                )
-            )
         if expects_translit_mxl(source):
             tmxl = product_translit_mxl(source)
             tmxl_fresh = translit_mxl_fresh(source, digest)
@@ -650,35 +453,21 @@ class MvsaKind:
 
     def sync(self, source: Path, *, need: Sequence[bool], dry_run: bool) -> None:
         need_mxl = bool(need[0]) if len(need) > 0 else False
-        need_svg = bool(need[1]) if len(need) > 1 else False
-        need_from_ir = bool(need[2]) if len(need) > 2 else False
-        # Slot 3 = translit-SVG (alleen als modi); slot 4 = translit-MXL
-        # (alleen als verwacht).
-        idx = 3
-        need_translit_svg = False
-        if translit_modi_for_source(source):
-            need_translit_svg = bool(need[idx]) if len(need) > idx else False
-            idx += 1
+        need_from_ir = bool(need[1]) if len(need) > 1 else False
+        # Slot 2 = translit-MXL (alleen als verwacht), daarna weergave op verzoek.
+        idx = 2
         need_translit_mxl = False
         if expects_translit_mxl(source):
             need_translit_mxl = bool(need[idx]) if len(need) > idx else False
             idx += 1
         need_weergave = bool(need[idx]) if len(need) > idx else False
-        if (
-            need_mxl
-            or need_svg
-            or need_from_ir
-            or need_translit_svg
-            or need_translit_mxl
-        ):
+        if need_mxl or need_from_ir or need_translit_mxl:
             sync_one(
                 source,
                 need_mxl=need_mxl,
                 need_pdf=False,
-                need_svg=need_svg,
                 need_from_ir=need_from_ir,
                 dry_run=dry_run,
-                need_translit_svg=need_translit_svg,
                 need_translit_mxl=need_translit_mxl,
             )
         if need_weergave:
@@ -702,10 +491,9 @@ def main(argv: list[str] | None = None) -> int:
         KIND,
         argv,
         description=(
-            "Exporteer stale Coria-.mxl + koormap-SVG + from-ir "
-            "(+ from-ir MusicXML) vanuit bibliotheek-.mvsa "
-            "(via mvsa mxl / svg / score-ir; geen A4-product-PDF; "
-            "blad = index.md.pdf). Sectie-SVG’s alleen bij bieb …@sectie."
+            "Exporteer stale Coria-.mxl + from-ir MusicXML vanuit "
+            "bibliotheek-.mvsa (via mvsa mxl / score-ir; geen A4-product-PDF; "
+            "blad = index.md.pdf). Sectie-from-ir alleen bij bieb …@sectie."
         ),
         default_root=DEFAULT_ROOT,
         after_parse=_remember,

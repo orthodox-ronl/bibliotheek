@@ -362,6 +362,11 @@
     {{- errorf "%s: schrift=%q gevraagd, maar %s heeft geen .vsa-plaatje. Oplossing: draai scripts\\fix.cmd (bij een stuk met een .mvsa maakt die het plaatje), of laat schrift weg." $loc $schrift $p.RelPermalink -}}
   {{- end -}}
 {{- end -}}
+{{- /* Handgemaakt blad: pagina-acties noemt dat als er geen transliteratie is. */ -}}
+{{- range $musicSvgs -}}
+  {{- if strings.Contains (lower (path.Base .)) ".print." -}}{{- $viewer.Store.Set "printBlad" true -}}{{- end -}}
+{{- end -}}
+{{- if .schrift -}}{{- $viewer.Store.Set "vastSchrift" true -}}{{- end -}}
 {{- /* Welke translit-blad-PDF's horen bij deze pagina (pagina-acties). Zelfde
      regel als scripts/pdf.cmd: een richting bestaat als een muziekstuk op de
      pagina daarvoor een translit-SVG heeft. */ -}}

@@ -26,6 +26,13 @@ class PaginaTranslitDownloadTests(unittest.TestCase):
         self.assertIn('"beeld" "notes" "modus" $richting', text)
         self.assertIn('.Store.Add "translitPdf" (slice $richting)', text)
 
+    def test_buttons_follow_page_content(self) -> None:
+        """Een richting die niets doet, is een doorgestreepte knop (§2.2)."""
+        text = (PARTIALS / "pagina-acties.html").read_text(encoding="utf-8")
+        for stuk in ('data-translit-beschikbaar=', 'data-translit-nvt="latn"',
+                     'data-translit-nvt="cyrl"', 'data-translit-nvt="geen"'):
+            self.assertIn(stuk, text)
+
     def test_download_links_follow_page_content(self) -> None:
         text = (PARTIALS / "pagina-acties.html").read_text(encoding="utf-8")
         self.assertIn("if or $paginaPdfLatn $metLatn", text)

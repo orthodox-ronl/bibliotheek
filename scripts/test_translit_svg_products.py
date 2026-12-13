@@ -218,3 +218,29 @@ class SyncTranslitTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_sync_translit_mxl_vult_alleen_meta_aan_als_bestand_vers_is(tmp_path, monkeypatch) -> None:
+    """Vers translit-mxl zonder meta-sleutel: meta bijwerken, niets opnieuw exporteren."""
+    import street_meta
+
+    bron = tmp_path / "lied.mvsa"
+    bron.write_text("L: a\n", encoding="utf-8")
+    dest = tsp.product_translit_mxl(bron)
+    dest.write_bytes(b"PK")
+    geschreven: list[dict] = []
+    monkeypatch.setattr(tsp, "expects_translit_mxl", lambda s: True)
+    monkeypatch.setattr(tsp, "_stamp_ok_translit_mxl", lambda p, d: True)
+    monkeypatch.setattr(
+        street_meta, "meta_status", lambda *a, **k: ("missing", "mxl-translit ontbreekt")
+    )
+    monkeypatch.setattr(
+        tsp, "write_products_meta", lambda b, products, **k: geschreven.append(products)
+    )
+    monkeypatch.setattr(
+        tsp, "export_one_translit_mxl", lambda s: (_ for _ in ()).throw(AssertionError("export"))
+    )
+
+    tsp.sync_translit_mxl(bron)
+
+    assert geschreven == [{tsp.META_KEY_MXL: dest}]

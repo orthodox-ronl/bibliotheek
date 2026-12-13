@@ -78,6 +78,16 @@ KNOPPEN: tuple[Knop, ...] = (
         "samen met Noten, Weergave en Inzetregel",
     ),
     Knop(
+        "translit-nvt",
+        "Doorgekruiste transliteratieknop (niet beschikbaar)",
+        "catalogus en koormappen",
+        "button[data-translit-nvt]",
+        ("test_transliteratie.py::test_richting_niet_beschikbaar_is_doorgekruist_en_keuze_blijft",
+         "test_transliteratie.py::test_pagina_zonder_transliteratie_heeft_een_doorgekruiste_knop",
+         "test_transliteratie.py::test_uitleg_van_doorgekruiste_knop_op_aanraakscherm"),
+        "uitleg bij aanwijzen, klik en tik; de bewaarde keuze blijft behouden",
+    ),
+    Knop(
         "download",
         "Pagina als PDF downloaden",
         "catalogus en koormappen",

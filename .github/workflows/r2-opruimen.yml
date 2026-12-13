@@ -1,0 +1,99 @@
+# Oude blad-PDF's op R2 opruimen.
+# - Automatisch na elke geslaagde publicatie van main (workflow "Deploy site
+#   to GitHub Pages"): wist ALLES onder R2 development/ (na een release is dat
+#   overbodig; de eerstvolgende development-bouw zet alleen de PDF's terug die
+#   echt van productie verschillen) en alle production/-PDF's waar de
+#   gepubliceerde site (gh-pages, zonder preview/) niet meer naar verwijst.
+# - Met de hand (Run workflow): standaard een DROGE run (alleen tonen). Zet het
+#   vakje «echt_wissen» aan om echt te wissen.
+# Veiligheden: scripts/r2_verouderde_sleutels.py stopt als er verdacht weinig
+# PDF-sleutels in gebruik zijn; production/_bouwstaat.json blijft altijd staan.
+# De R2-sleutels komen alleen uit de GitHub-secrets; ze worden nergens getoond.
+
+name: R2 opruimen
+
+on:
+  workflow_run:
+    workflows: ["Deploy site to GitHub Pages"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      echt_wissen:
+        description: "Echt wissen (anders alleen tonen wat er gewist zou worden)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: r2-opruimen
+  cancel-in-progress: false
+
+jobs:
+  opruimen:
+    name: R2 opruimen
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    env:
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      R2_BUCKET: ${{ secrets.R2_BUCKET }}
+      R2_JURISDICTION: ${{ secrets.R2_JURISDICTION }}
+      WISSEN: ${{ github.event_name == 'workflow_run' || inputs.echt_wissen }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Controle op R2-secrets
+        run: |
+          if [[ -z "$R2_ACCOUNT_ID" || -z "$R2_ACCESS_KEY_ID" || -z "$R2_SECRET_ACCESS_KEY" || -z "$R2_BUCKET" ]]; then
+            echo "::error::R2-secrets ontbreken; niets opgeruimd."
+            exit 1
+          fi
+          python -m pip install boto3
+
+      - name: Verouderde production/-PDF's
+        run: |
+          set -euo pipefail
+          if [[ "$WISSEN" == "true" ]]; then
+            python scripts/r2_verouderde_sleutels.py --apply
+          else
+            python scripts/r2_verouderde_sleutels.py
+          fi
+
+      # Alleen de PDF's; development/_bouwstaat.json blijft, zodat de volgende
+      # development-bouw niet alles opnieuw hoeft te doen.
+      - name: Overbodige development/-PDF's
+        run: |
+          set -euo pipefail
+          cd scripts
+          python - <<'PY'
+          import os
+          import r2_pdf_upload as r2
+          client, bucket, _e, _a = r2.r2_client()
+          keys = [k for k in r2.list_keys(client, bucket, "development/") if k.endswith(".pdf")]
+          print(f"{len(keys)} PDF('s) onder development/")
+          if os.environ["WISSEN"] != "true":
+              for k in keys[:30]:
+                  print("DRY  delete", k)
+              print("Droge run: niets gewist.")
+          else:
+              print("Gewist:", r2.delete_keys(client, bucket, keys))
+          PY
+
+      # De testsite heeft daarna zijn eigen afwijkende PDF's weer nodig.
+      - name: Development opnieuw bouwen
+        if: env.WISSEN == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref development

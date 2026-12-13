@@ -23,7 +23,7 @@ eenstemmige schets gemaakt.
 
 {{< niveau opties >}}
 `.mvsa` is canonieke bron voor een leaf zonder `.mscz`-bron. Productiespoor: `{stam}.mvsa.mxl` (Coria),
-`.mvsa.from-ir.musicxml` (scherm), `.mvsa.svg` (koormap-web). Normatieve spec:
+`.mvsa.from-ir.musicxml` (scherm). Het notenplaatje tekent de eigen muziekrenderer uit de `.mvsa`; er is geen `.mvsa.svg` meer. Normatieve spec:
 {{< vsadoc "specification-mvsa" "VSA-tooling: specificatie mvsa" >}} (draft v0); naslag: [Naslag](naslag/). Werktraject: [mvsa](../werktrajecten/mvsa/).
 {{< /niveau >}}
 

@@ -1446,36 +1446,6 @@ def _vsa_exe() -> str:
     )
 
 
-def _mvsa_cli() -> list[str]:
-    # ``mvsa`` is een apart CLI-entry (mvsa.exe), geen subcommando van ``vsa``.
-    sibling_mvsa = (
-        ROOT.parent / "VSA-tooling" / ".venv" / "Scripts" / "mvsa.exe"
-    )
-    if sibling_mvsa.is_file():
-        return [str(sibling_mvsa)]
-    if shutil.which("mvsa"):
-        return ["mvsa"]
-    raise RuntimeError(
-        "mvsa niet op PATH. Oplossing: scripts\\_ensure.cmd --vsa-tool "
-        "(sibling ..\\VSA-tooling of pin)."
-    )
-
-
-def _mscz_cli() -> list[str]:
-    # ``mscz`` is een apart CLI-entry (mscz.exe); ``mvsa svg`` weigert .mscz.
-    sibling_mscz = (
-        ROOT.parent / "VSA-tooling" / ".venv" / "Scripts" / "mscz.exe"
-    )
-    if sibling_mscz.is_file():
-        return [str(sibling_mscz)]
-    if shutil.which("mscz"):
-        return ["mscz"]
-    raise RuntimeError(
-        "mscz niet op PATH. Oplossing: scripts\\_ensure.cmd --vsa-tool "
-        "(sibling ..\\VSA-tooling of pin)."
-    )
-
-
 def product_svg_path(source: Path, *, sectie: str | None = None) -> Path:
     """Canonieke sibling-SVG: ``lied.mvsa`` → ``lied.mvsa.svg`` (tall product).
 
@@ -1594,6 +1564,12 @@ def export_blad_svgs(
     optioneel (tooling-default is al compact); blijft voor CLI-compatibiliteit.
     *section*: alleen ``mvsa`` — ``--section`` naar ``dest`` (``.mvsa@id.svg``).
     """
+    if source.suffix.lower() in (".mvsa", ".mscz"):
+        raise RuntimeError(
+            f"Geen SVG-export voor {source.name} in de pdf-bouw: partituren tekent "
+            "de eigen muziekrenderer, en MuseScore-plaatjes maken we niet meer. "
+            "Een handmatig print-blad (.print.mscz.svg) exporteer je zelf in MuseScore."
+        )
     dest.parent.mkdir(parents=True, exist_ok=True)
     # Oude bestanden pas kwijt als de export slaagt (zonder MuseScore mislukt hij;
     # dan mag het bestaande product niet verdwenen zijn).
@@ -1604,25 +1580,7 @@ def export_blad_svgs(
             stale.unlink()
 
     suffix = source.suffix.lower()
-    if suffix == ".mvsa":
-        cmd = [*_mvsa_cli(), "svg", str(source), "-o", str(dest)]
-        if section:
-            cmd.extend(["--section", section])
-        if compact:
-            cmd.append("--compact")
-        label = (
-            f"SVG (mvsa --section {section}, lokaal)"
-            if section
-            else "SVG (mvsa, lokaal)"
-        )
-    elif suffix == ".mscz":
-        if section:
-            raise RuntimeError(
-                f"SVG-export: --section alleen voor .mvsa, niet {source.name}"
-            )
-        cmd = [*_mscz_cli(), "svg", str(source), "-o", str(dest)]
-        label = "SVG (mscz, lokaal)"
-    elif suffix == ".vsa":
+    if suffix == ".vsa":
         if section:
             raise RuntimeError(
                 f"SVG-export: --section alleen voor .mvsa, niet {source.name}"
@@ -1773,6 +1731,15 @@ def resolve_svgs_for_pdf(
         from input_paths import rel_for_log
 
         detail(f"  SVG product {rel_for_log(product, repo_root=ROOT)}")
+        return [product]
+
+    if product.is_file() and source.suffix.lower() in (".mvsa", ".mscz"):
+        # Handmatig print-blad: het bestaande plaatje blijft staan; we maken er
+        # geen nieuwe van (geen MuseScore in de bouw), we waarschuwen alleen.
+        note(
+            f"{product.name}: plaatje hoort niet meer bij de bron (stempel wijkt af). "
+            "Exporteer het handmatig opnieuw in MuseScore als de bron veranderd is."
+        )
         return [product]
 
     if product.is_file():
@@ -2437,8 +2404,6 @@ def build_one(md_path: Path, *, force: bool = False) -> Path | None:
             if isinstance(i, MusicItem) and i.bron().suffix.lower() == ".vsa"
         ]
     )
-    # Zelfde reden voor de translit-SVG's per @sectie: eerst SVG, dan PDF.
-    _ververs_sectie_translit_svgs(flows)
 
     for dest, blad, stand in bladen:
         if not _build_pagina_pdf(dest, blad, deps=deps, force=force, stand=stand):
@@ -2468,18 +2433,6 @@ def _ververs_svgs(sources: list[Path]) -> None:
                 resolve_svgs_for_pdf(src, Path(tmp), translit_modus=modus)
 
 
-def _ververs_sectie_translit_svgs(flows: list[PageFlow]) -> None:
-    """Exporteer ontbrekende of verouderde translit-SVG's per ``@sectie``."""
-    from translit_svg_products import translit_modi_for_source
-
-    for flow in flows:
-        for item in flow.items:
-            if isinstance(item, MusicItem) and _ref_sectie(item.uv_id):
-                src = item.bron()
-                for modus in translit_modi_for_source(src):
-                    resolve_svgs_for_pdf(src, uv_id=item.uv_id, translit_modus=modus)
-
-
 def _build_pagina_pdf(
     out: Path,
     flows: list[PageFlow],
@@ -2490,9 +2443,12 @@ def _build_pagina_pdf(
 ) -> bool:
     """Eén blad-PDF (zonder translit); sla over als nieuwer dan alle *deps*."""
     if out.is_file() and not force:
+        # Een .mvsa heeft geen plaatje-bestand meer (de renderer tekent hem);
+        # .vsa en het handmatige print-blad wel.
         svgs_fresh = all(
             product_svg_stamp_ok(src, product_svg_path(src))
             for src in _flow_sources(flows)
+            if src.suffix.lower() != ".mvsa"
         )
         if svgs_fresh:
             newest = max(p.stat().st_mtime for p in deps if p.is_file())
@@ -2569,6 +2525,8 @@ def _build_translit_pagina_pdfs(
                 tsvg = product_translit_svg(src, modus, sectie)
             else:
                 continue
+            if src.suffix.lower() == ".mvsa":
+                continue  # de renderer tekent de translit zelf; geen plaatje-bestand
             tdeps.append(tsvg)
             tsvgs.append((src, tsvg))
         if dest.is_file() and not force:

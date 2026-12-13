@@ -95,14 +95,12 @@ class MvsaSyncRestampsTests(unittest.TestCase):
                 mock.patch.object(
                     mvsa_sync, "_run_mvsa_from_ir", side_effect=fake_ir
                 ),
-                mock.patch.object(mvsa_sync, "sync_translit_svgs"),
                 mock.patch.object(mvsa_sync, "sync_translit_mxl"),
             ):
                 mvsa_sync.sync_one(
                     mvsa,
                     need_mxl=True,
                     need_pdf=False,
-                    need_svg=False,
                     need_from_ir=True,
                     dry_run=False,
                 )
