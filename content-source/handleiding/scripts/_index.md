@@ -30,12 +30,11 @@ tonen paden onder `content-source` zonder die prefix. Zie
 | `build` | Bouwt de site naar `generated\site`. | [build](build/) |
 | `serve` | Lokale preview op http://127.0.0.1:18732/ (niet 1313, niet 18731). | [serve](serve/) |
 | `bekijk` | Als `serve`, maar dan met proefproducten van je gewijzigde `.mvsa`-bronnen, tot de CI-versie er is. | [bekijk](bekijk/) |
-| `products` | Catalogus-afgeleiden bouwen (`--kinds vsa,mvsa,mscz,audio,lyrics,…` of `all`). | [products](products/) |
+| `products` | Catalogus-afgeleiden bouwen (`--kinds vsa,mvsa,audio,lyrics,…` of `all`). | [products](products/) |
 | `products-changed` | Alleen producten (+ koormap-`index.md.pdf`) voor git-gewijzigde bronnen onder `content-source` (missing+stale). | [products-changed](products-changed/) |
 | `commit` | Commit gewijzigde bronnen onder catalogus + koormappen (geen afgeleiden); optioneel `--vsa` / `--mvsa` / `--mscz` / `--md` / `--tekstblad`, of `--all` (hele repo minus afgeleiden/product-JSON). | [commit](commit/) |
 | `stage` | Zelfde selectie als `commit`, maar alleen `git add` (geen `-m`). | [stage](stage/) |
 | `products --kinds vsa` | `{stam}.vsa.svg` + (met zetting) `{stam}.vsa.mvsa` bij catalogus-`.vsa`. | [products (vsa)](vsa-products/) |
-| `products --kinds mscz` | `{stam}.mscz.mxl` bij basispartituur-`.mscz` (MuseScore, lokaal). | [products (mscz)](mscz-products/) |
 | `products --kinds tekstblad` | Tekstblad-kind (blad-PDF via [pdf](pdf/)). | [products (tekstblad)](tekstblad-products/) |
 | `taal` | Ontbrekende `taal` in de kop van `.vsa` / `.mvsa` invullen; ook via `check` en `fix`. | [taal](taal/) |
 | `import-mvsa` | Maakt/vernieuwt bewerkvorm `{stam}.mscz.mvsa` naast een basispartituur-`.mscz` (alleen bestaande siblings, tenzij pad/`--create`). | [import-mvsa](import-mvsa/) |
@@ -77,7 +76,7 @@ Coria via **github.io** (geen raw); schrijft `base` in
 `check_koormap_slot_links.py` controleert relatieve links in koormappen
 (onderdeel van `check` / CI). `check_gebreken.py` controleert
 gebreken-markering versus stempels op SVG/PDF (onderdeel van `check` /
-CI). `check_vsa_products.py`, `check_mscz_products.py`,
+CI). `check_vsa_products.py`,
 `check_tekstblad_products.py`, `check_import_mvsa.py`,
 `check_mvsa_products.py`, `check_audio_products.py` en
 `check_lyrics_products.py` schrijven status-JSON (versheid /

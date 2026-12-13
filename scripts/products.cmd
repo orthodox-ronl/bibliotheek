@@ -7,9 +7,9 @@ if /I "%~1"=="--help" goto usage
 REM Bibliotheek-producten genereren (recursief onder een map).
 REM Voorbeelden:
 REM   scripts\products.cmd
-REM   scripts\products.cmd content-source\catalogus\trisagion --kinds mscz,audio
+REM   scripts\products.cmd content-source\catalogus\trisagion --kinds mvsa,audio
 REM   scripts\products.cmd --kinds all --dry-run
-REM   scripts\products.cmd --kinds mscz,mvsa,vsa
+REM   scripts\products.cmd --kinds mvsa,vsa
 REM     (default: missing + stale + invalid)
 
 call scripts\_ensure.cmd --vsa-tool

@@ -16,7 +16,8 @@ from check_mxl_playback_contract import (
 
 def test_profile_for_coria_mxl():
     assert profile_for_coria_mxl(Path("a.vsa.mxl")) == "mono"
-    assert profile_for_coria_mxl(Path("a.mscz.mxl")) == "satb"
+    # De mscz-straat bestaat niet meer: een .mscz.mxl is geen Coria-product.
+    assert profile_for_coria_mxl(Path("a.mscz.mxl")) is None
     assert profile_for_coria_mxl(Path("a.mvsa.mxl")) == "satb"
     assert profile_for_coria_mxl(Path("legacy.mxl")) is None
     assert profile_for_coria_mxl(Path("a.mscz.mvsa")) is None
@@ -111,7 +112,7 @@ def test_collect_skips_input_and_handmatig(tmp_path: Path):
     good.mkdir(parents=True)
     (good / "index.md").write_text("---\ntitle: x\n---\n", encoding="utf-8")
     (good / "lied.vsa.mxl").write_bytes(b"PK")
-    (good / "lied.mscz.mxl").write_bytes(b"PK")
+    (good / "lied.mvsa.mxl").write_bytes(b"PK")
 
     manual = root / "hand"
     manual.mkdir(parents=True)
@@ -126,7 +127,7 @@ def test_collect_skips_input_and_handmatig(tmp_path: Path):
 
     found = collect_coria_mxl(root)
     names = sorted(p.name for p, _ in found)
-    assert names == ["lied.mscz.mxl", "lied.vsa.mxl"]
+    assert names == ["lied.mvsa.mxl", "lied.vsa.mxl"]
     by_name = {p.name: profile for p, profile in found}
     assert by_name["lied.vsa.mxl"] == "mono"
-    assert by_name["lied.mscz.mxl"] == "satb"
+    assert by_name["lied.mvsa.mxl"] == "satb"

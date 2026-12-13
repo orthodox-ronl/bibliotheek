@@ -22,7 +22,7 @@ from product_meta import (
     stamp_sha_from_dict,
 )
 from sync_import_mvsa import collect_import_mvsa, mscz_for_import_mvsa
-from sync_mscz_products import DEFAULT_ROOT
+from product_kind import DEFAULT_ROOT
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 STATUS_PATH = REPO_ROOT / "data" / "import-mvsa-status.json"

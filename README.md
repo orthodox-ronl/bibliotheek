@@ -25,7 +25,6 @@ Preview: http://127.0.0.1:18732/
 | `build` | productie-achtige build in `generated\site` |
 | `validate` | `vsa validate` op bibliotheek-content |
 | `products --kinds vsa` | Coria-sibling `{stam}.vsa.mxl` bij `.vsa` |
-| `products --kinds mscz` | PDF + Coria `{stam}.mscz.pdf` / `.mscz.mxl` bij `.mscz` |
 | `products --kinds tekstblad` | A4-PDF `{stam}.tekstblad.pdf` bij `.tekstblad.md` |
 | `check` | preflight (validate + publicatiecontrole + Coria + Hugo) |
 

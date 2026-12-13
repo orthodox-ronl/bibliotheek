@@ -32,12 +32,9 @@ def test_kinds_vsa():
     )
 
 
-def test_kinds_mscz():
-    assert kinds_for_source("content-source/catalogus/x/a.mscz") == (
-        "mscz",
-        "audio",
-        "lyrics",
-    )
+def test_kinds_kale_mscz_geen_straat():
+    # Een kale .mscz is geen bron voor products meer (alleen import).
+    assert kinds_for_source("content-source/catalogus/x/a.mscz") is None
 
 
 def test_kinds_skip_derived_mscz():

@@ -6,7 +6,7 @@ aan met een expliciete bibliotheek-id. Bij ``.mxl``-invoer eerst
 
 Invoer: één ``.mscz``/``.mxl`` **of** een map (recursief die extensies).
 ``-o`` alleen bij precies één bronbestand. Weigert ``*.print.mscz``.
-Geen PDF/Coria — dat is ``products --kinds mscz``.
+Geen PDF/Coria; daarvoor is er geen aparte straat meer (zie ``import-mvsa``).
 """
 
 from __future__ import annotations
@@ -24,7 +24,7 @@ from input_paths import (
     reject_multi_with_output,
     resolve_user_path,
 )
-from sync_mscz_products import is_print_mscz
+from score_filenames import is_print_mscz
 from vangnet_hulp import meld_fout
 
 REPO_ROOT = Path(__file__).resolve().parents[1]

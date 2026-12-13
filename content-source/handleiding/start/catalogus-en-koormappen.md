@@ -381,8 +381,8 @@ In **elke** leaf-map liggen bron en afgeleiden naast elkaar (siblings):
 
 | Soort              | Voorbeelden                                                            | Rol                            |
 | ------------------ | ---------------------------------------------------------------------- | ------------------------------ |
-| **Canonieke bron** | `{stam}.vsa`, `{stam}.mscz`, `{stam}.mvsa`, `{stam}.tekstblad.md`      | Hier bewerk je                 |
-| **Afgeleiden**     | `{stam}.vsa.svg`, `{stam}.vsa.mvsa`, `{stam}.vsa.mp3`, `{stam}.mscz.mxl`, … | Regenereren met productscripts |
+| **Canonieke bron** | `{stam}.vsa`, `{stam}.mvsa`, `{stam}.tekstblad.md`                      | Hier bewerk je                 |
+| **Afgeleiden**     | `{stam}.vsa.svg`, `{stam}.vsa.mvsa`, `{stam}.vsa.mp3`, `{stam}.mvsa.mxl`, … | Regenereren met productscripts |
 
 Formaat is **geen** id-laag: geen aparte map `pdf/` of `mxl/` onder de
 leaf. PDF, MusicXML en audio blijven siblings van de bron in dezelfde

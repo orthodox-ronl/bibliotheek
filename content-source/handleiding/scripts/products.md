@@ -59,7 +59,6 @@ man-page van dat kind (zelfde map):
 
 - [products (vsa)](../vsa-products/)
 - [products (mvsa)](../mvsa-products/)
-- [products (mscz)](../mscz-products/)
 - [products (audio)](../audio-products/)
 - [products (lyrics)](../lyrics-products/)
 - [products (tekstblad)](../tekstblad-products/)
@@ -69,19 +68,17 @@ Koormap-/catalogusblad `index.md.pdf` hoort hier **niet** bij — dat is
 [products-changed](../products-changed/).
 
 Bij een **map** pakt `products` alleen canonieke bronnen (`.vsa` /
-`.mvsa` / basis-`.mscz`). Afgeleide `*.mvsa.mscz` / `*.vsa.mscz` worden
-overgeslagen, zodat er geen kettingnamen zoals `*.mvsa.mscz.mp3` ontstaan.
-Wil je wél vanaf zo’n afgeleide werken: geef dat bestand expliciet als
-pad. Bestaande kettingrommel:
+`.mvsa`). Een `.mscz` is geen bron voor `products`; zet die om met
+[import-mvsa](../import-mvsa/) (`mscz mvsa`). Bestaande kettingrommel:
 [cleanup-chained-products](../cleanup-chained-products/).
 
 # EXAMPLES
 
 ```cmd
 scripts\products.cmd
-scripts\products.cmd content-source\catalogus\trisagion --kinds mscz,audio
+scripts\products.cmd content-source\catalogus\trisagion --kinds mvsa,audio
 scripts\products.cmd --kinds vsa --dry-run
-scripts\products.cmd --kinds mscz,mvsa,vsa --only-invalid
+scripts\products.cmd --kinds mvsa,vsa --only-invalid
 scripts\products.cmd --verbose
 ```
 

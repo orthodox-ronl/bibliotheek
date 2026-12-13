@@ -14,7 +14,8 @@ import zipfile
 from pathlib import Path
 
 from catalogus_root import uiterlijk_id
-from sync_mscz_products import collect_mscz, is_print_mscz
+from score_filenames import is_print_mscz
+from sync_import_mvsa import collect_mscz
 from sync_vsa_products import folder_is_handmatig
 from vangnet_hulp import meld_fout
 

@@ -24,31 +24,28 @@ eigen sibling:
 | Bron | Audio-product |
 | --- | --- |
 | `{stam}.mvsa` | `{stam}.mvsa.mp3` |
-| `{stam}.mscz` (basispartituur) | `{stam}.mscz.mp3` |
 | `{stam}.vsa` | `{stam}.vsa.mp3` |
 
 Het script schrijft een **herkomststempel** in het mp3-bestand (zelfde
 velden als bij PDF/MXL: hash van de bron, wanneer gemaakt). Zo ziet
 `check` later of de bron is gewijzigd terwijl het mp3 nog oud is.
-`products --kinds mvsa` / `vsa` / `mscz` zet die stempel ook als tooling
+`products --kinds mvsa` / `vsa` zet die stempel ook als tooling
 eerst een kaal mp3 schreef — anders zou `check` `unstamped_mp3` melden.
 
 Zoekt onder het opgegeven pad (of, zonder pad, onder
 `content-source\catalogus`). Korte paden mogen — zie
 [bestand of map](../invoer-bestand-of-map/). Overgeslagen: `input\`,
-mappen met `manueel: true`, import-siblings `*.mscz.mvsa`,
-`.print.mscz`, en afgeleide `*.vsa.mscz` / `*.mvsa.mscz` (die maken
-anders `*.mvsa.mscz.mp3`). Zo’n afgeleide wél als bron: geef het
-bestand expliciet als pad op de commandoregel.
+mappen met `manueel: true` en import-siblings `*.mscz.mvsa`.
+Een `.mscz` is geen bron voor audio.
 
-Onder de motorkap: tooling-CLI `vsa mp3` / `mvsa mp3` / `mscz mp3`
-(eigen audio-generator, geen MuseScore; uitvoer met `-o`; alleen een `.mscz`-bron heeft MuseScore nodig voor `.mscz` naar `.mxl`). Bij `.vsa` syllabificeert het script eerst
+Onder de motorkap: tooling-CLI `vsa mp3` / `mvsa mp3`
+(eigen audio-generator, geen MuseScore; uitvoer met `-o`). Bij `.vsa` syllabificeert het script eerst
 in een **tijdelijk** bestand (zelfde als `products --kinds vsa` voor Coria),
 zodat Beluisteren dezelfde lettergreep-noten heeft als Oefenen; de canonieke
 `.vsa` blijft ongewijzigd. CI genereert **geen** audio; jij wel lokaal,
 daarna committen.
 
-**Belangrijk:** elke catalogus-`.mvsa` / basis-`.mscz` / `.vsa` (buiten
+**Belangrijk:** elke catalogus-`.mvsa` / `.vsa` (buiten
 handmatige mappen) hoort een passende `.mp3` te hebben — dezelfde scope
 als de Coria-`.mxl`. Audio is een **lokaal product**: je maakt het
 op jouw pc, niet in de CI. Ontbreekt of veroudert een mp3, dan meldt

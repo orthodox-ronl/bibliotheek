@@ -11,7 +11,7 @@ aliases:
 {{< cue >}}
 Spaties in de publicatiestam? Hernoemen. Layout kwijt? Niet via MusicXML;
 wel `scripts\layout.cmd` op de basispartituur-`.mscz`. Coria rood bij `check`? Gebruik
-de `.mxl` in het **bibliotheek** (`.mscz.mxl` of `.mvsa.mxl`), niet een
+de `.mxl` in het **bibliotheek** (`.mvsa.mxl`), niet een
 `.mxl` onder `input\`. MuseScore niet gevonden? Versie **4**, pad
 `C:\Program Files\MuseScore 4\bin\MuseScore4.exe`.
 {{< /cue >}}
@@ -45,10 +45,10 @@ id, bestand bestaat al (dan `--force` alleen als je bewust overschrijft),
 `.vsa` die `vsa validate` niet haalt, of een Capella-`.mxl` zonder basispartituur.
 Stappen: [Opnemen in de catalogus](../opnemen-in-catalogus/).
 
-## Layout of `products --kinds mscz` “herstelt” je speciale partituur
+## Layout “herstelt” je speciale partituur
 
 Eindigt de bestandsnaam op `.print.mscz`? Dan hoort die **niet** door
-`scripts\layout.cmd` of `products --kinds mscz`. Zie
+`scripts\layout.cmd`. Zie
 [Print-.mscz](/handleiding/mscz/print-mscz/). Per ongeluk
 als gewone `.mscz` gezet? Hernoem terug naar `.print.mscz` vóór de
 volgende `check`. Zet `manueel: true` op de catalogus-`index.md`
@@ -56,10 +56,10 @@ als PDF/MXL handmatig blijven.
 
 ## MuseScore start niet / “niet gevonden”
 
-Layout en `products --kinds mscz` hebben MuseScore **4** nodig. Installeer
+Layout en de omzetting met `import-mvsa` hebben MuseScore **4** nodig. Installeer
 MuseScore 4; gebruik niet MuseScore 3. Open het opdrachtvenster opnieuw
-na installatie. (Voor alleen `.vsa` → Coria is MuseScore niet nodig:
-`products --kinds vsa`.)
+na installatie. (Voor `.vsa` en `.mvsa` is MuseScore niet nodig:
+`products --kinds vsa` / `products --kinds mvsa`.)
 
 ## De pagina is lelijk of de stijl is weg
 
@@ -112,7 +112,7 @@ dit de bekende gevallen:
 2. In `<identification>` staat `<miscellaneous>` vóór `<encoding>` —
    Coria eist `encoding` eerst; `products` / stamp zetten die volgorde.
 3. De score bevat `<notehead>` (bijvoorbeeld `none` uit MuseScore) —
-   die tag hoort niet in Coria-`.mxl`; `products --kinds mscz` / sanitize
+   die tag hoort niet in Coria-`.mxl`; `products --kinds mvsa` / sanitize
    strippen die mee.
 4. Binnen `<note>` verkeerde kindvolgorde (M20): `<lyric>` vóór
    `<staff>`, of `<dot>` ná `<accidental>` — `mxl validate` faalt;
@@ -130,21 +130,19 @@ Als de check `coria_notehead` meldt, of na een MuseScore-export opnieuw
 `<notehead>` in de Coria-`.mxl` zit:
 
 ```cmd
-scripts\products.cmd --kinds mscz --only-invalid
+scripts\products.cmd --kinds mvsa --only-invalid
 ```
 
 (`products` vernieuwt daarna zelf de Coria-fingerprints voor **Oefenen**.)
 
-Of producten opnieuw: `scripts\products.cmd --kinds mscz,mvsa,vsa`
-(voor de betreffende stukken). De `.mxl` moet uit `products --kinds mscz`,
-`products --kinds mvsa` of `products --kinds vsa` komen (of handmatig bij
+Of producten opnieuw: `scripts\products.cmd --kinds mvsa,vsa`
+(voor de betreffende stukken). De `.mxl` moet uit `products --kinds mvsa` of `products --kinds vsa` komen (of handmatig bij
 `manueel` / `manual`), niet een ruwe Capella-`.mxl`.
 
-## Rode banner: partituur- of VSA-afgeleiden niet in orde
+## Rode banner: VSA-afgeleiden niet in orde
 
 | Banner | Oorzaak | Actie |
 | --- | --- | --- |
-| Basispartituur-afgeleiden | MXL/SVG passen niet bij de basispartituur-`.mscz` | [Afgeleiden](../../mscz/afgeleiden/) — layout + `products --kinds mscz` |
 | VSA-afgeleiden | `{stam}.vsa.svg` of `.vsa.mvsa` ontbreekt of past niet bij de `.vsa` | `scripts\products.cmd --kinds vsa`, commit bron en siblings |
 
 Op `main` faalt de build bij dezelfde situaties.

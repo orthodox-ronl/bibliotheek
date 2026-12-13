@@ -27,7 +27,7 @@ weight: 50
 | Script | Gedrag |
 | --- | --- |
 | `scripts\layout.cmd` | Weigert `*.print.mscz` |
-| `products --kinds mscz` | Slaat mappen met `manueel: true` en `*.print.mscz` over |
+| `products --kinds mvsa` / `vsa` | Slaan mappen met `manueel: true` over |
 | `products --kinds vsa` | Slaat de map over |
 | `check --strict` | Partituur- en VSA-publicatiecontrole slaan de map over |
 

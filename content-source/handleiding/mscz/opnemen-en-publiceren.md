@@ -27,10 +27,10 @@ de catalogus, begin dan bij stap 3.
 - `publicatiestatus` en `automatische_inhoud` staan op de catalogus-`index.md`; `manueel: true` slaat de
   automatische producten over ([Handmatig](../../handmatig/)).
 - `gebreken: true` markeert een bekend gebrek (rode stempel); dat is iets anders dan `manueel`.
-- `{stam}.mscz.mxl` maakt MuseScore op je pc; de blad-PDF maakt de Pages-bouw.
+- `{stam}.mvsa.mxl` maakt `fix` op je pc; de blad-PDF maakt de Pages-bouw.
 - Naar `main` gaat een wijziging alleen met uitdrukkelijk akkoord; `development` mag via auto-merge.
 {{< /niveau >}}
 
-**Klaar als:** `check --strict` geen fouten meldt en je `.mscz.mxl` op je pc gemaakt en meegecommit is.
+**Klaar als:** `check --strict` geen fouten meldt en je `.mvsa` en de producten daarvan op je pc gemaakt en meegecommit zijn.
 
 {{< navbuttons "Omzetten|/handleiding/mscz/omzetten/" "Als het misgaat|/handleiding/mscz/als-het-misgaat/" >}}

@@ -7,7 +7,7 @@ weight: 30
 # Woorden en bestanden
 
 {{< cue >}}
-- **basispartituur** / basispartituur-`.mscz` = canonieke MuseScore-partituur (hier bewerk je; daarna normaliseren). Bronextensie `.mscz`; afgeleiden `{stam}.mscz.mxl` / `{stam}.mscz.svg`
+- **basispartituur** / basispartituur-`.mscz` = canonieke MuseScore-partituur (hier bewerk je; daarna normaliseren). Geen catalogusbron meer: zet hem om naar `.mvsa` (`mscz mvsa`)
 - **handmatig MuseScore-blad** = gewone `{stam}.mscz` in een map met `manueel: true` (vervangt het oude `.print.mscz`)
 - **versheidscontrole** = sibling bestaat + herkomststempel past bij bron; meet/meldt alleen
 - **publicatiecontrole** = versheidscontrole op site-producten; zie [Publicatiecontrole](../publicatiecontrole/)
@@ -15,9 +15,9 @@ weight: 30
 - **geldigheidscontrole** = `vsa validate` / `mvsa validate` / …
 - **manueel** / **manual** = frontmatter op catalogus-`index.md` (`manueel: true` of `manual: true`): PDF/MXL niet auto-bijwerken
 - **gebreken** = frontmatter op catalogus-leaf of variant-/zangstuk-`_index` (`gebreken: true` / `false`): ernstige inhoudsfouten met overerving naar leaves; vaste stempel op scherm, SVG en `index.md.pdf` — zie [Status en check](/handleiding/publiceren/status-en-check/)
-- `.mxl` / `.mvsa.mxl` / `.mscz.mxl` = MusicXML voor Coria (**afgeleide**; niet terug importeren om te layouten)
+- `.mxl` / `.mvsa.mxl` = MusicXML voor Coria (**afgeleide**; niet terug importeren om te layouten)
 - `index.md.pdf` = de blad-PDF achter het **download-icoon**; losse A4-PDF's per uitvoeringsvorm worden niet meer gemaakt
-- `.mp3` / `.mvsa.mp3` / `.mscz.mp3` / `.vsa.mp3` = preview-audio voor **Beluisteren** (zelfde bronnen als Coria-`.mxl`; zie [audio](/handleiding/werktrajecten/audio/))
+- `.mp3` / `.mvsa.mp3` / `.vsa.mp3` = preview-audio voor **Beluisteren** (zelfde bronnen als Coria-`.mxl`; zie [audio](/handleiding/werktrajecten/audio/))
 - **taal** = wat gezongen wordt: Nederlands (`nl`), Kerkslavisch (`ksl`), …
 - **schrift** = de letters: Latijns schrift of Cyrillisch schrift. Nederlands staat in de bron in Latijns schrift, Kerkslavisch in Cyrillisch schrift
 - **transliteratie** (translit) = dezelfde tekst in het andere schrift, om mee te lezen; de taal blijft gelijk. Zie [Taal en schrift](https://github.com/orthodox-ronl/VSA-tooling/blob/development/docs/formats/taal-en-schrift.md)
@@ -44,9 +44,9 @@ commando’s en mappen kloppen.
 
 | Extensie | In het kort | Wat jij ermee doet |
 | --- | --- | --- |
-| basispartituur-`.mscz` | MuseScore 4-bestand; bron voor Coria | Openen, nakijken, opslaan; daarna `scripts\layout.cmd`; afgeleide `{stam}.mscz.mxl`. Voor het plaatje op de site zet je hem om naar `.mvsa` (`mscz mvsa`) |
+| basispartituur-`.mscz` | MuseScore 4-bestand; geen bron voor producten | Openen, nakijken, opslaan; daarna `scripts\layout.cmd`. Voor het plaatje, Coria en audio zet je hem om naar `.mvsa` (`mscz mvsa`) |
 | handmatig `.mscz` | Zelfde soort MuseScore-bestand, map met `manueel: true` | Alleen in MuseScore bewerken; PDF handmatig; geen automatische publicatiecontrole — zie [Publicatiecontrole](../publicatiecontrole/) |
-| `.mxl` / `.mvsa.mxl` / `.mscz.mxl` | Samengeperste MusicXML (**afgeleide**) | Naar Coria; of (na opkuisen) als start voor een nieuwe basispartituur. Nooit roundtrip: `.mscz` → `.mxl` → weer `.mscz` gooit de layout weg. |
+| `.mxl` / `.mvsa.mxl` | Samengeperste MusicXML (**afgeleide**) | Naar Coria; of (na opkuisen) als start voor een nieuwe basispartituur. Nooit roundtrip: `.mscz` → `.mxl` → weer `.mscz` gooit de layout weg. |
 | `index.md.pdf` | Blad-PDF | **Download-icoon** in de nav; zie [pdf](/handleiding/scripts/pdf/) |
 | `.mp3` / `.mvsa.mp3` e.d. | Preview-audio (afgeleide) | Beluisteren op de site; maken met `products --kinds audio` |
 | `.vsa` | VSA-notatie | Schrijven in een editor; `products --kinds vsa` maakt `.vsa.svg` (scherm) en met zetting `.vsa.mvsa`; `check` controleert die — zie [.vsa schrijven](/handleiding/vsa/maken-en-wijzigen/) |
@@ -107,7 +107,7 @@ Pijplijnen: [Werktrajecten](/handleiding/werktrajecten/).
 
 Je kunt een mail “hier is de Capella” vertalen naar: input in
 `input\capella\`, later een basispartituur-`.mscz` in de catalogus, plus
-`{stam}.mscz.mxl` (of liever omgezet naar `.mvsa`) — slot-pagina met `bieb`. Voor een
+`{stam}.mvsa` (omgezet uit de `.mscz`) — slot-pagina met `bieb`. Voor een
 handmatig MuseScore-blad: `{stam}.mscz` + handmatige PDF (+
 `manueel: true`) in de catalogus, slot-pagina in de koormap.
 Voor een eenstemmige VSA: `.vsa` plus `.vsa.svg` (en met zetting `.vsa.mvsa`) via `products --kinds vsa` (daarna `check`).

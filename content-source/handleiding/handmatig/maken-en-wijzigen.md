@@ -15,7 +15,7 @@ weight: 10
 1. Open `<stam>.mscz` in MuseScore 4 en maak het blad zoals je het wilt hebben. Sla op.
 2. Exporteer de PDF zelf: Bestand, Exporteren, PDF, met de naam `<stam>.mscz.pdf` in dezelfde map.
 3. Zorg dat op de catalogus-`index.md` `manueel: true` staat (zie [Opnemen en publiceren](../opnemen-en-publiceren/)).
-4. Draai **geen** `scripts\layout.cmd` en **geen** `products --kinds mscz` op dit blad.
+4. Draai **geen** `scripts\layout.cmd` op dit blad.
 {{< /niveau >}}
 
 {{< niveau opties >}}

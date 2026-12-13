@@ -26,32 +26,30 @@ Of: `scripts\check.cmd` vanuit de repo-root.
 2. VSA-publicatiecontrole — of elke catalogus-`.vsa` (behalve
    `manueel` / `manual`) passende `{stam}.vsa.svg` heeft, en — als T1
    een formule kiest — ook `{stam}.vsa.mvsa` (geen `.vsa.mxl` meer)
-3. MSCZ-publicatiecontrole — of elke basispartituur-`.mscz` (behalve
-   handmatig/print) een passende sibling `{stam}.mscz.mxl` heeft
-4. Tekstblad-publicatiecontrole — of elke `{stam}.tekstblad.md` een
+3. Tekstblad-publicatiecontrole — of elke `{stam}.tekstblad.md` een
    passende `{stam}.tekstblad.scherm.html` heeft
-5. Importcontrole — of elke **bestaande** `{stam}.mscz.mvsa` bij de
+4. Importcontrole — of elke **bestaande** `{stam}.mscz.mvsa` bij de
    bijbehorende basispartituur-`.mscz` past (`vsa-partituur-sha256`);
    ontbrekende import-siblings zijn geen fout
-6. MVSA-publicatiecontrole — of elke catalogus-`.mvsa` (inclusief
+5. MVSA-publicatiecontrole — of elke catalogus-`.mvsa` (inclusief
    afgeleide `.vsa.mvsa`, geen `.mscz.mvsa`) passende siblings
    (o.a. `{stam}.mvsa.mxl`, from-ir; svg optioneel bij from-ir)
    heeft met herkomststempel / products-meta
-7. Audio-publicatiecontrole — of elke canonieke `.mvsa` / basis-`.mscz` /
+6. Audio-publicatiecontrole — of elke canonieke `.mvsa` /
    `.vsa` een passende preview-`.mp3` heeft met herkomststempel
-8. Lyrics-publicatiecontrole — of elke catalogus-`.vsa` / `.mvsa` /
-   basis-`.mscz` een passende `{stam}.….lyrics.txt` heeft met
+7. Lyrics-publicatiecontrole — of elke catalogus-`.vsa` /
+   `.mvsa` een passende `{stam}.….lyrics.txt` heeft met
    `vsa-source-sha256`
-9. Catalogus-id — of elke basispartituur-`.mscz` in het colofon de
+8. Catalogus-id — of elke basispartituur-`.mscz` in het colofon de
    regel `Bibliotheek-id:` heeft die bij het bladermap-pad past
-10. Koormap-slotlinks (`python scripts\check_koormap_slot_links.py
+9. Koormap-slotlinks (`python scripts\check_koormap_slot_links.py
     --fail`) — of relatieve links in koormap-markdown (inhoudsopgaven)
     naar bestaande mappen of pagina’s wijzen; vangt 404’s na een half
     uitgevoerde `bieb hernoem`
-11. Catalogus-leaf-titels (`check_catalogus_leaf_titles`) — of leaf-`title`
+10. Catalogus-leaf-titels (`check_catalogus_leaf_titles`) — of leaf-`title`
     niet alleen het zangstuk-id is en `linkTitle` een leesbaar
     uitvoeringsvorm-label is (waarschuwing; met `--strict` fout)
-12. Gebreken-markering (`python scripts\check_gebreken.py`) — geen
+11. Gebreken-markering (`python scripts\check_gebreken.py`) — geen
     `publicatiestatus: productie` samen met *effectieve* `gebreken`
     (leaf/variant/zangstuk, met overerving); waarschuwing als SVG of
     `index.md.pdf` de stempel mist terwijl de markering aan staat (fout
@@ -63,22 +61,22 @@ Of: `scripts\check.cmd` vanuit de repo-root.
     `python scripts\gebreken.py <map>`, een PDF zonder watermerk met
     `scripts\pdf.cmd <map>\index.md --force`. De stempelstap staat in de
     afwerkvolgorde vóór de pdf.
-13. Coria-fingerprints (`python scripts\fingerprint_coria_mxl.py`)
-14. Coria-fetch-probe (`python scripts\probe_coria_fetch.py`) — of Coria
+12. Coria-fingerprints (`python scripts\fingerprint_coria_mxl.py`)
+13. Coria-fetch-probe (`python scripts\probe_coria_fetch.py`) — of Coria
     een steekproef (mscz/mvsa/vsa) vanaf **github.io** kan ophalen (geen
     `raw.githubusercontent.com`); zet `base` in
     `data\coria-public-base.json`. Zonder `--strict` alleen waarschuwen bij
     falen; met `--strict` exit 1
-15. Legacy bladermap-SVG (`python scripts\sync_oefenhoek_index.py --svg`) — plaatje onder
+14. Legacy bladermap-SVG (`python scripts\sync_oefenhoek_index.py --svg`) — plaatje onder
    `static\vsa\bladermap\` uit `.vsa`, zonder stempel. Het scherm
    gebruikt sibling `{stam}.vsa.svg` (stap 2) zodra die er is; dit
    plaatje is alleen de fallback
-16. Zoekindex (`python scripts\build_zoek_index.py` → `static\zoek\index.json`;
+15. Zoekindex (`python scripts\build_zoek_index.py` → `static\zoek\index.json`;
     zie [zoek-index](../zoek-index/))
-17. Bouwtijd-stempel (`python scripts\write_build_stamp.py` →
+16. Bouwtijd-stempel (`python scripts\write_build_stamp.py` →
     `data\build.yaml`; footer «Gegenereerd» op de homepage; niet
     committen)
-18. Hugo-build naar `generated\site` (footer «Bijgewerkt» via
+17. Hugo-build naar `generated\site` (footer «Bijgewerkt» via
     Git-geschiedenis van het contentbestand)
 
 De Pages-deploy (productie, `/preview/`, branch-previews) bouwt de
@@ -92,7 +90,6 @@ lokaal maar falen niet (behalve op `main` of met
 verouderde import-sibling, of een id-mismatch een fout. Vernieuw
 producten lokaal met [products](../products/) (alles tegelijk)
 of met [products (vsa)](../vsa-products/),
-[products (mscz)](../mscz-products/),
 [products (tekstblad)](../tekstblad-products/),
 [products (mvsa)](../mvsa-products/),
 [products (audio)](../audio-products/) of
@@ -102,7 +99,7 @@ de kop in met [taal](../taal/) (`check` meldt die ook); herstel id’s met
 [ensure-bibliotheek-id](../ensure-bibliotheek-id/) of
 [layout](../layout/). CI genereert geen audio-/lyrics-producten en geen product-PDF’s (en maakt
 geen `.mvsa.svg`: de eigen muziekrenderer tekent partituren bij het bouwen); een ontbrekende
-mp3 of `.mscz.mxl` is in de CI alleen een melding. Wel de zoekindex en de legacy
+mp3 is in de CI alleen een melding. Wel de zoekindex en de legacy
 bladermap-SVG bij elke site-deploy.
 
 GitHub bouwt de blad-PDF's zelf (op `development` en `main`, zie
@@ -144,7 +141,6 @@ genoeg (die runt fingerprints + Hugo-server, zonder validate/publicatiecontrole)
 - [fix](../fix/)
 - [validate](../validate/)
 - [products (vsa)](../vsa-products/)
-- [products (mscz)](../mscz-products/)
 - [products (tekstblad)](../tekstblad-products/)
 - [import-mvsa](../import-mvsa/)
 - [taal](../taal/)

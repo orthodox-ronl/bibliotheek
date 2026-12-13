@@ -11,7 +11,7 @@ import sync_audio_products as sync
 
 
 class CollectTests(unittest.TestCase):
-    def test_collects_three_kinds_skips_import(self) -> None:
+    def test_collects_two_kinds_skips_import_and_mscz(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             (root / "a.mvsa").write_text("L: a\n", encoding="utf-8")
@@ -21,21 +21,13 @@ class CollectTests(unittest.TestCase):
             (root / "c.syl.vsa").write_text("L: x\n", encoding="utf-8")
             jobs = sync.collect_audio_jobs(root)
             kinds = sorted(j.kind for j in jobs)
-            self.assertEqual(
-                kinds,
-                [pm.SOURCE_KIND_MVSA, pm.SOURCE_KIND_PARTITUUR, pm.SOURCE_KIND_VSA],
-            )
+            self.assertEqual(kinds, [pm.SOURCE_KIND_MVSA, pm.SOURCE_KIND_VSA])
 
     def test_product_names(self) -> None:
         mvsa = Path("a/lied.mvsa")
-        mscz = Path("a/lied.mscz")
         vsa = Path("a/lied.vsa")
         self.assertEqual(
             sync.AudioJob(mvsa, pm.SOURCE_KIND_MVSA).product.name, "lied.mvsa.mp3"
-        )
-        self.assertEqual(
-            sync.AudioJob(mscz, pm.SOURCE_KIND_PARTITUUR).product.name,
-            "lied.mscz.mp3",
         )
         self.assertEqual(
             sync.AudioJob(vsa, pm.SOURCE_KIND_VSA).product.name, "lied.vsa.mp3"

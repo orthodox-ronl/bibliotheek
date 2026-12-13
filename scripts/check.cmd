@@ -59,16 +59,6 @@ if errorlevel 1 (
 )
 
 if defined STRICT (
-  python scripts\check_mscz_products.py --fail
-) else (
-  python scripts\check_mscz_products.py
-)
-if errorlevel 1 (
-  set "PRODUCT_FAIL=1"
-  if not defined STRICT exit /b 1
-)
-
-if defined STRICT (
   python scripts\check_tekstblad_products.py --fail
 ) else (
   python scripts\check_tekstblad_products.py

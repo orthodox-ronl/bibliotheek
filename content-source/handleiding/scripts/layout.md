@@ -78,11 +78,10 @@ scripts\layout.cmd pad\naar\bestand.mscz --id trisagion/8a-nederlands/hemelum
 # WHEN
 
 Na opkuisen, of meteen als de inhoud van een ruwe `.mscz` al klopt. Opnieuw
-na elke inhoudelijke editslag, vóór [products (mscz)](../mscz-products/).
+na elke inhoudelijke editslag, vóór de omzetting met [import-mvsa](../import-mvsa/).
 
 # SEE ALSO
 
 - [opkuisen](../opkuisen/)
-- [products (mscz)](../mscz-products/)
 - [ensure-bibliotheek-id](../ensure-bibliotheek-id/)
 - Workflow: [Standaard-.mscz](/handleiding/mscz/standaard-mscz/)

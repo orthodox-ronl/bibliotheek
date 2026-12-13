@@ -71,6 +71,5 @@ meldt dat een bestaande `.mscz.mvsa` verouderd of zonder stamp is.
 # SEE ALSO
 
 - [check](../check/)
-- [products (mscz)](../mscz-products/) (site-PDF/Coria; ander spoor)
 - [Publicatiecontrole](/handleiding/start/publicatiecontrole/) (importcontrole)
 - Tooling: [`mscz import`](https://orthodox-ronl.github.io/VSA-tooling/reference/cli/mscz/)

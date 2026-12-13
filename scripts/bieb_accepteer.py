@@ -596,7 +596,7 @@ def accept(
     if not stub and "partituur_mscz" in kinds:
         print(
             "Volgende (basispartituur): normaliseren/layouten indien nog niet gedaan, "
-            "daarna scripts\\products.cmd --kinds mscz",
+            "daarna scripts\\import-mvsa.cmd <pad naar de .mscz>",
             flush=True,
         )
     if "vsa" in kinds:

@@ -27,8 +27,8 @@ de bestaande productscripts en publicatiecontrole. Overzicht:
 | Pad | Rol |
 | --- | --- |
 | `catalogus\<zangstuk>\<variant>\<uitvoeringsvorm>\index.md` | Pagina + shortcode `bieb`; `publicatiestatus` |
-| Zelfde map: `{stam}.mscz` / `.vsa` / `.mvsa` / `.tekstblad.md` | **Canonieke bron** |
-| Zelfde map: `{stam}.mscz.mxl`, `.vsa.svg`, `.mp3`, … | **Afgeleiden** (siblings); vernieuwen via products |
+| Zelfde map: `{stam}.vsa` / `.mvsa` / `.tekstblad.md` | **Canonieke bron** |
+| Zelfde map: `{stam}.mvsa.mxl`, `.vsa.svg`, `.mp3`, … | **Afgeleiden** (siblings); vernieuwen via products |
 | `koormappen\…\index.md` | View: verwijst met `bieb`, bevat geen partituurbestanden |
 
 Namen: [Publicatiecontrole](../publicatiecontrole/). Model:
@@ -54,7 +54,7 @@ automatische productcontrole slaat die map over. Zie
 | Stap | Commando | Wat het hier doet |
 | --- | --- | --- |
 | Producten (één map) | `scripts\products.cmd --kinds all content-source\catalogus\…` | Alle ontbrekende/stale siblings voor die boom |
-| Eén spoor | `products --kinds vsa` / `products --kinds mscz` / `products --kinds mvsa` / `products --kinds audio` / … | Alleen dat producttype |
+| Eén spoor | `products --kinds vsa` / `products --kinds mvsa` / `products --kinds audio` / … | Alleen dat producttype |
 | Validate | `scripts\validate.cmd` | Geldigheid `.vsa` / `.mvsa` in de catalogus |
 | Preflight | `scripts\check.cmd --strict` | Publicatiecontrole + Hugo + … |
 | Grenzen | `scripts\lifecycle-grenzen.cmd` | Geen ruwe formats / spaties in catalogusmappen |

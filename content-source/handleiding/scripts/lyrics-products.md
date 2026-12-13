@@ -24,17 +24,9 @@ MusicXML-lyrics in VSA-tooling) en schrijft die naast de bron als sibling:
 | --- | --- |
 | `{stam}.vsa` | `{stam}.vsa.lyrics.txt` |
 | `{stam}.mvsa` | `{stam}.mvsa.lyrics.txt` |
-| `{stam}.mscz` (basispartituur) | `{stam}.mscz.lyrics.txt` |
-
-Bij een basispartituur-`.mscz` gebruikt het script een **verse** sibling
-`{stam}.mscz.mxl`. Ontbreekt die of past de herkomststempel niet meer bij
-de `.mscz`, dan draait eerst `mscz mxl` (zelfde straat als
-[products (mscz)](../mscz-products/)). Lukt dat niet, dan valt tooling terug
-op een tijdelijke export uit de `.mscz` (geen `.mscz.mvsa`).
 
 Bovenaan het tekstbestand staan herkomstregels (`# vsa-source-sha256:` …),
-zodat `check` kan zien of de bron nieuwer is dan de lyrics. Bij `.mscz` is
-`vsa-source-kind` = `partituur`. Dezelfde stempels zet
+zodat `check` kan zien of de bron nieuwer is dan de lyrics. Dezelfde stempels zet
 `products --kinds mvsa` / `vsa` / `mscz` ook, wanneer tooling eerst een
 kale `.lyrics.txt` schreef — anders zou de volgende `check` ten onrechte
 `unstamped_lyrics` melden. Na een geslaagde run vernieuwt dit script
@@ -65,7 +57,7 @@ scripts\products.cmd --kinds lyrics --dry-run
 
 # SEE ALSO
 
-[products](../products/), [products (mscz)](../mscz-products/),
+[products](../products/),
 [check](../check/),
 [Zoeken (handleiding)](/handleiding/start/zoeken/),
 [Publicatiecontrole](/handleiding/start/publicatiecontrole/),
