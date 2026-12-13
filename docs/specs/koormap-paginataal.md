@@ -396,9 +396,27 @@ Markdown-`#` blijft toegestaan voor uitleg; voor bladlook: `kop`.
 {{< tussenregel >}}Eer aan de Vader ...{{< /tussenregel >}}
 ```
 
-Voor een korte aanduiding tussen de stukken die moet opvallen. Vet, links, op
+Voor een korte aanduiding tussen de stukken die moet opvallen. Vet en schuin, links, op
 scherm en in de PDF; groter dan de gewone tekst, kleiner dan een `##`-kop. Geen
 knoppen. Het is geen kop: de regel komt niet in een inhoudsopgave.
+
+### 6.5 Maten op een insteekblad
+
+Voor de PDF van een pagina in `koormappen/<koor>/Diensten/` gelden vaste maten
+(punten). Andere pagina's houden hun eigen opmaak.
+
+| Onderdeel | Maat |
+| --- | --- |
+| Bladkop (`kop` groot) | 21 |
+| `##`-kop, `kop` middel | 18, vet |
+| `tussenregel` | 17, vet en schuin |
+| Gezongen tekst in VSA-notatie | 16 |
+| `kop` klein | 13, vet |
+
+Boven elke kop en tussenregel komt vanzelf extra ruimte; `witruimte` is daar
+niet voor nodig. Een kop blijft bij het stuk eronder, en een stuk dat op één
+bladzijde past wordt niet gesplitst. Een stuk dat bij 16 punten te breed is, wordt zelf kleiner.
+Past een `pdf-bijelkaar`-blad niet op één A4, dan krimpt de muziek gelijk.
 
 ---
 
