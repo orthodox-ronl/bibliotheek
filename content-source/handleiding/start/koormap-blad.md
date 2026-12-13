@@ -177,6 +177,13 @@ Een kort stuk (bijvoorbeeld een tropaar) is smaller dan de paginabreedte. Met
 Een stuk over de volle breedte verandert niet. Een andere waarde dan
 `links`, `midden` of `rechts` geeft een foutmelding.
 
+#### Oefenen bij een `::: vsa`-blok
+
+Op de site staan onder elk `::: vsa`-blok de knoppen **Beluister** en
+**Download .mxl**. Je hoeft daarvoor niets te doen: `serve` en de site maken de
+bestanden zelf uit de tekst van het blok. Staan de knoppen er niet, kijk dan in
+het venster van `serve` naar een regel die met `WAARSCHUWING` begint.
+
 #### `::: vsa`-blok: uitlijning en regelbreedte
 
 Achter `::: vsa` mag je op dezelfde regel `uitlijning` (`links`, `midden`,

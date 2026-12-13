@@ -7,16 +7,25 @@ Hugo kent zulke blokken niet. Dit script tekent elk blok met ``vsa svg``
 
 De plaatjes staan niet in git: ``serve``, ``build``, ``check`` en CI maken ze
 vlak voor Hugo opnieuw. Een fout in een blok stopt de bouw.
+
+Met ``--oefenen`` (serve, build, CI) komen er per blok in ``koormappen`` en
+``catalogus`` ook ``<sleutel>.mxl`` en ``<sleutel>.mp3`` bij, om te oefenen.
+Lukt dat niet, dan volgt een waarschuwing en heeft dat blok geen knoppen.
 """
 
 from __future__ import annotations
 
+import argparse
 import hashlib
+import os
 import shutil
+import subprocess
 import tempfile
 from pathlib import Path
 
-from index_md_pdf import _INLINE_VSA_FENCE, export_inline_vsa_svg
+from index_md_pdf import _INLINE_VSA_FENCE, blok_als_vsa, export_inline_vsa_svg
+from sync_audio_products import KLANKEN_DIR
+from sync_vsa_products import playback_vsa_for_export
 from pdf_mdparse import _parse_regelbreedte
 from vangnet_hulp import meld_fout
 
@@ -57,7 +66,43 @@ def collect_blocks(content: Path) -> dict[str, tuple[Path, str, float | None]]:
     return blocks
 
 
-def main() -> int:
+def export_oefenbestanden(key: str, body: str) -> None:
+    """``<sleutel>.mxl`` en ``<sleutel>.mp3`` naast het plaatje zetten."""
+    env = dict(os.environ)
+    env["VSA_KLANKEN_DIR"] = str(KLANKEN_DIR)
+    with tempfile.TemporaryDirectory() as tmp:
+        bron = Path(tmp) / f"{key}.vsa"
+        bron.write_text(blok_als_vsa(body), encoding="utf-8")
+        playback = playback_vsa_for_export(bron)
+        try:
+            gemaakt = []
+            for soort in ("mxl", "mp3"):
+                doel = Path(tmp) / f"{key}.{soort}"
+                subprocess.run(
+                    ["vsa", soort, str(playback.path), "-o", str(doel)],
+                    check=True,
+                    capture_output=True,
+                    text=True,
+                    encoding="utf-8",
+                    errors="replace",
+                    env=env,
+                )
+                gemaakt.append(doel)
+            for doel in gemaakt:
+                shutil.copyfile(doel, OUT / doel.name)
+        finally:
+            playback.cleanup()
+
+
+def _reden(exc: Exception) -> str:
+    uitvoer = getattr(exc, "stderr", "") or ""
+    return uitvoer.strip() or str(exc)
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description="Plaatjes (en oefenbestanden) voor ::: vsa-blokken.")
+    ap.add_argument("--oefenen", action="store_true", help="Maak ook .mxl en .mp3 per blok.")
+    args = ap.parse_args(argv)
     blocks = collect_blocks(CONTENT)
     shutil.rmtree(OUT, ignore_errors=True)
     OUT.mkdir(parents=True)
@@ -78,6 +123,15 @@ def main() -> int:
                 continue
             for page in pages:
                 shutil.copyfile(page, OUT / page.name)
+        if args.oefenen:
+            try:
+                export_oefenbestanden(key, body)
+            except Exception as exc:  # noqa: BLE001 - de site mag doorbouwen
+                print(
+                    f"WAARSCHUWING: geen oefenbestanden voor een ::: vsa-blok in "
+                    f"{index.relative_to(REPO).as_posix()}: {_reden(exc)}\n"
+                    "Oplossing: controleer het blok met `vsa validate` op dit bestand."
+                )
     print(f"::: vsa-blokken: {len(blocks) - failed} van {len(blocks)} getekend")
     return 1 if failed else 0
 

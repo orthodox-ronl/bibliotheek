@@ -1668,13 +1668,38 @@ def export_blad_svgs(
         raise
 
 
+def blok_als_vsa(body: str) -> str:
+    """Inhoud van een ``::: vsa``-blok als ``.vsa``-bestand.
+
+    De regels ``do: …``, ``tempo: …`` enz. bovenaan het blok worden YAML-kop;
+    anders zouden ze als gezongen tekst meedoen.
+    """
+    from vsa.block_parser import DEFAULT_METADATA
+
+    regels = body.strip().split("\n")
+    kop: list[str] = []
+    while regels:
+        sleutel, scheiding, waarde = regels[0].lstrip("# ").partition(":")
+        if not regels[0].strip():
+            regels.pop(0)
+        elif scheiding and sleutel.strip() in DEFAULT_METADATA:
+            kop.append(f"{sleutel.strip()}: {json.dumps(waarde.strip())}")
+            regels.pop(0)
+        else:
+            break
+    tekst = "\n".join(regels) + "\n"
+    if not kop:
+        return tekst
+    return "---\n" + "\n".join(kop) + "\n---\n\n" + tekst
+
+
 def export_inline_vsa_svg(
     body: str, dest: Path, breedte: float | None = None
 ) -> list[Path]:
     """Schrijf tijdelijke ``.vsa`` uit een fence-body en exporteer kale SVG."""
     dest.parent.mkdir(parents=True, exist_ok=True)
     vsa_path = dest.with_suffix(".vsa")
-    vsa_path.write_text(body.rstrip() + "\n", encoding="utf-8")
+    vsa_path.write_text(blok_als_vsa(body), encoding="utf-8")
     detail(f"  SVG (inline ::: vsa) → {dest.name}")
     return export_blad_svgs(vsa_path, dest, compact=False, regelbreedte=breedte)
 
