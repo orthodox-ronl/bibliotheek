@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -434,6 +435,17 @@ def _breek_af(text: str, fontfile: Path, fontsize: float, breedte: float) -> lis
                 nu = proef
         uit.append(nu)
     return uit
+
+
+def met_inzetregel() -> bool:
+    """Komt de inzetregel in de blad-PDF? Voor de site (CI) wel, lokaal niet.
+
+    ``BIEB_PDF_INZET=1`` of ``0`` gaat voor (``pdf.cmd --inzetregel`` zet 1).
+    """
+    keuze = os.environ.get("BIEB_PDF_INZET")
+    if keuze is not None:
+        return keuze == "1"
+    return os.environ.get("CI") == "true"
 
 
 def parse_page_flows(text: str) -> list[PageFlow]:
@@ -1874,7 +1886,11 @@ def _compose_flow_svg(
                     continue
             # Inzetregel alleen boven VSA-notatie (§2.5), niet boven een partituur
             # van de eigen renderer.
-            regel = None if _ref_sectie(item.uv_id) else inzet_regel(source)
+            regel = (
+                inzet_regel(source)
+                if met_inzetregel() and not _ref_sectie(item.uv_id)
+                else None
+            )
             if regel:
                 inzetten[key] = regel
             svg_series[key] = resolve_svgs_for_pdf(
@@ -2717,6 +2733,14 @@ def main(argv: list[str] | None = None) -> int:
         help="Toon welke index.md-PDF’s gebouwd zouden worden; schrijf niets",
     )
     ap.add_argument(
+        "--inzetregel",
+        action="store_true",
+        help=(
+            "Zet de inzetregel in de PDF (lokaal staat hij er niet in; de site "
+            "krijgt hem vanzelf). Bouwt opnieuw."
+        ),
+    )
+    ap.add_argument(
         "--proef",
         action="store_true",
         help=(
@@ -2743,7 +2767,9 @@ def main(argv: list[str] | None = None) -> int:
     set_verbose(bool(args.verbose))
 
     targets = iter_targets(args.paths, args.all_koormappen)
-    if args.proef:
+    if args.inzetregel:
+        os.environ["BIEB_PDF_INZET"] = "1"
+    if args.proef or args.inzetregel:
         args.force = True
     kind = "pagina_pdf"
     section(f"=== pdf: {len(targets)}x index.md ===")

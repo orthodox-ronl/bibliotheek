@@ -105,6 +105,10 @@ het was. Het download-icoon volgt de keuze: `pdf.cmd` maakt daarvoor naast
 MuseScore-plaatjes staan niet meer op de site (behalve een handgemaakt
 print-blad, zoals bij de kleine intocht `zo-wk-mg`).
 
+De **inzetregel** (de beginnoten boven een stuk in VSA-notatie) staat in de
+download van de site, maar niet in een PDF die je zelf maakt. Wil je hem toch,
+gebruik dan `scripts\pdf.cmd <pad> --inzetregel`.
+
 #### Schrift: Latijns of Cyrillisch
 
 Een `.vsa` staat standaard in het schrift van de brontekst: Nederlands in
