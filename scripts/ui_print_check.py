@@ -23,6 +23,8 @@ import socketserver
 import threading
 from pathlib import Path
 
+import bladen as bladen_md
+
 REPO = Path(__file__).resolve().parents[1]
 CONTENT = REPO / "content-source"
 CATALOGUS = CONTENT / "catalogus"
@@ -46,7 +48,7 @@ def koormap_paginas(bladen: dict[str, str]) -> list[tuple[str, str]]:
     """(url, catalogus-pad) van koormap-pagina's die zo'n print-blad tonen."""
     uit: list[tuple[str, str]] = []
     for md in sorted(KOORMAPPEN.rglob("index.md")):
-        tekst = md.read_text(encoding="utf-8")
+        tekst = bladen_md.uitklappen(md.read_text(encoding="utf-8"))
         for pad in bladen:
             if f'id="{pad}"' in tekst:
                 uit.append(("/" + md.parent.relative_to(CONTENT).as_posix() + "/", pad))

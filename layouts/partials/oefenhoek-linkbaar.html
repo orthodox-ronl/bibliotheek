@@ -45,7 +45,7 @@
     {{- end -}}
   {{- end -}}
   {{- if not $ok -}}
-    {{- with findRE `\bbieb\s+id="([^"]+)"` $p.RawContent 1 -}}
+    {{- with findRE `\bbieb\s+id="([^"]+)"` (partial "pagina-bron.html" $p) 1 -}}
       {{- $m := index . 0 -}}
       {{- $id := replaceRE `.*id="([^"]+)".*` `$1` $m -}}
       {{- $id = partial "catalogus-canonical-id.html" $id -}}

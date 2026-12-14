@@ -6,4 +6,5 @@ automatische_inhoud: false
 ---
 
 {{< kop >}}{{< param title >}}{{< /kop >}}
-{{< bieb id="kleine-intocht/zo-wk-mg/hemelum" />}}
+
+{{< blad "hemelum/kleine-intocht-zo-wk-mg" >}}

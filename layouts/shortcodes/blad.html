@@ -1,0 +1,26 @@
+{{- /*
+  Blad op een koormap-pagina: {{< blad "koor/naam" >}} toont
+  content-source/bladen/koor/naam.md op deze plek. Nummer en titel blijven bij
+  de koormap-pagina. Zelfde uitbreiding als scripts/bladen.py (PDF, controles).
+*/ -}}
+{{- $loc := partial "diag-location.html" (dict "position" .Position "page" .Page) -}}
+{{- $naam := .Get 0 | default "" | strings.TrimSpace -}}
+{{- if not $naam -}}
+  {{- errorf "%s: shortcode blad mist de naam. Oplossing: {{</* blad \"koor/naam\" */>}}." $loc -}}
+{{- end -}}
+{{- $blad := site.GetPage (printf "/bladen/%s.md" $naam) -}}
+{{- if not $blad -}}
+  {{- errorf "%s: shortcode blad: %q bestaat niet. Oplossing: maak content-source/bladen/%s.md of verbeter de naam." $loc $naam $naam -}}
+{{- else -}}
+  {{- $inhoud := partial "content-met-vsa.html" $blad -}}
+  {{- /* Wat de muziek op het blad meldt (knoppen, translit) hoort bij deze pagina. */ -}}
+  {{- range $blad.Store.Get "translitPdf" -}}
+    {{- $.Page.Store.Add "translitPdf" (slice .) -}}
+  {{- end -}}
+  {{- range $sleutel := slice "printBlad" "vastSchrift" "inzetregelPdf" -}}
+    {{- with $blad.Store.Get $sleutel -}}
+      {{- $.Page.Store.Set $sleutel . -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $inhoud -}}
+{{- end -}}

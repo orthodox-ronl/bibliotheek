@@ -5,8 +5,6 @@ publicatiestatus: reviewable
 automatische_inhoud: false
 ---
 
-{{< pdf-bijelkaar >}}
 {{< kop >}}{{< param title >}}{{< /kop >}}
 
-{{< bieb id="trisagion/8a-slav/hemelum" />}}
-{{< /pdf-bijelkaar >}}
+{{< blad "hemelum/trisagion-slav" >}}

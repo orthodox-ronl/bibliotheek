@@ -1,0 +1,13 @@
+{{- /*
+  Markdown-bron van een pagina, met de bron van elk blad erachter dat met
+  {{< blad "…" >}} wordt aangehaald. Voor alles wat in de bron naar bieb-id's
+  zoekt. In: Page. Uit: string.
+*/ -}}
+{{- $bron := .RawContent -}}
+{{- range findRE `\{\{<\s*blad\s+"[^"]+"` .RawContent -}}
+  {{- $naam := index (split . `"`) 1 -}}
+  {{- with site.GetPage (printf "/bladen/%s.md" $naam) -}}
+    {{- $bron = printf "%s\n%s" $bron .RawContent -}}
+  {{- end -}}
+{{- end -}}
+{{- return $bron -}}

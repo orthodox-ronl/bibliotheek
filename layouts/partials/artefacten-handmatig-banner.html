@@ -5,7 +5,7 @@
 {{- $bladermap := or (eq .Section "catalogus") (eq .Section "koormappen") -}}
 {{- if $bladermap -}}
 {{- $page := . -}}
-{{- with findRE `\bbieb\s+id="([^"]+)"` .RawContent 1 -}}
+{{- with findRE `\bbieb\s+id="([^"]+)"` (partial "pagina-bron.html" .) 1 -}}
   {{- $m := index . 0 -}}
   {{- $id := replaceRE `.*id="([^"]+)".*` `$1` $m -}}
   {{- $id = partial "catalogus-canonical-id.html" $id -}}

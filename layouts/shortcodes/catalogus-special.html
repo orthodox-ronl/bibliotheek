@@ -174,7 +174,7 @@
   {{- if eq $kind "ongerefereerd" -}}
     {{- range site.Pages -}}
       {{- if ne .Section "catalogus" -}}
-        {{- range findRE `\bbieb\s+id="([^"]+)"` .RawContent -}}
+        {{- range findRE `\bbieb\s+id="([^"]+)"` (partial "pagina-bron.html" .) -}}
           {{- $id := replaceRE `.*id="([^"]+)".*` `$1` . -}}
           {{- $id = partial "catalogus-canonical-id.html" $id -}}
           {{- $refs = merge $refs (dict $id true) -}}

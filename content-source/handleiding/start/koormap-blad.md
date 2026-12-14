@@ -439,6 +439,20 @@ Laat een lege regel staan tussen `table-plain` en de tabel.
 | VSA-demo-directives zoals `:::include` | `bieb` |
 | HTML voor titels (`<h1 style=…>`, class `koormap-tussenkop`) | `kop` |
 
+## Een blad voor meer koormappen (proef)
+
+Staat dezelfde pagina in meer koormappen, zet de inhoud dan een keer in
+`content-source\bladen\<koor>\<naam>.md` (alleen een `title` bovenaan, geen
+`kop` met nummer). In elke koormap-pagina blijft de titel met het nummer staan,
+met daaronder:
+
+```markdown
+{{</* blad "hemelum/trisagion-slav" */>}}
+```
+
+Een wijziging in het blad komt daarna in alle koormappen die ernaar verwijzen,
+op het scherm en in de download.
+
 ## Voorbeelden in de site
 
 Proefslots die deze taal al gebruiken:

@@ -15,6 +15,7 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
+import bladen as bladen_md
 from catalogus_root import (
     CATALOGUS_ROOT,
     REPO_ROOT,
@@ -241,7 +242,7 @@ def resolve_gebreken_for_md(md_path: Path) -> tuple[bool, str | None]:
     if rel is not None and md_path.name in {"index.md", "_index.md"}:
         return effective_gebreken_for_folder(md_path.parent)
 
-    text = md_path.read_text(encoding="utf-8")
+    text = bladen_md.uitklappen(md_path.read_text(encoding="utf-8"))
     for leaf_id in bieb_ids_in_markdown(text):
         actief, tip = effective_gebreken_for_leaf_id(leaf_id)
         if actief:

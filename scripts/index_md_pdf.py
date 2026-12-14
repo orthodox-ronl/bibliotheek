@@ -40,6 +40,7 @@ if str(_SCRIPTS) not in sys.path:
 import vsa_op_verzoek  # noqa: E402
 import pdf_eigen  # noqa: E402
 import weergave  # noqa: E402
+import bladen as bladen_md  # noqa: E402
 from catalogus_root import inwendig_id, uiterlijk_pad  # noqa: E402
 from inzet_regel import inzet_bron, inzet_regel  # noqa: E402
 from score_filenames import is_afgeleide_vsa  # noqa: E402
@@ -321,6 +322,7 @@ def _vsa_bron(uv_id: str, schrift: str) -> Path:
 
 def _markdown_has_pagina_music(text: str) -> bool:
     """True als de pagina-PDF muziek kan hebben (``bieb``/``muziek``/inline VSA)."""
+    text = bladen_md.uitklappen(text)
     if "bieb" in text or "muziek" in text:
         return True
     return _INLINE_VSA_OPEN.search(text) is not None
@@ -487,7 +489,8 @@ def parse_page_flows(text: str) -> list[PageFlow]:
     """
     params = _hugo_page_params(text)
     bronregels = text.splitlines()
-    text = _expand_param_shortcodes(_body_without_frontmatter(text), params)
+    text = bladen_md.uitklappen(_body_without_frontmatter(text))
+    text = _expand_param_shortcodes(text, params)
     # ``<!-- ... -->`` is uitgezet: niet afdrukken en shortcodes erin negeren.
     text = _HTML_COMMENT.sub("", text)
     finished: list[PageFlow] = []
@@ -1041,7 +1044,7 @@ def pagina_pdf_job(md_path: Path) -> PaginaPdfJob | None:
     tekstblad_job = resolve_tekstblad_pagina_job(md_path)
     if tekstblad_job is not None:
         _leaf_id, tb_md = tekstblad_job
-        return PaginaPdfJob(md_path, out, (md_path, tb_md))
+        return PaginaPdfJob(md_path, out, (md_path, *bladen_md.bestanden(text), tb_md))
 
     if not _markdown_has_pagina_music(text):
         return None
@@ -1050,7 +1053,7 @@ def pagina_pdf_job(md_path: Path) -> PaginaPdfJob | None:
     if not flows:
         return None
 
-    deps: list[Path] = [md_path]
+    deps: list[Path] = [md_path, *bladen_md.bestanden(text)]
     try:
         deps += _muziek_deps(flows)
         deps += [svg for _src, _modus, svg in _sectie_translit_svgs(flows)]
@@ -1406,7 +1409,7 @@ def resolve_tekstblad_pagina_job(
         text = md_path.read_text(encoding="utf-8")
     except OSError:
         return None
-    if "bieb" not in text:
+    if "bieb" not in bladen_md.uitklappen(text):
         return None
     try:
         flows = parse_page_flows(text)
@@ -2533,14 +2536,14 @@ def build_one(md_path: Path, *, force: bool = False) -> Path | None:
     tekstblad_job = resolve_tekstblad_pagina_job(md_path)
     if tekstblad_job is not None:
         leaf_id, tb_md = tekstblad_job
-        deps = [md_path, tb_md]
+        deps = [md_path, *bladen_md.bestanden(text), tb_md]
         if out.is_file() and not force:
             newest = max(p.stat().st_mtime for p in deps if p.is_file())
             if out.stat().st_mtime >= newest:
                 _apply_gebreken_watermark_if_needed(md_path, out)
                 return out
         title = _tekstblad_pagina_title(md_path, text, leaf_id)
-        notes = prose_notes_from_catalogus_md(text)
+        notes = prose_notes_from_catalogus_md(bladen_md.uitklappen(text))
         detail(f"  tekstblad-pagina {leaf_id}")
         compose_tekstblad_pagina_pdf(
             out, title=title, notes=notes, tekstblad_md=tb_md
@@ -2563,7 +2566,7 @@ def build_one(md_path: Path, *, force: bool = False) -> Path | None:
     _maak_vsa_op_verzoek(flows)
     alle_bronnen = _knoppen_bronnen(flows)
 
-    deps = [md_path, *_muziek_deps(flows)]
+    deps = [md_path, *bladen_md.bestanden(text), *_muziek_deps(flows)]
     deps += [svg for _src, _modus, svg in _sectie_translit_svgs(flows)]
     deps += _vaste_schrift_svgs(flows)
 

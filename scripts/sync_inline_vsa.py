@@ -51,8 +51,12 @@ def block_key(body: str, opener: str = "") -> str:
 
 def collect_blocks(content: Path) -> dict[str, tuple[Path, str, float | None]]:
     blocks: dict[str, tuple[Path, str, float | None]] = {}
-    for section in ("koormappen", "catalogus"):
-        for index in sorted((content / section).rglob("index.md")):
+    for section, patroon in (
+        ("koormappen", "index.md"),
+        ("catalogus", "index.md"),
+        ("bladen", "*.md"),
+    ):
+        for index in sorted((content / section).rglob(patroon)):
             text = index.read_text(encoding="utf-8-sig").replace("\r", "")
             for match in _INLINE_VSA_FENCE.finditer(text):
                 opener = match.group(1) or ""

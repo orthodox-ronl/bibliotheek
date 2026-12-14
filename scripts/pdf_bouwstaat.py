@@ -31,6 +31,7 @@ _SCRIPTS = Path(__file__).resolve().parent
 if str(_SCRIPTS) not in sys.path:
     sys.path.insert(0, str(_SCRIPTS))
 
+import bladen as bladen_md  # noqa: E402
 import r2_pdf_upload as r2  # noqa: E402
 from catalogus_root import inwendig_id  # noqa: E402
 
@@ -173,7 +174,15 @@ def page_inputs(md_rel: str, boom: Boom, read, extra_dirs: set[str]) -> list[str
     own = md_rel.rpartition("/")[0]
     names = set(boom.direct.get(own, []))
     names.update(boom.md_boven(own))
-    queue = sorted(referenced_dirs(read(md_rel)) | extra_dirs)
+    tekst = read(md_rel)
+    mappen = referenced_dirs(tekst) | extra_dirs
+    for naam in bladen_md.namen(tekst):
+        blad = f"content-source/bladen/{naam}.md"
+        map_, _, bestandsnaam = blad.rpartition("/")
+        if blad in boom.direct.get(map_, []):
+            names.add(blad)
+            mappen |= referenced_dirs(read(blad))
+    queue = sorted(mappen)
     seen: set[str] = set()
     while queue:
         folder = queue.pop()

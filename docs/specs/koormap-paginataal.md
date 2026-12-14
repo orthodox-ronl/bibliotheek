@@ -511,6 +511,25 @@ Markdown geen `kop`/`#` meer heeft — plan
 
 ---
 
+## 8b. `blad` — een pagina die meer koormappen delen (proef)
+
+```markdown
+{{< blad "hemelum/trisagion-slav" >}}
+```
+
+Een **blad** is wat de zanger als een pagina ziet: rubrieken, `bieb`-stukken en
+bladindeling. Het staat in `content-source/bladen/<koor>/<naam>.md` en is zelf
+geen pagina op de site. De koormap-pagina houdt het **nummer en de titel**
+(frontmatter en `kop`) en verwijst naar het blad.
+
+| Weergave            | Gedrag                                         |
+| ------------------- | ---------------------------------------------- |
+| Web                 | Alsof de inhoud van het blad hier staat.       |
+| PDF van deze pagina | Hetzelfde: scherm en download zijn een blad.   |
+
+Een blad mag niet naar een ander blad verwijzen. `{{< param title >}}` in een
+blad leest de frontmatter van de koormap-pagina, niet van het blad.
+
 ## 9. `pdf-bijelkaar` — streven naar één A4 in de PDF
 
 ```markdown

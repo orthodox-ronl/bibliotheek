@@ -40,7 +40,7 @@
 {{- end -}}
 
 {{- if not $actief -}}
-  {{- range findRE `\bbieb\s+id="([^"]+)"` .RawContent -}}
+  {{- range findRE `\bbieb\s+id="([^"]+)"` (partial "pagina-bron.html" .) -}}
     {{- if not $actief -}}
       {{- $m := . -}}
       {{- $id := replaceRE `.*id="([^"]+)".*` `$1` $m -}}
