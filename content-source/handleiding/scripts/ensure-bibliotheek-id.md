@@ -28,8 +28,8 @@ als er nog problemen zijn.
 
 Zonder `root` zoekt het script onder `content-source\catalogus`.
 Mappen met `manueel: true` en bestanden `*.print.mscz` worden
-overgeslagen. Na een herstel: opnieuw [products (mscz)](../mscz-products/)
-voor verse PDF’s met het juiste colofon.
+overgeslagen. Na een herstel: zet de `.mscz` opnieuw om met
+[import-mvsa](../import-mvsa/), zodat het colofon klopt.
 
 # OPTIONS
 
@@ -47,5 +47,4 @@ een id-mismatch meldt.
 # SEE ALSO
 
 - [layout](../layout/)
-- [products (mscz)](../mscz-products/)
 - [Publicatiecontrole](/handleiding/start/publicatiecontrole/)

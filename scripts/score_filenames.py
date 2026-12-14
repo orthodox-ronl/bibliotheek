@@ -1,6 +1,6 @@
 """Publicatie-bestandsnamen voor conversies (geen spaties).
 
-Print-``.mscz``: buiten layout / mscz-products / publicatiecontrole.
+Print-``.mscz``: buiten layout / import / publicatiecontrole.
 """
 
 from __future__ import annotations

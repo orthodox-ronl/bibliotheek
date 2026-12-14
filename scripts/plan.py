@@ -36,7 +36,6 @@ BUITEN_GRAAF = frozenset({"taal"})
 #: kind-id -> module met ``KIND`` (zelfde tabel als ``products.py``).
 RUNNERS = {
     "vsa": "sync_vsa_products",
-    "mscz": "sync_mscz_products",
     "tekstblad": "sync_tekstblad_products",
     "mvsa": "sync_mvsa_products",
     "import": "sync_import_mvsa",

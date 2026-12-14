@@ -143,8 +143,8 @@ scripts\serve.cmd
 map te staan. Open jouw **koormap-slot** in de liturgiemap. Open tip-icoon
 **♪** (**Oefenen** / **Beluisteren**), probeer het **download-icoon** en
 de translit-icoonknoppen, blader de partituur — alsof je koorlid bent.
-Rode banner over partituur- of VSA-afgeleiden? Terug naar
-[Afgeleiden](../../mscz/afgeleiden/). Gele banner “Handmatige
+Rode banner over VSA-afgeleiden? Terug naar
+[VSA](../../vsa/maken-en-wijzigen/). Gele banner “Handmatige
 artefacten”? Verwacht — jij houdt PDF/MXL zelf bij. Rode banner
 “Gebreken - niet als definitief gebruiken”? Frontmatter `gebreken: true`
 op de catalogus-leaf (zie hierboven).

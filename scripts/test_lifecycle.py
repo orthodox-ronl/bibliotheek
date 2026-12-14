@@ -16,8 +16,8 @@ class LifecycleGrenzenTests(unittest.TestCase):
             root = Path(tmp)
             leaf = root / "a" / "b" / "c"
             leaf.mkdir(parents=True)
-            (leaf / "a-b-c.mscz").write_bytes(b"x")
-            (leaf / "a-b-c.mscz.mxl").write_bytes(b"y")
+            (leaf / "a-b-c.mvsa").write_bytes(b"x")
+            (leaf / "a-b-c.mvsa.mxl").write_bytes(b"y")
             self.assertEqual(grenzen.collect_issues(root), [])
 
     def test_spaces_and_raw(self) -> None:

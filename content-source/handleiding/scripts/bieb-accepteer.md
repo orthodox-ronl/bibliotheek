@@ -23,14 +23,14 @@ Engelse alias: `accept`. Compat-shim: `scripts\bieb-accepteer.cmd`
 
 Neemt een klaar bestand op in de **bibliotheek** (de catalogus onder
 `content-source\catalogus\`), onder een catalogus-id van drie lagen:
-`zangstuk/variant/uitvoeringsvorm`. Toegestaan: basispartituur-`.mscz`,
-`.vsa`, `.mvsa`, handmatig `.mscz` (met `--manueel` of legacy
+`zangstuk/variant/uitvoeringsvorm`. Toegestaan: `.mvsa`,
+`.vsa`, een handmatig `.mscz` (alleen met `--manueel`, of het legacy
 `.print.mscz`), of `.tekstblad.md` (optioneel sibling-`.pdf` / `.mxl`). Bij
 `.tekstblad.md` zet het script indien nodig frontmatter `build: render: never`
 zodat de bron geen Hugo-pagina wordt.
 
 Invoer volgt [bestand of map](../invoer-bestand-of-map/): één bronbestand,
-of een **map** (recursief `.mscz` / `.vsa` / `.mvsa` / `.tekstblad.md`). Bij
+of een **map** (recursief `.vsa` / `.mvsa` / `.tekstblad.md`, en `.mscz` alleen met `--manueel`). Bij
 een map wordt elk primair bestand apart opgenomen; het catalogus-id komt
 uit de publicatiestam (geen interactieve id-vragen, geen `--title` of los
 id). Preflight toont aantal + geschatte duur; bevestiging of `-y`. Eerst
@@ -69,8 +69,10 @@ Op catalogus-id-pagina’s schrijft het script **geen** `title` / `linkTitle`.
 `data/uitvoeringsvorm-link-titles.yaml` gelijk blijven aan Python
 (`check_catalogus_leaf_titles`).
 
-Sibling-PDF/MXL krijgen de doelvorm `{stam}.mscz.pdf` / `{stam}.mscz.mxl`
-(of een andere dubbele extensie). Een kale ongekuiste `.mxl` wordt
+Sibling-PDF/MXL krijgen de doelvorm van hun bron, bijvoorbeeld
+`{stam}.vsa.mxl` of, bij een handmatig `.mscz`, `{stam}.mscz.pdf`.
+Een gewone `.mscz` wordt **geweigerd**: zet hem eerst om met
+`scripts\import-mvsa.cmd` en accepteer daarna de `.mvsa`. Een kale ongekuiste `.mxl` wordt
 geweigerd — eerst [opkuisen](../opkuisen/) / [layout](../layout/). Default
 `publicatiestatus: reviewable` (`voorzien` bij `--stub`). Status `productie`
 alleen met `--force`.

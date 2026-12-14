@@ -1,6 +1,6 @@
 """Controleer bibliotheek-bronnen vs sibling preview-``.mp3``.
 
-Elke canonieke ``.mvsa``, basispartituur-``.mscz`` en ``.vsa`` (zelfde
+Elke canonieke ``.mvsa`` en ``.vsa`` (zelfde
 scope als de Coria-MXL-sporen) moet een passende ``.mp3`` hebben met
 herkomststempel. Orphan-``.mp3`` zonder bron faalt ook.
 
@@ -26,14 +26,11 @@ from product_meta import (
     FIELD_SOURCE_KIND,
     FIELD_SOURCE_SHA,
     SOURCE_KIND_MVSA,
-    SOURCE_KIND_PARTITUUR,
     SOURCE_KIND_VSA,
-    partituur_sha256,
     read_audio_stamp,
     source_sha256,
-    stamp_sha_from_dict,
 )
-from score_filenames import is_chained_product_name, is_derived_mscz
+from score_filenames import is_chained_product_name
 from street_meta import issues_from_meta_or
 from sync_audio_products import (
     DEFAULT_ROOT,
@@ -41,7 +38,6 @@ from sync_audio_products import (
     collect_audio_jobs,
 )
 from sync_import_mvsa import is_import_mvsa
-from sync_mscz_products import is_print_mscz
 from sync_vsa_products import folder_is_handmatig
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -87,17 +83,6 @@ def _source_for_mp3(mp3: Path) -> AudioJob | None:
         if source.is_file() and not is_import_mvsa(source):
             return AudioJob(source, SOURCE_KIND_MVSA)
         return None
-    if lower.endswith(".mscz.mp3"):
-        if is_chained_product_name(name):
-            return None
-        source = mp3.with_name(name[: -len(".mp3")])
-        if (
-            source.is_file()
-            and not is_print_mscz(source)
-            and not is_derived_mscz(source)
-        ):
-            return AudioJob(source, SOURCE_KIND_PARTITUUR)
-        return None
     if lower.endswith(".vsa.mp3"):
         source = mp3.with_name(name[: -len(".mp3")])
         if source.is_file() and not source.name.lower().endswith(".syl.vsa"):
@@ -120,6 +105,8 @@ def collect_existing_mp3(root: Path) -> list[Path]:
         lower = path.name.lower()
         if is_chained_product_name(path.name):
             continue
+        # ``.mscz.mp3`` blijft in de lijst: sinds het afschaffen van de
+        # .mscz-audio is zo'n bestand een orphan (zie ``_source_for_mp3``).
         if not (
             lower.endswith(".mvsa.mp3")
             or lower.endswith(".mscz.mp3")
@@ -131,64 +118,36 @@ def collect_existing_mp3(root: Path) -> list[Path]:
 
 
 def _stamp_issues(job: AudioJob, mp3: Path, digest: str) -> list[Issue]:
-    """Controle op de stempel in de .mp3 zelf (partituur-hash of bron-hash)."""
+    """Controle op de stempel in de .mp3 zelf (bron-hash)."""
     issues: list[Issue] = []
     stamp = read_audio_stamp(mp3)
     kind = stamp.get(FIELD_SOURCE_KIND, "")
-    if job.kind == SOURCE_KIND_PARTITUUR:
-        got = stamp_sha_from_dict(stamp)
-        if not got:
-            issues.append(
-                Issue(
-                    "unstamped_mp3",
-                    _rel(mp3),
-                    "MP3 mist vsa-partituur-sha256 (opnieuw products --kinds audio)",
-                )
+    got = stamp.get(FIELD_SOURCE_SHA, "")
+    if not got:
+        issues.append(
+            Issue(
+                "unstamped_mp3",
+                _rel(mp3),
+                "MP3 mist vsa-source-sha256 (opnieuw products --kinds audio)",
             )
-        elif kind and kind != SOURCE_KIND_PARTITUUR:
-            issues.append(
-                Issue(
-                    "wrong_kind",
-                    _rel(mp3),
-                    f"MP3 source-kind is {kind!r}, verwacht {SOURCE_KIND_PARTITUUR!r}",
-                )
+        )
+    elif kind and kind != job.kind:
+        issues.append(
+            Issue(
+                "wrong_kind",
+                _rel(mp3),
+                f"MP3 source-kind is {kind!r}, verwacht {job.kind!r}",
             )
-        elif got != digest:
-            when = stamp.get(FIELD_GENERATED_AT, "?")
-            issues.append(
-                Issue(
-                    "stale_mp3",
-                    _rel(mp3),
-                    f"MP3-partituur-hash wijkt af (gegenereerd {when}); .mscz is gewijzigd",
-                )
+        )
+    elif got != digest:
+        when = stamp.get(FIELD_GENERATED_AT, "?")
+        issues.append(
+            Issue(
+                "stale_mp3",
+                _rel(mp3),
+                f"MP3-source-hash wijkt af (gegenereerd {when}); bron is gewijzigd",
             )
-    else:
-        got = stamp.get(FIELD_SOURCE_SHA, "")
-        if not got:
-            issues.append(
-                Issue(
-                    "unstamped_mp3",
-                    _rel(mp3),
-                    "MP3 mist vsa-source-sha256 (opnieuw products --kinds audio)",
-                )
-            )
-        elif kind and kind != job.kind:
-            issues.append(
-                Issue(
-                    "wrong_kind",
-                    _rel(mp3),
-                    f"MP3 source-kind is {kind!r}, verwacht {job.kind!r}",
-                )
-            )
-        elif got != digest:
-            when = stamp.get(FIELD_GENERATED_AT, "?")
-            issues.append(
-                Issue(
-                    "stale_mp3",
-                    _rel(mp3),
-                    f"MP3-source-hash wijkt af (gegenereerd {when}); bron is gewijzigd",
-                )
-            )
+        )
     return issues
 
 
@@ -196,11 +155,7 @@ def check_one(job: AudioJob) -> FolderStatus:
     issues: list[Issue] = []
     mp3 = job.product
     fix = products_fix_cmd("audio", job.source)
-    digest = (
-        partituur_sha256(job.source)
-        if job.kind == SOURCE_KIND_PARTITUUR
-        else source_sha256(job.source)
-    )
+    digest = source_sha256(job.source)
 
     if not mp3.is_file():
         issues.append(
@@ -222,19 +177,15 @@ def check_one(job: AudioJob) -> FolderStatus:
     def _stamps() -> list[Issue]:
         return _stamp_issues(job, mp3, digest)
 
-    if job.kind == SOURCE_KIND_PARTITUUR:
-        # .mscz: partituur-hash in de stempel (inhoud, niet bestandsbytes).
-        issues.extend(_stamps())
-    else:
-        issues.extend(
-            issues_from_meta_or(
-                job.source,
-                required_keys={"mp3"},
-                rel=_rel,
-                stamp_issues=_stamps,
-                issue_cls=Issue,
-            )
+    issues.extend(
+        issues_from_meta_or(
+            job.source,
+            required_keys={"mp3"},
+            rel=_rel,
+            stamp_issues=_stamps,
+            issue_cls=Issue,
         )
+    )
 
     return FolderStatus(
         dir=_bladermap_key(job.source),
@@ -256,7 +207,7 @@ def check_orphan(mp3: Path) -> FolderStatus:
             Issue(
                 "orphan_mp3",
                 _rel(mp3),
-                "MP3 zonder passende bron (.mvsa / .mscz / .vsa); verwijder of herstel bron",
+                "MP3 zonder passende bron (.mvsa / .vsa); verwijder of herstel bron",
             )
         ],
         fix_cmd=r"scripts\products.cmd --kinds audio",

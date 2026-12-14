@@ -37,8 +37,6 @@ OUDE_MSCZ_STAPPEN = frozenset(
         "opkuisen",
         "standaard-mscz",
         "reviewen",
-        "pdf-en-coria",
-        "afgeleiden",
         "print-mscz",
     }
 )

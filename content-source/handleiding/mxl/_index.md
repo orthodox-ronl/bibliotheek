@@ -20,7 +20,7 @@ Je hebt een MusicXML-bestand. Eerst wordt het opgeschoond ({{< begrip "kuisen" >
 
 {{< niveau opties >}}
 Ingang voor `.mxl`/`.musicxml`/`.xml`. Commando's: `scripts\opkuisen.cmd` (herkomstanalyse en inhoudsfixes), `scripts\layout.cmd` (naar basispartituur),
-`mxl mvsa`, `mxl mscz`, `mxl validate`, `mxl normalize`. Het `.mxl`-product in de catalogus heet `{stam}.mscz.mxl` of `{stam}.mvsa.mxl` en is een afgeleide.
+`mxl mvsa`, `mxl mscz`, `mxl validate`, `mxl normalize`. Het `.mxl`-product in de catalogus heet `{stam}.mvsa.mxl` en is een afgeleide.
 {{< /niveau >}}
 
 ## Wat wil je doen?

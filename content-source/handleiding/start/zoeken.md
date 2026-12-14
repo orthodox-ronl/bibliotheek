@@ -30,8 +30,8 @@ past bij wat jullie nodig hebben.
   in het zoekvenster zelf staat nog een **?** bij het zoekveld
 - Indexbestand: `static\zoek\index.json` (bij Pages-deploy opnieuw gebouwd)
 - Synoniemen: [`data/zoek-synoniemen.yaml`](https://github.com/orthodox-ronl/bibliotheek/blob/development/data/zoek-synoniemen.yaml)
-- Gezongen tekst: sibling `{stam}.vsa.lyrics.txt` / `.mvsa.lyrics.txt` /
-  `.mscz.lyrics.txt` — zie [products (lyrics)](/handleiding/scripts/lyrics-products/)
+- Gezongen tekst: sibling `{stam}.vsa.lyrics.txt` /
+  `.mvsa.lyrics.txt` — zie [products (lyrics)](/handleiding/scripts/lyrics-products/)
 - Zoeklogica: `static\js\catalogus-zoek-kern.js`; test:
   `node --test tests\zoek-kern.test.mjs` (draait ook mee in `pytest`)
 {{< /cue >}}

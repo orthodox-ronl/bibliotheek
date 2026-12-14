@@ -51,12 +51,10 @@ def products_only_invalid_fix_cmd(
     name = source.name.lower()
     if name.endswith(".mvsa"):
         kind = "mvsa"
-    elif name.endswith(".mscz"):
-        kind = "mscz"
     elif name.endswith(".vsa"):
         kind = "vsa"
     else:
-        kind = "mscz,mvsa,vsa"
+        kind = "mvsa,vsa"
     parts = [
         r"scripts\products.cmd",
         "--kinds",

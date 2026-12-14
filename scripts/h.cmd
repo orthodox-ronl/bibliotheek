@@ -62,7 +62,7 @@ echo     lokale preview http://127.0.0.1:18732/
 echo   bekijk
 echo     preview met proefversies van je gewijzigde .mvsa
 echo   products
-echo     afgeleide producten ^(MXL/SVG/mp3/...^); --kinds vsa^|mvsa^|mscz^|audio^|lyrics^|...
+echo     afgeleide producten ^(MXL/SVG/mp3/...^); --kinds vsa^|mvsa^|audio^|lyrics^|...
 echo   products-changed
 echo     alleen producten/pdf voor git-gewijzigde bronnen ^(missing+stale^)
 echo   commit

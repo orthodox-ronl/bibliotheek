@@ -22,11 +22,9 @@ Pages-deploy draaien het script zelf. Normaal hoef je niets te doen.
 
 De knop **Inzet** laat op de site de beginnoten van een zangstuk horen.
 Meestal haalt de pagina de noten uit het bestand `….from-ir.musicxml`.
-Voor twee soorten stukken zet dit script ze klaar:
+Voor stukken met alleen een **`.vsa`** zet dit script ze klaar:
 
-- **partituur** (MuseScore) met een `.mscz.mxl`: het script pakt de noten
-  uit naar `static\inzet\`; je hoort S, A, T en B;
-- alleen een **`.vsa`**: het script zoekt de eerste noot van de melodie
+- het script zoekt de eerste noot van de melodie
   (VSA-tooling rekent de toonhoogte uit); je hoort één toon.
 
 `data\inzet-melodie.json` en `static\inzet\` staan niet in git en worden

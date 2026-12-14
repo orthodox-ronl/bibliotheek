@@ -152,14 +152,6 @@ def kinds_for_source(rel: str) -> tuple[str, ...] | None:
         return None  # afgeleid van de .mvsa
     if name.endswith(".vsa"):
         return ("vsa", "audio", "lyrics")
-    if name.endswith(".mscz"):
-        if (
-            name.endswith(".vsa.mscz")
-            or name.endswith(".mvsa.mscz")
-            or name.endswith(".print.mscz")
-        ):
-            return None
-        return ("mscz", "audio", "lyrics")
     return None
 
 

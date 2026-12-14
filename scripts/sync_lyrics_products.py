@@ -1,10 +1,8 @@
-"""Maak sibling ``{stam}.vsa.lyrics.txt`` / ``.mvsa.lyrics.txt`` / ``.mscz.lyrics.txt``.
+"""Maak sibling ``{stam}.vsa.lyrics.txt`` / ``.mvsa.lyrics.txt``.
 
-Platte gezongen tekst via ``vsa.text_export`` (``.vsa`` / ``.mvsa`` / MusicXML /
-``.mscz``). Stamp-regels bovenaan (``# vsa-source-sha256:`` …). Slaat ``input/``,
-``manueel/manual`` en ``*.print.mscz`` over. Bij basispartituur-``.mscz``:
-eerst verse sibling-``.mscz.mxl`` (zonodig ``mscz mxl``); anders tijdelijk
-via tooling uit de ``.mscz``.
+Platte gezongen tekst via ``vsa.text_export`` (``.vsa`` / ``.mvsa``).
+Stamp-regels bovenaan (``# vsa-source-sha256:`` …). Slaat ``input/`` en
+``manueel/manual`` over.
 """
 
 from __future__ import annotations
@@ -28,47 +26,36 @@ from product_meta import (
     FIELD_SOURCE_SHA,
     GENERATOR_LYRICS,
     SOURCE_KIND_MVSA,
-    SOURCE_KIND_PARTITUUR,
     SOURCE_KIND_VSA,
-    partituur_sha256,
-    read_mxl_stamp,
     read_mvsa_stamp,
     source_sha256,
-    stamp_sha_from_dict,
     utc_now_iso,
 )
 from product_regen import RegenPolicy, list_source_paths
-from score_filenames import is_derived_mscz, is_print_mscz
 import street_meta
 from street_meta import stamp_ok_or_meta
-from sync_mscz_products import legacy_mxl_for_mscz, product_mxl_for_mscz
 from sync_vsa_products import folder_is_handmatig
 
 _STAMP_PREFIX = "# vsa-"
 
 
 def product_path_for_source(source: Path) -> Path:
-    """``naam.vsa`` → ``naam.vsa.lyrics.txt``; idem ``.mvsa`` / ``.mscz``."""
+    """``naam.vsa`` → ``naam.vsa.lyrics.txt``; idem ``.mvsa``."""
     return Path(str(source) + ".lyrics.txt")
 
 
 def collect_lyric_sources(root: Path) -> list[Path]:
     out: list[Path] = []
-    explicit = root.is_file()
     for path in list_source_paths(root, pattern="*"):
         if not path.is_file():
             continue
         suf = path.suffix.lower()
-        if suf not in {".vsa", ".mvsa", ".mscz"}:
+        if suf not in {".vsa", ".mvsa"}:
             continue
         name = path.name.lower()
         if name.endswith((".syl.vsa", ".mvsa.vsa")):
             continue
         if name.endswith(".mscz.mvsa"):
-            continue
-        if suf == ".mscz" and is_print_mscz(path):
-            continue
-        if suf == ".mscz" and not explicit and is_derived_mscz(path):
             continue
         if not catalog_eligible(path, folder_is_handmatig=folder_is_handmatig):
             continue
@@ -81,8 +68,6 @@ def source_kind_for(path: Path) -> str:
     suf = path.suffix.lower()
     if suf == ".mvsa":
         return SOURCE_KIND_MVSA
-    if suf == ".mscz":
-        return SOURCE_KIND_PARTITUUR
     return SOURCE_KIND_VSA
 
 
@@ -102,8 +87,6 @@ def lyrics_body(path: Path) -> str:
 
 
 def digest_for_source(source: Path) -> str:
-    if source.suffix.lower() == ".mscz":
-        return partituur_sha256(source)
     return source_sha256(source)
 
 
@@ -118,34 +101,6 @@ def is_stale(source: Path, lyrics: Path) -> bool:
     return False
 
 
-def _fresh_mscz_mxl(source: Path) -> Path | None:
-    """Sibling-``.mscz.mxl`` (of legacy ``.mxl``) met passende partituur-stamp."""
-    digest = partituur_sha256(source)
-    for mxl in (product_mxl_for_mscz(source), legacy_mxl_for_mscz(source)):
-        if not mxl.is_file():
-            continue
-        if stamp_sha_from_dict(read_mxl_stamp(mxl)) == digest:
-            return mxl
-    return None
-
-
-def _ensure_mscz_mxl_for_lyrics(source: Path) -> Path | None:
-    """Verse ``.mscz.mxl``; ontbreekt/stale → ``mscz mxl`` (zelfde straat als products)."""
-    fresh = _fresh_mscz_mxl(source)
-    if fresh is not None:
-        return fresh
-    from street_meta import write_products_meta
-    from sync_mscz_products import _run_mscz_mxl
-
-    detail(f"  MXL  {source.name} -> mscz mxl (voor lyrics)")
-    _run_mscz_mxl(source)
-    mxl = product_mxl_for_mscz(source)
-    if not mxl.is_file():
-        return None
-    write_products_meta(source, {"mxl": mxl}, merge=True)
-    return _fresh_mscz_mxl(source) or mxl
-
-
 def _extract_plain(source: Path) -> str:
     try:
         from vsa.text_export import plain_text_from_path
@@ -154,10 +109,6 @@ def _extract_plain(source: Path) -> str:
             "vsa.text_export ontbreekt — update VSA-tooling (vsa text / mscz text) "
             "via scripts\\_ensure.cmd --vsa-tool (tooling ≥ lyrics-uit-mscz)"
         ) from exc
-    if source.suffix.lower() == ".mscz":
-        mxl = _ensure_mscz_mxl_for_lyrics(source)
-        if mxl is not None:
-            return plain_text_from_path(mxl)
     return plain_text_from_path(source)
 
 
@@ -187,8 +138,7 @@ def sync_one(source: Path, *, dry_run: bool) -> None:
     from cli_style import atomic_write_text
 
     atomic_write_text(lyrics, header + body, newline="\n")
-    if source.suffix.lower() != ".mscz":
-        street_meta.write_products_meta(source, {"lyrics": lyrics}, merge=True)
+    street_meta.write_products_meta(source, {"lyrics": lyrics}, merge=True)
 
 
 class LyricsKind:
@@ -205,8 +155,8 @@ class LyricsKind:
         lyrics = product_path_for_source(source)
         exists = lyrics.is_file()
         stamp_ok = (not is_stale(source, lyrics)) if exists else False
-        if exists and source.suffix.lower() != ".mscz":
-            # vsa/mvsa: versheid uit products-meta (zoals de andere sporen).
+        if exists:
+            # Versheid uit products-meta (zoals de andere sporen).
             stamp_ok = stamp_ok_or_meta(
                 source, required_keys={"lyrics"}, stamp_ok=stamp_ok
             )
@@ -232,7 +182,7 @@ def main(argv: list[str] | None = None) -> int:
     return main_for_kind(
         KIND,
         argv,
-        description="Genereer stale .lyrics.txt naast bibliotheek-.vsa/.mvsa/.mscz.",
+        description="Genereer stale .lyrics.txt naast bibliotheek-.vsa/.mvsa.",
         default_root=DEFAULT_ROOT,
     )
 

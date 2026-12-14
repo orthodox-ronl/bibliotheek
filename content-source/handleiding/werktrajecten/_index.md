@@ -40,7 +40,7 @@ Werkbank (input/ + _werk/)
     v
 Opnemen in de catalogus  (bieb accepteer → Catalogus)
     |
-    +-- Basispartituur  ->  Coria-.mxl + SVG + .mscz.mp3
+    +-- Basispartituur  ->  omzetten naar .mvsa (zie mvsa)
     +-- VSA             ->  .vsa.svg + .vsa.mvsa (met zetting) + .vsa.mp3
     +-- mvsa            ->  Coria-.mxl + SVG + from-ir + .mp3
     +-- Print-vel       ->  handmatige PDF

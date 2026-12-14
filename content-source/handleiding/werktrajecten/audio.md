@@ -21,12 +21,12 @@ stemkeuze (dat blijft Coria via **Oefenen**) en niet het printblad
 
 | Rol | Bestand |
 | --- | --- |
-| Bron | `{stam}.mvsa` / `{stam}.mscz` / `{stam}.vsa` |
-| Preview-audio | `{stam}.mvsa.mp3` / `{stam}.mscz.mp3` / `{stam}.vsa.mp3` |
+| Bron | `{stam}.mvsa` / `{stam}.vsa` |
+| Preview-audio | `{stam}.mvsa.mp3` / `{stam}.vsa.mp3` |
 
 Meerdere bronnen in één bladermap mogen elk hun eigen mp3 hebben. De
 Beluisteren-knop toont dan een keuzelijst (meerstemmig `.mvsa` eerst,
-daarna `.mscz`, daarna eenstemmig `.vsa`).
+daarna eenstemmig `.vsa`).
 
 ## Wanneer wel / wanneer niet
 

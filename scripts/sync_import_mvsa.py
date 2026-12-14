@@ -37,8 +37,9 @@ from product_meta import (
     stamp_sha_from_dict,
     utc_now_iso,
 )
+from coria_mxl import require_no_spaces
 from product_regen import RegenPolicy, list_source_paths
-from sync_mscz_products import collect_mscz, is_print_mscz
+from score_filenames import is_derived_mscz, is_print_mscz
 from sync_vsa_products import folder_is_handmatig
 
 DEFAULT_PITCH = "a-g"
@@ -125,6 +126,25 @@ def sync_one(mscz: Path, *, pitch: str, dry_run: bool) -> None:
         generated_at=utc_now_iso(),
         generator=GENERATOR_IMPORT_MVSA,
     )
+
+
+def collect_mscz(root: Path) -> list[Path]:
+    """Basispartituur-``.mscz`` onder ``root`` (zonder afgeleiden en print-velden).
+
+    Slaat ``*.vsa.mscz`` / ``*.mvsa.mscz`` / ``*.mscz.mscz`` en ``*.print.mscz``
+    altijd over, ook bij een expliciet bestandspad.
+    """
+    out: list[Path] = []
+    for path in list_source_paths(root, pattern="*.mscz"):
+        if path.suffix.lower() != ".mscz":
+            continue
+        if is_print_mscz(path) or is_derived_mscz(path):
+            continue
+        if not catalog_eligible(path, folder_is_handmatig=folder_is_handmatig):
+            continue
+        require_no_spaces(path)
+        out.append(path)
+    return out
 
 
 def collect_import_sources(root: Path, *, create: bool) -> list[Path]:

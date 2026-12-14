@@ -133,7 +133,7 @@ def test_gelijkgetrokken_tekens(tmp_path: Path) -> None:
         f"""
 const K=require({json.dumps(str(KERN))});
 const z=K.maakZoeker(require({json.dumps(str(index))}));
-const vragen=["{{{{< b ieb","@ tekst","-- strict","[ adem ]","\\u2014strict","products\\u2014kinds mscz","\\u201cscore-ir\\u201d"];
+const vragen=["{{{{< b ieb","@ tekst","-- strict","[ adem ]","\\u2014strict","products\\u2014kinds mvsa","\\u201cscore-ir\\u201d"];
 console.log(JSON.stringify(vragen.map(q=>z.zoek(q).totaal)));
 """,
         encoding="utf-8",

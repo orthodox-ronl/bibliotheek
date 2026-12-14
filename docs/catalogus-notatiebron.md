@@ -37,7 +37,7 @@ Per catalogus-leaf geldt voor **notatie** precies **één** canonieke bron:
 
 | Soort                                    | Voorbeeld                                                   | Rol                                                                                                  |
 | ---------------------------------------- | ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| Afgeleiden van die bron                  | `{stam}.mvsa.mxl`, `{stam}.mvsa.mscz`, `{stam}.mscz.mxl`, … | Producten (één laag; geen product-van-product)                                                       |
+| Afgeleiden van die bron                  | `{stam}.mvsa.mxl`, `{stam}.mvsa.mscz`, `{stam}.mvsa.pdf`, … | Producten (één laag; geen product-van-product)                                                       |
 | Schets-MVSA bij **alleen** `.vsa`        | `{stam}.vsa.mvsa`                                           | Product van `vsa mvsa` (T1); daarna mvsa-bron voor mxl/IR/audio (het plaatje tekent de renderer) — **geen** tweede canonieke bron |
 | Import-bewerkvorm bij **alleen** `.mscz` | `{stam}.mscz.mvsa`                                          | Bewerk-/importvorm, **geen** tweede canonieke bron                                                   |
 | VSA-weergave op verzoek bij `.mvsa`      | `{stam}.mvsa.vsa`                                           | Product, alleen als een pagina erom vraagt ([schermpartituur §2.1a](specs/schermpartituur.md)); nooit zelf bewerken |

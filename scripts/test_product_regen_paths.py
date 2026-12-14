@@ -8,7 +8,7 @@ import sync_audio_products as audio
 import sync_lyrics_products as lyrics
 from product_regen import list_source_paths
 from score_filenames import is_chained_product_name, is_derived_mscz
-from sync_mscz_products import collect_mscz
+from sync_import_mvsa import collect_mscz
 
 
 def test_list_source_paths_file_and_dir(tmp_path: Path) -> None:
@@ -58,17 +58,13 @@ def test_collect_skips_derived_mscz_always(tmp_path: Path) -> None:
     (leaf / "zang-var-uv.mvsa").write_text("L: a\n", encoding="utf-8")
 
     assert {p.name for p in collect_mscz(leaf)} == {"zang-var-uv.mscz"}
-    # Geen product-van-product via products --kinds mscz (ook niet expliciet).
+    # Geen product-van-product (ook niet expliciet).
     assert collect_mscz(derived) == []
     assert collect_mscz(chained) == []
 
+    # Audio en lyrics kennen geen .mscz-bron meer, alleen .mvsa / .vsa.
     audio_names = {j.source.name for j in audio.collect_audio_jobs(leaf)}
-    assert "zang-var-uv.mscz" in audio_names
-    assert "zang-var-uv.mvsa.mscz" not in audio_names
-    assert "zang-var-uv.mvsa" in audio_names
-    assert audio.collect_audio_jobs(derived)[0].source == derived
+    assert audio_names == {"zang-var-uv.mvsa"}
 
     lyric_names = {p.name for p in lyrics.collect_lyric_sources(leaf)}
-    assert "zang-var-uv.mscz" in lyric_names
-    assert "zang-var-uv.mvsa.mscz" not in lyric_names
-    assert lyrics.collect_lyric_sources(derived) == [derived]
+    assert lyric_names == {"zang-var-uv.mvsa"}

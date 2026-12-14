@@ -26,7 +26,7 @@ Wil je het stuk in de bibliotheek bijhouden? Kies dan een bron die je wel kunt b
 | Playback-bestand schrijven (Coria) | `mxl normalize <pad> -o uit.mxl [--apply-timing]` | Splitst stemmen, schrijft een pianopart, schoont op; `--apply-timing` ook reciteertoon en pauzes |
 | Opschonen | `mxl kuiser` | Nog zonder specificatie; gebruik `scripts\opkuisen.cmd` |
 
-In de catalogus is `{stam}.mscz.mxl` / `{stam}.mvsa.mxl` een afgeleide: wijzig de bron en laat het opnieuw maken.
+In de catalogus is `{stam}.mvsa.mxl` een afgeleide: wijzig de bron en laat het opnieuw maken.
 {{< /niveau >}}
 
 {{< navbuttons "MusicXML|/handleiding/mxl/" "Binnenhalen|/handleiding/mxl/binnenhalen/" >}}

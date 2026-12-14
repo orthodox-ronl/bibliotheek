@@ -30,12 +30,11 @@ tonen paden onder `content-source` zonder die prefix. Zie
 | `build` | Bouwt de site naar `generated\site`. | [build](build/) |
 | `serve` | Lokale preview op http://127.0.0.1:18732/ (niet 1313, niet 18731). | [serve](serve/) |
 | `bekijk` | Als `serve`, maar dan met proefproducten van je gewijzigde `.mvsa`-bronnen, tot de CI-versie er is. | [bekijk](bekijk/) |
-| `products` | Catalogus-afgeleiden bouwen (`--kinds vsa,mvsa,mscz,audio,lyrics,…` of `all`). | [products](products/) |
+| `products` | Catalogus-afgeleiden bouwen (`--kinds vsa,mvsa,audio,lyrics,…` of `all`). | [products](products/) |
 | `products-changed` | Alleen producten (+ koormap-`index.md.pdf`) voor git-gewijzigde bronnen onder `content-source` (missing+stale). | [products-changed](products-changed/) |
 | `commit` | Commit gewijzigde bronnen onder catalogus + koormappen (geen afgeleiden); optioneel `--vsa` / `--mvsa` / `--mscz` / `--md` / `--tekstblad`, of `--all` (hele repo minus afgeleiden/product-JSON). | [commit](commit/) |
 | `stage` | Zelfde selectie als `commit`, maar alleen `git add` (geen `-m`). | [stage](stage/) |
 | `products --kinds vsa` | `{stam}.vsa.svg` + (met zetting) `{stam}.vsa.mvsa` bij catalogus-`.vsa`. | [products (vsa)](vsa-products/) |
-| `products --kinds mscz` | `{stam}.mscz.mxl` bij basispartituur-`.mscz` (MuseScore, lokaal). | [products (mscz)](mscz-products/) |
 | `products --kinds tekstblad` | Tekstblad-kind (blad-PDF via [pdf](pdf/)). | [products (tekstblad)](tekstblad-products/) |
 | `taal` | Ontbrekende `taal` in de kop van `.vsa` / `.mvsa` invullen; ook via `check` en `fix`. | [taal](taal/) |
 | `import-mvsa` | Maakt/vernieuwt bewerkvorm `{stam}.mscz.mvsa` naast een basispartituur-`.mscz` (alleen bestaande siblings, tenzij pad/`--create`). | [import-mvsa](import-mvsa/) |
@@ -43,7 +42,7 @@ tonen paden onder `content-source` zonder die prefix. Zie
 | `products --kinds audio` | Preview-`{stam}.{bron}.mp3` (Beluisteren). | [products (audio)](audio-products/) |
 | `products --kinds lyrics` | `{stam}.….lyrics.txt` (zoektekst). | [products (lyrics)](lyrics-products/) |
 | `build_zoek_index.py` | Bouwt `static\zoek\index.json`, de index achter [Zoeken](/overzichten/zoeken/) op de site, en `static\zoek\handleiding.json`, de index achter [Zoeken in de handleiding](/handleiding/start/zoeken-in-de-handleiding/) (draait ook in `check`, `products` en bij elke Pages-deploy). | [zoek-index](zoek-index/) |
-| `build_inzet_melodie.py` | Zet de gegevens klaar voor de knop **Inzet** bij partituren en bij stukken met alleen een melodie (draait in `check`, `build`, `serve` en bij elke Pages-deploy). | [inzet-melodie](inzet-melodie/) |
+| `build_inzet_melodie.py` | Zet de gegevens klaar voor de knop **Inzet** bij stukken met alleen een melodie (draait in `check`, `build`, `serve` en bij elke Pages-deploy). | [inzet-melodie](inzet-melodie/) |
 | `build_scherm_svg.py` | Maakt de schermplaatjes van de eigen muziekrenderer voor de keuzes **Noten** en **Noten + VSA** in het {} -menu (onder `static/scherm/`, niet in git). Draait mee in `build`, `serve`, `check` en de Pages-bouw; `python scripts\build_scherm_svg.py --force` maakt alles opnieuw. |
 | `branches-opruimen` | Verwijdert branches waarvan alle commits al in `development` of `main` zitten, lokaal en op GitHub. Zonder opties is het een proefrun (alleen tonen); `branches-opruimen ja` verwijdert echt. Dezelfde `.cmd` staat ook in VSA-tooling. | [branches-opruimen](branches-opruimen/) |
 | `plan` | Toont leesbaar wat er per productstraat gemaakt gaat worden, zonder iets te wijzigen (`--lijst`, `--vergelijk`). | [plan](plan/) |
@@ -77,7 +76,7 @@ Coria via **github.io** (geen raw); schrijft `base` in
 `check_koormap_slot_links.py` controleert relatieve links in koormappen
 (onderdeel van `check` / CI). `check_gebreken.py` controleert
 gebreken-markering versus stempels op SVG/PDF (onderdeel van `check` /
-CI). `check_vsa_products.py`, `check_mscz_products.py`,
+CI). `check_vsa_products.py`,
 `check_tekstblad_products.py`, `check_import_mvsa.py`,
 `check_mvsa_products.py`, `check_audio_products.py` en
 `check_lyrics_products.py` schrijven status-JSON (versheid /
