@@ -153,8 +153,9 @@
           alter: pitch ? Number(waarde(pitch, "alter")) || 0 : 0,
           octave: pitch ? Number(waarde(pitch, "octave")) : 0,
           voorteken: waarde(el, "accidental"),
-          tekst: waarde(lyric, "text"),
-          lettergreep: waarde(lyric, "syllabic"),
+          /* sommige bestanden hebben het koppelstreepje ook in de tekst zelf */
+          tekst: waarde(lyric, "text").replace(/(.)-+$/, "$1"),
+          lettergreep: /.-$/.test(waarde(lyric, "text")) ? "begin" : waarde(lyric, "syllabic"),
           bindBegin: alle(el, "tie").some(function (t) { return t.attr.type === "start"; }),
           bindEind: alle(el, "tie").some(function (t) { return t.attr.type === "stop"; }),
           akkoord: akkoord,
@@ -229,6 +230,92 @@
     });
   }
 
+  /* [duur in kwarten, notensoort, aantal punten] */
+  var VORMEN = [];
+  [[8, "breve"], [4, "whole"], [2, "half"], [1, "quarter"], [0.5, "eighth"], [0.25, "16th"]].forEach(function (v) {
+    [0, 1, 2].forEach(function (p) { VORMEN.push([v[0] * (2 - Math.pow(0.5, p)), v[1], p]); });
+  });
+
+  /*
+   * Verbonden noten op dezelfde lettergreep worden in de partituur als een noot
+   * geschreven (halve + kwart + halve + kwart = hele met punt).
+   */
+  function voegSamen(noten) {
+    var uit = [];
+    var i = 0;
+    while (i < noten.length) {
+      /* hoe ver loopt de keten verbonden noten, en welk begin ervan is een noot? */
+      var eerste = noten[i];
+      var duur = eerste.duur;
+      var tot = i;
+      var vorm = null;
+      for (var j = i + 1; j < noten.length; j++) {
+        var v = noten[j - 1];
+        var n = noten[j];
+        if (!(v.bindBegin && n.bindEind && !n.tekst && !n.rust && !v.rust &&
+              midi(v) === midi(n) && Math.abs(v.q + v.duur - n.q) < 1e-6)) break;
+        duur += n.duur;
+        var som = duur;
+        var past = VORMEN.filter(function (x) { return Math.abs(x[0] - som) < 1e-6; })[0];
+        if (past) {
+          vorm = past;
+          tot = j;
+        }
+      }
+      if (vorm) {
+        var deel = noten.slice(i, tot + 1);
+        uit.push(Object.assign({}, eerste, {
+          duur: vorm[0], type: vorm[1], stippen: vorm[2], bindBegin: noten[tot].bindBegin,
+          boogBegin: deel.some(function (x) { return x.boogBegin; }),
+          boogEind: deel.some(function (x) { return x.boogEind; }),
+          fermate: deel.some(function (x) { return x.fermate; }),
+        }));
+      } else uit.push(eerste);
+      i = tot + 1;
+    }
+    return uit;
+  }
+
+  function letters(s) {
+    return s.toLowerCase().replace(/[^0-9a-z\u00c0-\u024f\u0400-\u04ff]/g, "");
+  }
+
+  /*
+   * Zoek bij de lettergrepen van een maat die van de .vsa-bron (vsa.lettergrepen:
+   * {t, hoog, lang, om, woordverder, regeleind}). Geeft per lettergreep van de
+   * maat een object of null. Vergelijkt alleen de letters.
+   */
+  function vsaBij(vsa, teksten) {
+    var uit = teksten.map(function () { return null; });
+    if (!vsa || !teksten.length) return uit;
+    var alles = "";
+    var van = vsa.lettergrepen.map(function (l) {
+      var begin = alles.length;
+      alles += letters(l.t);
+      return begin;
+    });
+    var zoek = teksten.map(letters).join("");
+    var plek = zoek ? alles.indexOf(zoek) : -1;
+    if (plek < 0) return uit;
+    var gehad = -1;
+    teksten.forEach(function (t, i) {
+      var eind = plek + letters(t).length;
+      var k = -1;
+      for (var j = 0; j < van.length && van[j] < eind; j++) k = j;
+      if (k >= 0 && k !== gehad) {
+        var l = vsa.lettergrepen[k];
+        var vol = van[k] + letters(l.t).length <= eind; /* de laatste van deze lettergreep */
+        uit[i] = {
+          hoog: van[k] >= plek ? l.hoog : "", lang: van[k] >= plek ? l.lang : "", om: l.om,
+          woordverder: vol ? l.woordverder : true, regeleind: vol && l.regeleind,
+        };
+        gehad = k;
+      }
+      plek = eind;
+    });
+    return uit;
+  }
+
   function leesStuk(xml) {
     var wortel = leesXml(xml);
     var score = kind(wortel, "score-partwise");
@@ -265,6 +352,9 @@
           m[k] = m[k] || eerste[k];
         });
       });
+    });
+    partijen.forEach(function (p) {
+      p.maten.forEach(function (m) { m.noten = voegSamen(m.noten); });
     });
     var id = kind(score, "identification");
     return {
@@ -487,6 +577,7 @@
     route: route,
     volgorde: volgorde,
     translitKaart: translitKaart,
+    vsaBij: vsaBij,
     lettergrepen: lettergrepen,
     samen: samen,
     speelplan: speelplan,

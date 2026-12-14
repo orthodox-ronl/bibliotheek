@@ -80,3 +80,14 @@ klinken niet anders; de handleiding als pagina op de site (fase 2).
 
 De partituurvorm (met sprongtekens) is nog geen product van de site. Voor het
 oefenvoorbeeld staat hij met de hand gemaakt in `static/oefenspeler/voorbeeld/`.
+
+## Stand na de derde ronde (2026-12-14)
+
+- Noten zoals in de partituur (verbonden stukken samengevoegd), maatnummers.
+- +VSA: de tekens en de strofe-einden komen uit de `.vsa`-bron, gelezen door
+  VSA-tooling (`scripts/oefenspeler.py`, `<bestand>.vsa.json`). Op de site is dat
+  nog geen product (fase 2).
+- Per uitvoeringsvorm gaat meerstemmig voor eenstemmig.
+- Instellingen in een paneel "Geluid en tempo"; ze worden vanzelf bewaard.
+- Bekend: het eenstemmige `.vsa.mxl` van VSA-tooling heeft fouten in de
+  koppelstreepjes; de speler herstelt ze met de `.vsa`-bron.

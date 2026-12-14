@@ -149,3 +149,21 @@ test("transliteratie past ook op de partituurvorm", () => {
   const blad = voorbeeld("trisagion-8a-slav-blad.musicxml");
   assert.ok(kaart.cyrl[Kern.lettergrepen(blad.partijen[0].maten[0]).join("|")]);
 });
+
+test("een keten verbonden noten wordt een noot, zoals in de partituur", () => {
+  const n = (duur, tie) => noot("C", duur, tie.map((x) => `<tie type="${x}"/>`).join(""));
+  const s = Kern.leesStuk(stuk(maat(div +
+    n(4, ["start"]) + n(2, ["stop", "start"]) + n(4, ["stop", "start"]) + n(2, ["stop"]))));
+  const noten = s.partijen[0].maten[0].noten;
+  assert.deepEqual(noten.map((x) => [x.duur, x.type, x.stippen]), [[6, "whole", 1]]);
+});
+
+test("VSA-tekens worden bij de goede lettergreep gezet", () => {
+  const vsa = { lettergrepen: [
+    { t: "Als", hoog: "", lang: "" }, { t: "Re", hoog: "", lang: "_", woordverder: true },
+    { t: "gel", hoog: "/", lang: "", regeleind: true },
+  ] };
+  const uit = Kern.vsaBij(vsa, ["Re", "gel"]);
+  assert.deepEqual(uit.map((u) => [u.hoog, u.lang, u.woordverder, u.regeleind]),
+    [["", "_", true, undefined], ["/", "", undefined, true]]);
+});

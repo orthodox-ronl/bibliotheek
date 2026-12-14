@@ -49,21 +49,100 @@ def naam_van(pad: Path, root: Path = ROOT) -> str:
     return " / ".join(delen) + (f" ({soort})" if soort else "")
 
 
+def aantal_partijen(pad: Path) -> int:
+    return len(re.findall(r"<score-part[\s>]", lees_mxl(pad)))
+
+
+def kies_bestanden(paden: list[Path]) -> list[Path]:
+    """Per map (uitvoeringsvorm): meerstemmig gaat voor eenstemmig."""
+    per_map: dict[Path, list[Path]] = {}
+    for p in sorted(paden):
+        if ".translit." not in p.name and ".from-ir." not in p.name:
+            per_map.setdefault(p.parent, []).append(p)
+    uit: list[Path] = []
+    for groep in per_map.values():
+        meer = [p for p in groep if aantal_partijen(p) > 1] if len(groep) > 1 else []
+        uit.extend(meer or groep)
+    return uit
+
+
+def vsa_bron(pad: Path) -> Path | None:
+    """De ``.vsa`` waar dit MusicXML-bestand bij hoort, als die er is."""
+    kandidaten = sorted(pad.parent.glob("*.vsa"))
+    return kandidaten[0] if len(kandidaten) == 1 else None
+
+
+def vsa_gegevens(pad: Path) -> dict[str, object] | None:
+    """Lettergrepen met VSA-tekens en omschrijving, gelezen met VSA-tooling."""
+    try:
+        from vsa.ast import ScopeNode, TextNode
+        from vsa.parser import Parser
+        from vsa.transliterate import transliterate_document
+    except ImportError:
+        return None
+    tekst = pad.read_text(encoding="utf-8-sig")
+    tekst = re.sub(r"\A---\r?\n.*?\r?\n---\r?\n", "", tekst, flags=re.S)
+    try:
+        doc = Parser(tekst).parse()
+        omgezet = [transliterate_document(doc, m).nodes for m in ("cyrl", "latn")]
+    except Exception as fout:  # een kapotte bron mag de speler niet stoppen
+        print(f"{pad}: geen VSA in de speler ({fout})", file=sys.stderr)
+        return None
+    grepen: list[dict[str, object]] = []
+    los = True  # staat er witruimte of een streepje voor de volgende tekst?
+    for i, node in enumerate(doc.nodes):
+        if not isinstance(node, (TextNode, ScopeNode)):
+            continue
+        ander = next((n[i].text for n in omgezet if n[i].text != node.text), "")
+        delen = re.split(r"(\s+|-)", node.text)
+        om = re.split(r"(\s+|-)", ander)
+        om = om if len(om) == len(delen) else [""] * len(delen)
+        for k, deel in enumerate(delen):
+            if k % 2:  # scheiding
+                if grepen:
+                    grepen[-1]["woordverder"] = deel == "-"
+                    if "\n" in deel:
+                        grepen[-1]["regeleind"] = True
+                los = True
+                continue
+            if not re.search(r"\w", deel):
+                continue  # leestekens, // en dergelijke
+            if grepen and not los:
+                grepen[-1]["woordverder"] = True
+            scope = isinstance(node, ScopeNode)
+            grepen.append({
+                "t": deel,
+                "om": om[k],
+                "hoog": "".join(node.height_modifier) if scope else "",
+                "lang": "".join(node.length_modifier) if scope else "",
+                "woordverder": False,
+                "regeleind": False,
+            })
+            los = False
+    return {"lettergrepen": grepen} if grepen else None
+
+
 def stukken(root: Path = ROOT) -> list[dict[str, str]]:
-    """Eerst de oefenvoorbeelden, dan elk stuk uit de catalogus.
+    """Eerst de oefenvoorbeelden, dan elke uitvoeringsvorm uit de catalogus.
 
     Een ``.translit.mxl`` is geen eigen stuk: hij hoort bij het bestand ernaast.
     """
     vast = root / SPELER / "stukken.json"
     uit: list[dict[str, str]] = json.loads(vast.read_text(encoding="utf-8")) if vast.is_file() else []
     bron = root / "content-source" / "catalogus"
-    for p in sorted(bron.rglob("*.mxl")):
-        if p.name.endswith(".translit.mxl"):
-            continue
-        stuk = {"naam": naam_van(p, root), "url": "/" + quote(p.relative_to(root).as_posix())}
+    gekozen = kies_bestanden(list(bron.rglob("*.mxl")))
+    per_map = [p.parent for p in gekozen]
+    for p in gekozen:
+        naam = naam_van(p, root)
+        if per_map.count(p.parent) == 1:
+            naam = naam.split(" (")[0]
+        stuk = {"naam": naam, "url": "/" + quote(p.relative_to(root).as_posix())}
         translit = p.with_name(p.name.removesuffix(".mxl") + ".translit.mxl")
         if translit.is_file():
             stuk["translit"] = "/" + quote(translit.relative_to(root).as_posix())
+        vsa = vsa_bron(p)
+        if vsa:
+            stuk["vsa"] = "/" + quote(vsa.relative_to(root).as_posix()) + ".json"
         uit.append(stuk)
     return uit
 
@@ -88,6 +167,18 @@ class Handler(SimpleHTTPRequestHandler):
             self.end_headers()
         elif pad == f"/{SPELER}/stukken.json":
             data = json.dumps(stukken(Path(self.directory))).encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
+        elif pad.startswith("/content-source/catalogus/") and pad.endswith(".vsa.json") and ".." not in pad:
+            bron = Path(self.directory) / pad.lstrip("/").removesuffix(".json")
+            gegevens = vsa_gegevens(bron) if bron.is_file() else None
+            if not gegevens:
+                self.send_error(404)
+                return
+            data = json.dumps(gegevens).encode("utf-8")
             self.send_response(200)
             self.send_header("Content-Type", "application/json; charset=utf-8")
             self.send_header("Content-Length", str(len(data)))
@@ -130,17 +221,21 @@ def proefpagina(mappen: list[Path], root: Path = ROOT) -> str:
     }
     lijst = []
     for m in mappen:
-        paden = sorted([*m.rglob("*.mxl"), *m.rglob("*.musicxml")]) if m.is_dir() else [m]
+        paden = kies_bestanden([*m.rglob("*.mxl"), *m.rglob("*.musicxml")]) if m.is_dir() else [m]
         for p in paden:
-            if ".translit." in p.name or ".from-ir." in p.name:
-                continue
             xml = lees_mxl(p)
             naam = naam_van(p.resolve(), root)
+            if [x.parent for x in paden].count(p.parent) == 1:
+                naam = naam.split(" (")[0]
             titel = titel_van(xml)
             item = {"naam": vaste.get(p.name) or (f"{titel} - {naam}" if titel else naam), "xml": xml}
             translit = p.with_name(f"{p.stem}.translit{p.suffix}")
             if translit.is_file():
                 item["translitXml"] = lees_mxl(translit)
+            vsa = vsa_bron(p)
+            gegevens = vsa_gegevens(vsa) if vsa else None
+            if gegevens:
+                item["vsa"] = gegevens
             lijst.append(item)
     if not lijst:
         raise SystemExit("Geen .mxl-bestanden gevonden in de opgegeven mappen.")

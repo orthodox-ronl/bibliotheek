@@ -126,6 +126,29 @@
     }, ouder);
   }
 
+  /* VSA-tekens bij een lettergreep: hoogte erboven, lengte eronder. */
+  function vsaTekens(ouder, t, x, y, breed) {
+    (t.hoog ? t.hoog.split("&") : []).forEach(function (deel, i, alle) {
+      var mx = x - breed / 2 + (breed * (i + 0.5)) / alle.length;
+      for (var k = 0; k < deel.length; k++) {
+        var my = y - 17 - k * 4;
+        var op = deel[k] === "/" ? -3 : deel[k] === "\\" ? 3 : 0;
+        lijn(ouder, mx - 5, my - op, mx + 5, my + op, 1.4);
+      }
+    });
+    (t.lang ? t.lang.split("&") : []).forEach(function (deel, i, alle) {
+      var w = Math.max(8, breed / alle.length - 2);
+      var mx = x - breed / 2 + (breed * (i + 0.5)) / alle.length;
+      var streep = 0;
+      for (var k = 0; k < deel.length; k++) {
+        if (deel[k] === ".") el("circle", { cx: mx + w / 2 + 3, cy: y + 5 + (streep - 1) * 3, r: 1.6, "class": "ob-lang" }, ouder);
+        else if (deel[k] === "~")
+          el("path", { d: "M" + (mx - w / 2) + " " + (y + 5) + " q" + w / 4 + " -4 " + w / 2 + " 0 t" + w / 2 + " 0", "class": "ob-lang ob-open" }, ouder);
+        else el("line", { x1: mx - w / 2, x2: mx + w / 2, y1: y + 4 + streep * 3, y2: y + 4 + streep++ * 3, "class": "ob-lang" }, ouder);
+      }
+    });
+  }
+
   function maatstreep(ouder, stijl, x, boven, onder) {
     if (stijl === "none") return;
     if (stijl === "light-heavy") {
@@ -174,13 +197,18 @@
       opties.tekstRegels(mi).forEach(function (rij, r) {
         rij.forEach(function (t) {
           var k = op[t.q.toFixed(4)];
-          if (k) k.teksten[r] = t.tekst;
+          if (!k) return;
+          k.teksten[r] = t.tekst;
+          if (r === 0) k.merk = t;
         });
       });
       lijst.forEach(function (k) {
         var tw = 0;
         k.teksten.forEach(function (t) { if (t) tw = Math.max(tw, tekstbreedte(t)); });
         k.w = Math.max(14 + 14 * Math.sqrt(Math.max(k.duur, 0.25)), tw + 9) + k.vt;
+        /* einde van een strofe midden in een maat: daar komt ook een streep */
+        k.strofe = !!(k.merk && k.merk.strofe) && k !== lijst[lijst.length - 1];
+        if (k.strofe) k.w += 12;
       });
       return lijst;
     }
@@ -264,8 +292,8 @@
           var balk = { boven: yy, onder: yy + 4 * SS, sleutel: sleutels[b] };
           yy = balk.onder + Math.max(2, -br[0] / 2 + (b === 0 ? 1.5 : 3)) * SS;
           if (b === 0) {
-            balk.tekst = yy + 12;
-            yy += rijen * TEKSTHOOG;
+            balk.tekst = yy + 12 + (opties.vsa ? 14 : 0);
+            yy += rijen * TEKSTHOOG + (opties.vsa ? 24 : 0);
           }
           return balk;
         });
@@ -300,6 +328,7 @@
           var maat = maten[stuk.mi];
           var maatBegin = x;
           if (stuk.begin) {
+            el("text", { x: x + (maat.slotStart ? 20 : 2), y: boven - 8, "class": "ob-nr" }, svg).textContent = maat.nr || stuk.mi + 1;
             if (maat.herhaalBegin) {
               maatstreep(svg, "heavy-light", x - 4, boven, onder);
               balken.forEach(function (b) {
@@ -328,7 +357,9 @@
             info.kols.push(kol);
             k.teksten.forEach(function (t, r) {
               if (!t) return;
-              el("text", { x: nx + 5, y: balken[0].tekst + r * TEKSTHOOG, "class": r ? "ob-tekst ob-translit" : "ob-tekst", "text-anchor": "middle" }, svg).textContent = t;
+              var ty = balken[0].tekst + r * TEKSTHOOG + (r && opties.vsa ? 10 : 0);
+              el("text", { x: nx + 5, y: ty, "class": r ? "ob-tekst ob-translit" : "ob-tekst", "text-anchor": "middle" }, svg).textContent = t;
+              if (!r && opties.vsa && k.merk) vsaTekens(svg, k.merk, nx + 5, ty, tekstbreedte(t.replace(/-$/, "")));
             });
             k.noten.forEach(function (d) {
               var stemmen = balkStemmen[d.b];
@@ -351,13 +382,16 @@
                   /* begon op de vorige regel: vanaf het begin van deze */
                   /* twee stemmen op een balk: boven gaat omhoog, onder omlaag */
                   var kant = stemmen.length > 1 ? (d.s === 0 ? -1 : 1) : punt.op ? 1 : -1;
-                  boog(svg, open.regel === ri ? open : { x: kopEind, y: punt.y }, punt, kant);
+                  /* in de kleur van de stem */
+                  var bg = el("g", { "class": stemmen[d.s].mijn ? "ob-mijn" : "ob-ander" }, svg);
+                  boog(bg, open.regel === ri ? open : { x: kopEind, y: punt.y }, punt, kant);
                   delete bogen[soort + bs];
                 }
                 if (d.n[soort + "Begin"]) bogen[soort + bs] = { x: punt.x, y: punt.y, op: punt.op, regel: ri };
               });
             });
             x += w;
+            if (k.strofe) maatstreep(svg, "regular", x - 4, boven, onder);
           });
           /* 1e/2e slot */
           if (stuk.begin && maat.slotStart) slotNr = maat.slotStart;

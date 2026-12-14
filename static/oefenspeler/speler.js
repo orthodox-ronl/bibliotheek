@@ -33,9 +33,11 @@
   var gedempt = false;
   var meeluisteren = false;
   var instel;
-  var keuze = { stem: "", zicht: "", cyrl: false, latn: false };
+  var keuze = { stem: "", zicht: "", cyrl: false, latn: false, vsa: false };
   try { Object.assign(keuze, JSON.parse(window.localStorage.getItem(KEUZE)) || {}); } catch (e) { /* geen opslag */ }
   var translit = {};
+  var vsa = null; /* lettergrepen uit de .vsa-bron */
+  var doel = null; /* aangeklikt vakje in de weg: blijft gemarkeerd tijdens de aanloop */
   var stemmen = []; /* de partijen die samen klinken */
   var weg = []; /* stukken van de route: {stap, tot, label} */
 
@@ -46,7 +48,7 @@
   function standaard() {
     var laag = stuk && /^(t|b)/i.test(stuk.partijen[gekozen].stem);
     return {
-      eigen: 90, anderen: 35, klank: laag ? "square" : "triangle", tempo: 100,
+      eigen: 90, anderen: 35, klank: laag ? "square" : "triangle", klankAnderen: "piano", tempo: 100,
       transpose: 0, stereo: 0, echo: 0, volume: 80, vibrato: 0, octaaf: 0,
     };
   }
@@ -105,7 +107,8 @@
     return Promise.reject(new Error("In dit .mxl-bestand zit geen partituur."));
   }
 
-  function openXml(xml, translitXml) {
+  function openXml(xml, translitXml, vsaData) {
+    vsa = vsaData || null;
     stuk = Kern.leesStuk(xml);
     translit = Kern.translitKaart(stuk);
     if (translitXml) Object.assign(translit, Kern.translitKaart(Kern.leesStuk(translitXml)));
@@ -124,12 +127,15 @@
       .then(naarXml);
   }
 
-  function openUrl(url, translitUrl) {
+  function openUrl(url, translitUrl, vsaUrl) {
     meld("");
+    var tekens = vsaUrl
+      ? fetch(vsaUrl).then(function (a) { return a.ok ? a.json() : null; }).catch(function () { return null; })
+      : Promise.resolve(null);
     /* zonder omschrijving kan het stuk ook */
     var extra = translitUrl ? haal(translitUrl).catch(function () { return ""; }) : Promise.resolve("");
-    return Promise.all([haal(url), extra])
-      .then(function (x) { openXml(x[0], x[1]); })
+    return Promise.all([haal(url), extra, tekens])
+      .then(function (x) { openXml(x[0], x[1], x[2]); })
       .catch(function (e) { meld("Dit stuk kan niet worden geopend. " + e.message); });
   }
 
@@ -150,7 +156,7 @@
     var tot = startPos + (context.currentTime + VOORUIT - startKlok) * tempo();
     plan.stemmen.forEach(function (stem, i) {
       var isEigen = stem.partij === gekozen;
-      var soort = isEigen ? instel.klank : "piano";
+      var soort = isEigen ? instel.klank : instel.klankAnderen;
       while (gepland[i] < stem.noten.length && stem.noten[gepland[i]].t < tot) {
         var n = stem.noten[gepland[i]++];
         var over = Math.max(n.t, startPos); /* halverwege begonnen: de rest */
@@ -170,7 +176,7 @@
     var set = {};
     plan.stemmen.forEach(function (stem) {
       var isEigen = stem.partij === gekozen;
-      if (isEigen && instel.klank !== "piano") return;
+      if ((isEigen ? instel.klank : instel.klankAnderen) !== "piano") return;
       stem.noten.forEach(function (n) { set[toonHoogte(n.midi, isEigen)] = true; });
     });
     return Object.keys(set).map(Number);
@@ -182,7 +188,13 @@
     bezig++;
     window.clearInterval(klok);
     if (klank) klank.stil();
-    $("start").setAttribute("aria-pressed", "false");
+    zetSpeelt(false);
+  }
+
+  /* Start en Stop zijn een knop. */
+  function zetSpeelt(aan) {
+    $("start").setAttribute("aria-pressed", aan ? "true" : "false");
+    $("start").textContent = aan ? "Stop" : "Start";
   }
 
   function start() {
@@ -197,7 +209,7 @@
     context.resume();
     if (pos >= plan.duur - 0.01) pos = 0;
     var mijn = ++bezig;
-    $("start").setAttribute("aria-pressed", "true");
+    zetSpeelt(true);
     klank.meng(instel, !gedempt || meeluisteren);
     klank.laad(nodigeTonen()).then(
       function () {
@@ -215,8 +227,8 @@
         teken();
       },
       function () {
-        $("start").setAttribute("aria-pressed", "false");
-        meld("De pianoklank kan niet worden geladen. Kies onder Instellingen een andere klank of probeer opnieuw.");
+        zetSpeelt(false);
+        meld("De pianoklank kan niet worden geladen. Kies onder Geluid een andere klank of probeer opnieuw.");
       }
     );
   }
@@ -292,6 +304,7 @@
     var klankWas = standaard().klank;
     gekozen = i;
     keuze.stem = stuk.partijen[i].letter;
+    doel = null;
     onthoud();
     /* de instellingen blijven; alleen een niet gewijzigde klank gaat mee met de stem */
     if (instel.klank === klankWas) instel.klank = standaard().klank;
@@ -315,7 +328,15 @@
     knop.setAttribute("aria-disabled", niet ? "true" : "false");
   }
 
+  function heeftOm(soort) {
+    if (translit[soort]) return true;
+    var schrift = soort === "cyrl" ? /[\u0400-\u04FF]/ : /[A-Za-z]/;
+    return !!vsa && vsa.lettergrepen.some(function (l) { return schrift.test(l.om); });
+  }
+
   function toonKnoppen() {
+    var alleen = stemmen.length < 2;
+    ["stemmen", "zichtgroep", "demp", "rij-anderen"].forEach(function (id) { $(id).hidden = alleen; });
     var doos = $("stemmen");
     doos.textContent = "";
     stemmen.forEach(function (i) {
@@ -334,9 +355,12 @@
       b.setAttribute("aria-pressed", b.getAttribute("data-zicht") === zicht() ? "true" : "false");
     });
     ["cyrl", "latn"].forEach(function (soort) {
-      kruis($(soort), !translit[soort]);
-      $(soort).setAttribute("aria-pressed", translit[soort] && keuze[soort] ? "true" : "false");
+      var kan = heeftOm(soort);
+      kruis($(soort), !kan);
+      $(soort).setAttribute("aria-pressed", kan && keuze[soort] ? "true" : "false");
     });
+    kruis($("vsa"), !vsa);
+    $("vsa").setAttribute("aria-pressed", vsa && keuze.vsa ? "true" : "false");
   }
 
   /* De tekst onder de noten: van de eigen stem, anders van een stem die hem wel heeft. */
@@ -350,20 +374,32 @@
   }
 
   function tekstRegels(mi) {
-    var aan = ["cyrl", "latn"].filter(function (s) { return keuze[s] && translit[s]; });
+    var aan = ["cyrl", "latn"].filter(function (s) { return keuze[s] && heeftOm(s); });
     var maat = tekstVan(mi);
     var noten = maat ? maat.noten.filter(function (n) { return n.tekst && !n.akkoord; }) : [];
+    var bron = Kern.vsaBij(vsa, noten.map(function (n) { return n.tekst; }));
     function rij(teksten) {
       return noten.map(function (n, i) {
-        var streep = n.lettergreep === "begin" || n.lettergreep === "middle" ? "-" : "";
-        return { q: n.q, tekst: teksten[i] ? teksten[i] + streep : "" };
+        var v = bron[i];
+        var streep = v ? v.woordverder : n.lettergreep === "begin" || n.lettergreep === "middle";
+        return {
+          q: n.q, tekst: teksten[i] ? teksten[i] + (streep ? "-" : "") : "",
+          hoog: v && v.hoog, lang: v && v.lang, strofe: v && v.regeleind,
+        };
       });
     }
     var rijen = [rij(noten.map(function (n) { return n.tekst; }))];
-    var sleutel = maat ? Kern.lettergrepen(maat).join("|") : "";
     /* een maat heeft hoogstens een omschrijving: die staat op de tweede regel */
-    if (aan.length)
-      rijen.push(rij(aan.map(function (s) { return translit[s][sleutel]; }).filter(Boolean)[0] || []));
+    if (aan.length) {
+      var sleutel = maat ? Kern.lettergrepen(maat).join("|") : "";
+      var om = aan.map(function (s) { return translit[s] && translit[s][sleutel]; }).filter(Boolean)[0];
+      if (!om)
+        om = bron.map(function (v) {
+          var soort = v && /[\u0400-\u04FF]/.test(v.om) ? "cyrl" : "latn";
+          return v && v.om && aan.indexOf(soort) >= 0 ? v.om : "";
+        });
+      rijen.push(rij(om));
+    }
     return rijen;
   }
 
@@ -378,6 +414,7 @@
       maten: stuk.partijen[gekozen].maten,
       balken: balken,
       tekstRegels: tekstRegels,
+      vsa: !!(vsa && keuze.vsa),
       tik: function (mi, q) {
         /* de eerstvolgende keer dat deze maat klinkt, anders de eerste */
         var vanaf = plan.plaats(nu()).stap;
@@ -417,6 +454,7 @@
       b.textContent = (w.reden ? w.reden + ": " : "") + "maat " + van + (tot !== van ? "-" + tot : "");
       b.addEventListener("click", function () {
         /* met een aanloop van een maat, om de sprong zelf te oefenen */
+        doel = n;
         spring(plan.segmenten[Math.max(0, w.stap - (n ? 1 : 0))].t);
       });
       doos.appendChild(b);
@@ -424,9 +462,16 @@
   }
 
   function toonWeg(stap) {
+    var nu = -1;
+    weg.forEach(function (w, n) {
+      if (stap >= w.stap && stap <= w.tot) nu = n;
+    });
+    /* tijdens de aanloop (de maat ervoor) blijft het gekozen vakje aan */
+    if (doel !== null && weg[doel] && stap === weg[doel].stap - 1) nu = doel;
+    else if (nu !== doel) doel = null;
     var knoppen = $("weg").children;
     weg.forEach(function (w, n) {
-      if (knoppen[n]) knoppen[n].setAttribute("aria-current", stap >= w.stap && stap <= w.tot ? "step" : "false");
+      if (knoppen[n]) knoppen[n].setAttribute("aria-current", n === nu ? "step" : "false");
     });
   }
 
@@ -475,8 +520,11 @@
   verschuif.addEventListener("input", function () { spring(Number(verschuif.value)); });
   $("vorige").addEventListener("click", function () { spring(Kern.maatStap(plan, nu(), -1)); });
   $("volgende").addEventListener("click", function () { spring(Kern.maatStap(plan, nu(), 1)); });
-  $("start").addEventListener("click", start);
-  $("stop").addEventListener("click", function () { stopSpelen(); teken(); });
+  $("start").addEventListener("click", function () {
+    if ($("start").getAttribute("aria-pressed") !== "true") return start();
+    stopSpelen();
+    teken();
+  });
   $("begin").addEventListener("click", function () { spring(0); });
   $("merk").addEventListener("click", function () {
     merk = nu();
@@ -503,31 +551,23 @@
     toon.appendChild(o);
   });
 
-  var OPNIEUW = { klank: 1, transpose: 1, octaaf: 1 };
+  var OPNIEUW = { klank: 1, klankAnderen: 1, transpose: 1, octaaf: 1 };
   document.querySelectorAll("[data-s]").forEach(function (v) {
     var naam = v.getAttribute("data-s");
     v.addEventListener("input", function () {
       var t = nu(); /* eerst: tempo() verandert hieronder */
-      var waarde = naam === "klank" ? v.value : Number(v.value);
+      var waarde = /^klank/.test(naam) ? v.value : Number(v.value);
       var door = $("start").getAttribute("aria-pressed") === "true";
       if (naam === "tempo" || OPNIEUW[naam]) {
         stopSpelen();
         pos = t;
       }
       instel[naam] = waarde;
+      try { window.localStorage.setItem(OPSLAG, JSON.stringify(instel)); } catch (e) { /* geen opslag */ }
       $("tempo-uit").textContent = instel.tempo + "%";
       if (klank) klank.meng(instel, !gedempt || meeluisteren);
       if (door && (naam === "tempo" || OPNIEUW[naam])) start();
     });
-  });
-  $("bewaar").addEventListener("click", function () {
-    try {
-      window.localStorage.setItem(OPSLAG, JSON.stringify(instel));
-      $("bewaar").textContent = "Bewaard";
-    } catch (e) {
-      $("bewaar").textContent = "Bewaren lukt niet";
-    }
-    window.setTimeout(function () { $("bewaar").textContent = "Instellingen bewaren"; }, 1500);
   });
   $("herstel").addEventListener("click", function () {
     try { window.localStorage.removeItem(OPSLAG); } catch (e) { /* geen opslag */ }
@@ -547,10 +587,13 @@
     if (doel === "SELECT") return;
     /* Enter op een knop hoort bij die knop */
     if (e.key === "Enter" && doel === "BUTTON") return;
-    var knop = { Enter: "start", Escape: "stop", Home: "begin", m: "merk", b: "naar-merk" }[e.key];
+    var knop = { Enter: "start", Home: "begin", m: "merk", b: "naar-merk" }[e.key];
     if (knop) {
       e.preventDefault();
       $(knop).click();
+    } else if (e.key === "Escape") {
+      stopSpelen();
+      teken();
     } else if (e.key === "s") wisselDemp();
   });
 
@@ -569,7 +612,7 @@
   });
   ["cyrl", "latn"].forEach(function (soort) {
     $(soort).addEventListener("click", function () {
-      if (!translit[soort]) return toonUitleg($(soort));
+      if (!heeftOm(soort)) return toonUitleg($(soort));
       keuze[soort] = !keuze[soort];
       onthoud();
       toonKnoppen();
@@ -577,8 +620,18 @@
       teken();
     });
   });
-  $("vsa").addEventListener("click", function () { toonUitleg($("vsa")); });
-  klap("handknop", "handleiding");
+  $("vsa").addEventListener("click", function () {
+    if (!vsa) return toonUitleg($("vsa"));
+    keuze.vsa = !keuze.vsa;
+    onthoud();
+    toonKnoppen();
+    maakBalk();
+    teken();
+  });
+  $("handknop").addEventListener("click", function () {
+    $("handleiding").hidden = !$("handleiding").hidden;
+    if (!$("handleiding").hidden) $("handleiding").scrollIntoView({ behavior: "smooth" });
+  });
 
   /* ---- uitleg bij de knoppen ---- */
 
@@ -608,7 +661,6 @@
       meer.addEventListener("click", function (e) {
         e.preventDefault();
         $("handleiding").hidden = false;
-        $("handknop").setAttribute("aria-expanded", "true");
         sluitUitleg();
         kop.scrollIntoView({ behavior: "smooth", block: "start" });
       });
@@ -687,8 +739,8 @@
         b.type = "button";
         b.textContent = s.naam;
         b.addEventListener("click", function () {
-          if (s.xml) openXml(s.xml, s.translitXml);
-          else openUrl(s.url, s.translit);
+          if (s.xml) openXml(s.xml, s.translitXml, s.vsa);
+          else openUrl(s.url, s.translit, s.vsa);
         });
         li.appendChild(b);
         ul.appendChild(li);
