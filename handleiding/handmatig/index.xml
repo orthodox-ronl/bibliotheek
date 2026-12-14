@@ -10,7 +10,7 @@
 &lt;li&gt;Exporteer de PDF zelf: Bestand, Exporteren, PDF, met de naam &lt;code&gt;&amp;lt;stam&amp;gt;.mscz.pdf&lt;/code&gt; in dezelfde map.&lt;/li&gt;
 &lt;li&gt;Zorg dat op de catalogus-&lt;code&gt;index.md&lt;/code&gt; &lt;code&gt;manueel: true&lt;/code&gt; staat (zie &lt;a href="../opnemen-en-publiceren/"&gt;Opnemen en publiceren&lt;/a&gt;
 ).&lt;/li&gt;
-&lt;li&gt;Draai &lt;strong&gt;geen&lt;/strong&gt; &lt;code&gt;scripts\layout.cmd&lt;/code&gt; en &lt;strong&gt;geen&lt;/strong&gt; &lt;code&gt;products --kinds mscz&lt;/code&gt; op dit blad.&lt;/li&gt;
+&lt;li&gt;Draai &lt;strong&gt;geen&lt;/strong&gt; &lt;code&gt;scripts\layout.cmd&lt;/code&gt; op dit blad.&lt;/li&gt;
 &lt;/ol&gt;
 
 &lt;/section&gt;
@@ -166,8 +166,8 @@
  &lt;td&gt;Weigert &lt;code&gt;*.print.mscz&lt;/code&gt;&lt;/td&gt;
  &lt;/tr&gt;
  &lt;tr&gt;
- &lt;td&gt;&lt;code&gt;products --kinds mscz&lt;/code&gt;&lt;/td&gt;
- &lt;td&gt;Slaat mappen met &lt;code&gt;manueel: true&lt;/code&gt; en &lt;code&gt;*.print.mscz&lt;/code&gt; over&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;products --kinds mvsa&lt;/code&gt; / &lt;code&gt;vsa&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;Slaan mappen met &lt;code&gt;manueel: true&lt;/code&gt; over&lt;/td&gt;
  &lt;/tr&gt;
  &lt;tr&gt;
  &lt;td&gt;&lt;code&gt;products --kinds vsa&lt;/code&gt;&lt;/td&gt;

@@ -899,7 +899,7 @@ slotcadens (op het blad in G: &lt;code&gt;[f,dis,b,b-]&lt;/code&gt; in plaats va
 &lt;li&gt;Exporteer de PDF zelf: Bestand, Exporteren, PDF, met de naam &lt;code&gt;&amp;lt;stam&amp;gt;.mscz.pdf&lt;/code&gt; in dezelfde map.&lt;/li&gt;
 &lt;li&gt;Zorg dat op de catalogus-&lt;code&gt;index.md&lt;/code&gt; &lt;code&gt;manueel: true&lt;/code&gt; staat (zie &lt;a href="../opnemen-en-publiceren/"&gt;Opnemen en publiceren&lt;/a&gt;
 ).&lt;/li&gt;
-&lt;li&gt;Draai &lt;strong&gt;geen&lt;/strong&gt; &lt;code&gt;scripts\layout.cmd&lt;/code&gt; en &lt;strong&gt;geen&lt;/strong&gt; &lt;code&gt;products --kinds mscz&lt;/code&gt; op dit blad.&lt;/li&gt;
+&lt;li&gt;Draai &lt;strong&gt;geen&lt;/strong&gt; &lt;code&gt;scripts\layout.cmd&lt;/code&gt; op dit blad.&lt;/li&gt;
 &lt;/ol&gt;
 
 &lt;/section&gt;
@@ -1927,11 +1927,11 @@ een ruwe dump “ernaast”).&lt;/li&gt;
  &lt;td&gt;Pagina + shortcode &lt;code&gt;bieb&lt;/code&gt;; &lt;code&gt;publicatiestatus&lt;/code&gt;&lt;/td&gt;
  &lt;/tr&gt;
  &lt;tr&gt;
- &lt;td&gt;Zelfde map: &lt;code&gt;{stam}.mscz&lt;/code&gt; / &lt;code&gt;.vsa&lt;/code&gt; / &lt;code&gt;.mvsa&lt;/code&gt; / &lt;code&gt;.tekstblad.md&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;Zelfde map: &lt;code&gt;{stam}.vsa&lt;/code&gt; / &lt;code&gt;.mvsa&lt;/code&gt; / &lt;code&gt;.tekstblad.md&lt;/code&gt;&lt;/td&gt;
  &lt;td&gt;&lt;strong&gt;Canonieke bron&lt;/strong&gt;&lt;/td&gt;
  &lt;/tr&gt;
  &lt;tr&gt;
- &lt;td&gt;Zelfde map: &lt;code&gt;{stam}.mscz.mxl&lt;/code&gt;, &lt;code&gt;.vsa.svg&lt;/code&gt;, &lt;code&gt;.mp3&lt;/code&gt;, …&lt;/td&gt;
+ &lt;td&gt;Zelfde map: &lt;code&gt;{stam}.mvsa.mxl&lt;/code&gt;, &lt;code&gt;.vsa.svg&lt;/code&gt;, &lt;code&gt;.mp3&lt;/code&gt;, …&lt;/td&gt;
  &lt;td&gt;&lt;strong&gt;Afgeleiden&lt;/strong&gt; (siblings); vernieuwen via products&lt;/td&gt;
  &lt;/tr&gt;
  &lt;tr&gt;
@@ -2005,25 +2005,18 @@ doet, zodat je weet wanneer je iets moet doen.&lt;/p&gt;</description></item><it
 &lt;/p&gt;</description></item><item><title>20 Moeder-Godslied</title><link>https://orthodox-ronl.github.io/bibliotheek/koormappen/groningen/oefenmap/moeder-godslied/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/koormappen/groningen/oefenmap/moeder-godslied/</guid><description>&lt;h1 class="koormap-kop koormap-kop--midden koormap-kop--groot"&gt;Verhef o mijn ziel met jubelzang&lt;/h1&gt;
 &lt;div class="score-bundle score-uitlijning-links"&gt;&lt;details class="score-oefen-tip"&gt;&lt;summary class="score-oefen-tip-trigger" aria-label="Oefenen en beluisteren"&gt;♪&lt;/summary&gt;&lt;div class="score-oefen-tip-panel"&gt;&lt;div class="score-actions oefenhoek-acties score-actions--in-tip"&gt;&lt;div class="score-action-menu score-action-menu--lijst" data-score-role="oefenen"&gt;&lt;a class="btn coria-play" href="https://coria.nl/play_from_url?back=coria.nl&amp;amp;url=https%3A%2F%2Forthodox-ronl.github.io%2Fbibliotheek%2Fmxl%2Fc%2F7d40e2937aaa.musicxml" target="_blank" rel="noopener noreferrer" data-coria-uit="https://coria.nl/play_from_url?back=coria.nl&amp;url=https%3A%2F%2Forthodox-ronl.github.io%2Fbibliotheek%2Fmxl%2Fc%2F7d40e2937aaa.musicxml" data-coria-translit="https://coria.nl/play_from_url?back=coria.nl&amp;url=https%3A%2F%2Forthodox-ronl.github.io%2Fbibliotheek%2Fmxl%2Fc%2F7e7f23f3659a.musicxml"&gt;Oefenen&lt;/a&gt;&lt;a class="btn score-audio-play" href="https://orthodox-ronl.github.io/bibliotheek/catalogus/moeder-godslied/geboorte-moeder-gods/pancakescrawlspace/moeder-godslied-geboorte-moeder-gods-pancakescrawlspace.mvsa.mp3" data-audio-title="Beluister"&gt;Beluister&lt;/a&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/details&gt;&lt;details class="score-bron-tip"&gt;&lt;summary class="score-bron-tip-trigger" aria-label="Bronnen en scherm"&gt;{}&lt;/summary&gt;&lt;div class="score-bron-tip-panel"&gt;&lt;div class="score-actions oefenhoek-acties score-actions--in-tip"&gt;&lt;div class="score-action-menu score-action-menu--lijst" data-score-role="schermstand"&gt;&lt;button type="button" class="btn" data-schermstand-switch data-schermstand="noten" aria-pressed="true"&gt;Noten&lt;/button&gt;&lt;button type="button" class="btn" data-schermstand-switch data-schermstand="vsa-noten" aria-pressed="false"&gt;Noten &amp;#43; VSA&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/details&gt;
 &lt;div class="score-inzet" data-inzet data-inzet-id="catalogus/moeder-godslied/geboorte-moeder-gods/pancakescrawlspace" data-inzet-src="https://orthodox-ronl.github.io/bibliotheek/catalogus/moeder-godslied/geboorte-moeder-gods/pancakescrawlspace/moeder-godslied-geboorte-moeder-gods-pancakescrawlspace.mvsa.from-ir.musicxml"&gt;&lt;button type="button" class="score-inzet-speel" data-inzet-speel aria-pressed="false" title="Beginnoten S, A, T, B laten horen"&gt;Inzet&lt;/button&gt;&lt;button type="button" class="score-inzet-kies" data-inzet-kies aria-expanded="false" aria-label="Inzet instellen"&gt;±&lt;/button&gt;&lt;/div&gt;&lt;span class="score-inzetregel" hidden&gt;&lt;/span&gt;
-&lt;div class="score-partituur" data-scherm-root data-stand-open="noten" data-standen="noten vsa-noten"&gt;&lt;div class="score-scherm score-scherm--noten" data-scherm="noten"&gt;&lt;div data-translit-view="uit"&gt;&lt;div class="vsa-container"&gt;&lt;img class="vsa-notation" src="https://orthodox-ronl.github.io/bibliotheek/scherm/catalogus/moeder-godslied/geboorte-moeder-gods/pancakescrawlspace/moeder-godslied-geboorte-moeder-gods-pancakescrawlspace.mvsa.eigen-notes.svg" alt="Verhef o mijn ziel met jubelzang (Moeder Godslied) (Pancakescrawlspace) (alleen de noten)" loading="lazy"&gt;&lt;/div&gt;&lt;/div&gt;&lt;div data-translit-view="aan" data-translit-for-modus="latn" hidden&gt;&lt;div class="vsa-container"&gt;&lt;img class="vsa-notation" src="https://orthodox-ronl.github.io/bibliotheek/scherm/catalogus/moeder-godslied/geboorte-moeder-gods/pancakescrawlspace/moeder-godslied-geboorte-moeder-gods-pancakescrawlspace.mvsa.eigen-notes.svg" alt="Verhef o mijn ziel met jubelzang (Moeder Godslied) (Pancakescrawlspace) (alleen de noten, transliteratie: Latijns schrift)" loading="lazy"&gt;&lt;/div&gt;&lt;/div&gt;&lt;div data-translit-view="aan" data-translit-for-modus="cyrl" hidden&gt;&lt;div class="vsa-container"&gt;&lt;img class="vsa-notation" src="https://orthodox-ronl.github.io/bibliotheek/scherm/catalogus/moeder-godslied/geboorte-moeder-gods/pancakescrawlspace/moeder-godslied-geboorte-moeder-gods-pancakescrawlspace.mvsa.eigen-notes.translit-cyrl.svg" alt="Verhef o mijn ziel met jubelzang (Moeder Godslied) (Pancakescrawlspace) (alleen de noten, transliteratie: Cyrillisch schrift)" loading="lazy"&gt;&lt;/div&gt;&lt;/div&gt;&lt;div data-translit-view="aan" data-translit-for-modus="beide" hidden&gt;&lt;div class="vsa-container"&gt;&lt;img class="vsa-notation" src="https://orthodox-ronl.github.io/bibliotheek/scherm/catalogus/moeder-godslied/geboorte-moeder-gods/pancakescrawlspace/moeder-godslied-geboorte-moeder-gods-pancakescrawlspace.mvsa.eigen-notes.translit-cyrl.svg" alt="Verhef o mijn ziel met jubelzang (Moeder Godslied) (Pancakescrawlspace) (alleen de noten, transliteratie: beide schriften)" loading="lazy"&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="score-scherm score-scherm--vsa-noten" data-scherm="vsa-noten" hidden&gt;&lt;div data-translit-view="uit"&gt;&lt;div class="vsa-container"&gt;&lt;img class="vsa-notation" src="https://orthodox-ronl.github.io/bibliotheek/scherm/catalogus/moeder-godslied/geboorte-moeder-gods/pancakescrawlspace/moeder-godslied-geboorte-moeder-gods-pancakescrawlspace.mvsa.eigen-vsa-notes.svg" alt="Verhef o mijn ziel met jubelzang (Moeder Godslied) (Pancakescrawlspace) (noten met VSA)" loading="lazy"&gt;&lt;/div&gt;&lt;/div&gt;&lt;div data-translit-view="aan" data-translit-for-modus="latn" hidden&gt;&lt;div class="vsa-container"&gt;&lt;img class="vsa-notation" src="https://orthodox-ronl.github.io/bibliotheek/scherm/catalogus/moeder-godslied/geboorte-moeder-gods/pancakescrawlspace/moeder-godslied-geboorte-moeder-gods-pancakescrawlspace.mvsa.eigen-vsa-notes.svg" alt="Verhef o mijn ziel met jubelzang (Moeder Godslied) (Pancakescrawlspace) (noten met VSA, transliteratie: Latijns schrift)" loading="lazy"&gt;&lt;/div&gt;&lt;/div&gt;&lt;div data-translit-view="aan" data-translit-for-modus="cyrl" hidden&gt;&lt;div class="vsa-container"&gt;&lt;img class="vsa-notation" src="https://orthodox-ronl.github.io/bibliotheek/scherm/catalogus/moeder-godslied/geboorte-moeder-gods/pancakescrawlspace/moeder-godslied-geboorte-moeder-gods-pancakescrawlspace.mvsa.eigen-vsa-notes.translit-cyrl.svg" alt="Verhef o mijn ziel met jubelzang (Moeder Godslied) (Pancakescrawlspace) (noten met VSA, transliteratie: Cyrillisch schrift)" loading="lazy"&gt;&lt;/div&gt;&lt;/div&gt;&lt;div data-translit-view="aan" data-translit-for-modus="beide" hidden&gt;&lt;div class="vsa-container"&gt;&lt;img class="vsa-notation" src="https://orthodox-ronl.github.io/bibliotheek/scherm/catalogus/moeder-godslied/geboorte-moeder-gods/pancakescrawlspace/moeder-godslied-geboorte-moeder-gods-pancakescrawlspace.mvsa.eigen-vsa-notes.translit-cyrl.svg" alt="Verhef o mijn ziel met jubelzang (Moeder Godslied) (Pancakescrawlspace) (noten met VSA, transliteratie: beide schriften)" loading="lazy"&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;</description></item><item><title>Basispartituur → SVG en Coria</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/werktrajecten/basispartituur/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/werktrajecten/basispartituur/</guid><description>&lt;h1 id="basispartituur--svg-en-coria"&gt;Basispartituur → SVG en Coria&lt;/h1&gt;
-&lt;p&gt;Dit werktraject maakt uit een &lt;strong&gt;basispartituur-&lt;code&gt;.mscz&lt;/code&gt;&lt;/strong&gt; (MuseScore) de
-bestanden voor het scherm en om in Coria te oefenen. Representatie-id:
-&lt;code&gt;partituur&lt;/code&gt;.&lt;/p&gt;
+&lt;div class="score-partituur" data-scherm-root data-stand-open="noten" data-standen="noten vsa-noten"&gt;&lt;div class="score-scherm score-scherm--noten" data-scherm="noten"&gt;&lt;div data-translit-view="uit"&gt;&lt;div class="vsa-container"&gt;&lt;img class="vsa-notation" src="https://orthodox-ronl.github.io/bibliotheek/scherm/catalogus/moeder-godslied/geboorte-moeder-gods/pancakescrawlspace/moeder-godslied-geboorte-moeder-gods-pancakescrawlspace.mvsa.eigen-notes.svg" alt="Verhef o mijn ziel met jubelzang (Moeder Godslied) (Pancakescrawlspace) (alleen de noten)" loading="lazy"&gt;&lt;/div&gt;&lt;/div&gt;&lt;div data-translit-view="aan" data-translit-for-modus="latn" hidden&gt;&lt;div class="vsa-container"&gt;&lt;img class="vsa-notation" src="https://orthodox-ronl.github.io/bibliotheek/scherm/catalogus/moeder-godslied/geboorte-moeder-gods/pancakescrawlspace/moeder-godslied-geboorte-moeder-gods-pancakescrawlspace.mvsa.eigen-notes.svg" alt="Verhef o mijn ziel met jubelzang (Moeder Godslied) (Pancakescrawlspace) (alleen de noten, transliteratie: Latijns schrift)" loading="lazy"&gt;&lt;/div&gt;&lt;/div&gt;&lt;div data-translit-view="aan" data-translit-for-modus="cyrl" hidden&gt;&lt;div class="vsa-container"&gt;&lt;img class="vsa-notation" src="https://orthodox-ronl.github.io/bibliotheek/scherm/catalogus/moeder-godslied/geboorte-moeder-gods/pancakescrawlspace/moeder-godslied-geboorte-moeder-gods-pancakescrawlspace.mvsa.eigen-notes.translit-cyrl.svg" alt="Verhef o mijn ziel met jubelzang (Moeder Godslied) (Pancakescrawlspace) (alleen de noten, transliteratie: Cyrillisch schrift)" loading="lazy"&gt;&lt;/div&gt;&lt;/div&gt;&lt;div data-translit-view="aan" data-translit-for-modus="beide" hidden&gt;&lt;div class="vsa-container"&gt;&lt;img class="vsa-notation" src="https://orthodox-ronl.github.io/bibliotheek/scherm/catalogus/moeder-godslied/geboorte-moeder-gods/pancakescrawlspace/moeder-godslied-geboorte-moeder-gods-pancakescrawlspace.mvsa.eigen-notes.translit-cyrl.svg" alt="Verhef o mijn ziel met jubelzang (Moeder Godslied) (Pancakescrawlspace) (alleen de noten, transliteratie: beide schriften)" loading="lazy"&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="score-scherm score-scherm--vsa-noten" data-scherm="vsa-noten" hidden&gt;&lt;div data-translit-view="uit"&gt;&lt;div class="vsa-container"&gt;&lt;img class="vsa-notation" src="https://orthodox-ronl.github.io/bibliotheek/scherm/catalogus/moeder-godslied/geboorte-moeder-gods/pancakescrawlspace/moeder-godslied-geboorte-moeder-gods-pancakescrawlspace.mvsa.eigen-vsa-notes.svg" alt="Verhef o mijn ziel met jubelzang (Moeder Godslied) (Pancakescrawlspace) (noten met VSA)" loading="lazy"&gt;&lt;/div&gt;&lt;/div&gt;&lt;div data-translit-view="aan" data-translit-for-modus="latn" hidden&gt;&lt;div class="vsa-container"&gt;&lt;img class="vsa-notation" src="https://orthodox-ronl.github.io/bibliotheek/scherm/catalogus/moeder-godslied/geboorte-moeder-gods/pancakescrawlspace/moeder-godslied-geboorte-moeder-gods-pancakescrawlspace.mvsa.eigen-vsa-notes.svg" alt="Verhef o mijn ziel met jubelzang (Moeder Godslied) (Pancakescrawlspace) (noten met VSA, transliteratie: Latijns schrift)" loading="lazy"&gt;&lt;/div&gt;&lt;/div&gt;&lt;div data-translit-view="aan" data-translit-for-modus="cyrl" hidden&gt;&lt;div class="vsa-container"&gt;&lt;img class="vsa-notation" src="https://orthodox-ronl.github.io/bibliotheek/scherm/catalogus/moeder-godslied/geboorte-moeder-gods/pancakescrawlspace/moeder-godslied-geboorte-moeder-gods-pancakescrawlspace.mvsa.eigen-vsa-notes.translit-cyrl.svg" alt="Verhef o mijn ziel met jubelzang (Moeder Godslied) (Pancakescrawlspace) (noten met VSA, transliteratie: Cyrillisch schrift)" loading="lazy"&gt;&lt;/div&gt;&lt;/div&gt;&lt;div data-translit-view="aan" data-translit-for-modus="beide" hidden&gt;&lt;div class="vsa-container"&gt;&lt;img class="vsa-notation" src="https://orthodox-ronl.github.io/bibliotheek/scherm/catalogus/moeder-godslied/geboorte-moeder-gods/pancakescrawlspace/moeder-godslied-geboorte-moeder-gods-pancakescrawlspace.mvsa.eigen-vsa-notes.translit-cyrl.svg" alt="Verhef o mijn ziel met jubelzang (Moeder Godslied) (Pancakescrawlspace) (noten met VSA, transliteratie: beide schriften)" loading="lazy"&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;</description></item><item><title>Basispartituur → .mvsa</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/werktrajecten/basispartituur/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/werktrajecten/basispartituur/</guid><description>&lt;h1 id="basispartituur--mvsa"&gt;Basispartituur → .mvsa&lt;/h1&gt;
+&lt;p&gt;Een &lt;strong&gt;basispartituur-&lt;code&gt;.mscz&lt;/code&gt;&lt;/strong&gt; (MuseScore) is geen bron meer voor producten. Dit
+werktraject zet zo&amp;rsquo;n bestand om naar een &lt;strong&gt;&lt;code&gt;.mvsa&lt;/code&gt;&lt;/strong&gt;; daaruit komen het plaatje op de
+site, het bestand voor Coria en de mp3. Er is geen aparte &lt;code&gt;mscz&lt;/code&gt;-straat meer in
+&lt;code&gt;products&lt;/code&gt;.&lt;/p&gt;
 &lt;aside class="handleiding-cue"&gt;
  &lt;p class="handleiding-cue-label"&gt;Snel (als je het al eens deed)&lt;/p&gt;
  &lt;div class="handleiding-cue-body"&gt;
  &lt;p&gt;Na normaliseren en review in MuseScore 4:&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-cmd" data-lang="cmd"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;scripts\products.cmd --kinds mscz content-source\catalogus\&amp;lt;zangstuk&amp;gt;\&amp;lt;variant&amp;gt;\&amp;lt;uitvoeringsvorm&amp;gt;
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Daarna &lt;code&gt;scripts\check.cmd --strict&lt;/code&gt;. Geen &lt;code&gt;*.print.mscz&lt;/code&gt; in deze keten.&lt;/p&gt;
-
- &lt;/div&gt;
-&lt;/aside&gt;
-
-&lt;h2 id="waartoe"&gt;Waartoe&lt;/h2&gt;
-&lt;p&gt;Een vierstemmig (of meer) blad in de catalogus moet op de site als
-plaatje leesbaar zijn en via &lt;strong&gt;Oefenen&lt;/strong&gt; (tip-icoon &lt;strong&gt;♪&lt;/strong&gt;) in Coria afspeelbaar. Dit
-traject houdt scherm-SVG en Coria-&lt;code&gt;.mxl&lt;/code&gt; synchroon met de canonieke
-basispartituur.&lt;/p&gt;</description></item><item><title>check</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/check/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/check/</guid><description>&lt;h1 id="name"&gt;NAME&lt;/h1&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-cmd" data-lang="cmd"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;scripts\import-mvsa.cmd pad\naar\bestand.mscz
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Daarna werk je in de &lt;code&gt;.mvsa&lt;/code&gt;, en &lt;code&gt;scripts\fix.cmd --strict&lt;/code&gt; (twee keer) maakt de rest.
+Geen &lt;code&gt;*.print.mscz&lt;/code&gt; in deze keten.&lt;/p&gt;</description></item><item><title>check</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/check/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/check/</guid><description>&lt;h1 id="name"&gt;NAME&lt;/h1&gt;
 &lt;p&gt;&lt;code&gt;scripts\check.cmd&lt;/code&gt; — controleren of de repository klaar is om te delen&lt;/p&gt;
 &lt;h1 id="synopsis"&gt;SYNOPSIS&lt;/h1&gt;
 &lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-cmd" data-lang="cmd"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;check
@@ -2037,8 +2030,6 @@ basispartituur.&lt;/p&gt;</description></item><item><title>check</title><link>ht
 &lt;li&gt;VSA-publicatiecontrole — of elke catalogus-&lt;code&gt;.vsa&lt;/code&gt; (behalve
 &lt;code&gt;manueel&lt;/code&gt; / &lt;code&gt;manual&lt;/code&gt;) passende &lt;code&gt;{stam}.vsa.svg&lt;/code&gt; heeft, en — als T1
 een formule kiest — ook &lt;code&gt;{stam}.vsa.mvsa&lt;/code&gt; (geen &lt;code&gt;.vsa.mxl&lt;/code&gt; meer)&lt;/li&gt;
-&lt;li&gt;MSCZ-publicatiecontrole — of elke basispartituur-&lt;code&gt;.mscz&lt;/code&gt; (behalve
-handmatig/print) een passende sibling &lt;code&gt;{stam}.mscz.mxl&lt;/code&gt; heeft&lt;/li&gt;
 &lt;li&gt;Tekstblad-publicatiecontrole — of elke &lt;code&gt;{stam}.tekstblad.md&lt;/code&gt; een
 passende &lt;code&gt;{stam}.tekstblad.scherm.html&lt;/code&gt; heeft&lt;/li&gt;
 &lt;li&gt;Importcontrole — of elke &lt;strong&gt;bestaande&lt;/strong&gt; &lt;code&gt;{stam}.mscz.mvsa&lt;/code&gt; bij de
@@ -2048,10 +2039,10 @@ ontbrekende import-siblings zijn geen fout&lt;/li&gt;
 afgeleide &lt;code&gt;.vsa.mvsa&lt;/code&gt;, geen &lt;code&gt;.mscz.mvsa&lt;/code&gt;) passende siblings
 (o.a. &lt;code&gt;{stam}.mvsa.mxl&lt;/code&gt;, from-ir; svg optioneel bij from-ir)
 heeft met herkomststempel / products-meta&lt;/li&gt;
-&lt;li&gt;Audio-publicatiecontrole — of elke canonieke &lt;code&gt;.mvsa&lt;/code&gt; / basis-&lt;code&gt;.mscz&lt;/code&gt; /
+&lt;li&gt;Audio-publicatiecontrole — of elke canonieke &lt;code&gt;.mvsa&lt;/code&gt; /
 &lt;code&gt;.vsa&lt;/code&gt; een passende preview-&lt;code&gt;.mp3&lt;/code&gt; heeft met herkomststempel&lt;/li&gt;
-&lt;li&gt;Lyrics-publicatiecontrole — of elke catalogus-&lt;code&gt;.vsa&lt;/code&gt; / &lt;code&gt;.mvsa&lt;/code&gt; /
-basis-&lt;code&gt;.mscz&lt;/code&gt; een passende &lt;code&gt;{stam}.….lyrics.txt&lt;/code&gt; heeft met
+&lt;li&gt;Lyrics-publicatiecontrole — of elke catalogus-&lt;code&gt;.vsa&lt;/code&gt; /
+&lt;code&gt;.mvsa&lt;/code&gt; een passende &lt;code&gt;{stam}.….lyrics.txt&lt;/code&gt; heeft met
 &lt;code&gt;vsa-source-sha256&lt;/code&gt;&lt;/li&gt;
 &lt;li&gt;Catalogus-id — of elke basispartituur-&lt;code&gt;.mscz&lt;/code&gt; in het colofon de
 regel &lt;code&gt;Bibliotheek-id:&lt;/code&gt; heeft die bij het bladermap-pad past&lt;/li&gt;
@@ -2392,7 +2383,7 @@ publicatie, ids en navigatie niet door elkaar lopen.&lt;/p&gt;</description></it
 &lt;p class="niveau-label"&gt;Stap voor stap&lt;/p&gt;
 &lt;p&gt;Een nieuwe &lt;code&gt;.mscz&lt;/code&gt; zet je om naar een &lt;code&gt;.mvsa&lt;/code&gt; (&lt;code&gt;mscz mvsa&lt;/code&gt;): daaruit tekent de eigen muziekrenderer het plaatje en
 maakt &lt;code&gt;fix&lt;/code&gt; de rest. Het bestand voor &lt;a class="begrip uitleg" href="https://orthodox-ronl.github.io/bibliotheek/handleiding/begrippen/#coria" title="De speler op de site waarmee zangers online oefenen en beluisteren (via het icoon ♪). Hij speelt een MusicXML-bestand af."&gt;Coria&lt;/a&gt;
-(&lt;code&gt;.mscz.mxl&lt;/code&gt;) maakt MuseScore op jouw pc. Wat op jouw pc
+(&lt;code&gt;.mvsa.mxl&lt;/code&gt;) komt uit die &lt;code&gt;.mvsa&lt;/code&gt;. Wat op jouw pc
 nog moet gebeuren, laat &lt;code&gt;scripts\plan.cmd&lt;/code&gt; zien.&lt;/p&gt;</description></item><item><title>.mvsa omzetten</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/mvsa/omzetten/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/mvsa/omzetten/</guid><description>&lt;h1 id="mvsa-omzetten"&gt;.mvsa omzetten&lt;/h1&gt;
 &lt;p&gt;&lt;strong&gt;Wat je nu doet:&lt;/strong&gt; uit een &lt;code&gt;.mvsa&lt;/code&gt; andere vormen laten maken. Totaaloverzicht: &lt;a href="../../omzetten/#van-mvsa"&gt;Omzetten: van-naar&lt;/a&gt;
 .&lt;/p&gt;
@@ -2498,9 +2489,9 @@ Naamgevingsconventie voor conversies (tooling):
  &lt;p class="handleiding-cue-label"&gt;Snel (als je het al eens deed)&lt;/p&gt;
  &lt;div class="handleiding-cue-body"&gt;
  &lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Bron&lt;/strong&gt; = één echte extensie: &lt;code&gt;{stam}.vsa&lt;/code&gt;, &lt;code&gt;{stam}.mscz&lt;/code&gt;, &lt;code&gt;{stam}.mvsa&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Bron&lt;/strong&gt; = één echte extensie: &lt;code&gt;{stam}.vsa&lt;/code&gt;, &lt;code&gt;{stam}.mvsa&lt;/code&gt;&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Afgeleide&lt;/strong&gt; = &lt;code&gt;{stam}.{bron-extensie}.{doel-extensie}&lt;/code&gt; —
-bijv. &lt;code&gt;{stam}.vsa.svg&lt;/code&gt;, &lt;code&gt;{stam}.vsa.mvsa&lt;/code&gt;, &lt;code&gt;{stam}.mscz.mxl&lt;/code&gt;,
+bijv. &lt;code&gt;{stam}.vsa.svg&lt;/code&gt;, &lt;code&gt;{stam}.vsa.mvsa&lt;/code&gt;, &lt;code&gt;{stam}.mvsa.mxl&lt;/code&gt;,
 &lt;code&gt;{stam}.vsa.lyrics.txt&lt;/code&gt;&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Publicatiecontrole&lt;/strong&gt; = versheidscontrole op site-producten (sibling +
 herkomststempel); CI genereert die niet, jij wel lokaal (de blad-PDF&amp;rsquo;s bouwt
@@ -2684,7 +2675,7 @@ Navigatielabels: &lt;em&gt;Groningen 1&lt;/em&gt;, &lt;em&gt;Groningen 2&lt;/em&
  &lt;div class="handleiding-cue-body"&gt;
  Spaties in de publicatiestam? Hernoemen. Layout kwijt? Niet via MusicXML;
 wel &lt;code&gt;scripts\layout.cmd&lt;/code&gt; op de basispartituur-&lt;code&gt;.mscz&lt;/code&gt;. Coria rood bij &lt;code&gt;check&lt;/code&gt;? Gebruik
-de &lt;code&gt;.mxl&lt;/code&gt; in het &lt;strong&gt;bibliotheek&lt;/strong&gt; (&lt;code&gt;.mscz.mxl&lt;/code&gt; of &lt;code&gt;.mvsa.mxl&lt;/code&gt;), niet een
+de &lt;code&gt;.mxl&lt;/code&gt; in het &lt;strong&gt;bibliotheek&lt;/strong&gt; (&lt;code&gt;.mvsa.mxl&lt;/code&gt;), niet een
 &lt;code&gt;.mxl&lt;/code&gt; onder &lt;code&gt;input\&lt;/code&gt;. MuseScore niet gevonden? Versie &lt;strong&gt;4&lt;/strong&gt;, pad
 &lt;code&gt;C:\Program Files\MuseScore 4\bin\MuseScore4.exe&lt;/code&gt;.
  &lt;/div&gt;
@@ -2991,7 +2982,7 @@ afspeelbaar zijn — zonder een volledige MuseScore-basispartituur.&lt;/p&gt;</d
  &lt;p class="handleiding-cue-label"&gt;Snel (als je het al eens deed)&lt;/p&gt;
  &lt;div class="handleiding-cue-body"&gt;
  &lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;basispartituur&lt;/strong&gt; / basispartituur-&lt;code&gt;.mscz&lt;/code&gt; = canonieke MuseScore-partituur (hier bewerk je; daarna normaliseren). Bronextensie &lt;code&gt;.mscz&lt;/code&gt;; afgeleiden &lt;code&gt;{stam}.mscz.mxl&lt;/code&gt; / &lt;code&gt;{stam}.mscz.svg&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;basispartituur&lt;/strong&gt; / basispartituur-&lt;code&gt;.mscz&lt;/code&gt; = canonieke MuseScore-partituur (hier bewerk je; daarna normaliseren). Geen catalogusbron meer: zet hem om naar &lt;code&gt;.mvsa&lt;/code&gt; (&lt;code&gt;mscz mvsa&lt;/code&gt;)&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;handmatig MuseScore-blad&lt;/strong&gt; = gewone &lt;code&gt;{stam}.mscz&lt;/code&gt; in een map met &lt;code&gt;manueel: true&lt;/code&gt; (vervangt het oude &lt;code&gt;.print.mscz&lt;/code&gt;)&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;versheidscontrole&lt;/strong&gt; = sibling bestaat + herkomststempel past bij bron; meet/meldt alleen&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;publicatiecontrole&lt;/strong&gt; = versheidscontrole op site-producten; zie &lt;a href="../publicatiecontrole/"&gt;Publicatiecontrole&lt;/a&gt;
@@ -3002,9 +2993,9 @@ afspeelbaar zijn — zonder een volledige MuseScore-basispartituur.&lt;/p&gt;</d
 &lt;li&gt;&lt;strong&gt;manueel&lt;/strong&gt; / &lt;strong&gt;manual&lt;/strong&gt; = frontmatter op catalogus-&lt;code&gt;index.md&lt;/code&gt; (&lt;code&gt;manueel: true&lt;/code&gt; of &lt;code&gt;manual: true&lt;/code&gt;): PDF/MXL niet auto-bijwerken&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;gebreken&lt;/strong&gt; = frontmatter op catalogus-leaf of variant-/zangstuk-&lt;code&gt;_index&lt;/code&gt; (&lt;code&gt;gebreken: true&lt;/code&gt; / &lt;code&gt;false&lt;/code&gt;): ernstige inhoudsfouten met overerving naar leaves; vaste stempel op scherm, SVG en &lt;code&gt;index.md.pdf&lt;/code&gt; — zie &lt;a href="https://orthodox-ronl.github.io/bibliotheek/handleiding/publiceren/status-en-check/"&gt;Status en check&lt;/a&gt;
 &lt;/li&gt;
-&lt;li&gt;&lt;code&gt;.mxl&lt;/code&gt; / &lt;code&gt;.mvsa.mxl&lt;/code&gt; / &lt;code&gt;.mscz.mxl&lt;/code&gt; = MusicXML voor Coria (&lt;strong&gt;afgeleide&lt;/strong&gt;; niet terug importeren om te layouten)&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;.mxl&lt;/code&gt; / &lt;code&gt;.mvsa.mxl&lt;/code&gt; = MusicXML voor Coria (&lt;strong&gt;afgeleide&lt;/strong&gt;; niet terug importeren om te layouten)&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;index.md.pdf&lt;/code&gt; = de blad-PDF achter het &lt;strong&gt;download-icoon&lt;/strong&gt;; losse A4-PDF&amp;rsquo;s per uitvoeringsvorm worden niet meer gemaakt&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;.mp3&lt;/code&gt; / &lt;code&gt;.mvsa.mp3&lt;/code&gt; / &lt;code&gt;.mscz.mp3&lt;/code&gt; / &lt;code&gt;.vsa.mp3&lt;/code&gt; = preview-audio voor &lt;strong&gt;Beluisteren&lt;/strong&gt; (zelfde bronnen als Coria-&lt;code&gt;.mxl&lt;/code&gt;; zie &lt;a href="https://orthodox-ronl.github.io/bibliotheek/handleiding/werktrajecten/audio/"&gt;audio&lt;/a&gt;
+&lt;li&gt;&lt;code&gt;.mp3&lt;/code&gt; / &lt;code&gt;.mvsa.mp3&lt;/code&gt; / &lt;code&gt;.vsa.mp3&lt;/code&gt; = preview-audio voor &lt;strong&gt;Beluisteren&lt;/strong&gt; (zelfde bronnen als Coria-&lt;code&gt;.mxl&lt;/code&gt;; zie &lt;a href="https://orthodox-ronl.github.io/bibliotheek/handleiding/werktrajecten/audio/"&gt;audio&lt;/a&gt;
 )&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;taal&lt;/strong&gt; = wat gezongen wordt: Nederlands (&lt;code&gt;nl&lt;/code&gt;), Kerkslavisch (&lt;code&gt;ksl&lt;/code&gt;), …&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;schrift&lt;/strong&gt; = de letters: Latijns schrift of Cyrillisch schrift. Nederlands staat in de bron in Latijns schrift, Kerkslavisch in Cyrillisch schrift&lt;/li&gt;
@@ -3106,7 +3097,7 @@ de catalogus, begin dan bij stap 3.&lt;/p&gt;</description></item><item><title>.
 &lt;p&gt;Een MusicXML-bestand zelf zet je &lt;strong&gt;niet&lt;/strong&gt; in de catalogus als bron. Je neemt de bron op die eruit is gekomen: een &lt;a href="../../mscz/opnemen-en-publiceren/"&gt;MuseScore-bestand&lt;/a&gt;
  of een &lt;a href="../../mvsa/opnemen-en-publiceren/"&gt;&lt;code&gt;.mvsa&lt;/code&gt;&lt;/a&gt;
 . Het &lt;code&gt;.mxl&lt;/code&gt; voor &lt;a class="begrip uitleg" href="https://orthodox-ronl.github.io/bibliotheek/handleiding/begrippen/#coria" title="De speler op de site waarmee zangers online oefenen en beluisteren (via het icoon ♪). Hij speelt een MusicXML-bestand af."&gt;Coria&lt;/a&gt;
-wordt daarvan afgeleid; je ziet het in de catalogus als &lt;code&gt;{stam}.mscz.mxl&lt;/code&gt; of &lt;code&gt;{stam}.mvsa.mxl&lt;/code&gt;.&lt;/p&gt;</description></item><item><title>Tekstblad opnemen en publiceren</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/tekstblad/opnemen-en-publiceren/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/tekstblad/opnemen-en-publiceren/</guid><description>&lt;h1 id="tekstblad-opnemen-en-publiceren"&gt;Tekstblad opnemen en publiceren&lt;/h1&gt;
+wordt daarvan afgeleid; je ziet het in de catalogus als &lt;code&gt;{stam}.mvsa.mxl&lt;/code&gt;.&lt;/p&gt;</description></item><item><title>Tekstblad opnemen en publiceren</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/tekstblad/opnemen-en-publiceren/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/tekstblad/opnemen-en-publiceren/</guid><description>&lt;h1 id="tekstblad-opnemen-en-publiceren"&gt;Tekstblad opnemen en publiceren&lt;/h1&gt;
 &lt;p&gt;&lt;strong&gt;Wat je nu doet:&lt;/strong&gt; het tekstblad in de &lt;a class="begrip uitleg" href="https://orthodox-ronl.github.io/bibliotheek/handleiding/begrippen/#catalogus" title="De map content-source\catalogus met alle zangstukken die officieel in de bibliotheek staan. Elk stuk heeft er een eigen map, volgens de catalogus-id."&gt;catalogus&lt;/a&gt;
  en de koormap zetten.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Dit gaat ervan uit dat&lt;/strong&gt; je in de map &lt;code&gt;bibliotheek&lt;/code&gt; op je pc werkt en het tekstblad klaar is (&lt;a href="../maken-en-wijzigen/"&gt;Maken en wijzigen&lt;/a&gt;
@@ -3193,7 +3184,7 @@ migratie.&lt;/p&gt;
  &lt;p class="handleiding-cue-label"&gt;Snel (als je het al eens deed)&lt;/p&gt;
  &lt;div class="handleiding-cue-body"&gt;
  Zet op de catalogus-&lt;code&gt;index.md&lt;/code&gt; &lt;code&gt;manueel: true&lt;/code&gt;. Geen
-&lt;code&gt;scripts\layout.cmd&lt;/code&gt;, geen &lt;code&gt;products --kinds mscz&lt;/code&gt;. Exporteer de PDF zelf in
+&lt;code&gt;scripts\layout.cmd&lt;/code&gt;. Exporteer de PDF zelf in
 MuseScore 4. Nieuwe bladen: &lt;code&gt;{stam}.mscz&lt;/code&gt; + &lt;code&gt;{stam}.mscz.pdf&lt;/code&gt;. Oude bladen
 mogen nog &lt;code&gt;*.print.mscz&lt;/code&gt; heten.
  &lt;/div&gt;
@@ -3202,8 +3193,7 @@ mogen nog &lt;code&gt;*.print.mscz&lt;/code&gt; heten.
 &lt;h2 id="waartoe"&gt;Waartoe&lt;/h2&gt;
 &lt;p&gt;Soms heb je één A4-vel voor de koormap met layout of tekstregels die de
 basispartituur-normalisatie zou vernielen, of een template-SATB-blad dat
-jij zelf bijhoudt. Dat hoort &lt;strong&gt;niet&lt;/strong&gt; door &lt;code&gt;layout&lt;/code&gt; / &lt;code&gt;products --kinds mscz&lt;/code&gt; te
-lopen.&lt;/p&gt;</description></item><item><title>Reviewen en opnieuw normaliseren</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/mscz/reviewen/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/mscz/reviewen/</guid><description>&lt;h1 id="reviewen-en-opnieuw-normaliseren"&gt;Reviewen en opnieuw normaliseren&lt;/h1&gt;
+jij zelf bijhoudt. Dat hoort &lt;strong&gt;niet&lt;/strong&gt; door &lt;code&gt;layout&lt;/code&gt; te lopen.&lt;/p&gt;</description></item><item><title>Reviewen en opnieuw normaliseren</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/mscz/reviewen/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/mscz/reviewen/</guid><description>&lt;h1 id="reviewen-en-opnieuw-normaliseren"&gt;Reviewen en opnieuw normaliseren&lt;/h1&gt;
 &lt;aside class="handleiding-cue"&gt;
  &lt;p class="handleiding-cue-label"&gt;Snel (als je het al eens deed)&lt;/p&gt;
  &lt;div class="handleiding-cue-body"&gt;
@@ -3215,7 +3205,7 @@ stemmen, cues — &lt;strong&gt;opslaan&lt;/strong&gt; (Ctrl+S). Exporteer niet 
 &lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-cmd" data-lang="cmd"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;scripts\layout.cmd pad\naar\bestand.mscz
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;ol start="3"&gt;
 &lt;li&gt;Open de &lt;code&gt;.mscz&lt;/code&gt; opnieuw in MuseScore 4. Herhaal 1–2 zo nodig.&lt;/li&gt;
-&lt;li&gt;Daarna pas &lt;a href="../pdf-en-coria/"&gt;Coria en SVG&lt;/a&gt;
+&lt;li&gt;Daarna pas &lt;a href="../omzetten/"&gt;omzetten naar .mvsa&lt;/a&gt;
 .&lt;/li&gt;
 &lt;/ol&gt;
 
@@ -3321,11 +3311,6 @@ publiceren: &lt;a href="../../publiceren/als-het-misgaat/"&gt;Als het misgaat&lt
  &lt;/tr&gt;
  &lt;/thead&gt;
  &lt;tbody&gt;
- &lt;tr&gt;
- &lt;td&gt;Rode banner &amp;ldquo;Basispartituur-afgeleiden niet in orde&amp;rdquo;&lt;/td&gt;
- &lt;td&gt;&lt;code&gt;.mscz.mxl&lt;/code&gt; ontbreekt of is ouder dan het &lt;code&gt;.mscz&lt;/code&gt;&lt;/td&gt;
- &lt;td&gt;Eerst normaliseren (&lt;code&gt;scripts\layout.cmd&lt;/code&gt;), dan &lt;code&gt;scripts\fix.cmd --strict&lt;/code&gt; op je pc&lt;/td&gt;
- &lt;/tr&gt;
  &lt;tr&gt;
  &lt;td&gt;&lt;code&gt;scripts\layout.cmd&lt;/code&gt; weigert een bestand&lt;/td&gt;
  &lt;td&gt;De naam eindigt op &lt;code&gt;.print.mscz&lt;/code&gt; (koormap-vel)&lt;/td&gt;
@@ -3559,13 +3544,7 @@ in de build zit), anders R2 (&lt;code&gt;development/&lt;/code&gt; als override,
 &lt;h2 id="wat-jij-doet"&gt;Wat jij doet&lt;/h2&gt;
 &lt;p&gt;Voor het publiceren hoef je niets met R2 te doen. Wijzig het blad, bekijk het
 met &lt;code&gt;serve&lt;/code&gt; en leg de bron vast op &lt;code&gt;development&lt;/code&gt;. GitHub doet daarna het
-volgende vanzelf:&lt;/p&gt;</description></item><item><title>Coria-.mxl en SVG maken</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/mscz/pdf-en-coria/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/mscz/pdf-en-coria/</guid><description>&lt;h1 id="coria-mxl-en-svg-maken"&gt;Coria-.mxl en SVG maken&lt;/h1&gt;
-&lt;p&gt;&lt;strong&gt;Let op:&lt;/strong&gt; een &lt;code&gt;.mscz&lt;/code&gt; is geen gewone catalogus-bron meer. Het plaatje op de site tekent de eigen
-muziekrenderer uit een &lt;code&gt;.mvsa&lt;/code&gt;; zet een &lt;code&gt;.mscz&lt;/code&gt; daarom om met &lt;code&gt;mscz mvsa&lt;/code&gt; (MuseScore op je pc) en bewaar het
-origineel in &lt;code&gt;input\archief-bronnen&lt;/code&gt;. Een &lt;code&gt;.mscz.svg&lt;/code&gt; wordt niet meer gemaakt (alleen een handgemaakt
-print-blad houdt zijn &lt;code&gt;.print.mscz.svg&lt;/code&gt;). De Coria-&lt;code&gt;.mxl&lt;/code&gt; van een &lt;code&gt;.mscz&lt;/code&gt; maakt &lt;code&gt;fix&lt;/code&gt; op je eigen pc, met MuseScore.
-Zie &lt;a href="../../start/producten-pc-en-github/"&gt;Pc en GitHub&lt;/a&gt;
-.&lt;/p&gt;</description></item><item><title>Formules</title><link>https://orthodox-ronl.github.io/bibliotheek/overzichten/speciaal/formules/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/overzichten/speciaal/formules/</guid><description>&lt;h1 id="formules"&gt;Formules&lt;/h1&gt;
+volgende vanzelf:&lt;/p&gt;</description></item><item><title>Formules</title><link>https://orthodox-ronl.github.io/bibliotheek/overzichten/speciaal/formules/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/overzichten/speciaal/formules/</guid><description>&lt;h1 id="formules"&gt;Formules&lt;/h1&gt;
 &lt;p&gt;Overzicht van de &lt;strong&gt;melodieformules&lt;/strong&gt; (VSA-templates) waarmee een &lt;code&gt;.vsa&lt;/code&gt; naar
 een SATB-&lt;code&gt;.mvsa&lt;/code&gt; wordt gezet. Kolom &lt;em&gt;Template&lt;/em&gt; is de canonieke formule-id
 (gesorteerd op naam). Kolom &lt;em&gt;Aliassen&lt;/em&gt; komt uit
@@ -3714,8 +3693,8 @@ zodra die erbij staat).&lt;/p&gt;
  &lt;td&gt;Weigert &lt;code&gt;*.print.mscz&lt;/code&gt;&lt;/td&gt;
  &lt;/tr&gt;
  &lt;tr&gt;
- &lt;td&gt;&lt;code&gt;products --kinds mscz&lt;/code&gt;&lt;/td&gt;
- &lt;td&gt;Slaat mappen met &lt;code&gt;manueel: true&lt;/code&gt; en &lt;code&gt;*.print.mscz&lt;/code&gt; over&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;products --kinds mvsa&lt;/code&gt; / &lt;code&gt;vsa&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;Slaan mappen met &lt;code&gt;manueel: true&lt;/code&gt; over&lt;/td&gt;
  &lt;/tr&gt;
  &lt;tr&gt;
  &lt;td&gt;&lt;code&gt;products --kinds vsa&lt;/code&gt;&lt;/td&gt;
@@ -3777,7 +3756,7 @@ hetzelfde. Bij verschil met de scripts of de tooling-documentatie wint de bron.&
  &lt;/tr&gt;
  &lt;tr&gt;
  &lt;td&gt;Afgeleiden&lt;/td&gt;
- &lt;td&gt;&lt;code&gt;{stam}.mscz.mxl&lt;/code&gt; (Coria); &lt;code&gt;{stam}.mscz.mvsa&lt;/code&gt; is een bewerkvorm. Een &lt;code&gt;.mscz.svg&lt;/code&gt; wordt niet meer gemaakt&lt;/td&gt;
+ &lt;td&gt;Geen: &lt;code&gt;{stam}.mscz.mvsa&lt;/code&gt; is een bewerkvorm. Een &lt;code&gt;.mscz.mxl&lt;/code&gt; of &lt;code&gt;.mscz.svg&lt;/code&gt; wordt niet meer gemaakt&lt;/td&gt;
  &lt;/tr&gt;
  &lt;/tbody&gt;
 &lt;/table&gt;
@@ -3831,7 +3810,7 @@ ontwikkeling. Woorden met een stippellijn hebben een uitleg: ga er met de muis o
  &lt;/tr&gt;
  &lt;tr&gt;
  &lt;td&gt;Rol in de catalogus&lt;/td&gt;
- &lt;td&gt;Product: &lt;code&gt;{stam}.mscz.mxl&lt;/code&gt;, &lt;code&gt;{stam}.mvsa.mxl&lt;/code&gt;; nooit bron&lt;/td&gt;
+ &lt;td&gt;Product: &lt;code&gt;{stam}.mvsa.mxl&lt;/code&gt;; nooit bron&lt;/td&gt;
  &lt;/tr&gt;
  &lt;/tbody&gt;
 &lt;/table&gt;
@@ -3985,7 +3964,7 @@ lokaal onder &lt;code&gt;generated\site&lt;/code&gt;, of op GitHub Pages na een 
 
 &lt;h2 id="waartoe"&gt;Waartoe&lt;/h2&gt;
 &lt;p&gt;Koorleden en jij zien markdown, SVG’s, PDF’s en knoppen pas nadat de
-site is gebouwd. Productpipelines (&lt;code&gt;products --kinds vsa&lt;/code&gt;, &lt;code&gt;products --kinds mscz&lt;/code&gt;, …)
+site is gebouwd. Productpipelines (&lt;code&gt;products --kinds vsa&lt;/code&gt;, &lt;code&gt;products --kinds mvsa&lt;/code&gt;, …)
 draai je lokaal vóór &lt;code&gt;check&lt;/code&gt;; CI controleert versheid maar schrijft die
 producten niet. Lifecycle van een uitvoeringsvorm:
 &lt;a href="../../start/levenscyclus/"&gt;Levenscyclus&lt;/a&gt;
@@ -4163,13 +4142,7 @@ controle.&lt;/p&gt;</description></item><item><title>(6) Derde Antifoon (zondag)
 &lt;div class="score-bundle score-uitlijning-links"&gt;&lt;details class="score-oefen-tip"&gt;&lt;summary class="score-oefen-tip-trigger" aria-label="Oefenen en beluisteren"&gt;♪&lt;/summary&gt;&lt;div class="score-oefen-tip-panel"&gt;&lt;div class="score-actions oefenhoek-acties score-actions--in-tip"&gt;&lt;div class="score-action-menu score-action-menu--lijst" data-score-role="oefenen"&gt;&lt;a class="btn coria-play" href="https://coria.nl/play_from_url?back=coria.nl&amp;amp;url=https%3A%2F%2Forthodox-ronl.github.io%2Fbibliotheek%2Fmxl%2Fc%2Fe76eff9edf60.musicxml" target="_blank" rel="noopener noreferrer"&gt;Oefenen&lt;/a&gt;&lt;a class="btn score-audio-play" href="https://orthodox-ronl.github.io/bibliotheek/catalogus/derde-antifoon/weekdagen/hemelum/derde-antifoon-weekdagen-hemelum.vsa.mp3" data-audio-title="Beluister"&gt;Beluister&lt;/a&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/details&gt;
 &lt;div class="score-inzet" data-inzet data-inzet-id="catalogus/derde-antifoon/weekdagen/hemelum" data-inzet-midi="65" data-inzet-noot="F,0,4" data-inzet-do="F,0,4" data-inzet-mode="majeur"&gt;&lt;button type="button" class="score-inzet-speel" data-inzet-speel aria-pressed="false" title="Alleen de melodie: beginnoot laten horen"&gt;Inzet 1 stem&lt;/button&gt;&lt;button type="button" class="score-inzet-kies" data-inzet-kies aria-expanded="false" aria-label="Inzet instellen"&gt;±&lt;/button&gt;&lt;/div&gt;&lt;span class="score-inzetregel" hidden&gt;&lt;/span&gt;
 &lt;div class="score-partituur" data-schrift="cyrl"&gt;&lt;div class="vsa-container"&gt;&lt;img class="vsa-notation" src="https://orthodox-ronl.github.io/bibliotheek/catalogus/derde-antifoon/weekdagen/hemelum/derde-antifoon-weekdagen-hemelum.vsa.translit-cyrl.svg" alt="Derde antifoon — weekdagen (Hemelum) (Cyrillisch schrift)"&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
-&lt;/div&gt;</description></item><item><title>Afgeleiden bijwerken</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/mscz/afgeleiden/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/mscz/afgeleiden/</guid><description>&lt;h1 id="afgeleiden-bijwerken"&gt;Afgeleiden bijwerken&lt;/h1&gt;
-&lt;p&gt;&lt;strong&gt;Let op:&lt;/strong&gt; een &lt;code&gt;.mscz&lt;/code&gt; is geen gewone catalogus-bron meer. Het plaatje op de site tekent de eigen
-muziekrenderer uit een &lt;code&gt;.mvsa&lt;/code&gt;; zet een &lt;code&gt;.mscz&lt;/code&gt; daarom om met &lt;code&gt;mscz mvsa&lt;/code&gt; (MuseScore op je pc) en bewaar het
-origineel in &lt;code&gt;input\archief-bronnen&lt;/code&gt;. Een &lt;code&gt;.mscz.svg&lt;/code&gt; wordt niet meer gemaakt (alleen een handgemaakt
-print-blad houdt zijn &lt;code&gt;.print.mscz.svg&lt;/code&gt;). De Coria-&lt;code&gt;.mxl&lt;/code&gt; van een &lt;code&gt;.mscz&lt;/code&gt; maakt &lt;code&gt;fix&lt;/code&gt; op je eigen pc, met MuseScore.
-Zie &lt;a href="../../start/producten-pc-en-github/"&gt;Pc en GitHub&lt;/a&gt;
-.&lt;/p&gt;</description></item><item><title>Kondak maandag toon 2 (Heilige Engelen)</title><link>https://orthodox-ronl.github.io/bibliotheek/koormappen/hemelum/liturgie-weekdagen/07b-troparen-en-kondaken/kondak-maandag-toon-2/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/koormappen/hemelum/liturgie-weekdagen/07b-troparen-en-kondaken/kondak-maandag-toon-2/</guid><description>&lt;h1 class="koormap-kop koormap-kop--midden koormap-kop--groot"&gt;Kondak maandag toon 2 (Heilige Engelen)&lt;/h1&gt;
+&lt;/div&gt;</description></item><item><title>Kondak maandag toon 2 (Heilige Engelen)</title><link>https://orthodox-ronl.github.io/bibliotheek/koormappen/hemelum/liturgie-weekdagen/07b-troparen-en-kondaken/kondak-maandag-toon-2/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/koormappen/hemelum/liturgie-weekdagen/07b-troparen-en-kondaken/kondak-maandag-toon-2/</guid><description>&lt;h1 class="koormap-kop koormap-kop--midden koormap-kop--groot"&gt;Kondak maandag toon 2 (Heilige Engelen)&lt;/h1&gt;
 &lt;div class="score-bundle score-uitlijning-links"&gt;&lt;details class="score-oefen-tip"&gt;&lt;summary class="score-oefen-tip-trigger" aria-label="Oefenen en beluisteren"&gt;♪&lt;/summary&gt;&lt;div class="score-oefen-tip-panel"&gt;&lt;div class="score-actions oefenhoek-acties score-actions--in-tip"&gt;&lt;div class="score-action-menu score-action-menu--lijst" data-score-role="oefenen"&gt;&lt;a class="btn coria-play" href="https://coria.nl/play_from_url?back=coria.nl&amp;amp;url=https%3A%2F%2Forthodox-ronl.github.io%2Fbibliotheek%2Fmxl%2Fc%2Fadafca4231e2.musicxml" target="_blank" rel="noopener noreferrer" data-coria-uit="https://coria.nl/play_from_url?back=coria.nl&amp;url=https%3A%2F%2Forthodox-ronl.github.io%2Fbibliotheek%2Fmxl%2Fc%2Fadafca4231e2.musicxml" data-coria-translit="https://coria.nl/play_from_url?back=coria.nl&amp;url=https%3A%2F%2Forthodox-ronl.github.io%2Fbibliotheek%2Fmxl%2Fc%2F3b36d865dd7e.musicxml"&gt;Oefenen&lt;/a&gt;&lt;a class="btn score-audio-play" href="https://orthodox-ronl.github.io/bibliotheek/catalogus/kondak/maandag-toon-2/hemelum/kondak-maandag-toon-2-hemelum.vsa.mp3" data-audio-title="Beluister (melodie)"&gt;Beluister (melodie)&lt;/a&gt;&lt;a class="btn score-audio-play" href="https://orthodox-ronl.github.io/bibliotheek/catalogus/kondak/maandag-toon-2/hemelum/kondak-maandag-toon-2-hemelum.vsa.mvsa.mp3" data-audio-title="Beluister (meerstemmig)"&gt;Beluister (meerstemmig)&lt;/a&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/details&gt;&lt;details class="score-bron-tip"&gt;&lt;summary class="score-bron-tip-trigger" aria-label="Bronnen en scherm"&gt;{}&lt;/summary&gt;&lt;div class="score-bron-tip-panel"&gt;&lt;div class="score-actions oefenhoek-acties score-actions--in-tip"&gt;&lt;div class="score-action-menu score-action-menu--lijst" data-score-role="schermstand"&gt;&lt;button type="button" class="btn" data-schermstand-switch data-schermstand="vsa" aria-pressed="true"&gt;VSA&lt;/button&gt;&lt;button type="button" class="btn" data-schermstand-switch data-schermstand="noten" aria-pressed="false"&gt;Noten&lt;/button&gt;&lt;button type="button" class="btn" data-schermstand-switch data-schermstand="vsa-noten" aria-pressed="false"&gt;Noten &amp;#43; VSA&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/details&gt;
 &lt;div class="score-inzet" data-inzet data-inzet-id="catalogus/kondak/maandag-toon-2/hemelum" data-inzet-src="https://orthodox-ronl.github.io/bibliotheek/catalogus/kondak/maandag-toon-2/hemelum/kondak-maandag-toon-2-hemelum.vsa.mvsa.from-ir.musicxml"&gt;&lt;button type="button" class="score-inzet-speel" data-inzet-speel aria-pressed="false" title="Beginnoten S, A, T, B laten horen"&gt;Inzet&lt;/button&gt;&lt;button type="button" class="score-inzet-kies" data-inzet-kies aria-expanded="false" aria-label="Inzet instellen"&gt;±&lt;/button&gt;&lt;/div&gt;&lt;span class="score-inzetregel" hidden&gt;&lt;/span&gt;
 &lt;div class="score-partituur" data-scherm-root data-stand-open="vsa" data-standen="vsa noten vsa-noten"&gt;&lt;div class="score-scherm score-scherm--vsa" data-scherm="vsa" data-has-translit-svg&gt;
@@ -4268,7 +4241,7 @@ Deze pagina is de HOW.&lt;/p&gt;
  &lt;p class="handleiding-cue-label"&gt;Snel (als je het al eens deed)&lt;/p&gt;
  &lt;div class="handleiding-cue-body"&gt;
  Bestandsnaam eindigt op &lt;strong&gt;&lt;code&gt;.print.mscz&lt;/code&gt;&lt;/strong&gt;. Geen &lt;code&gt;scripts\layout.cmd&lt;/code&gt;, geen
-&lt;code&gt;products --kinds mscz&lt;/code&gt;, geen Coria-eis uit dit MuseScore-bestand. PDF maak je zelf in
+Coria-eis uit dit MuseScore-bestand. PDF maak je zelf in
 MuseScore 4 (Bestand → Exporteren → PDF) en commit je naast het print-bestand
 &lt;strong&gt;in de catalogus&lt;/strong&gt;. Zet op de catalogus-&lt;code&gt;index.md&lt;/code&gt;
 &lt;code&gt;manueel: true&lt;/code&gt; (gele beheerdersbanner).
@@ -4524,17 +4497,17 @@ stemkeuze (dat blijft Coria via &lt;strong&gt;Oefenen&lt;/strong&gt;) en niet he
  &lt;tbody&gt;
  &lt;tr&gt;
  &lt;td&gt;Bron&lt;/td&gt;
- &lt;td&gt;&lt;code&gt;{stam}.mvsa&lt;/code&gt; / &lt;code&gt;{stam}.mscz&lt;/code&gt; / &lt;code&gt;{stam}.vsa&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;{stam}.mvsa&lt;/code&gt; / &lt;code&gt;{stam}.vsa&lt;/code&gt;&lt;/td&gt;
  &lt;/tr&gt;
  &lt;tr&gt;
  &lt;td&gt;Preview-audio&lt;/td&gt;
- &lt;td&gt;&lt;code&gt;{stam}.mvsa.mp3&lt;/code&gt; / &lt;code&gt;{stam}.mscz.mp3&lt;/code&gt; / &lt;code&gt;{stam}.vsa.mp3&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;{stam}.mvsa.mp3&lt;/code&gt; / &lt;code&gt;{stam}.vsa.mp3&lt;/code&gt;&lt;/td&gt;
  &lt;/tr&gt;
  &lt;/tbody&gt;
 &lt;/table&gt;
 &lt;p&gt;Meerdere bronnen in één bladermap mogen elk hun eigen mp3 hebben. De
 Beluisteren-knop toont dan een keuzelijst (meerstemmig &lt;code&gt;.mvsa&lt;/code&gt; eerst,
-daarna &lt;code&gt;.mscz&lt;/code&gt;, daarna eenstemmig &lt;code&gt;.vsa&lt;/code&gt;).&lt;/p&gt;</description></item><item><title>Uitgave-bronnen</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/start/uitgave-bronnen/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/start/uitgave-bronnen/</guid><description>&lt;h1 id="uitgave-bronnen-liturgikon-meneon-koormappen-"&gt;Uitgave-bronnen (Liturgikon, Meneon, koormappen, …)&lt;/h1&gt;
+daarna eenstemmig &lt;code&gt;.vsa&lt;/code&gt;).&lt;/p&gt;</description></item><item><title>Uitgave-bronnen</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/start/uitgave-bronnen/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/start/uitgave-bronnen/</guid><description>&lt;h1 id="uitgave-bronnen-liturgikon-meneon-koormappen-"&gt;Uitgave-bronnen (Liturgikon, Meneon, koormappen, …)&lt;/h1&gt;
 &lt;p&gt;In een &lt;code&gt;.vsa&lt;/code&gt; of &lt;code&gt;.mvsa&lt;/code&gt; staat bij de herkomst vaak een &lt;strong&gt;korte naam&lt;/strong&gt;:
 &lt;code&gt;Liturgikon, p.58&lt;/code&gt;, &lt;code&gt;Meneon I, p.12-13&lt;/code&gt;, &lt;code&gt;Koormap Groningen&lt;/code&gt;. Die korte
 naam hoort in &lt;code&gt;bron.uitgangspunt&lt;/code&gt; (of bij meerstemmig werk in
@@ -4797,24 +4770,6 @@ Coria-fingerprints. Zelfde nabewerking (niet bij &lt;code&gt;--dry-run&lt;/code&
 volgens effectieve frontmatter &lt;code&gt;gebreken&lt;/code&gt; op leaf, variant- of
 zangstuk-&lt;code&gt;_index&lt;/code&gt; (overerving; zie
 &lt;a href="../../publiceren/status-en-check/"&gt;Status en check&lt;/a&gt;
-).&lt;/p&gt;</description></item><item><title>products — mscz</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/mscz-products/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/mscz-products/</guid><description>&lt;h1 id="name"&gt;NAME&lt;/h1&gt;
-&lt;p&gt;&lt;code&gt;scripts\products.cmd --kinds mscz&lt;/code&gt; — Coria-&lt;code&gt;.mxl&lt;/code&gt; en scherm-SVG maken bij een basispartituur-&lt;code&gt;.mscz&lt;/code&gt;&lt;/p&gt;
-&lt;h1 id="synopsis"&gt;SYNOPSIS&lt;/h1&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-cmd" data-lang="cmd"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;scripts\products.cmd --kinds mscz [pad] [--force] [--dry-run]
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h1 id="description"&gt;DESCRIPTION&lt;/h1&gt;
-&lt;p&gt;Exporteert naast een &lt;strong&gt;basispartituur-&lt;code&gt;.mscz&lt;/code&gt;&lt;/strong&gt; de &lt;strong&gt;Coria-&lt;code&gt;.mxl&lt;/code&gt;&lt;/strong&gt;
-(&lt;code&gt;{stam}.mscz.mxl&lt;/code&gt;). Een scherm-SVG (&lt;code&gt;{stam}.mscz.svg&lt;/code&gt;) maakt het niet meer: de
-eigen muziekrenderer tekent het plaatje uit een &lt;code&gt;.mvsa&lt;/code&gt;. Het script schrijft ook
-herkomstinformatie (&lt;code&gt;vsa-partituur-sha256&lt;/code&gt;, &lt;code&gt;vsa-generated-at&lt;/code&gt;) in die
-producten.&lt;/p&gt;
-&lt;p&gt;Het zoekt basispartituur-&lt;code&gt;.mscz&lt;/code&gt; onder het opgegeven pad (of, zonder pad,
-onder &lt;code&gt;content-source\catalogus&lt;/code&gt;). Bestanden in &lt;code&gt;input\&lt;/code&gt;, namen die
-eindigen op &lt;code&gt;.print.mscz&lt;/code&gt;, afgeleide &lt;code&gt;*.vsa.mscz&lt;/code&gt; / &lt;code&gt;*.mvsa.mscz&lt;/code&gt;, en
-mappen met &lt;code&gt;manueel: true&lt;/code&gt; worden overgeslagen. Een afgeleide
-&lt;code&gt;*.mvsa.mscz&lt;/code&gt; wél behandelen: geef dat bestand expliciet als pad. Geef
-je een ander brontype (bijvoorbeeld een &lt;code&gt;.mvsa&lt;/code&gt;), dan slaat dit spoor
-over — dat is geen fout (zelfde gedrag als bij
-&lt;a href="../products/"&gt;products&lt;/a&gt;
 ).&lt;/p&gt;</description></item><item><title>import-mvsa</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/import-mvsa/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/import-mvsa/</guid><description>&lt;h1 id="name"&gt;NAME&lt;/h1&gt;
 &lt;p&gt;&lt;code&gt;scripts\import-mvsa.cmd&lt;/code&gt; — bewerkvorm &lt;code&gt;{stam}.mscz.mvsa&lt;/code&gt; maken naast een
 basispartituur-&lt;code&gt;.mscz&lt;/code&gt;&lt;/p&gt;
@@ -4883,18 +4838,20 @@ MusicXML-lyrics in VSA-tooling) en schrijft die naast de bron als sibling:&lt;/p
  &lt;td&gt;&lt;code&gt;{stam}.mvsa&lt;/code&gt;&lt;/td&gt;
  &lt;td&gt;&lt;code&gt;{stam}.mvsa.lyrics.txt&lt;/code&gt;&lt;/td&gt;
  &lt;/tr&gt;
- &lt;tr&gt;
- &lt;td&gt;&lt;code&gt;{stam}.mscz&lt;/code&gt; (basispartituur)&lt;/td&gt;
- &lt;td&gt;&lt;code&gt;{stam}.mscz.lyrics.txt&lt;/code&gt;&lt;/td&gt;
- &lt;/tr&gt;
  &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;p&gt;Bij een basispartituur-&lt;code&gt;.mscz&lt;/code&gt; gebruikt het script een &lt;strong&gt;verse&lt;/strong&gt; sibling
-&lt;code&gt;{stam}.mscz.mxl&lt;/code&gt;. Ontbreekt die of past de herkomststempel niet meer bij
-de &lt;code&gt;.mscz&lt;/code&gt;, dan draait eerst &lt;code&gt;mscz mxl&lt;/code&gt; (zelfde straat als
-&lt;a href="../mscz-products/"&gt;products (mscz)&lt;/a&gt;
-). Lukt dat niet, dan valt tooling terug
-op een tijdelijke export uit de &lt;code&gt;.mscz&lt;/code&gt; (geen &lt;code&gt;.mscz.mvsa&lt;/code&gt;).&lt;/p&gt;</description></item><item><title>products — mvsa</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/mvsa-products/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/mvsa-products/</guid><description>&lt;h1 id="name"&gt;NAME&lt;/h1&gt;
+&lt;p&gt;Bovenaan het tekstbestand staan herkomstregels (&lt;code&gt;# vsa-source-sha256:&lt;/code&gt; …),
+zodat &lt;code&gt;check&lt;/code&gt; kan zien of de bron nieuwer is dan de lyrics. Dezelfde stempels zet
+&lt;code&gt;products --kinds mvsa&lt;/code&gt; / &lt;code&gt;vsa&lt;/code&gt; / &lt;code&gt;mscz&lt;/code&gt; ook, wanneer tooling eerst een
+kale &lt;code&gt;.lyrics.txt&lt;/code&gt; schreef — anders zou de volgende &lt;code&gt;check&lt;/code&gt; ten onrechte
+&lt;code&gt;unstamped_lyrics&lt;/code&gt; melden. Na een geslaagde run vernieuwt dit script
+ook &lt;code&gt;static\zoek\index.json&lt;/code&gt; (zelfde stap als &lt;code&gt;products&lt;/code&gt; en &lt;code&gt;check&lt;/code&gt;). Op
+GitHub Pages (productie, preview én branch-previews) bouwt de deploy-workflow
+die index opnieuw vóór Hugo, zodat zoeken altijd bij de gecommitte catalogus
+past. Welke bronnen de index leest en hoe de tekst voor de zoekindex wordt
+geschreven, staat bij &lt;a href="../zoek-index/"&gt;zoek-index&lt;/a&gt;
+: afgeleide notatie als
+&lt;code&gt;{stam}.vsa.mvsa&lt;/code&gt; telt nooit als tekstbron.&lt;/p&gt;</description></item><item><title>products — mvsa</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/mvsa-products/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/mvsa-products/</guid><description>&lt;h1 id="name"&gt;NAME&lt;/h1&gt;
 &lt;p&gt;&lt;code&gt;scripts\products.cmd --kinds mvsa&lt;/code&gt; — Coria-&lt;code&gt;.mxl&lt;/code&gt;, A4-PDF, koormap-SVG en
 MusicXML (voor de knop Inzet) maken bij een catalogus-&lt;code&gt;.mvsa&lt;/code&gt;&lt;/p&gt;
 &lt;h1 id="synopsis"&gt;SYNOPSIS&lt;/h1&gt;
@@ -4953,10 +4910,6 @@ eigen sibling:&lt;/p&gt;
  &lt;td&gt;&lt;code&gt;{stam}.mvsa.mp3&lt;/code&gt;&lt;/td&gt;
  &lt;/tr&gt;
  &lt;tr&gt;
- &lt;td&gt;&lt;code&gt;{stam}.mscz&lt;/code&gt; (basispartituur)&lt;/td&gt;
- &lt;td&gt;&lt;code&gt;{stam}.mscz.mp3&lt;/code&gt;&lt;/td&gt;
- &lt;/tr&gt;
- &lt;tr&gt;
  &lt;td&gt;&lt;code&gt;{stam}.vsa&lt;/code&gt;&lt;/td&gt;
  &lt;td&gt;&lt;code&gt;{stam}.vsa.mp3&lt;/code&gt;&lt;/td&gt;
  &lt;/tr&gt;
@@ -4965,7 +4918,7 @@ eigen sibling:&lt;/p&gt;
 &lt;p&gt;Het script schrijft een &lt;strong&gt;herkomststempel&lt;/strong&gt; in het mp3-bestand (zelfde
 velden als bij PDF/MXL: hash van de bron, wanneer gemaakt). Zo ziet
 &lt;code&gt;check&lt;/code&gt; later of de bron is gewijzigd terwijl het mp3 nog oud is.
-&lt;code&gt;products --kinds mvsa&lt;/code&gt; / &lt;code&gt;vsa&lt;/code&gt; / &lt;code&gt;mscz&lt;/code&gt; zet die stempel ook als tooling
+&lt;code&gt;products --kinds mvsa&lt;/code&gt; / &lt;code&gt;vsa&lt;/code&gt; zet die stempel ook als tooling
 eerst een kaal mp3 schreef — anders zou &lt;code&gt;check&lt;/code&gt; &lt;code&gt;unstamped_mp3&lt;/code&gt; melden.&lt;/p&gt;</description></item><item><title>stage</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/stage/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/stage/</guid><description>&lt;h1 id="name"&gt;NAME&lt;/h1&gt;
 &lt;p&gt;&lt;code&gt;scripts\stage.cmd&lt;/code&gt; — stage alleen gewijzigde bronbestanden onder
 catalogus en koormappen (geen afgeleiden, geen commit)&lt;/p&gt;
@@ -5008,7 +4961,7 @@ Pages-deploy draaien het script zelf. Normaal hoef je niets te doen.&lt;/p&gt;
 &lt;h1 id="description"&gt;DESCRIPTION&lt;/h1&gt;
 &lt;p&gt;De knop &lt;strong&gt;Inzet&lt;/strong&gt; laat op de site de beginnoten van een zangstuk horen.
 Meestal haalt de pagina de noten uit het bestand &lt;code&gt;….from-ir.musicxml&lt;/code&gt;.
-Voor twee soorten stukken zet dit script ze klaar:&lt;/p&gt;</description></item><item><title>products — vsa</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/vsa-products/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/vsa-products/</guid><description>&lt;h1 id="name"&gt;NAME&lt;/h1&gt;
+Voor stukken met alleen een &lt;strong&gt;&lt;code&gt;.vsa&lt;/code&gt;&lt;/strong&gt; zet dit script ze klaar:&lt;/p&gt;</description></item><item><title>products — vsa</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/vsa-products/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/vsa-products/</guid><description>&lt;h1 id="name"&gt;NAME&lt;/h1&gt;
 &lt;p&gt;&lt;code&gt;scripts\products.cmd --kinds vsa&lt;/code&gt; — muziek-&lt;code&gt;.vsa.svg&lt;/code&gt;, schets-&lt;code&gt;.vsa.mvsa&lt;/code&gt;
 en (via cascade) de mvsa-producten bij een catalogus-&lt;code&gt;.vsa&lt;/code&gt;&lt;/p&gt;
 &lt;h1 id="synopsis"&gt;SYNOPSIS&lt;/h1&gt;
@@ -5255,8 +5208,8 @@ per ongeluk als catalogus-bron geldt:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;bestandsnamen &lt;strong&gt;met spaties&lt;/strong&gt;;&lt;/li&gt;
 &lt;li&gt;ruwe formats (&lt;code&gt;.cap&lt;/code&gt;, &lt;code&gt;.capx&lt;/code&gt;, &lt;code&gt;.musicxml&lt;/code&gt;, &lt;code&gt;.xml&lt;/code&gt;);&lt;/li&gt;
-&lt;li&gt;een kale &lt;code&gt;.mxl&lt;/code&gt; die geen product-sibling is (&lt;code&gt;.mscz.mxl&lt;/code&gt; / &lt;code&gt;.mvsa.mxl&lt;/code&gt;), of een &lt;strong&gt;verouderde&lt;/strong&gt; &lt;code&gt;{stam}.mxl&lt;/code&gt; naast een &lt;code&gt;.vsa&lt;/code&gt;/&lt;code&gt;.mscz&lt;/code&gt;
-(hoort &lt;code&gt;{stam}.mscz.mxl&lt;/code&gt;; bij een &lt;code&gt;.vsa&lt;/code&gt; is dat &lt;code&gt;{stam}.vsa.mvsa.mxl&lt;/code&gt;).&lt;/li&gt;
+&lt;li&gt;een kale &lt;code&gt;.mxl&lt;/code&gt; die geen product-sibling is (&lt;code&gt;.vsa.mxl&lt;/code&gt; / &lt;code&gt;.mvsa.mxl&lt;/code&gt;), of een &lt;strong&gt;verouderde&lt;/strong&gt; &lt;code&gt;{stam}.mxl&lt;/code&gt; naast een &lt;code&gt;.vsa&lt;/code&gt;
+(hoort &lt;code&gt;{stam}.vsa.mxl&lt;/code&gt;).&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;Default: print problemen en eindigt met exitcode 0. Met &lt;code&gt;--fail&lt;/code&gt;: exitcode
 1 als er minstens één probleem is (handig vóór een strenge commit).&lt;/p&gt;</description></item><item><title>(14) Gelovigenlitanie</title><link>https://orthodox-ronl.github.io/bibliotheek/koormappen/hemelum/liturgie-weekdagen/14-gelovigen-litanie/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/koormappen/hemelum/liturgie-weekdagen/14-gelovigen-litanie/</guid><description>&lt;h1 class="koormap-kop koormap-kop--midden koormap-kop--groot"&gt;(14) Gelovigenlitanie / Ектения о верных&lt;/h1&gt;
@@ -5346,8 +5299,8 @@ per ongeluk als catalogus-bron geldt:&lt;/p&gt;
 &lt;h1 id="description"&gt;DESCRIPTION&lt;/h1&gt;
 &lt;p&gt;Neemt een klaar bestand op in de &lt;strong&gt;bibliotheek&lt;/strong&gt; (de catalogus onder
 &lt;code&gt;content-source\catalogus\&lt;/code&gt;), onder een catalogus-id van drie lagen:
-&lt;code&gt;zangstuk/variant/uitvoeringsvorm&lt;/code&gt;. Toegestaan: basispartituur-&lt;code&gt;.mscz&lt;/code&gt;,
-&lt;code&gt;.vsa&lt;/code&gt;, &lt;code&gt;.mvsa&lt;/code&gt;, handmatig &lt;code&gt;.mscz&lt;/code&gt; (met &lt;code&gt;--manueel&lt;/code&gt; of legacy
+&lt;code&gt;zangstuk/variant/uitvoeringsvorm&lt;/code&gt;. Toegestaan: &lt;code&gt;.mvsa&lt;/code&gt;,
+&lt;code&gt;.vsa&lt;/code&gt;, een handmatig &lt;code&gt;.mscz&lt;/code&gt; (alleen met &lt;code&gt;--manueel&lt;/code&gt;, of het legacy
 &lt;code&gt;.print.mscz&lt;/code&gt;), of &lt;code&gt;.tekstblad.md&lt;/code&gt; (optioneel sibling-&lt;code&gt;.pdf&lt;/code&gt; / &lt;code&gt;.mxl&lt;/code&gt;). Bij
 &lt;code&gt;.tekstblad.md&lt;/code&gt; zet het script indien nodig frontmatter &lt;code&gt;build: render: never&lt;/code&gt;
 zodat de bron geen Hugo-pagina wordt.&lt;/p&gt;</description></item><item><title>bieb hernoem</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/bieb-hernoem/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/bieb-hernoem/</guid><description>&lt;h1 id="name"&gt;NAME&lt;/h1&gt;
@@ -5821,7 +5774,7 @@ Daar-om {/roe_}{/pen_} {\de} he-mel-se mach{/ten} {/U} {/toe:&lt;em&gt;} *
 
 &lt;div class="koormap-witruimte koormap-witruimte--klein" aria-hidden="true"&gt;&lt;/div&gt;
 &lt;/p&gt;</description></item><item><title>H. Grootmartelaar Georgi</title><link>https://orthodox-ronl.github.io/bibliotheek/koormappen/hemelum/diensten/20261209-grootmartelaar-georgi/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/koormappen/hemelum/diensten/20261209-grootmartelaar-georgi/</guid><description>&lt;div class="pdf-bijelkaar" data-pdf-layout="compact"&gt;&lt;h1 class="koormap-kop koormap-kop--midden koormap-kop--groot"&gt;20261209 - H. Grootmartelaar Georgi&lt;/h1&gt;
-## Tropaar Heer red Uw volk
+&lt;h2 id="tropaar-heer-red-uw-volk"&gt;Tropaar Heer red Uw volk&lt;/h2&gt;
 &lt;div class="score-bundle score-uitlijning-links"&gt;&lt;details class="score-oefen-tip"&gt;&lt;summary class="score-oefen-tip-trigger" aria-label="Oefenen en beluisteren"&gt;♪&lt;/summary&gt;&lt;div class="score-oefen-tip-panel"&gt;&lt;div class="score-actions oefenhoek-acties score-actions--in-tip"&gt;&lt;div class="score-action-menu score-action-menu--lijst" data-score-role="oefenen"&gt;&lt;a class="btn coria-play" href="https://coria.nl/play_from_url?back=coria.nl&amp;amp;url=https%3A%2F%2Forthodox-ronl.github.io%2Fbibliotheek%2Fmxl%2Fc%2F7d003c786d7f.musicxml" target="_blank" rel="noopener noreferrer" data-coria-uit="https://coria.nl/play_from_url?back=coria.nl&amp;url=https%3A%2F%2Forthodox-ronl.github.io%2Fbibliotheek%2Fmxl%2Fc%2F7d003c786d7f.musicxml" data-coria-translit="https://coria.nl/play_from_url?back=coria.nl&amp;url=https%3A%2F%2Forthodox-ronl.github.io%2Fbibliotheek%2Fmxl%2Fc%2Fcfb793d4bd4e.musicxml"&gt;Oefenen&lt;/a&gt;&lt;a class="btn score-audio-play" href="https://orthodox-ronl.github.io/bibliotheek/catalogus/tropaar/heer-red-uw-volk/hemelum/tropaar-heer-red-uw-volk-hemelum.vsa.mp3" data-audio-title="Beluister (melodie)"&gt;Beluister (melodie)&lt;/a&gt;&lt;a class="btn score-audio-play" href="https://orthodox-ronl.github.io/bibliotheek/catalogus/tropaar/heer-red-uw-volk/hemelum/tropaar-heer-red-uw-volk-hemelum.vsa.mvsa.mp3" data-audio-title="Beluister (meerstemmig)"&gt;Beluister (meerstemmig)&lt;/a&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/details&gt;&lt;details class="score-bron-tip"&gt;&lt;summary class="score-bron-tip-trigger" aria-label="Bronnen en scherm"&gt;{}&lt;/summary&gt;&lt;div class="score-bron-tip-panel"&gt;&lt;div class="score-actions oefenhoek-acties score-actions--in-tip"&gt;&lt;div class="score-action-menu score-action-menu--lijst" data-score-role="schermstand"&gt;&lt;button type="button" class="btn" data-schermstand-switch data-schermstand="vsa" aria-pressed="true"&gt;VSA&lt;/button&gt;&lt;button type="button" class="btn" data-schermstand-switch data-schermstand="noten" aria-pressed="false"&gt;Noten&lt;/button&gt;&lt;button type="button" class="btn" data-schermstand-switch data-schermstand="vsa-noten" aria-pressed="false"&gt;Noten &amp;#43; VSA&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/details&gt;
 &lt;div class="score-inzet" data-inzet data-inzet-id="catalogus/tropaar/heer-red-uw-volk/hemelum" data-inzet-src="https://orthodox-ronl.github.io/bibliotheek/catalogus/tropaar/heer-red-uw-volk/hemelum/tropaar-heer-red-uw-volk-hemelum.vsa.mvsa.from-ir.musicxml"&gt;&lt;button type="button" class="score-inzet-speel" data-inzet-speel aria-pressed="false" title="Beginnoten S, A, T, B laten horen"&gt;Inzet&lt;/button&gt;&lt;button type="button" class="score-inzet-kies" data-inzet-kies aria-expanded="false" aria-label="Inzet instellen"&gt;±&lt;/button&gt;&lt;/div&gt;&lt;span class="score-inzetregel" hidden&gt;&lt;/span&gt;
 &lt;div class="score-partituur" data-scherm-root data-stand-open="vsa" data-standen="vsa noten vsa-noten"&gt;&lt;div class="score-scherm score-scherm--vsa" data-scherm="vsa" data-has-translit-svg&gt;
@@ -5842,7 +5795,7 @@ Daar-om {/roe_}{/pen_} {\de} he-mel-se mach{/ten} {/U} {/toe:&lt;em&gt;} *
 &lt;div class="koormap-witruimte koormap-witruimte--klein" aria-hidden="true"&gt;&lt;/div&gt;
 &lt;h2 id="tropaar-h-georgi-t4--nls-en-ksl"&gt;Tropaar H. Georgi (T.4) &lt;em&gt;&lt;strong&gt;Nls en Ksl&lt;/strong&gt;&lt;/em&gt;&lt;/h2&gt;
 &lt;p&gt;::: vsa&lt;/p&gt;</description></item><item><title>H. Eerstgeroepene Apostel Andreas</title><link>https://orthodox-ronl.github.io/bibliotheek/koormappen/hemelum/diensten/20261213-apostel-andreas/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/koormappen/hemelum/diensten/20261213-apostel-andreas/</guid><description>&lt;div class="pdf-bijelkaar" data-pdf-layout="compact"&gt;&lt;h1 class="koormap-kop koormap-kop--midden koormap-kop--groot"&gt;20261213 - H. Eerstgeroepene Apostel Andreas&lt;/h1&gt;
-## Tropaar van de Zondag (T.3)
+&lt;h2 id="tropaar-van-de-zondag-t3"&gt;Tropaar van de Zondag (T.3)&lt;/h2&gt;
 &lt;div class="score-bundle score-uitlijning-links"&gt;&lt;details class="score-oefen-tip"&gt;&lt;summary class="score-oefen-tip-trigger" aria-label="Oefenen en beluisteren"&gt;♪&lt;/summary&gt;&lt;div class="score-oefen-tip-panel"&gt;&lt;div class="score-actions oefenhoek-acties score-actions--in-tip"&gt;&lt;div class="score-action-menu score-action-menu--lijst" data-score-role="oefenen"&gt;&lt;a class="btn coria-play" href="https://coria.nl/play_from_url?back=coria.nl&amp;amp;url=https%3A%2F%2Forthodox-ronl.github.io%2Fbibliotheek%2Fmxl%2Fc%2F135ec054d335.musicxml" target="_blank" rel="noopener noreferrer" data-coria-uit="https://coria.nl/play_from_url?back=coria.nl&amp;url=https%3A%2F%2Forthodox-ronl.github.io%2Fbibliotheek%2Fmxl%2Fc%2F135ec054d335.musicxml" data-coria-translit="https://coria.nl/play_from_url?back=coria.nl&amp;url=https%3A%2F%2Forthodox-ronl.github.io%2Fbibliotheek%2Fmxl%2Fc%2F9b232a960776.musicxml"&gt;Oefenen&lt;/a&gt;&lt;a class="btn score-audio-play" href="https://orthodox-ronl.github.io/bibliotheek/catalogus/tropaar/zondag-toon-3/groningen/tropaar-zondag-toon-3-groningen.vsa.mp3" data-audio-title="Beluister (melodie)"&gt;Beluister (melodie)&lt;/a&gt;&lt;a class="btn score-audio-play" href="https://orthodox-ronl.github.io/bibliotheek/catalogus/tropaar/zondag-toon-3/groningen/tropaar-zondag-toon-3-groningen.vsa.mvsa.mp3" data-audio-title="Beluister (meerstemmig)"&gt;Beluister (meerstemmig)&lt;/a&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/details&gt;&lt;details class="score-bron-tip"&gt;&lt;summary class="score-bron-tip-trigger" aria-label="Bronnen en scherm"&gt;{}&lt;/summary&gt;&lt;div class="score-bron-tip-panel"&gt;&lt;div class="score-actions oefenhoek-acties score-actions--in-tip"&gt;&lt;div class="score-action-menu score-action-menu--lijst" data-score-role="schermstand"&gt;&lt;button type="button" class="btn" data-schermstand-switch data-schermstand="vsa" aria-pressed="true"&gt;VSA&lt;/button&gt;&lt;button type="button" class="btn" data-schermstand-switch data-schermstand="noten" aria-pressed="false"&gt;Noten&lt;/button&gt;&lt;button type="button" class="btn" data-schermstand-switch data-schermstand="vsa-noten" aria-pressed="false"&gt;Noten &amp;#43; VSA&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/details&gt;
 &lt;div class="score-inzet" data-inzet data-inzet-id="catalogus/tropaar/zondag-toon-3/groningen" data-inzet-src="https://orthodox-ronl.github.io/bibliotheek/catalogus/tropaar/zondag-toon-3/groningen/tropaar-zondag-toon-3-groningen.vsa.mvsa.from-ir.musicxml"&gt;&lt;button type="button" class="score-inzet-speel" data-inzet-speel aria-pressed="false" title="Beginnoten S, A, T, B laten horen"&gt;Inzet&lt;/button&gt;&lt;button type="button" class="score-inzet-kies" data-inzet-kies aria-expanded="false" aria-label="Inzet instellen"&gt;±&lt;/button&gt;&lt;/div&gt;&lt;span class="score-inzetregel" hidden&gt;&lt;/span&gt;
 &lt;div class="score-partituur" data-scherm-root data-stand-open="vsa" data-standen="vsa noten vsa-noten"&gt;&lt;div class="score-scherm score-scherm--vsa" data-scherm="vsa" data-has-translit-svg&gt;
@@ -5880,7 +5833,7 @@ Daar-om {/roe_}{/pen_} {\de} he-mel-se mach{/ten} {/U} {/toe:&lt;em&gt;} *
 &lt;/div&gt;&lt;div class="score-scherm score-scherm--noten" data-scherm="noten" hidden&gt;&lt;div data-translit-view="uit"&gt;&lt;div class="vsa-container"&gt;&lt;img class="vsa-notation" src="https://orthodox-ronl.github.io/bibliotheek/scherm/catalogus/kondak/apostel-andreas-toon-2/hemelum/kondak-apostel-andreas-toon-2-hemelum.vsa.mvsa.eigen-notes.svg" alt="Kondak — Apostel andreas (Toon 2) (Hemelum) (alleen de noten)" loading="lazy"&gt;&lt;/div&gt;&lt;/div&gt;&lt;div data-translit-view="aan" data-translit-for-modus="latn" hidden&gt;&lt;div class="vsa-container"&gt;&lt;img class="vsa-notation" src="https://orthodox-ronl.github.io/bibliotheek/scherm/catalogus/kondak/apostel-andreas-toon-2/hemelum/kondak-apostel-andreas-toon-2-hemelum.vsa.mvsa.eigen-notes.svg" alt="Kondak — Apostel andreas (Toon 2) (Hemelum) (alleen de noten, transliteratie: Latijns schrift)" loading="lazy"&gt;&lt;/div&gt;&lt;/div&gt;&lt;div data-translit-view="aan" data-translit-for-modus="cyrl" hidden&gt;&lt;div class="vsa-container"&gt;&lt;img class="vsa-notation" src="https://orthodox-ronl.github.io/bibliotheek/scherm/catalogus/kondak/apostel-andreas-toon-2/hemelum/kondak-apostel-andreas-toon-2-hemelum.vsa.mvsa.eigen-notes.translit-cyrl.svg" alt="Kondak — Apostel andreas (Toon 2) (Hemelum) (alleen de noten, transliteratie: Cyrillisch schrift)" loading="lazy"&gt;&lt;/div&gt;&lt;/div&gt;&lt;div data-translit-view="aan" data-translit-for-modus="beide" hidden&gt;&lt;div class="vsa-container"&gt;&lt;img class="vsa-notation" src="https://orthodox-ronl.github.io/bibliotheek/scherm/catalogus/kondak/apostel-andreas-toon-2/hemelum/kondak-apostel-andreas-toon-2-hemelum.vsa.mvsa.eigen-notes.translit-cyrl.svg" alt="Kondak — Apostel andreas (Toon 2) (Hemelum) (alleen de noten, transliteratie: beide schriften)" loading="lazy"&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="score-scherm score-scherm--vsa-noten" data-scherm="vsa-noten" hidden&gt;&lt;div data-translit-view="uit"&gt;&lt;div class="vsa-container"&gt;&lt;img class="vsa-notation" src="https://orthodox-ronl.github.io/bibliotheek/scherm/catalogus/kondak/apostel-andreas-toon-2/hemelum/kondak-apostel-andreas-toon-2-hemelum.vsa.mvsa.eigen-vsa-notes.svg" alt="Kondak — Apostel andreas (Toon 2) (Hemelum) (noten met VSA)" loading="lazy"&gt;&lt;/div&gt;&lt;/div&gt;&lt;div data-translit-view="aan" data-translit-for-modus="latn" hidden&gt;&lt;div class="vsa-container"&gt;&lt;img class="vsa-notation" src="https://orthodox-ronl.github.io/bibliotheek/scherm/catalogus/kondak/apostel-andreas-toon-2/hemelum/kondak-apostel-andreas-toon-2-hemelum.vsa.mvsa.eigen-vsa-notes.svg" alt="Kondak — Apostel andreas (Toon 2) (Hemelum) (noten met VSA, transliteratie: Latijns schrift)" loading="lazy"&gt;&lt;/div&gt;&lt;/div&gt;&lt;div data-translit-view="aan" data-translit-for-modus="cyrl" hidden&gt;&lt;div class="vsa-container"&gt;&lt;img class="vsa-notation" src="https://orthodox-ronl.github.io/bibliotheek/scherm/catalogus/kondak/apostel-andreas-toon-2/hemelum/kondak-apostel-andreas-toon-2-hemelum.vsa.mvsa.eigen-vsa-notes.translit-cyrl.svg" alt="Kondak — Apostel andreas (Toon 2) (Hemelum) (noten met VSA, transliteratie: Cyrillisch schrift)" loading="lazy"&gt;&lt;/div&gt;&lt;/div&gt;&lt;div data-translit-view="aan" data-translit-for-modus="beide" hidden&gt;&lt;div class="vsa-container"&gt;&lt;img class="vsa-notation" src="https://orthodox-ronl.github.io/bibliotheek/scherm/catalogus/kondak/apostel-andreas-toon-2/hemelum/kondak-apostel-andreas-toon-2-hemelum.vsa.mvsa.eigen-vsa-notes.translit-cyrl.svg" alt="Kondak — Apostel andreas (Toon 2) (Hemelum) (noten met VSA, transliteratie: beide schriften)" loading="lazy"&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;h3 id="nu-en-altijd-"&gt;Nu en altijd &amp;hellip;&lt;/h3&gt;
 &lt;/div&gt;</description></item><item><title>H. Profeet Sophoni(os) of Zefanja</title><link>https://orthodox-ronl.github.io/bibliotheek/koormappen/hemelum/diensten/20261216-profeet-zefanja/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/koormappen/hemelum/diensten/20261216-profeet-zefanja/</guid><description>&lt;div class="pdf-bijelkaar" data-pdf-layout="compact"&gt;&lt;h1 class="koormap-kop koormap-kop--midden koormap-kop--groot"&gt;20261216 - H. Profeet Sophoni(os) of Zefanja&lt;/h1&gt;
-## Tropaar v.d. woensdag (t.1) (Nls en Ksl)
+&lt;h2 id="tropaar-vd-woensdag-t1-nls-en-ksl"&gt;Tropaar v.d. woensdag (t.1) (Nls en Ksl)&lt;/h2&gt;
 &lt;div class="score-bundle score-uitlijning-links"&gt;&lt;details class="score-oefen-tip"&gt;&lt;summary class="score-oefen-tip-trigger" aria-label="Oefenen en beluisteren"&gt;♪&lt;/summary&gt;&lt;div class="score-oefen-tip-panel"&gt;&lt;div class="score-actions oefenhoek-acties score-actions--in-tip"&gt;&lt;div class="score-action-menu score-action-menu--lijst" data-score-role="oefenen"&gt;&lt;a class="btn coria-play" href="https://coria.nl/play_from_url?back=coria.nl&amp;amp;url=https%3A%2F%2Forthodox-ronl.github.io%2Fbibliotheek%2Fmxl%2Fc%2F7d003c786d7f.musicxml" target="_blank" rel="noopener noreferrer" data-coria-uit="https://coria.nl/play_from_url?back=coria.nl&amp;url=https%3A%2F%2Forthodox-ronl.github.io%2Fbibliotheek%2Fmxl%2Fc%2F7d003c786d7f.musicxml" data-coria-translit="https://coria.nl/play_from_url?back=coria.nl&amp;url=https%3A%2F%2Forthodox-ronl.github.io%2Fbibliotheek%2Fmxl%2Fc%2Fcfb793d4bd4e.musicxml"&gt;Oefenen&lt;/a&gt;&lt;a class="btn score-audio-play" href="https://orthodox-ronl.github.io/bibliotheek/catalogus/tropaar/heer-red-uw-volk/hemelum/tropaar-heer-red-uw-volk-hemelum.vsa.mp3" data-audio-title="Beluister (melodie)"&gt;Beluister (melodie)&lt;/a&gt;&lt;a class="btn score-audio-play" href="https://orthodox-ronl.github.io/bibliotheek/catalogus/tropaar/heer-red-uw-volk/hemelum/tropaar-heer-red-uw-volk-hemelum.vsa.mvsa.mp3" data-audio-title="Beluister (meerstemmig)"&gt;Beluister (meerstemmig)&lt;/a&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/details&gt;&lt;details class="score-bron-tip"&gt;&lt;summary class="score-bron-tip-trigger" aria-label="Bronnen en scherm"&gt;{}&lt;/summary&gt;&lt;div class="score-bron-tip-panel"&gt;&lt;div class="score-actions oefenhoek-acties score-actions--in-tip"&gt;&lt;div class="score-action-menu score-action-menu--lijst" data-score-role="schermstand"&gt;&lt;button type="button" class="btn" data-schermstand-switch data-schermstand="vsa" aria-pressed="true"&gt;VSA&lt;/button&gt;&lt;button type="button" class="btn" data-schermstand-switch data-schermstand="noten" aria-pressed="false"&gt;Noten&lt;/button&gt;&lt;button type="button" class="btn" data-schermstand-switch data-schermstand="vsa-noten" aria-pressed="false"&gt;Noten &amp;#43; VSA&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/details&gt;
 &lt;div class="score-inzet" data-inzet data-inzet-id="catalogus/tropaar/heer-red-uw-volk/hemelum" data-inzet-src="https://orthodox-ronl.github.io/bibliotheek/catalogus/tropaar/heer-red-uw-volk/hemelum/tropaar-heer-red-uw-volk-hemelum.vsa.mvsa.from-ir.musicxml"&gt;&lt;button type="button" class="score-inzet-speel" data-inzet-speel aria-pressed="false" title="Beginnoten S, A, T, B laten horen"&gt;Inzet&lt;/button&gt;&lt;button type="button" class="score-inzet-kies" data-inzet-kies aria-expanded="false" aria-label="Inzet instellen"&gt;±&lt;/button&gt;&lt;/div&gt;&lt;span class="score-inzetregel" hidden&gt;&lt;/span&gt;
 &lt;div class="score-partituur" data-scherm-root data-stand-open="vsa" data-standen="vsa noten vsa-noten"&gt;&lt;div class="score-scherm score-scherm--vsa" data-scherm="vsa" data-has-translit-svg&gt;

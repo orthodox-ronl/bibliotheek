@@ -108,8 +108,6 @@ geen publicatiebron.&lt;/p&gt;</description></item><item><title>check</title><li
 &lt;li&gt;VSA-publicatiecontrole — of elke catalogus-&lt;code&gt;.vsa&lt;/code&gt; (behalve
 &lt;code&gt;manueel&lt;/code&gt; / &lt;code&gt;manual&lt;/code&gt;) passende &lt;code&gt;{stam}.vsa.svg&lt;/code&gt; heeft, en — als T1
 een formule kiest — ook &lt;code&gt;{stam}.vsa.mvsa&lt;/code&gt; (geen &lt;code&gt;.vsa.mxl&lt;/code&gt; meer)&lt;/li&gt;
-&lt;li&gt;MSCZ-publicatiecontrole — of elke basispartituur-&lt;code&gt;.mscz&lt;/code&gt; (behalve
-handmatig/print) een passende sibling &lt;code&gt;{stam}.mscz.mxl&lt;/code&gt; heeft&lt;/li&gt;
 &lt;li&gt;Tekstblad-publicatiecontrole — of elke &lt;code&gt;{stam}.tekstblad.md&lt;/code&gt; een
 passende &lt;code&gt;{stam}.tekstblad.scherm.html&lt;/code&gt; heeft&lt;/li&gt;
 &lt;li&gt;Importcontrole — of elke &lt;strong&gt;bestaande&lt;/strong&gt; &lt;code&gt;{stam}.mscz.mvsa&lt;/code&gt; bij de
@@ -119,10 +117,10 @@ ontbrekende import-siblings zijn geen fout&lt;/li&gt;
 afgeleide &lt;code&gt;.vsa.mvsa&lt;/code&gt;, geen &lt;code&gt;.mscz.mvsa&lt;/code&gt;) passende siblings
 (o.a. &lt;code&gt;{stam}.mvsa.mxl&lt;/code&gt;, from-ir; svg optioneel bij from-ir)
 heeft met herkomststempel / products-meta&lt;/li&gt;
-&lt;li&gt;Audio-publicatiecontrole — of elke canonieke &lt;code&gt;.mvsa&lt;/code&gt; / basis-&lt;code&gt;.mscz&lt;/code&gt; /
+&lt;li&gt;Audio-publicatiecontrole — of elke canonieke &lt;code&gt;.mvsa&lt;/code&gt; /
 &lt;code&gt;.vsa&lt;/code&gt; een passende preview-&lt;code&gt;.mp3&lt;/code&gt; heeft met herkomststempel&lt;/li&gt;
-&lt;li&gt;Lyrics-publicatiecontrole — of elke catalogus-&lt;code&gt;.vsa&lt;/code&gt; / &lt;code&gt;.mvsa&lt;/code&gt; /
-basis-&lt;code&gt;.mscz&lt;/code&gt; een passende &lt;code&gt;{stam}.….lyrics.txt&lt;/code&gt; heeft met
+&lt;li&gt;Lyrics-publicatiecontrole — of elke catalogus-&lt;code&gt;.vsa&lt;/code&gt; /
+&lt;code&gt;.mvsa&lt;/code&gt; een passende &lt;code&gt;{stam}.….lyrics.txt&lt;/code&gt; heeft met
 &lt;code&gt;vsa-source-sha256&lt;/code&gt;&lt;/li&gt;
 &lt;li&gt;Catalogus-id — of elke basispartituur-&lt;code&gt;.mscz&lt;/code&gt; in het colofon de
 regel &lt;code&gt;Bibliotheek-id:&lt;/code&gt; heeft die bij het bladermap-pad past&lt;/li&gt;
@@ -382,24 +380,6 @@ Coria-fingerprints. Zelfde nabewerking (niet bij &lt;code&gt;--dry-run&lt;/code&
 volgens effectieve frontmatter &lt;code&gt;gebreken&lt;/code&gt; op leaf, variant- of
 zangstuk-&lt;code&gt;_index&lt;/code&gt; (overerving; zie
 &lt;a href="../../publiceren/status-en-check/"&gt;Status en check&lt;/a&gt;
-).&lt;/p&gt;</description></item><item><title>products — mscz</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/mscz-products/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/mscz-products/</guid><description>&lt;h1 id="name"&gt;NAME&lt;/h1&gt;
-&lt;p&gt;&lt;code&gt;scripts\products.cmd --kinds mscz&lt;/code&gt; — Coria-&lt;code&gt;.mxl&lt;/code&gt; en scherm-SVG maken bij een basispartituur-&lt;code&gt;.mscz&lt;/code&gt;&lt;/p&gt;
-&lt;h1 id="synopsis"&gt;SYNOPSIS&lt;/h1&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-cmd" data-lang="cmd"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;scripts\products.cmd --kinds mscz [pad] [--force] [--dry-run]
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h1 id="description"&gt;DESCRIPTION&lt;/h1&gt;
-&lt;p&gt;Exporteert naast een &lt;strong&gt;basispartituur-&lt;code&gt;.mscz&lt;/code&gt;&lt;/strong&gt; de &lt;strong&gt;Coria-&lt;code&gt;.mxl&lt;/code&gt;&lt;/strong&gt;
-(&lt;code&gt;{stam}.mscz.mxl&lt;/code&gt;). Een scherm-SVG (&lt;code&gt;{stam}.mscz.svg&lt;/code&gt;) maakt het niet meer: de
-eigen muziekrenderer tekent het plaatje uit een &lt;code&gt;.mvsa&lt;/code&gt;. Het script schrijft ook
-herkomstinformatie (&lt;code&gt;vsa-partituur-sha256&lt;/code&gt;, &lt;code&gt;vsa-generated-at&lt;/code&gt;) in die
-producten.&lt;/p&gt;
-&lt;p&gt;Het zoekt basispartituur-&lt;code&gt;.mscz&lt;/code&gt; onder het opgegeven pad (of, zonder pad,
-onder &lt;code&gt;content-source\catalogus&lt;/code&gt;). Bestanden in &lt;code&gt;input\&lt;/code&gt;, namen die
-eindigen op &lt;code&gt;.print.mscz&lt;/code&gt;, afgeleide &lt;code&gt;*.vsa.mscz&lt;/code&gt; / &lt;code&gt;*.mvsa.mscz&lt;/code&gt;, en
-mappen met &lt;code&gt;manueel: true&lt;/code&gt; worden overgeslagen. Een afgeleide
-&lt;code&gt;*.mvsa.mscz&lt;/code&gt; wél behandelen: geef dat bestand expliciet als pad. Geef
-je een ander brontype (bijvoorbeeld een &lt;code&gt;.mvsa&lt;/code&gt;), dan slaat dit spoor
-over — dat is geen fout (zelfde gedrag als bij
-&lt;a href="../products/"&gt;products&lt;/a&gt;
 ).&lt;/p&gt;</description></item><item><title>import-mvsa</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/import-mvsa/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/import-mvsa/</guid><description>&lt;h1 id="name"&gt;NAME&lt;/h1&gt;
 &lt;p&gt;&lt;code&gt;scripts\import-mvsa.cmd&lt;/code&gt; — bewerkvorm &lt;code&gt;{stam}.mscz.mvsa&lt;/code&gt; maken naast een
 basispartituur-&lt;code&gt;.mscz&lt;/code&gt;&lt;/p&gt;
@@ -468,18 +448,20 @@ MusicXML-lyrics in VSA-tooling) en schrijft die naast de bron als sibling:&lt;/p
  &lt;td&gt;&lt;code&gt;{stam}.mvsa&lt;/code&gt;&lt;/td&gt;
  &lt;td&gt;&lt;code&gt;{stam}.mvsa.lyrics.txt&lt;/code&gt;&lt;/td&gt;
  &lt;/tr&gt;
- &lt;tr&gt;
- &lt;td&gt;&lt;code&gt;{stam}.mscz&lt;/code&gt; (basispartituur)&lt;/td&gt;
- &lt;td&gt;&lt;code&gt;{stam}.mscz.lyrics.txt&lt;/code&gt;&lt;/td&gt;
- &lt;/tr&gt;
  &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;p&gt;Bij een basispartituur-&lt;code&gt;.mscz&lt;/code&gt; gebruikt het script een &lt;strong&gt;verse&lt;/strong&gt; sibling
-&lt;code&gt;{stam}.mscz.mxl&lt;/code&gt;. Ontbreekt die of past de herkomststempel niet meer bij
-de &lt;code&gt;.mscz&lt;/code&gt;, dan draait eerst &lt;code&gt;mscz mxl&lt;/code&gt; (zelfde straat als
-&lt;a href="../mscz-products/"&gt;products (mscz)&lt;/a&gt;
-). Lukt dat niet, dan valt tooling terug
-op een tijdelijke export uit de &lt;code&gt;.mscz&lt;/code&gt; (geen &lt;code&gt;.mscz.mvsa&lt;/code&gt;).&lt;/p&gt;</description></item><item><title>products — mvsa</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/mvsa-products/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/mvsa-products/</guid><description>&lt;h1 id="name"&gt;NAME&lt;/h1&gt;
+&lt;p&gt;Bovenaan het tekstbestand staan herkomstregels (&lt;code&gt;# vsa-source-sha256:&lt;/code&gt; …),
+zodat &lt;code&gt;check&lt;/code&gt; kan zien of de bron nieuwer is dan de lyrics. Dezelfde stempels zet
+&lt;code&gt;products --kinds mvsa&lt;/code&gt; / &lt;code&gt;vsa&lt;/code&gt; / &lt;code&gt;mscz&lt;/code&gt; ook, wanneer tooling eerst een
+kale &lt;code&gt;.lyrics.txt&lt;/code&gt; schreef — anders zou de volgende &lt;code&gt;check&lt;/code&gt; ten onrechte
+&lt;code&gt;unstamped_lyrics&lt;/code&gt; melden. Na een geslaagde run vernieuwt dit script
+ook &lt;code&gt;static\zoek\index.json&lt;/code&gt; (zelfde stap als &lt;code&gt;products&lt;/code&gt; en &lt;code&gt;check&lt;/code&gt;). Op
+GitHub Pages (productie, preview én branch-previews) bouwt de deploy-workflow
+die index opnieuw vóór Hugo, zodat zoeken altijd bij de gecommitte catalogus
+past. Welke bronnen de index leest en hoe de tekst voor de zoekindex wordt
+geschreven, staat bij &lt;a href="../zoek-index/"&gt;zoek-index&lt;/a&gt;
+: afgeleide notatie als
+&lt;code&gt;{stam}.vsa.mvsa&lt;/code&gt; telt nooit als tekstbron.&lt;/p&gt;</description></item><item><title>products — mvsa</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/mvsa-products/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/mvsa-products/</guid><description>&lt;h1 id="name"&gt;NAME&lt;/h1&gt;
 &lt;p&gt;&lt;code&gt;scripts\products.cmd --kinds mvsa&lt;/code&gt; — Coria-&lt;code&gt;.mxl&lt;/code&gt;, A4-PDF, koormap-SVG en
 MusicXML (voor de knop Inzet) maken bij een catalogus-&lt;code&gt;.mvsa&lt;/code&gt;&lt;/p&gt;
 &lt;h1 id="synopsis"&gt;SYNOPSIS&lt;/h1&gt;
@@ -538,10 +520,6 @@ eigen sibling:&lt;/p&gt;
  &lt;td&gt;&lt;code&gt;{stam}.mvsa.mp3&lt;/code&gt;&lt;/td&gt;
  &lt;/tr&gt;
  &lt;tr&gt;
- &lt;td&gt;&lt;code&gt;{stam}.mscz&lt;/code&gt; (basispartituur)&lt;/td&gt;
- &lt;td&gt;&lt;code&gt;{stam}.mscz.mp3&lt;/code&gt;&lt;/td&gt;
- &lt;/tr&gt;
- &lt;tr&gt;
  &lt;td&gt;&lt;code&gt;{stam}.vsa&lt;/code&gt;&lt;/td&gt;
  &lt;td&gt;&lt;code&gt;{stam}.vsa.mp3&lt;/code&gt;&lt;/td&gt;
  &lt;/tr&gt;
@@ -550,7 +528,7 @@ eigen sibling:&lt;/p&gt;
 &lt;p&gt;Het script schrijft een &lt;strong&gt;herkomststempel&lt;/strong&gt; in het mp3-bestand (zelfde
 velden als bij PDF/MXL: hash van de bron, wanneer gemaakt). Zo ziet
 &lt;code&gt;check&lt;/code&gt; later of de bron is gewijzigd terwijl het mp3 nog oud is.
-&lt;code&gt;products --kinds mvsa&lt;/code&gt; / &lt;code&gt;vsa&lt;/code&gt; / &lt;code&gt;mscz&lt;/code&gt; zet die stempel ook als tooling
+&lt;code&gt;products --kinds mvsa&lt;/code&gt; / &lt;code&gt;vsa&lt;/code&gt; zet die stempel ook als tooling
 eerst een kaal mp3 schreef — anders zou &lt;code&gt;check&lt;/code&gt; &lt;code&gt;unstamped_mp3&lt;/code&gt; melden.&lt;/p&gt;</description></item><item><title>stage</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/stage/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/stage/</guid><description>&lt;h1 id="name"&gt;NAME&lt;/h1&gt;
 &lt;p&gt;&lt;code&gt;scripts\stage.cmd&lt;/code&gt; — stage alleen gewijzigde bronbestanden onder
 catalogus en koormappen (geen afgeleiden, geen commit)&lt;/p&gt;
@@ -593,7 +571,7 @@ Pages-deploy draaien het script zelf. Normaal hoef je niets te doen.&lt;/p&gt;
 &lt;h1 id="description"&gt;DESCRIPTION&lt;/h1&gt;
 &lt;p&gt;De knop &lt;strong&gt;Inzet&lt;/strong&gt; laat op de site de beginnoten van een zangstuk horen.
 Meestal haalt de pagina de noten uit het bestand &lt;code&gt;….from-ir.musicxml&lt;/code&gt;.
-Voor twee soorten stukken zet dit script ze klaar:&lt;/p&gt;</description></item><item><title>products — vsa</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/vsa-products/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/vsa-products/</guid><description>&lt;h1 id="name"&gt;NAME&lt;/h1&gt;
+Voor stukken met alleen een &lt;strong&gt;&lt;code&gt;.vsa&lt;/code&gt;&lt;/strong&gt; zet dit script ze klaar:&lt;/p&gt;</description></item><item><title>products — vsa</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/vsa-products/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/vsa-products/</guid><description>&lt;h1 id="name"&gt;NAME&lt;/h1&gt;
 &lt;p&gt;&lt;code&gt;scripts\products.cmd --kinds vsa&lt;/code&gt; — muziek-&lt;code&gt;.vsa.svg&lt;/code&gt;, schets-&lt;code&gt;.vsa.mvsa&lt;/code&gt;
 en (via cascade) de mvsa-producten bij een catalogus-&lt;code&gt;.vsa&lt;/code&gt;&lt;/p&gt;
 &lt;h1 id="synopsis"&gt;SYNOPSIS&lt;/h1&gt;
@@ -774,8 +752,8 @@ per ongeluk als catalogus-bron geldt:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;bestandsnamen &lt;strong&gt;met spaties&lt;/strong&gt;;&lt;/li&gt;
 &lt;li&gt;ruwe formats (&lt;code&gt;.cap&lt;/code&gt;, &lt;code&gt;.capx&lt;/code&gt;, &lt;code&gt;.musicxml&lt;/code&gt;, &lt;code&gt;.xml&lt;/code&gt;);&lt;/li&gt;
-&lt;li&gt;een kale &lt;code&gt;.mxl&lt;/code&gt; die geen product-sibling is (&lt;code&gt;.mscz.mxl&lt;/code&gt; / &lt;code&gt;.mvsa.mxl&lt;/code&gt;), of een &lt;strong&gt;verouderde&lt;/strong&gt; &lt;code&gt;{stam}.mxl&lt;/code&gt; naast een &lt;code&gt;.vsa&lt;/code&gt;/&lt;code&gt;.mscz&lt;/code&gt;
-(hoort &lt;code&gt;{stam}.mscz.mxl&lt;/code&gt;; bij een &lt;code&gt;.vsa&lt;/code&gt; is dat &lt;code&gt;{stam}.vsa.mvsa.mxl&lt;/code&gt;).&lt;/li&gt;
+&lt;li&gt;een kale &lt;code&gt;.mxl&lt;/code&gt; die geen product-sibling is (&lt;code&gt;.vsa.mxl&lt;/code&gt; / &lt;code&gt;.mvsa.mxl&lt;/code&gt;), of een &lt;strong&gt;verouderde&lt;/strong&gt; &lt;code&gt;{stam}.mxl&lt;/code&gt; naast een &lt;code&gt;.vsa&lt;/code&gt;
+(hoort &lt;code&gt;{stam}.vsa.mxl&lt;/code&gt;).&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;Default: print problemen en eindigt met exitcode 0. Met &lt;code&gt;--fail&lt;/code&gt;: exitcode
 1 als er minstens één probleem is (handig vóór een strenge commit).&lt;/p&gt;</description></item><item><title>bieb accepteer</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/bieb-accepteer/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/bieb-accepteer/</guid><description>&lt;h1 id="name"&gt;NAME&lt;/h1&gt;
@@ -789,8 +767,8 @@ per ongeluk als catalogus-bron geldt:&lt;/p&gt;
 &lt;h1 id="description"&gt;DESCRIPTION&lt;/h1&gt;
 &lt;p&gt;Neemt een klaar bestand op in de &lt;strong&gt;bibliotheek&lt;/strong&gt; (de catalogus onder
 &lt;code&gt;content-source\catalogus\&lt;/code&gt;), onder een catalogus-id van drie lagen:
-&lt;code&gt;zangstuk/variant/uitvoeringsvorm&lt;/code&gt;. Toegestaan: basispartituur-&lt;code&gt;.mscz&lt;/code&gt;,
-&lt;code&gt;.vsa&lt;/code&gt;, &lt;code&gt;.mvsa&lt;/code&gt;, handmatig &lt;code&gt;.mscz&lt;/code&gt; (met &lt;code&gt;--manueel&lt;/code&gt; of legacy
+&lt;code&gt;zangstuk/variant/uitvoeringsvorm&lt;/code&gt;. Toegestaan: &lt;code&gt;.mvsa&lt;/code&gt;,
+&lt;code&gt;.vsa&lt;/code&gt;, een handmatig &lt;code&gt;.mscz&lt;/code&gt; (alleen met &lt;code&gt;--manueel&lt;/code&gt;, of het legacy
 &lt;code&gt;.print.mscz&lt;/code&gt;), of &lt;code&gt;.tekstblad.md&lt;/code&gt; (optioneel sibling-&lt;code&gt;.pdf&lt;/code&gt; / &lt;code&gt;.mxl&lt;/code&gt;). Bij
 &lt;code&gt;.tekstblad.md&lt;/code&gt; zet het script indien nodig frontmatter &lt;code&gt;build: render: never&lt;/code&gt;
 zodat de bron geen Hugo-pagina wordt.&lt;/p&gt;</description></item><item><title>bieb hernoem</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/bieb-hernoem/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/scripts/bieb-hernoem/</guid><description>&lt;h1 id="name"&gt;NAME&lt;/h1&gt;
