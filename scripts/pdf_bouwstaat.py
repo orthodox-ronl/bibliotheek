@@ -326,7 +326,9 @@ def main(argv: list[str] | None = None) -> int:
                 if p.resolve().is_relative_to(CATALOGUS)
             }
         # Alle vingerafdrukken vóór het bouwen: bouwen mag bestanden raken.
-        fp = page_fingerprint(base, page_inputs(rel, boom, read, extra), files)
+        # Een pagina uit een lijst 'onderdelen' staat niet in git: tel haar tekst mee.
+        basis = base if rel in files else _digest([base, read(rel)])
+        fp = page_fingerprint(basis, page_inputs(rel, boom, read, extra), files)
         record = state.get(rel)
         if (
             not args.alles

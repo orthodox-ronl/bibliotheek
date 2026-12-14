@@ -530,6 +530,27 @@ geen pagina op de site. De koormap-pagina houdt het **nummer en de titel**
 Een blad mag niet naar een ander blad verwijzen. `{{< param title >}}` in een
 blad leest de frontmatter van de koormap-pagina, niet van het blad.
 
+### Lijst `onderdelen` in een `_index.md` (proef)
+
+Een pagina die alleen een blad toont hoeft niet als map in git te staan. Zet in
+de `_index.md` van de koormap (of van een keuzegroep zoals `08-trisagion`):
+
+```yaml
+onderdelen:
+  - map: 07d-dialoog-met-diaken      # wordt het webadres
+    volgorde: 74                     # zelfde betekenis als weight
+    nummer: "7d"                     # mag weg
+    titel: "Dialoog met de Diaken"
+    blad: hemelum/dialoog-met-diaken
+    nummer_op_blad: true             # false: op het blad alleen de titel
+```
+
+Verder mogen `weergave` en `publicatiestatus`. `scripts/onderdelen.py` maakt
+er `<map>/index.md` van (niet in git); `serve`, `check`, `build`, `pdf` en de CI
+draaien het vanzelf. Na een wijziging in de lijst tijdens een draaiende `serve`:
+`python scripts/onderdelen.py`. Lijst-onderdelen en gewone mappen mogen door
+elkaar staan.
+
 ## 9. `pdf-bijelkaar` — streven naar één A4 in de PDF
 
 ```markdown

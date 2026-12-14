@@ -18,6 +18,8 @@ if /I "%~1"=="--r2" (
 
 call scripts\_ensure.cmd --hugo --vsa-tool
 if errorlevel 1 exit /b 1
+python scripts\onderdelen.py
+if errorlevel 1 exit /b 1
 python scripts\update_werkvoorraad.py
 if errorlevel 1 exit /b 1
 python scripts\fingerprint_coria_mxl.py

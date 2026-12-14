@@ -6,6 +6,33 @@ hide_page_list: true
 hide_section_list: true
 publicatiestatus: reviewable
 automatische_inhoud: false
+onderdelen:
+  - map: 02-eerste-antifoon
+    volgorde: 20
+    nummer: "2"
+    titel: "Eerste Dagelijkse Antifoon"
+    blad: hemelum/eerste-antifoon-weekdagen
+  - map: 07c-kondak-moeder-gods-toon-6
+    volgorde: 73
+    nummer: "07c"
+    titel: "Kondak H. Moeder Gods (toon 6)"
+    blad: hemelum/kondak-moeder-gods-toon-6
+    weergave: noten-vsa
+  - map: 07d-dialoog-met-diaken
+    volgorde: 74
+    nummer: "7d"
+    titel: "Dialoog met de Diaken"
+    blad: hemelum/dialoog-met-diaken
+  - map: 09a-prokimen
+    volgorde: 91
+    nummer: "9a"
+    titel: "Prokimen weekdagen (Kiev)"
+    blad: hemelum/prokimen-weekdagen
+  - map: 18-geloofsbelijdenis
+    volgorde: 180
+    nummer: "18"
+    titel: "Geloofsbelijdenis"
+    blad: hemelum/geloofsbelijdenis
 ---
 
 Liturgiemap voor **weekdagen**. Zondag staat in

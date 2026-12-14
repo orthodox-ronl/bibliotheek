@@ -453,6 +453,23 @@ met daaronder:
 Een wijziging in het blad komt daarna in alle koormappen die ernaar verwijzen,
 op het scherm en in de download.
 
+Je hoeft voor zo'n pagina ook geen eigen map te maken: een regel in de lijst
+`onderdelen` bovenaan de `_index.md` van de koormap is genoeg.
+
+```yaml
+onderdelen:
+  - map: 07d-dialoog-met-diaken
+    volgorde: 74
+    nummer: "7d"
+    titel: "Dialoog met de Diaken"
+    blad: hemelum/dialoog-met-diaken
+    nummer_op_blad: true
+```
+
+Verander je de lijst terwijl de site draait, typ dan in een tweede venster
+`python scripts\onderdelen.py`. De mappen die dan verschijnen zijn
+werkbestanden: daarin wijzig je niets.
+
 ## Voorbeelden in de site
 
 Proefslots die deze taal al gebruiken:

@@ -5,6 +5,8 @@ cd /d "%~dp0.."
 if /I "%~1"=="-h" goto usage
 if /I "%~1"=="--help" goto usage
 
+python scripts\onderdelen.py
+if errorlevel 1 exit /b 1
 python scripts\index_md_pdf.py %*
 exit /b %ERRORLEVEL%
 
