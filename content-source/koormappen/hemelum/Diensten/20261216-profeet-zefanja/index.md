@@ -10,6 +10,7 @@ automatische_inhoud: false
 ## Tropaar v.d. woensdag (t.1) (Nls en Ksl)
 {{< bieb id="tropaar/heer-red-uw-volk/hemelum" />}}
 ## Tropaar H. Nicolaas van Myra (T.4) (Nls en Ksl)
+{{< bieb id="tropaar/nikolaas-van-myra-toon-4/hemelum" />}}
 {{< tussenregel >}}Eer aan de Vader ...{{< /tussenregel >}}
 ## Kondak profeet Zefanja (T.4) (Nls)
 ::: vsa
