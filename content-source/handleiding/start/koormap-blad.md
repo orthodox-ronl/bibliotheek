@@ -105,6 +105,10 @@ het was. Het download-icoon volgt de keuze: `pdf.cmd` maakt daarvoor naast
 MuseScore-plaatjes staan niet meer op de site (behalve een handgemaakt
 print-blad, zoals bij de kleine intocht `zo-wk-mg`).
 
+De **inzetregel** (de beginnoten boven een stuk in VSA-notatie) staat in de
+download van de site, maar niet in een PDF die je zelf maakt. Wil je hem toch,
+gebruik dan `scripts\pdf.cmd <pad> --inzetregel`.
+
 #### Schrift: Latijns of Cyrillisch
 
 Een `.vsa` staat standaard in het schrift van de brontekst: Nederlands in
@@ -172,6 +176,13 @@ Een kort stuk (bijvoorbeeld een tropaar) is smaller dan de paginabreedte. Met
 
 Een stuk over de volle breedte verandert niet. Een andere waarde dan
 `links`, `midden` of `rechts` geeft een foutmelding.
+
+#### Oefenen bij een `::: vsa`-blok
+
+Op de site staan onder elk `::: vsa`-blok de knoppen **Beluister** en
+**Download .mxl**. Je hoeft daarvoor niets te doen: `serve` en de site maken de
+bestanden zelf uit de tekst van het blok. Staan de knoppen er niet, kijk dan in
+het venster van `serve` naar een regel die met `WAARSCHUWING` begint.
 
 #### `::: vsa`-blok: uitlijning en regelbreedte
 
@@ -303,6 +314,19 @@ met een fout.
 Gebruik geen `<h1 style=…>` en geen class-namen zoals
 `koormap-tussenkop`. Gewone Markdown-koppen (`#`, `##`) mag je gebruiken
 voor uitlegtekst; voor de bladtitel en rubrieken tussen partituren: `kop`.
+
+Voor een korte regel die moet opvallen, zoals «Eer aan de Vader ...», is er
+`tussenregel`: vet en iets groter, maar kleiner dan een `##`-kopje.
+
+```markdown
+{{</* tussenregel */>}}Eer aan de Vader ...{{</* /tussenregel */>}}
+```
+
+**Wat de download van Markdown kent:** koppen (`#`, `##`, `###`), gewone tekst
+(elke regel apart; een te lange regel breekt af) en `::: vsa`-blokken. Vet,
+schuin, links, lijsten, tabellen, citaten en streeplijnen kent de download
+**niet**: de tekens (`**`, `_`, `[..](..)`, `|`, `>`) komen letterlijk op het
+blad. Op de site werken ze wel.
 
 ### Witruimte tussen onderdelen
 

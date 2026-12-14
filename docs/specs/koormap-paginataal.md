@@ -102,6 +102,7 @@ normatief alleen de **extra** koormap-taal. Markdown-`#` / `##` mag voor
 | `bieb` … `/bieb` (blok)            | Uitvoeringsvorm als **context**; daarbinnen onderdelen zonder telkens `id` — zie §5.2.     |
 | Onderdelen (`titel`, `muziek`, …)  | Catalogusstukjes van de context-UV, of via `bieb id=…` met expliciet onderdeel — zie §5.3. |
 | `kop` … `/kop`                     | Bladtitel of rubriek: uitlijning en grootte — zie §6.                                      |
+| `tussenregel` … `/tussenregel`     | Korte opvallende regel tussen de stukken — zie §6.4.                                       |
 | `witruimte`                        | Extra verticale ruimte tussen onderdelen (web én pagina-PDF) — zie §7.                     |
 | `pdf-pagina`                       | In de **PDF van deze pagina**: nieuw A4-blad. Op het web geen bladscheiding — zie §8.      |
 | `pdf-bijelkaar` … `/pdf-bijelkaar` | In de PDF: streef naar **één** A4 voor de inhoud van het blok — zie §9.                    |
@@ -153,6 +154,10 @@ horen bij het **buitenste** `bieb … /bieb`-blok.
 | Context          | Onderdelen **zonder** eigen `id` (§5.3) verwijzen naar **deze** uitvoeringsvorm.  |
 | Meerdere blokken | Op één pagina mogen meerdere `bieb`-blokken staan, elk met eigen `id`.            |
 | Overige Markdown | Koppen, tekst en shortcodes die géén onderdeel zijn, blijven gewone paginainhoud. |
+
+Een blok zonder sluitende `/bieb` (meestal: de `/` in `/>}}` vergeten bij de
+korte vorm) is een fout: `pdf.cmd` stopt met regelnummer en oplossing. Tekst en
+shortcodes binnen `<!-- … -->` komen niet in de PDF.
 
 ### 5.3 Onderdelen (met of zonder `bieb`-prefix)
 
@@ -382,6 +387,36 @@ Typische rubriek tussen partituren (zoals “Toon 1”): `links` + `middel`.
 
 Markdown-`#` blijft toegestaan voor uitleg; voor bladlook: `kop`.
 `pdf.cmd` leest nog legacy HTML-`h1` en `#` als fallback.
+
+---
+
+### 6.4 `tussenregel` — korte opvallende regel
+
+```markdown
+{{< tussenregel >}}Eer aan de Vader ...{{< /tussenregel >}}
+```
+
+Voor een korte aanduiding tussen de stukken die moet opvallen. Vet en schuin, links, op
+scherm en in de PDF; groter dan de gewone tekst, kleiner dan een `##`-kop. Geen
+knoppen. Het is geen kop: de regel komt niet in een inhoudsopgave.
+
+### 6.5 Maten op een insteekblad
+
+Voor de PDF van een pagina in `koormappen/<koor>/Diensten/` gelden vaste maten
+(punten). Andere pagina's houden hun eigen opmaak.
+
+| Onderdeel | Maat |
+| --- | --- |
+| Bladkop (`kop` groot) | 21 |
+| `##`-kop, `kop` middel | 18, vet |
+| `tussenregel` | 17, vet en schuin |
+| Gezongen tekst in VSA-notatie | 16 |
+| `kop` klein | 13, vet |
+
+Boven elke kop en tussenregel komt vanzelf extra ruimte; `witruimte` is daar
+niet voor nodig. Een kop blijft bij het stuk eronder, en een stuk dat op één
+bladzijde past wordt niet gesplitst. Een stuk dat bij 16 punten te breed is, wordt zelf kleiner.
+Past een `pdf-bijelkaar`-blad niet op één A4, dan krimpt de muziek gelijk.
 
 ---
 

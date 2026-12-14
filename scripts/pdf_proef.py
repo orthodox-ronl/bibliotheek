@@ -15,7 +15,11 @@ Alleen lezen en tekenen; er wordt niets in de bronnen gewijzigd.
 
 from __future__ import annotations
 
+import os
 import re
+import shutil
+import subprocess
+import sys
 from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -191,6 +195,15 @@ def plaatje(vs: list[Variant], doel: Path, titel: str) -> Path:
         d.close()
     uit.close()
     return doel
+
+
+def openen(pad: Path) -> None:
+    """Toon het plaatje: in VS Code als tabblad, anders met het standaardprogramma."""
+    code = shutil.which("code") if os.environ.get("TERM_PROGRAM") == "vscode" else None
+    if code and subprocess.run([code, "-r", str(pad)], check=False).returncode == 0:
+        return
+    if sys.platform == "win32":
+        os.startfile(pad)  # noqa: S606 - eigen bestand
 
 
 def proef(md: Path, metingen: list[dict], doelmap: Path, alle: bool = False) -> Path | None:

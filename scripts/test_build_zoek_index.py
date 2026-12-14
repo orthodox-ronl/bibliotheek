@@ -130,3 +130,30 @@ def test_gemengde_taal_wordt_per_taal():
     assert talen("[nl, ksl]") == ["nl", "ksl"]
     assert talen("NL") == ["nl"]
     assert talen("") == []
+
+
+def test_datum_zoekwoorden_en_schrijfwijzen() -> None:
+    from build_zoek_index import datum_delen, datum_zoekwoorden
+
+    assert datum_delen("14 sep") == (14, 9)
+    assert datum_delen("8 sept") == (8, 9)
+    assert datum_delen("6 december") == (6, 12)
+    assert datum_delen("40 dagen na Pasen") is None
+    assert datum_zoekwoorden("14 sep") == "datum0914 14 september 14 sep"
+    assert datum_zoekwoorden("na Pasen") == "na Pasen"
+
+
+def test_gelegenheid_geldt_voor_alle_uitvoeringsvormen(tmp_path: Path) -> None:
+    from build_zoek_index import gelegenheden_van_variant
+
+    for uv, fm in (
+        ("a", "gelegenheid:\n- naam: Woensdag\n- naam: Kruisverheffing\n  datum: 14 sep\n"),
+        ("b", "gelegenheid: {naam: Kruisverheffing, datum: 14 september}\n"),
+        ("c", ""),
+    ):
+        (tmp_path / uv).mkdir()
+        (tmp_path / uv / f"{uv}.vsa").write_text(f"---\n{fm}---\n", encoding="utf-8")
+    assert gelegenheden_van_variant(tmp_path) == [
+        ("Woensdag", ""),
+        ("Kruisverheffing", "14 sep"),
+    ]
