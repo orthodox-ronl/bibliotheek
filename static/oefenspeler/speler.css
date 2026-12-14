@@ -89,10 +89,15 @@ main { max-width: 1100px; margin: 0 auto; padding: 10px 12px 40px; }
 .os-stap button[aria-disabled="true"] { opacity: .35; cursor: default; }
 .os-stap output { text-align: center; font-weight: 600; }
 .os-tussen { font-weight: 700; margin: 12px 0 0; }
+.os-stap.os-breed > span { grid-column: 1 / -1; }
+.os-stap.os-breed { grid-template-columns: 40px minmax(0, 1fr) 40px; }
+#stemmen { flex-wrap: wrap; }
+.os-nav > [data-menu] { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .os-rij .os-knop { padding: 8px 10px; }
 @media (max-width: 599px) {
   .os-nav { gap: 4px; }
   .os-nav > .os-knop { padding: 8px 8px; font-size: 14px; }
   .os-nav > .os-vraag { width: 36px; padding: 8px 0; }
+  #m-stem { max-width: 11.5em; }
   .os-paneel, #p-muziek, #p-opties { left: 0; width: 100%; }
 }

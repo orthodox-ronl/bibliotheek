@@ -102,3 +102,13 @@ oefenvoorbeeld staat hij met de hand gemaakt in `static/oefenspeler/voorbeeld/`.
 - Transliteratie: in een `.translit.mxl` telt elke partijgroep na de eerste,
   ook "(ksl)".
 - Oranje flits bij een oplichtende rust hersteld.
+
+## Stand na de vijfde ronde (2026-12-14)
+
+- Knoppen heten 'Oefenpartij', 'Weergave', 'Afspelen'; '+VSA' heet '+Streepjes'.
+- Onder 'Oefenpartij' regelt "Wie hoor ik het hardst?" de verhouding tussen de
+  eigen stem en de rest.
+- Instrumenten van Inzet erbij (opnamen uit `static/inzet-klanken`; orgel, fluit
+  en stemfluit nagemaakt in de browser).
+- Willekeurig aantal stemmen met willekeurige namen (dubbele namen genummerd).
+- Uitleg in gewone taal (je-vorm), zonder vaktermen waar dat kan.

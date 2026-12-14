@@ -30,7 +30,7 @@
       var boven = stapel[stapel.length - 1];
       if (m[1] !== undefined) boven.tekst += m[1];
       else if (m[2]) {
-        if (boven.naam !== m[2]) throw new Error("Geen geldige XML bij </" + m[2] + ">");
+        if (boven.naam !== m[2]) throw new Error("Het bestand is beschadigd.");
         stapel.pop();
       } else if (m[3]) {
         var el = { naam: m[3], attr: {}, kinderen: [], tekst: "" };
@@ -42,7 +42,7 @@
         if (!m[5]) stapel.push(el);
       } else if (m[6]) boven.tekst += ontcijfer(m[6]);
     }
-    if (stapel.length !== 1) throw new Error("Geen geldige XML: het bestand is niet af");
+    if (stapel.length !== 1) throw new Error("Het bestand is niet compleet.");
     return wortel;
   }
 
@@ -205,7 +205,8 @@
     return partij;
   }
 
-  /* Partituur met twee stemmen op een balk (SA of TB): splits in twee partijen. */
+  /* Meer stemmen op een balk: splits ze. Twee naamloze stemmen (partituurvorm)
+   * zijn S+A of T+B; anders krijgen ze de naam van de balk met een nummer. */
   function splitsStemmen(partij, nummer) {
     var nrs = [];
     partij.maten.forEach(function (m) {
@@ -213,11 +214,15 @@
         if (nrs.indexOf(n.stemnr) < 0) nrs.push(n.stemnr);
       });
     });
-    if (nrs.length < 2) return [metStem(partij)];
+    if (nrs.length < 2) {
+      if (!partij.stem.trim()) partij.stem = partij.naam = "Stem " + (nummer + 1);
+      return [metStem(partij)];
+    }
     nrs.sort();
     var sleutel = partij.maten[0] && partij.maten[0].sleutel;
     var laag = sleutel ? sleutel.teken === "F" : nummer > 0;
-    return nrs.slice(0, 2).map(function (nr, i) {
+    var satb = nrs.length === 2 && !partij.stem.trim();
+    return nrs.map(function (nr, i) {
       var deel = {
         id: partij.id + "-" + nr, naam: partij.naam, stem: partij.stem, groep: partij.groep,
         maten: partij.maten.map(function (m) {
@@ -226,7 +231,26 @@
           return kopie;
         }),
       };
-      return metStem(deel, (laag ? ["T", "B"] : ["S", "A"])[i]);
+      if (satb) return metStem(deel, (laag ? ["T", "B"] : ["S", "A"])[i]);
+      deel.stem = (partij.stem.trim() || "Stem") + " " + (i + 1);
+      deel.naam = deel.groep ? deel.stem + " (" + deel.groep + ")" : deel.stem;
+      return metStem(deel);
+    });
+  }
+
+  /* Twee keer "Sopraan" (S1 en S2 bij VSA-tooling) wordt "Sopraan 1" en "Sopraan 2". */
+  function nummerDubbele(partijen) {
+    var aantal = {};
+    function sleutel(p) { return p.groep + "|" + p.stem; }
+    partijen.forEach(function (p) { aantal[sleutel(p)] = (aantal[sleutel(p)] || 0) + 1; });
+    var teller = {};
+    partijen.forEach(function (p) {
+      var k = sleutel(p);
+      if (aantal[k] < 2) return;
+      var nr = (teller[k] = (teller[k] || 0) + 1);
+      p.stem += " " + nr;
+      if (p.letter) p.letter += nr;
+      p.naam = p.groep ? p.stem + " (" + p.groep + ")" : p.stem;
     });
   }
 
@@ -319,10 +343,10 @@
   function leesStuk(xml) {
     var wortel = leesXml(xml);
     var score = kind(wortel, "score-partwise");
-    if (!score) throw new Error("Dit is geen MusicXML-partituur (score-partwise ontbreekt).");
+    if (!score) throw new Error("Dit is geen muziekbestand dat de speler kan lezen.");
     var namen = {};
     alle(kind(score, "part-list"), "score-part").forEach(function (p) {
-      namen[p.attr.id] = waarde(p, "part-name") || p.attr.id;
+      namen[p.attr.id] = waarde(p, "part-name"); /* kan leeg zijn */
     });
     var partijen = [];
     alle(score, "part").forEach(function (part, nummer) {
@@ -339,7 +363,8 @@
       var partij = { id: part.attr.id, naam: naam, stem: delen.stem, groep: delen.groep, maten: maten };
       partijen.push.apply(partijen, splitsStemmen(partij, nummer));
     });
-    if (!partijen.length) throw new Error("In dit bestand staat geen enkele partij.");
+    if (!partijen.length) throw new Error("In dit bestand staat geen muziek.");
+    nummerDubbele(partijen);
     /* Tempo, woorden en sprongtekens staan alleen bij de eerste partij: geef ze door. */
     partijen.slice(1).forEach(function (p) {
       p.maten.forEach(function (m, i) {

@@ -239,10 +239,9 @@ def proefpagina(mappen: list[Path], root: Path = ROOT) -> str:
             lijst.append(item)
     if not lijst:
         raise SystemExit("Geen .mxl-bestanden gevonden in de opgegeven mappen.")
-    piano = root / "static" / "inzet-klanken" / "salamander-grand-piano"
     klanken = {
-        f"salamander-grand-piano/{p.name}": base64.b64encode(p.read_bytes()).decode("ascii")
-        for p in sorted(piano.glob("*.mp3"))
+        f"{p.parent.name}/{p.name}": base64.b64encode(p.read_bytes()).decode("ascii")
+        for p in sorted((root / "static" / "inzet-klanken").glob("*/*.mp3"))
     }
     html = (root / SPELER / "index.html").read_text(encoding="utf-8")
     css = (root / SPELER / "speler.css").read_text(encoding="utf-8")

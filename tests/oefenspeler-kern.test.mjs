@@ -160,6 +160,24 @@ test("in een .translit-bestand telt elke andere partijgroep, ook (ksl)", () => {
   assert.deepEqual(Kern.translitKaart(Kern.leesStuk(xml)), {});
 });
 
+test("willekeurige stemnamen en aantallen blijven allemaal apart", () => {
+  const namen = ["Soprano", "Soprano", "Zeep (noot)", "Bas (noot)"];
+  const xml = `<?xml version="1.0"?><score-partwise><part-list>` +
+    namen.map((n, i) => `<score-part id="P${i}"><part-name>${n}</part-name></score-part>`).join("") +
+    `</part-list>` +
+    namen.map((n, i) => `<part id="P${i}">${maat(div + noot("C", 2))}</part>`).join("") +
+    `</score-partwise>`;
+  const p = Kern.leesStuk(xml).partijen;
+  assert.deepEqual(p.map((x) => [x.stem, x.letter]),
+    [["Sopraan 1", "S1"], ["Sopraan 2", "S2"], ["Zeep", ""], ["Bas", "B"]]);
+});
+
+test("drie stemmen op een balk gaan niet verloren", () => {
+  const v = (step, nr) => noot(step, 2, `<voice>${nr}</voice>`) + "<backup><duration>2</duration></backup>";
+  const s = Kern.leesStuk(stuk(maat(div + v("C", 1) + v("E", 2) + v("G", 3)), "Koor"));
+  assert.deepEqual(s.partijen.map((x) => x.stem), ["Koor 1", "Koor 2", "Koor 3"]);
+});
+
 test("een keten verbonden noten wordt een noot, zoals in de partituur", () => {
   const n = (duur, tie) => noot("C", duur, tie.map((x) => `<tie type="${x}"/>`).join(""));
   const s = Kern.leesStuk(stuk(maat(div +

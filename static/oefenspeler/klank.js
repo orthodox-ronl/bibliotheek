@@ -1,12 +1,18 @@
 /*
- * Oefenspeler, geluid (Web Audio). De piano is dezelfde opname als bij Inzet
- * (static/inzet-klanken, keuze van de opname via static/js/inzet-kern.js); de
- * andere klanken maakt de browser zelf.
+ * Oefenspeler, geluid (Web Audio). Dezelfde instrumenten als bij Inzet: de
+ * opnamen komen uit static/inzet-klanken (keuze via static/js/inzet-kern.js),
+ * orgel, fluit en stemfluit maakt de browser zelf (zelfde boventonen als in
+ * static/js/inzet.js). Daarnaast enkele eenvoudige klanken.
  */
 (function () {
   "use strict";
 
   var GOLVEN = { sine: 0.42, triangle: 0.36, square: 0.13, sawtooth: 0.15 };
+  var BOVENTONEN = {
+    orgel: { volume: 0.4, sterkte: [0, 1, 0.5, 0.3, 0.15, 0.08] },
+    fluit: { volume: 0.48, sterkte: [0, 1, 0.12, 0.05] },
+    stemfluit: { volume: 0.32, sterkte: [0, 1, 0.8, 0.75, 0.6, 0.5, 0.4, 0.3, 0.22, 0.16, 0.1] },
+  };
 
   function maak(context, laadOpname) {
     var buffers = {};
@@ -23,12 +29,15 @@
     pan.connect(hoofd);
     anderen.connect(hoofd);
 
-    function opname(midi) {
-      return window.__inzetKern.opname("piano", midi);
+    var golven = {};
+
+    function opname(klank, midi) {
+      return window.__inzetKern.opname(klank, midi); /* null: geen opname */
     }
 
-    function haal(midi) {
-      var o = opname(midi);
+    function haal(klank, midi) {
+      var o = opname(klank, midi);
+      if (!o) return Promise.resolve();
       if (!buffers[o.bestand]) {
         buffers[o.bestand] = laadOpname(o.bestand)
           .then(function (data) {
@@ -50,9 +59,9 @@
     function speel(midi, begin, duur, klank, isEigen) {
       var bron;
       var sterkte;
-      var piano = klank === "piano";
-      if (piano) {
-        var o = opname(midi);
+      var o = opname(klank, midi);
+      var boven = BOVENTONEN[klank];
+      if (o) {
         var b = buffers[o.bestand] && buffers[o.bestand].klaar;
         if (!b) return;
         bron = context.createBufferSource();
@@ -61,14 +70,18 @@
         sterkte = 0.45 / o.piek;
       } else {
         bron = context.createOscillator();
-        bron.type = klank;
+        if (boven) {
+          golven[klank] = golven[klank] || context.createPeriodicWave(
+            new Float32Array(boven.sterkte.length), new Float32Array(boven.sterkte));
+          bron.setPeriodicWave(golven[klank]);
+        } else bron.type = klank;
         bron.frequency.value = 440 * Math.pow(2, (midi - 69) / 12);
-        sterkte = GOLVEN[klank];
+        sterkte = boven ? boven.volume : GOLVEN[klank];
       }
       var g = context.createGain();
       var slot = begin + Math.max(duur - 0.03, 0.05); /* los van de volgende noot */
       g.gain.setValueAtTime(0, begin);
-      g.gain.linearRampToValueAtTime(sterkte, begin + (piano ? 0.003 : 0.02));
+      g.gain.linearRampToValueAtTime(sterkte, begin + (o ? 0.003 : 0.02));
       g.gain.setValueAtTime(sterkte, Math.max(begin + 0.025, slot - 0.04));
       g.gain.linearRampToValueAtTime(0, slot + 0.03);
       bron.connect(g);
@@ -84,8 +97,9 @@
     }
 
     return {
-      laad: function (midis) {
-        return Promise.all(midis.map(haal));
+      /* tonen: [[instrument, midi]] */
+      laad: function (tonen) {
+        return Promise.all(tonen.map(function (t) { return haal(t[0], t[1]); }));
       },
       speel: speel,
       stil: function () {
