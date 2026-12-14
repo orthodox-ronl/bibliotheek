@@ -367,7 +367,8 @@
         var rijen = opties.tekstRegels(0).length || 1;
         var tekens = regel.some(function (s) { return maten[s.mi].segno || maten[s.mi].coda; });
         var sterktes = !!wig || regel.some(function (s) { return maten[s.mi].dyn.length || maten[s.mi].wiggen.length; });
-        var top = 8 + (sterktes ? 24 : 0) + (tekens ? 12 : 0) + woordregels * 15 + (slotNr || regel.some(function (s) { return maten[s.mi].slotStart; }) ? 16 : 0);
+        var keer = regel.some(function (s) { return maten[s.mi].herhaalEind > 2; });
+        var top = 8 + (keer ? 28 : 0) + (sterktes ? 24 : 0) + (tekens ? 12 : 0) + woordregels * 15 + (slotNr || regel.some(function (s) { return maten[s.mi].slotStart; }) ? 16 : 0);
         var yy = top;
         var balken = bereik.map(function (br, b) {
           yy += Math.max(3, (br[1] - 8) / 2 + 3) * SS;
@@ -535,9 +536,10 @@
           if (stuk.eind) {
             sterkteTot(maat.duur, x);
             if (maat.herhaalEind > 2)
-              el("text", { x: x + 8, y: boven - 6, "class": "ob-keer", "text-anchor": "end" }, svg).textContent = maat.herhaalEind + "\u00d7";
+              el("text", { x: x + 2, y: boven - 24, "class": "ob-keer", "text-anchor": "end" }, svg).textContent = maat.herhaalEind + "\u00d7";
             x += 14;
-            var stijl = maat.rechts || "regular";
+            /* een herhaalteken heeft altijd een dunne en een dikke streep */
+            var stijl = maat.herhaalEind ? "light-heavy" : maat.rechts || "regular";
             maatstreep(svg, stijl, Math.min(x - 4, W - 4), boven, onder);
             if (maat.herhaalEind) balken.forEach(function (b) {
               teken(svg, "repeatDot", Math.min(x - 4, W - 4) - 14, y(b, 3));
