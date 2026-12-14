@@ -453,13 +453,15 @@
       .map(function (n) { return n.tekst; });
   }
 
-  function translitKaart(stuk) {
+  /* bestand: het stuk komt uit een .translit.mxl; dan is elke partijgroep na de
+   * eerste een omschrijving, hoe VSA-tooling haar ook noemt ("nl, cyrl", "ksl"). */
+  function translitKaart(stuk, bestand) {
     var uit = {};
+    var eerste = stuk.partijen.length ? stuk.partijen[0].groep : "";
     stuk.partijen.forEach(function (p) {
-      var soort = /,\s*(cyrl|latn)\b/i.exec(p.groep);
+      if (bestand ? p.groep === eerste : !/,\s*(cyrl|latn)\b/i.test(p.groep)) return;
+      var taal = bestand ? eerste : p.groep.split(",")[0];
       /* de richting volgt per maat uit de tekst: Cyrillisch gaat naar Latijns en andersom */
-      if (!soort) return;
-      var taal = p.groep.split(",")[0];
       var bron = stuk.partijen.filter(function (q) {
         return q.groep === taal && q.stem === p.stem;
       })[0];

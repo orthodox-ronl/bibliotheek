@@ -32,6 +32,7 @@
   var merk = null;
   var gedempt = false;
   var meeluisteren = false;
+  var anderenGedempt = false;
   var instel;
   var keuze = { stem: "", zicht: "", cyrl: false, latn: false, vsa: false };
   try { Object.assign(keuze, JSON.parse(window.localStorage.getItem(KEUZE)) || {}); } catch (e) { /* geen opslag */ }
@@ -41,6 +42,10 @@
   var stemmen = []; /* de partijen die samen klinken */
   var weg = []; /* stukken van de route: {stap, tot, label} */
 
+  function meng() {
+    if (klank) klank.meng(instel, !gedempt || meeluisteren, !anderenGedempt);
+  }
+
   function onthoud() {
     try { window.localStorage.setItem(KEUZE, JSON.stringify(keuze)); } catch (e) { /* geen opslag */ }
   }
@@ -49,7 +54,7 @@
     var laag = stuk && /^(t|b)/i.test(stuk.partijen[gekozen].stem);
     return {
       eigen: 90, anderen: 35, klank: laag ? "square" : "triangle", klankAnderen: "piano", tempo: 100,
-      transpose: 0, stereo: 0, echo: 0, volume: 80, vibrato: 0, octaaf: 0,
+      transpose: 0, stereo: 0, volume: 80, octaaf: 0,
     };
   }
 
@@ -111,7 +116,7 @@
     vsa = vsaData || null;
     stuk = Kern.leesStuk(xml);
     translit = Kern.translitKaart(stuk);
-    if (translitXml) Object.assign(translit, Kern.translitKaart(Kern.leesStuk(translitXml)));
+    if (translitXml) Object.assign(translit, Kern.translitKaart(Kern.leesStuk(translitXml), true));
     meld("");
     $("titel").textContent = stuk.titel;
     document.title = stuk.titel + " - oefenen";
@@ -210,7 +215,7 @@
     if (pos >= plan.duur - 0.01) pos = 0;
     var mijn = ++bezig;
     zetSpeelt(true);
-    klank.meng(instel, !gedempt || meeluisteren);
+    meng();
     klank.laad(nodigeTonen()).then(
       function () {
         if (mijn !== bezig) return;
@@ -285,7 +290,7 @@
     pos = 0;
     merk = null;
     gedempt = false;
-    $("naar-merk").disabled = true;
+    anderenGedempt = false;
     scherm("speler");
     $("bron").textContent = stuk.bron ? "bron: " + stuk.bron : "";
     $("plek").max = String(plan.duur);
@@ -294,6 +299,7 @@
     maakBalk();
     toonInstel();
     toonDemp();
+    toonDempAnderen();
     teken();
   }
 
@@ -313,7 +319,7 @@
     toonKnoppen();
     maakBalk();
     toonInstel();
-    if (klank) klank.meng(instel, !gedempt || meeluisteren);
+    meng();
     teken();
     if (door) start();
   }
@@ -336,7 +342,11 @@
 
   function toonKnoppen() {
     var alleen = stemmen.length < 2;
-    ["stemmen", "zichtgroep", "demp", "rij-anderen"].forEach(function (id) { $(id).hidden = alleen; });
+    document.querySelectorAll("[data-meerstemmig]").forEach(function (e) { e.hidden = alleen; });
+    $("demp").hidden = alleen;
+    var eigenNaam = stuk.partijen[gekozen].naam || "";
+    $("m-stem").textContent = alleen || !stuk.partijen[gekozen].letter ? "Mijn stem" : "Mijn stem (" + stuk.partijen[gekozen].letter + ")";
+    $("m-stem").setAttribute("aria-label", "Mijn stem: " + eigenNaam);
     var doos = $("stemmen");
     doos.textContent = "";
     stemmen.forEach(function (i) {
@@ -378,13 +388,31 @@
     var maat = tekstVan(mi);
     var noten = maat ? maat.noten.filter(function (n) { return n.tekst && !n.akkoord; }) : [];
     var bron = Kern.vsaBij(vsa, noten.map(function (n) { return n.tekst; }));
+    /* elke positie van een melisma hoort bij een eigen noot van de melodie */
+    var melodie = stuk.partijen[stemmen[0]].maten[mi];
+    function merken(i, v) {
+      if (!v || !(v.hoog || v.lang)) return null;
+      var hoog = v.hoog.split("&");
+      var lang = v.lang.split("&");
+      var aantal = Math.max(hoog.length, lang.length);
+      var van = noten[i].q;
+      var tot = i + 1 < noten.length ? noten[i + 1].q : maat.duur;
+      var plekken = (melodie ? melodie.noten : []).filter(function (n) {
+        return !n.rust && !n.akkoord && n.q >= van - 1e-4 && n.q < tot - 1e-4;
+      }).map(function (n) { return n.q; });
+      if (plekken.length !== aantal) {
+        plekken = [];
+        for (var k = 0; k < aantal; k++) plekken.push(van + ((tot - van) * k) / aantal);
+      }
+      return plekken.map(function (q, k) { return { q: q, hoog: hoog[k] || "", lang: lang[k] || "" }; });
+    }
     function rij(teksten) {
       return noten.map(function (n, i) {
         var v = bron[i];
         var streep = v ? v.woordverder : n.lettergreep === "begin" || n.lettergreep === "middle";
         return {
           q: n.q, tekst: teksten[i] ? teksten[i] + (streep ? "-" : "") : "",
-          hoog: v && v.hoog, lang: v && v.lang, strofe: v && v.regeleind,
+          merken: merken(i, v), strofe: v && v.regeleind,
         };
       });
     }
@@ -415,6 +443,7 @@
       balken: balken,
       tekstRegels: tekstRegels,
       vsa: !!(vsa && keuze.vsa),
+      wisMerk: wisMerk,
       tik: function (mi, q) {
         /* de eerstvolgende keer dat deze maat klinkt, anders de eerste */
         var vanaf = plan.plaats(nu()).stap;
@@ -427,6 +456,34 @@
         spring(seg[i].t + (deel ? (q / deel) * seg[i].duur : 0));
       },
     });
+    toonMerk();
+  }
+
+  /* ---- markering ---- */
+
+  function toonMerk() {
+    $("naar-merk").disabled = merk === null;
+    $("wis-merk").hidden = merk === null;
+    if (!balk) return;
+    var p = merk === null ? null : plan.plaats(merk + 0.001);
+    balk.markeer(p && [p.maat, p.binnen]);
+  }
+
+  /* Aan het begin van de noot die nu bij de eigen stem klinkt. */
+  function zetMerk() {
+    var t = nu();
+    var begin = plan.segmenten[plan.plaats(t).stap].t;
+    var eigen = plan.stemmen.filter(function (s) { return s.partij === gekozen; })[0];
+    eigen.noten.forEach(function (n) {
+      if (n.t <= t + 0.001 && t < n.t + n.duur - 0.001) t = Math.max(n.t, begin);
+    });
+    merk = t;
+    toonMerk();
+  }
+
+  function wisMerk() {
+    merk = null;
+    toonMerk();
   }
 
   /* ---- de weg door het stuk (herhaling, slot, D.S.) ---- */
@@ -475,17 +532,93 @@
     });
   }
 
+  /* Trapsgewijze keuzes: -, waarde, +, zoals bij Inzet. */
+  function volume(v) { return v + "%"; }
+  var STAPPEN = {
+    tempo: { min: 30, max: 170, stap: 5, tekst: volume },
+    transpose: { min: -4, max: 4, stap: 1, tekst: function (v) {
+      return v ? (v > 0 ? "+" : "\u2212") + ["\u00bd", "1", "1\u00bd", "2"][Math.abs(v) - 1] + " toon" : "gelijk";
+    } },
+    volume: { min: 0, max: 100, stap: 10, tekst: volume },
+    eigen: { min: 0, max: 100, stap: 10, tekst: volume },
+    anderen: { min: 0, max: 100, stap: 10, tekst: volume },
+    octaaf: { min: -12, max: 12, stap: 12, tekst: function (v) {
+      return v ? (v > 0 ? "1 hoger" : "1 lager") : "gelijk";
+    } },
+    stereo: { min: -100, max: 100, stap: 25, tekst: function (v) {
+      return v ? (v > 0 ? "rechts " : "links ") + Math.abs(v) : "midden";
+    } },
+  };
+  var OPNIEUW = { tempo: 1, klank: 1, klankAnderen: 1, transpose: 1, octaaf: 1 };
+  var KLANKEN = [["piano", "Piano"], ["sine", "Zacht"], ["triangle", "Helder"], ["square", "Duidelijk"], ["sawtooth", "Scherp"]];
+
   function toonInstel() {
-    document.querySelectorAll("[data-s]").forEach(function (v) {
-      v.value = String(instel[v.getAttribute("data-s")]);
+    document.querySelectorAll("select[data-s]").forEach(function (v) {
+      v.value = instel[v.getAttribute("data-s")];
     });
-    $("tempo-uit").textContent = instel.tempo + "%";
+    document.querySelectorAll("[data-stap]").forEach(function (doos) {
+      var naam = doos.getAttribute("data-stap");
+      var def = STAPPEN[naam];
+      doos.querySelector("output").textContent = def.tekst(instel[naam]);
+      doos.querySelector("[data-min]").setAttribute("aria-disabled", String(instel[naam] <= def.min));
+      doos.querySelector("[data-plus]").setAttribute("aria-disabled", String(instel[naam] >= def.max));
+    });
   }
+
+  function zetInstel(naam, waarde) {
+    var t = nu(); /* eerst: tempo() verandert hieronder */
+    var door = $("start").getAttribute("aria-pressed") === "true";
+    if (OPNIEUW[naam]) {
+      stopSpelen();
+      pos = t;
+    }
+    instel[naam] = waarde;
+    try { window.localStorage.setItem(OPSLAG, JSON.stringify(instel)); } catch (e) { /* geen opslag */ }
+    toonInstel();
+    meng();
+    if (door && OPNIEUW[naam]) start();
+  }
+
+  document.querySelectorAll("[data-stap]").forEach(function (doos) {
+    var naam = doos.getAttribute("data-stap");
+    var def = STAPPEN[naam];
+    var titel = doos.querySelector("span").textContent;
+    function knop(teken, richting, attr, label) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = teken;
+      b.setAttribute(attr, "");
+      b.setAttribute("aria-label", titel + " " + label);
+      b.addEventListener("click", function () {
+        var v = Math.max(def.min, Math.min(def.max, instel[naam] + richting * def.stap));
+        if (v !== instel[naam]) zetInstel(naam, v);
+      });
+      doos.appendChild(b);
+    }
+    knop("\u2212", -1, "data-min", "lager");
+    doos.appendChild(document.createElement("output"));
+    knop("+", 1, "data-plus", "hoger");
+  });
+  document.querySelectorAll("select[data-s]").forEach(function (v) {
+    KLANKEN.forEach(function (k) {
+      var o = document.createElement("option");
+      o.value = k[0];
+      o.textContent = k[1];
+      v.appendChild(o);
+    });
+    v.addEventListener("change", function () { zetInstel(v.getAttribute("data-s"), v.value); });
+  });
 
   function toonDemp() {
     $("demp").setAttribute("aria-pressed", gedempt ? "true" : "false");
     $("demp").textContent = gedempt ? "Eigen stem gedempt" : "Eigen stem dempen";
-    if (klank) klank.meng(instel, !gedempt || meeluisteren);
+    meng();
+  }
+
+  function toonDempAnderen() {
+    $("demp-anderen").setAttribute("aria-pressed", anderenGedempt ? "true" : "false");
+    $("demp-anderen").textContent = anderenGedempt ? "Andere stemmen gedempt" : "Andere stemmen dempen";
+    meng();
   }
 
   function wisselDemp() {
@@ -526,49 +659,34 @@
     teken();
   });
   $("begin").addEventListener("click", function () { spring(0); });
-  $("merk").addEventListener("click", function () {
-    merk = nu();
-    $("naar-merk").disabled = false;
-  });
+  $("merk").addEventListener("click", zetMerk);
   $("naar-merk").addEventListener("click", function () { if (merk !== null) spring(merk); });
+  $("wis-merk").addEventListener("click", wisMerk);
+  $("demp-anderen").addEventListener("click", function () {
+    anderenGedempt = !anderenGedempt;
+    toonDempAnderen();
+  });
 
-  function klap(knop, doos) {
-    $(knop).addEventListener("click", function () {
-      var open = $(doos).hidden;
-      $(doos).hidden = !open;
-      $(knop).setAttribute("aria-expanded", open ? "true" : "false");
+  /* ---- de drie menu's ---- */
+
+  var menuKnoppen = document.querySelectorAll("[data-menu]");
+  function openMenu(welk) {
+    menuKnoppen.forEach(function (b) {
+      var open = b === welk;
+      b.setAttribute("aria-expanded", open ? "true" : "false");
+      $(b.getAttribute("data-menu")).hidden = !open;
     });
   }
-  klap("instellingen", "paneel");
-  klap("meer-knop", "meer");
-
-  var toon = document.querySelector('[data-s="transpose"]');
-  [4, 3, 2, 1, 0, -1, -2, -3, -4].forEach(function (n) {
-    var o = document.createElement("option");
-    o.value = String(n);
-    o.textContent = n === 0 ? "-" :
-      Math.abs(n) + (Math.abs(n) === 1 ? " halve toon " : " halve tonen ") + (n > 0 ? "hoger" : "lager");
-    toon.appendChild(o);
-  });
-
-  var OPNIEUW = { klank: 1, klankAnderen: 1, transpose: 1, octaaf: 1 };
-  document.querySelectorAll("[data-s]").forEach(function (v) {
-    var naam = v.getAttribute("data-s");
-    v.addEventListener("input", function () {
-      var t = nu(); /* eerst: tempo() verandert hieronder */
-      var waarde = /^klank/.test(naam) ? v.value : Number(v.value);
-      var door = $("start").getAttribute("aria-pressed") === "true";
-      if (naam === "tempo" || OPNIEUW[naam]) {
-        stopSpelen();
-        pos = t;
-      }
-      instel[naam] = waarde;
-      try { window.localStorage.setItem(OPSLAG, JSON.stringify(instel)); } catch (e) { /* geen opslag */ }
-      $("tempo-uit").textContent = instel.tempo + "%";
-      if (klank) klank.meng(instel, !gedempt || meeluisteren);
-      if (door && (naam === "tempo" || OPNIEUW[naam])) start();
+  menuKnoppen.forEach(function (b) {
+    b.addEventListener("click", function () {
+      openMenu(b.getAttribute("aria-expanded") === "true" ? null : b);
     });
   });
+  /* tik ernaast sluit het menu (vóór de knop zelf reageert, die zichzelf kan vervangen) */
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest(".os-nav, #ballon, #handleiding")) openMenu(null);
+  }, true);
+
   $("herstel").addEventListener("click", function () {
     try { window.localStorage.removeItem(OPSLAG); } catch (e) { /* geen opslag */ }
     var t = nu();
@@ -577,7 +695,7 @@
     pos = t;
     instel = standaard();
     toonInstel();
-    if (klank) klank.meng(instel, !gedempt || meeluisteren);
+    meng();
     if (door) start();
   });
 
@@ -592,6 +710,7 @@
       e.preventDefault();
       $(knop).click();
     } else if (e.key === "Escape") {
+      openMenu(null);
       stopSpelen();
       teken();
     } else if (e.key === "s") wisselDemp();
@@ -629,6 +748,7 @@
     teken();
   });
   $("handknop").addEventListener("click", function () {
+    openMenu(null);
     $("handleiding").hidden = !$("handleiding").hidden;
     if (!$("handleiding").hidden) $("handleiding").scrollIntoView({ behavior: "smooth" });
   });
@@ -702,6 +822,8 @@
       zetVraag(!vraag);
       if (vraag) toonUitleg(knop);
       else sluitUitleg();
+    } else if (vraag && knop && knop.hasAttribute("data-menu")) {
+      toonUitleg(knop); /* het menu gaat ook open, om de knoppen erin te kunnen vragen */
     } else if (vraag && knop) {
       e.stopPropagation();
       e.preventDefault();

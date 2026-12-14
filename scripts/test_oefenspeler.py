@@ -32,6 +32,14 @@ def test_stukken_en_proefpagina():
     assert "<script src=" not in html and 'href="speler.css"' not in html
 
 
+def test_vsa_posities_van_een_melisma_blijven_gescheiden(tmp_path):
+    pytest.importorskip("vsa")
+    bron = tmp_path / "a.vsa"
+    bron.write_text("{-&\\red_&_}{/den_}\n", encoding="utf-8")
+    grepen = oefenspeler.vsa_gegevens(bron)["lettergrepen"]
+    assert [(g["t"], g["hoog"], g["lang"]) for g in grepen] == [("red", "-&\\", "_&_"), ("den", "/", "_")]
+
+
 def test_kern_in_node():
     node = shutil.which("node")
     if not node:

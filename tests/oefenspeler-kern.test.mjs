@@ -145,9 +145,19 @@ test("D.C. al Coda springt naar de coda", () => {
 });
 
 test("transliteratie past ook op de partituurvorm", () => {
-  const kaart = Kern.translitKaart(voorbeeld("trisagion-8a-slav-blad.translit.musicxml"));
+  const kaart = Kern.translitKaart(voorbeeld("trisagion-8a-slav-blad.translit.musicxml"), true);
   const blad = voorbeeld("trisagion-8a-slav-blad.musicxml");
   assert.ok(kaart.cyrl[Kern.lettergrepen(blad.partijen[0].maten[0]).join("|")]);
+});
+
+test("in een .translit-bestand telt elke andere partijgroep, ook (ksl)", () => {
+  const lyric = (t) => maat(div + noot("C", 2, `<lyric><syllabic>single</syllabic><text>${t}</text></lyric>`));
+  const xml = `<?xml version="1.0"?><score-partwise><part-list>` +
+    `<score-part id="P1"><part-name>Soprano (nl)</part-name></score-part>` +
+    `<score-part id="P2"><part-name>Soprano (ksl)</part-name></score-part></part-list>` +
+    `<part id="P1">${lyric("Heer")}</part><part id="P2">${lyric("Хеер")}</part></score-partwise>`;
+  assert.deepEqual(Kern.translitKaart(Kern.leesStuk(xml), true), { cyrl: { Heer: ["Хеер"] } });
+  assert.deepEqual(Kern.translitKaart(Kern.leesStuk(xml)), {});
 });
 
 test("een keten verbonden noten wordt een noot, zoals in de partituur", () => {

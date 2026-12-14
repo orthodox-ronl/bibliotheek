@@ -113,8 +113,8 @@ def vsa_gegevens(pad: Path) -> dict[str, object] | None:
             grepen.append({
                 "t": deel,
                 "om": om[k],
-                "hoog": "".join(node.height_modifier) if scope else "",
-                "lang": "".join(node.length_modifier) if scope else "",
+                "hoog": "&".join(node.height_modifier) if scope else "",
+                "lang": "&".join(node.length_modifier) if scope else "",
                 "woordverder": False,
                 "regeleind": False,
             })

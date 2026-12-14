@@ -25,7 +25,7 @@
   function teken(ouder, naam, x, y) {
     var g = T[naam];
     var s = SS / 250;
-    el("path", { d: g[0], transform: "translate(" + x + " " + y + ") scale(" + s + " " + -s + ")" }, ouder);
+    el("path", { d: g[0], "class": "ob-glyf", transform: "translate(" + x + " " + y + ") scale(" + s + " " + -s + ")" }, ouder);
     return (g[3] - g[1]) * s;
   }
 
@@ -126,27 +126,40 @@
     }, ouder);
   }
 
-  /* VSA-tekens bij een lettergreep: hoogte erboven, lengte eronder. */
-  function vsaTekens(ouder, t, x, y, breed) {
-    (t.hoog ? t.hoog.split("&") : []).forEach(function (deel, i, alle) {
-      var mx = x - breed / 2 + (breed * (i + 0.5)) / alle.length;
-      for (var k = 0; k < deel.length; k++) {
-        var my = y - 17 - k * 4;
-        var op = deel[k] === "/" ? -3 : deel[k] === "\\" ? 3 : 0;
-        lijn(ouder, mx - 5, my - op, mx + 5, my + op, 1.4);
-      }
-    });
-    (t.lang ? t.lang.split("&") : []).forEach(function (deel, i, alle) {
-      var w = Math.max(8, breed / alle.length - 2);
-      var mx = x - breed / 2 + (breed * (i + 0.5)) / alle.length;
-      var streep = 0;
-      for (var k = 0; k < deel.length; k++) {
-        if (deel[k] === ".") el("circle", { cx: mx + w / 2 + 3, cy: y + 5 + (streep - 1) * 3, r: 1.6, "class": "ob-lang" }, ouder);
-        else if (deel[k] === "~")
-          el("path", { d: "M" + (mx - w / 2) + " " + (y + 5) + " q" + w / 4 + " -4 " + w / 2 + " 0 t" + w / 2 + " 0", "class": "ob-lang ob-open" }, ouder);
-        else el("line", { x1: mx - w / 2, x2: mx + w / 2, y1: y + 4 + streep * 3, y2: y + 4 + streep++ * 3, "class": "ob-lang" }, ouder);
-      }
-    });
+  /* VSA-tekens van een positie, getekend zoals VSA-tooling dat doet
+   * (svg_glyphs.py): hoogte erboven, lengte eronder. "~" en "-" als lengte en
+   * "~" als hoogte tekenen niets. */
+  function vsaTeken(ouder, hoog, lang, x, y) {
+    var by = y - 17;
+    var voor = "";
+    if (hoog.length > 1 && "#\u266F+b\u266D".indexOf(hoog[0]) >= 0) {
+      voor = hoog[0] === "b" || hoog[0] === "\u266D" ? "\u266D" : "+";
+      hoog = hoog.slice(1);
+    }
+    var getal = /^[\/\\](\d+)$/.exec(hoog);
+    var aantal = getal ? 1 : /^(\/+|\\+)$/.test(hoog) ? hoog.length : 0;
+    if (hoog === "-") lijn(ouder, x - 5, by, x + 5, by, 1.2);
+    for (var k = 0; k < aantal; k++) {
+      var helling = hoog[0] === "/" ? 2.4 : -2.4;
+      lijn(ouder, x - 5, by - k * 4.5 + helling, x + 5, by - k * 4.5 - helling, 1.2);
+    }
+    if (getal) el("text", { x: x + 7, y: by + 4, "class": "ob-octaaf" }, ouder).textContent = getal[1];
+    if (voor) el("text", { x: x - 7, y: by + 4, "class": "ob-octaaf", "text-anchor": "end" }, ouder).textContent = voor;
+
+    var ly = y + 5;
+    function streep(tot, rij) {
+      el("line", { x1: x - 6, x2: tot, y1: ly + rij * 4, y2: ly + rij * 4, "class": "ob-lang" }, ouder);
+    }
+    if (lang === "-." || lang === "~.") streep(x, 0);
+    else if (lang === "_.") {
+      streep(x + 6, 0);
+      streep(x, 1); /* de punt: een halve streep eronder */
+    } else if (/^_+$/.test(lang)) {
+      for (var l = 0; l < lang.length; l++) streep(x + 6, l);
+    } else if (/^\.+$/.test(lang)) {
+      for (var p = 0; p < lang.length; p++)
+        el("circle", { cx: x, cy: ly + p * 4, r: 1.8, "class": "ob-lang" }, ouder);
+    }
   }
 
   function maatstreep(ouder, stijl, x, boven, onder) {
@@ -174,10 +187,39 @@
     var nuRegel = -1;
     var laatste = [0, 0];
     var breedteNu = 0;
+    var merkPlek = null; /* [maat, q] van de markering */
+    var vlag = null;
+
+    /* Vlaggetje met stippellijn bij de gemarkeerde plaats; erop tikken wist. */
+    function tekenMerk() {
+      if (vlag) vlag.remove();
+      vlag = null;
+      if (!merkPlek) return;
+      var kols = kolommen[merkPlek[0]] || [];
+      var k = kols.filter(function (c) { return c.q <= merkPlek[1] + 1e-4; }).pop() || kols[0];
+      if (!k) return;
+      var svg = regels[k.regel].svg;
+      var x = k.x + 2;
+      vlag = el("g", { "class": "ob-vlag" }, svg);
+      el("title", {}, vlag).textContent = "Markering wissen";
+      lijn(vlag, x, 2, x, Number(svg.getAttribute("height")) - 4, 2);
+      el("path", { d: "M" + x + " 2 l15 6 l-15 6 z" }, vlag);
+      el("rect", { x: x - 8, y: 0, width: 30, height: 20, "class": "ob-raak" }, vlag);
+      vlag.addEventListener("click", function (e) {
+        e.stopPropagation();
+        if (opties.wisMerk) opties.wisMerk();
+      });
+    }
+
+    function markeer(plek) {
+      merkPlek = plek;
+      tekenMerk();
+    }
 
     /* Per maat: de momenten waarop een getoonde stem inzet, met de ruimte. */
     function meet(mi) {
       var op = {};
+      var merken = [];
       balkStemmen.forEach(function (stemmen, b) {
         stemmen.forEach(function (stem, s) {
           var maat = stem.maten[mi];
@@ -200,6 +242,7 @@
           if (!k) return;
           k.teksten[r] = t.tekst;
           if (r === 0) k.merk = t;
+          if (r === 0 && t.merken) merken = merken.concat(t.merken);
         });
       });
       lijst.forEach(function (k) {
@@ -209,6 +252,16 @@
         /* einde van een strofe midden in een maat: daar komt ook een streep */
         k.strofe = !!(k.merk && k.merk.strofe) && k !== lijst[lijst.length - 1];
         if (k.strofe) k.w += 12;
+      });
+      /* elk teken bij de kolom waarin zijn noot begint of klinkt */
+      lijst.forEach(function (k, i) {
+        var tot = i + 1 < lijst.length ? lijst[i + 1].q : Infinity;
+        k.tekens = merken.filter(function (m) {
+          return (m.q >= k.q - 1e-4 || i === 0) && m.q < tot - 1e-4;
+        }).map(function (m) {
+          var deel = isFinite(tot) ? (tot - k.q) : k.duur;
+          return { hoog: m.hoog, lang: m.lang, deel: Math.max(0, Math.min(0.9, (m.q - k.q) / (deel || 1))) };
+        });
       });
       return lijst;
     }
@@ -359,7 +412,9 @@
               if (!t) return;
               var ty = balken[0].tekst + r * TEKSTHOOG + (r && opties.vsa ? 10 : 0);
               el("text", { x: nx + 5, y: ty, "class": r ? "ob-tekst ob-translit" : "ob-tekst", "text-anchor": "middle" }, svg).textContent = t;
-              if (!r && opties.vsa && k.merk) vsaTekens(svg, k.merk, nx + 5, ty, tekstbreedte(t.replace(/-$/, "")));
+            });
+            if (opties.vsa) k.tekens.forEach(function (m) {
+              vsaTeken(svg, m.hoog, m.lang, nx + 5 + m.deel * w, balken[0].tekst);
             });
             k.noten.forEach(function (d) {
               var stemmen = balkStemmen[d.b];
@@ -459,11 +514,12 @@
     function herteken(alsBreedteAnders) {
       if (alsBreedteAnders && Math.abs(Math.max(280, houder.clientWidth - 4) - breedteNu) < 2) return;
       tekenAlles();
+      tekenMerk();
       toon(laatste[0], laatste[1]);
     }
 
     tekenAlles();
-    return { toon: toon, herteken: herteken };
+    return { toon: toon, herteken: herteken, markeer: markeer };
   }
 
   window.__oefenBalk = { maak: maak };

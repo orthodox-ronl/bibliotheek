@@ -25,54 +25,46 @@
   </section>
 
   <section id="speler" hidden>
-    <div class="os-knoppen os-boven">
-      <span class="os-groep" id="stemmen" role="group" aria-label="Stem"></span>
-      <span class="os-groep" id="zichtgroep" role="group" aria-label="Weergave">
-        <button type="button" class="os-knop" data-zicht="mijn" data-uitleg="zicht">Mijn stem</button>
-        <button type="button" class="os-knop" data-zicht="alle" data-uitleg="zicht">Alle stemmen</button>
-      </span>
-      <span class="os-groep" role="group" aria-label="Omschrijving">
-        <button type="button" class="os-knop" id="cyrl" data-uitleg="cyrl" aria-pressed="false">Nls→Кирл</button>
-        <button type="button" class="os-knop" id="latn" data-uitleg="latn" aria-pressed="false">Ксл→Latn</button>
-        <button type="button" class="os-knop" id="vsa" data-uitleg="vsa" aria-pressed="false">+VSA</button>
-      </span>
-      <button type="button" class="os-knop" id="instellingen" data-uitleg="instel" aria-expanded="false">Geluid en tempo</button>
+    <div class="os-nav">
+      <button type="button" class="os-knop" id="m-stem" data-menu="p-stem" data-uitleg="mijnstem" aria-expanded="false">Mijn stem</button>
+      <button type="button" class="os-knop" id="m-muziek" data-menu="p-muziek" data-uitleg="muziek" aria-expanded="false">Muziek</button>
+      <button type="button" class="os-knop" id="m-opties" data-menu="p-opties" data-uitleg="opties" aria-expanded="false">Afspeelopties</button>
       <button type="button" class="os-knop os-vraag" id="uitlegknop" data-uitleg="uitlegknop" aria-pressed="false" aria-label="Uitleg bij de knoppen">?</button>
-    </div>
-    <div id="paneel" hidden>
-      <div class="os-regel"><span>Tempo</span><input type="range" data-s="tempo" min="30" max="170" aria-label="Tempo"><output id="tempo-uit"></output></div>
-      <div class="os-regel"><span>Toonhoogte</span><select data-s="transpose" aria-label="Toonhoogte"></select></div>
-      <div class="os-regel"><span>Mijn stem</span><input type="range" data-s="eigen" min="0" max="100" aria-label="Volume van mijn stem">
-        <select data-s="klank" aria-label="Instrument van mijn stem">
-          <option value="piano">Piano</option>
-          <option value="sine">Zacht</option>
-          <option value="triangle">Helder</option>
-          <option value="square">Duidelijk</option>
-          <option value="sawtooth">Scherp</option>
-        </select></div>
-      <div class="os-regel" id="rij-anderen"><span>Andere stemmen</span><input type="range" data-s="anderen" min="0" max="100" aria-label="Volume van de andere stemmen">
-        <select data-s="klankAnderen" aria-label="Instrument van de andere stemmen">
-          <option value="piano">Piano</option>
-          <option value="sine">Zacht</option>
-          <option value="triangle">Helder</option>
-          <option value="square">Duidelijk</option>
-          <option value="sawtooth">Scherp</option>
-        </select></div>
-      <p class="os-knoppen">
-        <button type="button" class="os-knop" id="meer-knop" aria-expanded="false">Meer</button>
-        <button type="button" class="os-knop" id="herstel">Standaard herstellen</button>
-        <button type="button" class="os-knop" id="handknop">Handleiding</button>
-      </p>
-      <div id="meer" hidden>
-        <div class="os-regel"><span>Totaal volume</span><input type="range" data-s="volume" min="0" max="100" aria-label="Totaal volume"></div>
-        <div class="os-regel"><span>Mijn stem octaaf</span><select data-s="octaaf" aria-label="Mijn stem een octaaf hoger of lager">
-          <option value="12">1 octaaf hoger</option>
-          <option value="0">Als geschreven</option>
-          <option value="-12">1 octaaf lager</option>
-        </select></div>
-        <div class="os-regel"><span>Mijn stem links-rechts</span><input type="range" data-s="stereo" min="-100" max="100" aria-label="Mijn stem links of rechts"></div>
-        <div class="os-regel"><span>Echo (piano)</span><input type="range" data-s="echo" min="0" max="100" aria-label="Echo"></div>
-        <div class="os-regel"><span>Vibrato</span><input type="range" data-s="vibrato" min="0" max="100" aria-label="Vibrato"></div>
+
+      <div class="os-paneel" id="p-stem" role="dialog" aria-label="Mijn stem" hidden>
+        <div class="os-rij" data-meerstemmig data-uitleg="stem"><span>Stem</span><span class="os-groep" id="stemmen" role="group" aria-label="Stem"></span></div>
+        <div class="os-stap" data-stap="eigen" data-uitleg="volume"><span>Volume</span></div>
+        <label class="os-rij" data-uitleg="instrument"><span>Instrument</span><select data-s="klank"></select></label>
+        <div class="os-stap" data-stap="octaaf" data-uitleg="octaaf"><span>Octaaf</span></div>
+        <div class="os-stap" data-stap="stereo" data-uitleg="linksrechts"><span>Links-rechts</span></div>
+      </div>
+
+      <div class="os-paneel" id="p-muziek" role="dialog" aria-label="Muziek" hidden>
+        <div class="os-rij" data-meerstemmig><span class="os-groep" role="group" aria-label="Stemmen tonen">
+          <button type="button" class="os-knop" data-zicht="mijn" data-uitleg="zicht">Alleen mijn stem</button>
+          <button type="button" class="os-knop" data-zicht="alle" data-uitleg="zicht">Alle stemmen</button>
+        </span></div>
+        <div class="os-rij"><button type="button" class="os-knop" id="vsa" data-uitleg="vsa" aria-pressed="false">+VSA</button></div>
+        <div class="os-rij"><span class="os-groep" role="group" aria-label="Transliteratie">
+          <button type="button" class="os-knop" id="cyrl" data-uitleg="cyrl" aria-pressed="false">Nls→Кирл</button>
+          <button type="button" class="os-knop" id="latn" data-uitleg="latn" aria-pressed="false">Ксл→Latn</button>
+        </span></div>
+      </div>
+
+      <div class="os-paneel" id="p-opties" role="dialog" aria-label="Afspeelopties" hidden>
+        <div class="os-stap" data-stap="tempo" data-uitleg="tempo"><span>Tempo</span></div>
+        <div class="os-stap" data-stap="transpose" data-uitleg="toonhoogte"><span>Toonhoogte</span></div>
+        <p class="os-tussen">Volume</p>
+        <div class="os-stap" data-stap="volume" data-uitleg="volume"><span>Alles</span></div>
+        <div class="os-stap" data-stap="eigen" data-uitleg="volume"><span>Mijn stem</span></div>
+        <div class="os-stap" data-stap="anderen" data-meerstemmig data-uitleg="volume"><span>Andere</span></div>
+        <p class="os-tussen">Instrument</p>
+        <label class="os-rij" data-uitleg="instrument"><span>Mijn stem</span><select data-s="klank"></select></label>
+        <label class="os-rij" data-meerstemmig data-uitleg="instrument"><span>Andere</span><select data-s="klankAnderen"></select></label>
+        <div class="os-rij">
+          <button type="button" class="os-knop" id="herstel" data-uitleg="herstel">Standaard herstellen</button>
+          <button type="button" class="os-knop" id="handknop">Handleiding</button>
+        </div>
       </div>
     </div>
     <div id="balk" data-uitleg-stil="balk"></div>
@@ -90,15 +82,26 @@
       <span class="os-groep">
         <button type="button" class="os-knop" id="merk" data-uitleg="merk">Markeer</button>
         <button type="button" class="os-knop" id="naar-merk" data-uitleg="naarmerk" disabled>Naar markering</button>
+        <button type="button" class="os-knop" id="wis-merk" data-uitleg="wismerk" aria-label="Markering wissen" hidden>&times;</button>
       </span>
-      <button type="button" class="os-knop" id="demp" data-uitleg="demp" aria-pressed="false">Eigen stem dempen</button>
+      <span class="os-groep">
+        <button type="button" class="os-knop" id="demp" data-uitleg="demp" aria-pressed="false">Eigen stem dempen</button>
+        <button type="button" class="os-knop" id="demp-anderen" data-meerstemmig data-uitleg="dempanderen" aria-pressed="false">Andere stemmen dempen</button>
+      </span>
     </div>
     <div id="handleiding" hidden>
       <h2>Handleiding oefenspeler</h2>
+      <h3 id="uitleg-mijnstem">Mijn stem</h3>
+      <p>Welke stem u zingt, en hoe die klinkt.</p>
+      <h3 id="uitleg-muziek">Muziek</h3>
+      <p>Wat u op het scherm ziet: welke stemmen, VSA-tekens en transliteratie.</p>
+      <h3 id="uitleg-opties">Afspeelopties</h3>
+      <p>Tempo, toonhoogte, volume en instrumenten.</p>
+      <p>Wat u instelt blijft op dit apparaat bewaard.</p>
       <h3 id="uitleg-stem">Stem kiezen (S A T B)</h3>
       <p>Kies welke stem u oefent: sopraan, alt, tenor of bas.</p>
       <p>Uw stem is blauw en klinkt harder dan de andere. U kunt ook tijdens het afspelen wisselen. De speler onthoudt uw keuze.</p>
-      <h3 id="uitleg-zicht">Mijn stem of alle stemmen</h3>
+      <h3 id="uitleg-zicht">Alleen mijn stem of alle stemmen</h3>
       <p>Toont alleen uw eigen notenbalk, of alle vier de stemmen.</p>
       <p>Bij Alle stemmen staan sopraan en alt op de bovenste balk en tenor en bas op de onderste, net als op papier. Uw eigen stem is blauw, de andere zijn grijs. Aan het geluid verandert niets.</p>
       <h3 id="uitleg-cyrl">Nls→Кирл</h3>
@@ -126,16 +129,32 @@
       <h3 id="uitleg-begin">Naar begin</h3>
       <p>Gaat terug naar het begin van het stuk. Toets: Home.</p>
       <h3 id="uitleg-merk">Markeer</h3>
-      <p>Onthoudt deze plaats. Toets: m.</p>
-      <p>Gebruik daarna Naar markering om hetzelfde stukje nog eens te oefenen.</p>
+      <p>Zet een vlaggetje bij de noot waar u nu bent. Toets: m.</p>
+      <p>Tik daarna op Naar markering om hetzelfde stukje nog eens te oefenen. Nog eens Markeer verplaatst het vlaggetje.</p>
       <h3 id="uitleg-naarmerk">Naar markering</h3>
       <p>Springt naar de gemarkeerde plaats. Toets: b.</p>
+      <h3 id="uitleg-wismerk">Markering wissen (&times;)</h3>
+      <p>Haalt het vlaggetje weg. U kunt ook op het vlaggetje zelf tikken.</p>
       <h3 id="uitleg-demp">Eigen stem dempen</h3>
       <p>Zet uw eigen stem uit, om te kijken of u het zelf kunt. Toets: s.</p>
       <p>Is de stem gedempt, houd de knop dan even vast om kort mee te luisteren.</p>
-      <h3 id="uitleg-instel">Geluid en tempo</h3>
-      <p>Tempo, toonhoogte, en hoe hard en met welk instrument u de stemmen hoort.</p>
-      <p>Uw eigen stem krijgt standaard een ander instrument dan de andere, zodat u hem er goed uit hoort; u kunt ze ook gelijk zetten. Onder Meer staan totaal volume, een octaaf hoger of lager, links-rechts, echo en vibrato. Wat u instelt blijft op dit apparaat bewaard; Standaard herstellen maakt dat ongedaan.</p>
+      <h3 id="uitleg-dempanderen">Andere stemmen dempen</h3>
+      <p>Zet de andere stemmen uit, zodat u alleen uw eigen stem hoort.</p>
+      <h3 id="uitleg-tempo">Tempo</h3>
+      <p>Sneller of langzamer. 100% is het tempo van het stuk.</p>
+      <h3 id="uitleg-toonhoogte">Toonhoogte</h3>
+      <p>Alles hoger of lager, in halve tonen.</p>
+      <h3 id="uitleg-volume">Volume</h3>
+      <p>Harder of zachter: alles, uw eigen stem of de andere stemmen.</p>
+      <h3 id="uitleg-instrument">Instrument</h3>
+      <p>De klank van uw eigen stem of van de andere stemmen.</p>
+      <p>Uw eigen stem krijgt standaard een andere klank, zodat u hem er goed uit hoort. U kunt ze ook gelijk zetten.</p>
+      <h3 id="uitleg-octaaf">Octaaf</h3>
+      <p>Speelt uw eigen stem een octaaf hoger of lager.</p>
+      <h3 id="uitleg-linksrechts">Links-rechts</h3>
+      <p>Zet uw eigen stem meer links of rechts, handig met een koptelefoon.</p>
+      <h3 id="uitleg-herstel">Standaard herstellen</h3>
+      <p>Zet alle afspeelinstellingen terug.</p>
     </div>
     <p class="os-bron" id="bron"></p>
   </section>

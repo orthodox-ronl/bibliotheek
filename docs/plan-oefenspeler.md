@@ -91,3 +91,14 @@ oefenvoorbeeld staat hij met de hand gemaakt in `static/oefenspeler/voorbeeld/`.
 - Instellingen in een paneel "Geluid en tempo"; ze worden vanzelf bewaard.
 - Bekend: het eenstemmige `.vsa.mxl` van VSA-tooling heeft fouten in de
   koppelstreepjes; de speler herstelt ze met de `.vsa`-bron.
+
+## Stand na de vierde ronde (2026-12-14)
+
+- Drie menu's (Mijn stem, Muziek, Afspeelopties) met − / + zoals bij Inzet;
+  echo en vibrato zijn vervallen. Extra knop "Andere stemmen dempen".
+- Markeer zet een vlaggetje in de notenbalk; × of een tik erop wist het.
+- VSA: bij een melisma staat elk teken boven/onder zijn eigen noot, getekend
+  zoals `svg_glyphs.py` van VSA-tooling (`_.` = hele streep met halve eronder).
+- Transliteratie: in een `.translit.mxl` telt elke partijgroep na de eerste,
+  ook "(ksl)".
+- Oranje flits bij een oplichtende rust hersteld.

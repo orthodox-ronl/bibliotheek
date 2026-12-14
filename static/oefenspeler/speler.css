@@ -24,7 +24,6 @@ main { max-width: 1100px; margin: 0 auto; padding: 10px 12px 40px; }
 .os-schuif .os-knop { padding: 4px 10px; }
 .os-bron { color: #555; font-size: 13px; }
 
-.os-boven { margin-bottom: 8px; }
 .os-kruis { position: relative; color: #888; }
 .os-kruis::after { content: ""; position: absolute; left: 6px; right: 6px; top: 50%; height: 2px; background: #c0392b; transform: rotate(-20deg); }
 .os-vraag { border-radius: 50%; width: 40px; padding: 8px 0; margin-left: auto; font-weight: 700; }
@@ -56,8 +55,11 @@ main { max-width: 1100px; margin: 0 auto; padding: 10px 12px 40px; }
 .ob .ob-ander path, .ob .ob-ander rect, .ob .ob-ander circle { fill: #9a9a9a; }
 .ob .ob-ander line { stroke: #9a9a9a; }
 .ob .ob-ander .ob-open { fill: none; stroke: #9a9a9a; }
-.ob .ob-mijn.ob-nu path, .ob .ob-mijn.ob-nu rect, .ob .ob-mijn.ob-nu circle { fill: #e8590c; stroke: #e8590c; stroke-width: 40; }
-.ob .ob-mijn.ob-nu rect, .ob .ob-mijn.ob-nu circle { stroke-width: 1.5; }
+.ob .ob-mijn.ob-nu path, .ob .ob-mijn.ob-nu rect, .ob .ob-mijn.ob-nu circle { fill: #e8590c; }
+/* de tekens uit het muziekfont zijn sterk verkleind: alleen die verdragen een dikke rand */
+.ob .ob-mijn.ob-nu path.ob-glyf { stroke: #e8590c; stroke-width: 40; }
+.ob .ob-mijn.ob-nu rect, .ob .ob-mijn.ob-nu circle { stroke: #e8590c; stroke-width: 1; }
+.ob .ob-mijn.ob-nu path.ob-open { fill: none; stroke: #e8590c; }
 .ob .ob-mijn.ob-nu line { stroke: #e8590c; }
 .ob .ob-ander.ob-nu path { fill: #555; }
 .ob-tekst { font: 17px Georgia, 'Times New Roman', serif; }
@@ -69,10 +71,28 @@ main { max-width: 1100px; margin: 0 auto; padding: 10px 12px 40px; }
 .ob path.ob-lang { fill: none; }
 .ob-woorden { font: italic 13px Georgia, 'Times New Roman', serif; }
 .ob-octaaf { font: 12px Georgia, serif; }
-#paneel { border: 1px solid #ccc; border-radius: 6px; padding: 8px 12px; margin: 0 0 8px; max-width: 640px; }
-.os-regel { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 6px 0; }
-.os-regel > span { flex: 0 0 11em; font-size: 14px; }
-.os-regel input { flex: 1 1 120px; min-width: 0; margin: 0; }
-.os-regel select { font: inherit; padding: 5px; }
-.os-regel output { width: 3.5em; text-align: right; }
-@media (max-width: 599px) { .os-regel > span { flex-basis: 100%; } }
+.ob .ob-vlag line { stroke: #1e8449; stroke-dasharray: 4 3; }
+.ob .ob-vlag path { fill: #1e8449; }
+.ob .ob-vlag .ob-raak { fill: transparent; }
+
+/* de drie menu's: knoppen met een klein paneel eronder, zoals bij Inzet */
+.os-nav { position: relative; display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.os-nav > [data-menu]::after { content: " \25BE"; }
+.os-paneel { position: absolute; top: calc(100% + 4px); left: 0; z-index: 500; width: min(21rem, 100%); max-height: 75vh; overflow: auto; background: #fff; border: 1.5px solid #3498db; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,.25); padding: 4px 12px 12px; font-size: 14px; }
+#p-muziek { left: min(8rem, 20%); }
+#p-opties { left: min(14rem, 30%); }
+.os-rij, .os-stap { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); align-items: center; gap: 6px; margin-top: 8px; }
+.os-rij > :only-child { grid-column: 1 / -1; justify-self: start; }
+.os-rij select { font: inherit; min-height: 40px; }
+.os-stap { grid-template-columns: 6.5rem 40px minmax(0, 1fr) 40px; }
+.os-stap button { min-height: 40px; font: inherit; font-size: 1.1rem; background: #fff; color: #1f6fa8; border: 1.5px solid #3498db; border-radius: 6px; cursor: pointer; touch-action: manipulation; }
+.os-stap button[aria-disabled="true"] { opacity: .35; cursor: default; }
+.os-stap output { text-align: center; font-weight: 600; }
+.os-tussen { font-weight: 700; margin: 12px 0 0; }
+.os-rij .os-knop { padding: 8px 10px; }
+@media (max-width: 599px) {
+  .os-nav { gap: 4px; }
+  .os-nav > .os-knop { padding: 8px 8px; font-size: 14px; }
+  .os-nav > .os-vraag { width: 36px; padding: 8px 0; }
+  .os-paneel, #p-muziek, #p-opties { left: 0; width: 100%; }
+}

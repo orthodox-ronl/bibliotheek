@@ -19,26 +19,9 @@
     var eigen = context.createGain();
     var anderen = context.createGain();
     var pan = context.createStereoPanner ? context.createStereoPanner() : context.createGain();
-    var echo = context.createDelay(1);
-    var terug = context.createGain();
-    var nat = context.createGain();
-    echo.delayTime.value = 0.23;
-    terug.gain.value = 0.35;
     eigen.connect(pan);
     pan.connect(hoofd);
-    pan.connect(echo);
-    echo.connect(terug);
-    terug.connect(echo);
-    echo.connect(nat);
-    nat.connect(hoofd);
     anderen.connect(hoofd);
-
-    var lfo = context.createOscillator();
-    var diepte = context.createGain();
-    lfo.frequency.value = 5.5;
-    diepte.gain.value = 0;
-    lfo.connect(diepte);
-    lfo.start();
 
     function opname(midi) {
       return window.__inzetKern.opname("piano", midi);
@@ -82,7 +65,6 @@
         bron.frequency.value = 440 * Math.pow(2, (midi - 69) / 12);
         sterkte = GOLVEN[klank];
       }
-      if (bron.detune) diepte.connect(bron.detune);
       var g = context.createGain();
       var slot = begin + Math.max(duur - 0.03, 0.05); /* los van de volgende noot */
       g.gain.setValueAtTime(0, begin);
@@ -98,9 +80,6 @@
         var i = klinkt.indexOf(bron);
         if (i >= 0) klinkt.splice(i, 1);
         g.disconnect();
-        if (bron.detune) {
-          try { diepte.disconnect(bron.detune); } catch (e) { /* al los */ }
-        }
       };
     }
 
@@ -115,16 +94,14 @@
         });
         klinkt = [];
       },
-      /* s: instellingen 0..100 (stereo -100..100); eigenAan: partij niet gedempt */
-      meng: function (s, eigenAan) {
+      /* s: instellingen 0..100 (stereo -100..100); aan: niet gedempt */
+      meng: function (s, eigenAan, anderenAan) {
         var n = context.currentTime;
         function zet(p, v) { p.setTargetAtTime(v, n, 0.02); }
         zet(hoofd.gain, s.volume / 100);
         zet(eigen.gain, eigenAan ? s.eigen / 100 : 0);
-        zet(anderen.gain, s.anderen / 100);
+        zet(anderen.gain, anderenAan ? s.anderen / 100 : 0);
         if (pan.pan) zet(pan.pan, s.stereo / 100);
-        zet(nat.gain, s.klank === "piano" ? s.echo / 100 : 0);
-        zet(diepte.gain, (s.vibrato / 100) * 35);
       },
     };
   }
