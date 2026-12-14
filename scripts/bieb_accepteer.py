@@ -117,6 +117,25 @@ def classify_source(path: Path) -> str:
     return f"refuse:onbekende extensie {path.suffix!r}"
 
 
+MSCZ_NIET_ALS_BRON = (
+    "een kale .mscz is geen catalogusbron meer. "
+    "Oplossing: zet hem eerst om met scripts\\import-mvsa.cmd <pad naar de .mscz> "
+    "en accepteer de .mvsa; is het een handmatig blad dat bewust een .mscz "
+    "blijft, geef dan --manueel mee."
+)
+
+
+def mscz_geweigerd(classified: list[tuple[Path, str]], *, manueel: bool) -> list[str]:
+    """Foutregels voor kale .mscz zonder --manueel (print_mscz blijft toegestaan)."""
+    if manueel:
+        return []
+    return [
+        f"{_rel(src)}: {MSCZ_NIET_ALS_BRON}"
+        for src, kind in classified
+        if kind == "partituur_mscz"
+    ]
+
+
 def target_name(
     kind: str,
     ident: str,
@@ -388,12 +407,13 @@ def accept(
             errors.append(
                 f"{_rel(src)}: {reason}. "
                 "Oplossing: kies een toegestaan formaat "
-                "(.mscz, .vsa, .mvsa, .tekstblad.md) of kuis eerst op."
+                "(.mvsa, .vsa, .tekstblad.md; .mscz alleen met --manueel) of kuis eerst op."
             )
             continue
         classified.append((src, kind))
 
     kinds = {k for _, k in classified}
+    errors.extend(mscz_geweigerd(classified, manueel=manueel))
     if "mxl" in kinds and "partituur_mscz" not in kinds and "vsa" not in kinds and "mvsa" not in kinds:
         errors.append(
             "alleen een .mxl: dat is meestal een Capella- of productbestand. "
@@ -593,12 +613,6 @@ def accept(
     print("OK: opgenomen in de catalogus", flush=True)
     if dry_run:
         print("(dry-run: herhaal zonder --dry-run om echt te schrijven)", flush=True)
-    if not stub and "partituur_mscz" in kinds:
-        print(
-            "Volgende (basispartituur): normaliseren/layouten indien nog niet gedaan, "
-            "daarna scripts\\import-mvsa.cmd <pad naar de .mscz>",
-            flush=True,
-        )
     if "vsa" in kinds:
         print(
             "Volgende (VSA): scripts\\products.cmd --kinds vsa of check "
@@ -649,7 +663,8 @@ Het bestand wordt meteen gevalideerd (.vsa / .mvsa), zodat je niet eerst
 een id typt voor een ongeldige bron.
 
 Toegestaan:
-  - basispartituur-.mscz (MuseScore, genormaliseerd)
+  - .mscz alleen met --manueel (handmatig blad); een gewone .mscz eerst
+    omzetten met scripts\\import-mvsa.cmd en dan de .mvsa accepteren
   - .vsa / .mvsa
   - bestandsnaam eindigend op .print.mscz (legacy; liever --manueel)
   - bestandsnaam eindigend op .tekstblad.md (liturgische tekst / dialoog)
@@ -743,6 +758,7 @@ def early_validate_sources(
     sources: list[Path],
     *,
     skip_vsa_validate: bool,
+    manueel: bool = False,
 ) -> list[str]:
     """Format + VSA-validate vóór id-invoer. Lege lijst = ok."""
     errors: list[str] = []
@@ -755,11 +771,12 @@ def early_validate_sources(
             errors.append(
                 f"{_rel(src)}: {reason}. "
                 "Oplossing: kies een toegestaan formaat "
-                "(.mscz, .vsa, .mvsa, .tekstblad.md) of kuis eerst op."
+                "(.mvsa, .vsa, .tekstblad.md; .mscz alleen met --manueel) of kuis eerst op."
             )
             continue
         classified.append((src, kind))
     kinds = {k for _, k in classified}
+    errors.extend(mscz_geweigerd(classified, manueel=manueel))
     if "mxl" in kinds and not (kinds & {"partituur_mscz", "vsa", "mvsa"}):
         errors.append(
             "alleen een .mxl: dat is meestal een Capella- of productbestand. "
@@ -1172,7 +1189,9 @@ def main(argv: list[str] | None = None) -> int:
 
         def _one(group: list[Path]) -> int:
             early = early_validate_sources(
-                group, skip_vsa_validate=args.skip_vsa_validate
+                group,
+                skip_vsa_validate=args.skip_vsa_validate,
+                manueel=args.manueel,
             )
             if early:
                 for line in early:
@@ -1228,7 +1247,9 @@ def main(argv: list[str] | None = None) -> int:
 
     if bestanden and not stub:
         early = early_validate_sources(
-            bestanden, skip_vsa_validate=args.skip_vsa_validate
+            bestanden,
+            skip_vsa_validate=args.skip_vsa_validate,
+            manueel=args.manueel,
         )
         if early:
             for line in early:

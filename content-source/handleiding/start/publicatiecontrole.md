@@ -239,9 +239,8 @@ regel “bron = één echte extensie”.
 manueel: true
 ```
 
-3. PDF (en eventuele Coria-`.mxl`) houd je zelf bij als
-   `{stam}.mscz.pdf` / `{stam}.mscz.mxl` (of legacy korte namen tot
-   migratie). Publicatiecontroles **slaan** zulke mappen over.
+3. De PDF houd je zelf bij als `{stam}.mscz.pdf` (of legacy korte namen
+   tot migratie). Publicatiecontroles **slaan** zulke mappen over.
 
 **Nog in de repo:** enkele legacy-bestanden `*.print.mscz`. Die blijven
 herkend tot ze hernoemd zijn; nieuwe bladen krijgen geen `.print.` meer
@@ -325,8 +324,7 @@ producten gebruiken de doelvorm hierboven.
 
 | Legacy                                          | Betekenis / migratie                                             |
 | ----------------------------------------------- | ---------------------------------------------------------------- |
-| `{stam}.mxl` / `{stam}.pdf` naast `{stam}.mscz` | Impliciet partituur → doel `{stam}.mscz.mxl` / `{stam}.mscz.pdf` |
-| `{stam}.partituur.mxl` / `{stam}.partituur.pdf` | Oude representatie-id in de naam → zelfde doelvorm met `.mscz.`  |
+| `{stam}.pdf` naast een handmatig `{stam}.mscz`   | → `{stam}.mscz.pdf`                                              |
 | `{stam}.print.mscz`                             | → `{stam}.mscz` + `manueel: true`                                |
 | `{stam}.print.pdf`                              | → `{stam}.mscz.pdf` (handmatig)                                  |
 | `{stam}.vsa.mxl`                                | **Wordt niet meer gemaakt** — Coria-MXL van een `.vsa` is `{stam}.vsa.mvsa.mxl` |
@@ -357,13 +355,12 @@ Of via de wrapper (zelfde map, alle kinds die daar van toepassing zijn):
 scripts\products.cmd content-source\catalogus\tropaar\zondag-toon-1\groningen
 ```
 
-Basispartituur (doelvorm; actieve publicatiecontrole):
+Bron met producten (doelvorm; actieve publicatiecontrole):
 
 ```text
 …
-  trisagion-8a-nederlands-hemelum.mscz
-  trisagion-8a-nederlands-hemelum.mscz.pdf
-  trisagion-8a-nederlands-hemelum.mscz.mxl
+  trisagion-8a-nederlands-hemelum.mvsa
+  trisagion-8a-nederlands-hemelum.mvsa.mxl
 ```
 
 Handmatig MuseScore-blad (geen automatische publicatiecontrole):
