@@ -69,7 +69,7 @@ controleren, daarna &lt;a href="../standaard-mscz/"&gt;normaliseren&lt;/a&gt;
 &lt;p class="niveau-label"&gt;Stap voor stap&lt;/p&gt;
 &lt;p&gt;Een nieuwe &lt;code&gt;.mscz&lt;/code&gt; zet je om naar een &lt;code&gt;.mvsa&lt;/code&gt; (&lt;code&gt;mscz mvsa&lt;/code&gt;): daaruit tekent de eigen muziekrenderer het plaatje en
 maakt &lt;code&gt;fix&lt;/code&gt; de rest. Het bestand voor &lt;a class="begrip uitleg" href="https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/begrippen/#coria" title="De speler op de site waarmee zangers online oefenen en beluisteren (via het icoon ♪). Hij speelt een MusicXML-bestand af."&gt;Coria&lt;/a&gt;
-(&lt;code&gt;.mscz.mxl&lt;/code&gt;) maakt MuseScore op jouw pc. Wat op jouw pc
+(&lt;code&gt;.mvsa.mxl&lt;/code&gt;) komt uit die &lt;code&gt;.mvsa&lt;/code&gt;. Wat op jouw pc
 nog moet gebeuren, laat &lt;code&gt;scripts\plan.cmd&lt;/code&gt; zien.&lt;/p&gt;</description></item><item><title>Standaard-.mscz maken</title><link>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/mscz/standaard-mscz/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/mscz/standaard-mscz/</guid><description>&lt;h1 id="standaard---basispartituur-mscz-maken-normaliseren--layouten"&gt;Standaard- / basispartituur-&lt;code&gt;.mscz&lt;/code&gt; maken (normaliseren / layouten)&lt;/h1&gt;
 &lt;aside class="handleiding-cue"&gt;
  &lt;p class="handleiding-cue-label"&gt;Snel (als je het al eens deed)&lt;/p&gt;
@@ -114,7 +114,7 @@ stemmen, cues — &lt;strong&gt;opslaan&lt;/strong&gt; (Ctrl+S). Exporteer niet 
 &lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-cmd" data-lang="cmd"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;scripts\layout.cmd pad\naar\bestand.mscz
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;ol start="3"&gt;
 &lt;li&gt;Open de &lt;code&gt;.mscz&lt;/code&gt; opnieuw in MuseScore 4. Herhaal 1–2 zo nodig.&lt;/li&gt;
-&lt;li&gt;Daarna pas &lt;a href="../pdf-en-coria/"&gt;Coria en SVG&lt;/a&gt;
+&lt;li&gt;Daarna pas &lt;a href="../omzetten/"&gt;omzetten naar .mvsa&lt;/a&gt;
 .&lt;/li&gt;
 &lt;/ol&gt;
 
@@ -142,11 +142,6 @@ publiceren: &lt;a href="../../publiceren/als-het-misgaat/"&gt;Als het misgaat&lt
  &lt;/thead&gt;
  &lt;tbody&gt;
  &lt;tr&gt;
- &lt;td&gt;Rode banner &amp;ldquo;Basispartituur-afgeleiden niet in orde&amp;rdquo;&lt;/td&gt;
- &lt;td&gt;&lt;code&gt;.mscz.mxl&lt;/code&gt; ontbreekt of is ouder dan het &lt;code&gt;.mscz&lt;/code&gt;&lt;/td&gt;
- &lt;td&gt;Eerst normaliseren (&lt;code&gt;scripts\layout.cmd&lt;/code&gt;), dan &lt;code&gt;scripts\fix.cmd --strict&lt;/code&gt; op je pc&lt;/td&gt;
- &lt;/tr&gt;
- &lt;tr&gt;
  &lt;td&gt;&lt;code&gt;scripts\layout.cmd&lt;/code&gt; weigert een bestand&lt;/td&gt;
  &lt;td&gt;De naam eindigt op &lt;code&gt;.print.mscz&lt;/code&gt; (koormap-vel)&lt;/td&gt;
  &lt;td&gt;Dat bestand normaliseer je niet; zie &lt;a href="../print-mscz/"&gt;Print-.mscz&lt;/a&gt;
@@ -163,13 +158,7 @@ publiceren: &lt;a href="../../publiceren/als-het-misgaat/"&gt;Als het misgaat&lt
 &lt;/section&gt;
 
 &lt;section class="niveau-blok niveau-opties" data-niveau="opties"&gt;
-&lt;p class="niveau-label"&gt;Alle opties&lt;/p&gt;</description></item><item><title>Coria-.mxl en SVG maken</title><link>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/mscz/pdf-en-coria/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/mscz/pdf-en-coria/</guid><description>&lt;h1 id="coria-mxl-en-svg-maken"&gt;Coria-.mxl en SVG maken&lt;/h1&gt;
-&lt;p&gt;&lt;strong&gt;Let op:&lt;/strong&gt; een &lt;code&gt;.mscz&lt;/code&gt; is geen gewone catalogus-bron meer. Het plaatje op de site tekent de eigen
-muziekrenderer uit een &lt;code&gt;.mvsa&lt;/code&gt;; zet een &lt;code&gt;.mscz&lt;/code&gt; daarom om met &lt;code&gt;mscz mvsa&lt;/code&gt; (MuseScore op je pc) en bewaar het
-origineel in &lt;code&gt;input\archief-bronnen&lt;/code&gt;. Een &lt;code&gt;.mscz.svg&lt;/code&gt; wordt niet meer gemaakt (alleen een handgemaakt
-print-blad houdt zijn &lt;code&gt;.print.mscz.svg&lt;/code&gt;). De Coria-&lt;code&gt;.mxl&lt;/code&gt; van een &lt;code&gt;.mscz&lt;/code&gt; maakt &lt;code&gt;fix&lt;/code&gt; op je eigen pc, met MuseScore.
-Zie &lt;a href="../../start/producten-pc-en-github/"&gt;Pc en GitHub&lt;/a&gt;
-.&lt;/p&gt;</description></item><item><title>.mscz naslag</title><link>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/mscz/naslag/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/mscz/naslag/</guid><description>&lt;h1 id="mscz-naslag"&gt;.mscz naslag&lt;/h1&gt;
+&lt;p class="niveau-label"&gt;Alle opties&lt;/p&gt;</description></item><item><title>.mscz naslag</title><link>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/mscz/naslag/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/mscz/naslag/</guid><description>&lt;h1 id="mscz-naslag"&gt;.mscz naslag&lt;/h1&gt;
 &lt;p&gt;Referentie voor &lt;code&gt;.mscz&lt;/code&gt;: bestand, instellingen, begrippen en commando&amp;rsquo;s in tabellen. Deze pagina is voor iedereen
 hetzelfde. Bij verschil met de scripts of de tooling-documentatie wint de bron.&lt;/p&gt;
 &lt;p&gt;Op deze pagina: &lt;a href="#bestand"&gt;Bestand&lt;/a&gt;
@@ -218,18 +207,12 @@ hetzelfde. Bij verschil met de scripts of de tooling-documentatie wint de bron.&
  &lt;/tr&gt;
  &lt;tr&gt;
  &lt;td&gt;Afgeleiden&lt;/td&gt;
- &lt;td&gt;&lt;code&gt;{stam}.mscz.mxl&lt;/code&gt; (Coria); &lt;code&gt;{stam}.mscz.mvsa&lt;/code&gt; is een bewerkvorm. Een &lt;code&gt;.mscz.svg&lt;/code&gt; wordt niet meer gemaakt&lt;/td&gt;
+ &lt;td&gt;Geen: &lt;code&gt;{stam}.mscz.mvsa&lt;/code&gt; is een bewerkvorm. Een &lt;code&gt;.mscz.mxl&lt;/code&gt; of &lt;code&gt;.mscz.svg&lt;/code&gt; wordt niet meer gemaakt&lt;/td&gt;
  &lt;/tr&gt;
  &lt;/tbody&gt;
 &lt;/table&gt;
 &lt;h2 id="instellingen-op-de-pagina"&gt;Instellingen op de pagina&lt;/h2&gt;
-&lt;p&gt;Deze staan op de catalogus-&lt;code&gt;index.md&lt;/code&gt;, niet in het &lt;code&gt;.mscz&lt;/code&gt;.&lt;/p&gt;</description></item><item><title>Afgeleiden bijwerken</title><link>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/mscz/afgeleiden/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/mscz/afgeleiden/</guid><description>&lt;h1 id="afgeleiden-bijwerken"&gt;Afgeleiden bijwerken&lt;/h1&gt;
-&lt;p&gt;&lt;strong&gt;Let op:&lt;/strong&gt; een &lt;code&gt;.mscz&lt;/code&gt; is geen gewone catalogus-bron meer. Het plaatje op de site tekent de eigen
-muziekrenderer uit een &lt;code&gt;.mvsa&lt;/code&gt;; zet een &lt;code&gt;.mscz&lt;/code&gt; daarom om met &lt;code&gt;mscz mvsa&lt;/code&gt; (MuseScore op je pc) en bewaar het
-origineel in &lt;code&gt;input\archief-bronnen&lt;/code&gt;. Een &lt;code&gt;.mscz.svg&lt;/code&gt; wordt niet meer gemaakt (alleen een handgemaakt
-print-blad houdt zijn &lt;code&gt;.print.mscz.svg&lt;/code&gt;). De Coria-&lt;code&gt;.mxl&lt;/code&gt; van een &lt;code&gt;.mscz&lt;/code&gt; maakt &lt;code&gt;fix&lt;/code&gt; op je eigen pc, met MuseScore.
-Zie &lt;a href="../../start/producten-pc-en-github/"&gt;Pc en GitHub&lt;/a&gt;
-.&lt;/p&gt;</description></item><item><title>Print-.mscz (koormap-vel)</title><link>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/mscz/print-mscz/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/mscz/print-mscz/</guid><description>&lt;h1 id="print-mscz-koormap-vel"&gt;Print-&lt;code&gt;.mscz&lt;/code&gt; (koormap-vel)&lt;/h1&gt;
+&lt;p&gt;Deze staan op de catalogus-&lt;code&gt;index.md&lt;/code&gt;, niet in het &lt;code&gt;.mscz&lt;/code&gt;.&lt;/p&gt;</description></item><item><title>Print-.mscz (koormap-vel)</title><link>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/mscz/print-mscz/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/mscz/print-mscz/</guid><description>&lt;h1 id="print-mscz-koormap-vel"&gt;Print-&lt;code&gt;.mscz&lt;/code&gt; (koormap-vel)&lt;/h1&gt;
 &lt;p&gt;&lt;strong&gt;Werktraject&lt;/strong&gt; (waartoe, criteria, CI):
 &lt;a href="https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/werktrajecten/print-vel/"&gt;Print-vel&lt;/a&gt;
 .
@@ -238,7 +221,7 @@ Deze pagina is de HOW.&lt;/p&gt;
  &lt;p class="handleiding-cue-label"&gt;Snel (als je het al eens deed)&lt;/p&gt;
  &lt;div class="handleiding-cue-body"&gt;
  Bestandsnaam eindigt op &lt;strong&gt;&lt;code&gt;.print.mscz&lt;/code&gt;&lt;/strong&gt;. Geen &lt;code&gt;scripts\layout.cmd&lt;/code&gt;, geen
-&lt;code&gt;products --kinds mscz&lt;/code&gt;, geen Coria-eis uit dit MuseScore-bestand. PDF maak je zelf in
+Coria-eis uit dit MuseScore-bestand. PDF maak je zelf in
 MuseScore 4 (Bestand → Exporteren → PDF) en commit je naast het print-bestand
 &lt;strong&gt;in de catalogus&lt;/strong&gt;. Zet op de catalogus-&lt;code&gt;index.md&lt;/code&gt;
 &lt;code&gt;manueel: true&lt;/code&gt; (gele beheerdersbanner).
