@@ -210,10 +210,21 @@ ziet hangt af van het uitvoerformaat: kies hieronder het tabblad.
 | `\|` | Maatstreep | `Heer ont-ferm_ \|` |
 | `\|\|` | Dubbele maatstreep ({{< begrip "coria-pauze" >}}) | `A-men_ \|\|` |
 | `\|:`, `:\|`, `:\|\|` | Herhalingsstrepen (niet in een speelplan) | `\|: Heer _ :\|` |
+| `:\|3x`, `:\|4x` | Zo vaak zingen (in totaal); op alle regels van het systeem | `\|: Heer _ :\|3x` |
 | `&` | {{< begrip "melisma" >}}: een lettergreep over meer noten; spaties rond `&` mogen voor de uitlijning | `God_.&_.` |
 | `( ... )` | {{< begrip "recite" >}}: telt als een positie; `-` zijn lettergreepstreepjes, spaties zijn woorden | `(Eén is heilig)` |
 | `[token]` | {{< begrip "uitvoeraanwijzing" >}} op de lyrics-regel; telt niet als positie | `hei[//]` |
 | `#` | Commentaar | `# nog controleren` |
+
+Vaker dan twee keer herhalen: zet direct achter `:|` (zonder spatie) het aantal keren met een `x`, op alle regels van het systeem, ook op `L:`. Op het blad staat dan groot `3×` boven de herhaalstreep, en de audio herhaalt het zo vaak. `:|` en `:|2x` zijn hetzelfde.
+
+```text
+L: |: Hei -li -ge  :|3x
+S: |: do  re  mi   :|3x
+A: |: do  re  mi   :|3x
+T: |: do  re  mi   :|3x
+B: |: do  re  mi   :|3x
+```
 
 Elke maat heeft op alle regels hetzelfde aantal posities; strepen staan in dezelfde kolom op alle regels. In het blad komt een melisma als
 een lettergreep onder de eerste noot met een verlengstreep ernaast. Een reciteerpositie krijgt bij afspelen standaard een kwartnoot per
