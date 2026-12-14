@@ -21,7 +21,7 @@ de subcommando’s). Zie `scripts\cli_help.py`.
 | `validate` | `.vsa` → `vsa validate`; `.mvsa` → `mvsa validate`; map → beide waar nodig |
 | `fix` | Auto-fixbare problemen uit `data\check-fixlist.json` afwerken (`--check` = eerst `check --strict`; `--dry-run` = tonen) |
 | `taal` | Ontbrekende `taal` in de kop van `.vsa` / `.mvsa` invullen (`--dry-run` = tonen); ook via `check` en `fix` |
-| `products` | Afgeleiden bouwen (`--kinds vsa,mvsa,mscz,audio,lyrics,…` of `all`); daarna Coria-fingerprints (niet bij `--dry-run`). Geen `pdf.cmd`. |
+| `products` | Afgeleiden bouwen (`--kinds vsa,mvsa,audio,lyrics,…` of `all`); daarna Coria-fingerprints (niet bij `--dry-run`). Geen `pdf.cmd`. |
 | `products-changed` | Alleen producten (+ koormap-`index.md.pdf`) voor git-gewijzigde bronnen onder `content-source` (missing+stale; geen invalid). |
 | `commit` | Commit gewijzigde bronnen onder catalogus + koormappen (geen afgeleiden); filters of `--all` (hele repo minus afgeleiden/product-JSON). |
 | `stage` | Zelfde selectie als `commit`, maar alleen `git add` (geen `-m`). |
@@ -54,8 +54,7 @@ Intern: `_ensure.cmd` (`--hugo`, `--vsa-tool`), `_msg.cmd` + `cli_style.py`
 `probe_coria_fetch.py` (Coria play_from_url via github.io; geen raw),
 `check_koormap_slot_links.py`, `gebreken.py`, `check_gebreken.py`,
 `sync_vsa_products.py`,
-`check_vsa_products.py`, `sync_mscz_products.py`,
-`check_mscz_products.py`, `sync_tekstblad_products.py`,
+`check_vsa_products.py`, `sync_tekstblad_products.py`,
 `check_tekstblad_products.py`, `sync_import_mvsa.py`,
 `check_import_mvsa.py`, `sync_mvsa_products.py`,
 `check_mvsa_products.py`, `sync_audio_products.py`,

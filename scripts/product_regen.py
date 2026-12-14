@@ -216,7 +216,7 @@ def mxl_contract_ok(path: Path, *, profile: str) -> bool | None:
 def list_source_paths(root: Path, *, pattern: str = "*") -> list[Path]:
     """Bestanden onder ``root``, of ``[root]`` als ``root`` zelf een bestand is.
 
-    Zo kun je ``mscz-products pad\\naar\\x.mscz`` én een catalogusmap doorgeven.
+    Zo kun je ``import-mvsa pad\\naar\\x.mscz`` én een catalogusmap doorgeven.
     Ontbreekt ``root``, dan een lege lijst.
     """
     if root.is_file():
@@ -228,7 +228,6 @@ def list_source_paths(root: Path, *, pattern: str = "*") -> list[Path]:
 
 KIND_ORDER = (
     "vsa",
-    "mscz",
     "tekstblad",
     "mvsa",
     "import",
@@ -238,7 +237,6 @@ KIND_ORDER = (
 
 KIND_HELP = {
     "vsa": ".vsa.svg + .vsa.mvsa (+ cascade mvsa)",
-    "mscz": ".mscz.mxl + .mscz.svg",
     "tekstblad": ".tekstblad.scherm.html + block-SVG’s bij ::: vsa-notatie",
     "mvsa": ".mvsa.mxl + .mvsa.svg + from-ir",
     "import": "bestaande .mscz.mvsa-siblings",

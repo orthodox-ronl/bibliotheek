@@ -34,7 +34,7 @@ controleren, daarna [normaliseren](../standaard-mscz/) of
 stemmen en lettergrepen kloppen — vóór (of, bij een `.mscz`, naast) de
 basispartituur-standaard. **Opkuisen** is geen A4-layout en geen PDF/Coria. Die horen bij
 [normaliseren / layouten](../standaard-mscz/) en
-[Coria en SVG](../pdf-en-coria/).
+[Omzetten](../omzetten/).
 
 **Wanneer:** bij elke nieuwe Capella-/CapToMusic-`.mxl`, en bij elke ruwe
 `.mscz` (VOW, MuseScore-input) waarvan de inhoud nog niet basispartituur-klaar is. Heb je
@@ -55,7 +55,7 @@ repository-map `bibliotheek` (niet als pagina op deze site).
 | --- | --- |
 | Stemmen op de juiste notenbalken | A4, marges, lettertypes (`scripts\layout.cmd`) |
 | Lettergreep ↔ noot synchroon | Reciteertoon-collaps naar feathered `\|\|O\|\|` (normalisatie) |
-| Geen plakkerige multi-klinker op één noot zonder split | Coria-`.mxl` en SVG (`products --kinds mscz`) |
+| Geen plakkerige multi-klinker op één noot zonder split | Coria-`.mxl` en SVG (komen uit de `.mvsa`) |
 | Capella: verborgen reciteerkwarten, lege maten, titelrommel | Print-vel buiten de basispartituur (`*.print.mscz`) |
 
 **Normaliseren** (gangbaar: **layouten**) is de volgende scriptstap:
@@ -209,7 +209,7 @@ Twijfel over de catalogus-id? Niet raden — vraag na en noteer in
 
 ## Wat je niet doet bij opkuisen
 
-- Geen PDF of Coria-`.mxl` maken (dat is `products --kinds mscz`, later).
+- Geen PDF of Coria-`.mxl` maken (dat komt uit de `.mvsa`, na het omzetten).
 - Geen MusicXML-roundtrip: basispartituur-`.mscz` exporteren naar `.mxl` en weer
   openen gooit de MuseScore-stijl weg.
 - Geen `scripts\layout.cmd` op `*.print.mscz` (printvel staat buiten deze

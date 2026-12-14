@@ -15,7 +15,7 @@ weight: 25
 
 {{< niveau stap >}}
 Een nieuwe `.mscz` zet je om naar een `.mvsa` (`mscz mvsa`): daaruit tekent de eigen muziekrenderer het plaatje en
-maakt `fix` de rest. Het bestand voor {{< begrip "coria" >}} (`.mscz.mxl`) maakt MuseScore op jouw pc. Wat op jouw pc
+maakt `fix` de rest. Het bestand voor {{< begrip "coria" >}} (`.mvsa.mxl`) komt uit die `.mvsa`. Wat op jouw pc
 nog moet gebeuren, laat `scripts\plan.cmd` zien.
 
 | Je wilt... | Waarom | Wat je doet |
@@ -32,15 +32,15 @@ nog moet gebeuren, laat `scripts\plan.cmd` zien.
 | {{< formaat "mxl" "MusicXML (.mxl)" >}} | `mscz mxl` | MuseScore op je pc (`fix` doet het) |
 | {{< formaat "svg" "SVG" >}} | `mscz svg` | Los gereedschap; geen vast product meer |
 | {{< formaat "pdf" "PDF" >}} | `mscz pdf` | Los gereedschap; de blad-PDF van de site bouwt de Pages-bouw |
-| {{< formaat "mp3" "Audio" >}} | `mscz mp3` | Voor Beluisteren; standaard via `products --kinds audio` |
+| {{< formaat "mp3" "Audio" >}} | `mscz mp3` | Los gereedschap; de mp3's van de site komen uit de `.mvsa` via `products --kinds audio` |
 | {{< formaat "mvsa" >}} | `mscz mvsa` | **Bewerkvorm**: niet ongewijzigd in de catalogus; sibling `.mscz.mvsa` via `scripts\import-mvsa.cmd` |
 | {{< formaat "lyrics" "Platte tekst" >}} | `mscz text` | Zoekindex |
 | {{< formaat "score-ir" "Score-IR" >}} | `mscz score-ir` | Tijdelijk tussenbestand van de schermpartituur; staat niet in git |
 | Vergelijken | `mscz compare` | Controleren of `.mscz` en `.mvsa` bij elkaar passen |
 
 Verlies: een `.mscz` terug uit `.mxl` of `.mvsa` bewaart de opmaak niet; werk daarom altijd in de `.mscz` zelf
-en zie de andere vormen als afgeleiden. Alle producten van een bron samen: `scripts\products.cmd --kinds mscz`.
-Zie ook [Afgeleiden bijwerken](../afgeleiden/) en [Naslag](../naslag/#commandos).
+en zie de andere vormen als afgeleiden. Alle producten van de `.mvsa` samen: `scripts\products.cmd --kinds mvsa`.
+Zie ook [Naslag](../naslag/#commandos).
 {{< /niveau >}}
 
 {{< navbuttons "Binnenhalen|/handleiding/mscz/binnenhalen/" "Opnemen en publiceren|/handleiding/mscz/opnemen-en-publiceren/" >}}

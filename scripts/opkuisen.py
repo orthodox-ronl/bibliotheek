@@ -398,7 +398,7 @@ Invoer: .mxl / .musicxml / .xml / .mscz / .mscx (map = recursief).
 Optioneel .vsa/.mvsa alleen met --analyze/--dry-run.
 
 Default-diepte: content (inhoudsfixes). Geen A4/PDF/Coria zonder --layout;
-PDF/Coria hoort bij mscz-products. Ruwe input\\capella\\ nooit stil
+PDF/Coria komt uit de .mvsa (import-mvsa). Ruwe input\\capella\\ nooit stil
 overschrijven: gebruik -o of --in-place.
 
 Handleiding: content-source\\handleiding\\scripts\\opkuisen.md

@@ -29,7 +29,7 @@ toe die bij die hoek horen.
 De **default-diepte** is **content**: alleen inhoudsfixes, geen
 A4-pagina-layout. Met `--layout` volgt daarna normaliseren via
 [layout](../layout/). PDF en
-Coria-`.mxl` blijven bij [products (mscz)](../mscz-products/).
+Coria-`.mxl` maakt dit script niet.
 
 Dit commando zit **niet** in `check` / `build` / `serve`. Workflow-checklist
 (menselijk werk, stemmen controleren): 
@@ -45,7 +45,7 @@ canonieke bron — niet opnieuw de ruwe dump als waarheid.
 | Wel | Niet |
 | --- | --- |
 | Herkomst bepalen (Capella, generiek MusicXML, MuseScore, VSA) | Stil Capella-heuristieken op elk willekeurig bestand toepassen |
-| Inhoudsfixes die bij die hoek horen (zie manieren hieronder) | PDF of Coria-export (`products --kinds mscz` / `products --kinds vsa`) |
+| Inhoudsfixes die bij die hoek horen (zie manieren hieronder) | PDF of Coria-export (`products --kinds vsa` / `products --kinds mvsa`) |
 | Optioneel `--layout` naar basispartituur-`.mscz` | Print-vel `*.print.mscz` bewerken |
 | Rapport zonder schrijven (`--analyze` / `--dry-run`) | Stemmen SAT/B voor jou herschikken als die structureel verkeerd staan |
 | | SVG uit `.vsa` bouwen |
@@ -93,7 +93,7 @@ duur en bevestiging (of `-y`).
 
 `--analyze` en `--dry-run` zijn **synoniemen**: beide zetten dezelfde
 optie. Wie “analyse” zoekt gebruikt `--analyze`; wie `--dry-run` kent van
-andere scripts (bijvoorbeeld `products --kinds mscz`) gebruikt die vorm. Het
+andere scripts (bijvoorbeeld `products --kinds mvsa`) gebruikt die vorm. Het
 effect is identiek: herkomst, voorgestelde manieren, eventueel
 `vsa validate` bij `.vsa`, **geen** schrijfactie. Combineer je
 `--analyze`/`--dry-run` met `--layout`, dan rapporteert het script alleen
@@ -268,7 +268,6 @@ scripts\opkuisen.cmd pad\naar\stuk.vsa --analyze
 # SEE ALSO
 
 - [layout](../layout/)
-- [products (mscz)](../mscz-products/)
 - Workflow: [Opkuisen](/handleiding/mscz/opkuisen/)
 - VSA: [.vsa schrijven](/handleiding/vsa/maken-en-wijzigen/)
 - Implementatie: `scripts\opkuisen.py`, `scripts\opkuis_detect.py`,

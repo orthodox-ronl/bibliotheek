@@ -49,7 +49,6 @@ Alleen **productbronnen** tellen mee:
 | --- | --- |
 | Catalogus-`.mvsa` (geen import-`.mscz.mvsa`) | `products` op dat bestand met kinds `mvsa,audio,lyrics` |
 | Catalogus-`.vsa` | kinds `vsa,audio,lyrics` |
-| Basispartituur-`.mscz` | kinds `mscz,audio,lyrics` |
 | Import-`.mscz.mvsa` | kind `import` |
 | `.tekstblad.md` | kind `tekstblad` |
 | Koormap-`index.md` onder `content-source\koormappen\` | [pdf](../pdf/) voor die pagina (`index.md.pdf`) |

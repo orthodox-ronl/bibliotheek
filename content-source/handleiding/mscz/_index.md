@@ -28,7 +28,7 @@ worden het plaatje voor de pagina en het bestand voor {{< begrip "coria" >}} gem
 
 {{< niveau opties >}}
 `.mscz` is de canonieke bron per catalogusleaf voor MuseScore-werk. Afgeleiden:
-`{stam}.mscz.mxl` (Coria; maakt `fix` op je pc met MuseScore). Een `.mscz.svg` bestaat niet meer. Bewerkvorm voor
+Een `.mscz.mxl` of `.mscz.svg` bestaat niet meer. Bewerkvorm voor
 tekst: `{stam}.mscz.mvsa` (niet ongewijzigd in de catalogus). Pijplijn:
 [Basispartituur](../werktrajecten/basispartituur/).
 {{< /niveau >}}
@@ -54,9 +54,8 @@ De bestaande, volledige instructie voor een basispartituur, in volgorde:
 | 2 | [Opkuisen](opkuisen/) |
 | 3 | [Standaard-.mscz maken](standaard-mscz/) |
 | 4 | [Reviewen en opnieuw normaliseren](reviewen/) |
-| 5 | [Coria-.mxl en SVG maken](pdf-en-coria/) |
-| 6 | [Afgeleiden bijwerken](afgeleiden/) |
-| 7 | [Print-.mscz (koormap-vel)](print-mscz/) |
+| 5 | [Omzetten naar .mvsa](omzetten/) |
+| 6 | [Print-.mscz (koormap-vel)](print-mscz/) |
 
 Die pagina's staan hier nog op hun oude plek in de volgorde; de pagina's hierboven zijn de nieuwe
 ingang. Pijplijn (waartoe, CI, commando's): werktraject [Basispartituur](../werktrajecten/basispartituur/).

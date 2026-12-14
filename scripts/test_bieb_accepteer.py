@@ -25,6 +25,20 @@ class ClassifyTests(unittest.TestCase):
             self.assertEqual(ba.classify_source(print_mscz), "print_mscz")
             self.assertEqual(ba.classify_source(vsa), "vsa")
 
+    def test_kale_mscz_geweigerd_zonder_manueel(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            mscz = Path(tmp) / "x.mscz"
+            mscz.write_bytes(b"PK")
+            fouten = ba.early_validate_sources([mscz], skip_vsa_validate=True)
+            self.assertEqual(len(fouten), 1)
+            self.assertIn("import-mvsa", fouten[0])
+            self.assertEqual(
+                ba.early_validate_sources(
+                    [mscz], skip_vsa_validate=True, manueel=True
+                ),
+                [],
+            )
+
     def test_tekstblad_md(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             md = Path(tmp) / "x.tekstblad.md"

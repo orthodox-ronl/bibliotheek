@@ -54,7 +54,7 @@ bewuste stub. Zie [Waar ligt wat](../waar-ligt-wat/).
 | Layout | `scripts\layout.cmd` | Basispartituur-standaard → `_werk\<stam>\…mscz` |
 | Review | MuseScore + [Reviewen](../../mscz/reviewen/) | Menselijke check |
 | VSA schrijven | [VSA](../../vsa/) | Mag in `_werk` of klaar bestand klaarzetten voor acceptatie |
-| Proefproducten | Optioneel `products --kinds mscz` / `products --kinds vsa` op een **proefpad** | Alleen om te kijken; catalogus-producten horen ná acceptatie |
+| Proefproducten | Optioneel `products --kinds mvsa` / `products --kinds vsa` op een **proefpad** | Alleen om te kijken; catalogus-producten horen ná acceptatie |
 
 ### Zelfde naam, andere zwaarte: `opkuisen`
 

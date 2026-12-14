@@ -3,7 +3,7 @@
 Roept ``mxl validate`` aan (VSA-tooling):
 
 - ``*.vsa.mxl`` → ``--profile mono``
-- ``*.mscz.mxl`` / ``*.mvsa.mxl`` → ``--profile satb``
+- ``*.mvsa.mxl`` → ``--profile satb``
 
 Slaat ``input/`` en ``manueel/manual`` over. Meet alleen bestanden die
 er al zijn (ontbrekend = versheidscontrole). Schrijft
@@ -33,13 +33,13 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_ROOT = REPO_ROOT / "content-source" / "catalogus"
 STATUS_PATH = REPO_ROOT / "data" / "mxl-playback-contract-status.json"
 FIX_PAGE = "/handleiding/start/publicatiecontrole/"
-FIX_CMD = r"scripts\products.cmd --kinds mscz,mvsa,vsa --only-invalid --skip-post"
+FIX_CMD = r"scripts\products.cmd --kinds mvsa,vsa --only-invalid --skip-post"
 FIX_CMD_SOURCE = (
     r"python scripts\strip_coria_mxl_source.py"
     r"  (of products opnieuw; Coria faalt op source+encoding)"
 )
 FIX_CMD_NOTEHEAD = (
-    r"scripts\products.cmd --kinds mscz,mvsa,vsa --only-invalid --skip-post"
+    r"scripts\products.cmd --kinds mvsa,vsa --only-invalid --skip-post"
     r"  (Coria faalt op <notehead>, o.a. none)"
 )
 
@@ -120,7 +120,7 @@ def profile_for_coria_mxl(path: Path) -> str | None:
     name = path.name.lower()
     if name.endswith(".vsa.mxl"):
         return "mono"
-    if name.endswith(".mscz.mxl") or name.endswith(".mvsa.mxl"):
+    if name.endswith(".mvsa.mxl"):
         return "satb"
     return None
 

@@ -133,7 +133,7 @@ feathered noot later tot één kwart per lettergreep.
 | --- | --- |
 | Capella-lagen 1–3 (verborgen reciteerkwarten zichtbaar maken, Capella-titelrommel, …) | [Opkuisen](../opkuisen/) / `scripts\opkuisen.cmd` |
 | Verkeerde stem op de verkeerde balk herschikken | Jij in MuseScore (opkuisen) |
-| Coria-`.mxl` en SVG maken | [Coria en SVG](../pdf-en-coria/) / `scripts\products.cmd --kinds mscz` |
+| Coria-`.mxl` en SVG maken | Zet de `.mscz` om: [Omzetten](../omzetten/) (daarna komen ze uit de `.mvsa`) |
 | Print-vel normaliseren | Bewust geweigerd — [Print-.mscz](../print-mscz/) |
 | MusicXML-roundtrip “repareren” | Nooit doen; blijf op de `.mscz` |
 

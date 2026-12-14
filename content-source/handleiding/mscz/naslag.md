@@ -23,7 +23,7 @@ Op deze pagina: [Bestand](#bestand) - [Instellingen op de pagina](#instellingen-
 | Plaats | `content-source\catalogus\<zangstuk>\<variant>\<uitvoeringsvorm>\` |
 | Basispartituur | Een `.mscz` in de standaardopmaak van de bibliotheek (na `scripts\layout.cmd`) |
 | Koormap-vel | Naam eindigt op `.print.mscz`: wordt niet genormaliseerd, zie [Print-.mscz](../print-mscz/) |
-| Afgeleiden | `{stam}.mscz.mxl` (Coria); `{stam}.mscz.mvsa` is een bewerkvorm. Een `.mscz.svg` wordt niet meer gemaakt |
+| Afgeleiden | Geen: `{stam}.mscz.mvsa` is een bewerkvorm. Een `.mscz.mxl` of `.mscz.svg` wordt niet meer gemaakt |
 
 ## Instellingen op de pagina
 
@@ -65,16 +65,6 @@ scripts\layout.cmd import\lied.mxl -o lied.mscz --id zangstuk/variant/uitvoering
 | `--bron` | Bronvermelding (MuseScore `source` en colofon) |
 | `-y`, `--yes` | Batch zonder bevestigingsvraag |
 {{< /commando >}}
-{{< commando "scripts\products.cmd --kinds mscz" "maakt de MXL bij een basispartituur" >}}
-Maakt {{< formaat "mxl" "{stam}.mscz.mxl" >}} met MuseScore op je pc. In de {{< begrip "ci" >}} is een ontbrekende of verouderde
-`.mscz.mxl` alleen een melding. Een `.mscz.svg` maakt dit commando niet meer.
-
-```cmd
-scripts\products.cmd --kinds mscz content-source\catalogus\<zangstuk> --dry-run
-```
-
-Opties: `[pad]`, `--force`, `--dry-run`. Slaat `input\`, `*.print.mscz`, `*.vsa.mscz`, `*.mvsa.mscz` en mappen met `manueel: true` over.
-{{< /commando >}}
 {{< commando "scripts\check.cmd --strict" "controleert alles" >}}
 Controleert producten en bouwt de site; schrijft zelf niets. Een blad-pdf die de Pages-bouw nog moet maken ("wacht op CI") is geen fout.
 {{< /commando >}}
@@ -105,7 +95,6 @@ Het deel na `mscz` is wat je krijgt:
 
 | Product | Wie maakt het | Lokaal afdwingen |
 | --- | --- | --- |
-| `{stam}.mscz.mxl` | Je pc (MuseScore) | `scripts\products.cmd --kinds mscz` |
 | Blad-PDF (`index.md.pdf`) | De Pages-bouw | `scripts\pdf.cmd` of `BIEB_PDF_LOKAAL=1` |
 | Herkomststempel (`vsa-partituur-sha256`, `*.products-meta.json`) | Mee met de producten | |
 
@@ -113,13 +102,11 @@ Het deel na `mscz` is wat je krijgt:
 
 | Lijst | Waarden |
 | --- | --- |
-| Overgeslagen bij `products --kinds mscz` | `input\`, `*.print.mscz`, `*.vsa.mscz`, `*.mvsa.mscz`, mappen met `manueel: true` |
 | `<herkomst>` onder `input\` | o.a. `musescore`, `musicxml`, `pdf` (en eigen herkomstmappen) |
 
 ## Meldingen
 
 | Melding | Betekenis | Pagina |
 | --- | --- | --- |
-| "Basispartituur-afgeleiden niet in orde" | `.mscz.mxl` ontbreekt of is verouderd | [Als het misgaat](../als-het-misgaat/) |
 
 {{< navbuttons "Als het misgaat|/handleiding/mscz/als-het-misgaat/" "MuseScore|/handleiding/mscz/" >}}

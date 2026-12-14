@@ -18,7 +18,7 @@ migratie.
 
 {{< cue >}}
 Zet op de catalogus-`index.md` `manueel: true`. Geen
-`scripts\layout.cmd`, geen `products --kinds mscz`. Exporteer de PDF zelf in
+`scripts\layout.cmd`. Exporteer de PDF zelf in
 MuseScore 4. Nieuwe bladen: `{stam}.mscz` + `{stam}.mscz.pdf`. Oude bladen
 mogen nog `*.print.mscz` heten.
 {{< /cue >}}
@@ -27,8 +27,7 @@ mogen nog `*.print.mscz` heten.
 
 Soms heb je één A4-vel voor de koormap met layout of tekstregels die de
 basispartituur-normalisatie zou vernielen, of een template-SATB-blad dat
-jij zelf bijhoudt. Dat hoort **niet** door `layout` / `products --kinds mscz` te
-lopen.
+jij zelf bijhoudt. Dat hoort **niet** door `layout` te lopen.
 
 ## Eindresultaat en criteria
 
@@ -76,14 +75,13 @@ manueel: true
 
 Geen automatische PDF/Coria uit `.print.mscz`. CI en `check` eisen geen
 `partituur-sha256`-keten voor dit spoor. Maps met
-`manueel: true` worden door `products --kinds mscz` /
-`products --kinds vsa` overgeslagen.
+`manueel: true` worden door `products --kinds vsa` overgeslagen.
 
 ## Handmatig
 
 | Situatie | Actie |
 | --- | --- |
-| Layout / PDF / Coria | MuseScore 4 met de hand — **geen** `layout` / `products --kinds mscz` |
+| Layout / PDF / Coria | MuseScore 4 met de hand — **geen** `layout` |
 | Opnemen | `bieb accepteer` — [bieb accepteer](../../scripts/bieb-accepteer/) |
 | Controle | `scripts\check.cmd --strict` — [check](../../scripts/check/) |
 

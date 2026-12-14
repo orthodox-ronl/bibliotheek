@@ -25,7 +25,6 @@ FIXLIST_PATH = DATA / "check-fixlist.json"
 STATUS_SOURCES: tuple[tuple[str, str, str | None], ...] = (
     ("taal", "taal-status.json", "files"),
     ("vsa", "vsa-product-status.json", "folders"),
-    ("mscz", "mscz-product-status.json", "folders"),
     ("tekstblad", "tekstblad-product-status.json", "folders"),
     ("import", "import-mvsa-status.json", "pairs"),
     ("mvsa", "mvsa-product-status.json", "folders"),
@@ -43,7 +42,6 @@ STATUS_SOURCES: tuple[tuple[str, str, str | None], ...] = (
 FIX_ORDER: tuple[str, ...] = (
     "taal",  # wijzigt de bron zelf: vóór alles wat eruit voortkomt
     "vsa",
-    "mscz",
     "tekstblad",
     "import",
     "mvsa",

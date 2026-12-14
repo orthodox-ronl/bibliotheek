@@ -105,9 +105,9 @@ def main(argv: list[str] | None = None) -> int:
             "  python scripts/products.py\n"
             "  python scripts/products.py pad/naar/lied.mvsa\n"
             "  python scripts/products.py content-source/catalogus/trisagion "
-            "--kinds mscz,audio\n"
+            "--kinds mvsa,audio\n"
             "  python scripts/products.py --kinds all --dry-run\n"
-            "  python scripts/products.py --only-invalid --kinds mscz,mvsa,vsa\n"
+            "  python scripts/products.py --only-invalid --kinds mvsa,vsa\n"
             "  python scripts/products.py --verbose\n"
         ),
     )
@@ -200,8 +200,7 @@ def main(argv: list[str] | None = None) -> int:
     # Dunne mains blijven (CLI-compat); elk delegeert naar product_kind.run_kind.
     runners = {
         "vsa": "sync_vsa_products",
-        "mscz": "sync_mscz_products",
-        "tekstblad": "sync_tekstblad_products",
+            "tekstblad": "sync_tekstblad_products",
         "mvsa": "sync_mvsa_products",
         "import": "sync_import_mvsa",
         "audio": "sync_audio_products",

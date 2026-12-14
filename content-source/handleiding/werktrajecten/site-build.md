@@ -20,7 +20,7 @@ Open http://127.0.0.1:18732/ — **niet** poort 1313, niet 18731.
 ## Waartoe
 
 Koorleden en jij zien markdown, SVG’s, PDF’s en knoppen pas nadat de
-site is gebouwd. Productpipelines (`products --kinds vsa`, `products --kinds mscz`, …)
+site is gebouwd. Productpipelines (`products --kinds vsa`, `products --kinds mvsa`, …)
 draai je lokaal vóór `check`; CI controleert versheid maar schrijft die
 producten niet. Lifecycle van een uitvoeringsvorm:
 [Levenscyclus](../../start/levenscyclus/).
@@ -69,7 +69,7 @@ content-source (bronnen + product-siblings)
     +-- Hugo  ->  generated/site
 ```
 
-Productpipelines (`products --kinds vsa`, `products --kinds mscz`, `products --kinds mvsa`, …)
+Productpipelines (`products --kinds vsa`, `products --kinds mvsa`, …)
 draai je lokaal; CI controleert versheid maar schrijft die producten niet.
 Het schermplaatje is de sibling `{stam}.vsa.svg`, of voor een `.mvsa` de tekening van de eigen muziekrenderer.
 De bladermap-SVG is alleen de fallback zolang `{stam}.vsa.svg` ontbreekt.

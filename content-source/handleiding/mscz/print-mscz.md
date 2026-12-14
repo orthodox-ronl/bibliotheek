@@ -15,7 +15,7 @@ Deze pagina is de HOW.
 
 {{< cue >}}
 Bestandsnaam eindigt op **`.print.mscz`**. Geen `scripts\layout.cmd`, geen
-`products --kinds mscz`, geen Coria-eis uit dit MuseScore-bestand. PDF maak je zelf in
+Coria-eis uit dit MuseScore-bestand. PDF maak je zelf in
 MuseScore 4 (Bestand → Exporteren → PDF) en commit je naast het print-bestand
 **in de catalogus**. Zet op de catalogus-`index.md`
 `manueel: true` (gele beheerdersbanner).
@@ -29,8 +29,7 @@ template-SATB-blad dat jij handmatig bijhoudt. Het koormap-slot verwijst met
 
 **Wanneer:** als je bewust **buiten** de basispartituur-spoor werkt. Voor gewoon
 oefenmateriaal (één tekst, automatische Coria, standaardlayout) gebruik je een
-gewone basispartituur-`.mscz` via [standaard-.mscz](../standaard-mscz/) en
-[Coria en SVG](../pdf-en-coria/), of een eenstemmige `.vsa` via
+`.mvsa` (zet een `.mscz` om via [Omzetten](../omzetten/)), of een eenstemmige `.vsa` via
 [.vsa schrijven](../../vsa/maken-en-wijzigen/).
 
 Voorbeelden in de catalogus:
@@ -46,7 +45,7 @@ Voorbeelden in de catalogus:
 | --- | --- |
 | `{stam}.print.mscz` | MuseScore-bron voor een printvel; scripts laten dit met rust |
 | `{stam}.pdf` | Handmatige A4-export |
-| Optioneel: Coria-`.mxl` | Alleen als jij die zelf neerzet en bijhoudt (geen `products --kinds mscz`) |
+| Optioneel: Coria-`.mxl` | Alleen als jij die zelf neerzet en bijhoudt |
 | Optioneel: `.vsa` | Notatie naast het printvel; `products --kinds vsa` slaat de map over bij `manueel: true` |
 
 Catalogus-id voorbeeld: `kleine-intocht/zo-wk-mg/hemelum`.
@@ -65,7 +64,6 @@ beheerdersmelding. Afspraak over bestandsnamen per spoor:
 ## Wat je niet doet
 
 - Geen `scripts\layout.cmd` op `.print.mscz`.
-- Geen `products.cmd --kinds mscz` voor dit bestand.
 - Geen hernoemen naar gewone `.mscz` “even snel” — dan eist `check` basispartituur-producten.
 - Geen verwachting dat `products --kinds vsa` de Coria-`.mxl` vernieuwt zolang
   `manueel: true` staat.
@@ -93,4 +91,4 @@ De catalogusmap bevat `*.print.mscz` en PDF (plus eventueel handmatige `.mxl` /
 verwijst ernaar; check klaagt niet over ontbrekende automatische Coria voor
 dit printvel.
 
-{{< navbuttons "Terug: afgeleiden|/handleiding/mscz/afgeleiden/" "Handleiding|/handleiding/" >}}
+{{< navbuttons "Terug: reviewen|/handleiding/mscz/reviewen/" "Handleiding|/handleiding/" >}}

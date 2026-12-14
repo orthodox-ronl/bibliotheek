@@ -18,7 +18,6 @@ from catalogus_root import CATALOGUS_ROOT, REPO_ROOT
 RAW_SUFFIXES = frozenset({".cap", ".capx", ".musicxml", ".xml"})
 # Sibling-producten eindigen zo; kale .mxl hoort niet als catalogus-bron.
 PRODUCT_MXL_MARKERS = (
-    ".mscz.mxl",
     ".vsa.mxl",
     ".mvsa.mxl",
 )
@@ -65,12 +64,6 @@ def collect_issues(root: Path = CATALOGUS_ROOT) -> list[str]:
                 issues.append(
                     f"verouderde sibling-naam (verwacht {stem}.vsa.mxl): {_rel(path)}"
                 )
-            elif (parent / f"{stem}.mscz").is_file() or (
-                parent / f"{stem}.print.mscz"
-            ).is_file():
-                issues.append(
-                    f"verouderde sibling-naam (verwacht {stem}.mscz.mxl): {_rel(path)}"
-                )
             elif (parent / f"{stem}.mvsa").is_file():
                 issues.append(
                     f"verouderde sibling-naam (verwacht {stem}.mvsa.mxl): {_rel(path)}"
@@ -78,7 +71,7 @@ def collect_issues(root: Path = CATALOGUS_ROOT) -> list[str]:
             else:
                 issues.append(
                     f"kale .mxl in catalogus (geen product-sibling): {_rel(path)} "
-                    f"(canonieke bron is .mscz/.vsa/.mvsa; .mxl is afgeleide)"
+                    f"(canonieke bron is .vsa/.mvsa; .mxl is afgeleide)"
                 )
     return issues
 

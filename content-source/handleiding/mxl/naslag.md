@@ -14,7 +14,7 @@ Referentie voor MusicXML in de bibliotheek, in tabellen. Bron: de CLI-referentie
 | --- | --- |
 | Extensies | `.mxl` (ingepakt), `.musicxml`, `.xml` |
 | Rol in de werkbank | Invoer |
-| Rol in de catalogus | Product: `{stam}.mscz.mxl`, `{stam}.mvsa.mxl`; nooit bron |
+| Rol in de catalogus | Product: `{stam}.mvsa.mxl`; nooit bron |
 
 ## Commando's
 
