@@ -104,14 +104,38 @@
     teken(ouder, kop, x, y(balk, t));
     for (var s = 0; s < n.stippen; s++)
       teken(ouder, "augmentationDot", x + w + 3 + s * 6, y(balk, t % 2 === 0 ? t + 1 : t));
+    /* Met twee stemmen op een balk staan de tekens alleen aan de buitenkant
+       (boven de bovenste, onder de onderste stem), vrij van de tekst. */
+    var binnenstem = op !== null && op === !!balk.laag;
     if (op === null) op = t < 4;
-    if (n.fermate) teken(ouder, "fermataAbove", x - 4, y(balk, Math.max(t + (op ? 9 : 3), 10)));
+    if (n.fermate && !binnenstem && !balk.laag) teken(ouder, "fermataAbove", x - 4, y(balk, Math.max(t + (op ? 9 : 3), 10)));
+    if (n.fermate && !binnenstem && balk.laag) {
+      var fy = y(balk, 0) + SS * 3.6;
+      el("path", { d: T.fermataAbove[0], "class": "ob-glyf",
+        transform: "translate(" + (x - 4) + " " + fy + ") scale(" + SS / 250 + ")" }, ouder);
+    }
+    var onderaan = y(balk, 0) + SS * (op ? 1.6 : 4.4);
     if (kop !== "noteheadWhole" && kop !== "noteheadDoubleWhole") {
       var sx = op ? x + w - 0.6 : x + 0.6;
       var eind = y(balk, t) + (op ? -1 : 1) * SS * 3.3;
       lijn(ouder, sx, y(balk, t), sx, eind, 1.2);
       if (n.type === "eighth") teken(ouder, op ? "flag8thUp" : "flag8thDown", sx - 0.5, eind);
       if (n.type === "16th") teken(ouder, op ? "flag16thUp" : "flag16thDown", sx - 0.5, eind);
+    }
+    if (n.art.length && !binnenstem) {
+      /* aan de stokkant, voorbij de stok */
+      var ay = balk.laag ? onderaan : y(balk, t) + (op ? -1 : 1) * SS * (kop.indexOf("Whole") > 0 ? 1.4 : 4.1);
+      var ax = x + w / 2;
+      if (n.art.indexOf("staccato") >= 0) el("circle", { cx: ax, cy: ay, r: 2.2 }, ouder);
+      if (n.art.indexOf("tenuto") >= 0) lijn(ouder, ax - 6, ay, ax + 6, ay, 2);
+      if (n.art.indexOf("accent") >= 0) {
+        lijn(ouder, ax - 7, ay - 4, ax + 7, ay, 1.6);
+        lijn(ouder, ax - 7, ay + 4, ax + 7, ay, 1.6);
+      }
+      if (n.art.indexOf("strong-accent") >= 0) {
+        lijn(ouder, ax - 5, ay + 4, ax, ay - 6, 1.8);
+        lijn(ouder, ax, ay - 6, ax + 5, ay + 4, 1.8);
+      }
     }
     return { x: x + w / 2, y: y(balk, t), op: op };
   }
@@ -318,6 +342,7 @@
       var verdeling = verdeel(W - kopbreedte - 8);
       var bogen = {}; /* "balk:stem" -> begin van een nog open boog */
       var slotNr = "";
+      var wig = ""; /* open hairpin: "crescendo" of "diminuendo" */
 
       verdeling.forEach(function (regel, ri) {
         /* hoogte: ruimte voor hulplijnen en stokken */
@@ -333,16 +358,20 @@
               var t = trede(d.n, sleutels[d.b]);
               bereik[d.b][0] = Math.min(bereik[d.b][0], t);
               bereik[d.b][1] = Math.max(bereik[d.b][1], t);
+              /* ruimte onder de onderste balk voor orgelpunt en nadruktekens */
+              if (d.b > 0 && (d.n.fermate || d.n.art.length))
+                bereik[d.b][0] = Math.min(bereik[d.b][0], Math.min(t, 0) - 6);
             });
           });
         });
         var rijen = opties.tekstRegels(0).length || 1;
         var tekens = regel.some(function (s) { return maten[s.mi].segno || maten[s.mi].coda; });
-        var top = 8 + (tekens ? 12 : 0) + woordregels * 15 + (slotNr || regel.some(function (s) { return maten[s.mi].slotStart; }) ? 16 : 0);
+        var sterktes = !!wig || regel.some(function (s) { return maten[s.mi].dyn.length || maten[s.mi].wiggen.length; });
+        var top = 8 + (sterktes ? 24 : 0) + (tekens ? 12 : 0) + woordregels * 15 + (slotNr || regel.some(function (s) { return maten[s.mi].slotStart; }) ? 16 : 0);
         var yy = top;
         var balken = bereik.map(function (br, b) {
           yy += Math.max(3, (br[1] - 8) / 2 + 3) * SS;
-          var balk = { boven: yy, onder: yy + 4 * SS, sleutel: sleutels[b] };
+          var balk = { boven: yy, onder: yy + 4 * SS, sleutel: sleutels[b], laag: b > 0 };
           yy = balk.onder + Math.max(2, -br[0] / 2 + (b === 0 ? 1.5 : 3)) * SS;
           if (b === 0) {
             balk.tekst = yy + 12 + (opties.vsa ? 14 : 0);
@@ -377,9 +406,20 @@
           ? Math.min(1.8, over / natuurlijk) : 1;
         var x = kopEind + 8;
 
+        /* sterktetekens en hairpins staan boven de bovenste balk */
+        var wigVan = kopEind + 8;
+        var wigY = boven - 25;
+        function tekenWig(tot) {
+          if (tot - wigVan < 8) return;
+          var open = wig === "crescendo" ? [0, 6] : [6, 0];
+          lijn(svg, wigVan, wigY - open[0], tot, wigY - open[1], 1.2);
+          lijn(svg, wigVan, wigY + open[0], tot, wigY + open[1], 1.2);
+        }
+
         regel.forEach(function (stuk) {
           var maat = maten[stuk.mi];
           var maatBegin = x;
+          var wachtend = null; /* dyn en wiggen van deze maat, nog te tekenen */
           if (stuk.begin) {
             el("text", { x: x + (maat.slotStart ? 20 : 2), y: boven - 8, "class": "ob-nr" }, svg).textContent = maat.nr || stuk.mi + 1;
             if (maat.herhaalBegin) {
@@ -402,8 +442,28 @@
               });
             });
           }
+          function sterkteTot(q, kx) {
+            wachtend = wachtend || maat.wiggen.map(function (g) { return { q: g.q, type: g.type }; })
+              .concat(maat.dyn.map(function (d) { return { q: d.q, naam: d.naam }; }))
+              .filter(function (g) { return !stuk.kols.length || g.q >= stuk.kols[0].q - 1e-4 || stuk.begin; })
+              .sort(function (a, b) { return a.q - b.q || (a.type === "stop" ? -1 : 1); });
+            while (wachtend.length && wachtend[0].q <= q + 1e-4) {
+              var g = wachtend.shift();
+              if (g.naam) {
+                el("text", { x: kx, y: wigY + 5, "class": "ob-dyn" }, svg).textContent = g.naam;
+                wigVan = kx + 8 + g.naam.length * 9;
+              } else if (g.type === "stop") {
+                if (wig) tekenWig(kx - 3);
+                wig = "";
+              } else {
+                wig = g.type;
+                wigVan = Math.max(kx, wigVan);
+              }
+            }
+          }
           stuk.kols.forEach(function (k) {
             var w = k.w * rek;
+            sterkteTot(k.q, x + k.vt + 2);
             var nx = x + k.vt + (w - k.vt) / 2 - 5;
             var kol = { q: k.q, regel: ri, x: x, w: w, mi: stuk.mi };
             (kolommen[stuk.mi] = kolommen[stuk.mi] || []).push(kol);
@@ -416,6 +476,14 @@
             if (opties.vsa) k.tekens.forEach(function (m) {
               vsaTeken(svg, m.hoog, m.lang, nx + 5 + m.deel * w, balken[0].tekst);
             });
+            /* adem en cesuur: na de noot, boven de balk */
+            var adem = k.noten.some(function (d) { return d.n.art.indexOf("breath-mark") >= 0; });
+            var cesuur = k.noten.some(function (d) { return d.n.art.indexOf("caesura") >= 0; });
+            if (adem) el("text", { x: x + w - 6, y: boven - 4, "class": "ob-adem" }, svg).textContent = ",";
+            if (cesuur) {
+              lijn(svg, x + w - 10, boven + 4, x + w - 5, boven - 8, 1.6);
+              lijn(svg, x + w - 6, boven + 4, x + w - 1, boven - 8, 1.6);
+            }
             k.noten.forEach(function (d) {
               var stemmen = balkStemmen[d.b];
               var balk = balken[d.b];
@@ -465,6 +533,9 @@
             }
           }
           if (stuk.eind) {
+            sterkteTot(maat.duur, x);
+            if (maat.herhaalEind > 2)
+              el("text", { x: x + 8, y: boven - 6, "class": "ob-keer", "text-anchor": "end" }, svg).textContent = maat.herhaalEind + "\u00d7";
             x += 14;
             var stijl = maat.rechts || "regular";
             maatstreep(svg, stijl, Math.min(x - 4, W - 4), boven, onder);
@@ -474,6 +545,7 @@
             });
           }
         });
+        if (wig) tekenWig(x - 4); /* loopt door op de volgende regel */
 
         svg.addEventListener("click", function (e) {
           var px = e.clientX - svg.getBoundingClientRect().left;
@@ -519,7 +591,7 @@
     }
 
     tekenAlles();
-    return { toon: toon, herteken: herteken, markeer: markeer };
+    return { toon: toon, herteken: herteken, markeer: markeer, volg: function () { nuRegel = -1; } };
   }
 
   window.__oefenBalk = { maak: maak };

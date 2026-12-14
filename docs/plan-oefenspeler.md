@@ -112,3 +112,12 @@ oefenvoorbeeld staat hij met de hand gemaakt in `static/oefenspeler/voorbeeld/`.
   en stemfluit nagemaakt in de browser).
 - Willekeurig aantal stemmen met willekeurige namen (dubbele namen genummerd).
 - Uitleg in gewone taal (je-vorm), zonder vaktermen waar dat kan.
+
+## Ronde 6
+
+- Sprongvakjes gaan precies naar de genoemde maat (geen aanloop meer).
+- Ook op een smal scherm staan standaard alle stemmen in beeld.
+- Uitvoeringstekens: sterkte, cresc./dim., orgelpunt, rit./accel./a tempo,
+  staccato, tenuto, accent, adem, cesuur, herhalen met `times`.
+- Testpartituur bovenaan de lijst (`scripts/maak_oefen_testpartituur.py`).
+- Open: een notatie voor n keer herhalen in `.mvsa` (besluit nodig).

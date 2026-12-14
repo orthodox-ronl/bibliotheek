@@ -195,3 +195,34 @@ test("VSA-tekens worden bij de goede lettergreep gezet", () => {
   assert.deepEqual(uit.map((u) => [u.hoog, u.lang, u.woordverder, u.regeleind]),
     [["", "_", true, undefined], ["/", "", undefined, true]]);
 });
+
+const testpartituur = () =>
+  Kern.leesStuk(readFileSync(path.join(root, "static/oefenspeler/voorbeeld/uitvoeringstekens.musicxml"), "utf8"));
+
+test("testpartituur: sterkte, orgelpunt, staccato en drie keer herhalen", () => {
+  const s = testpartituur();
+  const plan = Kern.speelplan(s, 0);
+  assert.equal(plan.segmenten.filter((g) => s.partijen[0].maten[g.maat].nr === "18").length, 3);
+  const noten = plan.stemmen[0].noten;
+  const bij = (nr) => {
+    const g = plan.segmenten.find((x) => s.partijen[0].maten[x.maat].nr === String(nr));
+    return noten.filter((n) => n.t >= g.t - 1e-6 && n.t < g.t + g.duur - 1e-6);
+  };
+  assert.equal(bij(1)[0].sterkte, 1); /* mf */
+  assert.ok(bij(9)[0].sterkte < bij(8)[0].sterkte); /* ppp onder pp */
+  assert.ok(bij(10)[0].sterkte > 1.5); /* fff */
+  assert.ok(bij(4)[3].sterkte > bij(3)[0].sterkte); /* crescendo */
+  assert.ok(bij(7)[3].sterkte < bij(6)[0].sterkte); /* diminuendo */
+  assert.ok(bij(11)[0].duur < bij(11)[1].duur / 2 + 1e-6); /* staccato */
+  assert.ok(bij(12)[3].duur > bij(12)[2].duur * 1.6); /* orgelpunt */
+  assert.ok(bij(14)[3].duur > bij(14)[0].duur); /* rit. */
+  assert.ok(Math.abs(bij(15)[0].duur - bij(1)[0].duur) < 1e-6); /* a tempo */
+});
+
+test("testpartituur: sprongvakjes wijzen naar de maat die erop staat", () => {
+  const s = testpartituur();
+  const plan = Kern.speelplan(s, 0);
+  const route = Kern.route(s.partijen[0].maten);
+  const namen = route.map((r) => r.reden);
+  assert.ok(namen.includes("D.S.") && namen.includes("coda"));
+});

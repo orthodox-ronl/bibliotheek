@@ -237,6 +237,9 @@ def proefpagina(mappen: list[Path], root: Path = ROOT) -> str:
             if gegevens:
                 item["vsa"] = gegevens
             lijst.append(item)
+    # De vaste voorbeelden staan bovenaan, in de volgorde van stukken.json.
+    volgorde = list(vaste.values())
+    lijst.sort(key=lambda x: volgorde.index(x["naam"]) if x["naam"] in volgorde else len(volgorde))
     if not lijst:
         raise SystemExit("Geen .mxl-bestanden gevonden in de opgegeven mappen.")
     klanken = {

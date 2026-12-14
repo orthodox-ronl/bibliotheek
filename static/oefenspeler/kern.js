@@ -77,6 +77,8 @@
       nr: maatEl.attr.number || "",
       noten: [],
       woorden: [],
+      dyn: [], /* {q, naam}: ppp .. fff */
+      wiggen: [], /* {q, type}: crescendo, diminuendo, stop */
       links: "",
       rechts: "",
       herhaalBegin: false,
@@ -114,6 +116,10 @@
         alle(el, "direction-type").forEach(function (dt) {
           var w = waarde(dt, "words");
           if (w) maat.woorden.push({ q: plek, tekst: w });
+          var dyn = kind(dt, "dynamics");
+          if (dyn && dyn.kinderen[0]) maat.dyn.push({ q: plek, naam: dyn.kinderen[0].naam });
+          var wig = kind(dt, "wedge");
+          if (wig) maat.wiggen.push({ q: plek, type: wig.attr.type });
         });
         var s = kind(el, "sound");
         if (s) leesKlankaanwijzing(maat, s, plek);
@@ -163,6 +169,10 @@
           boogBegin: alle(tekens, "slur").some(function (t) { return t.attr.type === "start"; }),
           boogEind: alle(tekens, "slur").some(function (t) { return t.attr.type === "stop"; }),
           fermate: !!kind(tekens, "fermata"),
+          /* accent, strong-accent, staccato, tenuto, breath-mark, caesura */
+          art: alle(tekens, "articulations").reduce(function (uit, a) {
+            return uit.concat(a.kinderen.map(function (k) { return k.naam; }));
+          }, []),
         };
         maat.noten.push(noot);
         vorigeStart = start;
@@ -372,6 +382,8 @@
         if (!eerste) return;
         if (!m.tempos.length) m.tempos = eerste.tempos;
         if (!m.woorden.length) m.woorden = eerste.woorden;
+        if (!m.dyn.length) m.dyn = eerste.dyn;
+        if (!m.wiggen.length) m.wiggen = eerste.wiggen;
         ["segno", "coda", "fine", "naarCoda", "ds", "dc", "slotStart", "slotEind",
           "herhaalBegin", "herhaalEind"].forEach(function (k) {
           m[k] = m[k] || eerste[k];
@@ -512,23 +524,147 @@
     return uit;
   }
 
+  /* Sterkte ten opzichte van mf; zonder teken klinkt alles gewoon (1). */
+  var STERKTE = { ppp: 0.3, pp: 0.42, p: 0.6, mp: 0.8, mf: 1, f: 1.25, ff: 1.5, fff: 1.8 };
+  var TREDEN = Object.keys(STERKTE).map(function (k) { return STERKTE[k]; });
+
+  function hoger(sterkte, stappen) {
+    var i = 0;
+    while (i + 1 < TREDEN.length && TREDEN[i + 1] <= sterkte + 1e-6) i++;
+    return TREDEN[Math.max(0, Math.min(TREDEN.length - 1, i + stappen))];
+  }
+
+  /* Tempo per geschreven maat, met rit., accel. en a tempo erin verwerkt. */
+  function tempoPerMaat(maten) {
+    var basis = 120; /* het laatst voorgeschreven tempo */
+    var factor = 1; /* na rit. of accel. tot a tempo */
+    return maten.map(function (m) {
+      var lijst = [];
+      var punten = m.tempos.map(function (t) { return { q: t.q, bpm: t.bpm }; });
+      m.woorden.forEach(function (w) {
+        var t = w.tekst.toLowerCase();
+        if (/^(rit|rall)/.test(t)) punten.push({ q: w.q, naar: 0.6 });
+        else if (/^accel/.test(t)) punten.push({ q: w.q, naar: 1.4 });
+        else if (/^a tempo/.test(t)) punten.push({ q: w.q, weer: true });
+      });
+      punten.sort(function (a, b) { return a.q - b.q; });
+      lijst.push({ q: 0, bpm: basis * factor });
+      punten.forEach(function (p) {
+        if (p.bpm) { basis = p.bpm; factor = 1; lijst.push({ q: p.q, bpm: basis }); }
+        else if (p.weer) { factor = 1; lijst.push({ q: p.q, bpm: basis }); }
+        else {
+          /* geleidelijk tot het einde van de maat; zo blijft het tot a tempo */
+          var van = factor;
+          var lengte = Math.max(0.25, m.duur - p.q);
+          for (var q = p.q; q < m.duur - 1e-6; q += 0.25)
+            lijst.push({ q: q, bpm: basis * (van + (p.naar - van) * ((q - p.q + 0.25) / lengte)) });
+          factor = p.naar;
+        }
+      });
+      return lijst;
+    });
+  }
+
+  /*
+   * Orgelpunt (fermate): de noot duurt langer, in alle stemmen. Cesuur: even
+   * stil (tenzij er in het bestand al een rust staat).
+   */
+  function rekPerMaat(stuk, groep, aantal) {
+    var uit = [];
+    for (var i = 0; i < aantal; i++) {
+      var houd = {};
+      var stil = {};
+      groep.forEach(function (pi) {
+        var m = stuk.partijen[pi].maten[i];
+        if (!m) return;
+        m.noten.forEach(function (n) {
+          if (n.fermate) houd[n.q] = Math.max(houd[n.q] || 0, n.duur);
+          var daarna = n.q + n.duur;
+          if (n.art.indexOf("caesura") >= 0 &&
+              !m.noten.some(function (r) { return r.rust && Math.abs(r.q - daarna) < 1e-4; }))
+            stil[daarna] = true;
+        });
+      });
+      uit.push({
+        houd: Object.keys(houd).map(function (q) { return { q: Number(q), duur: houd[q] }; }),
+        stil: Object.keys(stil).map(Number),
+      });
+    }
+    return uit;
+  }
+
+  /* Hoe hard het op elk moment klinkt, langs de weg door het stuk. */
+  function sterkteVerloop(maten, segmenten, tijdVan) {
+    var punten = []; /* {t, waarde} of {t, wig} */
+    segmenten.forEach(function (seg) {
+      var m = maten[seg.maat];
+      m.dyn.forEach(function (d) {
+        if (STERKTE[d.naam]) punten.push({ t: tijdVan(seg, d.q), waarde: STERKTE[d.naam] });
+      });
+      m.wiggen.forEach(function (w) { punten.push({ t: tijdVan(seg, w.q), wig: w.type }); });
+      m.woorden.forEach(function (w) {
+        var t = w.tekst.toLowerCase();
+        var soort = /^cresc/.test(t) ? "crescendo" : /^(dim|decresc)/.test(t) ? "diminuendo" : "";
+        if (soort) punten.push({ t: tijdVan(seg, w.q), wig: soort, woord: seg.duur });
+      });
+    });
+    /* "cresc." bij een vork is hetzelfde teken: het telt een keer */
+    punten = punten.filter(function (p) {
+      return !p.woord || !punten.some(function (q) { return q.wig && !q.woord && Math.abs(q.t - p.t) < 1e-6; });
+    });
+    punten.sort(function (a, b) { return a.t - b.t || (a.waarde ? -1 : 1); });
+    var stukken = [{ t: 0, van: 1, tot: 1, eind: 0 }];
+    var nu = 1;
+    punten.forEach(function (p, i) {
+      if (p.waarde) {
+        nu = p.waarde;
+        stukken.push({ t: p.t, van: nu, tot: nu, eind: p.t });
+      } else if (p.wig !== "stop") {
+        /* tot het einde van de hairpin, of (bij het woord) het volgende teken */
+        var verder = punten.slice(i + 1);
+        var stop = verder.filter(function (q) { return p.woord ? q.waarde : q.wig === "stop"; })[0];
+        var eind = stop ? stop.t : p.t + 2 * (p.woord || 2);
+        var doel = verder.filter(function (q) { return q.waarde && q.t >= eind - 1e-6 && q.t <= eind + 0.05; })[0];
+        var tot = doel ? doel.waarde : hoger(nu, p.wig === "crescendo" ? 2 : -2);
+        stukken.push({ t: p.t, van: nu, tot: tot, eind: eind });
+        nu = tot;
+      }
+    });
+    return function (t) {
+      var s = stukken[0];
+      for (var k = 1; k < stukken.length && stukken[k].t <= t + 1e-6; k++) s = stukken[k];
+      if (s.eind <= s.t || t >= s.eind) return s.tot;
+      return s.van + (s.tot - s.van) * ((t - s.t) / (s.eind - s.t));
+    };
+  }
+
   function speelplan(stuk, gekozen) {
     var leidend = stuk.partijen[gekozen];
-    var bpm = 120;
-    /* Tempo per geschreven maat: het laatste dat daarvoor is aangegeven. */
-    var tempoBij = leidend.maten.map(function (m) {
-      var begin = m.tempos.length && m.tempos[0].q === 0 ? m.tempos[0].bpm : bpm;
-      if (m.tempos.length) bpm = m.tempos[m.tempos.length - 1].bpm;
-      return [{ q: 0, bpm: begin }].concat(m.tempos);
-    });
+    var tempoBij = tempoPerMaat(leidend.maten);
+    var rek = rekPerMaat(stuk, samen(stuk, gekozen), leidend.maten.length);
     function seconden(i, q) {
-      var lijst = tempoBij[i];
-      var s = 0;
-      for (var k = 0; k < lijst.length; k++) {
-        var tot = k + 1 < lijst.length ? Math.min(lijst[k + 1].q, q) : q;
-        if (tot > lijst[k].q) s += ((tot - lijst[k].q) * 60) / lijst[k].bpm;
+      function basis(q) {
+        var lijst = tempoBij[i];
+        var s = 0;
+        for (var k = 0; k < lijst.length; k++) {
+          var tot = k + 1 < lijst.length ? Math.min(lijst[k + 1].q, q) : q;
+          if (tot > lijst[k].q) s += ((tot - lijst[k].q) * 60) / lijst[k].bpm;
+        }
+        return s;
       }
+      var s = basis(q);
+      rek[i].houd.forEach(function (h) {
+        var deel = Math.max(0, Math.min(1, (q - h.q) / h.duur));
+        s += 0.8 * (basis(h.q + h.duur) - basis(h.q)) * deel;
+      });
+      rek[i].stil.forEach(function (w) { if (q >= w - 1e-4) s += pauze(i, w); });
       return s;
+    }
+    function pauze(i, q) {
+      var lijst = tempoBij[i];
+      var bpm = lijst[0].bpm;
+      lijst.forEach(function (l) { if (l.q < q) bpm = l.bpm; });
+      return 60 / bpm; /* een tel */
     }
     var t = 0;
     var segmenten = route(leidend.maten).map(function (stap) {
@@ -536,6 +672,9 @@
       var seg = { maat: i, t: t, duur: seconden(i, leidend.maten[i].duur), reden: stap.reden };
       t += seg.duur;
       return seg;
+    });
+    var sterkteOp = sterkteVerloop(leidend.maten, segmenten, function (seg, q) {
+      return seg.t + seconden(seg.maat, q);
     });
     var stemmen = samen(stuk, gekozen).map(function (pi) {
       var noten = [];
@@ -547,11 +686,17 @@
           if (n.rust) return;
           var begin = seg.t + seconden(seg.maat, n.q);
           var duur = seconden(seg.maat, n.q + n.duur) - seconden(seg.maat, n.q);
+          var einde = n.q + n.duur;
+          if (rek[seg.maat].stil.some(function (w) { return Math.abs(w - einde) < 1e-4; }))
+            duur -= pauze(seg.maat, einde);
+          if (n.art.indexOf("breath-mark") >= 0) duur -= Math.min(duur / 3, 0.3);
+          if (n.art.indexOf("staccato") >= 0) duur *= 0.45;
+          var nadruk = n.art.indexOf("strong-accent") >= 0 ? 1.8 : n.art.indexOf("accent") >= 0 ? 1.45 : 1;
           var hoogte = midi(n);
           var vorige = n.bindEind ? open[hoogte] : null;
           if (vorige) vorige.duur += duur;
           else {
-            vorige = { t: begin, duur: duur, midi: hoogte };
+            vorige = { t: begin, duur: duur, midi: hoogte, sterkte: sterkteOp(begin) * nadruk };
             noten.push(vorige);
           }
           if (n.bindBegin) open[hoogte] = vorige;

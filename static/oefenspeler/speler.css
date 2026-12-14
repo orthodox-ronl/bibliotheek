@@ -30,7 +30,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 10px 12px 40px; }
 .os-knop:focus-visible { outline: 3px solid #f39c12; outline-offset: 1px; }
 #ballon { position: absolute; z-index: 1000; max-width: min(320px, calc(100vw - 16px)); background: #222; color: #fff; font-size: 14px; border-radius: 6px; padding: 8px 12px; }
 #ballon a { color: #9fd0ff; }
-#balk { position: relative; overflow-y: auto; max-height: 56vh; border: 1px solid #ddd; border-radius: 6px; }
+#balk { position: relative; overflow: hidden auto; scrollbar-gutter: stable; max-height: 56vh; border: 1px solid #ddd; border-radius: 6px; }
 #weg { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
 #weg .os-knop { font-size: 13px; padding: 4px 9px; }
 #weg .os-knop[aria-current="step"] { background: #fff3c4; border-color: #d4a017; }
@@ -101,3 +101,6 @@ main { max-width: 1100px; margin: 0 auto; padding: 10px 12px 40px; }
   #m-stem { max-width: 11.5em; }
   .os-paneel, #p-muziek, #p-opties { left: 0; width: 100%; }
 }
+.ob-dyn { font: italic 700 15px Georgia, 'Times New Roman', serif; }
+.ob-adem { font: 700 22px Georgia, serif; }
+.ob-keer { font: 700 13px system-ui, sans-serif; }

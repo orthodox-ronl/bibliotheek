@@ -56,7 +56,7 @@
       return buffers[o.bestand];
     }
 
-    function speel(midi, begin, duur, klank, isEigen) {
+    function speel(midi, begin, duur, klank, isEigen, nadruk) {
       var bron;
       var sterkte;
       var o = opname(klank, midi);
@@ -78,6 +78,7 @@
         bron.frequency.value = 440 * Math.pow(2, (midi - 69) / 12);
         sterkte = boven ? boven.volume : GOLVEN[klank];
       }
+      sterkte *= nadruk || 1;
       var g = context.createGain();
       var slot = begin + Math.max(duur - 0.03, 0.05); /* los van de volgende noot */
       g.gain.setValueAtTime(0, begin);

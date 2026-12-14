@@ -38,7 +38,6 @@
   try { Object.assign(keuze, JSON.parse(window.localStorage.getItem(KEUZE)) || {}); } catch (e) { /* geen opslag */ }
   var translit = {};
   var vsa = null; /* lettergrepen uit de .vsa-bron */
-  var doel = null; /* aangeklikt vakje in de weg: blijft gemarkeerd tijdens de aanloop */
   var stemmen = []; /* de partijen die samen klinken */
   var weg = []; /* stukken van de route: {stap, tot, label} */
 
@@ -169,7 +168,7 @@
         var begin = startKlok + (over - startPos) / tempo();
         var duur = (n.t + n.duur - over) / tempo();
         if (duur > 0.02)
-          klank.speel(toonHoogte(n.midi, isEigen), Math.max(begin, context.currentTime), duur, soort, isEigen);
+          klank.speel(toonHoogte(n.midi, isEigen), Math.max(begin, context.currentTime), duur, soort, isEigen, n.sterkte);
       }
     });
     if (nu() >= plan.duur) {
@@ -257,6 +256,7 @@
   function spring(t) {
     var door = speelt || $("start").getAttribute("aria-pressed") === "true";
     stopSpelen();
+    if (balk) balk.volg();
     zetPlek(t);
     if (door) start();
   }
@@ -319,7 +319,6 @@
     var klankWas = standaard().klank;
     gekozen = i;
     keuze.stem = stemSleutel(i);
-    doel = null;
     onthoud();
     /* de instellingen blijven; alleen een niet gewijzigde klank gaat mee met de stem */
     if (instel.klank === klankWas) instel.klank = standaard().klank;
@@ -334,7 +333,7 @@
   }
 
   function zicht() {
-    return keuze.zicht || (window.innerWidth < 600 ? "mijn" : "alle");
+    return keuze.zicht || "alle";
   }
 
   /* Knop die bij dit stuk niets doet: doorgestreept, met de reden in de uitleg. */
@@ -510,7 +509,7 @@
     var doos = $("weg");
     doos.textContent = "";
     doos.hidden = weg.length < 2;
-    weg.forEach(function (w, n) {
+    weg.forEach(function (w) {
       var van = maten[seg[w.stap].maat].nr;
       var tot = maten[seg[w.tot].maat].nr;
       var b = document.createElement("button");
@@ -518,11 +517,7 @@
       b.className = "os-knop";
       b.setAttribute("data-uitleg", "weg");
       b.textContent = (w.reden ? w.reden + ": " : "") + "maat " + van + (tot !== van ? "-" + tot : "");
-      b.addEventListener("click", function () {
-        /* met een aanloop van een maat, om de sprong zelf te oefenen */
-        doel = n;
-        spring(plan.segmenten[Math.max(0, w.stap - (n ? 1 : 0))].t);
-      });
+      b.addEventListener("click", function () { spring(plan.segmenten[w.stap].t); });
       doos.appendChild(b);
     });
   }
@@ -532,9 +527,6 @@
     weg.forEach(function (w, n) {
       if (stap >= w.stap && stap <= w.tot) nu = n;
     });
-    /* tijdens de aanloop (de maat ervoor) blijft het gekozen vakje aan */
-    if (doel !== null && weg[doel] && stap === weg[doel].stap - 1) nu = doel;
-    else if (nu !== doel) doel = null;
     var knoppen = $("weg").children;
     weg.forEach(function (w, n) {
       if (knoppen[n]) knoppen[n].setAttribute("aria-current", n === nu ? "step" : "false");
