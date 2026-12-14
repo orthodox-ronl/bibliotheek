@@ -22,7 +22,7 @@ const div = `<attributes><divisions>2</divisions></attributes><sound tempo="120"
 test("leest titel, stem, taalgroep en noten", () => {
   const s = Kern.leesStuk(stuk(maat(div + noot("C", 2, "<lyric><syllabic>begin</syllabic><text>Hei</text></lyric>"))));
   assert.equal(s.titel, "A & B");
-  assert.equal(s.partijen[0].stem, "Alto");
+  assert.equal(s.partijen[0].stem, "Alt");
   assert.equal(s.partijen[0].groep, "nl");
   const n = s.partijen[0].maten[0].noten[0];
   assert.deepEqual([n.duur, n.tekst, n.lettergreep, Kern.midi(n)], [1, "Hei", "begin", 60]);
@@ -94,4 +94,58 @@ test("elk MusicXML-bestand in de catalogus geeft voor elke partij een speelplan"
         assert.ok(n.duur > 0 && n.midi > 20 && n.midi < 100 && n.t >= 0, `${rel}: vreemde noot`);
     });
   }
+});
+
+const voorbeeld = (naam) =>
+  Kern.leesStuk(readFileSync(path.join(root, "static", "oefenspeler", "voorbeeld", naam), "utf8"));
+
+test("partituur met twee stemmen per balk geeft S, A, T en B", () => {
+  const s = voorbeeld("trisagion-8a-slav-blad.musicxml");
+  assert.deepEqual(s.partijen.map((p) => p.letter), ["S", "A", "T", "B"]);
+});
+
+test("herhaling, slot en D.S. al Fine geven dezelfde weg als het uitgeschreven bestand", () => {
+  const blad = voorbeeld("trisagion-8a-slav-blad.musicxml");
+  const uitgeschreven = Kern.leesStuk(leesMxl(path.join(root,
+    "content-source/catalogus/trisagion/8a-slav/hemelum/trisagion-8a-slav-hemelum.mvsa.mxl")));
+  const route = Kern.route(blad.partijen[0].maten);
+  assert.deepEqual(route.map((r) => r.maat + 1),
+    [1, 2, 3, 4, 5, 6, 7, 8, 9, 1, 2, 3, 4, 10, 11, 3, 4, 5, 6, 7, 8, 9]);
+  assert.deepEqual(route.filter((r) => r.reden).map((r) => r.reden), ["herhaling", "2e slot", "D.S."]);
+  /* De toon per halve kwart; in de partituur mogen herhaalde tonen verbonden zijn. */
+  const tonen = (m) => {
+    const uit = [];
+    for (let q = 0; q < m.duur; q += 0.5)
+      uit.push(m.noten.filter((n) => n.q <= q && q < n.q + n.duur).map(Kern.midi)[0]);
+    return uit;
+  };
+  const zonderPauze = uitgeschreven.partijen[0].maten.map((m, i) => i)
+    .filter((i) => uitgeschreven.partijen[0].maten[i].noten.some((n) => !n.rust && n.tekst !== "[PAUZE]"));
+  assert.equal(route.length, zonderPauze.length);
+  for (let stem = 0; stem < 4; stem++)
+    route.forEach((r, k) => assert.deepEqual(
+      tonen(blad.partijen[stem].maten[r.maat]), tonen(uitgeschreven.partijen[stem].maten[zonderPauze[k]]),
+      `stem ${stem}, maat ${r.maat + 1}`));
+});
+
+test("elke partij krijgt het tempo van de eerste", () => {
+  const s = voorbeeld("trisagion-8a-slav-blad.musicxml");
+  const duur = [0, 1, 2, 3].map((i) => Kern.speelplan(s, i).duur);
+  assert.ok(duur.every((d) => Math.abs(d - duur[0]) < 1e-6), duur.join());
+});
+
+test("D.C. al Coda springt naar de coda", () => {
+  const s = Kern.leesStuk(stuk(
+    maat(div + noot("C", 2)) +
+    maat(noot("D", 2) + `<sound tocoda="coda"/>`) +
+    maat(noot("E", 2) + `<sound dacapo="yes"/>`) +
+    maat(`<sound coda="coda"/>` + noot("F", 2))
+  ));
+  assert.deepEqual(Kern.volgorde(s.partijen[0].maten), [0, 1, 2, 0, 1, 3]);
+});
+
+test("transliteratie past ook op de partituurvorm", () => {
+  const kaart = Kern.translitKaart(voorbeeld("trisagion-8a-slav-blad.translit.musicxml"));
+  const blad = voorbeeld("trisagion-8a-slav-blad.musicxml");
+  assert.ok(kaart.cyrl[Kern.lettergrepen(blad.partijen[0].maten[0]).join("|")]);
 });

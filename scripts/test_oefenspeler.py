@@ -24,7 +24,7 @@ def test_server_geeft_alleen_wat_de_speler_nodig_heeft():
 
 def test_stukken_en_proefpagina():
     lijst = oefenspeler.stukken(ROOT)
-    assert lijst and all(s["url"].endswith(".mxl") for s in lijst)
+    assert lijst and all(s["url"].endswith((".mxl", ".musicxml")) and ".translit.mxl" not in s["url"] for s in lijst)
     eerste = ROOT / "content-source" / "catalogus" / "tropaar"
     map_ = next(p.parent for p in sorted(eerste.rglob("*.mxl")))
     html = oefenspeler.proefpagina([map_], ROOT)

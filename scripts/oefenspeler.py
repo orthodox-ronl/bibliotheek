@@ -50,11 +50,22 @@ def naam_van(pad: Path, root: Path = ROOT) -> str:
 
 
 def stukken(root: Path = ROOT) -> list[dict[str, str]]:
+    """Eerst de oefenvoorbeelden, dan elk stuk uit de catalogus.
+
+    Een ``.translit.mxl`` is geen eigen stuk: hij hoort bij het bestand ernaast.
+    """
+    vast = root / SPELER / "stukken.json"
+    uit: list[dict[str, str]] = json.loads(vast.read_text(encoding="utf-8")) if vast.is_file() else []
     bron = root / "content-source" / "catalogus"
-    return [
-        {"naam": naam_van(p, root), "url": "/" + quote(p.relative_to(root).as_posix())}
-        for p in sorted(bron.rglob("*.mxl"))
-    ]
+    for p in sorted(bron.rglob("*.mxl")):
+        if p.name.endswith(".translit.mxl"):
+            continue
+        stuk = {"naam": naam_van(p, root), "url": "/" + quote(p.relative_to(root).as_posix())}
+        translit = p.with_name(p.name.removesuffix(".mxl") + ".translit.mxl")
+        if translit.is_file():
+            stuk["translit"] = "/" + quote(translit.relative_to(root).as_posix())
+        uit.append(stuk)
+    return uit
 
 
 def mag(pad: str) -> bool:
@@ -96,6 +107,8 @@ class Handler(SimpleHTTPRequestHandler):
 
 
 def lees_mxl(pad: Path) -> str:
+    if pad.suffix.lower() != ".mxl":
+        return pad.read_text(encoding="utf-8")
     with zipfile.ZipFile(pad) as zf:
         naam = next(
             n for n in zf.namelist()
@@ -110,13 +123,25 @@ def titel_van(xml: str) -> str:
 
 
 def proefpagina(mappen: list[Path], root: Path = ROOT) -> str:
+    vast = root / SPELER / "stukken.json"
+    vaste = {
+        Path(x["url"]).name: x["naam"]
+        for x in (json.loads(vast.read_text(encoding="utf-8")) if vast.is_file() else [])
+    }
     lijst = []
     for m in mappen:
-        for p in sorted(m.rglob("*.mxl") if m.is_dir() else [m]):
+        paden = sorted([*m.rglob("*.mxl"), *m.rglob("*.musicxml")]) if m.is_dir() else [m]
+        for p in paden:
+            if ".translit." in p.name or ".from-ir." in p.name:
+                continue
             xml = lees_mxl(p)
             naam = naam_van(p.resolve(), root)
             titel = titel_van(xml)
-            lijst.append({"naam": f"{titel} - {naam}" if titel else naam, "xml": xml})
+            item = {"naam": vaste.get(p.name) or (f"{titel} - {naam}" if titel else naam), "xml": xml}
+            translit = p.with_name(f"{p.stem}.translit{p.suffix}")
+            if translit.is_file():
+                item["translitXml"] = lees_mxl(translit)
+            lijst.append(item)
     if not lijst:
         raise SystemExit("Geen .mxl-bestanden gevonden in de opgegeven mappen.")
     piano = root / "static" / "inzet-klanken" / "salamander-grand-piano"

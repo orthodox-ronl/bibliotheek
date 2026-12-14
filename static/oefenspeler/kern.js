@@ -81,6 +81,14 @@
       rechts: "",
       herhaalBegin: false,
       herhaalEind: 0,
+      slotStart: "", /* 1e/2e slot (volta) */
+      slotEind: false,
+      segno: false,
+      coda: false,
+      fine: false,
+      naarCoda: false,
+      ds: false,
+      dc: false,
       sleutel: null,
       toonsoort: null,
       tempos: [],
@@ -108,9 +116,9 @@
           if (w) maat.woorden.push({ q: plek, tekst: w });
         });
         var s = kind(el, "sound");
-        if (s && s.attr.tempo) maat.tempos.push({ q: plek, bpm: Number(s.attr.tempo) });
-      } else if (el.naam === "sound" && el.attr.tempo) {
-        maat.tempos.push({ q: plek, bpm: Number(el.attr.tempo) });
+        if (s) leesKlankaanwijzing(maat, s, plek);
+      } else if (el.naam === "sound") {
+        leesKlankaanwijzing(maat, el, plek);
       } else if (el.naam === "barline") {
         var kant = el.attr.location === "left" ? "links" : "rechts";
         maat[kant] = waarde(el, "bar-style") || "regular";
@@ -118,6 +126,11 @@
         if (rep && rep.attr.direction === "forward") maat.herhaalBegin = true;
         if (rep && rep.attr.direction === "backward")
           maat.herhaalEind = Number(rep.attr.times) || 2;
+        var slot = kind(el, "ending");
+        if (slot) {
+          if (slot.attr.type === "start") maat.slotStart = slot.attr.number || "1";
+          else maat.slotEind = true;
+        }
       } else if (el.naam === "backup") {
         plek -= Number(waarde(el, "duration")) / toestand.divisies;
       } else if (el.naam === "forward") {
@@ -129,6 +142,7 @@
         var start = akkoord ? vorigeStart : plek;
         var pitch = kind(el, "pitch");
         var lyric = kind(el, "lyric");
+        var tekens = kind(el, "notations");
         var noot = {
           q: start,
           duur: duur,
@@ -144,6 +158,10 @@
           bindBegin: alle(el, "tie").some(function (t) { return t.attr.type === "start"; }),
           bindEind: alle(el, "tie").some(function (t) { return t.attr.type === "stop"; }),
           akkoord: akkoord,
+          stemnr: waarde(el, "voice") || "1",
+          boogBegin: alle(tekens, "slur").some(function (t) { return t.attr.type === "start"; }),
+          boogEind: alle(tekens, "slur").some(function (t) { return t.attr.type === "stop"; }),
+          fermate: !!kind(tekens, "fermata"),
         };
         maat.noten.push(noot);
         vorigeStart = start;
@@ -155,6 +173,62 @@
     return maat;
   }
 
+  function leesKlankaanwijzing(maat, s, plek) {
+    var a = s.attr;
+    if (a.tempo) maat.tempos.push({ q: plek, bpm: Number(a.tempo) });
+    if (a.segno) maat.segno = true;
+    if (a.coda) maat.coda = true;
+    if (a.fine) maat.fine = true;
+    if (a.tocoda) maat.naarCoda = true;
+    if (a.dalsegno) maat.ds = true;
+    if (a.dacapo) maat.dc = true;
+  }
+
+  var STEMNAMEN = [
+    ["S", "Sopraan", /^(soprano|sopraan|s)$/i],
+    ["A", "Alt", /^(alto|alt|a)$/i],
+    ["T", "Tenor", /^(tenor|t)$/i],
+    ["B", "Bas", /^(bass|bas|b)$/i],
+  ];
+
+  function metStem(partij, letter) {
+    for (var i = 0; i < STEMNAMEN.length; i++) {
+      var s = STEMNAMEN[i];
+      if (letter ? s[0] !== letter : !s[2].test(partij.stem)) continue;
+      partij.letter = s[0];
+      partij.stem = s[1];
+      partij.naam = partij.groep ? s[1] + " (" + partij.groep + ")" : s[1];
+      return partij;
+    }
+    partij.letter = "";
+    return partij;
+  }
+
+  /* Partituur met twee stemmen op een balk (SA of TB): splits in twee partijen. */
+  function splitsStemmen(partij, nummer) {
+    var nrs = [];
+    partij.maten.forEach(function (m) {
+      m.noten.forEach(function (n) {
+        if (nrs.indexOf(n.stemnr) < 0) nrs.push(n.stemnr);
+      });
+    });
+    if (nrs.length < 2) return [metStem(partij)];
+    nrs.sort();
+    var sleutel = partij.maten[0] && partij.maten[0].sleutel;
+    var laag = sleutel ? sleutel.teken === "F" : nummer > 0;
+    return nrs.slice(0, 2).map(function (nr, i) {
+      var deel = {
+        id: partij.id + "-" + nr, naam: partij.naam, stem: partij.stem, groep: partij.groep,
+        maten: partij.maten.map(function (m) {
+          var kopie = Object.assign({}, m);
+          kopie.noten = m.noten.filter(function (n) { return n.stemnr === nr; });
+          return kopie;
+        }),
+      };
+      return metStem(deel, (laag ? ["T", "B"] : ["S", "A"])[i]);
+    });
+  }
+
   function leesStuk(xml) {
     var wortel = leesXml(xml);
     var score = kind(wortel, "score-partwise");
@@ -163,9 +237,10 @@
     alle(kind(score, "part-list"), "score-part").forEach(function (p) {
       namen[p.attr.id] = waarde(p, "part-name") || p.attr.id;
     });
-    var partijen = alle(score, "part").map(function (part) {
+    var partijen = [];
+    alle(score, "part").forEach(function (part, nummer) {
       var toestand = { divisies: 1 };
-      var naam = namen[part.attr.id] || part.attr.id;
+      var naam = namen[part.attr.id] || "";
       var delen = splitsNaam(naam);
       var q = 0;
       var maten = alle(part, "measure").map(function (m) {
@@ -174,9 +249,23 @@
         q += maat.duur;
         return maat;
       });
-      return { id: part.attr.id, naam: naam, stem: delen.stem, groep: delen.groep, maten: maten };
+      var partij = { id: part.attr.id, naam: naam, stem: delen.stem, groep: delen.groep, maten: maten };
+      partijen.push.apply(partijen, splitsStemmen(partij, nummer));
     });
     if (!partijen.length) throw new Error("In dit bestand staat geen enkele partij.");
+    /* Tempo, woorden en sprongtekens staan alleen bij de eerste partij: geef ze door. */
+    partijen.slice(1).forEach(function (p) {
+      p.maten.forEach(function (m, i) {
+        var eerste = partijen[0].maten[i];
+        if (!eerste) return;
+        if (!m.tempos.length) m.tempos = eerste.tempos;
+        if (!m.woorden.length) m.woorden = eerste.woorden;
+        ["segno", "coda", "fine", "naarCoda", "ds", "dc", "slotStart", "slotEind",
+          "herhaalBegin", "herhaalEind"].forEach(function (k) {
+          m[k] = m[k] || eerste[k];
+        });
+      });
+    });
     var id = kind(score, "identification");
     return {
       titel:
@@ -188,27 +277,111 @@
     };
   }
 
-  /* Volgorde waarin de maten klinken (herhalingstekens uitgeschreven). */
-  function volgorde(maten) {
+  /*
+   * De weg door het stuk: welke geschreven maten klinken er na elkaar, met bij
+   * elke sprong de reden. Herhalingstekens, 1e/2e slot, D.S./D.C., Fine, coda.
+   * Na een D.S. of D.C. wordt niet meer herhaald.
+   */
+  function route(maten) {
     var uit = [];
     var begin = 0;
+    var ronde = 1;
     var gedaan = {};
+    var gesprongen = false;
+    var reden = "";
     var i = 0;
+    var segno = 0;
+    var coda = -1;
+    maten.forEach(function (m, k) {
+      if (m.segno) segno = k;
+      if (m.coda) coda = k;
+    });
     while (i < maten.length && uit.length < 5000) {
-      if (maten[i].herhaalBegin) begin = i;
-      uit.push(i);
-      var keer = maten[i].herhaalEind;
-      if (keer) {
+      var m = maten[i];
+      if (m.herhaalBegin && i !== begin) {
+        begin = i;
+        ronde = 1;
+      }
+      if (m.slotStart) {
+        var j = i;
+        var metFine = false;
+        for (;; j++) {
+          metFine = metFine || maten[j].fine;
+          if (maten[j].slotEind || j === maten.length - 1) break;
+        }
+        var nummers = m.slotStart.split(/[^0-9]+/).map(Number);
+        var speel = gesprongen ? metFine || !maten[j].herhaalEind : nummers.indexOf(ronde) >= 0;
+        if (!speel) {
+          i = j + 1;
+          continue;
+        }
+        if (nummers[0] > 1) reden = nummers[0] + "e slot";
+      }
+      uit.push({ maat: i, reden: reden });
+      reden = "";
+      if (gesprongen && m.fine) break;
+      if (gesprongen && m.naarCoda && coda > i) {
+        i = coda;
+        reden = "coda";
+        continue;
+      }
+      if (m.herhaalEind && !gesprongen) {
         gedaan[i] = (gedaan[i] || 0) + 1;
-        if (gedaan[i] < keer) {
+        if (gedaan[i] < m.herhaalEind) {
+          ronde = gedaan[i] + 1;
           i = begin;
+          reden = "herhaling";
           continue;
         }
         gedaan[i] = 0;
-        begin = i + 1;
+        if (!maten[i + 1] || !maten[i + 1].slotStart) {
+          begin = i + 1;
+          ronde = 1;
+        }
+      }
+      if (!gesprongen && (m.ds || m.dc)) {
+        gesprongen = true;
+        reden = m.dc ? "D.C." : "D.S.";
+        i = m.dc ? 0 : segno;
+        continue;
       }
       i++;
     }
+    return uit;
+  }
+
+  function volgorde(maten) {
+    return route(maten).map(function (r) { return r.maat; });
+  }
+
+  /*
+   * Transliteratie: per omschrijving een tabel "tekst van een maat" ->
+   * omgeschreven lettergrepen. Zo past hij ook op de partituurvorm van het stuk.
+   */
+  function lettergrepen(maat) {
+    return maat.noten.filter(function (n) { return n.tekst && !n.akkoord; })
+      .map(function (n) { return n.tekst; });
+  }
+
+  function translitKaart(stuk) {
+    var uit = {};
+    stuk.partijen.forEach(function (p) {
+      var soort = /,\s*(cyrl|latn)\b/i.exec(p.groep);
+      /* de richting volgt per maat uit de tekst: Cyrillisch gaat naar Latijns en andersom */
+      if (!soort) return;
+      var taal = p.groep.split(",")[0];
+      var bron = stuk.partijen.filter(function (q) {
+        return q.groep === taal && q.stem === p.stem;
+      })[0];
+      if (!bron) return;
+      bron.maten.forEach(function (m, i) {
+        var was = lettergrepen(m);
+        var wordt = p.maten[i] ? lettergrepen(p.maten[i]) : [];
+        if (!was.length || was.join("|") === wordt.join("|") || was.length !== wordt.length) return;
+        var schrift = /[\u0400-\u04FF]/.test(was.join("")) ? "latn" : "cyrl";
+        (uit[schrift] = uit[schrift] || {})[was.join("|")] = wordt;
+      });
+    });
     return uit;
   }
 
@@ -241,8 +414,9 @@
       return s;
     }
     var t = 0;
-    var segmenten = volgorde(leidend.maten).map(function (i) {
-      var seg = { maat: i, t: t, duur: seconden(i, leidend.maten[i].duur) };
+    var segmenten = route(leidend.maten).map(function (stap) {
+      var i = stap.maat;
+      var seg = { maat: i, t: t, duur: seconden(i, leidend.maten[i].duur), reden: stap.reden };
       t += seg.duur;
       return seg;
     });
@@ -276,7 +450,7 @@
       /* geschreven plaats (q) die op tijd tijd klinkt */
       plaats: function (tijd) {
         var seg = segmenten[segmentOp(segmenten, tijd)];
-        if (!seg) return { maat: 0, q: 0 };
+        if (!seg) return { maat: 0, q: 0, binnen: 0, stap: 0 };
         var maat = leidend.maten[seg.maat];
         var binnen = Math.max(0, Math.min(tijd - seg.t, seg.duur));
         var laag = 0;
@@ -286,7 +460,7 @@
           if (seconden(seg.maat, mid) < binnen) laag = mid;
           else hoog = mid;
         }
-        return { maat: seg.maat, q: maat.q + hoog };
+        return { maat: seg.maat, q: maat.q + hoog, binnen: hoog, stap: segmentOp(segmenten, tijd) };
       },
     };
   }
@@ -310,7 +484,10 @@
   var kern = {
     leesXml: leesXml,
     leesStuk: leesStuk,
+    route: route,
     volgorde: volgorde,
+    translitKaart: translitKaart,
+    lettergrepen: lettergrepen,
     samen: samen,
     speelplan: speelplan,
     maatStap: maatStap,

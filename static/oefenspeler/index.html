@@ -10,10 +10,10 @@
 </head>
 <body>
 <header class="os-kop">
-  <strong>Oefenen voor zangers</strong> <span class="os-proef">proefversie</span>
+  <h1>Oefenen voor zangers</h1> <span class="os-proef">proefversie</span>
 </header>
 <main id="oefenspeler">
-  <p class="os-kruimel"><a href="#" id="terug">Ga terug</a> / <span id="titel">Oefenspeler</span></p>
+  <p class="os-kruimel"><a href="#" id="terug">Terug</a> / <span id="titel">Oefenspeler</span></p>
   <p id="melding" role="alert" hidden></p>
 
   <section id="kies-stuk" hidden>
@@ -24,38 +24,45 @@
       <input type="file" id="bestand" accept=".mxl,.musicxml,.xml"></label></p>
   </section>
 
-  <form id="kies-partij" hidden>
-    <p>Kies de partij die je wilt oefenen!</p>
-    <div id="partijen"></div>
-    <button type="submit" class="os-knop os-donker">Play</button>
-  </form>
-
   <section id="speler" hidden>
-    <p id="partijnaam"></p>
-    <div id="balk"></div>
+    <div class="os-knoppen os-boven">
+      <span class="os-groep" id="stemmen" role="group" aria-label="Stem"></span>
+      <span class="os-groep" role="group" aria-label="Weergave">
+        <button type="button" class="os-knop" data-zicht="mijn" data-uitleg="zicht">Mijn stem</button>
+        <button type="button" class="os-knop" data-zicht="alle" data-uitleg="zicht">Alle stemmen</button>
+      </span>
+      <span class="os-groep" role="group" aria-label="Omschrijving">
+        <button type="button" class="os-knop" id="cyrl" data-uitleg="cyrl" aria-pressed="false">Nls→Кирл</button>
+        <button type="button" class="os-knop" id="latn" data-uitleg="latn" aria-pressed="false">Ксл→Latn</button>
+        <button type="button" class="os-knop os-kruis" id="vsa" data-uitleg="vsa" aria-disabled="true">+VSA</button>
+      </span>
+      <button type="button" class="os-knop os-vraag" id="uitlegknop" data-uitleg="uitlegknop" aria-pressed="false" aria-label="Uitleg bij de knoppen">?</button>
+    </div>
+    <div id="balk" data-uitleg-stil="balk"></div>
+    <div id="weg" aria-label="Weg door het stuk"></div>
     <div class="os-schuif">
-      <button type="button" class="os-knop" id="vorige" aria-label="Vorige maat">&lt;</button>
+      <button type="button" class="os-knop" id="vorige" data-uitleg="plek" aria-label="Vorige maat">&lsaquo;</button>
       <input type="range" id="plek" min="0" max="1" step="0.01" value="0" aria-label="Plaats in het stuk">
-      <button type="button" class="os-knop" id="volgende" aria-label="Volgende maat">&gt;</button>
+      <button type="button" class="os-knop" id="volgende" data-uitleg="plek" aria-label="Volgende maat">&rsaquo;</button>
     </div>
     <div class="os-knoppen">
       <span class="os-groep">
-        <button type="button" class="os-knop" id="start" title="Enter">Start</button>
-        <button type="button" class="os-knop" id="stop" title="Esc">Stop</button>
-        <button type="button" class="os-knop" id="begin" title="Home">Back to start</button>
+        <button type="button" class="os-knop" id="start" data-uitleg="start">Start</button>
+        <button type="button" class="os-knop" id="stop" data-uitleg="stop">Stop</button>
+        <button type="button" class="os-knop" id="begin" data-uitleg="begin">Naar begin</button>
       </span>
       <span class="os-groep">
-        <button type="button" class="os-knop" id="merk" title="m">Mark</button>
-        <button type="button" class="os-knop" id="naar-merk" title="b" disabled>Back to mark</button>
+        <button type="button" class="os-knop" id="merk" data-uitleg="merk">Markeer</button>
+        <button type="button" class="os-knop" id="naar-merk" data-uitleg="naarmerk" disabled>Naar markering</button>
       </span>
-      <button type="button" class="os-knop" id="instellingen" aria-expanded="false">Settings</button>
-      <button type="button" class="os-knop" id="demp" aria-pressed="false" title="s">Eigen partij dempen</button>
+      <button type="button" class="os-knop" id="demp" data-uitleg="demp" aria-pressed="false">Eigen stem dempen</button>
+      <button type="button" class="os-knop" id="instellingen" data-uitleg="instel" aria-expanded="false">Instellingen</button>
+      <button type="button" class="os-knop" id="handknop" data-uitleg="handleiding" aria-expanded="false">Handleiding</button>
     </div>
-
     <div id="paneel" hidden>
-      <label>Volume voor geselecteerde partij <input type="range" data-s="eigen" min="0" max="100"></label>
-      <label>Volume andere partijen <input type="range" data-s="anderen" min="0" max="100"></label>
-      <label>Sound voor geselecteerde stem
+      <label>Volume voor eigen stem <input type="range" data-s="eigen" min="0" max="100"></label>
+      <label>Volume andere stemmen <input type="range" data-s="anderen" min="0" max="100"></label>
+      <label>Klank eigen stem
         <select data-s="klank">
           <option value="piano">Piano</option>
           <option value="sine">Minst duidelijk</option>
@@ -65,13 +72,13 @@
         </select></label>
       <label>Tempo <span class="os-rij"><input type="range" data-s="tempo" min="30" max="170">
         <output id="tempo-uit"></output></span></label>
-      <label>Transponeer <select data-s="transpose"></select></label>
+      <label>Transponeren <select data-s="transpose"></select></label>
       <div id="meer" hidden>
-        <label>Stereo locatie van geselecteerde partij (links - rechts) <input type="range" data-s="stereo" min="-100" max="100"></label>
+        <label>Plaats van uw stem in de ruimte (links - rechts) <input type="range" data-s="stereo" min="-100" max="100"></label>
         <label>Echo (alleen voor piano) <input type="range" data-s="echo" min="0" max="100"></label>
         <label>Volume <input type="range" data-s="volume" min="0" max="100"></label>
         <label>Vibrato <input type="range" data-s="vibrato" min="0" max="100"></label>
-        <label>Speel geselecteerde stem
+        <label>Eigen stem afspelen
           <select data-s="octaaf">
             <option value="12">1 octaaf hoger</option>
             <option value="0">Als geschreven</option>
@@ -79,10 +86,58 @@
           </select></label>
       </div>
       <p class="os-knoppen">
-        <button type="button" class="os-knop" id="bewaar">Bewaar settings</button>
-        <button type="button" class="os-knop" id="herstel">Herstel settings</button>
-        <button type="button" class="os-knop" id="meer-knop" aria-expanded="false">Meer settings</button>
+        <button type="button" class="os-knop" id="bewaar">Instellingen bewaren</button>
+        <button type="button" class="os-knop" id="herstel">Instellingen herstellen</button>
+        <button type="button" class="os-knop" id="meer-knop" aria-expanded="false">Meer instellingen</button>
       </p>
+    </div>
+    <div id="handleiding" hidden>
+      <h2>Handleiding oefenspeler</h2>
+      <h3 id="uitleg-stem">Stem kiezen (S A T B)</h3>
+      <p>Kies welke stem u oefent: sopraan, alt, tenor of bas.</p>
+      <p>Uw stem is blauw en klinkt harder dan de andere. U kunt ook tijdens het afspelen wisselen. De speler onthoudt uw keuze.</p>
+      <h3 id="uitleg-zicht">Mijn stem of alle stemmen</h3>
+      <p>Toont alleen uw eigen notenbalk, of alle vier de stemmen.</p>
+      <p>Bij Alle stemmen staan sopraan en alt op de bovenste balk en tenor en bas op de onderste, net als op papier. Uw eigen stem is blauw, de andere zijn grijs. Aan het geluid verandert niets.</p>
+      <h3 id="uitleg-cyrl">Nls→Кирл</h3>
+      <p>Zet onder het Nederlands dezelfde woorden in Cyrillische letters.</p>
+      <p>Voor wie Cyrillisch gemakkelijker leest. Een doorgestreepte knop betekent dat dit stuk die regel niet heeft.</p>
+      <h3 id="uitleg-latn">Ксл→Latn</h3>
+      <p>Zet onder het Kerkslavisch dezelfde woorden in Latijnse letters.</p>
+      <p>Voor wie geen Cyrillisch leest. Een doorgestreepte knop betekent dat dit stuk die regel niet heeft.</p>
+      <h3 id="uitleg-vsa">+VSA</h3>
+      <p>Zet de VSA-tekens bij de woorden. Dit kan nog niet.</p>
+      <p>Deze knop staat er alvast; de tekens komen in een latere ronde.</p>
+      <h3 id="uitleg-uitlegknop">? (uitleg)</h3>
+      <p>Tik eerst op ? en daarna op een knop om te lezen wat die doet.</p>
+      <p>Handig op telefoon en tablet. Met een muis kunt u ook gewoon even boven een knop blijven staan.</p>
+      <h3 id="uitleg-weg">Weg door het stuk</h3>
+      <p>Laat zien in welke volgorde de maten klinken. Tik op een vakje om daar te oefenen.</p>
+      <p>Bij een sprong (herhaling, 2e slot, D.S., D.C. of coda) begint de speler één maat eerder, zodat u de sprong zelf oefent. D.S. betekent: terug naar het teken (segno). D.C.: terug naar het begin. Fine: hier eindigt het na de sprong.</p>
+      <h3 id="uitleg-balk">Notenbalk</h3>
+      <p>Tik op een plaats in de notenbalk om daar verder te gaan.</p>
+      <p>De gezongen noot en lettergreep lichten op. Is een regel uit, dan schuift het beeld een regel op, zodat u de volgende al ziet.</p>
+      <h3 id="uitleg-plek">Schuifbalk en ‹ ›</h3>
+      <p>Schuif naar een andere plaats. Met ‹ en › gaat u een maat terug of vooruit.</p>
+      <h3 id="uitleg-start">Start</h3>
+      <p>Speelt af vanaf de huidige plaats. Toets: Enter.</p>
+      <h3 id="uitleg-stop">Stop</h3>
+      <p>Stopt; met Start gaat u vanaf hier verder. Toets: Esc.</p>
+      <h3 id="uitleg-begin">Naar begin</h3>
+      <p>Gaat terug naar het begin van het stuk. Toets: Home.</p>
+      <h3 id="uitleg-merk">Markeer</h3>
+      <p>Onthoudt deze plaats. Toets: m.</p>
+      <p>Gebruik daarna Naar markering om hetzelfde stukje nog eens te oefenen.</p>
+      <h3 id="uitleg-naarmerk">Naar markering</h3>
+      <p>Springt naar de gemarkeerde plaats. Toets: b.</p>
+      <h3 id="uitleg-demp">Eigen stem dempen</h3>
+      <p>Zet uw eigen stem uit, om te kijken of u het zelf kunt. Toets: s.</p>
+      <p>Is de stem gedempt, houd de knop dan even vast om kort mee te luisteren.</p>
+      <h3 id="uitleg-instel">Instellingen</h3>
+      <p>Volume, klank, tempo en toonhoogte.</p>
+      <p>Onder Meer instellingen staan ook links-rechts, echo, vibrato en een octaaf hoger of lager. Met Instellingen bewaren onthoudt dit apparaat ze.</p>
+      <h3 id="uitleg-handleiding">Handleiding</h3>
+      <p>Uitleg van de hele speler.</p>
     </div>
     <p class="os-bron" id="bron"></p>
   </section>

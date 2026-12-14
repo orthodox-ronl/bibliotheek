@@ -66,3 +66,17 @@ noot (`data-voice`, `data-index`, `data-cx`). Nodig:
 - Wanneer Coria weg mag.
 - Uitvoeringsaanwijzingen die geen herhalingsteken zijn (bv. D.C. al Fine)
   worden, net als bij de mp3's, nog niet gespeeld.
+
+## Stand na de tweede ronde (2026-12-14)
+
+Gedaan: Nederlandse knoppen; stemkeuze S A T B in het speelscherm; stilstaande
+regels met meelopende markering (in plaats van de schuivende balk); mijn stem of
+alle stemmen; transliteratie (Nls→Кирл, Ксл→Latn); uitleg per knop en een
+handleiding in de speler; herhaling, 1e/2e slot, segno, D.S./D.C. al Fine en al
+Coda, met de "weg door het stuk" om sprongen te oefenen.
+
+Nog niet: +VSA (de tekens zitten niet in de MusicXML); fermate, adem en cesuur
+klinken niet anders; de handleiding als pagina op de site (fase 2).
+
+De partituurvorm (met sprongtekens) is nog geen product van de site. Voor het
+oefenvoorbeeld staat hij met de hand gemaakt in `static/oefenspeler/voorbeeld/`.
