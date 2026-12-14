@@ -6,4 +6,9 @@
   Optioneel size="1.1" zet --vsa-size voor em-relatieve VSA-SVG’s.
 */ -}}
 {{- $size := .Get "size" -}}
-<div class="pdf-bijelkaar" data-pdf-layout="compact"{{ with $size }} style="--vsa-size: {{ . }}"{{ end }}>{{ .Page.RenderString (printf "\n%s" .Inner) }}</div>
+{{- /*
+  Een kopje direct onder kop, witruimte e.d. valt anders binnen
+  dat HTML-blok en verschijnt letterlijk als "## ..." op de pagina.
+*/ -}}
+{{- $inner := replaceRE `\n(#{1,6}[ \t])` "\n\n$1" .Inner -}}
+<div class="pdf-bijelkaar" data-pdf-layout="compact"{{ with $size }} style="--vsa-size: {{ . }}"{{ end }}>{{ .Page.RenderString (printf "\n%s" $inner) }}</div>
