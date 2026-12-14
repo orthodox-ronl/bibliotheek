@@ -20,7 +20,7 @@
 <part-group type="stop" number="1"/>
 </part-list>
 <part id="P1">
-<measure number="1" width="240">
+<measure number="1" width="148">
 <attributes>
 <divisions>4</divisions>
 <key><fifths>1</fifths></key>
@@ -30,7 +30,7 @@
 <sound tempo="140"/>
 <direction placement="above">
 <direction-type>
-<words font-family="Source Sans 3" font-size="12" justify="left" default-x="110" default-y="50">De herhaling 3 maal zingen!</words>
+<words font-family="Source Sans 3" font-size="12" justify="left" default-x="110" default-y="50">3x herhalen!</words>
 </direction-type>
 </direction>
 <note>
@@ -517,7 +517,7 @@
 </notations>
 </note>
 <direction placement="above"><direction-type><words font-weight="bold" justify="right" halign="right">Fine</words></direction-type><sound fine="yes"/></direction>
-<barline location="right"><bar-style>light-heavy</bar-style><repeat direction="backward"/></barline>
+<barline location="right"><bar-style>light-heavy</bar-style><repeat direction="backward" times="3"/></barline>
 </measure>
 <measure number="5">
 <note>
@@ -1210,7 +1210,7 @@
 </measure>
 </part>
 <part id="P2">
-<measure number="1" width="240">
+<measure number="1" width="148">
 <attributes>
 <divisions>4</divisions>
 <key><fifths>1</fifths></key>
@@ -1598,7 +1598,7 @@
 <articulations><caesura/></articulations>
 </notations>
 </note>
-<barline location="right"><bar-style>light-heavy</bar-style><repeat direction="backward"/></barline>
+<barline location="right"><bar-style>light-heavy</bar-style><repeat direction="backward" times="3"/></barline>
 </measure>
 <measure number="5">
 <note>
