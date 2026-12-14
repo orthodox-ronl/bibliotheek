@@ -43,6 +43,20 @@ def test_hoofdmenu_op_telefoon_blijft_binnen_het_scherm(telefoon):
         pg.page.mouse.click(5, 790)
 
 
+@pytest.mark.parametrize("breedte, hoogte, blijft_staan", [(390, 800, True), (844, 390, False)])
+def test_balken_op_telefoon_dwars_schuiven_mee(telefoon, breedte, hoogte, blijft_staan):
+    pg = telefoon
+    pagina = params("download", 1)[0].values[0]
+    if pagina is None:
+        pytest.skip("geen pagina")
+    pg.page.set_viewport_size({"width": breedte, "height": hoogte})
+    pg.gaan(pagina)
+    # Zorg dat er genoeg te schuiven valt, ook op een korte pagina.
+    pg.page.evaluate("document.body.style.paddingBottom = '2000px'; window.scrollTo(0, 600)")
+    onderkant = pg.page.locator(".site-chrome").evaluate("e => e.getBoundingClientRect().bottom")
+    assert (onderkant > 0) == blijft_staan, f"onderkant van de balk na schuiven: {onderkant}"
+
+
 @pytest.mark.parametrize("adres", params("download", 2))
 def test_uitlegbolletjes_verschijnen_bij_hover_en_toetsenbord(bezoeker, adres):
     pg = bezoeker

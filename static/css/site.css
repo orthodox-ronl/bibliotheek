@@ -3982,3 +3982,17 @@ body[data-sectie="handleiding"] .table-scroll thead th {
 .handleiding-zoek-gesch button:hover, .handleiding-zoek-gesch button:focus { background: #e8f0f8; }
 .handleiding-zoek-gesch-wis { font-style: italic; border-top: 1px solid #ccc !important; }
 .handleiding-zoek-gesch-knop { align-self: stretch; font: inherit; padding: 0 0.7rem; }
+
+/* Telefoon dwars (laag, liggend scherm): de balken schuiven mee weg, anders
+   nemen ze zo'n 40% van de hoogte en blijft er weinig over voor de noten. */
+@media screen and (orientation: landscape) and (max-height: 500px) {
+  html {
+    scroll-padding-top: 0.5rem;
+  }
+
+  .site-chrome,
+  .oefenhoek-header {
+    position: relative;
+    top: auto;
+  }
+}
