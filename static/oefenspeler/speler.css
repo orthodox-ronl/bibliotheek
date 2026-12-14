@@ -1,0 +1,106 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; font: 16px/1.4 system-ui, sans-serif; color: #222; background: #fff; }
+.os-kop { background: #2c3e50; color: #fff; padding: 10px 16px; }
+.os-kop h1 { display: inline; font-size: 16px; margin: 0; }
+.os-proef { font-size: 12px; border: 1px solid #fff8; border-radius: 4px; padding: 1px 6px; margin-left: 8px; }
+main { max-width: 1100px; margin: 0 auto; padding: 10px 12px 40px; }
+.os-kruimel { background: #ecf0f1; border-radius: 4px; padding: 6px 12px; margin: 0 0 8px; }
+#melding { background: #fdecea; border: 1px solid #e0a9a3; border-radius: 4px; padding: 10px 14px; }
+#stukken { list-style: none; padding: 0; max-height: 55vh; overflow: auto; }
+#stukken button { background: none; border: 0; color: #0b5394; font: inherit; text-align: left; padding: 6px 0; cursor: pointer; text-decoration: underline; }
+#zoek { width: 100%; max-width: 420px; padding: 8px; font: inherit; }
+.os-knop { font: inherit; background: #fff; border: 1px solid #95a5a6; border-radius: 4px; padding: 8px 14px; cursor: pointer; }
+.os-knop:disabled { opacity: .45; cursor: default; }
+.os-knop[aria-pressed="true"], .os-knop[aria-expanded="true"] { background: #3498db; border-color: #3498db; color: #fff; }
+.os-donker { background: #2c3e50; border-color: #2c3e50; color: #fff; margin-top: 8px; }
+.os-knoppen { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.os-groep { display: inline-flex; }
+.os-groep .os-knop { border-radius: 0; margin-left: -1px; }
+.os-groep .os-knop:first-child { border-radius: 4px 0 0 4px; margin-left: 0; }
+.os-groep .os-knop:last-child { border-radius: 0 4px 4px 0; }
+.os-schuif { display: flex; gap: 8px; align-items: center; margin: 4px 0 10px; }
+.os-schuif input { flex: 1; min-width: 0; }
+.os-schuif .os-knop { padding: 4px 10px; }
+.os-bron { color: #555; font-size: 13px; }
+
+.os-kruis { position: relative; color: #888; }
+.os-kruis::after { content: ""; position: absolute; left: 6px; right: 6px; top: 50%; height: 2px; background: #c0392b; transform: rotate(-20deg); }
+.os-vraag { border-radius: 50%; width: 40px; padding: 8px 0; margin-left: auto; font-weight: 700; }
+.os-knop:focus-visible { outline: 3px solid #f39c12; outline-offset: 1px; }
+#ballon { position: absolute; z-index: 1000; max-width: min(320px, calc(100vw - 16px)); background: #222; color: #fff; font-size: 14px; border-radius: 6px; padding: 8px 12px; }
+#ballon a { color: #9fd0ff; }
+#balk { position: relative; overflow: hidden auto; scrollbar-gutter: stable; max-height: 56vh; border: 1px solid #ddd; border-radius: 6px; }
+#weg { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+#weg .os-knop { font-size: 13px; padding: 4px 9px; }
+#weg .os-knop[aria-current="step"] { background: #fff3c4; border-color: #d4a017; }
+#handleiding { border-top: 1px solid #ddd; margin-top: 16px; }
+#handleiding h3 { margin-bottom: 4px; }
+#handleiding p { margin-top: 0; }
+@media (max-width: 599px) {
+  main { padding: 6px 6px 30px; }
+  .os-knop { padding: 8px 10px; }
+  .os-knoppen { gap: 6px; }
+  #balk { max-height: 46vh; }
+}
+
+.ob { display: block; cursor: pointer; }
+.ob path, .ob rect, .ob circle, .ob text { fill: #000; }
+.ob line { stroke: #444; }
+.ob .ob-open { fill: none; stroke: #222; }
+.ob .ob-merk { fill: #ffe58a; }
+.ob .ob-mijn path, .ob .ob-mijn rect, .ob .ob-mijn circle { fill: #0b5bd3; }
+.ob .ob-mijn line { stroke: #0b5bd3; }
+.ob .ob-mijn .ob-open { fill: none; stroke: #0b5bd3; }
+.ob .ob-ander path, .ob .ob-ander rect, .ob .ob-ander circle { fill: #9a9a9a; }
+.ob .ob-ander line { stroke: #9a9a9a; }
+.ob .ob-ander .ob-open { fill: none; stroke: #9a9a9a; }
+.ob .ob-mijn.ob-nu path, .ob .ob-mijn.ob-nu rect, .ob .ob-mijn.ob-nu circle { fill: #e8590c; }
+/* de tekens uit het muziekfont zijn sterk verkleind: alleen die verdragen een dikke rand */
+.ob .ob-mijn.ob-nu path.ob-glyf { stroke: #e8590c; stroke-width: 40; }
+.ob .ob-mijn.ob-nu rect, .ob .ob-mijn.ob-nu circle { stroke: #e8590c; stroke-width: 1; }
+.ob .ob-mijn.ob-nu path.ob-open { fill: none; stroke: #e8590c; }
+.ob .ob-mijn.ob-nu line { stroke: #e8590c; }
+.ob .ob-ander.ob-nu path { fill: #555; }
+.ob-tekst { font: 17px Georgia, 'Times New Roman', serif; }
+.ob .ob-translit { fill: #555; }
+.ob-nr { font: 11px system-ui, sans-serif; }
+.ob .ob-nr { fill: #777; }
+.ob .ob-lang { stroke: #c0392b; stroke-width: 1.6; }
+.ob circle.ob-lang { fill: #c0392b; }
+.ob path.ob-lang { fill: none; }
+.ob-woorden { font: italic 13px Georgia, 'Times New Roman', serif; }
+.ob-octaaf { font: 12px Georgia, serif; }
+.ob .ob-vlag line { stroke: #1e8449; stroke-dasharray: 4 3; }
+.ob .ob-vlag path { fill: #1e8449; }
+.ob .ob-vlag .ob-raak { fill: transparent; }
+
+/* de drie menu's: knoppen met een klein paneel eronder, zoals bij Inzet */
+.os-nav { position: relative; display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.os-nav > [data-menu]::after { content: " \25BE"; }
+.os-paneel { position: absolute; top: calc(100% + 4px); left: 0; z-index: 500; width: min(21rem, 100%); max-height: 75vh; overflow: auto; background: #fff; border: 1.5px solid #3498db; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,.25); padding: 4px 12px 12px; font-size: 14px; }
+#p-muziek { left: min(8rem, 20%); }
+#p-opties { left: min(14rem, 30%); }
+.os-rij, .os-stap { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); align-items: center; gap: 6px; margin-top: 8px; }
+.os-rij > :only-child { grid-column: 1 / -1; justify-self: start; }
+.os-rij select { font: inherit; min-height: 40px; }
+.os-stap { grid-template-columns: 6.5rem 40px minmax(0, 1fr) 40px; }
+.os-stap button { min-height: 40px; font: inherit; font-size: 1.1rem; background: #fff; color: #1f6fa8; border: 1.5px solid #3498db; border-radius: 6px; cursor: pointer; touch-action: manipulation; }
+.os-stap button[aria-disabled="true"] { opacity: .35; cursor: default; }
+.os-stap output { text-align: center; font-weight: 600; }
+.os-tussen { font-weight: 700; margin: 12px 0 0; }
+.os-stap.os-breed > span { grid-column: 1 / -1; }
+.os-stap.os-breed { grid-template-columns: 40px minmax(0, 1fr) 40px; }
+#stemmen { flex-wrap: wrap; }
+.os-nav > [data-menu] { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.os-rij .os-knop { padding: 8px 10px; }
+@media (max-width: 599px) {
+  .os-nav { gap: 4px; }
+  .os-nav > .os-knop { padding: 8px 8px; font-size: 14px; }
+  .os-nav > .os-vraag { width: 36px; padding: 8px 0; }
+  #m-stem { max-width: 11.5em; }
+  .os-paneel, #p-muziek, #p-opties { left: 0; width: 100%; }
+}
+.ob-dyn { font: italic 700 15px Georgia, 'Times New Roman', serif; }
+.ob-adem { font: 700 22px Georgia, serif; }
+.ob-keer { font: 800 24px system-ui, sans-serif; }
