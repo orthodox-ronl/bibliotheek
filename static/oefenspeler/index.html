@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Oefenspeler (proef)</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="speler.css">
+</head>
+<body>
+<header class="os-kop">
+  <strong>Oefenen voor zangers</strong> <span class="os-proef">proefversie</span>
+</header>
+<main id="oefenspeler">
+  <p class="os-kruimel"><a href="#" id="terug">Ga terug</a> / <span id="titel">Oefenspeler</span></p>
+  <p id="melding" role="alert" hidden></p>
+
+  <section id="kies-stuk" hidden>
+    <p>Kies een stuk:</p>
+    <input type="search" id="zoek" placeholder="Zoeken op naam" aria-label="Zoeken op naam">
+    <ul id="stukken"></ul>
+    <p><label>Of open een eigen MusicXML-bestand (.mxl of .musicxml):<br>
+      <input type="file" id="bestand" accept=".mxl,.musicxml,.xml"></label></p>
+  </section>
+
+  <form id="kies-partij" hidden>
+    <p>Kies de partij die je wilt oefenen!</p>
+    <div id="partijen"></div>
+    <button type="submit" class="os-knop os-donker">Play</button>
+  </form>
+
+  <section id="speler" hidden>
+    <p id="partijnaam"></p>
+    <div id="balk"></div>
+    <div class="os-schuif">
+      <button type="button" class="os-knop" id="vorige" aria-label="Vorige maat">&lt;</button>
+      <input type="range" id="plek" min="0" max="1" step="0.01" value="0" aria-label="Plaats in het stuk">
+      <button type="button" class="os-knop" id="volgende" aria-label="Volgende maat">&gt;</button>
+    </div>
+    <div class="os-knoppen">
+      <span class="os-groep">
+        <button type="button" class="os-knop" id="start" title="Enter">Start</button>
+        <button type="button" class="os-knop" id="stop" title="Esc">Stop</button>
+        <button type="button" class="os-knop" id="begin" title="Home">Back to start</button>
+      </span>
+      <span class="os-groep">
+        <button type="button" class="os-knop" id="merk" title="m">Mark</button>
+        <button type="button" class="os-knop" id="naar-merk" title="b" disabled>Back to mark</button>
+      </span>
+      <button type="button" class="os-knop" id="instellingen" aria-expanded="false">Settings</button>
+      <button type="button" class="os-knop" id="demp" aria-pressed="false" title="s">Eigen partij dempen</button>
+    </div>
+
+    <div id="paneel" hidden>
+      <label>Volume voor geselecteerde partij <input type="range" data-s="eigen" min="0" max="100"></label>
+      <label>Volume andere partijen <input type="range" data-s="anderen" min="0" max="100"></label>
+      <label>Sound voor geselecteerde stem
+        <select data-s="klank">
+          <option value="piano">Piano</option>
+          <option value="sine">Minst duidelijk</option>
+          <option value="triangle">Minder duidelijk</option>
+          <option value="square">Duidelijk</option>
+          <option value="sawtooth">Zeer scherp</option>
+        </select></label>
+      <label>Tempo <span class="os-rij"><input type="range" data-s="tempo" min="30" max="170">
+        <output id="tempo-uit"></output></span></label>
+      <label>Transponeer <select data-s="transpose"></select></label>
+      <div id="meer" hidden>
+        <label>Stereo locatie van geselecteerde partij (links - rechts) <input type="range" data-s="stereo" min="-100" max="100"></label>
+        <label>Echo (alleen voor piano) <input type="range" data-s="echo" min="0" max="100"></label>
+        <label>Volume <input type="range" data-s="volume" min="0" max="100"></label>
+        <label>Vibrato <input type="range" data-s="vibrato" min="0" max="100"></label>
+        <label>Speel geselecteerde stem
+          <select data-s="octaaf">
+            <option value="12">1 octaaf hoger</option>
+            <option value="0">Als geschreven</option>
+            <option value="-12">1 octaaf lager</option>
+          </select></label>
+      </div>
+      <p class="os-knoppen">
+        <button type="button" class="os-knop" id="bewaar">Bewaar settings</button>
+        <button type="button" class="os-knop" id="herstel">Herstel settings</button>
+        <button type="button" class="os-knop" id="meer-knop" aria-expanded="false">Meer settings</button>
+      </p>
+    </div>
+    <p class="os-bron" id="bron"></p>
+  </section>
+</main>
+<script src="../js/inzet-kern.js"></script>
+<script src="kern.js"></script>
+<script src="tekens.js"></script>
+<script src="notenbalk.js"></script>
+<script src="klank.js"></script>
+<script src="speler.js"></script>
+</body>
+</html>
