@@ -92,7 +92,10 @@ def renderer_bestanden() -> list[Path]:
     """Code waarvan een eigen tekening afhangt (versheid van de blad-PDF)."""
     from vsa import eigen_svg
 
-    return [Path(__file__), Path(eigen_svg.__file__)]
+    pakket = Path(eigen_svg.__file__).parent
+    # De renderer is verdeeld over eigen_svg*.py, eigen_marks.py en de glyphs.
+    modules = sorted([*pakket.glob("eigen_*.py"), pakket / "bravura_glyphs.py"])
+    return [Path(__file__), *(p for p in modules if p.is_file())]
 
 
 def _werkmap() -> Path:
