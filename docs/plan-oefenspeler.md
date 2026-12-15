@@ -133,4 +133,8 @@ oefenvoorbeeld staat hij met de hand gemaakt in `static/oefenspeler/voorbeeld/`.
 - `scripts/oefenspeler_gegevens.py` (aangeroepen door `fingerprint_coria_mxl.py`) maakt
   bij elke build `static/oefenspeler/lijst.json` en `vsa/*.json` (niet in git);
   `sync_inline_vsa.py` doet dat voor de blokken.
-- Open: hoe de keuzepagina (zoeken op naam, eigen bestand) het beste in de site past.
+- Keuzepagina: Catalogus > Speciaal > Oefenspeler (`content-source/overzichten/speciaal/oefenspeler.md`):
+  bovenaan een eigen `.mxl` uploaden, daaronder de zoekbare lijst van alle oefenbare stukken.
+  `/oefenspeler/` zonder `?url=` stuurt daarheen door (zangers zien nooit een lijst).
+- Zoekvenster: bij elk resultaat met MusicXML een knop **Oefen** (`oefen` in `static/zoek/index.json`,
+  uit `static/oefenspeler/lijst.json`).

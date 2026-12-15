@@ -3270,6 +3270,22 @@ body.score-audio-bar-open {
   position: relative;
 }
 
+.catalogus-zoek-oefen {
+  flex: 0 0 auto;
+  align-self: center;
+  padding: 0.1rem 0.55rem;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  background: #fff;
+  color: #003366;
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+.catalogus-zoek-oefen:hover {
+  background: #eef3f8;
+}
+
 .catalogus-zoek-play {
   flex: 0 0 auto;
   width: 1.6rem;

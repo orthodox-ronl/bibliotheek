@@ -81,7 +81,9 @@ bladtitel; anders uit de mapnaam. Bij elk muziekblok: tip-icoon **♪** voor
 dat stuk in de eigen oefenspeler van de site (eigen stem kiezen, meezingen met
 de noten, tempo en toonhoogte, streepjes en Cyrillische tekst bij de woorden).
 Staat het stuk in een `::: vsa`-blok, dan heeft ook dat blok een knop
-**Oefenspeler**. **Oefenen** opent Coria
+**Oefenspeler**. Ook in de zoekresultaten staat bij elk oefenbaar stuk een knop **Oefen**.
+Wie een eigen `.mxl` wil proberen, of alle oefenbare stukken in een lijst wil
+zien, gaat naar Catalogus > Speciaal > [Oefenspeler](/overzichten/speciaal/oefenspeler/). **Oefenen** opent Coria
 met de gewone of de translit-MusicXML, automatisch volgens de
 translit-knoppen (geen keuze «gewoon / translit» in het ♪-menu).
 Boven de muziek, naast **♪**, staat de knop **Inzet**: de eerste noot van sopraan, alt,

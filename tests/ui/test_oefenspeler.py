@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import pytest
-from conftest import SITE_DIR
+from conftest import BASIS, SITE_DIR
 from paginas import params
 
 
@@ -12,9 +12,29 @@ def _speler_klaar(pg):
     assert pg.page.locator("#melding").is_hidden(), pg.page.locator("#melding").inner_text()
 
 
+KIEZEN = "/overzichten/speciaal/oefenspeler/"
+
+
+def test_zonder_stuk_gaat_de_speler_naar_de_keuzepagina(bezoeker):
+    pg = bezoeker
+    pg.page.goto(BASIS + "/oefenspeler/")
+    pg.page.wait_for_url("**" + KIEZEN)
+
+
+def test_zoekresultaat_heeft_een_oefenknop(bezoeker):
+    pg = bezoeker
+    pg.gaan("/overzichten/zoeken/")
+    pg.page.fill(".catalogus-zoek-input:visible", "tropaar")
+    pg.page.wait_for_selector(".catalogus-zoek-oefen", timeout=10000)
+    pg.page.locator(".catalogus-zoek-oefen").first.click()
+    _speler_klaar(pg)
+    assert "/oefenspeler/" in pg.page.url
+
+
 def test_lijst_zoeken_en_stuk_openen(bezoeker):
     pg = bezoeker
-    pg.gaan("/oefenspeler/")
+    pg.gaan(KIEZEN)
+    assert pg.page.locator("#bestand").is_visible(), "bovenaan staat de knop voor een eigen bestand"
     assert pg.page.locator("nav.site-nav").count() == 1, "de speler hoort onder de gewone navigatiebalk"
     assert pg.page.locator(".os-kop").count() == 0
     pg.page.wait_for_function("() => document.querySelectorAll('#stukken li').length > 20", timeout=10000)
@@ -123,7 +143,7 @@ def test_menus_en_knoppen_van_de_speler(bezoeker):
 
 def test_eigen_bestand_openen(bezoeker):
     pg = bezoeker
-    pg.gaan("/oefenspeler/")
+    pg.gaan(KIEZEN)
     bestand = next((SITE_DIR / "mxl" / "c").glob("*.musicxml"))
     pg.page.set_input_files("#bestand", str(bestand))
     _speler_klaar(pg)
