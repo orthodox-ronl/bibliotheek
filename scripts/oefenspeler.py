@@ -36,6 +36,7 @@ ONDERDELEN = [
     f"{SPELER}/kern.js",
     f"{SPELER}/tekens.js",
     f"{SPELER}/notenbalk.js",
+    f"{SPELER}/notenbalk-svg.js",
     f"{SPELER}/klank.js",
     f"{SPELER}/speler.js",
 ]
@@ -248,6 +249,28 @@ def titel_van(xml: str) -> str:
     return unescape(m.group(1)) if m else ""
 
 
+def _plaatjes_ingebed(item: dict[str, object], p: Path, root: Path) -> None:
+    """Zet de plaatjes van de site-renderer (static/scherm) in de proefpagina, als ze er zijn."""
+    from oefenspeler_gegevens import _svg_stam
+
+    bron = root / "content-source" / "catalogus"
+    try:
+        map_rel = p.resolve().parent.relative_to(bron.resolve()).as_posix()
+    except ValueError:
+        return
+    gevonden = _svg_stam(map_rel, root)
+    if not gevonden:
+        return
+    basis, oefen = gevonden
+    mapje = root / "static" / "scherm" / "catalogus" / map_rel
+    stam = basis.rsplit("/", 1)[1]
+    item["svg"] = basis
+    item["oefen"] = oefen
+    item["svgIngebed"] = {
+        f"{basis}{f.name[len(stam):]}": f.read_text(encoding="utf-8") for f in mapje.glob(f"{stam}*.svg")
+    }
+
+
 def proefpagina(mappen: list[Path], root: Path = ROOT) -> str:
     vast = root / SPELER / "stukken.json"
     vaste = {
@@ -271,6 +294,7 @@ def proefpagina(mappen: list[Path], root: Path = ROOT) -> str:
             gegevens = vsa_gegevens(vsa) if vsa else None
             if gegevens:
                 item["vsa"] = gegevens
+            _plaatjes_ingebed(item, p, root)
             lijst.append(item)
     # De vaste voorbeelden staan bovenaan, in de volgorde van stukken.json.
     volgorde = list(vaste.values())

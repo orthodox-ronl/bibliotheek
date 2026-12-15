@@ -138,3 +138,18 @@
   .os-ico-breed { width: 24px; }
   .os-label { font-size: 12px; }
 }
+
+/* Notenbalk uit de SVG van de eigen muziekrenderer (zoals op de site). */
+#balk { overflow: auto; }
+#balk svg.obs { display: block; max-width: none; background: #fff; }
+.obs g.note { cursor: pointer; }
+.obs .ob-mijn .notehead, .obs .ob-mijn .dot, .obs .ob-mijn .accidental { fill: #0b5bd3; }
+.obs .ob-ander .notehead, .obs .ob-ander .dot, .obs .ob-ander .accidental { fill: #9a9a9a; }
+.obs line.stem[data-voice] { stroke: #9a9a9a; }
+.obs g.note.ob-mijn.ob-nu .notehead, .obs g.note.ob-mijn.ob-nu .dot, .obs g.note.ob-mijn.ob-nu .accidental { fill: #e8590c; }
+.obs g.note.ob-ander.ob-nu .notehead, .obs g.note.ob-ander.ob-nu .dot, .obs g.note.ob-ander.ob-nu .accidental { fill: #555; }
+.obs line.stem.ob-nu { stroke: #e8590c; }
+.obs text.lyric.ob-nu { fill: #e8590c; font-weight: 700; }
+.obs .ob-vlag line { stroke: #1e8449; stroke-width: 2; stroke-dasharray: 8 6; }
+.obs .ob-vlag path { fill: #1e8449; }
+.obs .ob-vlag .ob-raak { fill: transparent; cursor: pointer; }
