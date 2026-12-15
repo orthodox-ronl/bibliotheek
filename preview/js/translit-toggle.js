@@ -308,17 +308,6 @@
     });
   }
 
-  /** Oefenen (Coria): gewone MXL of …translit.mxl, zelfde stand als de knoppen. */
-  function applyCoriaOefenen(aan) {
-    document.querySelectorAll("[data-coria-uit]").forEach(function (a) {
-      var href = a.getAttribute("data-coria-uit") || "";
-      if (aan) {
-        href = a.getAttribute("data-coria-translit") || href;
-      }
-      if (href) a.setAttribute("href", href);
-    });
-  }
-
   function applyState(latn, cyrl) {
     var flags = masker({ latn: !!latn, cyrl: !!cyrl });
     latn = flags.latn;
@@ -346,7 +335,6 @@
 
     applyTranslitViews(aan, modus === "uit" ? "latn" : modus);
     applyPaginaPdfDownload(aan, modus === "uit" ? "latn" : modus);
-    applyCoriaOefenen(aan);
 
     window.dispatchEvent(
       new CustomEvent("bibliotheek:translit", {

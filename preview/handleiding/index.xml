@@ -46,7 +46,7 @@ komen. Het volledige overzicht van bestandssoorten en statussen staat op
  &lt;td&gt;Je wijzigingen vastleggen in git, met een korte beschrijving. Pas na een commit en push kan de CI ze oppikken.&lt;/td&gt;
  &lt;/tr&gt;&lt;tr id="coria"&gt;
  &lt;th scope="row"&gt;Coria&lt;/th&gt;
- &lt;td&gt;De speler op de site waarmee zangers online oefenen en beluisteren (via het icoon ♪). Hij speelt een MusicXML-bestand af.&lt;/td&gt;
+ &lt;td&gt;Een externe website waarmee zangers eerder online oefenden. Die rol heeft nu de eigen oefenspeler van de site (via het icoon ♪), die een MusicXML-bestand afspeelt. Coria zelf wordt uitgefaseerd.&lt;/td&gt;
  &lt;/tr&gt;&lt;tr id="cue"&gt;
  &lt;th scope="row"&gt;cue&lt;/th&gt;
  &lt;td&gt;Een korte tekst boven het blad die hoort bij het volgende systeem, bijvoorbeeld wat de priester zegt voor een antwoord. In een &lt;code&gt;.mvsa&lt;/code&gt; met &lt;code&gt;@tekst&lt;/code&gt;. &lt;a href="https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/mvsa/naslag/#dir-tekst"&gt;Meer&lt;/a&gt;&lt;/td&gt;
@@ -61,7 +61,7 @@ komen. Het volledige overzicht van bestandssoorten en statussen staat op
  &lt;td&gt;De catalogus-id waar een binnengehaald bestand naartoe moet. Je vult hem in &lt;code&gt;werkvoorraad.md&lt;/code&gt; in; niet raden, vraag het als je het niet weet. &lt;a href="https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/start/werkbank/"&gt;Meer&lt;/a&gt;&lt;/td&gt;
  &lt;/tr&gt;&lt;tr id="coria-pauze"&gt;
  &lt;th scope="row"&gt;dubbele maatstreep&lt;/th&gt;
- &lt;td&gt;&lt;code&gt;||&lt;/code&gt; aan het eind van een maat. Voor Coria betekent het een pauze tussen beurten; op het blad is het een dubbele maatstreep. &lt;a href="https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/mvsa/naslag/#maatstrepen-en-tekens"&gt;Meer&lt;/a&gt;&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;||&lt;/code&gt; aan het eind van een maat. Bij het afspelen betekent het een pauze tussen beurten; op het blad is het een dubbele maatstreep. &lt;a href="https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/mvsa/naslag/#maatstrepen-en-tekens"&gt;Meer&lt;/a&gt;&lt;/td&gt;
  &lt;/tr&gt;&lt;tr id="ehm-elm"&gt;
  &lt;th scope="row"&gt;EHM en ELM&lt;/th&gt;
  &lt;td&gt;De tekens in de VSA-notatie voor hoogte (EHM, &amp;ldquo;hoogte-modifiers&amp;rdquo;) en lengte (ELM, &amp;ldquo;lengte-modifiers&amp;rdquo;) van een noot, bijvoorbeeld &lt;code&gt;/&lt;/code&gt; voor omhoog en &lt;code&gt;_&lt;/code&gt; voor langer. &lt;a href="https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/vsa/naslag/#notatie"&gt;Meer&lt;/a&gt;&lt;/td&gt;
@@ -97,7 +97,7 @@ komen. Het volledige overzicht van bestandssoorten en statussen staat op
  &lt;td&gt;Een stukje muziek (&lt;code&gt;@blok naam&lt;/code&gt;) dat je een keer opschrijft en dat alleen dient voor een speelplan. Een speelblok kun je niet los exporteren; dat kan alleen bij een sectie. &lt;a href="https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/mvsa/naslag/#speelplan"&gt;Meer&lt;/a&gt;&lt;/td&gt;
  &lt;/tr&gt;&lt;tr id="speelplan"&gt;
  &lt;th scope="row"&gt;speelplan&lt;/th&gt;
- &lt;td&gt;De volgorde waarin speelblokken klinken, bijvoorbeeld &lt;code&gt;@speelplan 1, 2, 1, 2, 1, 3&lt;/code&gt;. Het blad blijft compact (herhalingstekens of D.S.), terwijl Coria en het afspelen de hele volgorde uitspelen. &lt;a href="https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/mvsa/naslag/#speelplan"&gt;Meer&lt;/a&gt;&lt;/td&gt;
+ &lt;td&gt;De volgorde waarin speelblokken klinken, bijvoorbeeld &lt;code&gt;@speelplan 1, 2, 1, 2, 1, 3&lt;/code&gt;. Het blad blijft compact (herhalingstekens of D.S.), terwijl het afspelen de hele volgorde uitspeelt. &lt;a href="https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/mvsa/naslag/#speelplan"&gt;Meer&lt;/a&gt;&lt;/td&gt;
  &lt;/tr&gt;&lt;tr id="stam"&gt;
  &lt;th scope="row"&gt;stam (publicatiestam)&lt;/th&gt;
  &lt;td&gt;De bestandsnaam zonder extensie, zonder spaties of bijzondere tekens. Alle bestanden van een zangstuk beginnen ermee, bijvoorbeeld &lt;code&gt;eerste-antifoon-weekdagen&lt;/code&gt;. &lt;a href="https://orthodox-ronl.github.io/bibliotheek/preview/handleiding/start/publicatiecontrole/"&gt;Meer&lt;/a&gt;&lt;/td&gt;
