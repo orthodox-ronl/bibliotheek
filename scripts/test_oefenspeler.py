@@ -66,9 +66,12 @@ def test_gegevens_voor_de_site(tmp_path):
     (bron / "b.vsa.mxl").write_bytes(b"<x/>")
     (bron / "b.vsa.translit.mxl").write_bytes(b"<x/>")
     (bron / "b.vsa").write_text("Hei-li-ge God *\n", encoding="utf-8")
+    (bron / "b.vsa.from-ir.musicxml").write_text("<x/>", encoding="utf-8")
     sleutel = "mxl__catalogus__tropaar__a__b__b.vsa.mxl"
-    mapping = {sleutel: "mxl/c/aaa.musicxml", sleutel.replace(".vsa.mxl", ".vsa.translit.mxl"): "mxl/c/bbb.musicxml"}
+    mapping = {sleutel: "mxl/c/aaa.musicxml", sleutel.replace(".vsa.mxl", ".vsa.translit.mxl"): "mxl/c/bbb.musicxml",
+               sleutel.replace(".vsa.mxl", ".vsa.from-ir.musicxml"): "mxl/c/ccc.musicxml"}
     uit = tmp_path / "uit"
     assert oefenspeler_gegevens.schrijf(mapping, tmp_path, uit) == 1
     lijst = json.loads((uit / "lijst.json").read_text(encoding="utf-8"))
     assert lijst[0]["url"] == "../mxl/c/aaa.musicxml" and lijst[0]["translit"] == "../mxl/c/bbb.musicxml"
+    assert lijst[0]["partituur"] == "../mxl/c/ccc.musicxml"

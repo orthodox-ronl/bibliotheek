@@ -22,6 +22,7 @@
   var plek = document.querySelector("[data-oefen-basis]");
   var BASIS = plek ? new URL(plek.getAttribute("data-oefen-basis"), window.location.href).href : "";
   var DOORVERWIJS = plek ? plek.getAttribute("data-doorverwijs") : "";
+  var KEUZE_PAGINA = plek ? plek.getAttribute("data-keuze") || DOORVERWIJS : "";
   function adres(u) { return u && BASIS ? new URL(u, BASIS).href : u; }
 
   var zoekDelen = new URLSearchParams(window.location.search);
@@ -123,15 +124,52 @@
     return Promise.reject(new Error("In dit bestand staat geen muziek."));
   }
 
-  function openXml(xml, translitXml, vsaData) {
+  /* De partituurgetrouwe versie (bogen, volta's, tekens, zoals in de catalogus) gaat voor
+     de afspeelversie; is hij er niet of kan hij niet gelezen worden, dan de afspeelversie. */
+  function kiesWeergave(xml, partituurXml) {
+    if (!partituurXml) return xml;
+    try { Kern.speelplan(Kern.leesStuk(partituurXml), 0); return partituurXml; }
+    catch (e) { return xml; }
+  }
+
+  /* Kop: titel zoals in de catalogus; kruimelbalk: link naar het stuk in de catalogus. */
+  function zetKop(kop) {
+    $("titel").textContent = kop;
+    document.title = kop + " - oefenen";
+    var cat = zoekDelen.get("cat");
+    var plekCat = $("kruimel-cat");
+    plekCat.textContent = "";
+    if (cat && BASIS) {
+      var a = document.createElement("a");
+      a.href = new URL("../catalogus/" + cat + "/", BASIS).href;
+      a.textContent = cat;
+      a.title = "Dit stuk in de catalogus";
+      plekCat.appendChild(a);
+      plekCat.appendChild(document.createTextNode(" / "));
+    }
+    var vanaf = zoekDelen.get("vanaf");
+    var plekVan = $("vanaf");
+    plekVan.textContent = "";
+    plekVan.hidden = !vanaf;
+    if (vanaf) {
+      plekVan.appendChild(document.createTextNode("Uit: "));
+      var vu = zoekDelen.get("vanafurl");
+      if (vu && BASIS) {
+        var b = document.createElement("a");
+        b.href = new URL(vu, window.location.href).href;
+        b.textContent = vanaf;
+        plekVan.appendChild(b);
+      } else plekVan.appendChild(document.createTextNode(vanaf));
+    }
+  }
+
+  function openXml(xml, translitXml, vsaData, partituurXml) {
     vsa = vsaData || null;
-    stuk = Kern.leesStuk(xml);
+    stuk = Kern.leesStuk(kiesWeergave(xml, partituurXml));
     translit = Kern.translitKaart(stuk);
     if (translitXml) Object.assign(translit, Kern.translitKaart(Kern.leesStuk(translitXml), true));
     meld("");
-    var kop = zoekDelen.get("titel") || stuk.titel;
-    $("titel").textContent = kop;
-    document.title = kop + " - oefenen";
+    zetKop(zoekDelen.get("titel") || stuk.titel);
     openSpeler();
   }
 
@@ -144,15 +182,16 @@
       .then(naarXml);
   }
 
-  function openUrl(url, translitUrl, vsaUrl) {
+  function openUrl(url, translitUrl, vsaUrl, partituurUrl) {
     meld("");
     var tekens = vsaUrl
       ? fetch(vsaUrl).then(function (a) { return a.ok ? a.json() : null; }).catch(function () { return null; })
       : Promise.resolve(null);
     /* zonder omschrijving kan het stuk ook */
     var extra = translitUrl ? haal(translitUrl).catch(function () { return ""; }) : Promise.resolve("");
-    return Promise.all([haal(url), extra, tekens])
-      .then(function (x) { openXml(x[0], x[1], x[2]); })
+    var partituur = partituurUrl ? haal(partituurUrl).catch(function () { return ""; }) : Promise.resolve("");
+    return Promise.all([haal(url), extra, tekens, partituur])
+      .then(function (x) { openXml(x[0], x[1], x[2], x[3]); })
       .catch(function (e) { meld("Dit stuk kan niet worden geopend. " + e.message); });
   }
 
@@ -886,7 +925,12 @@
   $("terug").addEventListener("click", function (e) {
     e.preventDefault();
     if (plan) stopSpelen();
-    if (bijUrl && window.history.length > 1) window.history.back();
+    /* Kwam je van een pagina van deze site: daar terug (catalogus, koormap, zoeken).
+       Anders: naar de keuzepagina met de oefenbare stukken. */
+    var kwamVanSite = false;
+    try { kwamVanSite = !!document.referrer && new URL(document.referrer).origin === window.location.origin; } catch (x) { /* geen */ }
+    if (bijUrl && kwamVanSite && window.history.length > 1) window.history.back();
+    else if (bijUrl && KEUZE_PAGINA) window.location.href = KEUZE_PAGINA;
     else if (bijUrl) window.location.href = window.location.pathname;
     else toonLijst();
   });
@@ -910,7 +954,7 @@
         b.textContent = s.naam;
         b.addEventListener("click", function () {
           if (s.xml) openXml(s.xml, s.translitXml, s.vsa);
-          else openUrl(adres(s.url), adres(s.translit), adres(s.vsa));
+          else openUrl(adres(s.url), adres(s.translit), adres(s.vsa), adres(s.partituur));
         });
         li.appendChild(b);
         ul.appendChild(li);
@@ -920,7 +964,17 @@
   function toonLijst() {
     meld("");
     $("titel").textContent = "Oefenspeler";
+    $("kruimel-cat").textContent = "";
+    $("vanaf").hidden = true;
     scherm("kies-stuk");
+    /* Op de site vervangt het zoekvenster van de catalogus de eenvoudige lijst. */
+    var zoekVenster = document.querySelector(".os-zoekplek .catalogus-zoek");
+    if (zoekVenster) {
+      $("kies-stuk").appendChild(zoekVenster);
+      ["zoek", "stukken"].forEach(function (id) { $(id).hidden = true; });
+      var kop = document.querySelector(".os-lijstkop");
+      if (kop) kop.hidden = true;
+    }
   }
 
   $("zoek").addEventListener("input", vulLijst);
@@ -933,7 +987,7 @@
     this.value = "";
   });
 
-  if (bijUrl) openUrl(bijUrl, zoekDelen.get("translit"), zoekDelen.get("vsa"));
+  if (bijUrl) openUrl(bijUrl, zoekDelen.get("translit"), zoekDelen.get("vsa"), zoekDelen.get("partituur"));
   else if (DOORVERWIJS) {
     /* /oefenspeler/ zonder stuk: de keuzepagina staat bij Catalogus > Speciaal */
     window.location.replace(DOORVERWIJS);

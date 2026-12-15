@@ -4,7 +4,9 @@ Wordt aangeroepen door ``fingerprint_coria_mxl.py`` (dus overal waar de
 MusicXML-fingerprints worden gemaakt: serve, build, check en de Pages-build).
 Schrijft, in ``static/oefenspeler/`` (staat in .gitignore):
 
-- ``lijst.json``  alle stukken uit de catalogus, voor het zoeken op naam;
+- ``lijst.json``  alle stukken uit de catalogus, voor het zoeken op naam (met
+  ``partituur``: de partituurgetrouwe ``.from-ir.musicxml``, met bogen, volta's
+  en tekens, als die er is; de speler gebruikt hem als de noten gelijk zijn);
 - ``vsa/<fingerprint>.json``  lettergrepen met VSA-tekens en omschrijving, per
   stuk waar precies een ``.vsa`` naast staat (nodig voor '+Streepjes').
 
@@ -50,6 +52,9 @@ def schrijf(mapping: dict[str, str], root: Path = ROOT, uit: Path | None = None)
         translit = p.with_name(f"{p.stem}.translit{p.suffix}")
         if translit.is_file() and _sleutel(translit, root) in mapping:
             stuk["translit"] = f"../{mapping[_sleutel(translit, root)]}"
+        partituur = p.with_name(f"{p.stem}.from-ir.musicxml")
+        if p.suffix == ".mxl" and partituur.is_file() and _sleutel(partituur, root) in mapping:
+            stuk["partituur"] = f"../{mapping[_sleutel(partituur, root)]}"
         vsa = oefenspeler.vsa_bron(p)
         if vsa:
             doel = vsa_map / f"{Path(url).stem}.json"

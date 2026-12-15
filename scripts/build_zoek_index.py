@@ -470,6 +470,8 @@ def _oefen_per_map() -> dict[str, dict[str, str]]:
         d = {"url": "/" + stuk["url"].removeprefix("../")}
         if stuk.get("translit"):
             d["translit"] = "/" + stuk["translit"].removeprefix("../")
+        if stuk.get("partituur"):
+            d["partituur"] = "/" + stuk["partituur"].removeprefix("../")
         if stuk.get("vsa"):
             d["vsa"] = "/oefenspeler/" + stuk["vsa"]
         uit[stuk["map"]] = d
