@@ -61,7 +61,7 @@ Of: `scripts\check.cmd` vanuit de repo-root.
     `python scripts\gebreken.py <map>`, een PDF zonder watermerk met
     `scripts\pdf.cmd <map>\index.md --force`. De stempelstap staat in de
     afwerkvolgorde vóór de pdf.
-12. Fingerprints voor de oefenspeler (`python scripts\fingerprint_coria_mxl.py`)
+12. Fingerprints voor de oefenspeler (`python scripts\fingerprint_musicxml.py`)
 13. Legacy bladermap-SVG (`python scripts\sync_oefenhoek_index.py --svg`) — plaatje onder
    `static\vsa\bladermap\` uit `.vsa`, zonder stempel. Het scherm
    gebruikt sibling `{stam}.vsa.svg` (stap 2) zodra die er is; dit

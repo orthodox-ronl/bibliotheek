@@ -169,6 +169,9 @@
           /* sommige bestanden hebben het koppelstreepje ook in de tekst zelf */
           tekst: waarde(lyric, "text").replace(/(.)-+$/, "$1"),
           lettergreep: /.-$/.test(waarde(lyric, "text")) ? "begin" : waarde(lyric, "syllabic"),
+          /* tweede tekstlaag (lyric number=2): de omschrijving in het andere schrift */
+          tekst2: alle(el, "lyric").filter(function (l) { return l.attr.number === "2"; })
+            .map(function (l) { return waarde(l, "text").replace(/(.)-+$/, "$1"); })[0] || "",
           bindBegin: alle(el, "tie").some(function (t) { return t.attr.type === "start"; }),
           bindEind: alle(el, "tie").some(function (t) { return t.attr.type === "stop"; }),
           akkoord: akkoord,
@@ -509,6 +512,17 @@
    * eerste een omschrijving, hoe VSA-tooling haar ook noemt ("nl, cyrl", "ksl"). */
   function translitKaart(stuk, bestand) {
     var uit = {};
+    /* partituurversie: de omschrijving staat als tweede tekstlaag bij dezelfde noten */
+    stuk.partijen.forEach(function (p) {
+      p.maten.forEach(function (m) {
+        var was = lettergrepen(m);
+        var wordt = m.noten.filter(function (n) { return n.tekst && !n.akkoord; })
+          .map(function (n) { return n.tekst2 || n.tekst; });
+        if (!was.length || was.join("|") === wordt.join("|")) return;
+        var schrift = /[\u0400-\u04FF]/.test(was.join("")) ? "latn" : "cyrl";
+        (uit[schrift] = uit[schrift] || {})[was.join("|")] = wordt;
+      });
+    });
     var eerste = stuk.partijen.length ? stuk.partijen[0].groep : "";
     stuk.partijen.forEach(function (p) {
       if (bestand ? p.groep === eerste : !/,\s*(cyrl|latn)\b/i.test(p.groep)) return;

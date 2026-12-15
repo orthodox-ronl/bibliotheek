@@ -55,50 +55,28 @@
 {{- else if $hasMvsa -}}
   {{- $preferId = "mvsa" -}}
 {{- end -}}
-{{- /* Oefen-MXL’s: gewone + optioneel sibling …translit.mxl. De oefenspeler
-     krijgt beide in de URL en wisselt zelf mee met de translit-knoppen. */ -}}
+{{- /* Oefenen: de partituurversie (…from-ir.musicxml) is ook de bron voor de
+     oefenspeler (herhaling, volta, pauzes en transliteratie staan erin).
+     Sectie-bestanden (…mvsa@sectie.from-ir.musicxml) zijn voor Inzet. */ -}}
 {{- $mxlItems := slice -}}
 {{- $scoreDir := "" -}}
 {{- with $score.File -}}
   {{- $scoreDir = strings.TrimSuffix "/" (replace .Dir "\\" "/") -}}
 {{- end -}}
-{{- range $score.Resources.Match "*.mxl" -}}
-  {{- if $scoreDir -}}
+{{- range $score.Resources.Match "*.from-ir.musicxml" -}}
+  {{- if and $scoreDir (not (strings.Contains .Name "@")) -}}
     {{- $src := printf "mxl/%s/%s" $scoreDir .Name -}}
     {{- $meta := partial "product-representatie-label.html" (dict "name" .Name "score" $score) -}}
     {{- $mxlItems = $mxlItems | append (dict "src" $src "label" $meta.label "detail" $meta.detail "id" $meta.id "name" .Name) -}}
   {{- end -}}
 {{- end -}}
 {{- $fps := dict -}}
-{{- if fileExists "data/coria-fp.json" -}}
-  {{- $fps = transform.Unmarshal (readFile "data/coria-fp.json") -}}
-{{- end -}}
-{{- /* Eerst …translit.mxl, sleutel = bijbehorende gewone bestandsnaam. */ -}}
-{{- $translitSpelerByBase := dict -}}
-{{- range $mxlItems -}}
-  {{- $nl := lower .name -}}
-  {{- if strings.HasSuffix $nl ".translit.mxl" -}}
-    {{- $src := replaceRE "^/" "" .src -}}
-    {{- $fpKey := replace $src "/" "__" -}}
-    {{- $mapped := "" -}}
-    {{- with index $fps $fpKey -}}
-      {{- $mapped = strings.TrimSpace . -}}
-    {{- end -}}
-    {{- if and $mapped (or (strings.HasSuffix $mapped ".mxl") (strings.HasSuffix $mapped ".musicxml") (strings.HasSuffix $mapped ".xml")) -}}
-      {{- $baseName := replaceRE `(?i)\.translit\.mxl$` ".mxl" .name -}}
-      {{- $translitSpelerByBase = merge $translitSpelerByBase (dict $baseName $mapped) -}}
-    {{- else -}}
-      {{- errorf "%s: geen fingerprint voor MusicXML-bestand %q. Oplossing: python scripts\\fingerprint_coria_mxl.py (of scripts\\check.cmd)." $loc .src -}}
-    {{- end -}}
-  {{- end -}}
+{{- if fileExists "data/musicxml-fp.json" -}}
+  {{- $fps = transform.Unmarshal (readFile "data/musicxml-fp.json") -}}
 {{- end -}}
 {{- $spelerPreferred := slice -}}
 {{- $spelerOther := slice -}}
 {{- range $mxlItems -}}
-  {{- $nl := lower .name -}}
-  {{- if strings.HasSuffix $nl ".translit.mxl" -}}
-    {{- /* Geen aparte keuze; gekoppeld aan de gewone MXL hierboven. */ -}}
-  {{- else -}}
   {{- $src := replaceRE "^/" "" .src -}}
   {{- $fpKey := replace $src "/" "__" -}}
   {{- $mapped := "" -}}
@@ -108,13 +86,6 @@
   {{- if and $mapped (or (strings.HasSuffix $mapped ".mxl") (strings.HasSuffix $mapped ".musicxml") (strings.HasSuffix $mapped ".xml")) -}}
     {{- /* Eigen oefenspeler: voorkeursbron, in dezelfde tab. */ -}}
     {{- $q := printf "url=%s" (urlquery ($mapped | relURL)) -}}
-    {{- with index $translitSpelerByBase .name -}}
-      {{- $q = printf "%s&translit=%s" $q (urlquery (. | relURL)) -}}
-    {{- end -}}
-    {{- /* Partituurgetrouwe versie (bogen, volta's, tekens): de speler gebruikt hem als de noten gelijk zijn. */ -}}
-    {{- with index $fps (replaceRE `\.mxl$` ".from-ir.musicxml" $fpKey) -}}
-      {{- $q = printf "%s&partituur=%s" $q (urlquery ((strings.TrimSpace .) | relURL)) -}}
-    {{- end -}}
     {{- with strings.TrimSpace (partial "display-title.html" $score) -}}{{- $q = printf "%s&titel=%s" $q (urlquery .) -}}{{- end -}}
     {{- $q = printf "%s&cat=%s" $q (urlquery (strings.TrimPrefix "catalogus/" $scoreDir)) -}}
     {{- if not $inCatalogus -}}
@@ -132,8 +103,7 @@
       {{- $spelerOther = $spelerOther | append $spelerItem -}}
     {{- end -}}
   {{- else -}}
-    {{- errorf "%s: geen fingerprint voor MusicXML-bestand %q. Oplossing: python scripts\\fingerprint_coria_mxl.py (of scripts\\check.cmd)." $loc $src -}}
-  {{- end -}}
+    {{- errorf "%s: geen fingerprint voor MusicXML-bestand %q. Oplossing: python scripts\\fingerprint_musicxml.py (of scripts\\check.cmd)." $loc $src -}}
   {{- end -}}
 {{- end -}}
 {{- $spelerAll := $spelerPreferred | append $spelerOther -}}

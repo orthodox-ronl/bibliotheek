@@ -80,7 +80,7 @@ jobs:
             echo "Geen proefsite voor deze push. Wil je er een: Actions, Deploy site to GitHub Pages, Run workflow, branch $branch, vakje proefsite." >> "$GITHUB_STEP_SUMMARY"
           fi
 
-          # Keep in sync with scripts/fingerprint_coria_mxl.py::_pages_subdir
+          # Keep in sync with scripts/fingerprint_musicxml.py::_pages_subdir
           reserved='^(preview|main|gh-pages|development|bibliotheek|catalogus|overzichten|koormappen|handleiding|coria|css|images|js|mxl|vsa|input)$'
 
           if [[ "${GITHUB_REF}" == "refs/heads/main" ]]; then
@@ -230,9 +230,6 @@ jobs:
       - name: Check lyrics product freshness
         run: python scripts/check_lyrics_products.py --fail
 
-      - name: Check Coria MXL playback contract
-        run: python scripts/check_mxl_playback_contract.py --fail
-
       - name: Check bibliotheek-id in MSCZ colofon
         run: python scripts/ensure_bibliotheek_id.py --check-only --fail
 
@@ -246,7 +243,7 @@ jobs:
         run: python scripts/update_werkvoorraad.py
 
       - name: Fingerprints oefenbestanden
-        run: python scripts/fingerprint_coria_mxl.py
+        run: python scripts/fingerprint_musicxml.py
 
       - name: Bladermap SVG from .vsa
         run: python scripts/sync_oefenhoek_index.py --svg

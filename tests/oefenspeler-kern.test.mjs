@@ -252,3 +252,12 @@ test("testpartituur: sprongvakjes wijzen naar de maat die erop staat", () => {
   const namen = route.map((r) => r.reden);
   assert.ok(namen.includes("D.S.") && namen.includes("coda"));
 });
+
+test("transliteratie uit de tweede tekstlaag van de partituurversie", () => {
+  const lyr = (a, b) =>
+    `<lyric number="1"><syllabic>single</syllabic><text>${a}</text></lyric>` +
+    `<lyric number="2"><syllabic>single</syllabic><text>${b}</text></lyric>`;
+  const s = Kern.leesStuk(stuk(maat(div + noot("C", 2, lyr("de", "де")) + noot("D", 2, lyr("blij", "блей")))));
+  const kaart = Kern.translitKaart(s);
+  assert.deepEqual(kaart.cyrl["de|blij"], ["де", "блей"]);
+});

@@ -23,7 +23,7 @@ echo.%*| findstr /I /C:"--dry-run" >nul
 if not errorlevel 1 exit /b 0
 echo.%*| findstr /I /C:"--skip-post" >nul
 if not errorlevel 1 exit /b 0
-python scripts\fingerprint_coria_mxl.py
+python scripts\fingerprint_musicxml.py
 exit /b %ERRORLEVEL%
 
 :usage

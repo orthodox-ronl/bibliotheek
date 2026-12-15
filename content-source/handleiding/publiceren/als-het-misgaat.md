@@ -79,7 +79,7 @@ pagina die al open stond, wijst dan naar een bestand dat er niet meer is.
 
 Laad de pagina waarvandaan je kwam opnieuw en open de speler nog eens. Lukt dat
 niet, draai dan `scripts\check.cmd` of `scripts\build.cmd` opnieuw zodat de
-fingerprints (`python scripts\fingerprint_coria_mxl.py`) en Hugo meelopen.
+fingerprints (`python scripts\fingerprint_musicxml.py`) en Hugo meelopen.
 
 ## `translation failed` of check weigert de `.mxl`
 

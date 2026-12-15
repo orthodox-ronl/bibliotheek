@@ -50,7 +50,7 @@ de subcommando’s). Zie `scripts\cli_help.py`.
 | `check` | CI-spiegel / preflight (validate + publicatie-/importcontroles + bibliotheek-id + koormap-slotlinks + gebreken + Coria + Hugo) |
 
 Intern: `_ensure.cmd` (`--hugo`, `--vsa-tool`), `_msg.cmd` + `cli_style.py`
-(console-rollen/kleur; zie bron `repo-scripts.md`), `fingerprint_coria_mxl.py`,
+(console-rollen/kleur; zie bron `repo-scripts.md`), `fingerprint_musicxml.py`,
 `check_koormap_slot_links.py`, `gebreken.py`, `check_gebreken.py`,
 `sync_vsa_products.py`,
 `check_vsa_products.py`, `sync_tekstblad_products.py`,

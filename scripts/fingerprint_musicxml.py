@@ -24,7 +24,7 @@ import zipfile
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-DATA_FILE = REPO_ROOT / "data" / "coria-fp.json"
+DATA_FILE = REPO_ROOT / "data" / "musicxml-fp.json"
 DEST_ROOT = REPO_ROOT / "static" / "mxl" / "c"
 CONTENT_SOURCE = REPO_ROOT / "content-source"
 PROEF_CONTENT = REPO_ROOT / "generated" / "proef" / "content"
@@ -90,7 +90,7 @@ def _fingerprint(data: bytes) -> str:
     return hashlib.md5(data).hexdigest()[:12]
 
 
-def _payload_for_coria(path: Path) -> bytes:
+def _payload(path: Path) -> bytes:
     if path.suffix.lower() != ".mxl":
         return path.read_bytes()
     try:
@@ -145,7 +145,7 @@ def _iter_source_files() -> list[tuple[str, Path]]:
 
 
 def content_key(relative: str) -> str:
-    """Sleutel in ``coria-fp.json`` voor een bestand onder content-source."""
+    """Sleutel in ``musicxml-fp.json`` voor een bestand onder content-source."""
     return f"mxl/{relative}".replace("/", "__")
 
 
@@ -154,7 +154,7 @@ def add_missing(
 ) -> int:
     """Zet ontbrekende sleutels erbij (voor ``bekijk`` terwijl de site draait).
 
-    Bestaande sleutels blijven zoals ze zijn. Zonder ``coria-fp.json`` gebeurt
+    Bestaande sleutels blijven zoals ze zijn. Zonder ``musicxml-fp.json`` gebeurt
     niets: ``serve`` maakt dat bestand zelf, inclusief de proefmap.
     """
     try:
@@ -167,7 +167,7 @@ def add_missing(
     for key, path in files:
         if key in mapping or path.suffix.lower() not in SUFFIXES:
             continue
-        payload = _payload_for_coria(path)
+        payload = _payload(path)
         fp = _fingerprint(payload)
         dest_root.mkdir(parents=True, exist_ok=True)
         atomic_write_bytes(dest_root / f"{fp}.musicxml", payload)
@@ -198,7 +198,7 @@ def main() -> int:
 
     mapping: dict[str, str] = {}
     for key, path in _iter_source_files():
-        payload = _payload_for_coria(path)
+        payload = _payload(path)
         fp = _fingerprint(payload)
         target = DEST_ROOT / f"{fp}.musicxml"
         if not target.exists():
@@ -231,4 +231,4 @@ def main() -> int:
 if __name__ == "__main__":
     import vangnet_hulp
 
-    raise SystemExit(vangnet_hulp.run(main, command="fingerprint_coria_mxl"))
+    raise SystemExit(vangnet_hulp.run(main, command="fingerprint_musicxml"))

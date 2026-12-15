@@ -138,16 +138,6 @@ if errorlevel 1 (
 )
 
 if defined STRICT (
-  python scripts\check_mxl_playback_contract.py --fail
-) else (
-  python scripts\check_mxl_playback_contract.py
-)
-if errorlevel 1 (
-  set "PRODUCT_FAIL=1"
-  if not defined STRICT exit /b 1
-)
-
-if defined STRICT (
   python scripts\ensure_bibliotheek_id.py --check-only --fail
 ) else (
   python scripts\ensure_bibliotheek_id.py --check-only
@@ -193,7 +183,7 @@ if defined STRICT (
 )
 if errorlevel 1 exit /b 1
 
-python scripts\fingerprint_coria_mxl.py
+python scripts\fingerprint_musicxml.py
 if errorlevel 1 exit /b 1
 
 python scripts\sync_oefenhoek_index.py --svg
