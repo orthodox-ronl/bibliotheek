@@ -74,7 +74,7 @@
   var meetdoek = null;
   function tekstbreedte(s) {
     if (!meetdoek) meetdoek = document.createElement("canvas").getContext("2d");
-    meetdoek.font = "17px Georgia, 'Times New Roman', serif";
+    meetdoek.font = "17px 'DejaVu Sans', Verdana, sans-serif";
     return meetdoek.measureText(s).width;
   }
 

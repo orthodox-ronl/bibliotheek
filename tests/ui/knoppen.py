@@ -216,6 +216,8 @@ KNOPPEN: tuple[Knop, ...] = (
         "Catalogus > Speciaal > Oefenspeler; /oefenspeler/ (via ♪ Oefenen en het zoekvenster)",
         "#oefenspeler button, #oefenspeler input, #oefenspeler select",
         ("test_oefenspeler.py::test_lijst_zoeken_en_stuk_openen",
+         "test_oefenspeler.py::test_titel_catalogus_id_en_terug",
+         "test_oefenspeler.py::test_partituur_met_bogen_in_de_speler",
          "test_oefenspeler.py::test_stuk_openen_vanuit_het_oefenmenu",
          "test_oefenspeler.py::test_menus_en_knoppen_van_de_speler",
          "test_oefenspeler.py::test_eigen_bestand_openen"),

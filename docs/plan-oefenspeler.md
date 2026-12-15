@@ -138,3 +138,13 @@ oefenvoorbeeld staat hij met de hand gemaakt in `static/oefenspeler/voorbeeld/`.
   `/oefenspeler/` zonder `?url=` stuurt daarheen door (zangers zien nooit een lijst).
 - Zoekvenster: bij elk resultaat met MusicXML een knop **Oefen** (`oefen` in `static/zoek/index.json`,
   uit `static/oefenspeler/lijst.json`).
+
+## Ronde 9
+
+- ♪-menu: Coria heet nu **Oefenen (Coria)**.
+- De speler gebruikt de partituurgetrouwe `.mvsa.from-ir.musicxml` (bogen, binders, volta's,
+  tekens) als die er is (`partituur=` in het adres, `partituur` in `lijst.json` en in de
+  zoekindex); anders de afspeelversie. Lettertype van de tekst: DejaVu Sans, zoals in de partituur.
+- Kop = titel zoals in de catalogus (`titel=`), balk = `Terug / <catalogus-id> / titel`
+  (`cat=`, link naar het stuk), vanaf een koormap ook `Uit: <koormap>` (`vanaf=`, `vanafurl=`).
+- Keuzepagina: eigen bestand + het zoekformulier van de catalogus met `data-alleen-oefen`.

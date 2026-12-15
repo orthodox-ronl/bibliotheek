@@ -37,15 +37,51 @@ def test_lijst_zoeken_en_stuk_openen(bezoeker):
     assert pg.page.locator("#bestand").is_visible(), "bovenaan staat de knop voor een eigen bestand"
     assert pg.page.locator("nav.site-nav").count() == 1, "de speler hoort onder de gewone navigatiebalk"
     assert pg.page.locator(".os-kop").count() == 0
-    pg.page.wait_for_function("() => document.querySelectorAll('#stukken li').length > 20", timeout=10000)
-    alle = pg.page.locator("#stukken li").count()
-    pg.page.fill("#zoek", "tropaar")
-    pg.page.wait_for_function(
-        "n => { const k = document.querySelectorAll('#stukken li').length; return k > 0 && k < n; }", arg=alle
-    )
-    pg.page.locator("#stukken button").first.click()
+    zoek = pg.page.locator("#kies-stuk .catalogus-zoek-input")
+    assert zoek.is_visible(), "zoeken zoals in het uitgebreide zoekvenster"
+    assert not pg.page.locator("#zoek").is_visible(), "de eenvoudige lijst is vervangen"
+    zoek.fill("alleluia")
+    pg.page.wait_for_selector("#kies-stuk .catalogus-zoek-oefen", timeout=10000)
+    pg.page.locator("#kies-stuk .catalogus-zoek-oefen").first.click()
     _speler_klaar(pg)
     assert pg.page.locator("#titel").inner_text().strip() != "Oefenspeler"
+
+
+def test_titel_catalogus_id_en_terug(bezoeker):
+    pg = bezoeker
+    pg.gaan(KIEZEN)
+    pg.page.fill("#kies-stuk .catalogus-zoek-input", "alleluia")
+    pg.page.wait_for_selector("#kies-stuk .catalogus-zoek-oefen", timeout=10000)
+    pg.page.locator("#kies-stuk .catalogus-zoek-oefen").first.click()
+    _speler_klaar(pg)
+    kruimel = pg.page.locator(".os-kruimel")
+    link = kruimel.locator("#kruimel-cat a")
+    assert link.count() == 1, "de catalogus-id staat als link in de balk"
+    assert "/catalogus/" in link.get_attribute("href")
+    assert link.inner_text().strip() in link.get_attribute("href")
+    assert pg.page.locator("#titel").inner_text().strip().lower().startswith("alleluia")
+    pg.page.locator("#terug").click()  # kwam van de keuzepagina
+    pg.page.wait_for_url("**" + KIEZEN)
+    # direct geopend (geen vorige pagina van de site): Terug gaat naar de keuzepagina
+    pg.page.goto(BASIS + "/oefenspeler/?url=/mxl/c/" + next((SITE_DIR / "mxl" / "c").glob("*.musicxml")).name)
+    _speler_klaar(pg)
+    pg.page.locator("#terug").click()
+    pg.page.wait_for_url("**" + KIEZEN)
+
+
+def test_partituur_met_bogen_in_de_speler(bezoeker):
+    """Alleluia toon 3 (znameni): de bogen uit de partituur staan ook in de speler."""
+    import json
+
+    lijst = json.loads((SITE_DIR / "oefenspeler" / "lijst.json").read_text(encoding="utf-8"))
+    stuk = next(x for x in lijst if x["map"] == "alleluia/toon-3-znameni/vokn")
+    assert stuk.get("partituur"), "lijst.json verwijst naar de partituurgetrouwe versie"
+    pg = bezoeker
+    pg.page.goto(
+        BASIS + "/oefenspeler/?url=/" + stuk["url"].removeprefix("../") + "&partituur=/" + stuk["partituur"].removeprefix("../")
+    )
+    _speler_klaar(pg)
+    pg.page.wait_for_function("() => document.querySelectorAll(\"#speler svg path.ob-open[d*=' Q']\").length > 0")
 
 
 @pytest.mark.parametrize("adres", params("oefenmenu", 2))
