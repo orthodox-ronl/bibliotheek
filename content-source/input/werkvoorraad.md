@@ -47,18 +47,18 @@ voor wie converteert.
 | Input | Doel-id | Koormap | Doelvorm | Stap | Volgende | Notitie |
 | --- | --- | --- | --- | --- | --- | --- |
 | `capella/15c - cherubijnenhymne - kastorski - ksl.mxl` |  |  | `.mscz` | ontvangen | doel-id |  |
-| `capella/15c - cherubijnenhymne - kastorski.mxl` | `cherubijnenhymne/15c-kastorski/hemelum` | `cherubijnenhymne/15c-kastorski` | `.mscz` | gepubliceerd | — | gepubliceerd |
-| `capella/15e Cherubijnenhymne Bortnjanski no.5.mxl` | `cherubijnenhymne/15e-bortnjanski/hemelum` | `cherubijnenhymne/15e-bortnjanski` | `.mscz` | gepubliceerd | — | Capella 15e |
+| `capella/15c - cherubijnenhymne - kastorski.mxl` | `cherubijnenhymne/15c-kastorski/hemelum` | `cherubijnenhymne/15c-kastorski` | `.mscz` | ontvangen | opkuisen | gepubliceerd |
+| `capella/15e Cherubijnenhymne Bortnjanski no.5.mxl` | `cherubijnenhymne/15e-bortnjanski/hemelum` | `cherubijnenhymne/15e-bortnjanski` | `.mscz` | ontvangen | opkuisen | Capella 15e |
 | `capella/19a - eucharistische kanon - feofan.mxl` | `eucharistische-canon/19a-feofan/hemelum` | `19a-eucharistische-kanon` | `.mscz` | ontvangen | opkuisen | gepubliceerd |
-| `capella/2 - 1e antifoon.mxl` | `eerste-antifoon/zondag/hemelum` | `eerste-antifoon` | `.mscz` | gepubliceerd | — |  |
+| `capella/2 - 1e antifoon.mxl` | `eerste-antifoon/zondag/hemelum` | `eerste-antifoon` | `.mscz` | ontvangen | opkuisen |  |
 | `capella/20d - in waarheid - moeder godslied.mxl` | `moeder-godslied/20d-in-waarheid/hemelum` | `20d-in-waarheid-moeder-godslied` | `.mscz` | ontvangen | opkuisen | gepubliceerd |
-| `capella/28a - wij hebben het ware licht aanschouwd.mxl` | `wij-hebben-het-ware-licht/default/hemelum` | `wij-hebben-het-ware-licht` | `.mscz` | gepubliceerd | — |  |
-| `capella/29 - de naam des heren zij gezegend.mxl` | `de-naam-des-heren-zij-gezegend/default/groningen` | `de-naam-des-heren-zij-gezegend` | `.mscz` | gepubliceerd | — |  |
-| `capella/4 - 2e antifoon.mxl` | `tweede-antifoon/zondag/hemelum` | `tweede-antifoon` | `.mscz` | gepubliceerd | — |  |
-| `capella/5a Eniggeboren Zoon.mxl` | `eniggeboren-zoon/default/hemelum` | `eniggeboren-zoon` | `.mscz` | gepubliceerd | — |  |
-| `capella/6b - zaligsprekingen.mxl` | `derde-antifoon/zondag/hemelum` | `derde-antifoon` | `.mscz` | gepubliceerd | — |  |
-| `capella/7 - kleine intocht - zondag.mxl` | `kleine-intocht/zondag/hemelum` | `kleine-intocht` | `.mscz` | gepubliceerd | — | zelfde koormap-sectie als 7b |
-| `capella/7b - kleine intocht - weekdagen.mxl` | `kleine-intocht/weekdagen/hemelum` | `kleine-intocht` | `.mscz` | gepubliceerd | — | zelfde koormap-sectie als 7 |
+| `capella/28a - wij hebben het ware licht aanschouwd.mxl` | `wij-hebben-het-ware-licht/default/hemelum` | `wij-hebben-het-ware-licht` | `.mscz` | ontvangen | opkuisen |  |
+| `capella/29 - de naam des heren zij gezegend.mxl` | `de-naam-des-heren-zij-gezegend/default/groningen` | `de-naam-des-heren-zij-gezegend` | `.mscz` | ontvangen | opkuisen |  |
+| `capella/4 - 2e antifoon.mxl` | `tweede-antifoon/zondag/hemelum` | `tweede-antifoon` | `.mscz` | ontvangen | opkuisen |  |
+| `capella/5a Eniggeboren Zoon.mxl` | `eniggeboren-zoon/default/hemelum` | `eniggeboren-zoon` | `.mscz` | ontvangen | opkuisen |  |
+| `capella/6b - zaligsprekingen.mxl` | `derde-antifoon/zondag/hemelum` | `derde-antifoon` | `.mscz` | ontvangen | opkuisen |  |
+| `capella/7 - kleine intocht - zondag.mxl` | `kleine-intocht/zondag/hemelum` | `kleine-intocht` | `.mscz` | ontvangen | opkuisen | zelfde koormap-sectie als 7b |
+| `capella/7b - kleine intocht - weekdagen.mxl` | `kleine-intocht/weekdagen/hemelum` | `kleine-intocht` | `.mscz` | ontvangen | opkuisen | zelfde koormap-sectie als 7 |
 | `capella/8a - trisagion (+slav).mxl` | `trisagion/8a-slav/hemelum` |  | `.mscz` | gepubliceerd | — |  |
 | `capella/8a - trisagion.mxl` | `trisagion/8a-nederlands/hemelum` |  | `.mscz` | gepubliceerd | — |  |
 | `musescore/15b CherubijneCherubijnenhymne Fatejev.musicxml` |  |  | `.mscz` | ontvangen | doel-id |  |
@@ -93,13 +93,13 @@ voor wie converteert.
 | `pdf/CH-Fatejev.pdf` |  |  | `.mscz` | ontvangen | doel-id |  |
 | `pdf/Cherubijnenlied-Fatejev-vrouwen.pdf` |  |  | `.mscz` | ontvangen | doel-id |  |
 | `pdf/Cherubijnenlied-Fatejev.pdf` |  |  | `.mscz` | ontvangen | doel-id |  |
-| `vow/Cherubijnenlied-Kastorskij.mscz` | `cherubijnenhymne/15c-kastorski/hemelum` | `cherubijnenhymne/15c-kastorski` | `.mscz` | gepubliceerd | — | tweede bron (VOW); Capella is canonieke basispartituur |
+| `vow/Cherubijnenlied-Kastorskij.mscz` | `cherubijnenhymne/15c-kastorski/hemelum` | `cherubijnenhymne/15c-kastorski` | `.mscz` | ontvangen | layout | tweede bron (VOW); Capella is canonieke basispartituur |
 | `vow/dankzegging_toon_2_Kyiv.mscz` |  |  | `.mscz` | ontvangen | doel-id | zie ID-REGISTER OPEN 7 |
 | `vow/eind-liturgie.mscz` |  |  | `.mscz` | ontvangen | doel-id | zie ID-REGISTER OPEN 7 |
 | `vow/Eucharistische Canon-Rostov.mscz` |  |  | `.mscz` | ontvangen | doel-id | sibling van 19a-feofan |
-| `vow/Kleine_intocht-moedergods.mscz` | `kleine-intocht/moeder-gods/hemelum` | `kleine-intocht` | `.mscz` | gepubliceerd | — |  |
-| `vow/Kleine_intocht-weekdagen.mscz` | `kleine-intocht/weekdagen/hemelum` | `kleine-intocht` | `.mscz` | gepubliceerd | — | tweede bron (VOW) |
-| `vow/Kleine_intocht-zondag.mscz` | `kleine-intocht/zondag/hemelum` | `kleine-intocht` | `.mscz` | gepubliceerd | — | tweede bron (VOW) |
+| `vow/Kleine_intocht-moedergods.mscz` | `kleine-intocht/moeder-gods/hemelum` | `kleine-intocht` | `.mscz` | ontvangen | layout |  |
+| `vow/Kleine_intocht-weekdagen.mscz` | `kleine-intocht/weekdagen/hemelum` | `kleine-intocht` | `.mscz` | ontvangen | layout | tweede bron (VOW) |
+| `vow/Kleine_intocht-zondag.mscz` | `kleine-intocht/zondag/hemelum` | `kleine-intocht` | `.mscz` | ontvangen | layout | tweede bron (VOW) |
 | `vow/Tropaar-opstanding-toon1.mscz` |  |  | `.mscz` | ontvangen | doel-id | voorlopig laten zitten |
 | `vow/Tropaar-opstanding-toon2.mscz` |  |  | `.mscz` | ontvangen | doel-id | voorlopig laten zitten |
 | `vow/Tropaar-opstanding-toon3.mscz` |  |  | `.mscz` | ontvangen | doel-id | voorlopig laten zitten |
