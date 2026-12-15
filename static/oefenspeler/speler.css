@@ -107,3 +107,34 @@
 .os-vanaf { margin: 0 0 8px; font-size: 0.95em; color: #555; }
 .os-zoekplek { margin: 0; }
 #kruimel-cat a { font-weight: 400; }
+
+/* de knoppenreeks (boven en onder de noten): klein, symbolen, altijd op een regel */
+.os-knoppen { flex-wrap: nowrap; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.os-knoppen::-webkit-scrollbar { display: none; }
+.os-boven { margin: 0 0 8px; }
+.os-onder { margin: 4px 0 0; }
+.os-knoppen .os-knop { padding: 6px 10px; min-height: 38px; line-height: 1.2; white-space: nowrap; flex: 0 0 auto; }
+.os-knoppen .os-groep, .os-knoppen .os-mute { flex: 0 0 auto; }
+.os-ico { width: 18px; height: 18px; fill: currentColor; vertical-align: middle; display: inline-block; }
+.os-ico-breed { width: 30px; }
+.os-knop .i-stop { display: none; }
+.os-knop[aria-pressed="true"] .i-play { display: none; }
+.os-knop[aria-pressed="true"] .i-stop { display: inline-block; }
+.os-wis { padding: 6px 8px; font-size: 1.1rem; }
+.os-mute { display: inline-flex; align-items: center; gap: 4px; margin-left: 4px; }
+.os-label { font-size: 14px; color: #444; }
+@media (max-width: 420px) {
+  .os-knoppen { gap: 4px; }
+  .os-knoppen .os-knop { padding: 6px 7px; font-size: 13px; min-height: 36px; }
+  .os-ico { width: 16px; height: 16px; }
+  .os-ico-breed { width: 26px; }
+  .os-wis { padding: 6px 6px; }
+  .os-mute { margin-left: 0; gap: 3px; }
+  .os-label { font-size: 13px; }
+}
+@media (max-width: 340px) {
+  .os-knoppen { gap: 3px; }
+  .os-knoppen .os-knop { padding: 6px 5px; font-size: 12px; }
+  .os-ico-breed { width: 24px; }
+  .os-label { font-size: 12px; }
+}

@@ -159,9 +159,9 @@ def test_menus_en_knoppen_van_de_speler(bezoeker):
     p.click("#uitlegknop")
     # Afspelen, vooruit, markeren, dempen.
     p.click("#start")
-    p.wait_for_function("() => document.getElementById('start').textContent === 'Stop'")
+    p.wait_for_function("() => document.getElementById('start').getAttribute('aria-label') === 'Stop'")
     p.click("#start")
-    p.wait_for_function("() => document.getElementById('start').textContent === 'Start'")
+    p.wait_for_function("() => document.getElementById('start').getAttribute('aria-label') === 'Start'")
     p.click("#volgende")
     p.click("#vorige")
     p.eval_on_selector("#plek", "e => { e.value = 0.4; e.dispatchEvent(new Event('input', {bubbles: true})); }")
