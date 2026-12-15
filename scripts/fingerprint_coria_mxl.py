@@ -299,6 +299,15 @@ def main() -> int:
 
     atomic_write_json(DATA_FILE, mapping, sort_keys=True)
     public_base = write_public_base()
+    import oefenspeler_gegevens
+
+    n_stukken = oefenspeler_gegevens.schrijf(
+        mapping, CONTENT_SOURCE.parent, DEST_ROOT.parents[1] / "oefenspeler"
+    )
+    print(
+        f"Oefenspeler: {n_stukken} stuk(ken) in static/oefenspeler/lijst.json",
+        flush=True,
+    )
     print(
         f"Coria MusicXML fingerprints: {len(mapping)} bestand(en); "
         f"provisional public base {public_base}",

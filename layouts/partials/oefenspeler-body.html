@@ -1,19 +1,6 @@
-<!doctype html>
-<html lang="nl">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
-  <title>Oefenspeler (proef)</title>
-  <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="speler.css">
-</head>
-<body>
-<header class="os-kop">
-  <h1>Oefenen voor zangers</h1> <span class="os-proef">proefversie</span>
-</header>
-<main id="oefenspeler">
-  <p class="os-kruimel"><a href="#" id="terug">Terug</a> / <span id="titel">Oefenspeler</span></p>
+{{- /* Alleen HTML, geen Hugo-code: scripts/oefenspeler.py leest dit bestand ook voor de proefserver. */ -}}
+<div id="oefenspeler">
+  <p class="os-kruimel"><a href="#" id="terug">Terug</a> / <h1 id="titel">Oefenspeler</h1></p>
   <p id="melding" role="alert" hidden></p>
 
   <section id="kies-stuk" hidden>
@@ -172,12 +159,4 @@
     </div>
     <p class="os-bron" id="bron"></p>
   </section>
-</main>
-<script src="../js/inzet-kern.js"></script>
-<script src="kern.js"></script>
-<script src="tekens.js"></script>
-<script src="notenbalk.js"></script>
-<script src="klank.js"></script>
-<script src="speler.js"></script>
-</body>
-</html>
+</div>

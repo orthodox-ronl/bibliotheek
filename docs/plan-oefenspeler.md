@@ -121,3 +121,16 @@ oefenvoorbeeld staat hij met de hand gemaakt in `static/oefenspeler/voorbeeld/`.
   staccato, tenuto, accent, adem, cesuur, herhalen met `times`.
 - Testpartituur bovenaan de lijst (`scripts/maak_oefen_testpartituur.py`).
 - Open: een notatie voor n keer herhalen in `.mvsa` (besluit nodig).
+
+## Ronde 7: de speler in de site
+
+- De speler is een gewone sitepagina (`/oefenspeler/`, `layouts/_default/oefenspeler.html`,
+  markup in `layouts/partials/oefenspeler-body.html`) onder de eigen navigatiebalk;
+  het kopje 'Oefenen voor zangers' is weg. De proefserver (`scripts/oefenspeler.py`)
+  maakt van dezelfde markup een losse pagina.
+- Het ♪-menu van elk catalogusstuk met MusicXML heeft **Oefenspeler** (voorkeursbron,
+  gewone of translit-MusicXML, streepjes) en elk `::: vsa`-blok heeft een knop.
+- `scripts/oefenspeler_gegevens.py` (aangeroepen door `fingerprint_coria_mxl.py`) maakt
+  bij elke build `static/oefenspeler/lijst.json` en `vsa/*.json` (niet in git);
+  `sync_inline_vsa.py` doet dat voor de blokken.
+- Open: hoe de keuzepagina (zoeken op naam, eigen bestand) het beste in de site past.

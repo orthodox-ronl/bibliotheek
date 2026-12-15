@@ -48,6 +48,7 @@ een telefoonscherm.
 | Uitleg bij een woord of bestandsformaat | handleiding | Verschijnt bij muis en toetsenbord; sluit met Escape en klik ernaast. | `test_handleiding_ui.py` |
 | Alles uitklappen (commandolijsten) | handleiding | Alles open en weer dicht. | `test_handleiding_ui.py` |
 | Uitklapbare lijsten (catalogus per soort/herkomst/speciaal, werkvoorraad) | overzichten | Elke tak en elk blad opent met inhoud en sluit weer; geen fouten; knoppen in een blad zijn zichtbaar. | `test_overzichten.py` |
+| Oefenspeler (kiezen, menu's, afspelen, markeren, instellen) | /oefenspeler/ (bereikt via ♪ Oefenen) | Lijst met zoeken; stuk openen; drie menu's open/dicht; weergave; start/stop; markeren; stapknoppen; herstellen; handleiding; eigen bestand. | `test_oefenspeler.py` |
 | Knoppen die een bestand of pagina openen (links) | overal | Elke interne link, plaatje en script wijst naar iets dat bestaat. | `test_knoplinks.py` |
 
 ## Combinaties

@@ -1,10 +1,8 @@
-* { box-sizing: border-box; }
-[hidden] { display: none !important; }
-body { margin: 0; font: 16px/1.4 system-ui, sans-serif; color: #222; background: #fff; }
-.os-kop { background: #2c3e50; color: #fff; padding: 10px 16px; }
-.os-kop h1 { display: inline; font-size: 16px; margin: 0; }
-.os-proef { font-size: 12px; border: 1px solid #fff8; border-radius: 4px; padding: 1px 6px; margin-left: 8px; }
-main { max-width: 1100px; margin: 0 auto; padding: 10px 12px 40px; }
+/* Alles hangt aan #oefenspeler: de pagina zit in de site (eigen navbar en stijl). */
+#oefenspeler, #oefenspeler * { box-sizing: border-box; }
+#oefenspeler [hidden] { display: none !important; }
+#oefenspeler { max-width: 1100px; margin: 0 auto; }
+#titel { display: inline; font-size: inherit; font-weight: 600; margin: 0; padding: 0; border: 0; }
 .os-kruimel { background: #ecf0f1; border-radius: 4px; padding: 6px 12px; margin: 0 0 8px; }
 #melding { background: #fdecea; border: 1px solid #e0a9a3; border-radius: 4px; padding: 10px 14px; }
 #stukken { list-style: none; padding: 0; max-height: 55vh; overflow: auto; }

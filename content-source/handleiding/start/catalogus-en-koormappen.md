@@ -77,7 +77,11 @@ voorgestelde bestandsnaam bij downloaden komt uit frontmatter
 `pdf_bestandsnaam`; anders op een
 **koormap** uit `title` en op een **catalogus**-blad uit de afgeleide
 bladtitel; anders uit de mapnaam. Bij elk muziekblok: tip-icoon **♪** voor
-**Oefenen** / **Beluisteren** van **dat** stuk. **Oefenen** opent Coria
+**Oefenen** / **Beluisteren** van **dat** stuk. **Oefenspeler** opent
+dat stuk in de eigen oefenspeler van de site (eigen stem kiezen, meezingen met
+de noten, tempo en toonhoogte, streepjes en Cyrillische tekst bij de woorden).
+Staat het stuk in een `::: vsa`-blok, dan heeft ook dat blok een knop
+**Oefenspeler**. **Oefenen** opent Coria
 met de gewone of de translit-MusicXML, automatisch volgens de
 translit-knoppen (geen keuze «gewoon / translit» in het ♪-menu).
 Boven de muziek, naast **♪**, staat de knop **Inzet**: de eerste noot van sopraan, alt,

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import shutil
 import subprocess
 from pathlib import Path
@@ -49,3 +50,25 @@ def test_kern_in_node():
         capture_output=True, text=True, encoding="utf-8",
     )
     assert klaar.returncode == 0, klaar.stdout + klaar.stderr
+
+
+def test_losse_pagina_heeft_de_speler_zonder_site_eromheen():
+    html = oefenspeler.losse_pagina(ROOT)
+    assert 'id="oefenspeler"' in html and 'src="speler.js"' in html and 'src="../js/inzet-kern.js"' in html
+    assert "{{" not in html and "Oefenen voor zangers" not in html
+
+
+def test_gegevens_voor_de_site(tmp_path):
+    import oefenspeler_gegevens
+
+    bron = tmp_path / "content-source" / "catalogus" / "tropaar" / "a" / "b"
+    bron.mkdir(parents=True)
+    (bron / "b.vsa.mxl").write_bytes(b"<x/>")
+    (bron / "b.vsa.translit.mxl").write_bytes(b"<x/>")
+    (bron / "b.vsa").write_text("Hei-li-ge God *\n", encoding="utf-8")
+    sleutel = "mxl__catalogus__tropaar__a__b__b.vsa.mxl"
+    mapping = {sleutel: "mxl/c/aaa.musicxml", sleutel.replace(".vsa.mxl", ".vsa.translit.mxl"): "mxl/c/bbb.musicxml"}
+    uit = tmp_path / "uit"
+    assert oefenspeler_gegevens.schrijf(mapping, tmp_path, uit) == 1
+    lijst = json.loads((uit / "lijst.json").read_text(encoding="utf-8"))
+    assert lijst[0]["url"] == "../mxl/c/aaa.musicxml" and lijst[0]["translit"] == "../mxl/c/bbb.musicxml"
