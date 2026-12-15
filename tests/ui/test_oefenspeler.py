@@ -81,6 +81,59 @@ def test_partituur_met_bogen_in_de_speler(bezoeker):
     pg.page.wait_for_function("() => document.querySelectorAll(\"#speler svg path.ob-open[d*=' Q']\").length > 0")
 
 
+def _stuk_met_plaatje(map_rel):
+    import json
+
+    lijst = json.loads((SITE_DIR / "oefenspeler" / "lijst.json").read_text(encoding="utf-8"))
+    return next(x for x in lijst if x["map"] == map_rel)
+
+
+def _open_met_plaatje(pg, stuk):
+    q = "url=/" + stuk["url"].removeprefix("../") + "&svg=/" + stuk["svg"].removeprefix("../")
+    if stuk.get("oefen"):
+        q += "&oefen=1"
+    pg.page.goto(BASIS + "/oefenspeler/?" + q)
+    _speler_klaar(pg)
+    pg.page.wait_for_selector("#balk svg.obs", timeout=15000)
+
+
+def test_weergave_is_die_van_de_site_met_recite_per_lettergreep(bezoeker):
+    """Alleluia toon 2 (recite): zelfde plaatje als de site, maar zonder samengevouwen recite."""
+    stuk = _stuk_met_plaatje("alleluia/toon-2-kiev/groningen")
+    assert stuk.get("svg") and stuk.get("oefen"), "lijst.json wijst naar de site-plaatjes"
+    pg = bezoeker
+    _open_met_plaatje(pg, stuk)
+    assert pg.page.locator("#balk g.note[data-kind='breve'], #balk g.note[data-kind='spacer']").count() == 0
+    assert pg.page.locator("#balk g.note").count() > 0
+    assert pg.page.locator("#balk text.lyric").count() > 0
+    assert pg.page.locator("#balk g.note.ob-mijn").count() > 0, "de eigen stem is gekleurd"
+    pg.page.locator("#start").first.click()
+    pg.page.wait_for_function("() => document.querySelectorAll('#balk g.note.ob-nu').length > 0")
+    pg.page.locator("#start").first.click()
+
+
+def test_weergave_zonder_recite_is_het_plaatje_van_de_site(bezoeker):
+    """Een stuk zonder recite gebruikt het gewone plaatje (geen .oefen.svg)."""
+    import json
+
+    lijst = json.loads((SITE_DIR / "oefenspeler" / "lijst.json").read_text(encoding="utf-8"))
+    stuk = next(x for x in lijst if x.get("svg") and not x.get("oefen"))
+    pg = bezoeker
+    _open_met_plaatje(pg, stuk)
+    assert pg.page.locator("#balk g.note").count() > 0
+
+
+def test_ontbrekend_plaatje_valt_terug_op_de_eigen_balk(bezoeker):
+    stuk = _stuk_met_plaatje("alleluia/toon-3-znameni/vokn")
+    pg = bezoeker
+    pg.page.goto(BASIS + "/oefenspeler/?url=/" + stuk["url"].removeprefix("../") + "&svg=/scherm/bestaat-niet.eigen-")
+    _speler_klaar(pg)
+    pg.page.wait_for_function("() => document.querySelectorAll('#balk svg.ob').length > 0")
+    assert pg.page.locator("#balk svg.obs").count() == 0
+    # Het ontbrekende plaatje is hier de bedoeling: die 404 is geen fout.
+    pg.problemen[:] = [x for x in pg.problemen if "bestaat-niet" not in x]
+
+
 @pytest.mark.parametrize("adres", params("oefenmenu", 2))
 def test_stuk_openen_vanuit_het_oefenmenu(bezoeker, adres):
     pg = bezoeker
