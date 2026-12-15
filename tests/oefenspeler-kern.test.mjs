@@ -4,7 +4,6 @@ import { createRequire } from "node:module";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
-import { inflateRawSync } from "node:zlib";
 
 const require = createRequire(import.meta.url);
 const Kern = require("../static/oefenspeler/kern.js");
@@ -41,6 +40,32 @@ test("herhaling wordt uitgeschreven en de plaats springt terug", () => {
   assert.ok(Math.abs(plan.plaats(1.25).q - 0.5) < 0.01);
 });
 
+const pauzeNa = (soort = "pauze") =>
+  `<direction><direction-type><other-direction>${soort}</other-direction></direction-type></direction>`;
+
+test("pauzemarkering voegt vier tellen stilte toe, behalve na de laatste maat", () => {
+  const s = Kern.leesStuk(stuk(
+    maat(div + noot("C", 2) + pauzeNa()) + maat(noot("D", 2) + pauzeNa())
+  ));
+  const plan = Kern.speelplan(s, 0);
+  /* tempo 120: een tel is 0,5 s; maat 1 duurt een kwart (0,5 s) + 2 s stilte */
+  assert.equal(plan.segmenten[0].wacht, 2);
+  assert.equal(plan.segmenten[1].wacht, 0);
+  assert.equal(plan.duur, 0.5 + 2 + 0.5);
+  assert.equal(plan.stemmen[0].noten[1].t, 2.5);
+});
+
+test("pauze-na-herhaling valt pas na de laatste ronde, pauze bij elke ronde", () => {
+  const maten = (soort) =>
+    maat(div + `<barline location="left"><repeat direction="forward"/></barline>` + noot("C", 2)) +
+    maat(noot("D", 2) + pauzeNa(soort) + `<barline location="right"><repeat direction="backward"/></barline>`) +
+    maat(noot("E", 2));
+  const laatste = Kern.speelplan(Kern.leesStuk(stuk(maten("pauze-na-herhaling"))), 0);
+  assert.deepEqual(laatste.segmenten.map((x) => x.wacht), [0, 0, 0, 2, 0]);
+  const altijd = Kern.speelplan(Kern.leesStuk(stuk(maten("pauze"))), 0);
+  assert.deepEqual(altijd.segmenten.map((x) => x.wacht), [0, 2, 0, 2, 0]);
+});
+
 test("overgebonden noten klinken als een toon", () => {
   const s = Kern.leesStuk(stuk(
     maat(div + noot("C", 2, `<tie type="start"/>`)) + maat(noot("C", 2, `<tie type="stop"/>`))
@@ -58,33 +83,12 @@ test("maatStap gaat eerst naar het begin van de maat", () => {
   assert.equal(Kern.maatStap(plan, 0.6, -1), 0);
 });
 
-/* .mxl zonder bibliotheek uitpakken: genoeg voor onze eigen bestanden. */
-function leesMxl(pad) {
-  const b = readFileSync(pad);
-  let eind = b.length - 22;
-  while (b.readUInt32LE(eind) !== 0x06054b50) eind--;
-  let p = b.readUInt32LE(eind + 16);
-  for (let i = 0; i < b.readUInt16LE(eind + 10); i++) {
-    const methode = b.readUInt16LE(p + 10);
-    const lengte = b.readUInt32LE(p + 20);
-    const nl = b.readUInt16LE(p + 28);
-    const lok = b.readUInt32LE(p + 42);
-    const naam = b.toString("utf8", p + 46, p + 46 + nl);
-    p += 46 + nl + b.readUInt16LE(p + 30) + b.readUInt16LE(p + 32);
-    if (naam.startsWith("META-INF/")) continue;
-    const start = lok + 30 + b.readUInt16LE(lok + 26) + b.readUInt16LE(lok + 28);
-    const data = b.subarray(start, start + lengte);
-    return (methode ? inflateRawSync(data) : data).toString("utf8");
-  }
-  throw new Error("leeg: " + pad);
-}
-
 test("elk MusicXML-bestand in de catalogus geeft voor elke partij een speelplan", () => {
   const cat = path.join(root, "content-source", "catalogus");
-  const paden = readdirSync(cat, { recursive: true }).filter((p) => p.endsWith(".mxl"));
+  const paden = readdirSync(cat, { recursive: true }).filter((p) => p.endsWith(".from-ir.musicxml") && !p.includes("@"));
   assert.ok(paden.length > 100);
   for (const rel of paden) {
-    const s = Kern.leesStuk(leesMxl(path.join(cat, rel)));
+    const s = Kern.leesStuk(readFileSync(path.join(cat, rel), "utf8"));
     s.partijen.forEach((partij, i) => {
       const plan = Kern.speelplan(s, i);
       assert.ok(plan.duur > 0, `${rel} ${partij.naam}: lege duur`);
@@ -104,28 +108,12 @@ test("partituur met twee stemmen per balk geeft S, A, T en B", () => {
   assert.deepEqual(s.partijen.map((p) => p.letter), ["S", "A", "T", "B"]);
 });
 
-test("herhaling, slot en D.S. al Fine geven dezelfde weg als het uitgeschreven bestand", () => {
+test("herhaling, slot en D.S. al Fine geven de juiste weg door het blad", () => {
   const blad = voorbeeld("trisagion-8a-slav-blad.musicxml");
-  const uitgeschreven = Kern.leesStuk(leesMxl(path.join(root,
-    "content-source/catalogus/trisagion/8a-slav/hemelum/trisagion-8a-slav-hemelum.mvsa.mxl")));
   const route = Kern.route(blad.partijen[0].maten);
   assert.deepEqual(route.map((r) => r.maat + 1),
     [1, 2, 3, 4, 5, 6, 7, 8, 9, 1, 2, 3, 4, 10, 11, 3, 4, 5, 6, 7, 8, 9]);
   assert.deepEqual(route.filter((r) => r.reden).map((r) => r.reden), ["herhaling", "2e slot", "D.S."]);
-  /* De toon per halve kwart; in de partituur mogen herhaalde tonen verbonden zijn. */
-  const tonen = (m) => {
-    const uit = [];
-    for (let q = 0; q < m.duur; q += 0.5)
-      uit.push(m.noten.filter((n) => n.q <= q && q < n.q + n.duur).map(Kern.midi)[0]);
-    return uit;
-  };
-  const zonderPauze = uitgeschreven.partijen[0].maten.map((m, i) => i)
-    .filter((i) => uitgeschreven.partijen[0].maten[i].noten.some((n) => !n.rust && n.tekst !== "[PAUZE]"));
-  assert.equal(route.length, zonderPauze.length);
-  for (let stem = 0; stem < 4; stem++)
-    route.forEach((r, k) => assert.deepEqual(
-      tonen(blad.partijen[stem].maten[r.maat]), tonen(uitgeschreven.partijen[stem].maten[zonderPauze[k]]),
-      `stem ${stem}, maat ${r.maat + 1}`));
 });
 
 test("elke partij krijgt het tempo van de eerste", () => {
@@ -225,4 +213,13 @@ test("testpartituur: sprongvakjes wijzen naar de maat die erop staat", () => {
   const route = Kern.route(s.partijen[0].maten);
   const namen = route.map((r) => r.reden);
   assert.ok(namen.includes("D.S.") && namen.includes("coda"));
+});
+
+test("transliteratie uit de tweede tekstlaag van de partituurversie", () => {
+  const lyr = (a, b) =>
+    `<lyric number="1"><syllabic>single</syllabic><text>${a}</text></lyric>` +
+    `<lyric number="2"><syllabic>single</syllabic><text>${b}</text></lyric>`;
+  const s = Kern.leesStuk(stuk(maat(div + noot("C", 2, lyr("de", "де")) + noot("D", 2, lyr("blij", "блей")))));
+  const kaart = Kern.translitKaart(s);
+  assert.deepEqual(kaart.cyrl["de|blij"], ["де", "блей"]);
 });

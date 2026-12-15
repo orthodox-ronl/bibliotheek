@@ -55,59 +55,28 @@
 {{- else if $hasMvsa -}}
   {{- $preferId = "mvsa" -}}
 {{- end -}}
-{{- /* Coria-MXL’s: gewone + optioneel sibling …translit.mxl.
-     Oefenen toont géén keuze tussen die twee — JS wisselt de URL mee
-     met de translit-knoppen (uit → gewoon; latn/cyrl/beide → translit). */ -}}
-{{- $coriaItems := slice -}}
+{{- /* Oefenen: de partituurversie (…from-ir.musicxml) is ook de bron voor de
+     oefenspeler (herhaling, volta, pauzes en transliteratie staan erin).
+     Sectie-bestanden (…mvsa@sectie.from-ir.musicxml) zijn voor Inzet. */ -}}
+{{- $mxlItems := slice -}}
 {{- $scoreDir := "" -}}
 {{- with $score.File -}}
   {{- $scoreDir = strings.TrimSuffix "/" (replace .Dir "\\" "/") -}}
 {{- end -}}
-{{- range $score.Resources.Match "*.mxl" -}}
-  {{- if $scoreDir -}}
+{{- range $score.Resources.Match "*.from-ir.musicxml" -}}
+  {{- if and $scoreDir (not (strings.Contains .Name "@")) -}}
     {{- $src := printf "mxl/%s/%s" $scoreDir .Name -}}
     {{- $meta := partial "product-representatie-label.html" (dict "name" .Name "score" $score) -}}
-    {{- $coriaItems = $coriaItems | append (dict "src" $src "label" $meta.label "detail" $meta.detail "id" $meta.id "name" .Name) -}}
+    {{- $mxlItems = $mxlItems | append (dict "src" $src "label" $meta.label "detail" $meta.detail "id" $meta.id "name" .Name) -}}
   {{- end -}}
 {{- end -}}
 {{- $fps := dict -}}
-{{- if fileExists "data/coria-fp.json" -}}
-  {{- $fps = transform.Unmarshal (readFile "data/coria-fp.json") -}}
+{{- if fileExists "data/musicxml-fp.json" -}}
+  {{- $fps = transform.Unmarshal (readFile "data/musicxml-fp.json") -}}
 {{- end -}}
-{{- /* Eerst …translit.mxl → Coria-URL’s, sleutel = bijbehorende gewone bestandsnaam. */ -}}
-{{- $translitCoriaByBase := dict -}}
-{{- $translitSpelerByBase := dict -}}
-{{- range $coriaItems -}}
-  {{- $nl := lower .name -}}
-  {{- if strings.HasSuffix $nl ".translit.mxl" -}}
-    {{- $src := replaceRE "^/" "" .src -}}
-    {{- $fpKey := replace $src "/" "__" -}}
-    {{- $mapped := "" -}}
-    {{- with index $fps $fpKey -}}
-      {{- $mapped = strings.TrimSpace . -}}
-    {{- end -}}
-    {{- if and $mapped (or (strings.HasSuffix $mapped ".mxl") (strings.HasSuffix $mapped ".musicxml") (strings.HasSuffix $mapped ".xml")) -}}
-      {{- $absolute := strings.TrimSpace (partial "coria-file-absolute-url.html" (dict "src" $mapped "position" $.position "page" $viewer)) -}}
-      {{- if $absolute -}}
-        {{- $coria := printf "https://coria.nl/play_from_url?back=coria.nl&url=%s" (urlquery $absolute) -}}
-        {{- $baseName := replaceRE `(?i)\.translit\.mxl$` ".mxl" .name -}}
-        {{- $translitCoriaByBase = merge $translitCoriaByBase (dict $baseName $coria) -}}
-        {{- $translitSpelerByBase = merge $translitSpelerByBase (dict $baseName $mapped) -}}
-      {{- end -}}
-    {{- else -}}
-      {{- errorf "%s: geen Coria-fingerprint voor MusicXML-bestand %q. Oplossing: python scripts\\fingerprint_coria_mxl.py (of scripts\\check.cmd)." $loc .src -}}
-    {{- end -}}
-  {{- end -}}
-{{- end -}}
-{{- $oefenPreferred := slice -}}
-{{- $oefenOther := slice -}}
 {{- $spelerPreferred := slice -}}
 {{- $spelerOther := slice -}}
-{{- range $coriaItems -}}
-  {{- $nl := lower .name -}}
-  {{- if strings.HasSuffix $nl ".translit.mxl" -}}
-    {{- /* Geen aparte menukeuze; gekoppeld aan de gewone MXL hierboven. */ -}}
-  {{- else -}}
+{{- range $mxlItems -}}
   {{- $src := replaceRE "^/" "" .src -}}
   {{- $fpKey := replace $src "/" "__" -}}
   {{- $mapped := "" -}}
@@ -115,27 +84,8 @@
     {{- $mapped = strings.TrimSpace . -}}
   {{- end -}}
   {{- if and $mapped (or (strings.HasSuffix $mapped ".mxl") (strings.HasSuffix $mapped ".musicxml") (strings.HasSuffix $mapped ".xml")) -}}
-    {{- $absolute := strings.TrimSpace (partial "coria-file-absolute-url.html" (dict "src" $mapped "position" $.position "page" $viewer)) -}}
-    {{- if $absolute -}}
-    {{- $coria := printf "https://coria.nl/play_from_url?back=coria.nl&url=%s" (urlquery $absolute) -}}
-    {{- $extra := "" -}}
-    {{- $translitCoria := "" -}}
-    {{- with index $translitCoriaByBase .name -}}
-      {{- $translitCoria = . -}}
-    {{- end -}}
-    {{- if $translitCoria -}}
-      {{- $extra = printf "data-coria-uit=%q data-coria-translit=%q" $coria $translitCoria -}}
-    {{- end -}}
-    {{- $item := dict "href" $coria "label" .label "detail" .detail "name" .name "class" "coria-play" "target" "_blank" "rel" "noopener noreferrer" "extra" $extra -}}
-    {{- /* Eigen oefenspeler: zelfde MusicXML, zelfde keuze (voorkeursbron), in dezelfde tab. */ -}}
+    {{- /* Eigen oefenspeler: voorkeursbron, in dezelfde tab. */ -}}
     {{- $q := printf "url=%s" (urlquery ($mapped | relURL)) -}}
-    {{- with index $translitSpelerByBase .name -}}
-      {{- $q = printf "%s&translit=%s" $q (urlquery (. | relURL)) -}}
-    {{- end -}}
-    {{- /* Partituurgetrouwe versie (bogen, volta's, tekens): de speler gebruikt hem als de noten gelijk zijn. */ -}}
-    {{- with index $fps (replaceRE `\.mxl$` ".from-ir.musicxml" $fpKey) -}}
-      {{- $q = printf "%s&partituur=%s" $q (urlquery ((strings.TrimSpace .) | relURL)) -}}
-    {{- end -}}
     {{- with strings.TrimSpace (partial "display-title.html" $score) -}}{{- $q = printf "%s&titel=%s" $q (urlquery .) -}}{{- end -}}
     {{- $q = printf "%s&cat=%s" $q (urlquery (strings.TrimPrefix "catalogus/" $scoreDir)) -}}
     {{- if not $inCatalogus -}}
@@ -161,54 +111,11 @@
     {{- else -}}
       {{- $spelerOther = $spelerOther | append $spelerItem -}}
     {{- end -}}
-    {{- if eq .id $preferId -}}
-      {{- $oefenPreferred = $oefenPreferred | append $item -}}
-    {{- else -}}
-      {{- $oefenOther = $oefenOther | append $item -}}
-    {{- end -}}
-    {{- $altAbs := strings.TrimSpace (partial "coria-file-absolute-url.html" (dict "src" $mapped "which" "alternate" "position" $.position "page" $viewer)) -}}
-    {{- if and $altAbs (ne $altAbs $absolute) -}}
-      {{- $altCoria := printf "https://coria.nl/play_from_url?back=coria.nl&url=%s" (urlquery $altAbs) -}}
-      {{- $altLabel := "Werkt Oefenen niet? Andere bron" -}}
-      {{- $altItem := dict "href" $altCoria "label" $altLabel "detail" .detail "name" .name "class" "coria-play coria-play--alternate" "target" "_blank" "rel" "noopener noreferrer" -}}
-      {{- if eq .id $preferId -}}
-        {{- $oefenPreferred = $oefenPreferred | append $altItem -}}
-      {{- else -}}
-        {{- $oefenOther = $oefenOther | append $altItem -}}
-      {{- end -}}
-    {{- end -}}
-    {{- end -}}
   {{- else -}}
-    {{- errorf "%s: geen Coria-fingerprint voor MusicXML-bestand %q. Oplossing: python scripts\\fingerprint_coria_mxl.py (of scripts\\check.cmd)." $loc $src -}}
-  {{- end -}}
+    {{- errorf "%s: geen fingerprint voor MusicXML-bestand %q. Oplossing: python scripts\\fingerprint_musicxml.py (of scripts\\check.cmd)." $loc $src -}}
   {{- end -}}
 {{- end -}}
-{{- $oefenMenu := $oefenPreferred | append $oefenOther -}}
-{{- /* Zelfde label twee keer: bestandsstam erachter zodat de keuze leesbaar blijft. */ -}}
-{{- if gt (len $oefenMenu) 1 -}}
-  {{- $counts := dict -}}
-  {{- range $oefenMenu -}}
-    {{- $k := .label -}}
-    {{- $n := 0 -}}
-    {{- with index $counts $k -}}{{- $n = . -}}{{- end -}}
-    {{- $counts = merge $counts (dict $k (add $n 1)) -}}
-  {{- end -}}
-  {{- $fixed := slice -}}
-  {{- range $oefenMenu -}}
-    {{- $label := .label -}}
-    {{- $c := 0 -}}
-    {{- with index $counts $label -}}{{- $c = . -}}{{- end -}}
-    {{- if gt $c 1 -}}
-      {{- $stem := strings.TrimSuffix (path.Ext .name) (path.Base .name) -}}
-      {{- $stem = strings.TrimSuffix ".vsa" $stem -}}
-      {{- $stem = strings.TrimSuffix ".partituur" $stem -}}
-      {{- $stem = strings.TrimSuffix ".hub" $stem -}}
-      {{- $label = printf "%s — %s" $label $stem -}}
-    {{- end -}}
-    {{- $fixed = $fixed | append (dict "href" .href "label" $label "detail" .detail "class" .class "target" .target "rel" .rel "extra" (.extra | default "")) -}}
-  {{- end -}}
-  {{- $oefenMenu = $fixed -}}
-{{- end -}}
+{{- $spelerAll := $spelerPreferred | append $spelerOther -}}
 {{- /* Preview-audio: {stam}.vsa.mp3 / .mvsa.mp3 / .mscz.mp3 (e.d.).
      Volgorde Beluisteren: mvsa → partituur → vsa (mvsa is de primaire bron). */ -}}
 {{- $audioPreferId := "vsa" -}}
@@ -301,7 +208,7 @@
 {{- $standOpen := .standOpen | default "" -}}
 {{- $showSchermstandKnop := gt (len $standen) 1 -}}
 {{- $standNamen := dict "vsa" "VSA" "noten" "Noten" "vsa-noten" "Noten + VSA" -}}
-{{- $hasOefenen := gt (len $oefenMenu) 0 -}}
+{{- $hasOefenen := gt (len $spelerAll) 0 -}}
 {{- $hasAudio := gt (len $audioMenu) 0 -}}
 {{- $hasBron := and $inCatalogus (gt (len $bronMenu) 0) -}}
 {{- $hasBronTip := or $hasBron $showSchermstandKnop -}}
@@ -309,22 +216,11 @@
 {{- /* Geen indentatie/newlines: bieb-Inner gaat door markdownify; 4 spaties → codeblok.
      Native details: open/dicht zonder JS (voorkomt dubbele handlers bij livereload). */ -}}
 {{- $wrapClass := "score-actions oefenhoek-acties score-actions--in-tip" -}}
-{{- /* ♪-menu: gewone knoppen onder elkaar. Oefenen = de voorkeursbron (plus
-       eventueel «andere bron» als Coria die niet kan laden); Beluister =
-       één knop, of (melodie) en (meerstemmig) als beide bestaan. */ -}}
+{{- /* ♪-menu: gewone knoppen onder elkaar. Oefenspeler = de voorkeursbron;
+       Beluister = één knop, of (melodie) en (meerstemmig) als beide bestaan. */ -}}
 {{- $oefenFlat := slice -}}
-{{- with $spelerPreferred | append $spelerOther -}}
+{{- with $spelerAll -}}
   {{- $oefenFlat = $oefenFlat | append (dict "item" (index . 0) "label" "Oefenspeler") -}}
-{{- end -}}
-{{- with $oefenMenu -}}
-  {{- $eerste := index . 0 -}}
-  {{- $oefenFlat = $oefenFlat | append (dict "item" $eerste "label" "Oefenen (Coria)") -}}
-  {{- if gt (len .) 1 -}}
-    {{- $tweede := index . 1 -}}
-    {{- if strings.Contains ($tweede.class | default "") "coria-play--alternate" -}}
-      {{- $oefenFlat = $oefenFlat | append (dict "item" $tweede "label" "Oefenen (Coria, andere bron)") -}}
-    {{- end -}}
-  {{- end -}}
 {{- end -}}
 {{- if or $hasOefenen $hasAudio -}}
 <details class="score-oefen-tip"><summary class="score-oefen-tip-trigger" aria-label="Oefenen en beluisteren">♪</summary><div class="score-oefen-tip-panel"><div class="{{ $wrapClass }}"><div class="score-action-menu score-action-menu--lijst" data-score-role="oefenen">{{- range $oefenFlat -}}{{- $it := .item -}}<a class="btn {{ $it.class | default "" }}" href="{{ $it.href }}"{{ with $it.target }} target="{{ . }}"{{ end }}{{ with $it.rel }} rel="{{ . }}"{{ end }}{{ with $it.extra }} {{ . | safeHTMLAttr }}{{ end }}>{{ .label }}</a>{{- end -}}{{- range (collections.Reverse $audioMenu) -}}<a class="btn score-audio-play" href="{{ .href }}" {{ .extra | safeHTMLAttr }}>{{ .label }}</a>{{- end -}}</div></div></div></details>

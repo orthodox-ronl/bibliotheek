@@ -14,46 +14,44 @@ import sync_vsa_products as sync
 class ProductNameTests(unittest.TestCase):
     def test_product_names(self) -> None:
         vsa = Path("a/b/lied.vsa")
-        self.assertEqual(sync.product_path_for_vsa(vsa).name, "lied.vsa.mxl")
+        self.assertEqual(sync.product_from_ir_for_vsa(vsa).name, "lied.vsa.from-ir.musicxml")
         self.assertEqual(sync.product_pdf_for_vsa(vsa).name, "lied.vsa.pdf")
         self.assertEqual(sync.product_svg_for_vsa(vsa).name, "lied.vsa.svg")
         self.assertEqual(sync.product_mvsa_for_vsa(vsa).name, "lied.vsa.mvsa")
 
 
 class SyncCallsToolingProductsTests(unittest.TestCase):
-    def test_sync_one_mxl_is_written_and_in_meta(self) -> None:
+    def test_sync_one_from_ir_is_written_and_in_meta(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             vsa = root / "lied.vsa"
             vsa.write_text("[:] Amen. [:]\n", encoding="utf-8")
-            mxl = sync.product_path_for_vsa(vsa)
+            from_ir = sync.product_from_ir_for_vsa(vsa)
             with (
                 mock.patch.object(sync, "REPO_ROOT", root),
-                mock.patch.object(sync, "_run_vsa_mxl") as run_mxl,
-                mock.patch.object(sync, "_apply_bron_identification") as bron,
+                mock.patch.object(sync, "_run_vsa_from_ir") as run_ir,
                 mock.patch.object(sync, "write_products_meta") as write_meta,
                 mock.patch.object(sync, "sync_translit_svgs"),
             ):
                 sync.sync_one(
                     vsa,
                     dry_run=False,
-                    do_mxl=True,
+                    do_from_ir=True,
                     do_svg=False,
                     do_mvsa=False,
                     cascade_mvsa=False,
                 )
-            run_mxl.assert_called_once_with(vsa)
-            bron.assert_called_once_with(vsa, mxl)
-            write_meta.assert_called_once_with(vsa, {"mxl": mxl}, merge=True)
+            run_ir.assert_called_once_with(vsa)
+            write_meta.assert_called_once_with(vsa, {"from-ir": from_ir}, merge=True)
 
-    def test_slots_start_with_mxl(self) -> None:
+    def test_slots_start_with_from_ir(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             vsa = Path(tmp) / "lied.vsa"
             vsa.write_text("[:] Amen. [:]\n", encoding="utf-8")
             from product_regen import RegenPolicy
 
             slots = sync.KIND.slots_for(vsa, RegenPolicy(True, True, True))
-            self.assertEqual(slots[0].path.name, "lied.vsa.mxl")
+            self.assertEqual(slots[0].path.name, "lied.vsa.from-ir.musicxml")
             self.assertFalse(slots[0].exists)
 
     def test_sync_one_svg_only(self) -> None:
@@ -81,7 +79,7 @@ class SyncCallsToolingProductsTests(unittest.TestCase):
                 sync.sync_one(
                     vsa,
                     dry_run=False,
-                    do_mxl=False,
+                    do_from_ir=False,
                     do_svg=True,
                     do_mvsa=False,
                     cascade_mvsa=False,
@@ -120,7 +118,7 @@ class SyncCallsToolingProductsTests(unittest.TestCase):
                 sync.sync_one(
                     vsa,
                     dry_run=False,
-                    do_mxl=False,
+                    do_from_ir=False,
                     do_svg=False,
                     do_mvsa=True,
                     cascade_mvsa=True,
@@ -171,7 +169,7 @@ class StampOkTests(unittest.TestCase):
             vsa.write_text("[:] Amen. [:]\n", encoding="utf-8")
             with (
                 mock.patch.object(sync, "_stamp_ok_svg", return_value=True),
-                mock.patch.object(sync, "_stamp_ok_mxl", return_value=True),
+                mock.patch.object(sync, "_stamp_ok_from_ir", return_value=True),
             ):
                 need_mxl, need_mvsa, need_svg = sync.is_stale_pair(vsa)
             self.assertFalse(need_mxl)

@@ -138,16 +138,6 @@ if errorlevel 1 (
 )
 
 if defined STRICT (
-  python scripts\check_mxl_playback_contract.py --fail
-) else (
-  python scripts\check_mxl_playback_contract.py
-)
-if errorlevel 1 (
-  set "PRODUCT_FAIL=1"
-  if not defined STRICT exit /b 1
-)
-
-if defined STRICT (
   python scripts\ensure_bibliotheek_id.py --check-only --fail
 ) else (
   python scripts\ensure_bibliotheek_id.py --check-only
@@ -193,15 +183,7 @@ if defined STRICT (
 )
 if errorlevel 1 exit /b 1
 
-python scripts\fingerprint_coria_mxl.py
-if errorlevel 1 exit /b 1
-
-REM Coria play_from_url: kies host die wél ophaalt (raw vs github.io).
-if defined STRICT (
-  python scripts\probe_coria_fetch.py
-) else (
-  python scripts\probe_coria_fetch.py --warn-only
-)
+python scripts\fingerprint_musicxml.py
 if errorlevel 1 exit /b 1
 
 python scripts\sync_oefenhoek_index.py --svg

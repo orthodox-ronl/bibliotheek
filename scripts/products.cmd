@@ -18,14 +18,12 @@ if errorlevel 1 exit /b 1
 python scripts\products.py %*
 if errorlevel 1 exit /b 1
 
-REM Coria-Oefenen-knop: fingerprints (niet bij --dry-run / --skip-post).
+REM Oefenspeler-knop: fingerprints (niet bij --dry-run / --skip-post).
 echo.%*| findstr /I /C:"--dry-run" >nul
 if not errorlevel 1 exit /b 0
 echo.%*| findstr /I /C:"--skip-post" >nul
 if not errorlevel 1 exit /b 0
-python scripts\fingerprint_coria_mxl.py
-if errorlevel 1 exit /b 1
-python scripts\probe_coria_fetch.py --warn-only
+python scripts\fingerprint_musicxml.py
 exit /b %ERRORLEVEL%
 
 :usage

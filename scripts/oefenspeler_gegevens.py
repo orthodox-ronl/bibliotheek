@@ -1,12 +1,12 @@
 """Gegevens voor de oefenspeler op de site: de lijst met stukken en de streepjes.
 
-Wordt aangeroepen door ``fingerprint_coria_mxl.py`` (dus overal waar de
+Wordt aangeroepen door ``fingerprint_musicxml.py`` (dus overal waar de
 MusicXML-fingerprints worden gemaakt: serve, build, check en de Pages-build).
 Schrijft, in ``static/oefenspeler/`` (staat in .gitignore):
 
-- ``lijst.json``  alle stukken uit de catalogus, voor het zoeken op naam (met
-  ``partituur``: de partituurgetrouwe ``.from-ir.musicxml``, met bogen, volta's
-  en tekens, als die er is; de speler gebruikt hem als de noten gelijk zijn);
+- ``lijst.json``  alle stukken uit de catalogus, voor het zoeken op naam; elk
+  stuk is de partituurversie (``.from-ir.musicxml``: bogen, volta's, tekens,
+  pauzes en transliteratie als tweede tekstlaag);
 - ``vsa/<fingerprint>.json``  lettergrepen met VSA-tekens en omschrijving, per
   stuk waar precies een ``.vsa`` naast staat (nodig voor '+Streepjes').
 
@@ -26,7 +26,7 @@ UIT = ROOT / "static" / "oefenspeler"
 
 
 def _sleutel(pad: Path, root: Path) -> str:
-    """Sleutel in coria-fp.json (zie fingerprint_coria_mxl.content_key)."""
+    """Sleutel in musicxml-fp.json (zie fingerprint_musicxml.content_key)."""
     rel = pad.relative_to(root / "content-source").as_posix()
     return f"mxl/{rel}".replace("/", "__")
 
@@ -59,7 +59,7 @@ def schrijf(mapping: dict[str, str], root: Path = ROOT, uit: Path | None = None)
     """Schrijf lijst.json en vsa/*.json; geef het aantal stukken terug."""
     uit = uit or root / "static" / "oefenspeler"
     bron = root / "content-source" / "catalogus"
-    paden = [*bron.rglob("*.mxl"), *bron.rglob("*.musicxml")]
+    paden = list(bron.rglob("*.from-ir.musicxml"))
     paden = [p for p in paden if "input" not in p.relative_to(root).parts]
     gekozen = [p for p in oefenspeler.kies_bestanden(paden) if _sleutel(p, root) in mapping]
     per_map = [p.parent for p in gekozen]
@@ -73,6 +73,7 @@ def schrijf(mapping: dict[str, str], root: Path = ROOT, uit: Path | None = None)
             naam = naam.split(" (")[0]
         url = mapping[_sleutel(p, root)]
         stuk = {"naam": naam, "url": f"../{url}", "map": p.parent.relative_to(bron).as_posix()}
+<<<<<<< HEAD
         translit = p.with_name(f"{p.stem}.translit{p.suffix}")
         if translit.is_file() and _sleutel(translit, root) in mapping:
             stuk["translit"] = f"../{mapping[_sleutel(translit, root)]}"
@@ -84,6 +85,8 @@ def schrijf(mapping: dict[str, str], root: Path = ROOT, uit: Path | None = None)
             stuk["svg"] = f"../{svg[0]}"
             if svg[1]:
                 stuk["oefen"] = True
+=======
+>>>>>>> origin/development
         vsa = oefenspeler.vsa_bron(p)
         if vsa:
             doel = vsa_map / f"{Path(url).stem}.json"

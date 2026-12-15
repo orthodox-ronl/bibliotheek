@@ -70,7 +70,7 @@ class SourceTests(unittest.TestCase):
             tsp.remove_obsolete_translit(source)
             self.assertEqual(
                 sorted(p.name for p in Path(tmp).glob("*translit*")),
-                ["lied.mvsa.translit-latn.svg", "lied.mvsa.translit.mxl"],
+                ["lied.mvsa.translit-latn.svg"],
             )
 
 
@@ -136,53 +136,6 @@ class PagePdfNamingTests(unittest.TestCase):
             self.assertEqual(tsp.page_translit_modi([mscz]), ())
 
 
-class TranslitMxlNamingTests(unittest.TestCase):
-    def test_product_translit_mxl_name(self) -> None:
-        mvsa = Path("a/lied.mvsa")
-        self.assertEqual(
-            tsp.product_translit_mxl(mvsa).name, "lied.mvsa.translit.mxl"
-        )
-
-    def test_expects_only_mvsa_with_script(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            mvsa = root / "nl.mvsa"
-            mvsa.write_text("L: Amen ||\nS: a - ||\n", encoding="utf-8")
-            self.assertTrue(tsp.expects_translit_mxl(mvsa))
-            vsa = root / "x.vsa"
-            vsa.write_text("[:] Amen. [:]\n", encoding="utf-8")
-            self.assertFalse(tsp.expects_translit_mxl(vsa))
-
-
-class SyncTranslitMxlTests(unittest.TestCase):
-    def test_sync_exports_and_merges_meta(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            mvsa = root / "lied.mvsa"
-            mvsa.write_text("L: Amen ||\nS: a - ||\n", encoding="utf-8")
-            dest = tsp.product_translit_mxl(mvsa)
-
-            def fake_export(source: Path) -> Path:
-                self.assertEqual(source, mvsa)
-                dest.write_bytes(b"PK\x03\x04fake")
-                return dest
-
-            with (
-                mock.patch.object(tsp, "REPO_ROOT", root),
-                mock.patch.object(
-                    tsp, "export_one_translit_mxl", side_effect=fake_export
-                ),
-                mock.patch.object(tsp, "_stamp_translit_mxl_file"),
-                mock.patch.object(tsp, "write_products_meta") as write_meta,
-            ):
-                out = tsp.sync_translit_mxl(mvsa, dry_run=False, force=True)
-
-            self.assertEqual(out, {"mxl-translit": dest})
-            write_meta.assert_called_once_with(
-                mvsa, {"mxl-translit": dest}, merge=True
-            )
-
-
 class SyncTranslitTests(unittest.TestCase):
     def test_sync_exports_and_merges_meta(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -218,29 +171,3 @@ class SyncTranslitTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-
-
-def test_sync_translit_mxl_vult_alleen_meta_aan_als_bestand_vers_is(tmp_path, monkeypatch) -> None:
-    """Vers translit-mxl zonder meta-sleutel: meta bijwerken, niets opnieuw exporteren."""
-    import street_meta
-
-    bron = tmp_path / "lied.mvsa"
-    bron.write_text("L: a\n", encoding="utf-8")
-    dest = tsp.product_translit_mxl(bron)
-    dest.write_bytes(b"PK")
-    geschreven: list[dict] = []
-    monkeypatch.setattr(tsp, "expects_translit_mxl", lambda s: True)
-    monkeypatch.setattr(tsp, "_stamp_ok_translit_mxl", lambda p, d: True)
-    monkeypatch.setattr(
-        street_meta, "meta_status", lambda *a, **k: ("missing", "mxl-translit ontbreekt")
-    )
-    monkeypatch.setattr(
-        tsp, "write_products_meta", lambda b, products, **k: geschreven.append(products)
-    )
-    monkeypatch.setattr(
-        tsp, "export_one_translit_mxl", lambda s: (_ for _ in ()).throw(AssertionError("export"))
-    )
-
-    tsp.sync_translit_mxl(bron)
-
-    assert geschreven == [{tsp.META_KEY_MXL: dest}]
