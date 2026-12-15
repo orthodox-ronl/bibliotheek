@@ -41,6 +41,32 @@ test("herhaling wordt uitgeschreven en de plaats springt terug", () => {
   assert.ok(Math.abs(plan.plaats(1.25).q - 0.5) < 0.01);
 });
 
+const pauzeNa = (soort = "pauze") =>
+  `<direction><direction-type><other-direction>${soort}</other-direction></direction-type></direction>`;
+
+test("pauzemarkering voegt vier tellen stilte toe, behalve na de laatste maat", () => {
+  const s = Kern.leesStuk(stuk(
+    maat(div + noot("C", 2) + pauzeNa()) + maat(noot("D", 2) + pauzeNa())
+  ));
+  const plan = Kern.speelplan(s, 0);
+  /* tempo 120: een tel is 0,5 s; maat 1 duurt een kwart (0,5 s) + 2 s stilte */
+  assert.equal(plan.segmenten[0].wacht, 2);
+  assert.equal(plan.segmenten[1].wacht, 0);
+  assert.equal(plan.duur, 0.5 + 2 + 0.5);
+  assert.equal(plan.stemmen[0].noten[1].t, 2.5);
+});
+
+test("pauze-na-herhaling valt pas na de laatste ronde, pauze bij elke ronde", () => {
+  const maten = (soort) =>
+    maat(div + `<barline location="left"><repeat direction="forward"/></barline>` + noot("C", 2)) +
+    maat(noot("D", 2) + pauzeNa(soort) + `<barline location="right"><repeat direction="backward"/></barline>`) +
+    maat(noot("E", 2));
+  const laatste = Kern.speelplan(Kern.leesStuk(stuk(maten("pauze-na-herhaling"))), 0);
+  assert.deepEqual(laatste.segmenten.map((x) => x.wacht), [0, 0, 0, 2, 0]);
+  const altijd = Kern.speelplan(Kern.leesStuk(stuk(maten("pauze"))), 0);
+  assert.deepEqual(altijd.segmenten.map((x) => x.wacht), [0, 2, 0, 2, 0]);
+});
+
 test("overgebonden noten klinken als een toon", () => {
   const s = Kern.leesStuk(stuk(
     maat(div + noot("C", 2, `<tie type="start"/>`)) + maat(noot("C", 2, `<tie type="stop"/>`))

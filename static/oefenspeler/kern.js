@@ -89,6 +89,7 @@
       coda: false,
       fine: false,
       naarCoda: false,
+      pauzeNa: "", /* wachttijd na deze maat (gebed priester of diaken): altijd of laatste */
       ds: false,
       dc: false,
       sleutel: null,
@@ -118,6 +119,10 @@
           if (w) maat.woorden.push({ q: plek, tekst: w });
           var dyn = kind(dt, "dynamics");
           if (dyn && dyn.kinderen[0]) maat.dyn.push({ q: plek, naam: dyn.kinderen[0].naam });
+          var ander = kind(dt, "other-direction");
+          var stilte = ander ? ander.tekst.trim() : "";
+          if (stilte === "pauze") maat.pauzeNa = "altijd";
+          if (stilte === "pauze-na-herhaling") maat.pauzeNa = "laatste";
           var wig = kind(dt, "wedge");
           if (wig) maat.wiggen.push({ q: plek, type: wig.attr.type });
         });
@@ -385,7 +390,7 @@
         if (!m.dyn.length) m.dyn = eerste.dyn;
         if (!m.wiggen.length) m.wiggen = eerste.wiggen;
         ["segno", "coda", "fine", "naarCoda", "ds", "dc", "slotStart", "slotEind",
-          "herhaalBegin", "herhaalEind"].forEach(function (k) {
+          "herhaalBegin", "herhaalEind", "pauzeNa"].forEach(function (k) {
           m[k] = m[k] || eerste[k];
         });
       });
@@ -667,10 +672,17 @@
       return 60 / bpm; /* een tel */
     }
     var t = 0;
-    var segmenten = route(leidend.maten).map(function (stap) {
+    var stappen = route(leidend.maten);
+    var segmenten = stappen.map(function (stap, k) {
       var i = stap.maat;
-      var seg = { maat: i, t: t, duur: seconden(i, leidend.maten[i].duur), reden: stap.reden };
-      t += seg.duur;
+      var seg = { maat: i, t: t, duur: seconden(i, leidend.maten[i].duur), reden: stap.reden, wacht: 0 };
+      /* Na een dubbele maatstreep of tussen twee gebeden: vier tellen stilte.
+         Staat de maat voor een herhaalteken, dan valt de stilte pas na de laatste ronde;
+         na de allerlaatste maat is er geen stilte. */
+      var terug = k + 1 < stappen.length && stappen[k + 1].reden === "herhaling";
+      var stilte = leidend.maten[i].pauzeNa;
+      if (stilte && !(stilte === "laatste" && terug) && k + 1 < stappen.length) seg.wacht = 4 * pauze(i, leidend.maten[i].duur);
+      t += seg.duur + seg.wacht;
       return seg;
     });
     var sterkteOp = sterkteVerloop(leidend.maten, segmenten, function (seg, q) {
