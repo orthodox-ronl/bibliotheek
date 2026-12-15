@@ -73,20 +73,11 @@ def schrijf(mapping: dict[str, str], root: Path = ROOT, uit: Path | None = None)
             naam = naam.split(" (")[0]
         url = mapping[_sleutel(p, root)]
         stuk = {"naam": naam, "url": f"../{url}", "map": p.parent.relative_to(bron).as_posix()}
-<<<<<<< HEAD
-        translit = p.with_name(f"{p.stem}.translit{p.suffix}")
-        if translit.is_file() and _sleutel(translit, root) in mapping:
-            stuk["translit"] = f"../{mapping[_sleutel(translit, root)]}"
-        partituur = p.with_name(f"{p.stem}.from-ir.musicxml")
-        if p.suffix == ".mxl" and partituur.is_file() and _sleutel(partituur, root) in mapping:
-            stuk["partituur"] = f"../{mapping[_sleutel(partituur, root)]}"
         svg = _svg_stam(stuk["map"], root)
         if svg:
             stuk["svg"] = f"../{svg[0]}"
             if svg[1]:
                 stuk["oefen"] = True
-=======
->>>>>>> origin/development
         vsa = oefenspeler.vsa_bron(p)
         if vsa:
             doel = vsa_map / f"{Path(url).stem}.json"
