@@ -1,0 +1,11 @@
+---
+title: "Zondag — toon 4"
+---
+
+<!-- Compositieblad: prokimen en alleluia voor zondag in toon 4 (Kiev). -->
+
+{{< kop links middel >}}Prokimen{{< /kop >}}
+{{< bieb id="prokimen/zondag-toon-4/groningen" />}}
+
+{{< kop links middel >}}Alleluia{{< /kop >}}
+{{< bieb id="alleluia/toon-4-kiev/groningen" />}}

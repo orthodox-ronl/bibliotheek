@@ -545,7 +545,9 @@ onderdelen:
     nummer_op_blad: true             # false: op het blad alleen de titel
 ```
 
-Verder mogen `weergave` en `publicatiestatus`. `scripts/onderdelen.py` maakt
+Verder mogen `weergave`, `publicatiestatus`, `kop_opmaak` (bijv. `groot`) en
+`kop_toevoeging` (tekst achter de titel in de kop, bijv. een Russische
+ondertitel). `scripts/onderdelen.py` maakt
 er `<map>/index.md` van (niet in git); `serve`, `check`, `build`, `pdf` en de CI
 draaien het vanzelf. Na een wijziging in de lijst tijdens een draaiende `serve`:
 `python scripts/onderdelen.py`. Lijst-onderdelen en gewone mappen mogen door

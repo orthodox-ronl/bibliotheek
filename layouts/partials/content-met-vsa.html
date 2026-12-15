@@ -4,7 +4,16 @@
      de sleutel: zonder opties is die de md5 van de inhoud, met opties de md5
      van "<optieregel>\n<inhoud>" (zelfde regel als sync_inline_vsa.block_key). */ -}}
 {{- $re := `(?ms)^[ \t]*:::[ \t]*(?:vsa-notatie|vsa)\b([^\n]*)\n(.*?)^[ \t]*:::[ \t]*$` -}}
-{{- $raw := replace .RawContent "\r" "" -}}
+{{- /* Ook aan te roepen met dict "host" <pagina> "bron" <pagina>: de tekst van
+     "bron" (een blad) wordt dan gerenderd alsof ze op "host" staat, zodat
+     shortcodes de koormap-pagina zien en niet het blad. */ -}}
+{{- $host := . -}}
+{{- $bron := . -}}
+{{- if reflect.IsMap . -}}
+  {{- $host = .host -}}
+  {{- $bron = .bron -}}
+{{- end -}}
+{{- $raw := replace $bron.RawContent "\r" "" -}}
 {{- $blocks := findRE $re $raw -}}
 {{- if $blocks -}}
   {{- range $block := $blocks -}}
@@ -19,11 +28,13 @@
       {{- $uitl = lower (index (index . 0) 1) -}}
     {{- end -}}
     {{- if not (in (slice "links" "midden" "rechts") $uitl) -}}
-      {{- errorf "%s: ::: vsa uitlijning=%q onbekend. Oplossing: kies links, midden of rechts." $.Page.File.Path $uitl -}}
+      {{- errorf "%s: ::: vsa uitlijning=%q onbekend. Oplossing: kies links, midden of rechts." $host.File.Path $uitl -}}
     {{- end -}}
     {{- $raw = replace $raw $block (printf "{{< vsa-blok key=%q uitlijning=%q >}}" $key $uitl) -}}
   {{- end -}}
-  {{- .RenderString (dict "display" "block") $raw -}}
+  {{- $host.RenderString (dict "display" "block") $raw -}}
+{{- else if reflect.IsMap . -}}
+  {{- $host.RenderString (dict "display" "block") $raw -}}
 {{- else -}}
   {{- .Content -}}
 {{- end -}}

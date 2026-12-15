@@ -72,3 +72,16 @@ def test_onbekend_blad_geeft_oplossing(koormap):
     (koormap / "_index.md").write_text(LIJST.replace("koor/a", "koor/weg"), encoding="utf-8")
     with pytest.raises(ValueError, match="bestaat niet"):
         onderdelen.maak(koormap.parent)
+
+
+def test_kop_opmaak_en_toevoeging(koormap):
+    (koormap / "_index.md").write_text(
+        LIJST.replace(
+            "koor/a",
+            'koor/a\n    kop_opmaak: groot\n    kop_toevoeging: " / Ектения"',
+        ),
+        encoding="utf-8",
+    )
+    onderdelen.maak(koormap.parent)
+    tekst = (koormap / "07d-dialoog" / "index.md").read_text(encoding="utf-8")
+    assert "{{< kop groot >}}{{< param title >}} / Ектения{{< /kop >}}" in tekst

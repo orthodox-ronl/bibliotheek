@@ -7,6 +7,41 @@ hide_section_list: true
 publicatiestatus: reviewable
 automatische_inhoud: false
 onderdelen:
+  - map: 01-vredeslitanie
+    volgorde: 10
+    nummer: "1"
+    titel: "Vredeslitanie"
+    blad: hemelum/vredeslitanie
+  - map: 02-eerste-antifoon
+    volgorde: 20
+    nummer: "2"
+    titel: "Eerste Antifoon (zondag)"
+    blad: hemelum/eerste-antifoon
+  - map: 03-eerste-kleine-litanie
+    volgorde: 30
+    nummer: "3"
+    titel: "1e Kleine Litanie"
+    blad: hemelum/eerste-kleine-litanie
+  - map: 04-tweede-antifoon
+    volgorde: 40
+    nummer: "4"
+    titel: "Tweede Antifoon (zondag)"
+    blad: hemelum/tweede-antifoon-zondag
+  - map: 05a-eniggeboren-zoon
+    volgorde: 51
+    nummer: "5a"
+    titel: "Eniggeboren/Eengeboren Zoon"
+    blad: hemelum/eniggeboren-zoon
+  - map: 05b-tweede-kleine-litanie
+    volgorde: 52
+    nummer: "5b"
+    titel: "2e Kleine Litanie"
+    blad: hemelum/tweede-kleine-litanie
+  - map: 06-derde-antifoon
+    volgorde: 60
+    nummer: "6"
+    titel: "Derde Antifoon (zondag)"
+    blad: hemelum/derde-antifoon-zondag
   - map: 07c-kondak-moeder-gods-toon-6
     volgorde: 73
     nummer: "07c"
@@ -18,11 +53,112 @@ onderdelen:
     nummer: "7d"
     titel: "Dialoog met de Diaken"
     blad: hemelum/dialoog-met-diaken
+  - map: 10-evangelielezing
+    volgorde: 100
+    nummer: "10"
+    titel: "Evangelielezing"
+    blad: hemelum/evangelielezing
+    publicatiestatus: voorzien
+  - map: 11a-dringende-litanie
+    volgorde: 111
+    nummer: "11a"
+    titel: "Dringende Litanie"
+    blad: hemelum/dringende-litanie-zondag
+  - map: 11b-dringende-litanie-dinev
+    volgorde: 112
+    nummer: "11b"
+    titel: "Dringende Litanie - P.Dinev"
+    blad: hemelum/dringende-litanie-dinev
+  - map: 12-ontslapenen-litanie
+    volgorde: 120
+    nummer: "12"
+    titel: "Ontslapenen Litanie"
+    blad: hemelum/ontslapenen-litanie
+  - map: 13-catechumenen-litanie
+    volgorde: 130
+    nummer: "13"
+    titel: "Catechumenen Litanie"
+    blad: hemelum/catechumenen-litanie
+  - map: 14-gelovigen-litanie
+    volgorde: 140
+    nummer: "14"
+    titel: "Gelovigenlitanie"
+    blad: hemelum/gelovigen-litanie
+    kop_toevoeging: " / Ектения о верных"
+  - map: 15-cherubijnenhymne
+    volgorde: 150
+    nummer: "15"
+    titel: "Cherubijnenhymne (Kastorski)"
+    blad: hemelum/cherubijnenhymne
+  - map: 16-vragende-litanie
+    volgorde: 160
+    nummer: "16"
+    titel: "Vragende Litanie"
+    blad: hemelum/16-vragende-litanie
+  - map: 17-vredeswens
+    volgorde: 170
+    nummer: "17"
+    titel: "Vredeswens"
+    blad: hemelum/vredeswens
   - map: 18-geloofsbelijdenis
     volgorde: 180
     nummer: "18"
     titel: "Geloofsbelijdenis"
     blad: hemelum/geloofsbelijdenis
+  - map: 19-eucharistische-canon
+    volgorde: 190
+    nummer: "19"
+    titel: "Eucharistische Kanon (Feofan)"
+    blad: hemelum/eucharistische-canon
+  - map: 21-en-allen
+    volgorde: 210
+    nummer: "21"
+    titel: "En Allen"
+    blad: hemelum/en-allen
+  - map: 22-vragende-litanie
+    volgorde: 220
+    nummer: "22"
+    titel: "Vragende Litanie"
+    blad: hemelum/22-vragende-litanie
+  - map: 23-onze-vader
+    volgorde: 230
+    nummer: "23"
+    titel: "Onze Vader"
+    blad: hemelum/onze-vader
+    publicatiestatus: voorzien
+  - map: 24-een-is-heilig
+    volgorde: 240
+    nummer: "24"
+    titel: "Een is Heilig"
+    blad: hemelum/een-is-heilig
+    publicatiestatus: voorzien
+  - map: 26-gezegend-hij-die-komt
+    volgorde: 260
+    nummer: "26"
+    titel: "Gezegend Hij, Die komt ..."
+    blad: hemelum/gezegend-hij-die-komt
+    publicatiestatus: voorzien
+  - map: 27-communiezang
+    volgorde: 270
+    nummer: "27"
+    titel: "Communiezang"
+    blad: hemelum/communiezang
+    publicatiestatus: voorzien
+  - map: 28a-wij-hebben-het-ware-licht
+    volgorde: 281
+    nummer: "28a"
+    titel: "Wij hebben het Ware Licht"
+    blad: hemelum/wij-hebben-het-ware-licht
+  - map: 28b-slotlitanie
+    volgorde: 282
+    nummer: "28b"
+    titel: "Slotlitanie"
+    blad: hemelum/slotlitanie
+  - map: 29-de-naam-des-heren-zij-gezegend
+    volgorde: 290
+    nummer: "29"
+    titel: "De Naam des Heren zij gezegend"
+    blad: hemelum/de-naam-des-heren-zij-gezegend
 ---
 
 Liturgiemap voor **zondag**. Weekdagen staan in

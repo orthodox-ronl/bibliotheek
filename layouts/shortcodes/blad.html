@@ -12,15 +12,7 @@
 {{- if not $blad -}}
   {{- errorf "%s: shortcode blad: %q bestaat niet. Oplossing: maak content-source/bladen/%s.md of verbeter de naam." $loc $naam $naam -}}
 {{- else -}}
-  {{- $inhoud := partial "content-met-vsa.html" $blad -}}
-  {{- /* Wat de muziek op het blad meldt (knoppen, translit) hoort bij deze pagina. */ -}}
-  {{- range $blad.Store.Get "translitPdf" -}}
-    {{- $.Page.Store.Add "translitPdf" (slice .) -}}
-  {{- end -}}
-  {{- range $sleutel := slice "printBlad" "vastSchrift" "inzetregelPdf" -}}
-    {{- with $blad.Store.Get $sleutel -}}
-      {{- $.Page.Store.Set $sleutel . -}}
-    {{- end -}}
-  {{- end -}}
-  {{- $inhoud -}}
+  {{- /* Gerenderd met deze pagina als omgeving: shortcodes in het blad zien de
+       koormap-pagina (titel, adres, knoppen), niet het blad. */ -}}
+  {{- partial "content-met-vsa.html" (dict "host" .Page "bron" $blad) -}}
 {{- end -}}

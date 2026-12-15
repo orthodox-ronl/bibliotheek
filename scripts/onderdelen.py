@@ -10,6 +10,8 @@ te hebben: een regel in de lijst is genoeg::
         titel: "Dialoog met de Diaken"
         blad: hemelum/dialoog-met-diaken
         nummer_op_blad: true             # false: blad toont alleen de titel
+        kop_opmaak: groot                # mag weg: opmaak van de kop
+        kop_toevoeging: " / Ектения"     # mag weg: tekst achter de titel
 
 Dit script schrijft per regel ``<map>/index.md``, zodat de site, de PDF's en de
 controles er een gewone pagina aan hebben. Zo'n map staat niet in git (hij heeft
@@ -38,7 +40,15 @@ MERK = "# Gemaakt uit de lijst 'onderdelen' in ../_index.md: hier niets wijzigen
 _FRONTMATTER = re.compile(r"\A﻿?---\r?\n(.*?)\r?\n---\r?\n", re.DOTALL)
 _MAPNAAM = re.compile(r"[a-z0-9][a-z0-9-]*")
 _VERPLICHT = ("map", "volgorde", "titel", "blad")
-_BEKEND = {*_VERPLICHT, "nummer", "nummer_op_blad", "weergave", "publicatiestatus"}
+_BEKEND = {
+    *_VERPLICHT,
+    "nummer",
+    "nummer_op_blad",
+    "weergave",
+    "publicatiestatus",
+    "kop_opmaak",
+    "kop_toevoeging",
+}
 
 
 def _fout(waar: Path, wat: str, oplossing: str) -> ValueError:
@@ -115,6 +125,8 @@ def pagina(regel: dict, datum: str = "") -> str:
         # Geen lastmod: Hugo ziet een datum van vandaag soms als toekomst.
         kop.append(f"git_date: {_yaml_tekst(datum)}")
     param = "title"
+    opmaak = f" {regel['kop_opmaak']}" if regel.get("kop_opmaak") else ""
+    toevoeging = regel.get("kop_toevoeging", "")
     if nummer and not op_blad:
         kop.append(f"titel: {_yaml_tekst(titel)}")
         param = "titel"
@@ -123,7 +135,7 @@ def pagina(regel: dict, datum: str = "") -> str:
             *kop,
             "---",
             "",
-            f"{{{{< kop >}}}}{{{{< param {param} >}}}}{{{{< /kop >}}}}",
+            f"{{{{< kop{opmaak} >}}}}{{{{< param {param} >}}}}{toevoeging}{{{{< /kop >}}}}",
             "",
             f'{{{{< blad "{regel["blad"]}" >}}}}',
             "",
