@@ -91,9 +91,9 @@ zien, gaat naar Catalogus > Speciaal > [Oefenspeler](/overzichten/speciaal/oefen
 bovenaan een eigen bestand kiezen, daaronder zoeken zoals in het uitgebreide
 zoekvenster (alleen oefenbare stukken). **Terug** in de speler gaat naar de vorige
 pagina van de site, of naar die keuzepagina als je de speler direct opende.
-**Oefenen (Coria)** opent Coria
-met de gewone of de translit-MusicXML, automatisch volgens de
-translit-knoppen (geen keuze «gewoon / translit» in het ♪-menu).
+De knop **Oefenspeler** in het ♪-menu opent de speler met de gewone of de
+translit-MusicXML, automatisch volgens de translit-knoppen (geen keuze
+«gewoon / translit» in het ♪-menu).
 Boven de muziek, naast **♪**, staat de knop **Inzet**: de eerste noot van sopraan, alt,
 tenor en bas klinkt na elkaar. Dit werkt bij VSA-notatie en bij
 partituren. Bij een stuk met alleen een `.vsa` heet de knop

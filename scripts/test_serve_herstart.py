@@ -30,7 +30,6 @@ def test_fingerprints_laten_ongewijzigde_bestanden_staan(
     monkeypatch.setattr(fp, "SOURCE_TREES", ())
     monkeypatch.setattr(fp, "DEST_ROOT", dest)
     monkeypatch.setattr(fp, "DATA_FILE", tmp_path / "coria-fp.json")
-    monkeypatch.setattr(fp, "write_public_base", lambda: "x")
 
     assert fp.main() == 0
     eerste = next(dest.iterdir())

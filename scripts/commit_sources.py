@@ -36,7 +36,6 @@ _DATA_PRODUCT_JSON = frozenset(
     {
         "check-fixlist.json",
         "coria-fp.json",
-        "coria-public-base.json",
     }
 )
 _STATUS_JSON = re.compile(r"(?i)-status\.json$")

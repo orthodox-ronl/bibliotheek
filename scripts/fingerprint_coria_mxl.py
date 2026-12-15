@@ -1,17 +1,12 @@
-"""Publish Coria scores as /mxl/c/<md5>.musicxml (uncompressed XML).
+"""Publish playback scores as /mxl/c/<md5>.musicxml (uncompressed XML).
 
-Coria play_from_url rejects URLs that do not end in .xml/.mxl/.musicxml
-(query strings) and cannot fetch GitHub paths with spaces. A single ASCII
-filename under /mxl/c/ avoids that; the hash changes when bytes change.
-
-Coria haalt het bestand server-side op. Fetch-root staat in
-``data/coria-public-base.json`` (``base`` = github.io; geen
-``raw.githubusercontent.com`` — Coria-dev: GitHub behandelt die fetches als
-scraping en cachet mislukte URL's permanent). ``probe_coria_fetch.py``
-controleert of Coria de pages-host nog slikte.
+De oefenspeler haalt deze bestanden op. Een enkele ASCII-bestandsnaam onder
+/mxl/c/ vermijdt spaties en query-strings; de hash verandert als de bytes
+veranderen. (De naam van dit script verwijst nog naar Coria; hernoemen volgt
+bij het weghalen van het afspeelbestand.)
 
 Bronnen:
-- content-source/**/*.mxl (niet input/) — page-bundle Coria-.mxl
+- content-source/**/*.mxl (niet input/) — page-bundle .mxl
 - static/mxl/** (legacy/extra, niet static/mxl/c/)
 - static/vsa/mxl/** (later: vsa musicxml)
 - generated/proef/content/** (proefproducten van ``scripts\\bekijk.cmd``; alleen
@@ -23,16 +18,13 @@ from __future__ import annotations
 
 import hashlib
 import json
-import os
 import re
 import shutil
-import subprocess
 import zipfile
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DATA_FILE = REPO_ROOT / "data" / "coria-fp.json"
-PUBLIC_BASE_FILE = REPO_ROOT / "data" / "coria-public-base.json"
 DEST_ROOT = REPO_ROOT / "static" / "mxl" / "c"
 CONTENT_SOURCE = REPO_ROOT / "content-source"
 PROEF_CONTENT = REPO_ROOT / "generated" / "proef" / "content"
@@ -92,84 +84,6 @@ def _join_root(root: str, subdir: str) -> str:
 
 def github_pages_base_url(branch: str) -> str:
     return _join_root(PAGES_ROOT, _pages_subdir(branch))
-
-
-def coria_fetch_base_url(branch: str) -> str:
-    """Publieke Coria-fetch-root: altijd github.io (niet raw.githubusercontent)."""
-    return github_pages_base_url(branch)
-
-
-def detect_git_branch() -> str:
-    """Bepaal branch voor Coria-public-base (github.io-subdir).
-
-    Bij detached HEAD: kies een lokale branch die naar dezelfde tip wijst
-    (voorkeur ``development``, dan ``main``). Override: ``CORIA_GIT_BRANCH``.
-    """
-    override = os.environ.get("CORIA_GIT_BRANCH", "").strip()
-    if override:
-        return override
-    head_ref = os.environ.get("GITHUB_HEAD_REF", "").strip()
-    if head_ref:
-        return head_ref
-    ref = os.environ.get("GITHUB_REF", "").strip()
-    if ref.startswith("refs/heads/"):
-        return ref[len("refs/heads/") :]
-    result = subprocess.run(
-        ["git", "rev-parse", "--abbrev-ref", "HEAD"],
-        cwd=REPO_ROOT,
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    branch = (result.stdout or "").strip()
-    if result.returncode == 0 and branch and branch != "HEAD":
-        return branch
-    # Detached HEAD: branches die naar deze tip wijzen.
-    pointed = subprocess.run(
-        [
-            "git",
-            "for-each-ref",
-            "--format=%(refname:short)",
-            "--points-at",
-            "HEAD",
-            "refs/heads",
-        ],
-        cwd=REPO_ROOT,
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    refs = [r.strip() for r in (pointed.stdout or "").splitlines() if r.strip()]
-    for preferred in ("development", "main"):
-        if preferred in refs:
-            return preferred
-    if refs:
-        return refs[0]
-    raise SystemExit(
-        "FAIL: git-branch onbekend; Coria-public-base kan niet bepaald worden. "
-        "Zet CORIA_GIT_BRANCH of check uit op een branch (bijv. development)."
-    )
-
-
-def write_public_base(branch: str | None = None) -> str:
-    """Schrijf provisional github.io-base; probe vult probed_at/results."""
-    br = branch or detect_git_branch()
-    base = coria_fetch_base_url(br)
-    from cli_style import atomic_write_json
-
-    atomic_write_json(
-        PUBLIC_BASE_FILE,
-        {
-            "base": base,
-            "alternate": "",
-            "probed_at": None,
-            "canary": None,
-            "canaries": [],
-            "results": {"pages": "skipped"},
-            "sample_results": {},
-        },
-    )
-    return base
 
 
 def _fingerprint(data: bytes) -> str:
@@ -298,7 +212,6 @@ def main() -> int:
     from cli_style import atomic_write_json
 
     atomic_write_json(DATA_FILE, mapping, sort_keys=True)
-    public_base = write_public_base()
     import oefenspeler_gegevens
 
     n_stukken = oefenspeler_gegevens.schrijf(
@@ -309,8 +222,7 @@ def main() -> int:
         flush=True,
     )
     print(
-        f"Coria MusicXML fingerprints: {len(mapping)} bestand(en); "
-        f"provisional public base {public_base}",
+        f"MusicXML fingerprints: {len(mapping)} bestand(en)",
         flush=True,
     )
     return 0
