@@ -18,6 +18,12 @@
 
   function $(id) { return document.getElementById(id); }
 
+  /* Op de site hangt de speler aan een pagina; adressen in de lijst zijn relatief aan /oefenspeler/. */
+  var plek = document.querySelector("[data-oefen-basis]");
+  var BASIS = plek ? new URL(plek.getAttribute("data-oefen-basis"), window.location.href).href : "";
+  var DOORVERWIJS = plek ? plek.getAttribute("data-doorverwijs") : "";
+  function adres(u) { return u && BASIS ? new URL(u, BASIS).href : u; }
+
   var zoekDelen = new URLSearchParams(window.location.search);
   var bijUrl = zoekDelen.get("url");
 
@@ -253,7 +259,7 @@
       if (!b64) return Promise.reject(new Error("opname ontbreekt: " + bestand));
       return Promise.resolve(Uint8Array.from(atob(b64), function (c) { return c.charCodeAt(0); }).buffer);
     }
-    return fetch("../inzet-klanken/" + bestand).then(function (a) {
+    return fetch((BASIS || "") + "../inzet-klanken/" + bestand).then(function (a) {
       if (!a.ok) throw new Error("HTTP " + a.status);
       return a.arrayBuffer();
     });
@@ -904,7 +910,7 @@
         b.textContent = s.naam;
         b.addEventListener("click", function () {
           if (s.xml) openXml(s.xml, s.translitXml, s.vsa);
-          else openUrl(s.url, s.translit, s.vsa);
+          else openUrl(adres(s.url), adres(s.translit), adres(s.vsa));
         });
         li.appendChild(b);
         ul.appendChild(li);
@@ -928,13 +934,16 @@
   });
 
   if (bijUrl) openUrl(bijUrl, zoekDelen.get("translit"), zoekDelen.get("vsa"));
-  else {
+  else if (DOORVERWIJS) {
+    /* /oefenspeler/ zonder stuk: de keuzepagina staat bij Catalogus > Speciaal */
+    window.location.replace(DOORVERWIJS);
+  } else {
     toonLijst();
     (bundel
       ? Promise.resolve(bundel.stukken)
-      : fetch("lijst.json")
+      : fetch((BASIS || "") + "lijst.json")
         .then(function (a) { if (!a.ok) throw new Error("geen lijst.json"); return a.json(); })
-        .catch(function () { return fetch("stukken.json").then(function (a) { return a.ok ? a.json() : []; }); })
+        .catch(function () { return fetch((BASIS || "") + "stukken.json").then(function (a) { return a.ok ? a.json() : []; }); })
     ).then(
       function (lijst) { stukken = lijst; vulLijst(); },
       function () { /* geen lijst: eigen bestand openen kan altijd */ }
