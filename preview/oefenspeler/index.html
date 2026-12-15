@@ -1,183 +1,76 @@
-<!doctype html>
-<html lang="nl">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
-  <title>Oefenspeler (proef)</title>
-  <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="speler.css">
-</head>
-<body>
-<header class="os-kop">
-  <h1>Oefenen voor zangers</h1> <span class="os-proef">proefversie</span>
-</header>
-<main id="oefenspeler">
-  <p class="os-kruimel"><a href="#" id="terug">Terug</a> / <span id="titel">Oefenspeler</span></p>
-  <p id="melding" role="alert" hidden></p>
-
-  <section id="kies-stuk" hidden>
-    <p>Kies een stuk:</p>
-    <input type="search" id="zoek" placeholder="Zoeken op naam" aria-label="Zoeken op naam">
-    <ul id="stukken"></ul>
-    <p><label>Of open zelf een muziekbestand (de naam eindigt op .mxl of .musicxml):<br>
-      <input type="file" id="bestand" accept=".mxl,.musicxml,.xml"></label></p>
-  </section>
-
-  <section id="speler" hidden>
-    <div class="os-nav">
-      <button type="button" class="os-knop" id="m-stem" data-menu="p-stem" data-uitleg="mijnstem" aria-expanded="false">Oefenpartij</button>
-      <button type="button" class="os-knop" id="m-muziek" data-menu="p-muziek" data-uitleg="muziek" aria-expanded="false">Weergave</button>
-      <button type="button" class="os-knop" id="m-opties" data-menu="p-opties" data-uitleg="opties" aria-expanded="false">Afspelen</button>
-      <button type="button" class="os-knop os-vraag" id="uitlegknop" data-uitleg="uitlegknop" aria-pressed="false" aria-label="Uitleg bij de knoppen">?</button>
-
-      <div class="os-paneel" id="p-stem" role="dialog" aria-label="Oefenpartij" hidden>
-        <div class="os-rij" data-meerstemmig data-uitleg="stem"><span>Ik zing</span><span class="os-groep" id="stemmen" role="group" aria-label="Stem"></span></div>
-        <div class="os-stap os-breed" data-stap="verhouding" data-meerstemmig data-uitleg="verhouding"><span>Wie hoor ik het hardst?</span></div>
-        <label class="os-rij" data-uitleg="instrument"><span>Instrument</span><select data-s="klank"></select></label>
-        <div class="os-stap" data-stap="octaaf" data-uitleg="octaaf"><span>Octaaf</span></div>
-        <div class="os-stap" data-stap="stereo" data-uitleg="linksrechts"><span>Links-rechts</span></div>
-      </div>
-
-      <div class="os-paneel" id="p-muziek" role="dialog" aria-label="Weergave" hidden>
-        <div class="os-rij" data-meerstemmig><span class="os-groep" role="group" aria-label="Stemmen tonen">
-          <button type="button" class="os-knop" data-zicht="mijn" data-uitleg="zicht">Alleen mijn stem</button>
-          <button type="button" class="os-knop" data-zicht="alle" data-uitleg="zicht">Alle stemmen</button>
-        </span></div>
-        <div class="os-rij"><button type="button" class="os-knop" id="vsa" data-uitleg="vsa" data-niet="Voor dit stuk zijn er nog geen streepjes." aria-pressed="false">+Streepjes</button></div>
-        <p class="os-tussen">Tekst in andere letters</p>
-        <div class="os-rij"><span class="os-groep" role="group" aria-label="Tekst in andere letters">
-          <button type="button" class="os-knop" id="cyrl" data-uitleg="cyrl" data-niet="Dit stuk heeft geen Nederlandse tekst in Cyrillische letters." aria-pressed="false">Nls→Кирл</button>
-          <button type="button" class="os-knop" id="latn" data-uitleg="latn" data-niet="Dit stuk heeft geen Kerkslavische tekst in Latijnse letters." aria-pressed="false">Ксл→Latn</button>
-        </span></div>
-      </div>
-
-      <div class="os-paneel" id="p-opties" role="dialog" aria-label="Afspelen" hidden>
-        <div class="os-stap" data-stap="tempo" data-uitleg="tempo"><span>Tempo</span></div>
-        <div class="os-stap" data-stap="transpose" data-uitleg="toonhoogte"><span>Toonhoogte</span></div>
-        <p class="os-tussen">Volume</p>
-        <div class="os-stap" data-stap="volume" data-uitleg="volume"><span>Alles</span></div>
-        <div class="os-stap" data-stap="eigen" data-uitleg="volume"><span>Mijn stem</span></div>
-        <div class="os-stap" data-stap="anderen" data-meerstemmig data-uitleg="volume"><span>Andere</span></div>
-        <p class="os-tussen">Instrument</p>
-        <label class="os-rij" data-uitleg="instrument"><span>Mijn stem</span><select data-s="klank"></select></label>
-        <label class="os-rij" data-meerstemmig data-uitleg="instrument"><span>Andere</span><select data-s="klankAnderen"></select></label>
-        <div class="os-rij">
-          <button type="button" class="os-knop" id="herstel" data-uitleg="herstel">Standaard herstellen</button>
-          <button type="button" class="os-knop" id="handknop">Handleiding</button>
-        </div>
-      </div>
-    </div>
-    <div id="balk" data-uitleg-stil="balk"></div>
-    <div id="weg" aria-label="Weg door het stuk"></div>
-    <div class="os-schuif">
-      <button type="button" class="os-knop" id="vorige" data-uitleg="plek" aria-label="Vorige maat">&lsaquo;</button>
-      <input type="range" id="plek" min="0" max="1" step="0.01" value="0" aria-label="Plaats in het stuk">
-      <button type="button" class="os-knop" id="volgende" data-uitleg="plek" aria-label="Volgende maat">&rsaquo;</button>
-    </div>
-    <div class="os-knoppen">
-      <span class="os-groep">
-        <button type="button" class="os-knop" id="start" data-uitleg="start">Start</button>
-        <button type="button" class="os-knop" id="begin" data-uitleg="begin">Naar begin</button>
-      </span>
-      <span class="os-groep">
-        <button type="button" class="os-knop" id="merk" data-uitleg="merk">Markeer</button>
-        <button type="button" class="os-knop" id="naar-merk" data-uitleg="naarmerk" disabled>Naar markering</button>
-        <button type="button" class="os-knop" id="wis-merk" data-uitleg="wismerk" aria-label="Markering wissen" hidden>&times;</button>
-      </span>
-      <span class="os-groep">
-        <button type="button" class="os-knop" id="demp" data-uitleg="demp" aria-pressed="false">Mijn stem dempen</button>
-        <button type="button" class="os-knop" id="demp-anderen" data-meerstemmig data-uitleg="dempanderen" aria-pressed="false">Andere stemmen dempen</button>
-      </span>
-    </div>
-    <div id="handleiding" hidden>
-      <h2>Zo gebruik je de oefenspeler</h2>
-      <p>Kies eerst bij 'Oefenpartij' wat je zingt. Druk dan op 'Start' en zing mee. De noot en de lettergreep die klinken, lichten op.</p>
-      <h3 id="uitleg-mijnstem">De knop 'Oefenpartij'</h3>
-      <p>Hier kies je wat je zelf zingt, en hoe je dat hoort.</p>
-      <h3 id="uitleg-stem">Ik zing</h3>
-      <p>Kies je eigen stem. Die wordt blauw.</p>
-      <p>Zijn het de vier gewone stemmen, dan zie je letters: S (sopraan), A (alt), T (tenor) en B (bas). Heeft een stuk andere of meer stemmen, dan staan hun namen er. Je kunt ook tijdens het afspelen wisselen. De speler onthoudt je keuze.</p>
-      <h3 id="uitleg-verhouding">Wie hoor ik het hardst?</h3>
-      <p>Met + hoor je jezelf harder, met − hoor je de anderen harder.</p>
-      <p>Helemaal naar + klinkt alleen jouw stem. Helemaal naar − klinken alleen de anderen: dan zing je zelf jouw stem erbij.</p>
-      <h3 id="uitleg-octaaf">Octaaf</h3>
-      <p>Laat jouw stem hoger of lager klinken: dezelfde noten, een heel stuk hoger of lager.</p>
-      <p>Handig als de noten niet in je bereik liggen, bijvoorbeeld een man die de melodie van de sopraan meezingt.</p>
-      <h3 id="uitleg-linksrechts">Links-rechts</h3>
-      <p>Zet jouw stem meer in je linker- of rechteroor.</p>
-      <p>Vooral handig met een koptelefoon: zo hoor je jouw stem apart van de andere.</p>
-      <h3 id="uitleg-muziek">De knop 'Weergave'</h3>
-      <p>Hier kies je wat je op het scherm ziet.</p>
-      <h3 id="uitleg-zicht">Alleen mijn stem of alle stemmen</h3>
-      <p>Toont alleen jouw noten, of die van iedereen.</p>
-      <p>Onder de knop 'Alle stemmen' staan alle stemmen onder elkaar, zoals op papier. Bij vier stemmen delen sopraan en alt één notenbalk, en tenor en bas ook. Jouw stem is blauw, de andere zijn grijs. Aan het geluid verandert niets.</p>
-      <h3 id="uitleg-vsa">+Streepjes</h3>
-      <p>Zet de streepjes van de streepjes-notatie bij de woorden.</p>
-      <p>Een streepje boven een lettergreep zegt of de toon omhoog gaat, omlaag gaat of gelijk blijft. Een rood streepje eronder zegt dat je die lettergreep langer aanhoudt. Is de knop doorgestreept, dan zijn er voor dit stuk nog geen streepjes.</p>
-      <h3 id="uitleg-cyrl">Nls→Кирл</h3>
-      <p>Zet onder de Nederlandse woorden dezelfde klanken in Cyrillische letters (de letters van het Kerkslavisch).</p>
-      <p>Voor wie dat gemakkelijker leest. Het is geen vertaling: de woorden blijven Nederlands. Een doorgestreepte knop betekent dat dit stuk die regel niet heeft.</p>
-      <h3 id="uitleg-latn">Ксл→Latn</h3>
-      <p>Zet onder de Kerkslavische woorden dezelfde klanken in gewone letters.</p>
-      <p>Voor wie geen Cyrillisch leest. Het is geen vertaling: de woorden blijven Kerkslavisch. Een doorgestreepte knop betekent dat dit stuk die regel niet heeft.</p>
-      <h3 id="uitleg-opties">De knop 'Afspelen'</h3>
-      <p>Hier kies je hoe snel, hoe hoog, hoe hard en met welk instrument het klinkt.</p>
-      <p>Wat je kiest, blijft op dit apparaat bewaard.</p>
-      <h3 id="uitleg-tempo">Tempo</h3>
-      <p>Sneller of langzamer. Bij 100% klinkt het stuk zoals bedoeld.</p>
-      <h3 id="uitleg-toonhoogte">Toonhoogte</h3>
-      <p>Alles hoger of lager, in kleine stapjes.</p>
-      <p>Een stapje van een halve toon is de afstand tussen twee toetsen die naast elkaar liggen op een piano.</p>
-      <h3 id="uitleg-volume">Volume</h3>
-      <p>Harder of zachter: alles, jouw stem of de andere stemmen.</p>
-      <h3 id="uitleg-instrument">Instrument</h3>
-      <p>Kies hoe jouw stem en de andere stemmen klinken.</p>
-      <p>Jouw stem krijgt vanzelf een andere klank dan de andere, zodat je hem er goed uit hoort. Je kunt ze ook hetzelfde maken.</p>
-      <h3 id="uitleg-herstel">Standaard herstellen</h3>
-      <p>Zet alles bij 'Afspelen' weer zoals het in het begin was.</p>
-      <h3 id="uitleg-uitlegknop">? (uitleg)</h3>
-      <p>Tik eerst op ? en daarna op een knop om te lezen wat die doet.</p>
-      <p>Handig op telefoon en tablet. Met een muis kun je ook gewoon even boven een knop blijven staan.</p>
-      <h3 id="uitleg-balk">Notenbalk</h3>
-      <p>Tik op een plek in de noten om daar verder te gaan.</p>
-      <p>De noot en de lettergreep die klinken, lichten op. Is een regel uit, dan schuift het beeld vanzelf een regel op.</p>
-      <h3 id="uitleg-tekens">Tekens in de noten</h3>
-      <p>De speler laat horen wat er in de noten staat.</p>
-      <p>Hard en zacht: ppp is heel zacht, mf gewoon, fff heel hard. Een vork die opengaat (of "cresc.") betekent steeds harder, een vork die dichtgaat (of "dim.") steeds zachter. "rit." is langzamer worden, "accel." sneller, "a tempo" weer gewoon. Een oogje met een punt (orgelpunt) houd je langer aan. Een komma is ademhalen, // is even stil. Een punt bij een noot: kort. Een streepje: helemaal uitzingen. &gt; of ^: met nadruk. 3× bij een herhaling: drie keer zingen.</p>
-      <h3 id="uitleg-weg">De vakjes onder de noten</h3>
-      <p>Laten zien in welke volgorde je de maten zingt. Tik op een vakje om daar te oefenen.</p>
-      <p>Sommige stukken springen: je zingt een deel nog een keer, of je gaat ergens anders verder. De vakjes staan in de volgorde waarin je zingt; de maatnummers zijn die van de noten op het scherm. In de noten staat dat zo: D.S. = terug naar het teken (een soort S), D.C. = terug naar het begin, Fine = hier eindig je.</p>
-      <h3 id="uitleg-plek">Schuifbalk en ‹ ›</h3>
-      <p>Schuif naar een andere plek. Met ‹ en › ga je een maat terug of vooruit.</p>
-      <h3 id="uitleg-start">Start en Stop</h3>
-      <p>Begint te spelen vanaf de plek waar je bent, of stopt.</p>
-      <p>Op een computer: toets Enter (Esc stopt).</p>
-      <h3 id="uitleg-begin">Naar begin</h3>
-      <p>Gaat terug naar het begin van het stuk.</p>
-      <p>Op een computer: toets Home.</p>
-      <h3 id="uitleg-merk">Markeer</h3>
-      <p>Zet een vlaggetje bij de noot waar je nu bent.</p>
-      <p>Met 'Naar markering' oefen je dat stukje nog eens. Nog eens op 'Markeer' verplaatst het vlaggetje. Op een computer: toets m.</p>
-      <h3 id="uitleg-naarmerk">Naar markering</h3>
-      <p>Springt naar het vlaggetje.</p>
-      <p>Op een computer: toets b.</p>
-      <h3 id="uitleg-wismerk">Vlaggetje weghalen (×)</h3>
-      <p>Haalt het vlaggetje weg. Je kunt ook op het vlaggetje zelf tikken.</p>
-      <h3 id="uitleg-demp">Mijn stem dempen</h3>
-      <p>Zet jouw stem uit, om te horen of je het al zelf kunt.</p>
-      <p>Houd de knop daarna even ingedrukt om kort mee te luisteren. Op een computer: toets s.</p>
-      <h3 id="uitleg-dempanderen">Andere stemmen dempen</h3>
-      <p>Zet de andere stemmen uit, zodat je alleen jouw stem hoort.</p>
-    </div>
-    <p class="os-bron" id="bron"></p>
-  </section>
-</main>
-<script src="../js/inzet-kern.js"></script>
-<script src="kern.js"></script>
-<script src="tekens.js"></script>
-<script src="notenbalk.js"></script>
-<script src="klank.js"></script>
-<script src="speler.js"></script>
-</body>
-</html>
+<!doctype html><html lang=nl><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Oefenspeler</title><link rel=icon href=/bibliotheek/preview/images/favicon.ico><link rel=icon type=image/png sizes=16x16 href=/bibliotheek/preview/images/favicon-16x16.png><link rel=icon type=image/png sizes=32x32 href=/bibliotheek/preview/images/favicon-32x32.png><link rel=apple-touch-icon sizes=180x180 href=/bibliotheek/preview/images/apple-touch-icon.png><meta name=apple-mobile-web-app-title content="Bibliotheek"><link rel=manifest href=/bibliotheek/preview/images/site.webmanifest><link rel=stylesheet href="/bibliotheek/preview/css/site.css?v=20261214-dwars"><script src="/bibliotheek/preview/js/site-nav.js?v=20261212-nvt" defer></script><script src=/bibliotheek/preview/js/vsa-size.js defer></script><script src="/bibliotheek/preview/js/translit-toggle.js?v=20261212-nvt" defer></script><script src=/bibliotheek/preview/js/score-audio.js defer></script><script src="/bibliotheek/preview/js/score-bron.js?v=20261207-menu" defer></script><script src="/bibliotheek/preview/js/inzet-kern.js?v=20261204-inzetregel" defer></script><script src="/bibliotheek/preview/js/inzet.js?v=20261211-uniform" defer></script><script src="/bibliotheek/preview/js/inzet-pdf.js?v=20261204-inzetregel" defer></script><script src="/bibliotheek/preview/js/score-schermstand.js?v=20261211-uniform" defer></script><script src="/bibliotheek/preview/js/catalogus-zoek-kern.js?v=20261127-zoekdeel2" defer></script><script src="/bibliotheek/preview/js/catalogus-zoek.js?v=20261127-zoekdeel2" defer></script><script src="/bibliotheek/preview/js/kopieer.js?v=20261130" defer></script><script src="/bibliotheek/preview/js/tabs.js?v=20261130" defer></script><script src="/bibliotheek/preview/js/niveau.js?v=20261206c" defer></script><script src="/bibliotheek/preview/js/handleiding-zoek-kern.js?v=20261208g" defer></script><script src="/bibliotheek/preview/js/handleiding-zoek.js?v=20261208g" defer></script><script src="/bibliotheek/preview/js/uitleg.js?v=20261206" defer></script><script type=module src=/bibliotheek/preview/js/pdf-sheet.js></script></head><body data-sectie><div class=site-chrome><header class=site-header><div class=site-header-inner><div class=site-header-start><span class=site-chrome-tip><a class=site-logo href=/bibliotheek/preview/><img src=/bibliotheek/preview/images/favicon-32x32.png width=26 height=26 alt>
+<span class=site-logo-text>Bibliotheek</span>
+</a><span class=site-chrome-tip-panel role=tooltip><p>Startpagina van de bibliotheek: uitleg voor zangers, koorleiders, beheerders en andere parochies.</p></span></span><nav class=site-nav aria-label=Hoofdnavigatie><span class=site-chrome-tip><details class=site-nav-group><summary>Catalogus</summary><div class=site-nav-menu><a href=/bibliotheek/preview/overzichten/>Overzicht</a>
+<a href=/bibliotheek/preview/overzichten/zoeken/>Zoeken</a>
+<a href=/bibliotheek/preview/overzichten/alfabetisch/>Alfabetisch</a>
+<a href=/bibliotheek/preview/overzichten/herkomst/>Per herkomst</a>
+<a href=/bibliotheek/preview/overzichten/speciaal/>Speciaal</a>
+<a href=/bibliotheek/preview/overzichten/id-register/>Id-register</a></div></details><span class=site-chrome-tip-panel role=tooltip><p>Catalogus: alle zangstukken. Onder dit menu: overzicht, zoeken, alfabetisch, per herkomst, speciaal, en id-register.</p></span></span><span class=site-chrome-tip><details class=site-nav-group><summary>Koormappen</summary><div class=site-nav-menu><a href=/bibliotheek/preview/koormappen/>Overzicht</a>
+<a href=/bibliotheek/preview/koormappen/hemelum/>Hemelum</a>
+<a href=/bibliotheek/preview/koormappen/zwolle/>Zwolle</a>
+<a href=/bibliotheek/preview/koormappen/groningen/>Groningen</a></div></details><span class=site-chrome-tip-panel role=tooltip><p>Koormappen per plaats of parochie (bijvoorbeeld Hemelum, Zwolle, Groningen). Kies een map om de stukken voor die liturgie of oefenmap te openen.</p></span></span><span class=site-chrome-tip><details class=site-nav-group><summary>Handleiding</summary><div class=site-nav-menu><a href=/bibliotheek/preview/handleiding/>Overzicht</a>
+<a href=/bibliotheek/preview/handleiding/start/>Start</a>
+<a href=/bibliotheek/preview/handleiding/werktrajecten/>Werktrajecten</a>
+<a href=/bibliotheek/preview/handleiding/ci/>CI</a>
+<a href=/bibliotheek/preview/handleiding/vsa/>VSA</a>
+<a href=/bibliotheek/preview/handleiding/mvsa/>mvsa</a>
+<a href=/bibliotheek/preview/handleiding/mscz/>MuseScore</a>
+<a href=/bibliotheek/preview/handleiding/mxl/>MusicXML</a>
+<a href=/bibliotheek/preview/handleiding/handmatig/>Handmatig</a>
+<a href=/bibliotheek/preview/handleiding/tekstblad/>Tekstblad</a>
+<a href=/bibliotheek/preview/handleiding/publiceren/>Publiceren</a>
+<a href=/bibliotheek/preview/handleiding/scripts/>Scripts</a></div></details><span class=site-chrome-tip-panel role=tooltip><p>Handleiding voor beheerders die de bibliotheek bijhouden. Als koorlid heb je dit menu meestal niet nodig.</p></span></span></nav></div><div class="site-zoek catalogus-zoek" data-index=/bibliotheek/preview/zoek/index.json data-base=/bibliotheek/preview/ data-feedback-email=orthodoxronl@duck.com data-github=https://github.com/orthodox-ronl/bibliotheek><span class="site-chrome-tip site-chrome-tip--end"><button type=button class=site-zoek-toggle aria-expanded=false aria-controls=site-zoek-panel aria-label="Zoeken in de catalogus">
+<svg class="site-zoek-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27A6.47 6.47.0 0016 9.5 6.5 6.5.0 109.5 16c1.61.0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+<span class=site-zoek-toggle-label>Zoeken</span>
+</button>
+<span class="site-chrome-tip-panel site-chrome-tip-panel--end site-chrome-tip-panel--interactive" role=tooltip><p><strong>Waarop zoeken?</strong> Titel of korte naam van het stuk, het <strong>catalogus-id</strong> (bijv. <code>tropaar/…/hemelum</code>), of een stukje <strong>gezongen tekst</strong>.</p><p>Typ gewoon een of meer woorden. Alle woorden moeten voorkomen; staat dat nergens, dan zie je daaronder de stukken met een deel van je woorden. Hoofdletters, accenten en streepjes tellen niet mee (<em>eeu-wi-ge</em> vindt <em>eeuwige</em>). Spellingvarianten (alleluja/alleluia, Johannes/Joannes) tellen wel mee. Zoeken loopt over de <strong>uitvoeringsvormen</strong> in de catalogus.</p><p>Onder het zoekveld kies je ook een <strong>soort</strong> (tropaar, kondak, …) en een <strong>toon</strong> (1–8). Met <em>Toon hele tekst</em> klap je de volledige tekst van een treffer open.</p><p><a href=/bibliotheek/preview/handleiding/start/zoeken/>Uitgebreide uitleg in de handleiding</a> (eerst hoofdlijnen, daarna de technische specificatie).</p></span></span><div id=site-zoek-panel class=site-zoek-panel hidden><div class=site-zoek-backdrop data-site-zoek-close tabindex=-1 aria-hidden=true></div><div class=site-zoek-dialog role=dialog aria-modal=true aria-labelledby=site-zoek-heading><div class=site-zoek-dialog-head><h2 id=site-zoek-heading class=site-zoek-heading>Zoeken in de catalogus</h2><button type=button class=site-zoek-close data-site-zoek-close aria-label="Zoeken sluiten">
+×</button></div><form class="catalogus-zoek-form site-zoek-form" action=# method=get role=search><label class=site-zoek-label for=site-zoek-q>Zoekterm</label><div class=catalogus-zoek-rij><input id=site-zoek-q class=catalogus-zoek-input name=q type=search autocomplete=off placeholder="bijv. Johannes, ektinia, Juich voor God…">
+<button type=submit>Zoeken</button>
+<span class="catalogus-zoek-tip catalogus-zoek-tip--help"><button type=button class=catalogus-zoek-tip-trigger aria-expanded=false aria-label="Uitleg: waarop kun je zoeken">?</button>
+<span class=catalogus-zoek-tip-panel hidden role=tooltip><p><strong>Waarop zoeken?</strong> Titel of korte naam van het stuk,
+het <strong>catalogus-id</strong> (bijv. <code>tropaar/…/hemelum</code>),
+een stukje <strong>gezongen tekst</strong>, een andere naam van het stuk,
+een <strong>gelegenheid</strong> (<em>tropaar woensdag</em>) of een
+<strong>datum</strong> (<em>14 september</em> of <em>14-9</em>).</p><p>Typ gewoon een of meer woorden. Alle woorden moeten voorkomen;
+staat dat nergens, dan zie je daaronder de stukken met een deel van je
+woorden. Hoofdletters, accenten en streepjes tellen niet mee
+(<em>eeu-wi-ge</em> vindt <em>eeuwige</em>). Spellingvarianten
+(alleluja/alleluia, Johannes/Joannes) tellen wel mee. Zoeken loopt over
+de <strong>uitvoeringsvormen</strong> in de catalogus.</p><p>Onder het zoekveld kun je ook kiezen op <strong>soort</strong>
+(tropaar, kondak, …) en <strong>toon</strong> (1–8). Uitvoeringsvormen
+van hetzelfde stuk staan bij elkaar; met <em>Toon hele tekst</em> klap je
+de volledige tekst open.</p><p><a href=/bibliotheek/preview/handleiding/start/zoeken/>Uitgebreide uitleg in de handleiding</a>
+(eerst hoofdlijnen, daarna de technische specificatie).</p></span></span></div></form><div class=catalogus-zoek-filters hidden><label class=catalogus-zoek-filter>Soort
+<select data-filter=soort><option value>alle</option></select>
+</label><label class=catalogus-zoek-filter>Toon
+<select data-filter=toon><option value>alle</option></select>
+</label><label class=catalogus-zoek-filter hidden>Taal
+<select data-filter=taal><option value>alle</option></select></label></div><p class=catalogus-zoek-meta aria-live=polite></p><div class=catalogus-zoek-resultaten></div></div></div></div></div></header></div><aside class=pdf-r2-development-banner role=status><p class=pdf-r2-development-banner-title>26 preview-PDF’s op Cloudflare R2</p><p>Na merge naar main zet GitHub de PDF’s vanzelf klaar.</p></aside><main class=page><link rel=stylesheet href="/bibliotheek/preview/oefenspeler/speler.css?v=20261215-site"><div id=oefenspeler><p class=os-kruimel><a href=# id=terug>Terug</a> /<h1 id=titel>Oefenspeler</h1></p><p id=melding role=alert hidden></p><section id=kies-stuk hidden><p>Kies een stuk:</p><input type=search id=zoek placeholder="Zoeken op naam" aria-label="Zoeken op naam"><ul id=stukken></ul><p><label>Of open zelf een muziekbestand (de naam eindigt op .mxl of .musicxml):<br><input type=file id=bestand accept=.mxl,.musicxml,.xml></label></p></section><section id=speler hidden><div class=os-nav><button type=button class=os-knop id=m-stem data-menu=p-stem data-uitleg=mijnstem aria-expanded=false>Oefenpartij</button>
+<button type=button class=os-knop id=m-muziek data-menu=p-muziek data-uitleg=muziek aria-expanded=false>Weergave</button>
+<button type=button class=os-knop id=m-opties data-menu=p-opties data-uitleg=opties aria-expanded=false>Afspelen</button>
+<button type=button class="os-knop os-vraag" id=uitlegknop data-uitleg=uitlegknop aria-pressed=false aria-label="Uitleg bij de knoppen">?</button><div class=os-paneel id=p-stem role=dialog aria-label=Oefenpartij hidden><div class=os-rij data-meerstemmig data-uitleg=stem><span>Ik zing</span><span class=os-groep id=stemmen role=group aria-label=Stem></span></div><div class="os-stap os-breed" data-stap=verhouding data-meerstemmig data-uitleg=verhouding><span>Wie hoor ik het hardst?</span></div><label class=os-rij data-uitleg=instrument><span>Instrument</span><select data-s=klank></select></label><div class=os-stap data-stap=octaaf data-uitleg=octaaf><span>Octaaf</span></div><div class=os-stap data-stap=stereo data-uitleg=linksrechts><span>Links-rechts</span></div></div><div class=os-paneel id=p-muziek role=dialog aria-label=Weergave hidden><div class=os-rij data-meerstemmig><span class=os-groep role=group aria-label="Stemmen tonen"><button type=button class=os-knop data-zicht=mijn data-uitleg=zicht>Alleen mijn stem</button>
+<button type=button class=os-knop data-zicht=alle data-uitleg=zicht>Alle stemmen</button></span></div><div class=os-rij><button type=button class=os-knop id=vsa data-uitleg=vsa data-niet="Voor dit stuk zijn er nog geen streepjes." aria-pressed=false>+Streepjes</button></div><p class=os-tussen>Tekst in andere letters</p><div class=os-rij><span class=os-groep role=group aria-label="Tekst in andere letters"><button type=button class=os-knop id=cyrl data-uitleg=cyrl data-niet="Dit stuk heeft geen Nederlandse tekst in Cyrillische letters." aria-pressed=false>Nls→Кирл</button>
+<button type=button class=os-knop id=latn data-uitleg=latn data-niet="Dit stuk heeft geen Kerkslavische tekst in Latijnse letters." aria-pressed=false>Ксл→Latn</button></span></div></div><div class=os-paneel id=p-opties role=dialog aria-label=Afspelen hidden><div class=os-stap data-stap=tempo data-uitleg=tempo><span>Tempo</span></div><div class=os-stap data-stap=transpose data-uitleg=toonhoogte><span>Toonhoogte</span></div><p class=os-tussen>Volume</p><div class=os-stap data-stap=volume data-uitleg=volume><span>Alles</span></div><div class=os-stap data-stap=eigen data-uitleg=volume><span>Mijn stem</span></div><div class=os-stap data-stap=anderen data-meerstemmig data-uitleg=volume><span>Andere</span></div><p class=os-tussen>Instrument</p><label class=os-rij data-uitleg=instrument><span>Mijn stem</span><select data-s=klank></select></label>
+<label class=os-rij data-meerstemmig data-uitleg=instrument><span>Andere</span><select data-s=klankAnderen></select></label><div class=os-rij><button type=button class=os-knop id=herstel data-uitleg=herstel>Standaard herstellen</button>
+<button type=button class=os-knop id=handknop>Handleiding</button></div></div></div><div id=balk data-uitleg-stil=balk></div><div id=weg aria-label="Weg door het stuk"></div><div class=os-schuif><button type=button class=os-knop id=vorige data-uitleg=plek aria-label="Vorige maat">&#8249;</button>
+<input type=range id=plek min=0 max=1 step=0.01 value=0 aria-label="Plaats in het stuk">
+<button type=button class=os-knop id=volgende data-uitleg=plek aria-label="Volgende maat">&#8250;</button></div><div class=os-knoppen><span class=os-groep><button type=button class=os-knop id=start data-uitleg=start>Start</button>
+<button type=button class=os-knop id=begin data-uitleg=begin>Naar begin</button>
+</span><span class=os-groep><button type=button class=os-knop id=merk data-uitleg=merk>Markeer</button>
+<button type=button class=os-knop id=naar-merk data-uitleg=naarmerk disabled>Naar markering</button>
+<button type=button class=os-knop id=wis-merk data-uitleg=wismerk aria-label="Markering wissen" hidden>&#215;</button>
+</span><span class=os-groep><button type=button class=os-knop id=demp data-uitleg=demp aria-pressed=false>Mijn stem dempen</button>
+<button type=button class=os-knop id=demp-anderen data-meerstemmig data-uitleg=dempanderen aria-pressed=false>Andere stemmen dempen</button></span></div><div id=handleiding hidden><h2>Zo gebruik je de oefenspeler</h2><p>Kies eerst bij 'Oefenpartij' wat je zingt. Druk dan op 'Start' en zing mee. De noot en de lettergreep die klinken, lichten op.</p><h3 id=uitleg-mijnstem>De knop 'Oefenpartij'</h3><p>Hier kies je wat je zelf zingt, en hoe je dat hoort.</p><h3 id=uitleg-stem>Ik zing</h3><p>Kies je eigen stem. Die wordt blauw.</p><p>Zijn het de vier gewone stemmen, dan zie je letters: S (sopraan), A (alt), T (tenor) en B (bas). Heeft een stuk andere of meer stemmen, dan staan hun namen er. Je kunt ook tijdens het afspelen wisselen. De speler onthoudt je keuze.</p><h3 id=uitleg-verhouding>Wie hoor ik het hardst?</h3><p>Met + hoor je jezelf harder, met − hoor je de anderen harder.</p><p>Helemaal naar + klinkt alleen jouw stem. Helemaal naar − klinken alleen de anderen: dan zing je zelf jouw stem erbij.</p><h3 id=uitleg-octaaf>Octaaf</h3><p>Laat jouw stem hoger of lager klinken: dezelfde noten, een heel stuk hoger of lager.</p><p>Handig als de noten niet in je bereik liggen, bijvoorbeeld een man die de melodie van de sopraan meezingt.</p><h3 id=uitleg-linksrechts>Links-rechts</h3><p>Zet jouw stem meer in je linker- of rechteroor.</p><p>Vooral handig met een koptelefoon: zo hoor je jouw stem apart van de andere.</p><h3 id=uitleg-muziek>De knop 'Weergave'</h3><p>Hier kies je wat je op het scherm ziet.</p><h3 id=uitleg-zicht>Alleen mijn stem of alle stemmen</h3><p>Toont alleen jouw noten, of die van iedereen.</p><p>Onder de knop 'Alle stemmen' staan alle stemmen onder elkaar, zoals op papier. Bij vier stemmen delen sopraan en alt één notenbalk, en tenor en bas ook. Jouw stem is blauw, de andere zijn grijs. Aan het geluid verandert niets.</p><h3 id=uitleg-vsa>+Streepjes</h3><p>Zet de streepjes van de streepjes-notatie bij de woorden.</p><p>Een streepje boven een lettergreep zegt of de toon omhoog gaat, omlaag gaat of gelijk blijft. Een rood streepje eronder zegt dat je die lettergreep langer aanhoudt. Is de knop doorgestreept, dan zijn er voor dit stuk nog geen streepjes.</p><h3 id=uitleg-cyrl>Nls→Кирл</h3><p>Zet onder de Nederlandse woorden dezelfde klanken in Cyrillische letters (de letters van het Kerkslavisch).</p><p>Voor wie dat gemakkelijker leest. Het is geen vertaling: de woorden blijven Nederlands. Een doorgestreepte knop betekent dat dit stuk die regel niet heeft.</p><h3 id=uitleg-latn>Ксл→Latn</h3><p>Zet onder de Kerkslavische woorden dezelfde klanken in gewone letters.</p><p>Voor wie geen Cyrillisch leest. Het is geen vertaling: de woorden blijven Kerkslavisch. Een doorgestreepte knop betekent dat dit stuk die regel niet heeft.</p><h3 id=uitleg-opties>De knop 'Afspelen'</h3><p>Hier kies je hoe snel, hoe hoog, hoe hard en met welk instrument het klinkt.</p><p>Wat je kiest, blijft op dit apparaat bewaard.</p><h3 id=uitleg-tempo>Tempo</h3><p>Sneller of langzamer. Bij 100% klinkt het stuk zoals bedoeld.</p><h3 id=uitleg-toonhoogte>Toonhoogte</h3><p>Alles hoger of lager, in kleine stapjes.</p><p>Een stapje van een halve toon is de afstand tussen twee toetsen die naast elkaar liggen op een piano.</p><h3 id=uitleg-volume>Volume</h3><p>Harder of zachter: alles, jouw stem of de andere stemmen.</p><h3 id=uitleg-instrument>Instrument</h3><p>Kies hoe jouw stem en de andere stemmen klinken.</p><p>Jouw stem krijgt vanzelf een andere klank dan de andere, zodat je hem er goed uit hoort. Je kunt ze ook hetzelfde maken.</p><h3 id=uitleg-herstel>Standaard herstellen</h3><p>Zet alles bij 'Afspelen' weer zoals het in het begin was.</p><h3 id=uitleg-uitlegknop>? (uitleg)</h3><p>Tik eerst op ? en daarna op een knop om te lezen wat die doet.</p><p>Handig op telefoon en tablet. Met een muis kun je ook gewoon even boven een knop blijven staan.</p><h3 id=uitleg-balk>Notenbalk</h3><p>Tik op een plek in de noten om daar verder te gaan.</p><p>De noot en de lettergreep die klinken, lichten op. Is een regel uit, dan schuift het beeld vanzelf een regel op.</p><h3 id=uitleg-tekens>Tekens in de noten</h3><p>De speler laat horen wat er in de noten staat.</p><p>Hard en zacht: ppp is heel zacht, mf gewoon, fff heel hard. Een vork die opengaat (of "cresc.") betekent steeds harder, een vork die dichtgaat (of "dim.") steeds zachter. "rit." is langzamer worden, "accel." sneller, "a tempo" weer gewoon. Een oogje met een punt (orgelpunt) houd je langer aan. Een komma is ademhalen, // is even stil. Een punt bij een noot: kort. Een streepje: helemaal uitzingen. > of ^: met nadruk. 3× bij een herhaling: drie keer zingen.</p><h3 id=uitleg-weg>De vakjes onder de noten</h3><p>Laten zien in welke volgorde je de maten zingt. Tik op een vakje om daar te oefenen.</p><p>Sommige stukken springen: je zingt een deel nog een keer, of je gaat ergens anders verder. De vakjes staan in de volgorde waarin je zingt; de maatnummers zijn die van de noten op het scherm. In de noten staat dat zo: D.S. = terug naar het teken (een soort S), D.C. = terug naar het begin, Fine = hier eindig je.</p><h3 id=uitleg-plek>Schuifbalk en ‹ ›</h3><p>Schuif naar een andere plek. Met ‹ en › ga je een maat terug of vooruit.</p><h3 id=uitleg-start>Start en Stop</h3><p>Begint te spelen vanaf de plek waar je bent, of stopt.</p><p>Op een computer: toets Enter (Esc stopt).</p><h3 id=uitleg-begin>Naar begin</h3><p>Gaat terug naar het begin van het stuk.</p><p>Op een computer: toets Home.</p><h3 id=uitleg-merk>Markeer</h3><p>Zet een vlaggetje bij de noot waar je nu bent.</p><p>Met 'Naar markering' oefen je dat stukje nog eens. Nog eens op 'Markeer' verplaatst het vlaggetje. Op een computer: toets m.</p><h3 id=uitleg-naarmerk>Naar markering</h3><p>Springt naar het vlaggetje.</p><p>Op een computer: toets b.</p><h3 id=uitleg-wismerk>Vlaggetje weghalen (×)</h3><p>Haalt het vlaggetje weg. Je kunt ook op het vlaggetje zelf tikken.</p><h3 id=uitleg-demp>Mijn stem dempen</h3><p>Zet jouw stem uit, om te horen of je het al zelf kunt.</p><p>Houd de knop daarna even ingedrukt om kort mee te luisteren. Op een computer: toets s.</p><h3 id=uitleg-dempanderen>Andere stemmen dempen</h3><p>Zet de andere stemmen uit, zodat je alleen jouw stem hoort.</p></div><p class=os-bron id=bron></p></section></div><script src="/bibliotheek/preview/oefenspeler/kern.js?v=20261215-site" defer></script><script src="/bibliotheek/preview/oefenspeler/tekens.js?v=20261215-site" defer></script><script src="/bibliotheek/preview/oefenspeler/notenbalk.js?v=20261215-site" defer></script><script src="/bibliotheek/preview/oefenspeler/klank.js?v=20261215-site" defer></script><script src="/bibliotheek/preview/oefenspeler/speler.js?v=20261215-site" defer></script></main><div id=score-audio-bar class=score-audio-bar hidden><div class=score-audio-bar-inner><p class=score-audio-bar-title id=score-audio-bar-title></p><div class=score-audio-bar-row><button type=button class="score-audio-bar-btn score-audio-bar-play" aria-label=Pauzeren aria-controls=score-audio-bar-element aria-pressed=true>
+<span class="score-audio-bar-icon score-audio-bar-icon--pause" aria-hidden=true>❚❚</span>
+<span class="score-audio-bar-icon score-audio-bar-icon--play" aria-hidden=true>▶</span>
+</button>
+<button type=button class="score-audio-bar-btn score-audio-bar-skip" data-skip=-10 aria-label="10 seconden terug">−10</button>
+<span class=score-audio-bar-time aria-live=off><span class=score-audio-bar-elapsed>0:00</span><span aria-hidden=true> / </span><span class=score-audio-bar-duration>0:00</span>
+</span><input type=range class=score-audio-bar-seek id=score-audio-bar-seek min=0 max=1000 value=0 step=1 aria-label=Afspeelpositie aria-controls=score-audio-bar-element>
+<button type=button class="score-audio-bar-btn score-audio-bar-skip" data-skip=10 aria-label="10 seconden vooruit">+10</button>
+<label class=score-audio-bar-rate><span class=score-audio-bar-rate-text>Snelheid</span>
+<select class=score-audio-bar-rate-select aria-label=Afspeelsnelheid><option value=0.75>0,75×</option><option value=1 selected>1×</option><option value=1.25>1,25×</option><option value=1.5>1,5×</option><option value=2>2×</option></select>
+</label><button type=button class="score-audio-bar-btn score-audio-bar-close" aria-label="Stoppen en sluiten">×</button></div></div><audio id=score-audio-bar-element class=score-audio-bar-element preload=metadata></audio></div><footer class=site-footer><div class=site-footer-row><div class=site-meta><p class=page-git-date>Bijgewerkt: 2026-12-15</p></div><nav class=site-jumps aria-label="Gerelateerde sites"><a class=site-jump href=https://github.com/orthodox-ronl/bibliotheek title="bibliotheek - broncode op GitHub"><svg class="site-jump-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2C6.477 2 2 6.484 2 12.021c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483.0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951.0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65.0.0.84-.27 2.75 1.026A9.564 9.564.0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688.0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855.0 1.338-.012 2.419-.012 2.747.0.268.18.58.688.482A10.019 10.019.0 0022 12.021C22 6.484 17.522 2 12 2z"/></svg>
+<span class=site-jump-label>GitHub</span>
+</a><a class=site-jump href=https://orthodox-ronl.github.io/VSA-tooling/ title="VSA-tooling - documentatie"><svg class="site-jump-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8.5 3 7 8.5 1.5 10 7 11.5 8.5 17 10 11.5 15.5 10 10 8.5 8.5 3zm7 4L14 10.5 9.5 12 14 13.5 15.5 19 17 13.5 22.5 12 17 10.5 15.5 7z"/></svg>
+<span class=site-jump-label>VSA-tooling</span></a></nav></div></footer></body></html>
