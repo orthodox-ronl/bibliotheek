@@ -29,6 +29,7 @@ from xml.sax.saxutils import unescape
 
 ROOT = Path(__file__).resolve().parents[1]
 SPELER = "static/oefenspeler"
+ONDERDEEL_HTML = "layouts/partials/oefenspeler-body.html"  # ook de sitepagina gebruikt dit
 POORT = 18733  # niet 1313 (beheerder) en niet 18732 (serve)
 ONDERDELEN = [
     "static/js/inzet-kern.js",
@@ -38,6 +39,29 @@ ONDERDELEN = [
     f"{SPELER}/klank.js",
     f"{SPELER}/speler.js",
 ]
+
+
+def losse_pagina(root: Path = ROOT) -> str:
+    """De speler als losse pagina, zonder site eromheen (voor de proefserver).
+
+    Op de site zit dezelfde HTML in de pagina /oefenspeler/ (met de gewone
+    navigatiebalk); hier staat er alleen een kopje boven.
+    """
+    body = (root / ONDERDEEL_HTML).read_text(encoding="utf-8")
+    body = re.sub(r"\A\{\{-.*?-\}\}\s*", "", body, flags=re.S)
+    scripts = "\n".join(
+        f'<script src="{"../js/inzet-kern.js" if o.endswith("inzet-kern.js") else o.rsplit("/", 1)[1]}"></script>'
+        for o in ONDERDELEN
+    )
+    return (
+        '<!doctype html>\n<html lang="nl">\n<head>\n<meta charset="utf-8">\n'
+        '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+        '<meta name="robots" content="noindex">\n<title>Oefenspeler (proef)</title>\n'
+        '<link rel="icon" href="data:,">\n<link rel="stylesheet" href="speler.css">\n'
+        "<style>body { margin: 0; font: 16px/1.4 system-ui, sans-serif; color: #222; background: #fff; }"
+        " #oefenspeler { padding: 10px 12px 40px; }</style>\n</head>\n<body>\n"
+        f"<h1 style=\"font-size:16px;margin:10px 12px 0\">Oefenspeler (proefserver)</h1>\n{body}\n{scripts}\n</body>\n</html>\n"
+    )
 
 
 def naam_van(pad: Path, root: Path = ROOT) -> str:
@@ -74,19 +98,23 @@ def vsa_bron(pad: Path) -> Path | None:
 
 def vsa_gegevens(pad: Path) -> dict[str, object] | None:
     """Lettergrepen met VSA-tekens en omschrijving, gelezen met VSA-tooling."""
+    return vsa_gegevens_uit_tekst(pad.read_text(encoding="utf-8-sig"), str(pad))
+
+
+def vsa_gegevens_uit_tekst(tekst: str, naam: str = "") -> dict[str, object] | None:
+    """Zelfde als ``vsa_gegevens``, voor VSA-tekst die niet in een bestand staat."""
     try:
         from vsa.ast import ScopeNode, TextNode
         from vsa.parser import Parser
         from vsa.transliterate import transliterate_document
     except ImportError:
         return None
-    tekst = pad.read_text(encoding="utf-8-sig")
     tekst = re.sub(r"\A---\r?\n.*?\r?\n---\r?\n", "", tekst, flags=re.S)
     try:
         doc = Parser(tekst).parse()
         omgezet = [transliterate_document(doc, m).nodes for m in ("cyrl", "latn")]
     except Exception as fout:  # een kapotte bron mag de speler niet stoppen
-        print(f"{pad}: geen VSA in de speler ({fout})", file=sys.stderr)
+        print(f"{naam}: geen VSA in de speler ({fout})", file=sys.stderr)
         return None
     grepen: list[dict[str, object]] = []
     los = True  # staat er witruimte of een streepje voor de volgende tekst?
@@ -165,6 +193,13 @@ class Handler(SimpleHTTPRequestHandler):
             self.send_response(302)
             self.send_header("Location", f"/{SPELER}/index.html")
             self.end_headers()
+        elif pad == f"/{SPELER}/index.html":
+            data = losse_pagina(Path(self.directory)).encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
         elif pad == f"/{SPELER}/stukken.json":
             data = json.dumps(stukken(Path(self.directory))).encode("utf-8")
             self.send_response(200)
@@ -246,7 +281,7 @@ def proefpagina(mappen: list[Path], root: Path = ROOT) -> str:
         f"{p.parent.name}/{p.name}": base64.b64encode(p.read_bytes()).decode("ascii")
         for p in sorted((root / "static" / "inzet-klanken").glob("*/*.mp3"))
     }
-    html = (root / SPELER / "index.html").read_text(encoding="utf-8")
+    html = losse_pagina(root)
     css = (root / SPELER / "speler.css").read_text(encoding="utf-8")
     bundel = json.dumps({"stukken": lijst, "klanken": klanken}).replace("</", "<\\/")
     scripts = [f"<script>window.__oefenBundel={bundel};</script>"]

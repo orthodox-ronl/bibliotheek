@@ -211,6 +211,17 @@ KNOPPEN: tuple[Knop, ...] = (
         "elke tak en elk blad opent met inhoud en sluit weer; geen fouten; knoppen in een blad zijn zichtbaar",
     ),
     Knop(
+        "oefenspeler",
+        "Oefenspeler (kiezen, menu's, afspelen, markeren, instellen)",
+        "/oefenspeler/ (bereikt via ♪ Oefenen)",
+        "#oefenspeler button, #oefenspeler input, #oefenspeler select",
+        ("test_oefenspeler.py::test_lijst_zoeken_en_stuk_openen",
+         "test_oefenspeler.py::test_stuk_openen_vanuit_het_oefenmenu",
+         "test_oefenspeler.py::test_menus_en_knoppen_van_de_speler",
+         "test_oefenspeler.py::test_eigen_bestand_openen"),
+        "lijst met zoeken; stuk openen; drie menu's open/dicht; weergave; start/stop; markeren; stapknoppen; herstellen; handleiding; eigen bestand",
+    ),
+    Knop(
         "knoplinks",
         "Knoppen die een bestand of pagina openen (links)",
         "overal",

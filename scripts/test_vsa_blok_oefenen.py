@@ -15,6 +15,7 @@ def test_beide_bestanden_via_vsa_met_klanken(tmp_path, monkeypatch):
 
     monkeypatch.setattr(m, "OUT", tmp_path)
     monkeypatch.setattr(m.subprocess, "run", nep)
+    monkeypatch.setattr(m.oefenspeler, "vsa_gegevens_uit_tekst", lambda *a: None)
 
     m.export_oefenbestanden("abc", "Hei-li-ge God *")
 
@@ -50,3 +51,16 @@ def test_blokregels_worden_yaml_kop():
 def test_gewone_tekst_blijft_tekst():
     body = "refrein: @include-vsa id=abc\nHei-li-ge God *"
     assert m.blok_als_vsa(body) == body + "\n"
+
+
+def test_streepjes_voor_de_speler_komen_als_json_naast_het_plaatje(tmp_path, monkeypatch):
+    def nep(cmd, **kwargs):
+        Path(cmd[-1]).write_bytes(b"x")
+
+    monkeypatch.setattr(m, "OUT", tmp_path)
+    monkeypatch.setattr(m.subprocess, "run", nep)
+    monkeypatch.setattr(m.oefenspeler, "vsa_gegevens_uit_tekst", lambda *a: {"lettergrepen": [{"t": "Hei"}]})
+
+    m.export_oefenbestanden("abc", "Hei-li-ge God *")
+
+    assert (tmp_path / "abc.json").read_text(encoding="utf-8") == '{"lettergrepen": [{"t": "Hei"}]}'

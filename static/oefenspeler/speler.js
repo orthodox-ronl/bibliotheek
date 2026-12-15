@@ -2,9 +2,11 @@
  * Oefenspeler: bediening. Sneltoetsen als bij Coria
  * (https://coria.nl/instellingen.html). Plan: docs/plan-oefenspeler.md.
  *
- * Aanroep:  index.html?url=<pad of adres van een .mxl of .musicxml>
- * Zonder url: een lijst (stukken.json van scripts/oefenspeler.py, of
- * window.__oefenBundel in de proefpagina) en "eigen bestand openen".
+ * Aanroep:  /oefenspeler/?url=<pad of adres van een .mxl of .musicxml>
+ *           (optioneel &translit=<...> en &vsa=<...json>)
+ * Zonder url: een lijst (lijst.json van de site-build, of stukken.json van
+ * scripts/oefenspeler.py, of window.__oefenBundel in de proefpagina) en
+ * "eigen bestand openen".
  */
 (function () {
   "use strict";
@@ -15,6 +17,9 @@
   var VOORUIT = 1.2; /* zoveel seconden geluid wordt vooraf klaargezet */
 
   function $(id) { return document.getElementById(id); }
+
+  var zoekDelen = new URLSearchParams(window.location.search);
+  var bijUrl = zoekDelen.get("url");
 
   var stuk = null;
   var gekozen = 0;
@@ -118,8 +123,9 @@
     translit = Kern.translitKaart(stuk);
     if (translitXml) Object.assign(translit, Kern.translitKaart(Kern.leesStuk(translitXml), true));
     meld("");
-    $("titel").textContent = stuk.titel;
-    document.title = stuk.titel + " - oefenen";
+    var kop = zoekDelen.get("titel") || stuk.titel;
+    $("titel").textContent = kop;
+    document.title = kop + " - oefenen";
     openSpeler();
   }
 
@@ -874,7 +880,8 @@
   $("terug").addEventListener("click", function (e) {
     e.preventDefault();
     if (plan) stopSpelen();
-    if (bijUrl) window.history.back();
+    if (bijUrl && window.history.length > 1) window.history.back();
+    else if (bijUrl) window.location.href = window.location.pathname;
     else toonLijst();
   });
 
@@ -889,7 +896,7 @@
       .filter(function (s) {
         return zoek.every(function (w) { return s.naam.toLowerCase().indexOf(w) >= 0; });
       })
-      .slice(0, 200)
+      .slice(0, 500)
       .forEach(function (s) {
         var li = document.createElement("li");
         var b = document.createElement("button");
@@ -920,13 +927,14 @@
     this.value = "";
   });
 
-  var bijUrl = new URLSearchParams(window.location.search).get("url");
-  if (bijUrl) openUrl(bijUrl);
+  if (bijUrl) openUrl(bijUrl, zoekDelen.get("translit"), zoekDelen.get("vsa"));
   else {
     toonLijst();
     (bundel
       ? Promise.resolve(bundel.stukken)
-      : fetch("stukken.json").then(function (a) { return a.ok ? a.json() : []; })
+      : fetch("lijst.json")
+        .then(function (a) { if (!a.ok) throw new Error("geen lijst.json"); return a.json(); })
+        .catch(function () { return fetch("stukken.json").then(function (a) { return a.ok ? a.json() : []; }); })
     ).then(
       function (lijst) { stukken = lijst; vulLijst(); },
       function () { /* geen lijst: eigen bestand openen kan altijd */ }

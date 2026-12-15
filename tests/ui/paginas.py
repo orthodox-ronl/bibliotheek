@@ -31,13 +31,14 @@ KENMERKEN: dict[str, re.Pattern[str]] = {
     "kopieer": re.compile(r"kopieer-knop"),
     "tabs": re.compile(r"data-tabs"),
     "niveau": re.compile(r"niveau-blok"),
-    "uitleg": re.compile(r"class=[\"']?[^>\"']*\buitleg\b"),
+    "uitleg": re.compile(r"class=[\"']?[^>\"']*(?<![\w-])uitleg\b"),
     "commandos": re.compile(r"class=[\"']?[^>\"']*\bcommandos\b"),
     "bronnen": re.compile(r"score-bron-show"),
     "oefenmenu": re.compile(r"score-oefen-tip-trigger"),
     "boom": re.compile(r"catalogus-boom-branch"),
     "download": re.compile(r"data-pagina-pdf-download"),
     "standpdf": re.compile(r"data-stand-pdfs="),
+    "oefenspeler": re.compile(r"id=[\"']?oefenspeler[\"'> ]"),
 }
 
 
