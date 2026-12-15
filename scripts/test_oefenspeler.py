@@ -79,3 +79,21 @@ def test_gegevens_voor_de_site(tmp_path):
     # Meerstemmig (.mvsa) gaat voor de melodie; sectie-bestanden doen niet mee.
     assert lijst[0]["url"] == "../mxl/c/aaa.musicxml"
     assert "translit" not in lijst[0] and "partituur" not in lijst[0]
+
+
+def test_plaatjes_bijwerken_vult_de_lijst_aan_nadat_de_plaatjes_er_zijn(tmp_path):
+    import json
+
+    import oefenspeler_gegevens
+
+    uit = tmp_path / "static" / "oefenspeler"
+    uit.mkdir(parents=True)
+    (uit / "lijst.json").write_text(json.dumps([{"naam": "x", "url": "../u", "map": "a/b"}]), encoding="utf-8")
+    assert oefenspeler_gegevens.plaatjes_bijwerken(tmp_path, uit) == 0  # nog geen plaatjes
+    mapje = tmp_path / "static" / "scherm" / "catalogus" / "a" / "b"
+    mapje.mkdir(parents=True)
+    (mapje / "x.mvsa.eigen-notes.svg").write_text("<svg/>", encoding="utf-8")
+    (mapje / "x.mvsa.eigen-notes.oefen.svg").write_text("<svg/>", encoding="utf-8")
+    assert oefenspeler_gegevens.plaatjes_bijwerken(tmp_path, uit) == 1
+    stuk = json.loads((uit / "lijst.json").read_text(encoding="utf-8"))[0]
+    assert stuk["svg"] == "../scherm/catalogus/a/b/x.mvsa.eigen-" and stuk["oefen"] is True

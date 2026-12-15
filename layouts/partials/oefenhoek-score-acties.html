@@ -92,6 +92,15 @@
       {{- with strings.TrimSpace (partial "display-title.html" $viewer) -}}{{- $q = printf "%s&vanaf=%s" $q (urlquery .) -}}{{- end -}}
       {{- $q = printf "%s&vanafurl=%s" $q (urlquery ($viewer.RelPermalink)) -}}
     {{- end -}}
+    {{- /* Plaatjes van de eigen muziekrenderer (zoals het {}-menu): de speler toont die; oefen=1 als er
+           een variant met een noot per lettergreep is (recite, zonder samenvouwing). */ -}}
+    {{- with $scoreDir -}}
+      {{- $stam := partial "score-noten-bron.html" (dict "dir" .) -}}
+      {{- if $stam -}}
+        {{- $q = printf "%s&svg=%s" $q (urlquery ((printf "scherm/%s/%s.eigen-" . $stam) | relURL)) -}}
+        {{- if fileExists (printf "static/scherm/%s/%s.eigen-notes.oefen.svg" . $stam) -}}{{- $q = printf "%s&oefen=1" $q -}}{{- end -}}
+      {{- end -}}
+    {{- end -}}
     {{- $vsaJson := printf "oefenspeler/vsa/%s.json" (strings.TrimSuffix ".musicxml" (path.Base $mapped)) -}}
     {{- if fileExists (printf "static/%s" $vsaJson) -}}
       {{- $q = printf "%s&vsa=%s" $q (urlquery ($vsaJson | relURL)) -}}

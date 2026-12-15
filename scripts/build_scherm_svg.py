@@ -81,11 +81,26 @@ def plaat_naam(bron: Path) -> str:
     return bron.name
 
 
-def doel_pad(bron: Path, beeld: str, sectie: str | None, translit: str | None = None) -> Path:
+def doel_pad(
+    bron: Path, beeld: str, sectie: str | None, translit: str | None = None, oefen: bool = False
+) -> Path:
     naam = plaat_naam(bron) if not sectie else f"{bron.name}@{sectie}"
     rel = bron.parent.relative_to(CONTENT)
     extra = f".translit-{TRANSLIT_SUFFIX[translit]}" if translit else ""
-    return UITVOER / rel / f"{naam}.eigen-{beeld}{extra}.svg"
+    # ``.oefen.svg``: dezelfde tekening met een noot per lettergreep waar de site een
+    # recite-noot toont; alleen voor de oefenspeler (VSA-tooling: eigen-partituur-svg.md).
+    return UITVOER / rel / f"{naam}.eigen-{beeld}{extra}{'.oefen' if oefen else ''}.svg"
+
+
+RECITE_RE = re.compile(r'data-kind="(?:breve|spacer)"')
+
+
+def heeft_recite(svg: Path) -> bool:
+    """Staat er een samengevouwen recite (breve met spacers) in dit plaatje?"""
+    try:
+        return bool(RECITE_RE.search(svg.read_text(encoding="utf-8")))
+    except OSError:
+        return False
 
 
 def is_actueel(doel: Path, bron_sha: str, tool_sha: str) -> bool:
@@ -173,6 +188,52 @@ def ruim_wezen_op(verwacht: set[Path]) -> int:
     return weg
 
 
+def maak_oefen(
+    bron: Path,
+    sectie: str | None,
+    beeld: str,
+    modus: str | None,
+    gewoon: Path,
+    bron_sha: str,
+    tool_sha: str,
+    verwacht: set[Path],
+    force: bool,
+) -> int:
+    """Maak de ``.oefen.svg`` (een noot per lettergreep) naast een gewoon plaatje.
+
+    Alleen waar het gewone plaatje een samengevouwen recite bevat: elders is het
+    hetzelfde plaatje en gebruikt de oefenspeler dat. Bij oudere tooling zonder de
+    optie ``recite_per_lettergreep`` blijft het bij een waarschuwing; de speler valt
+    dan terug op het gewone plaatje. Geeft het aantal gemaakte plaatjes terug.
+    """
+    if bron.suffix.lower() == ".vsa" or not heeft_recite(gewoon):
+        return 0  # een kale .vsa kent geen samengevouwen recite
+    doel = doel_pad(bron, beeld, sectie, modus, oefen=True)
+    verwacht.add(doel)
+    if not force and is_actueel(doel, bron_sha, tool_sha):
+        return 0
+    opties = dict(
+        view=beeld,
+        translit=modus is not None,
+        translit_modus=TRANSLIT_MODUS[modus] if modus else None,
+    )
+    try:
+        from vsa.eigen_svg import export_mvsa_to_eigen_svg
+
+        export_mvsa_to_eigen_svg(bron, doel, section_id=sectie, recite_per_lettergreep=True, **opties)
+        schrijf_met_stempel(doel, bron_sha, tool_sha)
+    except Exception as exc:  # noqa: BLE001 - de speler kan het zonder
+        doel.unlink(missing_ok=True)
+        verwacht.discard(doel)
+        print(
+            f"WAARSCHUWING: geen oefenplaatje (per lettergreep) voor {bron.name} ({type(exc).__name__}: {exc}). "
+            "De oefenspeler toont dan het gewone plaatje.",
+            file=sys.stderr,
+        )
+        return 0
+    return 1
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--force", action="store_true", help="Alles opnieuw maken.")
@@ -198,6 +259,7 @@ def main(argv: list[str] | None = None) -> int:
                 verwacht.add(doel)
                 if not args.force and is_actueel(doel, bron_sha, tool_sha):
                     overgeslagen += 1
+                    gemaakt += maak_oefen(bron, sectie, beeld, modus, doel, bron_sha, tool_sha, verwacht, args.force)
                     continue
                 try:
                     opties = dict(
@@ -225,7 +287,14 @@ def main(argv: list[str] | None = None) -> int:
                     )
                     continue
                 gemaakt += 1
+                gemaakt += maak_oefen(bron, sectie, beeld, modus, doel, bron_sha, tool_sha, verwacht, args.force)
     verwijderd = ruim_wezen_op(verwacht)
+    try:  # de oefenspeler-lijst kent de plaatjes pas nu ze er zijn
+        import oefenspeler_gegevens
+
+        oefenspeler_gegevens.plaatjes_bijwerken()
+    except Exception as exc:  # noqa: BLE001 - zonder lijst valt de speler terug op de eigen balk
+        print(f"WAARSCHUWING: oefenspeler-lijst niet bijgewerkt ({exc}).", file=sys.stderr)
     if not args.quiet:
         print(
             f"Schermplaatjes (eigen muziekrenderer): {gemaakt} gemaakt, "

@@ -31,6 +31,54 @@ def _sleutel(pad: Path, root: Path) -> str:
     return f"mxl/{rel}".replace("/", "__")
 
 
+def _svg_stam(map_rel: str, root: Path) -> tuple[str, bool] | None:
+    """(adres tot ``.eigen-``, heeft ``.oefen.svg``) van de plaatjes van de site-renderer.
+
+    Zelfde voorkeur als ``layouts/partials/score-noten-bron.html``: .mvsa, dan
+    .vsa.mvsa, dan .mscz, dan .vsa. Alleen als ``static/scherm`` al gebouwd is.
+    """
+    mapje = root / "static" / "scherm" / "catalogus" / map_rel
+    if not mapje.is_dir():
+        return None
+    beste: tuple[int, str] | None = None
+    for f in mapje.glob("*.eigen-notes.svg"):
+        stam = f.name[: -len(".eigen-notes.svg")]
+        s = stam.lower()
+        if "@" in s:
+            continue
+        rang = 0 if s.endswith(".mvsa") and not s.endswith(".vsa.mvsa") else 1 if s.endswith(".vsa.mvsa") else 2 if s.endswith(".mscz") else 3 if s.endswith(".vsa") else 9
+        if beste is None or rang < beste[0]:
+            beste = (rang, stam)
+    if beste is None:
+        return None
+    stam = beste[1]
+    return f"scherm/catalogus/{map_rel}/{stam}.eigen-", (mapje / f"{stam}.eigen-notes.oefen.svg").is_file()
+
+
+def plaatjes_bijwerken(root: Path = ROOT, uit: Path | None = None) -> int:
+    """Zet bij de stukken in ``lijst.json`` waar de schermplaatjes staan (svg, oefen).
+
+    ``lijst.json`` wordt gemaakt voordat ``build_scherm_svg.py`` draait; dit vult
+    daarna aan wat toen nog niet bestond. Geeft het aantal stukken met plaatjes terug.
+    """
+    pad = (uit or root / "static" / "oefenspeler") / "lijst.json"
+    if not pad.is_file():
+        return 0
+    lijst = json.loads(pad.read_text(encoding="utf-8"))
+    aantal = 0
+    for stuk in lijst:
+        stuk.pop("svg", None)
+        stuk.pop("oefen", None)
+        svg = _svg_stam(stuk["map"], root)
+        if svg:
+            stuk["svg"] = f"../{svg[0]}"
+            if svg[1]:
+                stuk["oefen"] = True
+            aantal += 1
+    pad.write_text(json.dumps(lijst, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
+    return aantal
+
+
 def schrijf(mapping: dict[str, str], root: Path = ROOT, uit: Path | None = None) -> int:
     """Schrijf lijst.json en vsa/*.json; geef het aantal stukken terug."""
     uit = uit or root / "static" / "oefenspeler"
@@ -41,7 +89,7 @@ def schrijf(mapping: dict[str, str], root: Path = ROOT, uit: Path | None = None)
     per_map = [p.parent for p in gekozen]
     vsa_map = uit / "vsa"
     vsa_map.mkdir(parents=True, exist_ok=True)
-    lijst: list[dict[str, str]] = []
+    lijst: list[dict[str, str | bool]] = []
     houden: set[str] = set()
     for p in gekozen:
         naam = oefenspeler.naam_van(p, root)
@@ -49,6 +97,11 @@ def schrijf(mapping: dict[str, str], root: Path = ROOT, uit: Path | None = None)
             naam = naam.split(" (")[0]
         url = mapping[_sleutel(p, root)]
         stuk = {"naam": naam, "url": f"../{url}", "map": p.parent.relative_to(bron).as_posix()}
+        svg = _svg_stam(stuk["map"], root)
+        if svg:
+            stuk["svg"] = f"../{svg[0]}"
+            if svg[1]:
+                stuk["oefen"] = True
         vsa = oefenspeler.vsa_bron(p)
         if vsa:
             doel = vsa_map / f"{Path(url).stem}.json"
