@@ -21,5 +21,8 @@
 {{- $mp3 := printf "vsa/blok/%s.mp3" $key -}}
 {{- $mxl := printf "vsa/blok/%s.mxl" $key -}}
 {{- if and $files (fileExists (printf "static/%s" $mp3)) (fileExists (printf "static/%s" $mxl)) -}}
-<p class="vsa-oefenen"><a class="btn score-audio-play" href="{{ $mp3 | relURL }}" data-audio-title="{{ $page.Title }}">Beluister</a> <a class="btn" href="{{ $mxl | relURL }}" download="{{ $page.File.ContentBaseName }}.mxl">Download .mxl</a></p>
+{{- $q := printf "url=%s&titel=%s" (urlquery ($mxl | relURL)) (urlquery $page.Title) -}}
+{{- $json := printf "vsa/blok/%s.json" $key -}}
+{{- if fileExists (printf "static/%s" $json) -}}{{- $q = printf "%s&vsa=%s" $q (urlquery ($json | relURL)) -}}{{- end -}}
+<p class="vsa-oefenen"><a class="btn oefenspeler-play" href="{{ printf "%s?%s" ("oefenspeler/" | relURL) $q }}">Oefenspeler</a> <a class="btn score-audio-play" href="{{ $mp3 | relURL }}" data-audio-title="{{ $page.Title }}">Beluister</a> <a class="btn" href="{{ $mxl | relURL }}" download="{{ $page.File.ContentBaseName }}.mxl">Download .mxl</a></p>
 {{- end -}}

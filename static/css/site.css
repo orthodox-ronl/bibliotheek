@@ -3270,6 +3270,22 @@ body.score-audio-bar-open {
   position: relative;
 }
 
+.catalogus-zoek-oefen {
+  flex: 0 0 auto;
+  align-self: center;
+  padding: 0.1rem 0.55rem;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  background: #fff;
+  color: #003366;
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+.catalogus-zoek-oefen:hover {
+  background: #eef3f8;
+}
+
 .catalogus-zoek-play {
   flex: 0 0 auto;
   width: 1.6rem;
@@ -3982,3 +3998,17 @@ body[data-sectie="handleiding"] .table-scroll thead th {
 .handleiding-zoek-gesch button:hover, .handleiding-zoek-gesch button:focus { background: #e8f0f8; }
 .handleiding-zoek-gesch-wis { font-style: italic; border-top: 1px solid #ccc !important; }
 .handleiding-zoek-gesch-knop { align-self: stretch; font: inherit; padding: 0 0.7rem; }
+
+/* Telefoon dwars (laag, liggend scherm): de balken schuiven mee weg, anders
+   nemen ze zo'n 40% van de hoogte en blijft er weinig over voor de noten. */
+@media screen and (orientation: landscape) and (max-height: 500px) {
+  html {
+    scroll-padding-top: 0.5rem;
+  }
+
+  .site-chrome,
+  .oefenhoek-header {
+    position: relative;
+    top: auto;
+  }
+}

@@ -77,7 +77,21 @@ voorgestelde bestandsnaam bij downloaden komt uit frontmatter
 `pdf_bestandsnaam`; anders op een
 **koormap** uit `title` en op een **catalogus**-blad uit de afgeleide
 bladtitel; anders uit de mapnaam. Bij elk muziekblok: tip-icoon **♪** voor
-**Oefenen** / **Beluisteren** van **dat** stuk. **Oefenen** opent Coria
+**Oefenen** / **Beluisteren** van **dat** stuk. **Oefenspeler** opent
+dat stuk in de eigen oefenspeler van de site (eigen stem kiezen, meezingen met
+de noten, tempo en toonhoogte, streepjes en Cyrillische tekst bij de woorden).
+De speler toont de noten zoals in de partituur (bogen, maten, volta's, tekens,
+tekst), behalve de recitatienoten: die staan per lettergreep. Boven de muziek
+staan de titel van het stuk, de catalogus-id (een link naar het stuk) en, als je
+vanaf een koormap kwam, de titel van die koormap.
+Staat het stuk in een `::: vsa`-blok, dan heeft ook dat blok een knop
+**Oefenspeler**. Ook in de zoekresultaten staat bij elk oefenbaar stuk een knop **Oefen**.
+Wie een eigen `.mxl` wil proberen, of alle oefenbare stukken in een lijst wil
+zien, gaat naar Catalogus > Speciaal > [Oefenspeler](/overzichten/speciaal/oefenspeler/):
+bovenaan een eigen bestand kiezen, daaronder zoeken zoals in het uitgebreide
+zoekvenster (alleen oefenbare stukken). **Terug** in de speler gaat naar de vorige
+pagina van de site, of naar die keuzepagina als je de speler direct opende.
+**Oefenen (Coria)** opent Coria
 met de gewone of de translit-MusicXML, automatisch volgens de
 translit-knoppen (geen keuze «gewoon / translit» in het ♪-menu).
 Boven de muziek, naast **♪**, staat de knop **Inzet**: de eerste noot van sopraan, alt,

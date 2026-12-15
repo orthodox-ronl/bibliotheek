@@ -1,0 +1,73 @@
+"""Gegevens voor de oefenspeler op de site: de lijst met stukken en de streepjes.
+
+Wordt aangeroepen door ``fingerprint_coria_mxl.py`` (dus overal waar de
+MusicXML-fingerprints worden gemaakt: serve, build, check en de Pages-build).
+Schrijft, in ``static/oefenspeler/`` (staat in .gitignore):
+
+- ``lijst.json``  alle stukken uit de catalogus, voor het zoeken op naam (met
+  ``partituur``: de partituurgetrouwe ``.from-ir.musicxml``, met bogen, volta's
+  en tekens, als die er is; de speler gebruikt hem als de noten gelijk zijn);
+- ``vsa/<fingerprint>.json``  lettergrepen met VSA-tekens en omschrijving, per
+  stuk waar precies een ``.vsa`` naast staat (nodig voor '+Streepjes').
+
+De adressen in ``lijst.json`` zijn relatief aan /oefenspeler/ (``../mxl/c/..``),
+zodat ze op elke tak van de site kloppen.
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import oefenspeler
+
+ROOT = Path(__file__).resolve().parents[1]
+UIT = ROOT / "static" / "oefenspeler"
+
+
+def _sleutel(pad: Path, root: Path) -> str:
+    """Sleutel in coria-fp.json (zie fingerprint_coria_mxl.content_key)."""
+    rel = pad.relative_to(root / "content-source").as_posix()
+    return f"mxl/{rel}".replace("/", "__")
+
+
+def schrijf(mapping: dict[str, str], root: Path = ROOT, uit: Path | None = None) -> int:
+    """Schrijf lijst.json en vsa/*.json; geef het aantal stukken terug."""
+    uit = uit or root / "static" / "oefenspeler"
+    bron = root / "content-source" / "catalogus"
+    paden = [*bron.rglob("*.mxl"), *bron.rglob("*.musicxml")]
+    paden = [p for p in paden if "input" not in p.relative_to(root).parts]
+    gekozen = [p for p in oefenspeler.kies_bestanden(paden) if _sleutel(p, root) in mapping]
+    per_map = [p.parent for p in gekozen]
+    vsa_map = uit / "vsa"
+    vsa_map.mkdir(parents=True, exist_ok=True)
+    lijst: list[dict[str, str]] = []
+    houden: set[str] = set()
+    for p in gekozen:
+        naam = oefenspeler.naam_van(p, root)
+        if per_map.count(p.parent) == 1:
+            naam = naam.split(" (")[0]
+        url = mapping[_sleutel(p, root)]
+        stuk = {"naam": naam, "url": f"../{url}", "map": p.parent.relative_to(bron).as_posix()}
+        translit = p.with_name(f"{p.stem}.translit{p.suffix}")
+        if translit.is_file() and _sleutel(translit, root) in mapping:
+            stuk["translit"] = f"../{mapping[_sleutel(translit, root)]}"
+        partituur = p.with_name(f"{p.stem}.from-ir.musicxml")
+        if p.suffix == ".mxl" and partituur.is_file() and _sleutel(partituur, root) in mapping:
+            stuk["partituur"] = f"../{mapping[_sleutel(partituur, root)]}"
+        vsa = oefenspeler.vsa_bron(p)
+        if vsa:
+            doel = vsa_map / f"{Path(url).stem}.json"
+            if not doel.is_file() or doel.stat().st_mtime < vsa.stat().st_mtime:
+                gegevens = oefenspeler.vsa_gegevens(vsa)
+                if gegevens:
+                    doel.write_text(json.dumps(gegevens, ensure_ascii=False), encoding="utf-8", newline="\n")
+            if doel.is_file():
+                stuk["vsa"] = f"vsa/{doel.name}"
+                houden.add(doel.name)
+        lijst.append(stuk)
+    for oud in vsa_map.glob("*.json"):
+        if oud.name not in houden:
+            oud.unlink()
+    (uit / "lijst.json").write_text(json.dumps(lijst, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
+    return len(lijst)

@@ -76,6 +76,7 @@
 {{- end -}}
 {{- /* Eerst …translit.mxl → Coria-URL’s, sleutel = bijbehorende gewone bestandsnaam. */ -}}
 {{- $translitCoriaByBase := dict -}}
+{{- $translitSpelerByBase := dict -}}
 {{- range $coriaItems -}}
   {{- $nl := lower .name -}}
   {{- if strings.HasSuffix $nl ".translit.mxl" -}}
@@ -91,6 +92,7 @@
         {{- $coria := printf "https://coria.nl/play_from_url?back=coria.nl&url=%s" (urlquery $absolute) -}}
         {{- $baseName := replaceRE `(?i)\.translit\.mxl$` ".mxl" .name -}}
         {{- $translitCoriaByBase = merge $translitCoriaByBase (dict $baseName $coria) -}}
+        {{- $translitSpelerByBase = merge $translitSpelerByBase (dict $baseName $mapped) -}}
       {{- end -}}
     {{- else -}}
       {{- errorf "%s: geen Coria-fingerprint voor MusicXML-bestand %q. Oplossing: python scripts\\fingerprint_coria_mxl.py (of scripts\\check.cmd)." $loc .src -}}
@@ -99,6 +101,8 @@
 {{- end -}}
 {{- $oefenPreferred := slice -}}
 {{- $oefenOther := slice -}}
+{{- $spelerPreferred := slice -}}
+{{- $spelerOther := slice -}}
 {{- range $coriaItems -}}
   {{- $nl := lower .name -}}
   {{- if strings.HasSuffix $nl ".translit.mxl" -}}
@@ -123,6 +127,31 @@
       {{- $extra = printf "data-coria-uit=%q data-coria-translit=%q" $coria $translitCoria -}}
     {{- end -}}
     {{- $item := dict "href" $coria "label" .label "detail" .detail "name" .name "class" "coria-play" "target" "_blank" "rel" "noopener noreferrer" "extra" $extra -}}
+    {{- /* Eigen oefenspeler: zelfde MusicXML, zelfde keuze (voorkeursbron), in dezelfde tab. */ -}}
+    {{- $q := printf "url=%s" (urlquery ($mapped | relURL)) -}}
+    {{- with index $translitSpelerByBase .name -}}
+      {{- $q = printf "%s&translit=%s" $q (urlquery (. | relURL)) -}}
+    {{- end -}}
+    {{- /* Partituurgetrouwe versie (bogen, volta's, tekens): de speler gebruikt hem als de noten gelijk zijn. */ -}}
+    {{- with index $fps (replaceRE `\.mxl$` ".from-ir.musicxml" $fpKey) -}}
+      {{- $q = printf "%s&partituur=%s" $q (urlquery ((strings.TrimSpace .) | relURL)) -}}
+    {{- end -}}
+    {{- with strings.TrimSpace (partial "display-title.html" $score) -}}{{- $q = printf "%s&titel=%s" $q (urlquery .) -}}{{- end -}}
+    {{- $q = printf "%s&cat=%s" $q (urlquery (strings.TrimPrefix "catalogus/" $scoreDir)) -}}
+    {{- if not $inCatalogus -}}
+      {{- with strings.TrimSpace (partial "display-title.html" $viewer) -}}{{- $q = printf "%s&vanaf=%s" $q (urlquery .) -}}{{- end -}}
+      {{- $q = printf "%s&vanafurl=%s" $q (urlquery ($viewer.RelPermalink)) -}}
+    {{- end -}}
+    {{- $vsaJson := printf "oefenspeler/vsa/%s.json" (strings.TrimSuffix ".musicxml" (path.Base $mapped)) -}}
+    {{- if fileExists (printf "static/%s" $vsaJson) -}}
+      {{- $q = printf "%s&vsa=%s" $q (urlquery ($vsaJson | relURL)) -}}
+    {{- end -}}
+    {{- $spelerItem := dict "href" (printf "%s?%s" ("oefenspeler/" | relURL) $q) "class" "oefenspeler-play" -}}
+    {{- if eq .id $preferId -}}
+      {{- $spelerPreferred = $spelerPreferred | append $spelerItem -}}
+    {{- else -}}
+      {{- $spelerOther = $spelerOther | append $spelerItem -}}
+    {{- end -}}
     {{- if eq .id $preferId -}}
       {{- $oefenPreferred = $oefenPreferred | append $item -}}
     {{- else -}}
@@ -275,13 +304,16 @@
        eventueel «andere bron» als Coria die niet kan laden); Beluister =
        één knop, of (melodie) en (meerstemmig) als beide bestaan. */ -}}
 {{- $oefenFlat := slice -}}
+{{- with $spelerPreferred | append $spelerOther -}}
+  {{- $oefenFlat = $oefenFlat | append (dict "item" (index . 0) "label" "Oefenspeler") -}}
+{{- end -}}
 {{- with $oefenMenu -}}
   {{- $eerste := index . 0 -}}
-  {{- $oefenFlat = $oefenFlat | append (dict "item" $eerste "label" "Oefenen") -}}
+  {{- $oefenFlat = $oefenFlat | append (dict "item" $eerste "label" "Oefenen (Coria)") -}}
   {{- if gt (len .) 1 -}}
     {{- $tweede := index . 1 -}}
     {{- if strings.Contains ($tweede.class | default "") "coria-play--alternate" -}}
-      {{- $oefenFlat = $oefenFlat | append (dict "item" $tweede "label" "Oefenen (andere bron)") -}}
+      {{- $oefenFlat = $oefenFlat | append (dict "item" $tweede "label" "Oefenen (Coria, andere bron)") -}}
     {{- end -}}
   {{- end -}}
 {{- end -}}
