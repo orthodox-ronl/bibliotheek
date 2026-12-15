@@ -55,6 +55,30 @@ def _svg_stam(map_rel: str, root: Path) -> tuple[str, bool] | None:
     return f"scherm/catalogus/{map_rel}/{stam}.eigen-", (mapje / f"{stam}.eigen-notes.oefen.svg").is_file()
 
 
+def plaatjes_bijwerken(root: Path = ROOT, uit: Path | None = None) -> int:
+    """Zet bij de stukken in ``lijst.json`` waar de schermplaatjes staan (svg, oefen).
+
+    ``lijst.json`` wordt gemaakt voordat ``build_scherm_svg.py`` draait; dit vult
+    daarna aan wat toen nog niet bestond. Geeft het aantal stukken met plaatjes terug.
+    """
+    pad = (uit or root / "static" / "oefenspeler") / "lijst.json"
+    if not pad.is_file():
+        return 0
+    lijst = json.loads(pad.read_text(encoding="utf-8"))
+    aantal = 0
+    for stuk in lijst:
+        stuk.pop("svg", None)
+        stuk.pop("oefen", None)
+        svg = _svg_stam(stuk["map"], root)
+        if svg:
+            stuk["svg"] = f"../{svg[0]}"
+            if svg[1]:
+                stuk["oefen"] = True
+            aantal += 1
+    pad.write_text(json.dumps(lijst, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
+    return aantal
+
+
 def schrijf(mapping: dict[str, str], root: Path = ROOT, uit: Path | None = None) -> int:
     """Schrijf lijst.json en vsa/*.json; geef het aantal stukken terug."""
     uit = uit or root / "static" / "oefenspeler"

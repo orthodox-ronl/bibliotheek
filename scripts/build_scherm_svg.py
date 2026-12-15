@@ -289,6 +289,12 @@ def main(argv: list[str] | None = None) -> int:
                 gemaakt += 1
                 gemaakt += maak_oefen(bron, sectie, beeld, modus, doel, bron_sha, tool_sha, verwacht, args.force)
     verwijderd = ruim_wezen_op(verwacht)
+    try:  # de oefenspeler-lijst kent de plaatjes pas nu ze er zijn
+        import oefenspeler_gegevens
+
+        oefenspeler_gegevens.plaatjes_bijwerken()
+    except Exception as exc:  # noqa: BLE001 - zonder lijst valt de speler terug op de eigen balk
+        print(f"WAARSCHUWING: oefenspeler-lijst niet bijgewerkt ({exc}).", file=sys.stderr)
     if not args.quiet:
         print(
             f"Schermplaatjes (eigen muziekrenderer): {gemaakt} gemaakt, "
