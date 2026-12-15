@@ -60,7 +60,7 @@
 .ob .ob-mijn.ob-nu path.ob-open { fill: none; stroke: #e8590c; }
 .ob .ob-mijn.ob-nu line { stroke: #e8590c; }
 .ob .ob-ander.ob-nu path { fill: #555; }
-.ob-tekst { font: 17px Georgia, 'Times New Roman', serif; }
+.ob-tekst { font: 17px "DejaVu Sans", Verdana, sans-serif; } /* zelfde lettertype als de partituur */
 .ob .ob-translit { fill: #555; }
 .ob-nr { font: 11px system-ui, sans-serif; }
 .ob .ob-nr { fill: #777; }
@@ -104,3 +104,6 @@
 .ob-keer { font: 800 24px system-ui, sans-serif; }
 .os-eigen { background: #ecf0f1; border-radius: 4px; padding: 10px 14px; }
 .os-lijstkop { font-size: 1.1rem; margin: 18px 0 6px; }
+.os-vanaf { margin: 0 0 8px; font-size: 0.95em; color: #555; }
+.os-zoekplek { margin: 0; }
+#kruimel-cat a { font-weight: 400; }
