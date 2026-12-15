@@ -192,6 +192,18 @@
     return baseNorm + path;
   }
 
+  /** Adres van de oefenspeler voor dit stuk (leeg als het stuk geen MusicXML heeft). */
+  function oefenHref(root, e) {
+    if (!e.oefen || !e.oefen.url) return "";
+    const delen = ["url=" + encodeURIComponent(resolveUrl(root, e.oefen.url))];
+    if (e.oefen.translit) delen.push("translit=" + encodeURIComponent(resolveUrl(root, e.oefen.translit)));
+    if (e.oefen.vsa) delen.push("vsa=" + encodeURIComponent(resolveUrl(root, e.oefen.vsa)));
+    if (e.oefen.partituur) delen.push("partituur=" + encodeURIComponent(resolveUrl(root, e.oefen.partituur)));
+    delen.push("titel=" + encodeURIComponent(displayTitle(e)));
+    if (e.id) delen.push("cat=" + encodeURIComponent(e.id));
+    return resolveUrl(root, "/oefenspeler/") + "?" + delen.join("&");
+  }
+
   function biebShortcode(id) {
     return "{{< bieb id=\"" + id + "\" />}}";
   }
@@ -568,6 +580,12 @@
         rateControlHtml() +
         "</span>"
       : '<span class="catalogus-zoek-play catalogus-zoek-play--empty" aria-hidden="true"></span>';
+    const oefenUrl = oefenHref(root, e);
+    const oefen = oefenUrl
+      ? '<a class="catalogus-zoek-oefen" href="' +
+        escapeAttr(oefenUrl) +
+        '" title="Oefenen in de oefenspeler">Oefen</a>'
+      : "";
     const uv = String(e.id || "").split("/")[2] || "";
     const titel = compact ? (e.linkTitle && e.linkTitle !== e.variantTitle ? e.linkTitle : uv) : displayTitle(e);
     return (
@@ -583,6 +601,7 @@
       tekstHtml(e) +
       '<div class="catalogus-zoek-id-rij">' +
       audio +
+      oefen +
       '<button type="button" class="catalogus-zoek-id" data-id="' +
       escapeAttr(e.id) +
       '" title="Kopieer bieb-shortcode">' +
@@ -751,6 +770,12 @@
     const result = searcher
       ? searcher.search(q, root._zoekFilter)
       : { rows: [], completeCount: 0 };
+    /* Keuzepagina van de oefenspeler: alleen stukken die je kunt oefenen. */
+    if (root.hasAttribute("data-alleen-oefen")) {
+      const rows = result.rows.filter(function (r) { return r.entry && r.entry.oefen; });
+      result.completeCount = rows.filter(function (r) { return r.complete; }).length;
+      result.rows = rows;
+    }
     root._zoekState = { result: result, limit: PAGE_SIZE };
     render(root, out, meta, result, q, PAGE_SIZE);
   }
