@@ -90,6 +90,7 @@
       fine: false,
       naarCoda: false,
       pauzeNa: "", /* wachttijd na deze maat (gebed priester of diaken): altijd of laatste */
+      pauzeAantal: 0, /* hoeveel keer vier tellen */
       ds: false,
       dc: false,
       sleutel: null,
@@ -123,6 +124,7 @@
           var stilte = ander ? ander.tekst.trim() : "";
           if (stilte === "pauze") maat.pauzeNa = "altijd";
           if (stilte === "pauze-na-herhaling") maat.pauzeNa = "laatste";
+          if (stilte === "pauze" || stilte === "pauze-na-herhaling") maat.pauzeAantal++;
           var wig = kind(dt, "wedge");
           if (wig) maat.wiggen.push({ q: plek, type: wig.attr.type });
         });
@@ -379,6 +381,14 @@
       partijen.push.apply(partijen, splitsStemmen(partij, nummer));
     });
     if (!partijen.length) throw new Error("In dit bestand staat geen muziek.");
+    /* Een eenstemmig stuk (.vsa) heeft lege balken voor de andere stemmen: laat die weg. */
+    var klinkt = partijen.filter(function (p) {
+      return p.maten.some(function (m) { return m.noten.some(function (n) { return !n.rust; }); });
+    });
+    if (klinkt.length && klinkt.length < partijen.length) {
+      partijen = klinkt;
+      if (partijen.length === 1 && !partijen[0].letter) partijen[0].stem = partijen[0].naam = "Melodie";
+    }
     nummerDubbele(partijen);
     /* Tempo, woorden en sprongtekens staan alleen bij de eerste partij: geef ze door. */
     partijen.slice(1).forEach(function (p) {
@@ -390,7 +400,7 @@
         if (!m.dyn.length) m.dyn = eerste.dyn;
         if (!m.wiggen.length) m.wiggen = eerste.wiggen;
         ["segno", "coda", "fine", "naarCoda", "ds", "dc", "slotStart", "slotEind",
-          "herhaalBegin", "herhaalEind", "pauzeNa"].forEach(function (k) {
+          "herhaalBegin", "herhaalEind", "pauzeNa", "pauzeAantal"].forEach(function (k) {
           m[k] = m[k] || eerste[k];
         });
       });
@@ -681,7 +691,7 @@
          na de allerlaatste maat is er geen stilte. */
       var terug = k + 1 < stappen.length && stappen[k + 1].reden === "herhaling";
       var stilte = leidend.maten[i].pauzeNa;
-      if (stilte && !(stilte === "laatste" && terug) && k + 1 < stappen.length) seg.wacht = 4 * pauze(i, leidend.maten[i].duur);
+      if (stilte && !(stilte === "laatste" && terug) && k + 1 < stappen.length) seg.wacht = 4 * leidend.maten[i].pauzeAantal * pauze(i, leidend.maten[i].duur);
       t += seg.duur + seg.wacht;
       return seg;
     });
