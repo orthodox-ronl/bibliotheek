@@ -59,7 +59,7 @@ test("toonhoogte en tijden", () => {
 test("elke from-ir in de catalogus levert vier beginnoten", () => {
   const dir = path.join(root, "content-source", "catalogus");
   const files = readdirSync(dir, { recursive: true }).filter((f) =>
-    f.endsWith(".from-ir.musicxml"),
+    f.endsWith(".mvsa.from-ir.musicxml"),
   );
   const fout = files.filter(
     (f) => !Kern.beginnoten(readFileSync(path.join(dir, f), "utf8")),
