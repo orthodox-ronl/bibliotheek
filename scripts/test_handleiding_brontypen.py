@@ -1,6 +1,6 @@
 """Handleiding per brontype: structuur, niveau-blokken, links en naslag.
 
-Zie PLAN-handleiding-brontypen.md (map orthodox-ronl). Alleen lezen, schrijft niets.
+Zie PLAN-handleiding-brontypen.md (map orthodox-ronl, nu in archief/plannen/). Alleen lezen, schrijft niets.
 """
 
 from __future__ import annotations
@@ -20,7 +20,7 @@ SECTIES = ("vsa", "mvsa", "mscz", "mxl", "handmatig", "tekstblad")
 VOLLEDIG = ("vsa", "mscz", "mvsa", "mxl", "handmatig", "tekstblad")
 
 #: Vaste pagina's van het skelet. Voor vsa heet de eerste pagina nog maken-en-wijzigen
-#: (adres bleef gelijk). Voorgenomen: in de laatste PR van PLAN-handleiding-brontypen.md
+#: (adres bleef gelijk). Voorgenomen: in de laatste PR van PLAN-handleiding-brontypen.md (archief/plannen/)
 #: hernoemen naar maken-en-wijzigen (met alias en alle verwijzingen); dan vervalt deze uitzondering.
 SKELET = (
     "maken-en-wijzigen",
