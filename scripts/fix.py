@@ -427,7 +427,7 @@ def _run_products_post(*, verbose: bool) -> int:
         return 1
     if _sync_stempels(verbose=verbose):
         return 1
-    import fingerprint_coria_mxl as fp_mod
+    import fingerprint_musicxml as fp_mod
 
     if run_quiet("fingerprints", lambda _a: fp_mod.main(), [], verbose=verbose):
         return 1

@@ -61,7 +61,7 @@ EXCLUDE_ROOT_FILES = frozenset(
 EXCLUDE_DATA_FILES = frozenset(
     {
         "build.yaml",
-        "coria-fp.json",
+        "musicxml-fp.json",
         "check-fixlist.json",
     }
 )
@@ -583,7 +583,7 @@ def rewrite_fingerprint(path: Path, identity: dict[str, str]) -> None:
         raise _stop(
             "VSA-TOOL-BESTAND",
             "PAGES_ROOT staat niet in dit bestand.",
-            "Controleer of dit fingerprint_coria_mxl.py van de bibliotheek is.",
+            "Controleer of dit fingerprint_musicxml.py van de bibliotheek is.",
             pad=str(path),
         )
 
@@ -608,7 +608,7 @@ def apply_identity_rewrites(dest_root: Path, identity: dict[str, str]) -> None:
         dest_root / ".github" / "workflows" / "pages.yml", identity
     )
     rewrite_fingerprint(
-        dest_root / "scripts" / "fingerprint_coria_mxl.py", identity
+        dest_root / "scripts" / "fingerprint_musicxml.py", identity
     )
 
 
@@ -873,7 +873,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.dry_run:
             info(
                 "[dry-run] herschrijf hugo.toml, pages.yml, "
-                "fingerprint_coria_mxl.py"
+                "fingerprint_musicxml.py"
             )
         else:
             try:

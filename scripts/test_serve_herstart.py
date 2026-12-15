@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-import fingerprint_coria_mxl as fp  # noqa: E402
+import fingerprint_musicxml as fp  # noqa: E402
 
 
 def test_serve_start_opnieuw_na_hugo_crash() -> None:
@@ -29,7 +29,7 @@ def test_fingerprints_laten_ongewijzigde_bestanden_staan(
     monkeypatch.setattr(fp, "PROEF_CONTENT", tmp_path / "geen")
     monkeypatch.setattr(fp, "SOURCE_TREES", ())
     monkeypatch.setattr(fp, "DEST_ROOT", dest)
-    monkeypatch.setattr(fp, "DATA_FILE", tmp_path / "coria-fp.json")
+    monkeypatch.setattr(fp, "DATA_FILE", tmp_path / "musicxml-fp.json")
 
     assert fp.main() == 0
     eerste = next(dest.iterdir())

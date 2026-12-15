@@ -414,7 +414,7 @@ def main(argv: list[str] | None = None) -> int:
         if run_quiet("zoekindex", build_zoek_main, [], verbose=verbose):
             return 1
 
-        import fingerprint_coria_mxl as fp_mod
+        import fingerprint_musicxml as fp_mod
 
         if run_quiet(
             "fingerprints",

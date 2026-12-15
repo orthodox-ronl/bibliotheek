@@ -66,8 +66,8 @@ tonen paden onder `content-source` zonder die prefix. Zie
 | `r2-pdf-promote` | Noodmiddel: `development/` → `production/`, legen + leeg manifest. | [r2-pdf-promote](r2-pdf-promote/) |
 | `r2-pdf-opschonen` | Optioneel: wis lokale blad-PDF’s die gelijk zijn aan `production/` (`--apply`). | [r2-pdf-opschonen](r2-pdf-opschonen/) |
 
-Intern (geen apart gebruikerscommando): `python scripts\fingerprint_coria_mxl.py`
-maakt `/mxl/c/<hash>.musicxml` en `data/coria-fp.json` voor **Oefenen** (♪).
+Intern (geen apart gebruikerscommando): `python scripts\fingerprint_musicxml.py`
+maakt `/mxl/c/<hash>.musicxml` en `data/musicxml-fp.json` voor **Oefenen** (♪).
 Legacy bladermap-SVG:
 `python scripts\sync_oefenhoek_index.py --svg`. Dit alles wordt al door
 `check` / `build` / `serve` aangeroepen.

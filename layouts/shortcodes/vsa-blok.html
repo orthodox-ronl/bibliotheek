@@ -19,10 +19,27 @@
 <p class="score-scherm-missing">Geen plaatje voor dit <code>::: vsa</code>-blok. Start <code>scripts\serve.cmd</code> opnieuw.</p>
 {{- end -}}
 {{- $mp3 := printf "vsa/blok/%s.mp3" $key -}}
-{{- $mxl := printf "vsa/blok/%s.mxl" $key -}}
-{{- if and $files (fileExists (printf "static/%s" $mp3)) (fileExists (printf "static/%s" $mxl)) -}}
+{{- $mxl := printf "vsa/blok/%s.musicxml" $key -}}
+{{- $heeftScore := fileExists (printf "static/%s" $mxl) -}}
+{{- $heeftMp3 := fileExists (printf "static/%s" $mp3) -}}
+{{- if $files -}}
+{{- /* Dezelfde knoppen als bij een stuk uit de catalogus; ontbreekt de inhoud, dan grijs en doorgestreept. */ -}}
+<p class="vsa-oefenen">
+{{- if $heeftScore -}}
 {{- $q := printf "url=%s&titel=%s" (urlquery ($mxl | relURL)) (urlquery $page.Title) -}}
 {{- $json := printf "vsa/blok/%s.json" $key -}}
 {{- if fileExists (printf "static/%s" $json) -}}{{- $q = printf "%s&vsa=%s" $q (urlquery ($json | relURL)) -}}{{- end -}}
-<p class="vsa-oefenen"><a class="btn oefenspeler-play" href="{{ printf "%s?%s" ("oefenspeler/" | relURL) $q }}">Oefenspeler</a> <a class="btn score-audio-play" href="{{ $mp3 | relURL }}" data-audio-title="{{ $page.Title }}">Beluister</a> <a class="btn" href="{{ $mxl | relURL }}" download="{{ $page.File.ContentBaseName }}.mxl">Download .mxl</a></p>
+<a class="btn oefenspeler-play" href="{{ printf "%s?%s" ("oefenspeler/" | relURL) $q }}">Oefenspeler</a>
+{{- else -}}
+<span class="btn btn-nvt" aria-disabled="true" title="Geen partituurversie voor dit blok">Oefenspeler</span>
+{{- end }} {{ if $heeftMp3 -}}
+<a class="btn score-audio-play" href="{{ $mp3 | relURL }}" data-audio-title="{{ $page.Title }}">Beluister</a>
+{{- else -}}
+<span class="btn btn-nvt" aria-disabled="true" title="Geen geluid voor dit blok">Beluister</span>
+{{- end }} {{ if $heeftScore -}}
+<a class="btn" href="{{ $mxl | relURL }}" download="{{ $page.File.ContentBaseName }}.musicxml">Download .musicxml</a>
+{{- else -}}
+<span class="btn btn-nvt" aria-disabled="true" title="Geen partituurversie voor dit blok">Download .musicxml</span>
+{{- end -}}
+</p>
 {{- end -}}

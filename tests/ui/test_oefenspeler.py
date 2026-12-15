@@ -75,11 +75,8 @@ def test_partituur_met_bogen_in_de_speler(bezoeker):
 
     lijst = json.loads((SITE_DIR / "oefenspeler" / "lijst.json").read_text(encoding="utf-8"))
     stuk = next(x for x in lijst if x["map"] == "alleluia/toon-3-znameni/vokn")
-    assert stuk.get("partituur"), "lijst.json verwijst naar de partituurgetrouwe versie"
     pg = bezoeker
-    pg.page.goto(
-        BASIS + "/oefenspeler/?url=/" + stuk["url"].removeprefix("../") + "&partituur=/" + stuk["partituur"].removeprefix("../")
-    )
+    pg.page.goto(BASIS + "/oefenspeler/?url=/" + stuk["url"].removeprefix("../"))
     _speler_klaar(pg)
     pg.page.wait_for_function("() => document.querySelectorAll(\"#speler svg path.ob-open[d*=' Q']\").length > 0")
 
@@ -105,7 +102,8 @@ def _meerstemmig_adres() -> str:
     lijst = json.loads((SITE_DIR / "oefenspeler" / "lijst.json").read_text(encoding="utf-8"))
     def stemmen(x):
         xml = (SITE_DIR / x["url"].removeprefix("../")).read_text(encoding="utf-8", errors="replace")
-        return xml.count("<score-part ")
+        # Alleen partijen met noten tellen: stille partijen laat de speler weg.
+        return sum("<pitch>" in deel for deel in xml.split("<part id=")[1:])
 
     meer = [x for x in lijst if stemmen(x) >= 2]
     stuk = next((x for x in meer if x.get("vsa")), meer[0])

@@ -6,9 +6,9 @@ SVG (vorm A), namen gelijk aan VSA-tooling ``derived_svg_output_path``:
 - ``{bron}.translit-cyrl.svg`` — regel in Cyrillisch schrift (bij Nederlands)
 - ``{bron}.translit.svg`` — beide richtingen in één partituur (alleen hybride)
 
-Coria-MXL (alleen ``.mvsa``): ``{bron}.translit.mxl`` via
-``mvsa mxl --translit-as-parts`` (extra parts per schrift; één bestand).
-Kale ``{bron}.mxl`` blijft zonder hulp-parts.
+De transliteratie voor de oefenspeler zit niet meer in een eigen bestand: de
+partituurversie (``.from-ir.musicxml``) heeft haar als tweede tekstlaag.
+Oude ``{bron}.translit.mxl`` worden bij het opruimen verwijderd.
 
 Welke SVG’s: puur Cyrillisch → latn; puur Latijns → cyrl; hybride → latn +
 cyrl + both.
@@ -47,7 +47,7 @@ MODUS_BEIDE = "beide"  # pagina-PDF / UI-stand (niet export-CLI)
 META_KEY_LATN = "svg-translit-latn"
 META_KEY_CYRL = "svg-translit-cyrl"
 META_KEY_BOTH = "svg-translit-beide"
-META_KEY_MXL = "mxl-translit"
+META_KEY_MXL = "mxl-translit"  # alleen nog om oude meta op te ruimen
 
 _META_KEYS = {
     MODUS_LATN: META_KEY_LATN,
@@ -72,22 +72,6 @@ def product_translit_svg(
     if m not in {MODUS_LATN, MODUS_CYRL}:
         raise ValueError(f"onbekende translit-modus {modus!r} (latn|cyrl|both)")
     return source.with_name(f"{stam}.translit-{m}.svg")
-
-
-def product_translit_mxl(source: Path) -> Path:
-    """``lied.mvsa`` → ``lied.mvsa.translit.mxl`` (Coria + hulp-parts)."""
-    return source.with_name(f"{source.name}.translit.mxl")
-
-
-def expects_translit_mxl(source: Path) -> bool:
-    """True als deze bron een Coria-translit-``.mxl`` hoort te krijgen.
-
-    Alleen ``.mvsa`` (tooling ``--translit-as-parts``); en alleen als er
-    Latin/Cyrillisch in de bron zit.
-    """
-    if source.suffix.lower() != ".mvsa":
-        return False
-    return bool(translit_modi_for_source(source))
 
 
 def meta_key_for_modus(modus: str) -> str:
@@ -273,8 +257,7 @@ def remove_obsolete_translit(source: Path) -> list[Path]:
             continue
         modus = (match[2] or f"-{MODUS_BOTH}")[1:]
         if match[3] == "mxl":
-            if modi:
-                continue
+            # Vervallen product: de speler leest de transliteratie uit from-ir.
             key = META_KEY_MXL
         else:
             if modus in modi:
@@ -366,118 +349,3 @@ def restore_whole_piece_svg_meta(source: Path) -> None:
             products[meta_key_for_modus(modus)] = path
     if products:
         write_products_meta(source, products, merge=True)
-
-
-def _stamp_ok_translit_mxl(mxl: Path, source_hash: str) -> bool:
-    from product_meta import FIELD_SOURCE_KIND, FIELD_SOURCE_SHA, read_mxl_stamp
-
-    if not mxl.is_file():
-        return False
-    stamp = read_mxl_stamp(mxl)
-    kind = stamp.get(FIELD_SOURCE_KIND, SOURCE_KIND_MVSA)
-    if kind not in {"", SOURCE_KIND_MVSA}:
-        return False
-    return stamp.get(FIELD_SOURCE_SHA, "") == source_hash
-
-
-def translit_mxl_fresh(source: Path, digest: str | None = None) -> bool:
-    """True als verwachte translit-``.mxl`` vers is (of niet verwacht)."""
-    from street_meta import stamp_ok_or_meta
-
-    if not expects_translit_mxl(source):
-        return True
-    digest = digest or source_sha256(source)
-    path = product_translit_mxl(source)
-    return stamp_ok_or_meta(
-        source,
-        required_keys={META_KEY_MXL},
-        stamp_ok=_stamp_ok_translit_mxl(path, digest),
-    )
-
-
-def export_one_translit_mxl(source: Path) -> Path:
-    """``mvsa mxl --translit-as-parts`` → ``{bron}.translit.mxl``."""
-    if source.suffix.lower() != ".mvsa":
-        raise ValueError(
-            f"translit-MXL (--translit-as-parts) alleen voor .mvsa, niet {source.suffix!r}"
-        )
-    dest = product_translit_mxl(source)
-    cmd = [
-        sys.executable,
-        "-m",
-        "vsa.cli_mvsa",
-        "mxl",
-        str(source),
-        "--translit-as-parts",
-        "-o",
-        str(dest),
-    ]
-    check_call(cmd, cwd=str(REPO_ROOT))
-    if not dest.is_file():
-        raise RuntimeError(f"translit-MXL ontbreekt na export: {dest}")
-    return dest
-
-
-def _stamp_translit_mxl_file(
-    mxl: Path,
-    *,
-    source_hash: str,
-    generated_at: str,
-) -> None:
-    from coria_mxl import load_score_xml, require_no_spaces, write_mxl
-    from product_meta import stamp_mxl_source
-
-    require_no_spaces(mxl)
-    root = load_score_xml(mxl)
-    stamp_mxl_source(
-        root,
-        source_hash=source_hash,
-        source_kind=SOURCE_KIND_MVSA,
-        generated_at=generated_at,
-        generator=GENERATOR_MVSA,
-    )
-    write_mxl(mxl, root)
-
-
-def sync_translit_mxl(
-    source: Path,
-    *,
-    dry_run: bool = False,
-    force: bool = False,
-) -> dict[str, Path]:
-    """Bouw ontbrekende/stale ``{bron}.translit.mxl``; merge products-meta."""
-    if not expects_translit_mxl(source):
-        return {}
-
-    digest = source_sha256(source)
-    generated_at = utc_now_iso()
-    dest = product_translit_mxl(source)
-    fresh = _stamp_ok_translit_mxl(dest, digest)
-    if fresh and not force:
-        # Bestand is vers maar de meta kent het nog niet: alleen de meta bijwerken.
-        # Zonder dit blijft de slot eeuwig "verouderd" terwijl fix niets doet.
-        from street_meta import meta_status
-
-        if not dry_run and meta_status(source, required_keys={META_KEY_MXL})[0] != "ok":
-            write_products_meta(source, {META_KEY_MXL: dest}, merge=True)
-        return {META_KEY_MXL: dest}
-
-    from input_paths import rel_for_log
-
-    rel = rel_for_log(source, repo_root=REPO_ROOT)
-    detail(f"  EXP  {rel} -> {dest.name} (--translit-as-parts)")
-    if dry_run:
-        return {META_KEY_MXL: dest}
-
-    export_one_translit_mxl(source)
-    _stamp_translit_mxl_file(
-        dest, source_hash=digest, generated_at=generated_at
-    )
-    # Tooling ``mvsa mxl --translit-as-parts`` schrijft meta-key ``mxl`` naar
-    # het translit-bestand. Zet canonieke Coria-``.mxl`` terug + translit-key.
-    products: dict[str, Path] = {META_KEY_MXL: dest}
-    main_mxl = source.with_name(f"{source.name}.mxl")
-    if main_mxl.is_file():
-        products["mxl"] = main_mxl
-    write_products_meta(source, products, merge=True)
-    return {META_KEY_MXL: dest}

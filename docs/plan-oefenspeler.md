@@ -131,7 +131,7 @@ oefenvoorbeeld staat hij met de hand gemaakt in `static/oefenspeler/voorbeeld/`.
   maakt van dezelfde markup een losse pagina.
 - Het ♪-menu van elk catalogusstuk met MusicXML heeft **Oefenspeler** (voorkeursbron,
   gewone of translit-MusicXML, streepjes) en elk `::: vsa`-blok heeft een knop.
-- `scripts/oefenspeler_gegevens.py` (aangeroepen door `fingerprint_coria_mxl.py`) maakt
+- `scripts/oefenspeler_gegevens.py` (aangeroepen door `fingerprint_musicxml.py`) maakt
   bij elke build `static/oefenspeler/lijst.json` en `vsa/*.json` (niet in git);
   `sync_inline_vsa.py` doet dat voor de blokken.
 - Keuzepagina: Catalogus > Speciaal > Oefenspeler (`content-source/overzichten/speciaal/oefenspeler.md`):
