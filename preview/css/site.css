@@ -4012,3 +4012,12 @@ body[data-sectie="handleiding"] .table-scroll thead th {
     top: auto;
   }
 }
+
+/* Knop zonder inhoud (bv. ::: vsa-blok zonder geluid): grijs en doorgestreept. */
+.btn.btn-nvt {
+  color: #96a1ac;
+  background: #fff;
+  border: 1px dashed #b3bcc6;
+  text-decoration: line-through;
+  cursor: help;
+}
