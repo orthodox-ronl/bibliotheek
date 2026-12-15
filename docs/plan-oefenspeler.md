@@ -1,7 +1,8 @@
 # Plan: eigen oefenspeler (in plaats van Coria)
 
-Status: fase 1 gebouwd op branch `feat/oefenspeler` (14 december 2026). Nog niet
-in `development`.
+Status: gebouwd en in `development` (PR #299, #301, #302, #303; stand 15 december 2026).
+Het plan hieronder is het oorspronkelijke ontwerp met de stand per ronde. Volgende stap: Coria
+slopen (overdracht staat in de hoofdmap van orthodox-ronl).
 
 ## Doel
 
