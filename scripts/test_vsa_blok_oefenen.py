@@ -1,4 +1,4 @@
-"""Oefenbestanden (.mxl en .mp3) bij ``::: vsa``-blokken."""
+"""Oefenbestanden (.musicxml en .mp3) bij ``::: vsa``-blokken."""
 
 import subprocess
 from pathlib import Path
@@ -19,9 +19,9 @@ def test_beide_bestanden_via_vsa_met_klanken(tmp_path, monkeypatch):
 
     m.export_oefenbestanden("abc", "Hei-li-ge God *")
 
-    assert [a[0] for a in aanroepen] == [["vsa", "mxl"], ["vsa", "mp3"]]
+    assert [a[0] for a in aanroepen] == [["vsa", "score-ir"], ["vsa", "mp3"]]
     assert aanroepen[0][1] == str(m.KLANKEN_DIR)
-    assert sorted(p.name for p in tmp_path.iterdir()) == ["abc.mp3", "abc.mxl"]
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["abc.mp3", "abc.musicxml"]
 
 
 def test_mislukte_mp3_laat_niets_half_achter(tmp_path, monkeypatch):
