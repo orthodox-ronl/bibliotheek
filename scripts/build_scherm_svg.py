@@ -107,7 +107,9 @@ def is_actueel(doel: Path, bron_sha: str, tool_sha: str) -> bool:
     if not doel.is_file():
         return False
     try:
-        kop = doel.read_text(encoding="utf-8")[:600]
+        # Alleen de kop lezen: het stempel staat vooraan en de plaatjes zijn groot.
+        with doel.open(encoding="utf-8") as f:
+            kop = f.read(600)
     except OSError:
         return False
     m = STEMPEL_RE.search(kop)
