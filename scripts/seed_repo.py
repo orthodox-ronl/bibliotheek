@@ -62,7 +62,6 @@ EXCLUDE_DATA_FILES = frozenset(
     {
         "build.yaml",
         "coria-fp.json",
-        "coria-public-base.json",
         "check-fixlist.json",
     }
 )

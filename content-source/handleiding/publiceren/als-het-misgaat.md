@@ -70,42 +70,22 @@ basispartituur-`.mscz` (of opnieuw vanaf opgekuiste `.mxl` plus normaliseren). D
 scripts\layout.cmd pad\naar\bestand.mscz
 ```
 
-## Coria: `failed to retrieve file`
+## De oefenspeler zegt "het bestand is niet gevonden"
 
-Coria haalt het muziekbestand zelf vanaf internet op. **Oefenen** (tip-icoon
-**♪**) moet daarom naar een **volledig** https-adres wijzen van een fingerprint
-onder `mxl/c/<hash>.musicxml` op **GitHub Pages**, bijvoorbeeld
-`https://orthodox-ronl.github.io/bibliotheek/preview/mxl/c/<hash>.musicxml`
-(niet `/mxl/c/…` zonder host, niet `http://127.0.0.1:…`, niet de
-page-bundle-`.mxl` naast de partituur).
+De oefenspeler haalt het muziekbestand op onder `mxl/c/<hash>.musicxml` op de
+site. De naam is een hash van de inhoud: verandert het stuk, dan krijgt het een
+nieuwe naam en bestaat de oude niet meer. Een oude link, bladwijzer of een
+pagina die al open stond, wijst dan naar een bestand dat er niet meer is.
 
-Gebruik **geen** `raw.githubusercontent.com` voor Coria. Volgens het
-Coria-devteam ziet GitHub de Coria-server als scraper en beperkt dat verkeer
-onvoorspelbaar. Coria cachet geslaagde downloads, maar ook mislukte URL’s:
-die worden **niet opnieuw** geprobeerd — je krijgt meteen
-`failed to retrieve file`. Daardoor kan het ene bestand op raw “toevallig”
-blijven werken en het andere permanent falen.
+Laad de pagina waarvandaan je kwam opnieuw en open de speler nog eens. Lukt dat
+niet, draai dan `scripts\check.cmd` of `scripts\build.cmd` opnieuw zodat de
+fingerprints (`python scripts\fingerprint_coria_mxl.py`) en Hugo meelopen.
 
-De site zet de Coria-fetch-basis daarom op github.io
-(`data\coria-public-base.json`). `python scripts\probe_coria_fetch.py`
-controleert met een steekproef (mscz/mvsa/vsa) of Coria die host nog slikte.
+## `translation failed` of check weigert de `.mxl`
 
-Draai `scripts\check.cmd` of `scripts\build.cmd` opnieuw zodat fingerprints,
-probe en Hugo meelopen. Met `check --strict` faalt de check als de
-github.io-probe bij Coria faalt.
-
-`check` controleert ook dat Coria-`.mxl` geen verboden
-`source`+`encoding`-combinatie heeft (anders `translation failed`).
-
-Een nieuw zangstuk dat nog niet op branch `gh-pages` / Pages staat, opent in
-Coria pas na een `git push` (Coria kan de lokale Hugo-server niet bereiken; de
-probe vindt dan nog geen gepubliceerde canary).
-
-## Coria: `translation failed` of check weigert de `.mxl`
-
-Coria’s vertaler (`play_from_url`) kan op meer dan één MusicXML-vorm
-falen met dezelfde melding `translation failed`. In de bibliotheek zijn
-dit de bekende gevallen:
+De playback-`.mxl` moet aan een paar eisen voldoen (de check bewaakt ze; ze
+komen uit de tijd van Coria en vervallen met het afspeelbestand). Bekende
+gevallen:
 
 1. `<identification>` heeft zowel `<source>` als `<encoding>` —
    bronvermelding hoort in `miscellaneous-field name="bron"`.
@@ -133,7 +113,7 @@ Als de check `coria_notehead` meldt, of na een MuseScore-export opnieuw
 scripts\products.cmd --kinds mvsa --only-invalid
 ```
 
-(`products` vernieuwt daarna zelf de Coria-fingerprints voor **Oefenen**.)
+(`products` vernieuwt daarna zelf de fingerprints voor **Oefenen**.)
 
 Of producten opnieuw: `scripts\products.cmd --kinds mvsa,vsa`
 (voor de betreffende stukken). De `.mxl` moet uit `products --kinds mvsa` of `products --kinds vsa` komen (of handmatig bij

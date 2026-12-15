@@ -497,11 +497,8 @@ def test_products_post_zet_gebreken_stempels(monkeypatch) -> None:
     zoek.main = lambda _argv=None: 0
     fp = types.ModuleType("fingerprint_coria_mxl")
     fp.main = lambda: 0
-    probe = types.ModuleType("probe_coria_fetch")
-    probe.apply_probe = lambda warn_only=True: 0
     monkeypatch.setitem(sys.modules, "build_zoek_index", zoek)
     monkeypatch.setitem(sys.modules, "fingerprint_coria_mxl", fp)
-    monkeypatch.setitem(sys.modules, "probe_coria_fetch", probe)
 
     assert fix_mod._run_products_post(verbose=True) == 0
     assert calls == [gebreken.CATALOGUS_ROOT]
