@@ -17,12 +17,14 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import json
 import os
 import shutil
 import subprocess
 import tempfile
 from pathlib import Path
 
+import oefenspeler
 from index_md_pdf import _INLINE_VSA_FENCE, blok_als_vsa, export_inline_vsa_svg
 from sync_audio_products import KLANKEN_DIR
 from sync_vsa_products import playback_vsa_for_export
@@ -90,6 +92,12 @@ def export_oefenbestanden(key: str, body: str) -> None:
                 gemaakt.append(doel)
             for doel in gemaakt:
                 shutil.copyfile(doel, OUT / doel.name)
+            # Streepjes voor de oefenspeler (geen ramp als dat niet lukt).
+            gegevens = oefenspeler.vsa_gegevens_uit_tekst(blok_als_vsa(body), key)
+            if gegevens:
+                (OUT / f"{key}.json").write_text(
+                    json.dumps(gegevens, ensure_ascii=False), encoding="utf-8", newline="\n"
+                )
         finally:
             playback.cleanup()
 

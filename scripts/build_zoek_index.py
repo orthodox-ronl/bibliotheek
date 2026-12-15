@@ -449,6 +449,35 @@ def soort_toon_taal(ident: str, fm: dict[str, str]) -> tuple[str, str, list[str]
     return soort, toon, taal
 
 
+_OEFEN: dict[str, dict[str, str]] = {}
+
+
+def _oefen_per_map() -> dict[str, dict[str, str]]:
+    """Per uitvoeringsvorm de adressen voor de oefenspeler (uit static/oefenspeler/lijst.json).
+
+    Adressen zijn relatief aan de site-root (``/mxl/c/..``); het zoekvenster zet het
+    voorvoegsel van de tak erbij. Zonder lijst (nog niet gebouwd): geen oefenknop.
+    """
+    pad = REPO_ROOT / "static" / "oefenspeler" / "lijst.json"
+    try:
+        lijst = json.loads(pad.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    uit: dict[str, dict[str, str]] = {}
+    for stuk in lijst:
+        if not stuk.get("map"):
+            continue
+        d = {"url": "/" + stuk["url"].removeprefix("../")}
+        if stuk.get("translit"):
+            d["translit"] = "/" + stuk["translit"].removeprefix("../")
+        if stuk.get("partituur"):
+            d["partituur"] = "/" + stuk["partituur"].removeprefix("../")
+        if stuk.get("vsa"):
+            d["vsa"] = "/oefenspeler/" + stuk["vsa"]
+        uit[stuk["map"]] = d
+    return uit
+
+
 def _entry_for_leaf(
     leaf: Path, synonyms: dict[str, str], aliassen: dict[str, list[str]]
 ) -> dict | None:
@@ -512,6 +541,7 @@ def _entry_for_leaf(
         # Volledige gezongen tekst (regels zoals in .lyrics.txt) voor "Toon tekst".
         "tekst": plain,
         "audio": preferred_audio_url(leaf_dir, ident),
+        **({"oefen": _OEFEN[ident]} if ident in _OEFEN else {}),
     }
 
 
@@ -542,6 +572,8 @@ def main(argv: list[str] | None = None) -> int:
 
     handleiding_zoekindex.main([])
     synonyms = _load_synonyms()
+    _OEFEN.clear()
+    _OEFEN.update(_oefen_per_map())
     entries = build_entries(root)
     payload = {
         "generated_at": datetime.now(timezone.utc)

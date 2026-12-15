@@ -1,0 +1,163 @@
+{{- /* Alleen HTML, geen Hugo-code: scripts/oefenspeler.py leest dit bestand ook voor de proefserver. */ -}}
+<div id="oefenspeler">
+  <div class="os-kruimel"><a href="#" id="terug">Terug</a> / <span id="kruimel-cat"></span><h1 id="titel">Oefenspeler</h1></div>
+  <p id="vanaf" class="os-vanaf" hidden></p>
+  <p id="melding" role="alert" hidden></p>
+
+  <section id="kies-stuk" hidden>
+    <p class="os-eigen"><label><strong>Eigen muziekbestand oefenen</strong> (de naam eindigt op .mxl of .musicxml):<br>
+      <input type="file" id="bestand" accept=".mxl,.musicxml,.xml"></label></p>
+    <h2 class="os-lijstkop">Stukken die je hier kunt oefenen</h2>
+    <input type="search" id="zoek" placeholder="Zoeken op naam" aria-label="Zoeken op naam">
+    <ul id="stukken"></ul>
+  </section>
+
+  <section id="speler" hidden>
+    <div class="os-nav">
+      <button type="button" class="os-knop" id="m-stem" data-menu="p-stem" data-uitleg="mijnstem" aria-expanded="false">Oefenpartij</button>
+      <button type="button" class="os-knop" id="m-muziek" data-menu="p-muziek" data-uitleg="muziek" aria-expanded="false">Weergave</button>
+      <button type="button" class="os-knop" id="m-opties" data-menu="p-opties" data-uitleg="opties" aria-expanded="false">Afspelen</button>
+      <button type="button" class="os-knop os-vraag" id="uitlegknop" data-uitleg="uitlegknop" aria-pressed="false" aria-label="Uitleg bij de knoppen">?</button>
+
+      <div class="os-paneel" id="p-stem" role="dialog" aria-label="Oefenpartij" hidden>
+        <div class="os-rij" data-meerstemmig data-uitleg="stem"><span>Ik zing</span><span class="os-groep" id="stemmen" role="group" aria-label="Stem"></span></div>
+        <div class="os-stap os-breed" data-stap="verhouding" data-meerstemmig data-uitleg="verhouding"><span>Wie hoor ik het hardst?</span></div>
+        <label class="os-rij" data-uitleg="instrument"><span>Instrument</span><select data-s="klank"></select></label>
+        <div class="os-stap" data-stap="octaaf" data-uitleg="octaaf"><span>Octaaf</span></div>
+        <div class="os-stap" data-stap="stereo" data-uitleg="linksrechts"><span>Links-rechts</span></div>
+      </div>
+
+      <div class="os-paneel" id="p-muziek" role="dialog" aria-label="Weergave" hidden>
+        <div class="os-rij" data-meerstemmig><span class="os-groep" role="group" aria-label="Stemmen tonen">
+          <button type="button" class="os-knop" data-zicht="mijn" data-uitleg="zicht">Alleen mijn stem</button>
+          <button type="button" class="os-knop" data-zicht="alle" data-uitleg="zicht">Alle stemmen</button>
+        </span></div>
+        <div class="os-rij"><button type="button" class="os-knop" id="vsa" data-uitleg="vsa" data-niet="Voor dit stuk zijn er nog geen streepjes." aria-pressed="false">+Streepjes</button></div>
+        <p class="os-tussen">Tekst in andere letters</p>
+        <div class="os-rij"><span class="os-groep" role="group" aria-label="Tekst in andere letters">
+          <button type="button" class="os-knop" id="cyrl" data-uitleg="cyrl" data-niet="Dit stuk heeft geen Nederlandse tekst in Cyrillische letters." aria-pressed="false">Nls→Кирл</button>
+          <button type="button" class="os-knop" id="latn" data-uitleg="latn" data-niet="Dit stuk heeft geen Kerkslavische tekst in Latijnse letters." aria-pressed="false">Ксл→Latn</button>
+        </span></div>
+      </div>
+
+      <div class="os-paneel" id="p-opties" role="dialog" aria-label="Afspelen" hidden>
+        <div class="os-stap" data-stap="tempo" data-uitleg="tempo"><span>Tempo</span></div>
+        <div class="os-stap" data-stap="transpose" data-uitleg="toonhoogte"><span>Toonhoogte</span></div>
+        <p class="os-tussen">Volume</p>
+        <div class="os-stap" data-stap="volume" data-uitleg="volume"><span>Alles</span></div>
+        <div class="os-stap" data-stap="eigen" data-uitleg="volume"><span>Mijn stem</span></div>
+        <div class="os-stap" data-stap="anderen" data-meerstemmig data-uitleg="volume"><span>Andere</span></div>
+        <p class="os-tussen">Instrument</p>
+        <label class="os-rij" data-uitleg="instrument"><span>Mijn stem</span><select data-s="klank"></select></label>
+        <label class="os-rij" data-meerstemmig data-uitleg="instrument"><span>Andere</span><select data-s="klankAnderen"></select></label>
+        <div class="os-rij">
+          <button type="button" class="os-knop" id="herstel" data-uitleg="herstel">Standaard herstellen</button>
+          <button type="button" class="os-knop" id="handknop">Handleiding</button>
+        </div>
+      </div>
+    </div>
+    <div id="balk" data-uitleg-stil="balk"></div>
+    <div id="weg" aria-label="Weg door het stuk"></div>
+    <div class="os-schuif">
+      <button type="button" class="os-knop" id="vorige" data-uitleg="plek" aria-label="Vorige maat">&lsaquo;</button>
+      <input type="range" id="plek" min="0" max="1" step="0.01" value="0" aria-label="Plaats in het stuk">
+      <button type="button" class="os-knop" id="volgende" data-uitleg="plek" aria-label="Volgende maat">&rsaquo;</button>
+    </div>
+    <div class="os-knoppen">
+      <span class="os-groep">
+        <button type="button" class="os-knop" id="start" data-uitleg="start">Start</button>
+        <button type="button" class="os-knop" id="begin" data-uitleg="begin">Naar begin</button>
+      </span>
+      <span class="os-groep">
+        <button type="button" class="os-knop" id="merk" data-uitleg="merk">Markeer</button>
+        <button type="button" class="os-knop" id="naar-merk" data-uitleg="naarmerk" disabled>Naar markering</button>
+        <button type="button" class="os-knop" id="wis-merk" data-uitleg="wismerk" aria-label="Markering wissen" hidden>&times;</button>
+      </span>
+      <span class="os-groep">
+        <button type="button" class="os-knop" id="demp" data-uitleg="demp" aria-pressed="false">Mijn stem dempen</button>
+        <button type="button" class="os-knop" id="demp-anderen" data-meerstemmig data-uitleg="dempanderen" aria-pressed="false">Andere stemmen dempen</button>
+      </span>
+    </div>
+    <div id="handleiding" hidden>
+      <h2>Zo gebruik je de oefenspeler</h2>
+      <p>Kies eerst bij 'Oefenpartij' wat je zingt. Druk dan op 'Start' en zing mee. De noot en de lettergreep die klinken, lichten op.</p>
+      <h3 id="uitleg-mijnstem">De knop 'Oefenpartij'</h3>
+      <p>Hier kies je wat je zelf zingt, en hoe je dat hoort.</p>
+      <h3 id="uitleg-stem">Ik zing</h3>
+      <p>Kies je eigen stem. Die wordt blauw.</p>
+      <p>Zijn het de vier gewone stemmen, dan zie je letters: S (sopraan), A (alt), T (tenor) en B (bas). Heeft een stuk andere of meer stemmen, dan staan hun namen er. Je kunt ook tijdens het afspelen wisselen. De speler onthoudt je keuze.</p>
+      <h3 id="uitleg-verhouding">Wie hoor ik het hardst?</h3>
+      <p>Met + hoor je jezelf harder, met − hoor je de anderen harder.</p>
+      <p>Helemaal naar + klinkt alleen jouw stem. Helemaal naar − klinken alleen de anderen: dan zing je zelf jouw stem erbij.</p>
+      <h3 id="uitleg-octaaf">Octaaf</h3>
+      <p>Laat jouw stem hoger of lager klinken: dezelfde noten, een heel stuk hoger of lager.</p>
+      <p>Handig als de noten niet in je bereik liggen, bijvoorbeeld een man die de melodie van de sopraan meezingt.</p>
+      <h3 id="uitleg-linksrechts">Links-rechts</h3>
+      <p>Zet jouw stem meer in je linker- of rechteroor.</p>
+      <p>Vooral handig met een koptelefoon: zo hoor je jouw stem apart van de andere.</p>
+      <h3 id="uitleg-muziek">De knop 'Weergave'</h3>
+      <p>Hier kies je wat je op het scherm ziet.</p>
+      <h3 id="uitleg-zicht">Alleen mijn stem of alle stemmen</h3>
+      <p>Toont alleen jouw noten, of die van iedereen.</p>
+      <p>Onder de knop 'Alle stemmen' staan alle stemmen onder elkaar, zoals op papier. Bij vier stemmen delen sopraan en alt één notenbalk, en tenor en bas ook. Jouw stem is blauw, de andere zijn grijs. Aan het geluid verandert niets.</p>
+      <h3 id="uitleg-vsa">+Streepjes</h3>
+      <p>Zet de streepjes van de streepjes-notatie bij de woorden.</p>
+      <p>Een streepje boven een lettergreep zegt of de toon omhoog gaat, omlaag gaat of gelijk blijft. Een rood streepje eronder zegt dat je die lettergreep langer aanhoudt. Is de knop doorgestreept, dan zijn er voor dit stuk nog geen streepjes.</p>
+      <h3 id="uitleg-cyrl">Nls→Кирл</h3>
+      <p>Zet onder de Nederlandse woorden dezelfde klanken in Cyrillische letters (de letters van het Kerkslavisch).</p>
+      <p>Voor wie dat gemakkelijker leest. Het is geen vertaling: de woorden blijven Nederlands. Een doorgestreepte knop betekent dat dit stuk die regel niet heeft.</p>
+      <h3 id="uitleg-latn">Ксл→Latn</h3>
+      <p>Zet onder de Kerkslavische woorden dezelfde klanken in gewone letters.</p>
+      <p>Voor wie geen Cyrillisch leest. Het is geen vertaling: de woorden blijven Kerkslavisch. Een doorgestreepte knop betekent dat dit stuk die regel niet heeft.</p>
+      <h3 id="uitleg-opties">De knop 'Afspelen'</h3>
+      <p>Hier kies je hoe snel, hoe hoog, hoe hard en met welk instrument het klinkt.</p>
+      <p>Wat je kiest, blijft op dit apparaat bewaard.</p>
+      <h3 id="uitleg-tempo">Tempo</h3>
+      <p>Sneller of langzamer. Bij 100% klinkt het stuk zoals bedoeld.</p>
+      <h3 id="uitleg-toonhoogte">Toonhoogte</h3>
+      <p>Alles hoger of lager, in kleine stapjes.</p>
+      <p>Een stapje van een halve toon is de afstand tussen twee toetsen die naast elkaar liggen op een piano.</p>
+      <h3 id="uitleg-volume">Volume</h3>
+      <p>Harder of zachter: alles, jouw stem of de andere stemmen.</p>
+      <h3 id="uitleg-instrument">Instrument</h3>
+      <p>Kies hoe jouw stem en de andere stemmen klinken.</p>
+      <p>Jouw stem krijgt vanzelf een andere klank dan de andere, zodat je hem er goed uit hoort. Je kunt ze ook hetzelfde maken.</p>
+      <h3 id="uitleg-herstel">Standaard herstellen</h3>
+      <p>Zet alles bij 'Afspelen' weer zoals het in het begin was.</p>
+      <h3 id="uitleg-uitlegknop">? (uitleg)</h3>
+      <p>Tik eerst op ? en daarna op een knop om te lezen wat die doet.</p>
+      <p>Handig op telefoon en tablet. Met een muis kun je ook gewoon even boven een knop blijven staan.</p>
+      <h3 id="uitleg-balk">Notenbalk</h3>
+      <p>Tik op een plek in de noten om daar verder te gaan.</p>
+      <p>De noot en de lettergreep die klinken, lichten op. Is een regel uit, dan schuift het beeld vanzelf een regel op.</p>
+      <h3 id="uitleg-tekens">Tekens in de noten</h3>
+      <p>De speler laat horen wat er in de noten staat.</p>
+      <p>Hard en zacht: ppp is heel zacht, mf gewoon, fff heel hard. Een vork die opengaat (of "cresc.") betekent steeds harder, een vork die dichtgaat (of "dim.") steeds zachter. "rit." is langzamer worden, "accel." sneller, "a tempo" weer gewoon. Een oogje met een punt (orgelpunt) houd je langer aan. Een komma is ademhalen, // is even stil. Een punt bij een noot: kort. Een streepje: helemaal uitzingen. &gt; of ^: met nadruk. 3× bij een herhaling: drie keer zingen.</p>
+      <h3 id="uitleg-weg">De vakjes onder de noten</h3>
+      <p>Laten zien in welke volgorde je de maten zingt. Tik op een vakje om daar te oefenen.</p>
+      <p>Sommige stukken springen: je zingt een deel nog een keer, of je gaat ergens anders verder. De vakjes staan in de volgorde waarin je zingt; de maatnummers zijn die van de noten op het scherm. In de noten staat dat zo: D.S. = terug naar het teken (een soort S), D.C. = terug naar het begin, Fine = hier eindig je.</p>
+      <h3 id="uitleg-plek">Schuifbalk en ‹ ›</h3>
+      <p>Schuif naar een andere plek. Met ‹ en › ga je een maat terug of vooruit.</p>
+      <h3 id="uitleg-start">Start en Stop</h3>
+      <p>Begint te spelen vanaf de plek waar je bent, of stopt.</p>
+      <p>Op een computer: toets Enter (Esc stopt).</p>
+      <h3 id="uitleg-begin">Naar begin</h3>
+      <p>Gaat terug naar het begin van het stuk.</p>
+      <p>Op een computer: toets Home.</p>
+      <h3 id="uitleg-merk">Markeer</h3>
+      <p>Zet een vlaggetje bij de noot waar je nu bent.</p>
+      <p>Met 'Naar markering' oefen je dat stukje nog eens. Nog eens op 'Markeer' verplaatst het vlaggetje. Op een computer: toets m.</p>
+      <h3 id="uitleg-naarmerk">Naar markering</h3>
+      <p>Springt naar het vlaggetje.</p>
+      <p>Op een computer: toets b.</p>
+      <h3 id="uitleg-wismerk">Vlaggetje weghalen (×)</h3>
+      <p>Haalt het vlaggetje weg. Je kunt ook op het vlaggetje zelf tikken.</p>
+      <h3 id="uitleg-demp">Mijn stem dempen</h3>
+      <p>Zet jouw stem uit, om te horen of je het al zelf kunt.</p>
+      <p>Houd de knop daarna even ingedrukt om kort mee te luisteren. Op een computer: toets s.</p>
+      <h3 id="uitleg-dempanderen">Andere stemmen dempen</h3>
+      <p>Zet de andere stemmen uit, zodat je alleen jouw stem hoort.</p>
+    </div>
+    <p class="os-bron" id="bron"></p>
+  </section>
+</div>
