@@ -213,7 +213,7 @@ KNOPPEN: tuple[Knop, ...] = (
     Knop(
         "oefenspeler",
         "Oefenspeler (kiezen, menu's, afspelen, markeren, instellen)",
-        "/oefenspeler/ (bereikt via ♪ Oefenen)",
+        "Catalogus > Speciaal > Oefenspeler; /oefenspeler/ (via ♪ Oefenen en het zoekvenster)",
         "#oefenspeler button, #oefenspeler input, #oefenspeler select",
         ("test_oefenspeler.py::test_lijst_zoeken_en_stuk_openen",
          "test_oefenspeler.py::test_stuk_openen_vanuit_het_oefenmenu",

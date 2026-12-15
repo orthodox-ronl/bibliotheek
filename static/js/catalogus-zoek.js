@@ -192,6 +192,15 @@
     return baseNorm + path;
   }
 
+  /** Adres van de oefenspeler voor dit stuk (leeg als het stuk geen MusicXML heeft). */
+  function oefenHref(root, e) {
+    if (!e.oefen || !e.oefen.url) return "";
+    const delen = ["url=" + encodeURIComponent(resolveUrl(root, e.oefen.url))];
+    if (e.oefen.translit) delen.push("translit=" + encodeURIComponent(resolveUrl(root, e.oefen.translit)));
+    if (e.oefen.vsa) delen.push("vsa=" + encodeURIComponent(resolveUrl(root, e.oefen.vsa)));
+    return resolveUrl(root, "/oefenspeler/") + "?" + delen.join("&");
+  }
+
   function biebShortcode(id) {
     return "{{< bieb id=\"" + id + "\" />}}";
   }
@@ -568,6 +577,12 @@
         rateControlHtml() +
         "</span>"
       : '<span class="catalogus-zoek-play catalogus-zoek-play--empty" aria-hidden="true"></span>';
+    const oefenUrl = oefenHref(root, e);
+    const oefen = oefenUrl
+      ? '<a class="catalogus-zoek-oefen" href="' +
+        escapeAttr(oefenUrl) +
+        '" title="Oefenen in de oefenspeler">Oefen</a>'
+      : "";
     const uv = String(e.id || "").split("/")[2] || "";
     const titel = compact ? (e.linkTitle && e.linkTitle !== e.variantTitle ? e.linkTitle : uv) : displayTitle(e);
     return (
@@ -583,6 +598,7 @@
       tekstHtml(e) +
       '<div class="catalogus-zoek-id-rij">' +
       audio +
+      oefen +
       '<button type="button" class="catalogus-zoek-id" data-id="' +
       escapeAttr(e.id) +
       '" title="Kopieer bieb-shortcode">' +

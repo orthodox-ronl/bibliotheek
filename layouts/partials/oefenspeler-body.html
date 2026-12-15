@@ -1,14 +1,14 @@
 {{- /* Alleen HTML, geen Hugo-code: scripts/oefenspeler.py leest dit bestand ook voor de proefserver. */ -}}
 <div id="oefenspeler">
-  <p class="os-kruimel"><a href="#" id="terug">Terug</a> / <h1 id="titel">Oefenspeler</h1></p>
+  <div class="os-kruimel"><a href="#" id="terug">Terug</a> / <h1 id="titel">Oefenspeler</h1></div>
   <p id="melding" role="alert" hidden></p>
 
   <section id="kies-stuk" hidden>
-    <p>Kies een stuk:</p>
+    <p class="os-eigen"><label><strong>Eigen muziekbestand oefenen</strong> (de naam eindigt op .mxl of .musicxml):<br>
+      <input type="file" id="bestand" accept=".mxl,.musicxml,.xml"></label></p>
+    <h2 class="os-lijstkop">Stukken die je hier kunt oefenen</h2>
     <input type="search" id="zoek" placeholder="Zoeken op naam" aria-label="Zoeken op naam">
     <ul id="stukken"></ul>
-    <p><label>Of open zelf een muziekbestand (de naam eindigt op .mxl of .musicxml):<br>
-      <input type="file" id="bestand" accept=".mxl,.musicxml,.xml"></label></p>
   </section>
 
   <section id="speler" hidden>

@@ -46,7 +46,7 @@ def schrijf(mapping: dict[str, str], root: Path = ROOT, uit: Path | None = None)
         if per_map.count(p.parent) == 1:
             naam = naam.split(" (")[0]
         url = mapping[_sleutel(p, root)]
-        stuk = {"naam": naam, "url": f"../{url}"}
+        stuk = {"naam": naam, "url": f"../{url}", "map": p.parent.relative_to(bron).as_posix()}
         translit = p.with_name(f"{p.stem}.translit{p.suffix}")
         if translit.is_file() and _sleutel(translit, root) in mapping:
             stuk["translit"] = f"../{mapping[_sleutel(translit, root)]}"
