@@ -120,23 +120,23 @@
 .os-knop .i-stop { display: none; }
 .os-knop[aria-pressed="true"] .i-play { display: none; }
 .os-knop[aria-pressed="true"] .i-stop { display: inline-block; }
-.os-wis { padding: 6px 8px; font-size: 1.1rem; }
 .os-mute { display: inline-flex; align-items: center; gap: 4px; margin-left: 4px; }
-.os-label { font-size: 14px; color: #444; }
-@media (max-width: 420px) {
+.os-label { color: #444; }
+@media (max-width: 479px) {
   .os-knoppen { gap: 4px; }
   .os-knoppen .os-knop { padding: 6px 7px; font-size: 13px; min-height: 36px; }
   .os-ico { width: 16px; height: 16px; }
   .os-ico-breed { width: 26px; }
-  .os-wis { padding: 6px 6px; }
   .os-mute { margin-left: 0; gap: 3px; }
   .os-label { font-size: 13px; }
+  .os-knoppen .os-knop:not([data-k^="demp"]) { padding-left: 5px; padding-right: 5px; }
 }
-@media (max-width: 340px) {
+@media (max-width: 359px) {
   .os-knoppen { gap: 3px; }
   .os-knoppen .os-knop { padding: 6px 5px; font-size: 12px; }
   .os-ico-breed { width: 24px; }
   .os-label { font-size: 12px; }
+  .os-knoppen .os-knop:not([data-k^="demp"]) { padding-left: 4px; padding-right: 4px; }
 }
 
 /* Notenbalk uit de SVG van de eigen muziekrenderer (zoals op de site). */
