@@ -216,10 +216,13 @@ def test_menus_en_knoppen_van_de_speler(bezoeker):
     p.click("#volgende")
     p.click("#vorige")
     p.eval_on_selector("#plek", "e => { e.value = 0.4; e.dispatchEvent(new Event('input', {bubbles: true})); }")
+    assert p.is_disabled("#wis-merk")
     p.click("#merk")
     assert p.is_enabled("#naar-merk")
     p.click("#naar-merk")
     p.click("#wis-merk")
+    assert p.is_disabled("#wis-merk")
+    assert p.is_disabled("#naar-merk")
     p.click("#begin")
     p.click("#demp")
     assert p.get_attribute("#demp", "aria-pressed") == "true"

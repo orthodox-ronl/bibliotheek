@@ -580,7 +580,7 @@
 
   function toonMerk() {
     zet("naar-merk", function (b) { b.disabled = merk === null; });
-    zet("wis-merk", function (b) { b.hidden = merk === null; });
+    zet("wis-merk", function (b) { b.disabled = merk === null; });
     if (!balk) return;
     var p = merk === null ? null : plan.plaats(merk + 0.001);
     balk.markeer(p && [p.maat, p.binnen]);
