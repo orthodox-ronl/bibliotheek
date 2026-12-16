@@ -13,7 +13,7 @@ mscz:
   doc: formats/mscz
 mxl:
   naam: ".mxl"
-  uitleg: "Gecomprimeerde MusicXML, het uitwisselformaat voor notatie. De bibliotheek gebruikt het voor Coria (oefenen en meezingen met aparte stemmen) en als brug tussen programma's."
+  uitleg: "Gecomprimeerde MusicXML, het uitwisselformaat voor notatie. De bibliotheek gebruikt het voor de oefenspeler (oefenen en meezingen met aparte stemmen) en als brug tussen programma's."
   doc: formats/mxl
 musicxml:
   naam: ".musicxml"
@@ -25,7 +25,7 @@ score-ir:
   doc: formats/score-ir
 from-ir:
   naam: ".from-ir.musicxml"
-  uitleg: "MusicXML die uit Score-IR is gemaakt, alleen bedoeld voor de schermweergave (OSMD). Niet voor Coria en niet om in te bewerken."
+  uitleg: "MusicXML die uit Score-IR is gemaakt, alleen bedoeld voor de schermweergave (OSMD). Niet om in te bewerken."
   doc: formats/from-ir
 svg:
   naam: ".svg"
@@ -45,7 +45,7 @@ pdf:
   doc: reference/cli/pdf
 mp3:
   naam: ".mp3"
-  uitleg: "Een kort beluisterbestand (preview) van een uitvoeringsvorm, om de klank te horen. Niet bedoeld om stem voor stem mee te oefenen: dat doet Coria."
+  uitleg: "Een kort beluisterbestand (preview) van een uitvoeringsvorm, om de klank te horen. Niet bedoeld om stem voor stem mee te oefenen: dat doet de oefenspeler."
   doc: formats/audio
 ogg:
   naam: ".ogg"

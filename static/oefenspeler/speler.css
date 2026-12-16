@@ -107,3 +107,49 @@
 .os-vanaf { margin: 0 0 8px; font-size: 0.95em; color: #555; }
 .os-zoekplek { margin: 0; }
 #kruimel-cat a { font-weight: 400; }
+
+/* de knoppenreeks (boven en onder de noten): klein, symbolen, altijd op een regel */
+.os-knoppen { flex-wrap: nowrap; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.os-knoppen::-webkit-scrollbar { display: none; }
+.os-boven { margin: 0 0 8px; }
+.os-onder { margin: 4px 0 0; }
+.os-knoppen .os-knop { padding: 6px 10px; min-height: 38px; line-height: 1.2; white-space: nowrap; flex: 0 0 auto; }
+.os-knoppen .os-groep, .os-knoppen .os-mute { flex: 0 0 auto; }
+.os-ico { width: 18px; height: 18px; fill: currentColor; vertical-align: middle; display: inline-block; }
+.os-ico-breed { width: 30px; }
+.os-knop .i-stop { display: none; }
+.os-knop[aria-pressed="true"] .i-play { display: none; }
+.os-knop[aria-pressed="true"] .i-stop { display: inline-block; }
+.os-mute { display: inline-flex; align-items: center; gap: 4px; margin-left: 4px; }
+.os-label { color: #444; }
+@media (max-width: 479px) {
+  .os-knoppen { gap: 4px; }
+  .os-knoppen .os-knop { padding: 6px 7px; font-size: 13px; min-height: 36px; }
+  .os-ico { width: 16px; height: 16px; }
+  .os-ico-breed { width: 26px; }
+  .os-mute { margin-left: 0; gap: 3px; }
+  .os-label { font-size: 13px; }
+  .os-knoppen .os-knop:not([data-k^="demp"]) { padding-left: 5px; padding-right: 5px; }
+}
+@media (max-width: 359px) {
+  .os-knoppen { gap: 3px; }
+  .os-knoppen .os-knop { padding: 6px 5px; font-size: 12px; }
+  .os-ico-breed { width: 24px; }
+  .os-label { font-size: 12px; }
+  .os-knoppen .os-knop:not([data-k^="demp"]) { padding-left: 4px; padding-right: 4px; }
+}
+
+/* Notenbalk uit de SVG van de eigen muziekrenderer (zoals op de site). */
+#balk { overflow: auto; }
+#balk svg.obs { display: block; max-width: none; background: #fff; }
+.obs g.note { cursor: pointer; }
+.obs .ob-mijn .notehead, .obs .ob-mijn .dot, .obs .ob-mijn .accidental { fill: #0b5bd3; }
+.obs .ob-ander .notehead, .obs .ob-ander .dot, .obs .ob-ander .accidental { fill: #9a9a9a; }
+.obs line.stem[data-voice] { stroke: #9a9a9a; }
+.obs g.note.ob-mijn.ob-nu .notehead, .obs g.note.ob-mijn.ob-nu .dot, .obs g.note.ob-mijn.ob-nu .accidental { fill: #e8590c; }
+.obs g.note.ob-ander.ob-nu .notehead, .obs g.note.ob-ander.ob-nu .dot, .obs g.note.ob-ander.ob-nu .accidental { fill: #555; }
+.obs line.stem.ob-nu { stroke: #e8590c; }
+.obs text.lyric.ob-nu { fill: #e8590c; font-weight: 700; }
+.obs .ob-vlag line { stroke: #1e8449; stroke-width: 2; stroke-dasharray: 8 6; }
+.obs .ob-vlag path { fill: #1e8449; }
+.obs .ob-vlag .ob-raak { fill: transparent; cursor: pointer; }

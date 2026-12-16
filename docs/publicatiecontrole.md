@@ -128,7 +128,7 @@ bestaan”. Opties:
 `--reasons`, `-v` / `--verbose` (standaard beknopte log + eind-samenvatting
 bij fouten; zonder verbose krijgt de tooling `--quiet`). Na een geslaagde
 run (niet `--dry-run`) vernieuwt `products.cmd` ook de Coria-fingerprints
-(`fingerprint_coria_mxl.py`) voor **Oefenen** (tip-icoon **♪**).
+(`fingerprint_musicxml.py`) voor **Oefenen** (tip-icoon **♪**).
 
 ### Architectuur (orthogonaal)
 

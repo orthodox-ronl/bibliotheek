@@ -1,11 +1,12 @@
-"""Coria-``.vsa.mxl``, muziek-``.vsa.svg`` (+ translit) en schets-``.vsa.mvsa`` bij ``.vsa``.
+"""Partituurversie ``.vsa.from-ir.musicxml``, muziek-``.vsa.svg`` (+ translit) en schets-``.vsa.mvsa`` bij ``.vsa``.
 
-Siblings: ``{stam}.vsa.mxl`` (Coria / Oefenen; **verplicht** bij elke ``.vsa``),
+Siblings: ``{stam}.vsa.from-ir.musicxml`` (de eenstemmige partituurversie voor
+speler en mp3; **verplicht** bij elke ``.vsa``),
 ``{stam}.vsa.svg`` (scherm), optioneel translit-SVG’s (§5a),
 en via ``vsa mvsa`` (T1–T7) ``{stam}.vsa.mvsa``. De afgeleide ``.vsa.mvsa``
-krijgt wél zijn eigen (meerstemmige) Coria-MXL; Oefenen toont die voor de
-mono-``.vsa.mxl``. Na schrijven of aanwezigheid van die MVSA cascade:
-mvsa-notatieproducten (incl. MXL) + lyrics + preview-mp3 alsof de ``.vsa.mvsa`` de bron is.
+krijgt zijn eigen (meerstemmige) partituurversie; Oefenen toont die voor de
+eenstemmige. Na schrijven of aanwezigheid van die MVSA cascade:
+mvsa-notatieproducten + lyrics + preview-mp3 alsof de ``.vsa.mvsa`` de bron is.
 
 Templatekeuze: VSA-tooling T1 (`formule:` / soort+toon / bestaande MVSA).
 Geen default-template → soft skip van ``.vsa.mvsa`` (alleen ``--verbose``);
@@ -25,7 +26,7 @@ from pathlib import Path
 from typing import Literal, Sequence
 
 from cli_style import detail
-from coria_mxl import load_score_xml, require_no_spaces, write_mxl
+from score_filenames import require_no_spaces
 from product_kind import (
     DEFAULT_ROOT,
     REPO_ROOT,
@@ -38,15 +39,15 @@ from product_meta import (
     FIELD_SOURCE_SHA,
     GENERATOR_VSA_PDF,
     SOURCE_KIND_VSA,
-    read_mxl_stamp,
+    read_from_ir_musicxml_stamp,
     read_pdf_stamp,
     read_svg_stamp,
-    set_mxl_identification_source,
     source_sha256,
     stamp_pdf,
     utc_now_iso,
 )
-from product_regen import RegenPolicy, mxl_contract_ok, need_regen
+import oud_afspeelbestand
+from product_regen import RegenPolicy, need_regen
 from score_filenames import is_afgeleide_vsa
 from street_consumer_stamps import restamp_after_street_products
 from street_meta import stamp_ok_or_meta, write_products_meta
@@ -87,9 +88,9 @@ def folder_is_handmatig(folder: Path) -> bool:
     return _fm_bool(text, "manueel") or _fm_bool(text, "manual")
 
 
-def product_path_for_vsa(vsa: Path) -> Path:
-    """``naam.vsa`` → ``naam.vsa.mxl`` (Coria-playback; verplicht product)."""
-    return vsa.with_suffix(".vsa.mxl")
+def product_from_ir_for_vsa(vsa: Path) -> Path:
+    """``naam.vsa`` → ``naam.vsa.from-ir.musicxml`` (partituurversie; verplicht product)."""
+    return vsa.with_suffix(".vsa.from-ir.musicxml")
 
 
 def product_pdf_for_vsa(vsa: Path) -> Path:
@@ -158,10 +159,10 @@ def playback_vsa_for_export(canonical: Path) -> PlaybackVsaSource:
     return PlaybackVsaSource(path=tmp_path, _temp=tmp_path)
 
 
-def _stamp_ok_mxl(mxl: Path, source_hash: str) -> bool:
-    if not mxl.is_file():
+def _stamp_ok_from_ir(path: Path, source_hash: str) -> bool:
+    if not path.is_file():
         return False
-    stamp = read_mxl_stamp(mxl)
+    stamp = read_from_ir_musicxml_stamp(path)
     kind = stamp.get(FIELD_SOURCE_KIND, "")
     if kind and kind != SOURCE_KIND_VSA:
         return False
@@ -234,7 +235,7 @@ def classify_vsa_mvsa_template(vsa: Path) -> tuple[TemplateDecision, str | None]
 
 
 def is_stale_pair(vsa: Path) -> tuple[bool, bool, bool]:
-    """``(need_mxl, need_mvsa, need_svg)`` — product-PDF is geen sync-slot."""
+    """``(need_from_ir, need_mvsa, need_svg)`` — product-PDF is geen sync-slot."""
     digest = source_sha256(vsa)
     mvsa = product_mvsa_for_vsa(vsa)
     try:
@@ -249,44 +250,32 @@ def is_stale_pair(vsa: Path) -> tuple[bool, bool, bool]:
             stamp_ok=mvsa.is_file(),
         )
     return (
-        not _stamp_ok_mxl(product_path_for_vsa(vsa), digest),
+        not _stamp_ok_from_ir(product_from_ir_for_vsa(vsa), digest),
         need_mvsa,
         not _stamp_ok_svg(product_svg_for_vsa(vsa), digest),
     )
 
 
-def _run_vsa_mxl(vsa: Path) -> None:
-    """Coria-``.vsa.mxl`` via ``vsa mxl --syllabify`` (sibling-pad)."""
-    mxl = product_path_for_vsa(vsa)
-    cmd = [
-        sys.executable,
-        "-m",
-        "vsa.cli",
-        "mxl",
-        "--syllabify",
-        str(vsa),
-        "-o",
-        str(mxl),
-    ]
+def _run_vsa_from_ir(vsa: Path) -> None:
+    """Partituurversie ``.vsa.from-ir.musicxml`` via ``vsa score-ir --musicxml``."""
     from cli_style import check_call
 
-    check_call(cmd, cwd=str(REPO_ROOT))
-    if not mxl.is_file():
-        raise RuntimeError(f"MXL ontbreekt na vsa mxl: {mxl}")
-
-
-def _apply_bron_identification(vsa: Path, mxl: Path) -> bool:
-    """Zet Coria-bron in MXL indien bekend; True als het bestand is gewijzigd."""
-    from vsa_bron import bron_uitgangspunt_from_file
-
-    bron = bron_uitgangspunt_from_file(vsa)
-    if not bron:
-        return False
-    require_no_spaces(mxl)
-    root = load_score_xml(mxl)
-    set_mxl_identification_source(root, bron)
-    write_mxl(mxl, root)
-    return True
+    from_ir = product_from_ir_for_vsa(vsa)
+    with tempfile.TemporaryDirectory(prefix="score-ir-") as tmp:
+        cmd = [
+            sys.executable,
+            "-m",
+            "vsa.cli",
+            "score-ir",
+            str(vsa),
+            "-o",
+            str(Path(tmp) / "tussen.score-ir.json"),
+            "--musicxml",
+            str(from_ir),
+        ]
+        check_call(cmd, cwd=str(REPO_ROOT))
+    if not from_ir.is_file():
+        raise RuntimeError(f"from-ir ontbreekt na vsa score-ir: {from_ir}")
 
 
 def _run_vsa_svg(vsa: Path) -> None:
@@ -514,7 +503,7 @@ def sync_one(
     vsa: Path,
     *,
     dry_run: bool,
-    do_mxl: bool = True,
+    do_from_ir: bool = True,
     do_pdf: bool = False,
     do_svg: bool = True,
     do_translit_svg: bool = False,
@@ -526,14 +515,14 @@ def sync_one(
     rel = rel_for_log(vsa, repo_root=REPO_ROOT)
     source_hash = source_sha256(vsa)
     generated_at = utc_now_iso()
-    mxl = product_path_for_vsa(vsa)
+    from_ir = product_from_ir_for_vsa(vsa)
     pdf = product_pdf_for_vsa(vsa)
     svg = product_svg_for_vsa(vsa)
     mvsa = product_mvsa_for_vsa(vsa)
     # Na bron-SVG-export altijd translit meenemen; anders alleen als stale.
     want_translit = do_translit_svg or do_svg
-    if do_mxl:
-        detail(f"  EXP  {rel} -> vsa mxl (--syllabify)")
+    if do_from_ir:
+        detail(f"  EXP  {rel} -> vsa score-ir --musicxml (from-ir)")
     if do_svg:
         detail(f"  EXP  {rel} -> vsa svg")
     if do_mvsa:
@@ -549,10 +538,9 @@ def sync_one(
 
     meta_products: dict[str, Path] = {}
     regenerated_mvsa = False
-    if do_mxl:
-        _run_vsa_mxl(vsa)
-        _apply_bron_identification(vsa, mxl)
-        meta_products["mxl"] = mxl
+    if do_from_ir:
+        _run_vsa_from_ir(vsa)
+        meta_products["from-ir"] = from_ir
     if do_svg:
         _run_vsa_svg(vsa)
         meta_products["svg"] = svg
@@ -601,18 +589,12 @@ class VsaKind:
 
     def slots_for(self, source: Path, policy: RegenPolicy) -> list[ProductSlot]:
         digest = source_sha256(source)
-        mxl = product_path_for_vsa(source)
+        from_ir = product_from_ir_for_vsa(source)
         svg = product_svg_for_vsa(source)
-        mxl_exists = mxl.is_file()
-        contract = (
-            mxl_contract_ok(mxl, profile="mono")
-            if policy.invalid and mxl_exists
-            else None
-        )
-        mxl_stamp = stamp_ok_or_meta(
+        from_ir_stamp = stamp_ok_or_meta(
             source,
-            required_keys={"mxl"},
-            stamp_ok=_stamp_ok_mxl(mxl, digest),
+            required_keys={"from-ir"},
+            stamp_ok=_stamp_ok_from_ir(from_ir, digest),
         )
         svg_stamp = stamp_ok_or_meta(
             source,
@@ -621,10 +603,10 @@ class VsaKind:
         )
         slots = [
             ProductSlot(
-                path=mxl,
-                exists=mxl_exists,
-                stamp_ok=mxl_stamp,
-                contract_ok=contract,
+                path=from_ir,
+                exists=from_ir.is_file(),
+                stamp_ok=from_ir_stamp,
+                contract_ok=None,
                 needs_musescore=False,
             ),
             ProductSlot(
@@ -643,9 +625,7 @@ class VsaKind:
                 ProductSlot(
                     path=first,
                     exists=fresh
-                    or all(
-                        product_translit_svg(source, m).is_file() for m in modi
-                    ),
+                    or all(product_translit_svg(source, m).is_file() for m in modi),
                     stamp_ok=fresh,
                     contract_ok=None,
                     needs_musescore=False,
@@ -658,8 +638,7 @@ class VsaKind:
             decision = "hard"
         if decision == "soft_skip":
             detail(
-                f"geen default-template voor {source.name}; "
-                ".vsa.mvsa overgeslagen (T1)"
+                f"geen default-template voor {source.name}; .vsa.mvsa overgeslagen (T1)"
             )
         else:
             meta_ok = stamp_ok_or_meta(
@@ -680,10 +659,26 @@ class VsaKind:
                     needs_musescore=False,
                 )
             )
+        if oud_afspeelbestand.bestanden(source):
+            # Laatste slot: het oude afspeelbestand moet weg (nooit "vers").
+            slots.append(
+                ProductSlot(
+                    path=oud_afspeelbestand.bestanden(source)[0],
+                    exists=True,
+                    stamp_ok=False,
+                    contract_ok=None,
+                    needs_musescore=False,
+                )
+            )
         return slots
 
     def sync(self, source: Path, *, need: Sequence[bool], dry_run: bool) -> None:
-        need_mxl = bool(need[0]) if len(need) > 0 else False
+        need = list(need)
+        if oud_afspeelbestand.bestanden(source):
+            # Het laatste slot is het oude afspeelbestand (zie slots_for).
+            if need.pop():
+                oud_afspeelbestand.verwijder(source, dry_run=dry_run)
+        need_from_ir = bool(need[0]) if len(need) > 0 else False
         need_svg = bool(need[1]) if len(need) > 1 else False
         idx = 2
         need_translit = False
@@ -708,11 +703,11 @@ class VsaKind:
             stamp_ok=mvsa_path.is_file(),
         )
         cascade = has_mvsa_slot and (need_mvsa_slot or mvsa_path.is_file())
-        if need_mxl or need_svg or need_translit or need_mvsa_slot or cascade:
+        if need_from_ir or need_svg or need_translit or need_mvsa_slot or cascade:
             sync_one(
                 source,
                 dry_run=dry_run,
-                do_mxl=need_mxl,
+                do_from_ir=need_from_ir,
                 do_pdf=False,
                 do_svg=need_svg,
                 do_translit_svg=need_translit,
@@ -729,9 +724,9 @@ def main(argv: list[str] | None = None) -> int:
         KIND,
         argv,
         description=(
-            "Exporteer stale Coria-.vsa.mxl, muziek-.vsa.svg (+ translit) en "
-            "schets-.vsa.mvsa vanuit bibliotheek-.vsa (T1); cascade "
-            "mvsa-producten (incl. MXL). Geen A4-product-PDF (blad = "
+            "Exporteer stale .vsa.from-ir.musicxml, muziek-.vsa.svg (+ translit) "
+            "en schets-.vsa.mvsa vanuit bibliotheek-.vsa (T1); cascade "
+            "mvsa-producten. Geen A4-product-PDF (blad = "
             "index.md.pdf)."
         ),
         default_root=DEFAULT_ROOT,

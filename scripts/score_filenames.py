@@ -15,13 +15,15 @@ TEKSTBLAD_MD_SUFFIX = ".tekstblad.md"
 # - twee notatie-extensies + nog iets (….mvsa.mscz.mp3) of bladreeks
 #   (….mscz.mscz-1.svg);
 # - kaal ….mscz.mscz;
-# - Score-IR/from-ir horen alleen bij .mvsa, niet bij .mscz/.vsa.
+# - Score-IR/from-ir horen bij .mvsa en .vsa, niet bij .mscz (die komt
+#   uit MuseScore, niet uit eigen bron).
 _CHAINED_PRODUCT = re.compile(
     r"(?i)"
     r"(?:"
     r"(?:\.(?:m?vsa|mscz)){2}(?:\.|-)"
     r"|\.mscz\.mscz$"
-    r"|\.(?:mscz|vsa)\.(?:score-ir\.json|from-ir\.musicxml)$"
+    r"|\.mscz\.(?:score-ir\.json|from-ir\.musicxml)$"
+    r"|\.vsa\.score-ir\.json$"
     r")"
 )
 

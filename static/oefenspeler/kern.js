@@ -89,6 +89,8 @@
       coda: false,
       fine: false,
       naarCoda: false,
+      pauzeNa: "", /* wachttijd na deze maat (gebed priester of diaken): altijd of laatste */
+      pauzeAantal: 0, /* hoeveel keer vier tellen */
       ds: false,
       dc: false,
       sleutel: null,
@@ -118,6 +120,11 @@
           if (w) maat.woorden.push({ q: plek, tekst: w });
           var dyn = kind(dt, "dynamics");
           if (dyn && dyn.kinderen[0]) maat.dyn.push({ q: plek, naam: dyn.kinderen[0].naam });
+          var ander = kind(dt, "other-direction");
+          var stilte = ander ? ander.tekst.trim() : "";
+          if (stilte === "pauze") maat.pauzeNa = "altijd";
+          if (stilte === "pauze-na-herhaling") maat.pauzeNa = "laatste";
+          if (stilte === "pauze" || stilte === "pauze-na-herhaling") maat.pauzeAantal++;
           var wig = kind(dt, "wedge");
           if (wig) maat.wiggen.push({ q: plek, type: wig.attr.type });
         });
@@ -162,6 +169,9 @@
           /* sommige bestanden hebben het koppelstreepje ook in de tekst zelf */
           tekst: waarde(lyric, "text").replace(/(.)-+$/, "$1"),
           lettergreep: /.-$/.test(waarde(lyric, "text")) ? "begin" : waarde(lyric, "syllabic"),
+          /* tweede tekstlaag (lyric number=2): de omschrijving in het andere schrift */
+          tekst2: alle(el, "lyric").filter(function (l) { return l.attr.number === "2"; })
+            .map(function (l) { return waarde(l, "text").replace(/(.)-+$/, "$1"); })[0] || "",
           bindBegin: alle(el, "tie").some(function (t) { return t.attr.type === "start"; }),
           bindEind: alle(el, "tie").some(function (t) { return t.attr.type === "stop"; }),
           akkoord: akkoord,
@@ -374,6 +384,14 @@
       partijen.push.apply(partijen, splitsStemmen(partij, nummer));
     });
     if (!partijen.length) throw new Error("In dit bestand staat geen muziek.");
+    /* Een eenstemmig stuk (.vsa) heeft lege balken voor de andere stemmen: laat die weg. */
+    var klinkt = partijen.filter(function (p) {
+      return p.maten.some(function (m) { return m.noten.some(function (n) { return !n.rust; }); });
+    });
+    if (klinkt.length && klinkt.length < partijen.length) {
+      partijen = klinkt;
+      if (partijen.length === 1 && !partijen[0].letter) partijen[0].stem = partijen[0].naam = "Melodie";
+    }
     nummerDubbele(partijen);
     /* Tempo, woorden en sprongtekens staan alleen bij de eerste partij: geef ze door. */
     partijen.slice(1).forEach(function (p) {
@@ -385,7 +403,7 @@
         if (!m.dyn.length) m.dyn = eerste.dyn;
         if (!m.wiggen.length) m.wiggen = eerste.wiggen;
         ["segno", "coda", "fine", "naarCoda", "ds", "dc", "slotStart", "slotEind",
-          "herhaalBegin", "herhaalEind"].forEach(function (k) {
+          "herhaalBegin", "herhaalEind", "pauzeNa", "pauzeAantal"].forEach(function (k) {
           m[k] = m[k] || eerste[k];
         });
       });
@@ -494,6 +512,17 @@
    * eerste een omschrijving, hoe VSA-tooling haar ook noemt ("nl, cyrl", "ksl"). */
   function translitKaart(stuk, bestand) {
     var uit = {};
+    /* partituurversie: de omschrijving staat als tweede tekstlaag bij dezelfde noten */
+    stuk.partijen.forEach(function (p) {
+      p.maten.forEach(function (m) {
+        var was = lettergrepen(m);
+        var wordt = m.noten.filter(function (n) { return n.tekst && !n.akkoord; })
+          .map(function (n) { return n.tekst2 || n.tekst; });
+        if (!was.length || was.join("|") === wordt.join("|")) return;
+        var schrift = /[\u0400-\u04FF]/.test(was.join("")) ? "latn" : "cyrl";
+        (uit[schrift] = uit[schrift] || {})[was.join("|")] = wordt;
+      });
+    });
     var eerste = stuk.partijen.length ? stuk.partijen[0].groep : "";
     stuk.partijen.forEach(function (p) {
       if (bestand ? p.groep === eerste : !/,\s*(cyrl|latn)\b/i.test(p.groep)) return;
@@ -667,10 +696,17 @@
       return 60 / bpm; /* een tel */
     }
     var t = 0;
-    var segmenten = route(leidend.maten).map(function (stap) {
+    var stappen = route(leidend.maten);
+    var segmenten = stappen.map(function (stap, k) {
       var i = stap.maat;
-      var seg = { maat: i, t: t, duur: seconden(i, leidend.maten[i].duur), reden: stap.reden };
-      t += seg.duur;
+      var seg = { maat: i, t: t, duur: seconden(i, leidend.maten[i].duur), reden: stap.reden, wacht: 0 };
+      /* Na een dubbele maatstreep of tussen twee gebeden: vier tellen stilte.
+         Staat de maat voor een herhaalteken, dan valt de stilte pas na de laatste ronde;
+         na de allerlaatste maat is er geen stilte. */
+      var terug = k + 1 < stappen.length && stappen[k + 1].reden === "herhaling";
+      var stilte = leidend.maten[i].pauzeNa;
+      if (stilte && !(stilte === "laatste" && terug) && k + 1 < stappen.length) seg.wacht = 4 * leidend.maten[i].pauzeAantal * pauze(i, leidend.maten[i].duur);
+      t += seg.duur + seg.wacht;
       return seg;
     });
     var sterkteOp = sterkteVerloop(leidend.maten, segmenten, function (seg, q) {

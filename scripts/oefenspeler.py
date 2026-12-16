@@ -36,6 +36,7 @@ ONDERDELEN = [
     f"{SPELER}/kern.js",
     f"{SPELER}/tekens.js",
     f"{SPELER}/notenbalk.js",
+    f"{SPELER}/notenbalk-svg.js",
     f"{SPELER}/klank.js",
     f"{SPELER}/speler.js",
 ]
@@ -65,28 +66,44 @@ def losse_pagina(root: Path = ROOT) -> str:
 
 
 def naam_van(pad: Path, root: Path = ROOT) -> str:
-    """``tropaar / x / hemelum (vsa.mvsa, translit)`` uit het pad."""
+    """``tropaar / x / hemelum (vsa.mvsa)`` uit het pad."""
     rel = pad.relative_to(root)
     delen = [d for d in rel.parts[:-1] if d not in ("content-source", "catalogus")]
     soort = pad.name.split(".", 1)[1] if "." in pad.name else ""
-    soort = soort.removesuffix(".mxl").removesuffix("mxl").strip(".").replace(".", ", ")
+    for eind in (".from-ir.musicxml", ".musicxml", ".mxl"):
+        soort = soort.removesuffix(eind)
+    soort = soort.removesuffix("mxl").strip(".").replace(".", ", ")
     return " / ".join(delen) + (f" ({soort})" if soort else "")
 
 
-def aantal_partijen(pad: Path) -> int:
-    return len(re.findall(r"<score-part[\s>]", lees_mxl(pad)))
+def _rang(pad: Path) -> int:
+    """Welke partituurversie gaat voor: ``.mvsa``, dan ``.mscz``, dan alleen ``.vsa``."""
+    naam = pad.name
+    if ".mvsa" in naam:
+        return 0
+    if ".mscz" in naam:
+        return 1
+    return 2
 
 
 def kies_bestanden(paden: list[Path]) -> list[Path]:
-    """Per map (uitvoeringsvorm): meerstemmig gaat voor eenstemmig."""
+    """Per map (uitvoeringsvorm) de partituurversie: ``.mvsa`` gaat voor ``.vsa``.
+
+    Zonder partituurversie (eigen bestanden, voorbeelden): alle MusicXML.
+    Sectie-bestanden (``@``) zijn voor Inzet en horen niet in de speler.
+    """
     per_map: dict[Path, list[Path]] = {}
     for p in sorted(paden):
-        if ".translit." not in p.name and ".from-ir." not in p.name:
+        if ".translit." not in p.name and "@" not in p.name:
             per_map.setdefault(p.parent, []).append(p)
     uit: list[Path] = []
     for groep in per_map.values():
-        meer = [p for p in groep if aantal_partijen(p) > 1] if len(groep) > 1 else []
-        uit.extend(meer or groep)
+        van_ir = [p for p in groep if p.name.endswith(".from-ir.musicxml")]
+        if van_ir:
+            beste = min(_rang(p) for p in van_ir)
+            uit.extend(p for p in van_ir if _rang(p) == beste)
+        else:
+            uit.extend(groep)
     return uit
 
 
@@ -153,21 +170,19 @@ def vsa_gegevens_uit_tekst(tekst: str, naam: str = "") -> dict[str, object] | No
 def stukken(root: Path = ROOT) -> list[dict[str, str]]:
     """Eerst de oefenvoorbeelden, dan elke uitvoeringsvorm uit de catalogus.
 
-    Een ``.translit.mxl`` is geen eigen stuk: hij hoort bij het bestand ernaast.
+    De partituurversie (``.from-ir.musicxml``) is het stuk; transliteratie
+    staat daarin als tweede tekstlaag.
     """
     vast = root / SPELER / "stukken.json"
     uit: list[dict[str, str]] = json.loads(vast.read_text(encoding="utf-8")) if vast.is_file() else []
     bron = root / "content-source" / "catalogus"
-    gekozen = kies_bestanden(list(bron.rglob("*.mxl")))
+    gekozen = kies_bestanden(list(bron.rglob("*.from-ir.musicxml")))
     per_map = [p.parent for p in gekozen]
     for p in gekozen:
         naam = naam_van(p, root)
         if per_map.count(p.parent) == 1:
             naam = naam.split(" (")[0]
         stuk = {"naam": naam, "url": "/" + quote(p.relative_to(root).as_posix())}
-        translit = p.with_name(p.name.removesuffix(".mxl") + ".translit.mxl")
-        if translit.is_file():
-            stuk["translit"] = "/" + quote(translit.relative_to(root).as_posix())
         vsa = vsa_bron(p)
         if vsa:
             stuk["vsa"] = "/" + quote(vsa.relative_to(root).as_posix()) + ".json"
@@ -183,7 +198,7 @@ def mag(pad: str) -> bool:
         return True
     if pad == "/static/js/inzet-kern.js":
         return True
-    return pad.startswith("/content-source/catalogus/") and pad.endswith(".mxl")
+    return pad.startswith("/content-source/catalogus/") and pad.endswith((".mxl", ".musicxml"))
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -234,7 +249,7 @@ class Handler(SimpleHTTPRequestHandler):
 
 def lees_mxl(pad: Path) -> str:
     if pad.suffix.lower() != ".mxl":
-        return pad.read_text(encoding="utf-8")
+        return pad.read_text(encoding="utf-8")  # .musicxml
     with zipfile.ZipFile(pad) as zf:
         naam = next(
             n for n in zf.namelist()
@@ -246,6 +261,28 @@ def lees_mxl(pad: Path) -> str:
 def titel_van(xml: str) -> str:
     m = re.search(r"<work-title>([^<]*)</work-title>", xml)
     return unescape(m.group(1)) if m else ""
+
+
+def _plaatjes_ingebed(item: dict[str, object], p: Path, root: Path) -> None:
+    """Zet de plaatjes van de site-renderer (static/scherm) in de proefpagina, als ze er zijn."""
+    from oefenspeler_gegevens import _svg_stam
+
+    bron = root / "content-source" / "catalogus"
+    try:
+        map_rel = p.resolve().parent.relative_to(bron.resolve()).as_posix()
+    except ValueError:
+        return
+    gevonden = _svg_stam(map_rel, root)
+    if not gevonden:
+        return
+    basis, oefen = gevonden
+    mapje = root / "static" / "scherm" / "catalogus" / map_rel
+    stam = basis.rsplit("/", 1)[1]
+    item["svg"] = basis
+    item["oefen"] = oefen
+    item["svgIngebed"] = {
+        f"{basis}{f.name[len(stam):]}": f.read_text(encoding="utf-8") for f in mapje.glob(f"{stam}*.svg")
+    }
 
 
 def proefpagina(mappen: list[Path], root: Path = ROOT) -> str:
@@ -271,6 +308,7 @@ def proefpagina(mappen: list[Path], root: Path = ROOT) -> str:
             gegevens = vsa_gegevens(vsa) if vsa else None
             if gegevens:
                 item["vsa"] = gegevens
+            _plaatjes_ingebed(item, p, root)
             lijst.append(item)
     # De vaste voorbeelden staan bovenaan, in de volgorde van stukken.json.
     volgorde = list(vaste.values())

@@ -59,7 +59,7 @@ def test_should_copy_excludes_generated_products() -> None:
         Path("static/mxl/foo.mxl"),
         Path("static/vsa/bladermap/x.svg"),
         Path("data/build.yaml"),
-        Path("data/coria-fp.json"),
+        Path("data/musicxml-fp.json"),
         Path("data/check-status.json"),
         Path("data/check-fixlist.json"),
         Path(".venv/pyvenv.cfg"),
@@ -111,7 +111,7 @@ def test_rewrite_hugo_and_pages(tmp_path: Path) -> None:
         'echo "base_url=https://orthodox-ronl.github.io/bibliotheek/preview/"\n',
         encoding="utf-8",
     )
-    fp = tmp_path / "fingerprint_coria_mxl.py"
+    fp = tmp_path / "fingerprint_musicxml.py"
     fp.write_text(
         'PAGES_ROOT = "https://orthodox-ronl.github.io/bibliotheek"\n'
         "RESERVED_SLUGS = frozenset(\n"

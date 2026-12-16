@@ -16,8 +16,7 @@ build
 
 # DESCRIPTION
 
-Maakt Coria-fingerprints, doet een Coria-fetch-probe (waarschuwing als beide
-hosts falen), ververst het legacy bladermap-plaatje uit
+Maakt de fingerprints voor de oefenspeler, ververst het legacy bladermap-plaatje uit
 `.vsa` (`python scripts\sync_oefenhoek_index.py --svg`), schrijft de bouwtijd naar
 `data\build.yaml` (footer «Gegenereerd» op de homepage; niet committen),
 en bouwt de site naar `generated\site`. Anders dan `check` draait
