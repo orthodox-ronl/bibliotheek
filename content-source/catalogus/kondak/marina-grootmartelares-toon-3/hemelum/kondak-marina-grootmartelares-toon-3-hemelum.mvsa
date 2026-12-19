@@ -1,0 +1,84 @@
+---
+titel: Marina grootmartelares (Toon 3)
+taal: nl
+soort: kondak
+toon: 3
+template: tropaar-toon-3-groningen
+partituur:
+  arranger: Hemelum
+bron:
+  uitgangspunt: Koorinstructie Hemelum
+  bewerking: hemelum
+gelegenheid:
+- naam: Grootmartelares Marina
+  datum: 17 jul
+zoektekst: |-
+  Getooid met het sieraad der maagdelijkheid
+  als met een onverwelkbare krans,
+  en in purper gekleed door het bloed van uw marteldood,
+  straalt gij heerlijk door wonderbare genezingen,
+  als het sieraad en de lof der martelaren,
+  heilige martelares Marina.
+---
+
+# === oorspronkelijke VSA (commentaar) ===
+# <!-- Kondak H. Marina, Toon 3 -->
+# [\\:] {-&/Ge}{/tooid} met het sie{\raad} {/der} {/maag}{/de}lijk{heid_} *
+# als met een on-ver{\welk_}{\ba}{\re} {\krans_}, *
+# en {/in} {/pur}per ge-kleed door het {-&\bloed} {/van} {/uw} {/mar}tel{dood_}, *
+# straalt gij heer-lijk door won-der-ba-re ge{/ne_.}zin{\gen_}, *
+# als het sie-raad en de lof {\der} {/mar}{/te}{/&\la_&_}{\ren}, **
+# hei-li-ge mar-te-la{\res_} {\Ma_}{/&/&/&\&\&\&/ri-&-&-&-&-&-&_}{\na_}. [:]
+
+@title "Marina grootmartelares (Toon 3)"
+@do F4
+@mode major
+@tempo 180
+@oct S=0 A=0 T=-1 B=-2
+
+# @speelplan t1, t3, t1, t2, t3, t1, t2a, t4
+
+# t1
+# {-&/Ge}{/tooid} met het sie{\raad} {/der} {/maag}{/de}lijk{heid_} *
+L: Ge~&~-(tooid met het sie)-raad der maag-de-lijk-heid_ |
+S:  d-&/  /                  \    /   /    /  -    -     |a
+A:  d-&-  -                  #\   /   /    /  -    -     |f
+T:  f &/  /                  -    -   /2   -  -    -     |c
+B:  d &-  -                  \3   /3  \    /3 -    -     |f+
+
+# t3
+L: (als met een on-ver)-welk_-ba-re krans_, |
+S: a                    \     \  \  \       |d-
+A: f                    \     \  #\ /       |d-
+T: c                    -     \2 \  \       |f
+B: f+                   \3    /  \3 /3      |d
+
+# t1
+L: en in (pur-per ge-kleed door het) bloed~&~ van uw mar-tel-dood_, |
+S: d- /  /                                -&\  /  /  /   -   -      |a
+A: d- -  -                                -&#\ /  /  /   -   -      |f
+T: f  /  /                                -&-  -  /2 -   -   -      |c
+B: d  -  -                                -&\3 /3 \  /3  -   -      |f+
+
+# t2
+L: (straalt gij heer-lijk door won-der-ba-re ge)-ne_.-zin-gen_, |
+S: a                                             /    -   \     |a
+A: f                                             -    -   -     |f
+T: c                                             /    -   \     |c
+B: f+                                            \4   -   /4    |f+
+
+# t2a
+# als het sie-raad en de lof {\der} {/mar}{/te}{/&\la_&_}{\ren_}, **
+L: (als het sie-raad en de lof) der mar-te-la_&_-ren, |
+S: a                            \   /   /   / &\  \   |a
+A: f                            -   -   -   - &-  -   |f
+T: c                            \   /   /   b/&\  \   |c
+B: f+                           -   -   \4  \ &/  /4  |f+
+
+# t4
+# hei-li-ge mar-te-la{\res_} {\Ma_}{/&/&/&\&\&\&/ri-&-&-&-&-&-&_}{\na_}. [:]
+L: (hei-li-ge mar-te-la)-res_ Ma_-ri~&~&~&~&~&~ &_ -na_\. ||
+S: a                     \    \    / &/&/&\&\&\ &/  \     ||f
+A: f                     \    \    - &-&-&-&-&- &/  \2    ||c-
+T: c                     -    \2   / &/&/&\&\&\ &/  \     ||a
+B: f+                    \3   /    \4&-&-&-&-&/4&\  /3    ||f+
