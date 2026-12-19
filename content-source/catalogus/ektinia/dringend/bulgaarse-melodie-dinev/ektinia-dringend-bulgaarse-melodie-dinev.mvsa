@@ -1,25 +1,27 @@
 ---
-taal: [nl, ksl, ro]
+taal: [nl, ksl, ro, ge]
 zoektekst: >-
   Heer ontferm U, Heer ontferm U, Heer, ontferm U, Heer, ontferm U.
   Господи, помилуй, Господи, помилуй, Господи, помилуй, Господи, помилуй.
   Kyrie eleison, Kyrie eleison, Kyrie eleison, Kyrie eleison.
   Doamne miluieste, Doamne miluieste, Doamne miluieste, Doamne miluieste.
-# Uphaloshe guischalen of zoiets - zie Groningse map.
+  U-pha-lo she-gvi-cka-len (Zie Groningse map)
 ---
 
-# Dringende Litanie
+# Dringende Litanie - NL, Ksl, Grieks, Roemeens, Georgisch
 
 @title "Dringende Litanie (11b)"
-@composer "Traditioneel"
-@bron "koormap Hemelum"
+@composer "P. Dinev"
+@bron "koormap Groningen"
 @copyright "CC BY-SA 4.0"
 
 @do F4
 @mode major
 @tempo 90
 @oct S=0 A=0 T=-1 B=-1
+
 @taal nl
+@sectie nederlands
 L:  Heer~&~&~ ont.&.-ferm_ U_, | Heer~&~&~ ont.&.-ferm~.&. U_, | Heer~&~&~&~&_ ont~&~ -ferm_&_ U__\. ||
 S:      a&-&\    /&\  \    /   |     /&-&/    \&/      /&\  \  |    -&/3&\&\&\   /2&\      \&/   \   ||a
 A:      f&-&\    /&\  \    /   |     /&-&/    \&/      /&\  \  |    -&/3&\&\&\   /2&\      \&/   \   ||f
@@ -28,6 +30,7 @@ B:      f&-&\3   -&-  /    \   |    /3&-&-    -&-      -&\3 /3 |    -&\4&/&-&/3 
 
 @nieuw-systeem
 @taal ksl
+@sectie kerkslavisch
 L: Гос-по-ди, по.&.-ми_-луй_, | Гос-по-ди, по.&.-ми~.&.-луй_, | Гос~&~&~-по-ди_, по~&~-ми_&_-луй__\. ||
 S:  a  -  \     /&\  \    /   |   / -  /     \&/    /&\   \   |   -&/3&\  \  \    /2&\   \&/   \     ||a
 A:  f  -  \     /&\  \    /   |   / -  /     \&/    /&\   \   |   -&/3&\  \  \    /2&\   \&/   \     ||f
@@ -36,6 +39,7 @@ B:  f  -  \3    -&-  /    \   |  /3 -  -     -&-    -&\3  /3  |   -&\4&/  -  /3 
 
 @nieuw-systeem
 @taal nl
+@sectie grieks
 L: Ky-ri-e, e.&.-le-i-son_, |  Ky-ri-e, e.&.-le~.-i.-son_, | Ky~&~&~-ri-e_, e~&~-le_-i_-son__\. ||
 S: a  -  \   /&\ \  -   /   |   /  - /   \&/  /   \    \   |  -&/3&\ \  \   /2&\  \  /    \     ||a
 A: f  -  \   /&\ \  -   /   |   /  - /   \&/  /   \    \   |  -&/3&\ \  \   /2&\  \  /    \     ||f
@@ -44,8 +48,18 @@ B: f  -  \3  -&- /  -   \   |  /3  - -   -&-  -   \3   /3  |  -&\4&/ -  /3   -&\
 
 @nieuw-systeem
 @taal ro
+@sectie roemeens
 L: Doam-ne mi-lu.&.-es_-te_, | Doam-ne mi-lu.&.-es~.&.-te_, | Doam~&~&~&~-ne_, mi-lu-es_&_-te__\. ||
 S:   a  -  \    /&\  \   /   |   /  -  /    \&/    /&\  \   |    -&/3&\&\  \   /2 \    \&/  \     ||a
 A:   f  -  \    /&\  \   /   |   /  -  /    \&/    /&\  \   |    -&/3&\&\  \   /2 \    \&/  \     ||f
 T:   c  -  -    -&-  \2  /2  |   -  -  -    -&-    -&-  -   |     -&\&/&-  -    - /    \&-  -     ||c
 B:   f  -  \3   -&-  /   \   |  /3  -  -    -&-    -&\3 /3  |    -&\4&/&-  /3   - \4   /&-  /3    ||f
+
+@nieuw-systeem
+@taal ge
+@sectie georgisch
+L: U-pha-lo she.&.-gvi-cka-len_, | U-pha-lo she.&.-gvi~.-cka.-len_, | U~&~ &~-pha-lo_ she-gvi-cka_&_-len__\. ||
+S: a  -  \     /&\  \   -   /    | /  -  /     \&/   /    \    \    |  -&/3&\  \  \   /2   \     \&/  \      ||a
+A: f  -  \     /&\  \   -   /    | /  -  /     \&/   /    \    \    |  -&/3&\  \  \   /2   \     \&/  \      ||f
+T: c  -  -     -&-  \2  -   /2   | -  -  -     -&-   -    -    -    |  -&\ &/  -  -    -   /     \&-  -      ||c
+B: f  -  \3    -&-  /   -   \    | /3 -  -     -&-   -    \3   /3   |  -&\4&/  -  /3   -   \4    /&-  /3     ||f
