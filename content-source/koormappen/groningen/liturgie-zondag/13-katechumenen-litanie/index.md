@@ -7,7 +7,7 @@ automatische_inhoud: false
 
 {{< kop >}}{{< param title >}}{{< /kop >}}
 
-{{< bieb id="ektinia/catechumenen/groninen" />}}
+{{< bieb id="ektinia/catechumenen/groningen" />}}
 
 {{< witruimte groot >}}
 
