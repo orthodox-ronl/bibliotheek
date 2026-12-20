@@ -6,5 +6,5 @@ publicatiestatus: concept
 automatische_inhoud: true
 ---
 
-Prokimens in de Hemelum-liturgiemap. Per zondagtoon: compositieblad met
-prokimen én alleluia van die toon.
+Deze sectie bevat voor elk van de 8 tonen een blad met daarop zowel 
+de prokimen (voor de zondag) als de alleluia van die toon.

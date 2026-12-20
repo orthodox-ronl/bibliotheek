@@ -1,15 +1,12 @@
 ---
-title: "Liturgiemap Hemelum — Zondag"
-linkTitle: "Liturgie zondag"
+title: "Liturgiemap Groningen"
+linkTitle: "Liturgiemap"
 weight: 10
 hide_page_list: true
 hide_section_list: true
 publicatiestatus: reviewable
 automatische_inhoud: false
 ---
-
-Liturgiemap voor **zondag**. Weekdagen staan in
-[Liturgie weekdagen](../liturgie-weekdagen/).
 
 {{< table-plain >}}
 
@@ -23,23 +20,16 @@ Liturgiemap voor **zondag**. Weekdagen staan in
 |      | [Tweede Kleine Litanie](05b-tweede-kleine-litanie/) |
 |   6  | [Zaligsprekingen](06-derde-antifoon/) |
 |   7  | [Kleine Intocht](07a-kleine-intocht/) |
-|      | [Tropaar en kondak - Toon 1](07b-tropaar-en-kondak-toon-1/)
-|      | [Tropaar en kondak - Toon 2](07b-tropaar-en-kondak-toon-2/)
-|      | [Tropaar en kondak - Toon 3](07b-tropaar-en-kondak-toon-3/)
-|      | [Tropaar en kondak - Toon 4](07b-tropaar-en-kondak-toon-4/)
-|      | [Tropaar en kondak - Toon 5](07b-tropaar-en-kondak-toon-5/)
-|      | [Tropaar en kondak - Toon 6](07b-tropaar-en-kondak-toon-6/)
-|      | [Tropaar en kondak - Toon 7](07b-tropaar-en-kondak-toon-7/)
-|      | [Tropaar en kondak - Toon 8](07b-tropaar-en-kondak-toon-8/)
+|      | [Troparen en Kondaken](07b-troparen-en-kondaken/) |
 |      | [Kondak Moeder Gods (T6)](07c-kondak-moeder-gods-toon-6/) |
-|      | [Dialoog met de Diaken](07d-dialoog-met-diaken/) |
+|      | [USTAV: Liturgie met Diaken](07d-dialoog-met-diaken/) |
 |   8  | [Trisagion](08-trisagion/) |
 |   9  | [Prokimen en Alleluia](09-prokimen-alleluia/) |
 |  10  | [Evangelielezing](10-evangelielezing/) |
 |  11  | [Dringende Litanie](11a-dringende-litanie/) |
 |  --  | [Dringende Litanie](11b-dringende-litanie-dinev/) |
 |  12  | [Ontslapenen Litanie](12-ontslapenen-litanie/) |
-|  13  | [Catechumenen Litanie](13-catechumenen-litanie/) |
+|  13  | [Katechumenen Litanie](13-katechumenen-litanie/) |
 |  14  | [Gelovigen Litanie](14-gelovigen-litanie/) |
 |  15  | [Cherubijnenhymne](15-cherubijnenhymne/) |
 |  16  | [Vragende Litanie](16-vragende-litanie/) |

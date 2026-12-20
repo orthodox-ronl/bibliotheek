@@ -1,5 +1,5 @@
 ---
-title: "(13) Catechumenen Litanie"
+title: "(13) Katechumenenlitanie"
 weight: 130
 publicatiestatus: reviewable
 automatische_inhoud: false
@@ -7,10 +7,10 @@ automatische_inhoud: false
 
 {{< kop >}}{{< param title >}}{{< /kop >}}
 
-{{< bieb id="ektinia/catechumenen/hemelum" />}}
+{{< bieb id="ektinia/catechumenen/groninen" />}}
 
 {{< witruimte groot >}}
 
 {{< kop >}}(13) Ектения об оглашенных{{< /kop >}}
 
-{{< bieb id="ektinia/catechumenen/hemelum-ksl" />}}
+{{< bieb id="ektinia/catechumenen/groningen-ksl" />}}
