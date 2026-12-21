@@ -27,7 +27,7 @@
 <time><senza-misura/></time>
 <clef><sign>G</sign><line>2</line></clef>
 </attributes>
-<sound tempo="130"/>
+<sound tempo="160"/>
 <direction placement="above">
 <direction-type>
 <words font-family="Source Sans 3" font-size="12" justify="left" default-x="110" default-y="50">Katechumenen bidt de Heer</words>
@@ -100,7 +100,7 @@
 <measure number="2" width="240">
 <direction placement="above">
 <direction-type>
-<words font-family="Source Sans 3" font-size="12" justify="left" default-x="28" default-y="50">(6x herhalen tijdens gebed van priester)</words>
+<words font-family="Source Sans 3" font-size="12" justify="left" default-x="28" default-y="50">(invallen en doorzingen (6x) tijdens gebed van priester )</words>
 </direction-type>
 </direction>
 <note>
@@ -229,7 +229,7 @@
 <type>whole</type>
 <stem>down</stem>
 </note>
-<barline location="right"><bar-style>light-heavy</bar-style><repeat direction="backward"/></barline>
+<barline location="right"><bar-style>light-heavy</bar-style><repeat direction="backward" times="6"/></barline>
 </measure>
 <measure number="4">
 <note>
@@ -523,7 +523,7 @@
 <type>whole</type>
 <stem>down</stem>
 </note>
-<barline location="right"><bar-style>light-heavy</bar-style><repeat direction="backward"/></barline>
+<barline location="right"><bar-style>light-heavy</bar-style><repeat direction="backward" times="6"/></barline>
 </measure>
 <measure number="4">
 <note>
