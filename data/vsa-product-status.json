@@ -607,6 +607,12 @@
       "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\tropaar\\zaterdag-heiligen-toon-2\\hemelum\\tropaar-zaterdag-heiligen-toon-2-hemelum.vsa",
       "issues": []
     },
+    "catalogus/tropaar/zondag-toon-1/groningen": {
+      "vsa": "catalogus/tropaar/zondag-toon-1/groningen/tropaar-zondag-toon-1-groningen.vsa",
+      "ok": true,
+      "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\tropaar\\zondag-toon-1\\groningen\\tropaar-zondag-toon-1-groningen.vsa",
+      "issues": []
+    },
     "catalogus/tropaar/zondag-toon-2/groningen": {
       "vsa": "catalogus/tropaar/zondag-toon-2/groningen/tropaar-zondag-toon-2-groningen.vsa",
       "ok": true,

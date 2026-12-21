@@ -1,0 +1,30 @@
+{
+  "schema": 3,
+  "bron": "ektinia-catechumenen-groningen.mvsa",
+  "bron_sha256": "f78c31cda17afc76305f203ac2e499ba4d25e9ca559093c4f3c2349e07acbfe9",
+  "invoer": {
+    "bron": "f78c31cda17afc76305f203ac2e499ba4d25e9ca559093c4f3c2349e07acbfe9",
+    "woorden": "1bce68cc8394124516cc272bdf20b1f2cb852bad6d09da0f6f5e6b2fdc935e27",
+    "template": "",
+    "recept": 1,
+    "sha256": "ef1a65e09b778d1d4a6d5911c6d6a9bcc57488bf93bada7e3cbcb07d1ed7e56b"
+  },
+  "generated_at": "2026-12-20T14:33:09+00:00",
+  "products": {
+    "from-ir": {
+      "file": "ektinia-catechumenen-groningen.mvsa.from-ir.musicxml",
+      "sha256": "974125ec8e5f70b68febe5794caae150b0b05a2b0fe1156d87d0ed4d84daca93",
+      "generated_at": "2026-12-20T14:32:42+00:00"
+    },
+    "lyrics": {
+      "file": "ektinia-catechumenen-groningen.mvsa.lyrics.txt",
+      "sha256": "e258afbfd072e6463b4e0d690528645f56b3dac6caff6b309b240420887be184",
+      "generated_at": "2026-12-20T14:33:09+00:00"
+    },
+    "mp3": {
+      "file": "ektinia-catechumenen-groningen.mvsa.mp3",
+      "sha256": "4b8c2b6a8254e0dd343472e2976cbb1ba3e10db3cc33c6a94a8a705e667a75e3",
+      "generated_at": "2026-12-20T14:33:05+00:00"
+    }
+  }
+}
