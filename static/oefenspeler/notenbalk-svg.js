@@ -59,6 +59,15 @@
 
   function nummer(el, naam) { return parseFloat(el.getAttribute(naam)); }
 
+  /* AP1: bogen en balken hebben de kleur van hun stem. De noten krijgen ob-mijn / ob-ander
+     hieronder zelf; dit doet hetzelfde voor alles wat alleen data-voice draagt. */
+  var STEMDELEN = "path.melisma-slur[data-voice], path.tie[data-voice], line.beam[data-voice], line.stem[data-voice]";
+  function kleurStemdelen(delen, eigen) {
+    Array.prototype.forEach.call(delen, function (el) {
+      el.classList.add(el.getAttribute("data-voice") === eigen ? "ob-mijn" : "ob-ander");
+    });
+  }
+
   function maak(houder, o) {
     return haal(kandidaten(o), o.ingebed).then(function (tekst) {
       var doc = new DOMParser().parseFromString(tekst, "image/svg+xml");
@@ -93,6 +102,8 @@
         (perMaat[sleutel] = perMaat[sleutel] || []).push(n);
         alle.push(n);
       });
+
+      kleurStemdelen(svg.querySelectorAll(STEMDELEN), o.eigen);
 
       /* Alleen mijn stem: de andere stemmen verdwijnen uit het plaatje. */
       if (o.mijn)
@@ -259,5 +270,5 @@
     });
   }
 
-  window.__oefenBalkSvg = { maak: maak, kandidaten: kandidaten };
+  window.__oefenBalkSvg = { maak: maak, kandidaten: kandidaten, kleurStemdelen: kleurStemdelen, STEMDELEN: STEMDELEN };
 })();
