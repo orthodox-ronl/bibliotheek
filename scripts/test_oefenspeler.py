@@ -46,7 +46,7 @@ def test_kern_in_node():
     if not node:
         pytest.skip("node niet gevonden")
     klaar = subprocess.run(
-        [node, "--test", str(ROOT / "tests" / "oefenspeler-kern.test.mjs")],
+        [node, "--test", str(ROOT / "tests" / "oefenspeler-kern.test.mjs"), str(ROOT / "tests" / "oefenspeler-gesplitst.test.mjs")],
         capture_output=True, text=True, encoding="utf-8",
     )
     assert klaar.returncode == 0, klaar.stdout + klaar.stderr

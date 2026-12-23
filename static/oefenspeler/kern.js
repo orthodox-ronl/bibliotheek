@@ -227,7 +227,7 @@
 
   /* Meer stemmen op een balk: splits ze. Twee naamloze stemmen (partituurvorm)
    * zijn S+A of T+B; anders krijgen ze de naam van de balk met een nummer. */
-  function splitsStemmen(partij, nummer) {
+  function splitsStemmen(partij, nummer, sleutels) {
     var nrs = [];
     partij.maten.forEach(function (m) {
       m.noten.forEach(function (n) {
@@ -242,6 +242,7 @@
     var sleutel = partij.maten[0] && partij.maten[0].sleutel;
     var laag = sleutel ? sleutel.teken === "F" : nummer > 0;
     var satb = nrs.length === 2 && !partij.stem.trim();
+    var gesplitst = sleutels && nrs.every(function (nr) { return sleutels[nr]; });
     return nrs.map(function (nr, i) {
       var deel = {
         id: partij.id + "-" + nr, naam: partij.naam, stem: partij.stem, groep: partij.groep,
@@ -251,6 +252,12 @@
           return kopie;
         }),
       };
+      if (gesplitst) {
+        /* svg: de stem in het plaatje (data-voice); balk: wat samen op een balk staat */
+        deel.svg = sleutels[nr];
+        deel.balk = partij.id;
+        return metStem(deel, deel.svg.charAt(0));
+      }
       if (satb) return metStem(deel, (laag ? ["T", "B"] : ["S", "A"])[i]);
       deel.stem = (partij.stem.trim() || "Stem") + " " + (i + 1);
       deel.naam = deel.groep ? deel.stem + " (" + deel.groep + ")" : deel.stem;
@@ -360,6 +367,26 @@
     return uit;
   }
 
+  /* Gesplitste stemmen (B naast B2): VSA-tooling zet in identification het veld
+   * vsa-stemmen, bv. "P1:1=S,2=A;P2:1=T,2=B,3=B2". Geeft {partij-id: {nr: stem}},
+   * alleen voor balken waarop een gesplitste stem staat of bij zo'n stuk horen. */
+  function stemSleutels(score) {
+    var veld = alle(kind(kind(score, "identification"), "miscellaneous"), "miscellaneous-field")
+      .filter(function (f) { return f.attr.name === "vsa-stemmen"; })[0];
+    var uit = {};
+    if (!veld) return uit;
+    veld.tekst.trim().split(";").forEach(function (deel) {
+      var m = /^([^:]+):(.+)$/.exec(deel.trim());
+      if (!m) return;
+      var stemmen = (uit[m[1]] = {});
+      m[2].split(",").forEach(function (paar) {
+        var p = paar.split("=");
+        if (p.length === 2) stemmen[p[0].trim()] = p[1].trim();
+      });
+    });
+    return uit;
+  }
+
   function leesStuk(xml) {
     var wortel = leesXml(xml);
     var score = kind(wortel, "score-partwise");
@@ -368,6 +395,7 @@
     alle(kind(score, "part-list"), "score-part").forEach(function (p) {
       namen[p.attr.id] = waarde(p, "part-name"); /* kan leeg zijn */
     });
+    var sleutels = stemSleutels(score);
     var partijen = [];
     alle(score, "part").forEach(function (part, nummer) {
       var toestand = { divisies: 1 };
@@ -381,7 +409,7 @@
         return maat;
       });
       var partij = { id: part.attr.id, naam: naam, stem: delen.stem, groep: delen.groep, maten: maten };
-      partijen.push.apply(partijen, splitsStemmen(partij, nummer));
+      partijen.push.apply(partijen, splitsStemmen(partij, nummer, sleutels[part.attr.id]));
     });
     if (!partijen.length) throw new Error("In dit bestand staat geen muziek.");
     /* Een eenstemmig stuk (.vsa) heeft lege balken voor de andere stemmen: laat die weg. */
