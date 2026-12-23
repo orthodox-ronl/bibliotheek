@@ -53,13 +53,13 @@ De eerste letter van elke positie en alle maatstrepen staan op alle regels in de
 | Regel | Voorbeeld | Betekenis |
 | --- | --- | --- |
 | Lyrics-regel | `L:`, `L1:`, `lyrics:` | Naam begint met `L` of `l`: tekst, duur ([ELM](../../vsa/naslag/#notatie)), {{< begrip "melisma" >}}, {{< begrip "recite" >}} |
-| Stemregel, absoluut | `S:`, `cantus:` | Alleen toonhoogte, als do-re-mi of a-g, eventueel met octaafcijfer (`g4`) |
+| Stemregel, absoluut | `S:`, `B2:` | Alleen toonhoogte, als do-re-mi of a-g, eventueel met octaafcijfer (`g4`) |
 | Stemregel, relatief | `S-:`, `T\6:`, `S1/:` | {{< begrip "regelidentifier" "Regelnaam" >}} plus [EHM](../../vsa/naslag/#notatie): vsa-achtige relatieve hoogte, de EHM is het beginanker |
 | Naamregel | `[A-Za-z0-9_-]+`, laatste teken niet `_` of `-` | Ongeldig: `S_:` |
 | EHM op lyrics-regel | `L/:` | Fout |
 
-Gangbare stemnamen voor export: `S`, `A`, `T`, `B` (eventueel `S1`, ...). Andere namen mogen, maar MusicXML- en MuseScore-export verwachten
-voorlopig de SATB-letters; stemnamen die precies `S`/`A`/`T`/`B` zijn krijgen in Coria de namen Soprano, Alto, Tenor en Bass.
+Een stemnaam begint met `S`, `A`, `T` of `B`; die letter bepaalt de notenbalk. Een tweede regel met dezelfde letter
+(`B2:`) is een gesplitste stem: zie [Een stem splitsen](../maken-en-wijzigen/#stem-splitsen).
 Zie {{< vsadoc "specification-mvsa/syntax" "syntax: regelidentifier" "regelidentifier" >}}.
 
 ## Directives

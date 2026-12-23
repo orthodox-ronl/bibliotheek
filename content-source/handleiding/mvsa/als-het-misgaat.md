@@ -13,6 +13,8 @@ Algemeen over meldingen: [Foutmeldingen](../../scripts/foutmeldingen/). Meer ove
 | --- | --- | --- |
 | `mvsa validate` meldt een error over aantallen | In een maat hebben de regels niet evenveel posities | Tel per maat de lettergrepen op `L:` en de noten op elke stem; houd de maatstrepen onder elkaar |
 | Error over een regel | De regel begint niet met een geldige naam gevolgd door `:` | Controleer `L:`, `S:`, `A:`, `T:`, `B:` |
+| Error `MVSA-STEM-LETTER` | Een stemnaam begint niet met `S`, `A`, `T` of `B` | Hernoem de regel, bijvoorbeeld `B2:` voor een tweede bas |
+| Andere regelnamen dan in het vorige systeem, bij een gesplitste stem | `B2:` ontbreekt in een van de systemen | Zet `B2:` in elk systeem van de sectie, ook waar hij hetzelfde zingt als `B` |
 | Error: lege regel midden in een systeem | Een lege regel sluit het systeem af | Haal de lege regel tussen `L:` en `S:` weg |
 {{< /niveau >}}
 
