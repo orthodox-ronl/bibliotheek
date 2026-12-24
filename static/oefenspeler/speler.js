@@ -351,6 +351,9 @@
     if (plan) stopSpelen();
     stemmen = Kern.samen(stuk, 0);
     var met = stemmen.filter(function (i) { return stemSleutel(i) === keuze.stem; })[0];
+    /* "B" bij een stuk met B1 en B2 (of andersom): dezelfde stemsoort */
+    if (met === undefined && keuze.stem)
+      met = stemmen.filter(function (i) { return stemSleutel(i).charAt(0) === keuze.stem.charAt(0); })[0];
     gekozen = met === undefined ? stemmen[0] : met;
     instel = leesInstel();
     plan = Kern.speelplan(stuk, gekozen);
@@ -507,6 +510,17 @@
     function stem(i) { return { maten: stuk.partijen[i].maten, mijn: i === gekozen }; }
     var letters = stemmen.map(function (i) { return stuk.partijen[i].letter; }).join("");
     if (zicht() === "mijn") balken = [[stem(gekozen)]];
+    else if (stemmen.some(function (i) { return stuk.partijen[i].balk; })) {
+      /* gesplitste stemmen: wat in het bestand op een balk staat, blijft samen */
+      balken = [];
+      var vorige = null;
+      stemmen.forEach(function (i) {
+        var b = stuk.partijen[i].balk;
+        if (b && b === vorige) balken[balken.length - 1].push(stem(i));
+        else balken.push([stem(i)]);
+        vorige = b;
+      });
+    }
     else if (letters === "SATB") balken = [[stem(stemmen[0]), stem(stemmen[1])], [stem(stemmen[2]), stem(stemmen[3])]];
     else balken = stemmen.map(function (i) { return [stem(i)]; });
     function tik(mi, q) {
@@ -531,7 +545,7 @@
       });
     }
     var nr = ++balkNr;
-    var eigenLetter = stuk.partijen[gekozen].letter;
+    var eigenLetter = stuk.partijen[gekozen].svg || stuk.partijen[gekozen].letter;
     if (!svgBron || !window.__oefenBalkSvg || !eigenLetter) {
       balk = oud();
       toonMerk();

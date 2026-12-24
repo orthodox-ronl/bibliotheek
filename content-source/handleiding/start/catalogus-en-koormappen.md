@@ -95,7 +95,8 @@ De knop **Oefenspeler** in het ♪-menu opent de speler met de gewone of de
 translit-MusicXML, automatisch volgens de translit-knoppen (geen keuze
 «gewoon / translit» in het ♪-menu).
 Boven de muziek, naast **♪**, staat de knop **Inzet**: de eerste noot van sopraan, alt,
-tenor en bas klinkt na elkaar. Dit werkt bij VSA-notatie en bij
+tenor en bas klinkt na elkaar (bij een gesplitste stem, zoals twee basstemmen, alle
+beginnoten). Dit werkt bij VSA-notatie en bij
 partituren. Bij een stuk met alleen een `.vsa` heet de knop
 **Inzet 1 stem** en klinkt alleen de beginnoot van de melodie.
 

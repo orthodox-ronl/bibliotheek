@@ -204,6 +204,23 @@
     });
   }
 
+  /* Zingt de eigen stem dezelfde toon als een andere op dezelfde balk (B en B2), dan is
+     er maar een kop, bij de andere stem. Die koppen horen dus ook bij de eigen stem. */
+  function gedeeldeKoppen(noten, eigen) {
+    var uit = [];
+    noten.forEach(function (n) {
+      if (n.stem !== eigen || !n.g.hasAttribute("data-shared-head")) return;
+      noten.forEach(function (a) {
+        if (
+          a !== n && a.systeem === n.systeem && a.maat === n.maat && !a.g.hasAttribute("data-shared-head") &&
+          Math.abs(a.q - n.q) < EPS && Math.abs(a.cx - n.cx) < 0.6 && Math.abs(a.cy - n.cy) < 0.6
+        )
+          uit.push(a.g);
+      });
+    });
+    return uit;
+  }
+
   function maak(houder, o) {
     return haal(kandidaten(o), o.ingebed).then(function (tekst) {
       var doc = new DOMParser().parseFromString(tekst, "image/svg+xml");
@@ -241,10 +258,16 @@
 
       kleurStemdelen(svg.querySelectorAll(STEMDELEN), o.eigen);
 
+      var koppen = gedeeldeKoppen(alle, o.eigen);
+      koppen.forEach(function (g) {
+        g.classList.remove("ob-ander");
+        g.classList.add("ob-mijn");
+      });
+
       /* Alleen mijn stem: de andere stemmen verdwijnen uit het plaatje, en met hen de lege balk (AP3). */
       if (o.mijn) {
         Array.prototype.forEach.call(svg.querySelectorAll("[data-voice]"), function (el) {
-          if (el.getAttribute("data-voice") !== o.eigen) el.style.display = "none";
+          if (el.getAttribute("data-voice") !== o.eigen && koppen.indexOf(el) < 0) el.style.display = "none";
         });
         eenBalk(svg, o.eigen);
       }
@@ -408,5 +431,5 @@
     });
   }
 
-  window.__oefenBalkSvg = { maak: maak, kandidaten: kandidaten, kleurStemdelen: kleurStemdelen, STEMDELEN: STEMDELEN, eenBalk: eenBalk };
+  window.__oefenBalkSvg = { maak: maak, kandidaten: kandidaten, gedeeldeKoppen: gedeeldeKoppen, kleurStemdelen: kleurStemdelen, STEMDELEN: STEMDELEN, eenBalk: eenBalk };
 })();
