@@ -66,6 +66,16 @@ na het pushen; het afspeelbestand voor
  &lt;td&gt;Controleer &lt;code&gt;L:&lt;/code&gt;, &lt;code&gt;S:&lt;/code&gt;, &lt;code&gt;A:&lt;/code&gt;, &lt;code&gt;T:&lt;/code&gt;, &lt;code&gt;B:&lt;/code&gt;&lt;/td&gt;
  &lt;/tr&gt;
  &lt;tr&gt;
+ &lt;td&gt;Error &lt;code&gt;MVSA-STEM-LETTER&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;Een stemnaam begint niet met &lt;code&gt;S&lt;/code&gt;, &lt;code&gt;A&lt;/code&gt;, &lt;code&gt;T&lt;/code&gt; of &lt;code&gt;B&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;Hernoem de regel, bijvoorbeeld &lt;code&gt;B2:&lt;/code&gt; voor een tweede bas&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;Andere regelnamen dan in het vorige systeem, bij een gesplitste stem&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;B2:&lt;/code&gt; ontbreekt in een van de systemen&lt;/td&gt;
+ &lt;td&gt;Zet &lt;code&gt;B2:&lt;/code&gt; in elk systeem van de sectie, ook waar hij hetzelfde zingt als &lt;code&gt;B&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
  &lt;td&gt;Error: lege regel midden in een systeem&lt;/td&gt;
  &lt;td&gt;Een lege regel sluit het systeem af&lt;/td&gt;
  &lt;td&gt;Haal de lege regel tussen &lt;code&gt;L:&lt;/code&gt; en &lt;code&gt;S:&lt;/code&gt; weg&lt;/td&gt;
