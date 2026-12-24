@@ -65,12 +65,12 @@ Zingt een stem in twee partijen, dan zet je onder de regel `B:` een tweede regel
 alt `A2:`, voor de tenor `T2:`):
 
 ```text
-L:  Heer_ ont- ferm_ U__ ||
-S:  mi    mi   mi    mi  ||
-A:  do    do   do    do  ||
-T:  so    so   so    so  ||
-B:  do    do   so-   do  ||
-B2: do    do   so-   do- ||
+L:  Heer_ ont-ferm_ U__ ||
+S:  mi    mi  mi    mi  ||
+A:  do    do  do    do  ||
+T:  so    so  so    so  ||
+B:  do    do  so-   do  ||
+B2: do    do  so-   do- ||
 ```
 
 - `B2` zingt dezelfde tekst in hetzelfde ritme als `B`. Houdt `B2` binnen een melisma een toon langer aan, schrijf dan
