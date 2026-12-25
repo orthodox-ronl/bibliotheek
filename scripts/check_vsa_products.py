@@ -1,7 +1,7 @@
-"""Controleer ``.vsa`` vs siblings ``.vsa.mxl``, ``.vsa.svg`` (+ optioneel ``.vsa.mvsa``).
+"""Controleer ``.vsa`` vs siblings ``.vsa.from-ir.musicxml``, ``.vsa.svg`` (+ optioneel ``.vsa.mvsa``).
 
-Coria-``.vsa.mxl`` is **verplicht** bij elke ``.vsa`` (Oefenen); de afgeleide
-``.vsa.mvsa`` heeft geen eigen MXL. Templatekeuze T1: geen default → geen eis op ``.vsa.mvsa``; ongeldige
+De partituurversie ``.vsa.from-ir.musicxml`` is **verplicht** bij elke ``.vsa``
+(Oefenen); de afgeleide ``.vsa.mvsa`` heeft zijn eigen from-ir. Templatekeuze T1: geen default → geen eis op ``.vsa.mvsa``; ongeldige
 ``formule:`` of andere harde T1-fout → issue. Product-``.vsa.pdf`` niet
 verplicht. Schrijft ``data/vsa-product-status.json``. Slaat
 ``manueel/manual`` over. Exit 1 bij problemen tenzij ``--warn-only``.
@@ -19,7 +19,7 @@ from product_meta import (
     FIELD_SOURCE_KIND,
     FIELD_SOURCE_SHA,
     SOURCE_KIND_VSA,
-    read_mxl_stamp,
+    read_from_ir_musicxml_stamp,
     read_svg_stamp,
     source_sha256,
 )
@@ -30,7 +30,7 @@ from sync_vsa_products import (
     classify_vsa_mvsa_template,
     collect_vsa,
     product_mvsa_for_vsa,
-    product_path_for_vsa,
+    product_from_ir_for_vsa,
     product_svg_for_vsa,
 )
 
@@ -67,42 +67,42 @@ def _bladermap_key(vsa: Path) -> str:
     return rel_for_log(vsa.parent, repo_root=REPO_ROOT)
 
 
-def _stamp_issues_mxl(vsa: Path, src_hash: str) -> list[Issue]:
-    mxl = product_path_for_vsa(vsa)
-    if not mxl.is_file():
+def _stamp_issues_from_ir(vsa: Path, src_hash: str) -> list[Issue]:
+    from_ir = product_from_ir_for_vsa(vsa)
+    if not from_ir.is_file():
         return [
             Issue(
-                "missing_mxl",
-                _rel(mxl),
-                "Coria-.vsa.mxl ontbreekt naast de bibliotheek-.vsa (Oefenen)",
+                "missing_from_ir",
+                _rel(from_ir),
+                ".vsa.from-ir.musicxml (partituurversie) ontbreekt naast de bibliotheek-.vsa (Oefenen)",
             )
         ]
-    stamp = read_mxl_stamp(mxl)
+    stamp = read_from_ir_musicxml_stamp(from_ir)
     kind = stamp.get(FIELD_SOURCE_KIND, "")
     got = stamp.get(FIELD_SOURCE_SHA, "")
     if not got:
         return [
             Issue(
-                "unstamped_mxl",
-                _rel(mxl),
-                "MXL mist vsa-source-sha256 (opnieuw products --kinds vsa)",
+                "unstamped_from_ir",
+                _rel(from_ir),
+                "from-ir mist vsa-source-sha256 (opnieuw products --kinds vsa)",
             )
         ]
     if kind and kind != SOURCE_KIND_VSA:
         return [
             Issue(
-                "wrong_kind_mxl",
-                _rel(mxl),
-                f"MXL source-kind is {kind!r}, verwacht {SOURCE_KIND_VSA!r}",
+                "wrong_kind_from_ir",
+                _rel(from_ir),
+                f"from-ir source-kind is {kind!r}, verwacht {SOURCE_KIND_VSA!r}",
             )
         ]
     if got != src_hash:
         when = stamp.get(FIELD_GENERATED_AT, "?")
         return [
             Issue(
-                "stale_mxl",
-                _rel(mxl),
-                f"MXL-source-hash wijkt af (gegenereerd {when}); .vsa is gewijzigd",
+                "stale_from_ir",
+                _rel(from_ir),
+                f"from-ir-source-hash wijkt af (gegenereerd {when}); .vsa is gewijzigd",
             )
         ]
     return []
@@ -188,12 +188,12 @@ def check_one(vsa: Path) -> FolderStatus:
     decision, template_issues = _template_decision(vsa)
     # soft_skip: alleen svg. hard (T1-fout): svg + template-issue, geen
     # aparte missing_mvsa. ok: svg + .vsa.mvsa.
-    required: set[str] = {"mxl", "svg"}
+    required: set[str] = {"from-ir", "svg"}
     if decision == "ok":
         required.add("mvsa")
 
     def _stamps() -> list[Issue]:
-        out = _stamp_issues_mxl(vsa, src_hash)
+        out = _stamp_issues_from_ir(vsa, src_hash)
         out.extend(_stamp_issues_svg(vsa, src_hash))
         if "mvsa" in required:
             out.extend(_stamp_issues_mvsa(vsa))

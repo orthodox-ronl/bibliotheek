@@ -1379,7 +1379,7 @@ svg:not(.site-jump-icon),
 
 .score-actions .btn,
 .score-actions .score-action-menu-trigger,
-a.btn.coria-play,
+a.btn.oefenspeler-play,
 .pdf-sheet-actions a {
   display: inline-flex;
   justify-content: center;
@@ -1401,13 +1401,13 @@ a.btn.coria-play,
 .score-actions .btn,
 .score-actions .score-action-menu,
 .score-actions .score-action-menu-trigger,
-a.btn.coria-play {
+a.btn.oefenspeler-play {
   flex: 1 1 9rem;
 }
 
 .score-actions .btn,
 .score-actions .score-action-menu-trigger,
-a.btn.coria-play,
+a.btn.oefenspeler-play,
 .pdf-sheet-actions a {
   background: #e8f1fa;
   border: 2px solid #003366;
@@ -1418,8 +1418,8 @@ a.btn.coria-play,
 .score-actions .btn:focus,
 .score-actions .score-action-menu-trigger:hover,
 .score-actions .score-action-menu-trigger:focus,
-a.btn.coria-play:hover,
-a.btn.coria-play:focus,
+a.btn.oefenspeler-play:hover,
+a.btn.oefenspeler-play:focus,
 .pdf-sheet-actions a:hover,
 .pdf-sheet-actions a:focus {
   background: #d4e6f7;
@@ -1430,10 +1430,10 @@ a.btn.coria-play:focus,
 /* Bibliotheek-context: groene actieknoppen */
 .oefenhoek-acties--catalogus .btn,
 .oefenhoek-acties--catalogus .score-action-menu-trigger,
-.oefenhoek-acties--catalogus a.btn.coria-play,
+.oefenhoek-acties--catalogus a.btn.oefenspeler-play,
 .catalogus-page .score-actions .btn,
 .catalogus-page .score-actions .score-action-menu-trigger,
-.catalogus-page a.btn.coria-play {
+.catalogus-page a.btn.oefenspeler-play {
   background: #e8f5ec;
   border-color: #1b5e20;
   color: #1b5e20;
@@ -1444,14 +1444,14 @@ a.btn.coria-play:focus,
 .oefenhoek-acties--catalogus .btn:focus,
 .oefenhoek-acties--catalogus .score-action-menu-trigger:hover,
 .oefenhoek-acties--catalogus .score-action-menu-trigger:focus,
-.oefenhoek-acties--catalogus a.btn.coria-play:hover,
-.oefenhoek-acties--catalogus a.btn.coria-play:focus,
+.oefenhoek-acties--catalogus a.btn.oefenspeler-play:hover,
+.oefenhoek-acties--catalogus a.btn.oefenspeler-play:focus,
 .catalogus-page .score-actions .btn:hover,
 .catalogus-page .score-actions .btn:focus,
 .catalogus-page .score-actions .score-action-menu-trigger:hover,
 .catalogus-page .score-actions .score-action-menu-trigger:focus,
-.catalogus-page a.btn.coria-play:hover,
-.catalogus-page a.btn.coria-play:focus {
+.catalogus-page a.btn.oefenspeler-play:hover,
+.catalogus-page a.btn.oefenspeler-play:focus {
   background: #d4edd9;
   color: #1b5e20;
 }
@@ -2498,7 +2498,7 @@ body.score-audio-bar-open {
 }
 
 /* Geen dikke catalogus-knoppen: gelijke, lichte menuregels.
-   Specificiteit ≥ a.btn.coria-play (anders blijft Oefenen een dikke knop). */
+   Specificiteit ≥ a.btn.oefenspeler-play (anders blijft Oefenen een dikke knop). */
 .score-actions--in-tip .score-action-menu {
   flex: 0 0 auto;
   width: 100%;
@@ -2518,12 +2518,12 @@ body.score-audio-bar-open {
 
 .score-actions--in-tip a.btn,
 .score-actions--in-tip button.btn,
-.score-actions--in-tip a.btn.coria-play,
+.score-actions--in-tip a.btn.oefenspeler-play,
 .score-actions--in-tip a.btn.score-audio-play,
 .score-actions--in-tip .score-action-menu-trigger,
 .catalogus-page .score-actions--in-tip a.btn,
 .catalogus-page .score-actions--in-tip button.btn,
-.catalogus-page .score-actions--in-tip a.btn.coria-play,
+.catalogus-page .score-actions--in-tip a.btn.oefenspeler-play,
 .catalogus-page .score-actions--in-tip .score-action-menu-trigger {
   display: flex;
   align-items: center;
@@ -2550,8 +2550,8 @@ body.score-audio-bar-open {
 .score-actions--in-tip a.btn:focus,
 .score-actions--in-tip button.btn:hover,
 .score-actions--in-tip button.btn:focus,
-.score-actions--in-tip a.btn.coria-play:hover,
-.score-actions--in-tip a.btn.coria-play:focus,
+.score-actions--in-tip a.btn.oefenspeler-play:hover,
+.score-actions--in-tip a.btn.oefenspeler-play:focus,
 .score-actions--in-tip a.btn.score-audio-play:hover,
 .score-actions--in-tip a.btn.score-audio-play:focus,
 .score-actions--in-tip .score-action-menu-trigger:hover,
@@ -2560,8 +2560,8 @@ body.score-audio-bar-open {
 .catalogus-page .score-actions--in-tip a.btn:focus,
 .catalogus-page .score-actions--in-tip button.btn:hover,
 .catalogus-page .score-actions--in-tip button.btn:focus,
-.catalogus-page .score-actions--in-tip a.btn.coria-play:hover,
-.catalogus-page .score-actions--in-tip a.btn.coria-play:focus,
+.catalogus-page .score-actions--in-tip a.btn.oefenspeler-play:hover,
+.catalogus-page .score-actions--in-tip a.btn.oefenspeler-play:focus,
 .catalogus-page .score-actions--in-tip .score-action-menu-trigger:hover,
 .catalogus-page .score-actions--in-tip .score-action-menu-trigger:focus {
   background: #eef3f8;
@@ -4011,4 +4011,13 @@ body[data-sectie="handleiding"] .table-scroll thead th {
     position: relative;
     top: auto;
   }
+}
+
+/* Knop zonder inhoud (bv. ::: vsa-blok zonder geluid): grijs en doorgestreept. */
+.btn.btn-nvt {
+  color: #96a1ac;
+  background: #fff;
+  border: 1px dashed #b3bcc6;
+  text-decoration: line-through;
+  cursor: help;
 }

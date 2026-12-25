@@ -1,8 +1,9 @@
 """Maak siblings bij catalogus-``.mvsa``.
 
-Export per slot: ``mvsa mxl`` en ``mvsa score-ir --musicxml`` (from-ir) —
-geen atomair ``mvsa products`` (dat zou ook mp3/pdf/mscz meenemen). Coria
-``{bron}.translit.mxl`` via ``mvsa mxl --translit-as-parts`` (§5a).
+Export per slot: ``mvsa score-ir --translit --musicxml`` (from-ir, de
+partituurversie die ook speler en mp3 gebruiken; transliteratie zit erin als
+tweede tekstlaag) — geen atomair ``mvsa products`` (dat zou ook mp3/pdf/mscz
+meenemen).
 Er zijn geen MuseScore-plaatjes (``.mvsa.svg``, translit-svg) meer: het scherm
 en de blad-pdf tekenen met de eigen muziekrenderer (``build_scherm_svg.py``,
 ``pdf_eigen.py``).
@@ -25,7 +26,7 @@ from typing import Sequence
 
 from cli_style import check_call, detail
 
-from coria_mxl import require_no_spaces
+from score_filenames import require_no_spaces
 from catalogus_root import uiterlijk_id
 from ensure_bibliotheek_id import id_from_catalogus_path
 from input_paths import InputPathError
@@ -43,14 +44,14 @@ from product_meta import (
     GENERATOR_MVSA,
     SOURCE_KIND_MVSA,
     read_from_ir_musicxml_stamp,
-    read_mxl_stamp,
     read_pdf_stamp,
     source_sha256,
     stamp_from_ir_musicxml,
     stamp_pdf,
     utc_now_iso,
 )
-from product_regen import RegenPolicy, list_source_paths, mxl_contract_ok
+import oud_afspeelbestand
+from product_regen import RegenPolicy, list_source_paths
 from street_consumer_stamps import restamp_after_street_products
 import vsa_op_verzoek
 from street_meta import (
@@ -59,19 +60,8 @@ from street_meta import (
 )
 from sync_import_mvsa import is_import_mvsa
 from sync_vsa_products import folder_is_handmatig
-from translit_svg_products import (
-    expects_translit_mxl,
-    product_translit_mxl,
-    sync_translit_mxl,
-    translit_mxl_fresh,
-)
 
-_MVSA_META_KEYS = {"mxl", "from-ir"}
-
-
-def product_mxl_for_mvsa(mvsa: Path) -> Path:
-    """``naam.mvsa`` → ``naam.mvsa.mxl``."""
-    return mvsa.with_suffix(".mvsa.mxl")
+_MVSA_META_KEYS = {"from-ir"}
 
 
 def product_pdf_for_mvsa(mvsa: Path) -> Path:
@@ -101,18 +91,6 @@ def collect_mvsa(root: Path) -> list[Path]:
     return out
 
 
-def _stamp_ok_mxl(mxl: Path, source_hash: str) -> bool:
-    if not mxl.is_file():
-        return False
-    stamp = read_mxl_stamp(mxl)
-    if stamp.get(FIELD_SOURCE_KIND, SOURCE_KIND_MVSA) not in {
-        "",
-        SOURCE_KIND_MVSA,
-    }:
-        return False
-    return stamp.get(FIELD_SOURCE_SHA, "") == source_hash
-
-
 def _stamp_ok_pdf(pdf: Path, source_hash: str) -> bool:
     if not pdf.is_file():
         return False
@@ -137,34 +115,13 @@ def _stamp_ok_from_ir(path: Path, source_hash: str) -> bool:
     return stamp.get(FIELD_SOURCE_SHA, "") == source_hash
 
 
-def is_stale(mvsa: Path) -> tuple[bool, bool]:
-    """Return (need_mxl, need_from_ir).
+def is_stale(mvsa: Path) -> bool:
+    """True als de partituurversie (from-ir) ontbreekt of verouderd is.
 
     Product-PDF is geen sync-slot meer; een scherm-svg bestaat niet meer.
     """
     digest = source_sha256(mvsa)
-    need_mxl = not _stamp_ok_mxl(product_mxl_for_mvsa(mvsa), digest)
-    need_from_ir = not _stamp_ok_from_ir(
-        product_from_ir_musicxml_for_mvsa(mvsa), digest
-    )
-    return need_mxl, need_from_ir
-
-
-def _run_mvsa_mxl(mvsa: Path) -> None:
-    """Coria-``.mvsa.mxl`` via ``mvsa mxl``."""
-    mxl = product_mxl_for_mvsa(mvsa)
-    cmd = [
-        sys.executable,
-        "-m",
-        "vsa.cli_mvsa",
-        "mxl",
-        str(mvsa),
-        "-o",
-        str(mxl),
-    ]
-    check_call(cmd, cwd=str(REPO_ROOT))
-    if not mxl.is_file():
-        raise RuntimeError(f"MXL ontbreekt na mvsa mxl: {mxl}")
+    return not _stamp_ok_from_ir(product_from_ir_musicxml_for_mvsa(mvsa), digest)
 
 
 def _run_mvsa_score_ir_section(mvsa: Path, section: str) -> None:
@@ -188,14 +145,10 @@ def _run_mvsa_score_ir_section(mvsa: Path, section: str) -> None:
         ]
         check_call(cmd, cwd=str(REPO_ROOT))
     if not from_ir.is_file():
-        raise RuntimeError(
-            f"from-ir ontbreekt na mvsa score-ir --section: {from_ir}"
-        )
+        raise RuntimeError(f"from-ir ontbreekt na mvsa score-ir --section: {from_ir}")
 
 
-def sync_referenced_sectie_products(
-    root: Path, *, dry_run: bool = False
-) -> int:
+def sync_referenced_sectie_products(root: Path, *, dry_run: bool = False) -> int:
     """Exporteer ``.mvsa@sectie.from-ir.musicxml`` alleen bij bieb-refs.
 
     Alleen uitvoeringsvormen onder *root* (map of bronbestand), net als de
@@ -294,6 +247,7 @@ def _run_mvsa_from_ir(mvsa: Path) -> None:
             str(mvsa),
             "-o",
             str(Path(tmp) / "tussen.score-ir.json"),
+            "--translit",
             "--musicxml",
         ]
         check_call(cmd, cwd=str(REPO_ROOT))
@@ -322,11 +276,9 @@ def _run_mvsa_pdf(mvsa: Path, pdf: Path, *, bibliotheek_id: str | None) -> None:
 def sync_one(
     mvsa: Path,
     *,
-    need_mxl: bool,
     need_pdf: bool,
     need_from_ir: bool,
     dry_run: bool,
-    need_translit_mxl: bool = False,
 ) -> None:
     from input_paths import rel_for_log
 
@@ -334,27 +286,17 @@ def sync_one(
     digest = source_sha256(mvsa)
     generated_at = utc_now_iso()
     pdf = product_pdf_for_mvsa(mvsa)
-    mxl = product_mxl_for_mvsa(mvsa)
     from_ir = product_from_ir_musicxml_for_mvsa(mvsa)
     bib = id_from_catalogus_path(mvsa)
 
-    # Na kale MXL-export altijd translit-MXL meenemen; anders alleen als stale.
-    want_translit_mxl = need_translit_mxl or need_mxl
-    if need_mxl:
-        detail(f"  EXP  {rel} -> mvsa mxl")
     if need_from_ir:
-        detail(f"  EXP  {rel} -> mvsa score-ir --musicxml (from-ir)")
+        detail(f"  EXP  {rel} -> mvsa score-ir --translit --musicxml (from-ir)")
     if need_pdf:
         detail(f"  PDF  {rel} -> {pdf.name}")
     if dry_run:
-        if want_translit_mxl:
-            sync_translit_mxl(mvsa, dry_run=True, force=need_mxl)
         return
 
     meta_products: dict[str, Path] = {}
-    if need_mxl:
-        _run_mvsa_mxl(mvsa)
-        meta_products["mxl"] = mxl
     if need_from_ir:
         _run_mvsa_from_ir(mvsa)
         meta_products["from-ir"] = from_ir
@@ -362,9 +304,6 @@ def sync_one(
         write_products_meta(mvsa, meta_products, merge=True)
         # Bestaande lyrics/mp3 (van eerdere products-run) opnieuw stempelen.
         restamp_after_street_products(mvsa)
-
-    if want_translit_mxl:
-        sync_translit_mxl(mvsa, dry_run=False, force=need_mxl)
 
     if need_pdf:
         require_no_spaces(pdf)
@@ -391,31 +330,13 @@ class MvsaKind:
 
     def slots_for(self, source: Path, policy: RegenPolicy) -> list[ProductSlot]:
         digest = source_sha256(source)
-        mxl = product_mxl_for_mvsa(source)
         from_ir = product_from_ir_musicxml_for_mvsa(source)
-        mxl_exists = mxl.is_file()
-        contract = (
-            mxl_contract_ok(mxl, profile="satb")
-            if policy.invalid and mxl_exists
-            else None
-        )
         from_ir_ok = stamp_ok_or_meta(
             source,
             required_keys=_MVSA_META_KEYS,
             stamp_ok=_stamp_ok_from_ir(from_ir, digest),
         )
         slots = [
-            ProductSlot(
-                path=mxl,
-                exists=mxl_exists,
-                stamp_ok=stamp_ok_or_meta(
-                    source,
-                    required_keys=_MVSA_META_KEYS,
-                    stamp_ok=_stamp_ok_mxl(mxl, digest),
-                ),
-                contract_ok=contract,
-                needs_musescore=False,
-            ),
             ProductSlot(
                 path=from_ir,
                 exists=from_ir.is_file(),
@@ -424,18 +345,6 @@ class MvsaKind:
                 needs_musescore=False,
             ),
         ]
-        if expects_translit_mxl(source):
-            tmxl = product_translit_mxl(source)
-            tmxl_fresh = translit_mxl_fresh(source, digest)
-            slots.append(
-                ProductSlot(
-                    path=tmxl,
-                    exists=tmxl_fresh or tmxl.is_file(),
-                    stamp_ok=tmxl_fresh,
-                    contract_ok=None,
-                    needs_musescore=False,
-                )
-            )
         gevraagd = vsa_op_verzoek.is_gevraagd(source)
         if gevraagd or vsa_op_verzoek.bestanden(source):
             # Niet (meer) gevraagd maar wel aanwezig: telt als verouderd,
@@ -449,26 +358,34 @@ class MvsaKind:
                     needs_musescore=False,
                 )
             )
+        if oud_afspeelbestand.bestanden(source):
+            # Laatste slot: het oude afspeelbestand moet weg (nooit "vers").
+            slots.append(
+                ProductSlot(
+                    path=oud_afspeelbestand.bestanden(source)[0],
+                    exists=True,
+                    stamp_ok=False,
+                    contract_ok=None,
+                    needs_musescore=False,
+                )
+            )
         return slots
 
     def sync(self, source: Path, *, need: Sequence[bool], dry_run: bool) -> None:
-        need_mxl = bool(need[0]) if len(need) > 0 else False
-        need_from_ir = bool(need[1]) if len(need) > 1 else False
-        # Slot 2 = translit-MXL (alleen als verwacht), daarna weergave op verzoek.
-        idx = 2
-        need_translit_mxl = False
-        if expects_translit_mxl(source):
-            need_translit_mxl = bool(need[idx]) if len(need) > idx else False
-            idx += 1
-        need_weergave = bool(need[idx]) if len(need) > idx else False
-        if need_mxl or need_from_ir or need_translit_mxl:
+        need = list(need)
+        if oud_afspeelbestand.bestanden(source):
+            # Het laatste slot is het oude afspeelbestand (zie slots_for).
+            if need.pop():
+                oud_afspeelbestand.verwijder(source, dry_run=dry_run)
+        need_from_ir = bool(need[0]) if len(need) > 0 else False
+        # Slot 1 = weergave op verzoek.
+        need_weergave = bool(need[1]) if len(need) > 1 else False
+        if need_from_ir:
             sync_one(
                 source,
-                need_mxl=need_mxl,
                 need_pdf=False,
                 need_from_ir=need_from_ir,
                 dry_run=dry_run,
-                need_translit_mxl=need_translit_mxl,
             )
         if need_weergave:
             if vsa_op_verzoek.is_gevraagd(source):
@@ -491,8 +408,9 @@ def main(argv: list[str] | None = None) -> int:
         KIND,
         argv,
         description=(
-            "Exporteer stale Coria-.mxl + from-ir MusicXML vanuit "
-            "bibliotheek-.mvsa (via mvsa mxl / score-ir; geen A4-product-PDF; "
+            "Exporteer stale from-ir MusicXML (partituurversie, met "
+            "transliteratie) vanuit bibliotheek-.mvsa (via mvsa score-ir; "
+            "geen A4-product-PDF; "
             "blad = index.md.pdf). Sectie-from-ir alleen bij bieb …@sectie."
         ),
         default_root=DEFAULT_ROOT,

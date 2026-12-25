@@ -1,0 +1,50 @@
+---
+titel: "Template Groningen, Tropaar toon 3"
+taal: nl
+do: F4
+mode: major
+tempo: 131
+---
+
+@title "Template Groningen, Tropaar toon 3"
+@do F4
+@mode major
+@tempo 131
+@oct S=0 A=0 T=-1 B=-2
+
+@speelplan t1, t3, t1, t2, t3, t1, t2a, t4
+
+@blok t1
+L: (la) la (re-ci-te-ren) la la la~&~ la_ |
+S:  d-  /  /              \  /  /  &/  -  |a
+A:  d-  -  -              #\ /  /  &/  -  |f
+T:  f   /  /              -  -  /2 &-  -  |c
+B:  d   -  -              \3 /3 \  &/3 -  |f+
+
+@blok t3
+L: (re-ci-te-ren) la_ la la la_ |
+S: a              \   \  \  \   |d-
+A: f              \   \  #\ /   |d-
+T: c              -   \2 \  \   |f
+B: f+             \3  /  \3 /3  |d
+
+@blok t2
+L: (re-ci-te-ren) la_ la_  |
+S: a              /   \    |a
+A: f              -   -    |f
+T: c              /   \    |c
+B: f+             \4  /4   |f+
+
+@blok t2a
+L: (re-ci-te-ren) la la la la_ la_ la_  |
+S: a              \  /  /  /    \   \   |a
+A: f              -  -  -  -    -   -   |f
+T: c              \  /  /  b/   \   \   |c
+B: f+             -  -  \4 \    /   /4  |f+
+
+@blok t4
+L: (re-ci-te-ren) la_ la la la.&.&.&.&.&.  la~ la__ ||
+S: a              -   \  \  /  &/&/&\&\&\  /   \    ||f
+A: f              -   \  \  -  &-&-&-&-&-  /   \2   ||c-
+T: c              -   -  \2 /  &/&/&\&\&\  /   \    ||a
+B: f+             -   \3 /  \4 &-&-&-&-&/4 \   /3   ||f+

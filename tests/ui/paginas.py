@@ -27,7 +27,7 @@ KENMERKEN: dict[str, re.Pattern[str]] = {
     "inzet": re.compile(r"score-inzet-speel"),
     "inzetregel": re.compile(r"data-inzetregel-keuze"),
     "audio": re.compile(r"score-audio-play"),
-    "coria": re.compile(r"coria-play"),
+    "oefenspeler-link": re.compile(r"oefenspeler-play"),
     "kopieer": re.compile(r"kopieer-knop"),
     "tabs": re.compile(r"data-tabs"),
     "niveau": re.compile(r"niveau-blok"),

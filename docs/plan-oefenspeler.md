@@ -1,7 +1,8 @@
 # Plan: eigen oefenspeler (in plaats van Coria)
 
-Status: fase 1 gebouwd op branch `feat/oefenspeler` (14 december 2026). Nog niet
-in `development`.
+Status: gebouwd en in `development` (PR #299, #301, #302, #303; stand 15 december 2026).
+Het plan hieronder is het oorspronkelijke ontwerp met de stand per ronde. Volgende stap: Coria
+slopen (overdracht staat in de hoofdmap van orthodox-ronl).
 
 ## Doel
 
@@ -130,7 +131,7 @@ oefenvoorbeeld staat hij met de hand gemaakt in `static/oefenspeler/voorbeeld/`.
   maakt van dezelfde markup een losse pagina.
 - Het ♪-menu van elk catalogusstuk met MusicXML heeft **Oefenspeler** (voorkeursbron,
   gewone of translit-MusicXML, streepjes) en elk `::: vsa`-blok heeft een knop.
-- `scripts/oefenspeler_gegevens.py` (aangeroepen door `fingerprint_coria_mxl.py`) maakt
+- `scripts/oefenspeler_gegevens.py` (aangeroepen door `fingerprint_musicxml.py`) maakt
   bij elke build `static/oefenspeler/lijst.json` en `vsa/*.json` (niet in git);
   `sync_inline_vsa.py` doet dat voor de blokken.
 - Keuzepagina: Catalogus > Speciaal > Oefenspeler (`content-source/overzichten/speciaal/oefenspeler.md`):
@@ -148,3 +149,16 @@ oefenvoorbeeld staat hij met de hand gemaakt in `static/oefenspeler/voorbeeld/`.
 - Kop = titel zoals in de catalogus (`titel=`), balk = `Terug / <catalogus-id> / titel`
   (`cat=`, link naar het stuk), vanaf een koormap ook `Uit: <koormap>` (`vanaf=`, `vanafurl=`).
 - Keuzepagina: eigen bestand + het zoekformulier van de catalogus met `data-alleen-oefen`.
+
+## Ronde 11: de weergave van de site (2026-12-15)
+
+De speler toont nu dezelfde SVG als het {}-menu van de site (`static/oefenspeler/notenbalk-svg.js`,
+contract VSA-tooling `docs/formats/eigen-partituur-svg.md`), met de eigen balk (`notenbalk.js`) als
+terugval (eigen bestand, geen plaatje, andere indeling).
+
+- Koppeling speler <-> plaatje: stemletter, maat (`data-measure`) en begin/duur in kwartnoten (`data-q`, `data-dq`).
+- Enige uitzondering op het contract: recite. De site vouwt die samen tot een brevis (S8); de speler heeft een
+  noot per lettergreep nodig. `build_scherm_svg.py` maakt daarom naast het gewone plaatje een `*.oefen.svg`
+  (optie `recite_per_lettergreep` in VSA-tooling), alleen waar het gewone plaatje een recite bevat.
+- De speler krijgt de plaatjes via `&svg=` (en `&oefen=1`) in de link van `oefenhoek-score-acties.html`.
+- Nog te doen na het mergen van de tooling-PR: `vsa-tooling.pin` ophogen.

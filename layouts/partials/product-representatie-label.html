@@ -37,6 +37,8 @@
 {{- else if not $isSource -}}
   {{- $stem := strings.TrimSuffix (path.Ext $base) $base -}}
   {{- $stemLower := lower $stem -}}
+  {{- /* {stam}.mvsa.from-ir.musicxml: zelfde bronfamilie als {stam}.mvsa */ -}}
+  {{- $stemLower = strings.TrimSuffix ".from-ir" $stemLower -}}
   {{- if or (strings.HasSuffix $stemLower ".partituur") (strings.HasSuffix $stemLower ".hub") -}}
     {{- $id = "partituur" -}}
   {{- else if strings.HasSuffix $stemLower ".vsa" -}}

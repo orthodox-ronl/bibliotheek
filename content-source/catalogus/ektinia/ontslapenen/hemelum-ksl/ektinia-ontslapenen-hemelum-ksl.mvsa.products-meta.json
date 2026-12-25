@@ -1,40 +1,30 @@
 {
   "schema": 3,
   "bron": "ektinia-ontslapenen-hemelum-ksl.mvsa",
-  "bron_sha256": "6687471724bdf1c1b016eea56910016eaf1ce2543bd400f9cdbbda6a5d4624b5",
+  "bron_sha256": "aa8272a5d06d8cfbc44d021e306e544b6ae44b6ff7fbe3769c2929fcf4f285d6",
   "invoer": {
-    "bron": "6687471724bdf1c1b016eea56910016eaf1ce2543bd400f9cdbbda6a5d4624b5",
+    "bron": "aa8272a5d06d8cfbc44d021e306e544b6ae44b6ff7fbe3769c2929fcf4f285d6",
     "woorden": "cb522b15977304f09f41be97b733a0a1591f810e9c5664f21744a3b2be08fbd2",
     "template": "",
     "recept": 1,
-    "sha256": "eb97114a79c6acf5eceae0d3cae69d1f4951b61070790c34b2755938bfec561c"
+    "sha256": "2725859a3292a8e5571b8055204fc0b584bb568d515668b92f28b4e3b5b97697"
   },
-  "generated_at": "2026-12-12T15:38:51+00:00",
+  "generated_at": "2026-12-19T23:35:13+00:00",
   "products": {
     "from-ir": {
       "file": "ektinia-ontslapenen-hemelum-ksl.mvsa.from-ir.musicxml",
-      "sha256": "359a7343bfb97ece9309e46002fa8a3f82aa2f86680714c091757dbe75f7adaa",
-      "generated_at": "2026-12-06T08:13:21+00:00"
+      "sha256": "3a482c07559b2bcf183de74a3458a64d5808328a06c88ec23b82108066c62eef",
+      "generated_at": "2026-12-19T23:35:01+00:00"
     },
     "lyrics": {
       "file": "ektinia-ontslapenen-hemelum-ksl.mvsa.lyrics.txt",
-      "sha256": "a06b53d29aaefc0d05ea257d8dfbdf55dd836dd09f7e7fcbd84adc4141c8c556",
-      "generated_at": "2026-11-29T22:00:55+00:00"
+      "sha256": "4316e60113bda99bd3ccd000bbe745379c3f412bb6326fc71720eedc02009263",
+      "generated_at": "2026-12-19T23:35:13+00:00"
     },
     "mp3": {
       "file": "ektinia-ontslapenen-hemelum-ksl.mvsa.mp3",
-      "sha256": "ae3fc2c198b65958499b1ded0e9055231f5e8542ebeb2d4333aa5c916868f028",
-      "generated_at": "2026-12-12T15:38:51+00:00"
-    },
-    "mxl": {
-      "file": "ektinia-ontslapenen-hemelum-ksl.mvsa.mxl",
-      "sha256": "9f0bf9f345d39e6eca7107aff0ee6a3eb3b2ab1af4966fb7838bc8e017061bc3",
-      "generated_at": "2026-11-29T22:00:59+00:00"
-    },
-    "mxl-translit": {
-      "file": "ektinia-ontslapenen-hemelum-ksl.mvsa.translit.mxl",
-      "sha256": "4ad2d7af3011aa163e478d7185dc2c113e07693ef932cf64fac74025cd3a07a0",
-      "generated_at": "2026-11-29T22:00:59+00:00"
+      "sha256": "d5c152f39b71d8191454a85ae91e42ba64d071d3bb2950feabfb83f4cf56317e",
+      "generated_at": "2026-12-19T23:35:08+00:00"
     }
   }
 }

@@ -6,5 +6,11 @@ automatische_inhoud: false
 ---
 
 {{< kop >}}{{< param title >}}{{< /kop >}}
-{{< witruimte >}}
-{{< bieb id="ektinia/dringend/bulgaarse-melodie-dinev" />}}
+{{< witruimte klein >}}
+{{< kop klein >}}Bij de GEDACHTENISSEN{{< /kop >}}
+{{< witruimte klein >}}
+{{< bieb id="ektinia/dringend/bulgaarse-melodie-dinev@nederlands" />}}
+{{< bieb id="ektinia/dringend/bulgaarse-melodie-dinev@kerkslavisch" />}}
+{{< pdf-pagina>}}
+{{< bieb id="ektinia/dringend/bulgaarse-melodie-dinev@grieks" />}}
+{{< bieb id="ektinia/dringend/bulgaarse-melodie-dinev@roemeens" />}}

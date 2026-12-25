@@ -397,7 +397,9 @@
      Bij meer dan één from-ir gaat de eigen bron voor de afgeleide .vsa.mvsa. */ -}}
 {{- $inzetSrc := "" -}}
 {{- range $fromIrPlain -}}
-  {{- if or (not $inzetSrc) (and (strings.Contains (lower $inzetSrc) ".vsa.mvsa") (not (strings.Contains (lower .) ".vsa.mvsa"))) -}}
+  {{- /* Een eenstemmige .vsa-partituurversie heeft geen vier beginnoten: die telt niet. */ -}}
+  {{- if and (strings.HasSuffix (lower .) ".vsa.from-ir.musicxml") (not (strings.HasSuffix (lower .) ".mvsa.from-ir.musicxml")) -}}
+  {{- else if or (not $inzetSrc) (and (strings.Contains (lower $inzetSrc) ".vsa.mvsa") (not (strings.Contains (lower .) ".vsa.mvsa"))) -}}
     {{- $inzetSrc = . -}}
   {{- end -}}
 {{- end -}}

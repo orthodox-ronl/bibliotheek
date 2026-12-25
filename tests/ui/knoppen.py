@@ -117,12 +117,11 @@ KNOPPEN: tuple[Knop, ...] = (
     ),
     Knop(
         "oefenen",
-        "♪ Oefenen en beluisteren (Coria)",
+        "♪ Oefenen en beluisteren",
         "catalogus",
-        "summary.score-oefen-tip-trigger, a.coria-play",
-        ("test_inzet_en_menus.py::test_oefenen_menu_opent_en_wijst_naar_een_bestaand_bestand",
-         "test_transliteratie.py::test_oefenen_link_volgt_de_transliteratie"),
-        "menu opent; Coria-link wijst naar een MusicXML-bestand dat echt in de site staat; link volgt de transliteratiestand",
+        "summary.score-oefen-tip-trigger, a.oefenspeler-play",
+        ("test_inzet_en_menus.py::test_oefenen_menu_opent_en_wijst_naar_een_bestaand_bestand",),
+        "menu opent; oefenspeler-link wijst naar een MusicXML-bestand dat echt in de site staat",
     ),
     Knop(
         "bronnen",

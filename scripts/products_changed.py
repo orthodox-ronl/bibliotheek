@@ -408,27 +408,17 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     if plan.products:
-        info(">>> nabewerking (zoekindex, Coria-fingerprints)")
+        info(">>> nabewerking (zoekindex, fingerprints)")
         from build_zoek_index import main as build_zoek_main
 
         if run_quiet("zoekindex", build_zoek_main, [], verbose=verbose):
             return 1
 
-        import fingerprint_coria_mxl as fp_mod
+        import fingerprint_musicxml as fp_mod
 
         if run_quiet(
             "fingerprints",
             lambda _a: fp_mod.main(),
-            [],
-            verbose=verbose,
-        ):
-            return 1
-
-        import probe_coria_fetch as probe_mod
-
-        if run_quiet(
-            "coria-probe",
-            lambda _a: probe_mod.apply_probe(warn_only=True),
             [],
             verbose=verbose,
         ):

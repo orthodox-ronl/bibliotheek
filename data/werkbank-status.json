@@ -10,6 +10,102 @@
       "werk_dir": ""
     },
     {
+      "input": "capella/15c - cherubijnenhymne - kastorski.mxl",
+      "doel_id": "cherubijnenhymne/15c-kastorski/hemelum",
+      "stap": "ontvangen",
+      "volgende": "opkuisen",
+      "notitie": "gepubliceerd",
+      "werk_dir": ""
+    },
+    {
+      "input": "capella/15e Cherubijnenhymne Bortnjanski no.5.mxl",
+      "doel_id": "cherubijnenhymne/15e-bortnjanski/hemelum",
+      "stap": "ontvangen",
+      "volgende": "opkuisen",
+      "notitie": "Capella 15e",
+      "werk_dir": ""
+    },
+    {
+      "input": "capella/19a - eucharistische kanon - feofan.mxl",
+      "doel_id": "eucharistische-canon/19a-feofan/hemelum",
+      "stap": "ontvangen",
+      "volgende": "opkuisen",
+      "notitie": "gepubliceerd",
+      "werk_dir": ""
+    },
+    {
+      "input": "capella/2 - 1e antifoon.mxl",
+      "doel_id": "eerste-antifoon/zondag/hemelum",
+      "stap": "ontvangen",
+      "volgende": "opkuisen",
+      "notitie": "",
+      "werk_dir": ""
+    },
+    {
+      "input": "capella/20d - in waarheid - moeder godslied.mxl",
+      "doel_id": "moeder-godslied/20d-in-waarheid/hemelum",
+      "stap": "ontvangen",
+      "volgende": "opkuisen",
+      "notitie": "gepubliceerd",
+      "werk_dir": ""
+    },
+    {
+      "input": "capella/28a - wij hebben het ware licht aanschouwd.mxl",
+      "doel_id": "wij-hebben-het-ware-licht/default/hemelum",
+      "stap": "ontvangen",
+      "volgende": "opkuisen",
+      "notitie": "",
+      "werk_dir": ""
+    },
+    {
+      "input": "capella/29 - de naam des heren zij gezegend.mxl",
+      "doel_id": "de-naam-des-heren-zij-gezegend/default/groningen",
+      "stap": "ontvangen",
+      "volgende": "opkuisen",
+      "notitie": "",
+      "werk_dir": ""
+    },
+    {
+      "input": "capella/4 - 2e antifoon.mxl",
+      "doel_id": "tweede-antifoon/zondag/hemelum",
+      "stap": "ontvangen",
+      "volgende": "opkuisen",
+      "notitie": "",
+      "werk_dir": ""
+    },
+    {
+      "input": "capella/5a Eniggeboren Zoon.mxl",
+      "doel_id": "eniggeboren-zoon/default/hemelum",
+      "stap": "ontvangen",
+      "volgende": "opkuisen",
+      "notitie": "",
+      "werk_dir": ""
+    },
+    {
+      "input": "capella/6b - zaligsprekingen.mxl",
+      "doel_id": "derde-antifoon/zondag/hemelum",
+      "stap": "ontvangen",
+      "volgende": "opkuisen",
+      "notitie": "",
+      "werk_dir": ""
+    },
+    {
+      "input": "capella/7 - kleine intocht - zondag.mxl",
+      "doel_id": "kleine-intocht/zondag/hemelum",
+      "stap": "ontvangen",
+      "volgende": "opkuisen",
+      "notitie": "zelfde koormap-sectie als 7b",
+      "werk_dir": ""
+    },
+    {
+      "input": "capella/7b - kleine intocht - weekdagen.mxl",
+      "doel_id": "kleine-intocht/weekdagen/hemelum",
+      "stap": "ontvangen",
+      "volgende": "opkuisen",
+      "notitie": "zelfde koormap-sectie als 7",
+      "werk_dir": ""
+    },
+    {
       "input": "musescore/15b CherubijneCherubijnenhymne Fatejev.musicxml",
       "doel_id": "",
       "stap": "ontvangen",
@@ -266,6 +362,14 @@
       "werk_dir": ""
     },
     {
+      "input": "vow/Cherubijnenlied-Kastorskij.mscz",
+      "doel_id": "cherubijnenhymne/15c-kastorski/hemelum",
+      "stap": "ontvangen",
+      "volgende": "layout",
+      "notitie": "tweede bron (VOW); Capella is canonieke basispartituur",
+      "werk_dir": ""
+    },
+    {
       "input": "vow/dankzegging_toon_2_Kyiv.mscz",
       "doel_id": "",
       "stap": "ontvangen",
@@ -287,6 +391,30 @@
       "stap": "ontvangen",
       "volgende": "doel-id",
       "notitie": "sibling van 19a-feofan",
+      "werk_dir": ""
+    },
+    {
+      "input": "vow/Kleine_intocht-moedergods.mscz",
+      "doel_id": "kleine-intocht/moeder-gods/hemelum",
+      "stap": "ontvangen",
+      "volgende": "layout",
+      "notitie": "",
+      "werk_dir": ""
+    },
+    {
+      "input": "vow/Kleine_intocht-weekdagen.mscz",
+      "doel_id": "kleine-intocht/weekdagen/hemelum",
+      "stap": "ontvangen",
+      "volgende": "layout",
+      "notitie": "tweede bron (VOW)",
+      "werk_dir": ""
+    },
+    {
+      "input": "vow/Kleine_intocht-zondag.mscz",
+      "doel_id": "kleine-intocht/zondag/hemelum",
+      "stap": "ontvangen",
+      "volgende": "layout",
+      "notitie": "tweede bron (VOW)",
       "werk_dir": ""
     },
     {
@@ -358,11 +486,6 @@
     {
       "id": "cherubijnenhymne/15b-fatejev/hemelum",
       "dir": "content-source/catalogus/cherubijnenhymne/15b-fatejev/hemelum",
-      "publicatiestatus": "voorzien"
-    },
-    {
-      "id": "cherubijnenhymne/15c-kastorski/hemelum-ksl",
-      "dir": "content-source/catalogus/cherubijnenhymne/15c-kastorski/hemelum-ksl",
       "publicatiestatus": "voorzien"
     },
     {

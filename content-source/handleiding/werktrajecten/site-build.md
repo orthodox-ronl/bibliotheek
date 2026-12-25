@@ -63,7 +63,7 @@ GitHub de proefsite op.
 ```text
 content-source (bronnen + product-siblings)
     |
-    +-- fingerprint_coria_mxl  ->  static/mxl/c + data/coria-fp.json
+    +-- fingerprint_musicxml  ->  static/mxl/c + data/musicxml-fp.json
     +-- probe_coria_fetch      ->  data/coria-public-base.json (base = github.io)
     +-- python scripts\sync_oefenhoek_index.py --svg  ->  static/vsa/bladermap (legacy fallback)
     +-- Hugo  ->  generated/site
