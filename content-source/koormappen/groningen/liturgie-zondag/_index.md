@@ -1,5 +1,5 @@
 ---
-title: "Liturgiemap Groningen"
+title: "Liturgiemap Groningen (zondag)"
 linkTitle: "Liturgiemap"
 weight: 10
 hide_page_list: true
