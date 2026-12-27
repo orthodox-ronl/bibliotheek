@@ -78,6 +78,7 @@ B2: do    do  so-   do- ||
 - Schrijf `B2:` alleen in de systemen waar de tweede bas iets anders zingt. **Waar de regel ontbreekt, zingt `B2` mee
   met `B`**, ook in de oefenspeler. Staat de regel er wel, vul dan alle maten van dat systeem.
 - Begint `B2:` na zo'n stuk met `-`, dan is dat de toon die de tweede bas het laatst met `B` meezong.
+- De volgorde van de regels in een systeem kies je zelf. Zet er geen lege regel tussen.
 - `B` zelf mag nooit ontbreken. Moet een stem echt zwijgen, schrijf dan `r` (rust): weglaten is niet zwijgen.
 - Alles met dezelfde eerste letter komt op dezelfde notenbalk. Daarom moet de naam met `S`, `A`, `T` of `B` beginnen.
   Op een balk passen hoogstens vier stemmen.

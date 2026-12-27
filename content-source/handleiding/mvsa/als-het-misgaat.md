@@ -16,7 +16,6 @@ Algemeen over meldingen: [Foutmeldingen](../../scripts/foutmeldingen/). Meer ove
 | Error `MVSA-STEM-LETTER` | Een stemnaam begint niet met `S`, `A`, `T` of `B` | Hernoem de regel, bijvoorbeeld `B2:` voor een tweede bas |
 | Error `MVSA-STEM-LEAD` | In een systeem ontbreekt de gewone stem (`S`, `A`, `T` of `B`) | Voeg die regel toe. Alleen een extra stem zoals `B2:` mag je weglaten |
 | Error `MVSA-MARKER-DUP` | Twee regels in een systeem hebben dezelfde naam, bijvoorbeeld twee keer `B:` | Noem de tweede `B2:` |
-| Error `MVSA-MARKERS` | De stemregels staan niet overal in dezelfde volgorde | Gebruik overal dezelfde volgorde, bijvoorbeeld `S`, `A`, `T`, `B`, `B2` |
 | Error: lege regel midden in een systeem | Een lege regel sluit het systeem af | Haal de lege regel tussen `L:` en `S:` weg |
 {{< /niveau >}}
 
