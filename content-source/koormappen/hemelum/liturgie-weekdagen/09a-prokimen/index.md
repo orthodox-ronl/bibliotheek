@@ -15,9 +15,7 @@ automatische_inhoud: false
 {{< witruimte klein >}}
 {{< bieb id="prokimen/9a-maandag/groningen" schrift="cyrl" />}}
 
-{{< witruimte klein >}}
----------------
-{{< witruimte klein >}}
+{{< witruimte groot >}}
 
 {{< kop links middel >}}Dinsdag (Ps. 63, toon 7){{< /kop >}}
 
@@ -25,9 +23,7 @@ automatische_inhoud: false
 {{< witruimte klein >}}
 {{< bieb id="prokimen/9a-dinsdag/groningen" schrift="cyrl"/>}}
 
-{{< witruimte klein >}}
----------------
-{{< witruimte klein >}}
+{{< witruimte groot >}}
 
 {{< kop links middel >}}Woensdag (Lk. 1:46-48, toon 3){{< /kop >}}
 
@@ -35,8 +31,6 @@ automatische_inhoud: false
 {{< witruimte klein >}}
 {{< bieb id="prokimen/9a-woensdag/groningen" schrift="cyrl"/>}}
 
-{{< witruimte klein >}}
----------------
 {{< pdf-pagina>}}
 {{< kop >}}{{< param title >}}{{< /kop >}}
 {{< witruimte groot >}}
@@ -46,9 +40,7 @@ automatische_inhoud: false
 {{< witruimte klein >}}
 {{< bieb id="prokimen/9a-donderdag/groningen" schrift="cyrl"/>}}
 
-{{< witruimte klein >}}
----------------
-{{< witruimte klein >}}
+{{< witruimte >}}
 
 {{< kop links middel >}}Vrijdag (Ps. 98, toon 7){{< /kop >}}
 
@@ -56,9 +48,7 @@ automatische_inhoud: false
 {{< witruimte klein >}}
 {{< bieb id="prokimen/9a-vrijdag/groningen" schrift="cyrl"/>}}
 
-{{< witruimte klein >}}
----------------
-{{< witruimte klein >}}
+{{< witruimte >}}
 
 {{< kop links middel >}}Zaterdag (Ps. 31, toon 8){{< /kop >}}
 
