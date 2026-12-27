@@ -59,6 +59,151 @@
 
   function nummer(el, naam) { return parseFloat(el.getAttribute(naam)); }
 
+  /* AP3: bij "mijn stem" blijft precies een notenbalk over. De noten van de andere stemmen zijn
+     al verborgen; dit haalt ook de lege balk weg (lijnen, sleutel, voortekening, haak, hulplijnen)
+     en sluit de ruimte: de systemen eronder schuiven omhoog. Past alleen bij twee balken. */
+  var SVG_NS = "http://www.w3.org/2000/svg";
+  var BOVEN_BLIJFT = "g.headroom, text.measure-number, text.cue, text.nav-mark, text.repeat-count, text.volta-number, path.volta, path.nav-sign";
+
+  function balkGegevens(systeem) {
+    var per = {};
+    Array.prototype.forEach.call(systeem.querySelectorAll("line.staff[data-staff]"), function (l) {
+      var naam = l.getAttribute("data-staff");
+      var y = parseFloat(l.getAttribute("y1"));
+      var b = per[naam] || (per[naam] = { naam: naam, top: y, bodem: y });
+      b.top = Math.min(b.top, y);
+      b.bodem = Math.max(b.bodem, y);
+    });
+    return per;
+  }
+
+  function dichtstbij(y, a, b) {
+    var da = Math.abs(y - (a.top + a.bodem) / 2);
+    var db = Math.abs(y - (b.top + b.bodem) / 2);
+    return da <= db ? a : b;
+  }
+
+  function translateY(el) {
+    var m = /translate\(\s*([-\d.]+)[ ,]+([-\d.]+)/.exec(el.getAttribute("transform") || "");
+    return m ? [parseFloat(m[1]), parseFloat(m[2])] : [0, 0];
+  }
+
+  function eenBalk(svg, eigen) {
+    var systemen = Array.prototype.slice.call(svg.querySelectorAll("g.system"));
+    if (!systemen.length) return false;
+    var bewaard = null; /* naam van de balk van de eigen stem, bepaald uit het eerste systeem dat hem heeft */
+    var totaal = 0;
+    var gedaan = false;
+    systemen.forEach(function (sys) {
+      var balken = balkGegevens(sys);
+      var namen = Object.keys(balken);
+      var tr = translateY(sys);
+      var voor = totaal;
+      /* alles van het systeem (balken, noten, tekst) zit in g.headroom, met een eigen verschuiving */
+      var houder = Array.prototype.filter.call(sys.children, function (k) { return k.matches("g.headroom"); })[0] || sys;
+      var hy = houder === sys ? 0 : translateY(houder)[1];
+      if (namen.length === 2) {
+        var a = balken[namen[0]];
+        var b = balken[namen[1]];
+        if (bewaard === null) {
+          var noot = sys.querySelector('g.note[data-voice="' + eigen + '"][data-cy]');
+          if (noot) bewaard = dichtstbij(parseFloat(noot.getAttribute("data-cy")), a, b).naam;
+        }
+        if (bewaard !== null && balken[bewaard]) {
+          var blijft = balken[bewaard];
+          var weg = blijft === a ? b : a;
+          var wegBoven = weg.top < blijft.top;
+          var wegMidden = (weg.top + weg.bodem) / 2;
+          var blijftMidden = (blijft.top + blijft.bodem) / 2;
+          function bijWeg(y) { return Math.abs(y - wegMidden) < Math.abs(y - blijftMidden); }
+          Array.prototype.forEach.call(sys.querySelectorAll('[data-staff="' + weg.naam + '"]'), function (el) { el.style.display = "none"; });
+          Array.prototype.forEach.call(sys.querySelectorAll("rect.bracket, path.bracket-hook"), function (el) { el.style.display = "none"; });
+          Array.prototype.forEach.call(sys.querySelectorAll("line.ledger"), function (l) {
+            if (bijWeg(parseFloat(l.getAttribute("y1")))) l.style.display = "none";
+          });
+          Array.prototype.forEach.call(sys.querySelectorAll("path.repeat-dots, path.caesura"), function (p) {
+            var t = /translate\(\s*[-\d.]+[ ,]+([-\d.]+)/.exec(p.getAttribute("transform") || "");
+            if (t && bijWeg(parseFloat(t[1]))) p.style.display = "none";
+          });
+          var krimp = 0;
+          if (!wegBoven) {
+            var oud = parseFloat(sys.getAttribute("data-bottom")) - tr[1];
+            var bovenRand = blijft.top;
+            var onderRand = blijft.bodem;
+            Array.prototype.forEach.call(sys.querySelectorAll("line.barline"), function (l) {
+              l.setAttribute("y1", bovenRand);
+              l.setAttribute("y2", onderRand);
+            });
+            Array.prototype.forEach.call(sys.querySelectorAll("rect.barline"), function (r) {
+              r.setAttribute("y", bovenRand);
+              r.setAttribute("height", onderRand - bovenRand);
+            });
+            var bb = houder.getBBox();
+            var nieuw = hy + Math.max(blijft.bodem + 12, bb.y + bb.height + 6);
+            krimp = Math.max(0, oud - nieuw);
+          } else {
+            /* de bovenste balk valt weg: tekst, onderste balk en alles eronder schuift omhoog */
+            var tekst = Array.prototype.filter.call(sys.querySelectorAll("text.lyric, text.lyric-translit"), function (t) {
+              return t.style.display !== "none";
+            });
+            var tekstBoven = Infinity;
+            tekst.forEach(function (t) { tekstBoven = Math.min(tekstBoven, t.getBBox().y); });
+            if (!isFinite(tekstBoven)) tekstBoven = blijft.top - 24;
+            krimp = Math.max(0, tekstBoven - (weg.top + 4));
+            if (krimp > 0) {
+              var schuif = document.createElementNS(SVG_NS, "g");
+              schuif.setAttribute("class", "een-balk-schuif");
+              schuif.setAttribute("transform", "translate(0," + -krimp + ")");
+              var kinderen = Array.prototype.filter.call(houder.children, function (k) {
+                if (k.style.display === "none" || k.matches(BOVEN_BLIJFT) || k.matches("line.barline, rect.barline, rect.page")) return false;
+                return k.getBBox().y + k.getBBox().height > tekstBoven - 2;
+              });
+              if (kinderen.length) {
+                houder.insertBefore(schuif, kinderen[0]);
+                kinderen.forEach(function (k) { schuif.appendChild(k); });
+              }
+              Array.prototype.forEach.call(sys.querySelectorAll("line.barline"), function (l) {
+                l.setAttribute("y1", blijft.top - krimp);
+                l.setAttribute("y2", blijft.bodem - krimp);
+              });
+              Array.prototype.forEach.call(sys.querySelectorAll("rect.barline"), function (r) {
+                r.setAttribute("y", blijft.top - krimp);
+                r.setAttribute("height", blijft.bodem - blijft.top);
+              });
+            }
+          }
+          totaal += krimp;
+          gedaan = true;
+        }
+      }
+      /* dit systeem en zijn vlag-gegevens schuiven mee met wat erboven is weggevallen */
+      if (voor > 0) sys.setAttribute("transform", "translate(" + tr[0] + "," + (tr[1] - voor) + ")");
+      var top = parseFloat(sys.getAttribute("data-top"));
+      var bodem = parseFloat(sys.getAttribute("data-bottom"));
+      if (isFinite(top)) sys.setAttribute("data-top", top - voor);
+      if (isFinite(bodem)) sys.setAttribute("data-bottom", bodem - totaal);
+    });
+    if (totaal > 0) {
+      var vb = (svg.getAttribute("viewBox") || "").split(/\s+/).map(parseFloat);
+      if (vb.length === 4) {
+        vb[3] -= totaal;
+        svg.setAttribute("viewBox", vb.join(" "));
+      }
+      var pagina = svg.querySelector("rect.page");
+      if (pagina) pagina.setAttribute("height", parseFloat(pagina.getAttribute("height")) - totaal);
+    }
+    return gedaan;
+  }
+
+  /* AP1: bogen en balken hebben de kleur van hun stem. De noten krijgen ob-mijn / ob-ander
+     hieronder zelf; dit doet hetzelfde voor alles wat alleen data-voice draagt. */
+  var STEMDELEN = "path.melisma-slur[data-voice], path.tie[data-voice], line.beam[data-voice], line.stem[data-voice]";
+  function kleurStemdelen(delen, eigen) {
+    Array.prototype.forEach.call(delen, function (el) {
+      el.classList.add(el.getAttribute("data-voice") === eigen ? "ob-mijn" : "ob-ander");
+    });
+  }
+
   /* Zingt de eigen stem dezelfde toon als een andere op dezelfde balk (B en B2), dan is
      er maar een kop, bij de andere stem. Die koppen horen dus ook bij de eigen stem. */
   function gedeeldeKoppen(noten, eigen) {
@@ -111,17 +256,21 @@
         alle.push(n);
       });
 
+      kleurStemdelen(svg.querySelectorAll(STEMDELEN), o.eigen);
+
       var koppen = gedeeldeKoppen(alle, o.eigen);
       koppen.forEach(function (g) {
         g.classList.remove("ob-ander");
         g.classList.add("ob-mijn");
       });
 
-      /* Alleen mijn stem: de andere stemmen verdwijnen uit het plaatje. */
-      if (o.mijn)
+      /* Alleen mijn stem: de andere stemmen verdwijnen uit het plaatje, en met hen de lege balk (AP3). */
+      if (o.mijn) {
         Array.prototype.forEach.call(svg.querySelectorAll("[data-voice]"), function (el) {
           if (el.getAttribute("data-voice") !== o.eigen && koppen.indexOf(el) < 0) el.style.display = "none";
         });
+        eenBalk(svg, o.eigen);
+      }
 
       /* Alles wat bij een noot hoort en meekleurt: tekst onder de noot en de stok. */
       function metDeNoot(n) {
@@ -282,5 +431,5 @@
     });
   }
 
-  window.__oefenBalkSvg = { maak: maak, kandidaten: kandidaten, gedeeldeKoppen: gedeeldeKoppen };
+  window.__oefenBalkSvg = { maak: maak, kandidaten: kandidaten, gedeeldeKoppen: gedeeldeKoppen, kleurStemdelen: kleurStemdelen, STEMDELEN: STEMDELEN, eenBalk: eenBalk };
 })();

@@ -146,6 +146,11 @@
 .obs .ob-mijn .notehead, .obs .ob-mijn .dot, .obs .ob-mijn .accidental { fill: #0b5bd3; }
 .obs .ob-ander .notehead, .obs .ob-ander .dot, .obs .ob-ander .accidental { fill: #9a9a9a; }
 .obs line.stem[data-voice] { stroke: #9a9a9a; }
+.obs .ob-mijn.melisma-slur, .obs .ob-mijn.tie { fill: #0b5bd3; stroke: #0b5bd3; }
+.obs .ob-ander.melisma-slur, .obs .ob-ander.tie { fill: #9a9a9a; stroke: #9a9a9a; }
+.obs line.beam.ob-mijn { stroke: #0b5bd3; }
+.obs line.beam.ob-ander { stroke: #9a9a9a; }
+.obs line.stem.ob-mijn { stroke: #0b5bd3; }
 .obs g.note.ob-mijn.ob-nu .notehead, .obs g.note.ob-mijn.ob-nu .dot, .obs g.note.ob-mijn.ob-nu .accidental { fill: #e8590c; }
 .obs g.note.ob-ander.ob-nu .notehead, .obs g.note.ob-ander.ob-nu .dot, .obs g.note.ob-ander.ob-nu .accidental { fill: #555; }
 .obs line.stem.ob-nu { stroke: #e8590c; }

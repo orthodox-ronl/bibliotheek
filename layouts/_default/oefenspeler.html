@@ -1,5 +1,5 @@
 {{ define "main" }}
-<link rel="stylesheet" href="{{ "oefenspeler/speler.css" | relURL }}?v=20261216-vlag">
+<link rel="stylesheet" href="{{ "oefenspeler/speler.css" | relURL }}?v=20261224-ap">
 {{- /* Op /oefenspeler/ zelf (zonder ?url=) stuurt de speler door naar de keuzepagina (parameter doorverwijs). */ -}}
 {{- with .Params.doorverwijs }}<noscript><p><a href="{{ . | relURL }}">Kies een stuk om te oefenen</a></p></noscript>{{ end }}
 <div data-oefen-basis="{{ "oefenspeler/" | relURL }}" data-keuze="{{ "overzichten/speciaal/oefenspeler/" | relURL }}"{{ with .Params.doorverwijs }} data-doorverwijs="{{ . | relURL }}"{{ end }}>
@@ -12,7 +12,7 @@
 <script src="{{ "oefenspeler/kern.js" | relURL }}?v=20261223-splitsing" defer></script>
 <script src="{{ "oefenspeler/tekens.js" | relURL }}?v=20261216-vlag" defer></script>
 <script src="{{ "oefenspeler/notenbalk.js" | relURL }}?v=20261216-vlag" defer></script>
-<script src="{{ "oefenspeler/notenbalk-svg.js" | relURL }}?v=20261223-splitsing" defer></script>
+<script src="{{ "oefenspeler/notenbalk-svg.js" | relURL }}?v=20261224-ap" defer></script>
 <script src="{{ "oefenspeler/klank.js" | relURL }}?v=20261216-vlag" defer></script>
 <script src="{{ "oefenspeler/speler.js" | relURL }}?v=20261223-splitsing" defer></script>
 {{ end }}

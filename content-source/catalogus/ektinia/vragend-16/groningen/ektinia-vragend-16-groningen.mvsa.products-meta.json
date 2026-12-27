@@ -1,0 +1,30 @@
+{
+  "schema": 3,
+  "bron": "ektinia-vragend-16-groningen.mvsa",
+  "bron_sha256": "ed761536e5e1e0ae5034141c77db4bf63185f156665fdac94b4f4f151803c46c",
+  "invoer": {
+    "bron": "ed761536e5e1e0ae5034141c77db4bf63185f156665fdac94b4f4f151803c46c",
+    "woorden": "89e62136e81bd36f1c17684a551d80b69528fcf85ef0d2cc5c34e977d2ec671a",
+    "template": "",
+    "recept": 1,
+    "sha256": "821aa29b62fa06b3c3ffb0b307f9fd76349e746ea3e1e6916d3e6a0838bd8bb4"
+  },
+  "generated_at": "2026-12-25T09:07:08+00:00",
+  "products": {
+    "from-ir": {
+      "file": "ektinia-vragend-16-groningen.mvsa.from-ir.musicxml",
+      "sha256": "9ebaee307ccc2794c25aed027d7a98d4c746dfa1d80afd4f8362e7acf9692f56",
+      "generated_at": "2026-12-25T09:07:01+00:00"
+    },
+    "lyrics": {
+      "file": "ektinia-vragend-16-groningen.mvsa.lyrics.txt",
+      "sha256": "6df7974822287698d3d342978b0327eba211d0a800bd171474faeac83f2a98c4",
+      "generated_at": "2026-12-25T09:07:08+00:00"
+    },
+    "mp3": {
+      "file": "ektinia-vragend-16-groningen.mvsa.mp3",
+      "sha256": "951044ccadc6e6f93b61965af2ae2192e92c39e05ccd4bab67882eb00e5cfd00",
+      "generated_at": "2026-12-25T09:07:08+00:00"
+    }
+  }
+}
