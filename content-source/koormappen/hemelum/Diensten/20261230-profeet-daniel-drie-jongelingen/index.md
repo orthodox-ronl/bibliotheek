@@ -1,5 +1,5 @@
 ---
-title: "H. Profeet Daniel en de Drie Jongelingen"
+title: "20261230 - H. Profeet Daniel en de Drie Jongelingen"
 weight: 20261230
 publicatiestatus: reviewable
 automatische_inhoud: false
