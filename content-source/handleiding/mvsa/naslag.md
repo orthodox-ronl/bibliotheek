@@ -59,7 +59,7 @@ De eerste letter van elke positie en alle maatstrepen staan op alle regels in de
 | EHM op lyrics-regel | `L/:` | Fout |
 
 Een stemnaam begint met `S`, `A`, `T` of `B`; die letter bepaalt de notenbalk. Een tweede regel met dezelfde letter
-(`B2:`) is een gesplitste stem: zie [Een stem splitsen](../maken-en-wijzigen/#stem-splitsen).
+(`B2:`) is een gesplitste stem; waar die regel ontbreekt, zingt zij mee met `B`: zie [Een stem splitsen](../maken-en-wijzigen/#stem-splitsen).
 Zie {{< vsadoc "specification-mvsa/syntax" "syntax: regelidentifier" "regelidentifier" >}}.
 
 ## Directives
