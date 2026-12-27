@@ -49,7 +49,7 @@
 <voice>1</voice>
 <type>quarter</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>single</syllabic><text>den</text></lyric><lyric number="2"><syllabic>single</syllabic><text>дэн</text></lyric>
+<lyric number="1"><syllabic>single</syllabic><text>de</text></lyric><lyric number="2"><syllabic>single</syllabic><text>де</text></lyric>
 </note>
 <note>
 <pitch><step>B</step><alter>-1</alter><octave>4</octave></pitch>
@@ -73,7 +73,7 @@
 <voice>1</voice>
 <type>half</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>end</syllabic><text>zen</text></lyric><lyric number="2"><syllabic>end</syllabic><text>зен</text></lyric>
+<lyric number="1"><syllabic>end</syllabic><text>ze</text></lyric><lyric number="2"><syllabic>end</syllabic><text>зе</text></lyric>
 </note>
 <note>
 <pitch><step>G</step><octave>4</octave></pitch>
@@ -176,6 +176,9 @@
 <stem>up</stem>
 <lyric number="1"><syllabic>end</syllabic><text>ten,</text></lyric><lyric number="2"><syllabic>end</syllabic><text>тен,</text></lyric>
 </note>
+<barline location="right"><bar-style>regular</bar-style></barline>
+</measure>
+<measure number="3">
 <note>
 <pitch><step>A</step><octave>4</octave></pitch>
 <duration>4</duration>
@@ -257,6 +260,10 @@
 <barline location="right"><bar-style>regular</bar-style></barline>
 </measure>
 <measure number="2">
+<note><rest/><duration>16</duration><type>whole</type><voice>1</voice></note>
+<barline location="right"><bar-style>regular</bar-style></barline>
+</measure>
+<measure number="3">
 <note><rest/><duration>16</duration><type>whole</type><voice>1</voice></note>
 <barline location="right"><bar-style>light-heavy</bar-style></barline>
 </measure>
