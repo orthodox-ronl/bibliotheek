@@ -46,6 +46,7 @@ def test_regel(tmp_path: Path) -> None:
     )
     # octaaftekens alleen met VSA-tooling die het octaaf al kent
     min_ = "-" if "octaaf" in m.beginnoten.Beginnoot.__dataclass_fields__ else ""
-    assert m.inzet_regel(leaf / "x.vsa") == (
-        f"{toon}A,F,C{min_},F{min_}  (mi,do,so{min_},do{min_})"
-    )
+    # S, A, T, B vooraan; een tweede bas (B2) van dit stuk komt erachteraan.
+    regel = m.inzet_regel(leaf / "x.vsa")
+    assert regel.startswith(f"{toon}A,F,C{min_},F{min_}")
+    assert f"(mi,do,so{min_},do{min_}" in regel
