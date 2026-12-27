@@ -75,8 +75,10 @@ B2: do    do  so-   do- ||
 
 - `B2` zingt dezelfde tekst in hetzelfde ritme als `B`. Houdt `B2` binnen een melisma een toon langer aan, schrijf dan
   `-` (zelfde toon).
-- Zet de regel `B2:` in **elk** systeem van de sectie, ook waar beide hetzelfde zingen. Je typt dan twee keer dezelfde
-  tonen.
+- Schrijf `B2:` alleen in de systemen waar de tweede bas iets anders zingt. **Waar de regel ontbreekt, zingt `B2` mee
+  met `B`**, ook in de oefenspeler. Staat de regel er wel, vul dan alle maten van dat systeem.
+- Begint `B2:` na zo'n stuk met `-`, dan is dat de toon die de tweede bas het laatst met `B` meezong.
+- `B` zelf mag nooit ontbreken. Moet een stem echt zwijgen, schrijf dan `r` (rust): weglaten is niet zwijgen.
 - Alles met dezelfde eerste letter komt op dezelfde notenbalk. Daarom moet de naam met `S`, `A`, `T` of `B` beginnen.
   Op een balk passen hoogstens vier stemmen.
 - In de partituur zie je één noot waar beide gelijk zingen, en twee noten waar ze verschillen.
