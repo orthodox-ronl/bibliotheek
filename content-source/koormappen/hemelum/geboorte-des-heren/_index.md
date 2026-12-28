@@ -1,0 +1,25 @@
+---
+title: "Kerstmap Hemelum"
+linkTitle: "Geboorte des Heren"
+nav_sort: weight
+weight: 50
+automatische_inhoud: false
+---
+
+Deze map bevat de gezangen die specifiek zijn voor de vieren van de Geboorte des Heren (Kerst)
+
+{{< table-plain >}}
+
+|  Nr  | Titel |
+| ---: | :---- |
+|   2  | [Eerste antifoon](02-eerste-antifoon/) |
+|   4  | [Tweede Antifoon](04-tweede-antifoon/) |
+|   6  | [Derde Antifoon](06-derde-antifoon/) |
+|   7  | [Kleine Intocht](07a-kleine-intocht/) |
+|  --  | [Troparen en Kondaken](07b-troparen-en-kondaken/) |
+|   8  | [Gij Allen (Trisagion)](08-gij-allen-trisagion/) |
+|   9  | [Prokimen](09a-prokimen/) |
+
+{{< /table-plain >}}
+
+
