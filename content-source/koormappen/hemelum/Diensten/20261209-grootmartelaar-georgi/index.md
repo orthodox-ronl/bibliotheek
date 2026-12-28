@@ -6,7 +6,7 @@ automatische_inhoud: false
 ---
 
 {{< pdf-bijelkaar >}}
-{{< kop >}}{{< param weight >}} - {{< param title >}}{{< /kop >}}
+{{< kop >}}{{< param title >}}{{< /kop >}}
 ## Tropaar Heer red Uw volk
 {{< bieb id="tropaar/heer-red-uw-volk/hemelum" />}}
 ## Eer aan de Vader ...

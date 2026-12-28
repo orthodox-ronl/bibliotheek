@@ -6,7 +6,7 @@ automatische_inhoud: false
 ---
 
 {{< pdf-bijelkaar >}}
-{{< kop >}}{{< param weight >}} - {{< param title >}}{{< /kop >}}
+{{< kop >}}{{< param title >}}{{< /kop >}}
 ## Tropaar v.d. woensdag (t.1) (Nls en Ksl)
 {{< bieb id="tropaar/heer-red-uw-volk/hemelum" />}}
 ## Tropaar H. Nicolaas van Myra (T.4) (Nls en Ksl)
