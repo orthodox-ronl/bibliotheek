@@ -27,7 +27,9 @@ Aanwezig: partij kiezen, meeschuivende notenbalk met afspeellijn, Start, Stop,
 Back to start, vorige/volgende maat, schuifbalk, Mark, Back to mark, eigen
 partij dempen (vasthouden = even meeluisteren), volume eigen/andere partijen,
 klank, tempo, transponeren, stereo, echo, volume, vibrato, octaaf, bewaren en
-herstellen van instellingen, sneltoetsen als Coria, eigen bestand openen.
+herstellen van instellingen, sneltoetsen als Coria, eigen bestand openen,
+Inzet ([schermpartituur](specs/schermpartituur.md) §2.4), mute per andere stem,
+en de afwijking in hele tonen op de knop Afspelen.
 
 Niet overgenomen: Maak favoriet, Noteworthy-bestanden, Engels, de klank
 "Experimenteel".

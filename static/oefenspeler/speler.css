@@ -126,6 +126,13 @@
 #oefenspeler .os-inzet > .score-inzet-kies { border-radius: 0 999px 999px 0; border-left: 1px solid var(--inzet-kleur); }
 #oefenspeler .os-inzet > button[aria-pressed="true"] { background: var(--inzet-kleur); color: #fff; }
 .os-stemknop { min-width: 2.2em; }
+#oefenspeler .inzet-paneel { z-index: 500; }
+@media (max-width: 599px) {
+  /* het paneel onder de hele menubalk, anders valt het rechts buiten beeld */
+  #oefenspeler .os-inzet, #oefenspeler .os-inzet:has(> .inzet-paneel) { position: static; }
+  /* met een knop per stem past "Mute:" niet meer op de regel van Start */
+  #oefenspeler .os-knoppen { flex-wrap: wrap; }
+}
 .os-mute { display: inline-flex; align-items: center; gap: 4px; margin-left: 4px; }
 .os-label { color: #444; }
 @media (max-width: 479px) {
