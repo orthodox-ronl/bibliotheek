@@ -30,6 +30,19 @@
     anderen.connect(hoofd);
 
     var golven = {};
+    /* Per andere stem een eigen knop, zodat je er een of meer kunt uitzetten. */
+    var perStem = {};
+    var uitStemmen = {};
+
+    function stemKnop(stem) {
+      if (stem === undefined) return anderen;
+      if (!perStem[stem]) {
+        perStem[stem] = context.createGain();
+        perStem[stem].gain.value = uitStemmen[stem] ? 0 : 1;
+        perStem[stem].connect(anderen);
+      }
+      return perStem[stem];
+    }
 
     function opname(klank, midi) {
       return window.__inzetKern.opname(klank, midi); /* null: geen opname */
@@ -56,7 +69,7 @@
       return buffers[o.bestand];
     }
 
-    function speel(midi, begin, duur, klank, isEigen, nadruk) {
+    function speel(midi, begin, duur, klank, isEigen, nadruk, stem) {
       var bron;
       var sterkte;
       var o = opname(klank, midi);
@@ -86,7 +99,7 @@
       g.gain.setValueAtTime(sterkte, Math.max(begin + 0.025, slot - 0.04));
       g.gain.linearRampToValueAtTime(0, slot + 0.03);
       bron.connect(g);
-      g.connect(isEigen ? eigen : anderen);
+      g.connect(isEigen ? eigen : stemKnop(stem));
       bron.start(begin);
       bron.stop(slot + 0.05);
       klinkt.push(bron);
@@ -109,13 +122,16 @@
         });
         klinkt = [];
       },
-      /* s: instellingen 0..100 (stereo -100..100); aan: niet gedempt */
-      meng: function (s, eigenAan, anderenAan) {
+      /* s: instellingen 0..100 (stereo -100..100); eigenAan: niet gedempt;
+         uit: {stemnummer: true} voor de andere stemmen die niet klinken */
+      meng: function (s, eigenAan, uit) {
         var n = context.currentTime;
         function zet(p, v) { p.setTargetAtTime(v, n, 0.02); }
         zet(hoofd.gain, s.volume / 100);
         zet(eigen.gain, eigenAan ? s.eigen / 100 : 0);
-        zet(anderen.gain, anderenAan ? s.anderen / 100 : 0);
+        zet(anderen.gain, s.anderen / 100);
+        uitStemmen = uit || {};
+        Object.keys(perStem).forEach(function (i) { zet(perStem[i].gain, uitStemmen[i] ? 0 : 1); });
         if (pan.pan) zet(pan.pan, s.stereo / 100);
       },
     };
