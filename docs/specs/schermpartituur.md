@@ -321,6 +321,12 @@ of lager dan genoteerd.
 | Onthouden | `localStorage` sleutel `bibliotheek-inzet` (`versie` 2): per apparaat en browser, niet gedeeld met het koor. Oudere opslag: toonhoogte, klank, lengte en volume blijven; TB krijgt de standaard. |
 | Bediening | Nog eens klikken op **Inzet** stopt. Een andere **Inzet** of **Inzet** tijdens Beluisteren stopt wat al klinkt. |
 
+In de oefenspeler staat dezelfde knop (met **±**) in de menubalk. Verschillen:
+de beginnoten zijn die van de stemmen die je hoort (een gemute *andere* stem
+valt weg, je eigen stem klinkt altijd), en de toonhoogte is die van
+**Afspelen** (in het paneel geen knop Toonhoogte). Octaaf, volume, toonlengte
+en klank zijn dezelfde keuzes als op de partituurpagina's.
+
 Weergave (VSA/partituur), de schermstand en translit veranderen de inzet niet.
 De keuzes veranderen alleen de inzet, niet het blad, Oefenen of
 Beluisteren. Implementatie: `static/js/inzet.js` en `static/js/inzet-kern.js`;

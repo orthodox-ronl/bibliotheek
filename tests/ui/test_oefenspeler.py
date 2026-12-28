@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import json
+from urllib.parse import quote
+
 import pytest
 from conftest import BASIS, SITE_DIR
 from paginas import params
@@ -237,3 +240,35 @@ def test_eigen_bestand_openen(bezoeker):
     bestand = next((SITE_DIR / "mxl" / "c").glob("*.musicxml"))
     pg.page.set_input_files("#bestand", str(bestand))
     _speler_klaar(pg)
+
+
+def test_inzet_mute_per_stem_en_hoogte_op_de_knop(bezoeker):
+    pg = bezoeker
+    lijst = json.loads((SITE_DIR / "oefenspeler" / "lijst.json").read_text(encoding="utf-8"))
+    stuk = next(s for s in lijst if s["map"] == "communievers/looft-de-heer-in-de-hemelen/hemelum")
+    pg.page.goto(BASIS + "/oefenspeler/?url=" + quote(stuk["url"], safe=""))
+    _speler_klaar(pg)
+    afspelen = pg.page.locator("#m-opties")
+    assert afspelen.inner_text().strip() == "Afspelen"
+    afspelen.click()
+    hoger = pg.page.locator("#p-opties [data-stap=transpose] [data-plus]")
+    hoger.click()
+    hoger.click()
+    assert afspelen.inner_text().strip() == "Afspelen +1"
+    afspelen.click()
+
+    onder = pg.page.locator(".os-onder")
+    alle = pg.page.locator("#demp-anderen")
+    onder.locator("[data-stem-uit]", has_text="T").click()
+    assert alle.get_attribute("aria-pressed") == "false"
+    alle.click()
+    assert onder.locator("[data-stem-uit][aria-pressed=true]").count() == onder.locator("[data-stem-uit]").count()
+    pg.page.locator("[data-inzet-kies]").click()
+    paneel = pg.page.locator(".inzet-paneel")
+    assert "bij \'Afspelen\'" in paneel.inner_text()
+    # alleen de eigen stem: een beginnoot
+    pg.page.wait_for_function(
+        "() => !document.querySelector('.inzet-tonen').textContent.includes(',')"
+    )
+    alle.click()
+    assert onder.locator("[data-stem-uit][aria-pressed=true]").count() == 0
