@@ -46,7 +46,7 @@
   var merk = null;
   var gedempt = false;
   var meeluisteren = false;
-  var anderenGedempt = false;
+  var stemmenUit = {}; /* andere stemmen die niet klinken: {partijnummer: true} */
   var instel;
   var keuze = { stem: "", zicht: "", cyrl: false, latn: false, vsa: false };
   try { Object.assign(keuze, JSON.parse(window.localStorage.getItem(KEUZE)) || {}); } catch (e) { /* geen opslag */ }
@@ -56,7 +56,7 @@
   var weg = []; /* stukken van de route: {stap, tot, label} */
 
   function meng() {
-    if (klank) klank.meng(instel, !gedempt || meeluisteren, !anderenGedempt);
+    if (klank) klank.meng(instel, !gedempt || meeluisteren, stemmenUit);
   }
 
   function onthoud() {
@@ -229,7 +229,7 @@
         var begin = startKlok + (over - startPos) / tempo();
         var duur = (n.t + n.duur - over) / tempo();
         if (duur > 0.02)
-          klank.speel(toonHoogte(n.midi, isEigen), Math.max(begin, context.currentTime), duur, soort, isEigen, n.sterkte);
+          klank.speel(toonHoogte(n.midi, isEigen), Math.max(begin, context.currentTime), duur, soort, isEigen, n.sterkte, stem.partij);
       }
     });
     if (nu() >= plan.duur) {
@@ -273,6 +273,7 @@
     var Ctx = window.AudioContext || window.webkitAudioContext;
     if (!Ctx) return meld("Deze browser kan geen geluid maken. Probeer een andere of nieuwere browser.");
     if (speelt) return;
+    stopInzet();
     if (!context) {
       context = new Ctx();
       klank = window.__oefenKlank.maak(context, laadOpname);
@@ -360,7 +361,7 @@
     pos = 0;
     merk = null;
     gedempt = false;
-    anderenGedempt = false;
+    stemmenUit = {};
     scherm("speler");
     /* een Bibliotheek-id zegt een zanger niets */
     $("bron").textContent = stuk.bron && !/^Bibliotheek-id/i.test(stuk.bron) ? "bron: " + stuk.bron : "";
@@ -370,7 +371,7 @@
     maakBalk();
     toonInstel();
     toonDemp();
-    toonDempAnderen();
+    toonInzet();
     teken();
   }
 
@@ -384,6 +385,7 @@
     stopSpelen();
     var klankWas = standaard().klank;
     gekozen = i;
+    delete stemmenUit[i]; /* je eigen stem dempen gaat met 'mijzelf' */
     keuze.stem = stemSleutel(i);
     onthoud();
     /* de instellingen blijven; alleen een niet gewijzigde klank gaat mee met de stem */
@@ -438,6 +440,7 @@
     document.querySelectorAll("[data-zicht]").forEach(function (b) {
       b.setAttribute("aria-pressed", b.getAttribute("data-zicht") === zicht() ? "true" : "false");
     });
+    toonStemKnoppen();
     ["cyrl", "latn"].forEach(function (soort) {
       var kan = heeftOm(soort);
       kruis($(soort), !kan);
@@ -445,6 +448,37 @@
     });
     kruis($("vsa"), !vsa);
     $("vsa").setAttribute("aria-pressed", vsa && keuze.vsa ? "true" : "false");
+  }
+
+  function andereStemmen() {
+    return stemmen.filter(function (i) { return i !== gekozen; });
+  }
+
+  /* Mute: een knop per andere stem, voor de knop 'anderen'. Met een andere
+     stem is 'anderen' genoeg. */
+  function toonStemKnoppen() {
+    var andere = andereStemmen();
+    zet("demp-anderen", function (alles) {
+      var groep = alles.parentNode;
+      groep.querySelectorAll("[data-stem-uit]").forEach(function (b) { groep.removeChild(b); });
+      if (andere.length < 2) return;
+      andere.forEach(function (i) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "os-knop os-stemknop";
+        b.textContent = stemSleutel(i) || String(i + 1);
+        b.setAttribute("aria-label", stuk.partijen[i].stem + " dempen");
+        b.setAttribute("data-uitleg", "dempstem");
+        b.setAttribute("data-stem-uit", String(i));
+        b.addEventListener("click", function () {
+          if (stemmenUit[i]) delete stemmenUit[i];
+          else stemmenUit[i] = true;
+          toonDempAnderen();
+        });
+        groep.insertBefore(b, alles);
+      });
+    });
+    toonDempAnderen();
   }
 
   /* De tekst onder de noten: van de eigen stem, anders van een stem die hem wel heeft. */
@@ -698,7 +732,19 @@
     ["Eenvoudige klanken", [["sine", "Zacht"], ["triangle", "Helder"], ["square", "Duidelijk"], ["sawtooth", "Scherp"]]],
   ];
 
+  /* Op de knop 'Afspelen' staat hoeveel hele tonen het hoger of lager klinkt. */
+  function afwijking(halveTonen) {
+    if (!halveTonen) return "";
+    var a = Math.abs(halveTonen);
+    return (halveTonen > 0 ? "+" : "\u2212") + (Math.floor(a / 2) || "") + (a % 2 ? "\u00bd" : "");
+  }
+
   function toonInstel() {
+    var knop = $("m-opties");
+    var anders = afwijking(instel.transpose);
+    knop.textContent = anders ? "Afspelen " + anders : "Afspelen";
+    knop.setAttribute("aria-label", anders ? "Afspelen, " + STAPPEN.transpose.tekst(instel.transpose) +
+      (instel.transpose > 0 ? " hoger" : " lager") : "Afspelen");
     document.querySelectorAll("select[data-s]").forEach(function (v) {
       v.value = instel[v.getAttribute("data-s")];
     });
@@ -725,6 +771,7 @@
     } else instel[naam] = waarde;
     try { window.localStorage.setItem(OPSLAG, JSON.stringify(instel)); } catch (e) { /* geen opslag */ }
     toonInstel();
+    if (naam === "transpose") toonInzet();
     meng();
     if (door && OPNIEUW[naam]) start();
   }
@@ -770,8 +817,67 @@
   }
 
   function toonDempAnderen() {
-    zet("demp-anderen", function (b) { b.setAttribute("aria-pressed", anderenGedempt ? "true" : "false"); });
+    var andere = andereStemmen();
+    var alles = andere.length > 0 && andere.every(function (i) { return stemmenUit[i]; });
+    zet("demp-anderen", function (b) { b.setAttribute("aria-pressed", alles ? "true" : "false"); });
+    document.querySelectorAll("[data-stem-uit]").forEach(function (b) {
+      b.setAttribute("aria-pressed", stemmenUit[b.getAttribute("data-stem-uit")] ? "true" : "false");
+    });
+    stopInzet();
     meng();
+  }
+
+  /* ---- Inzet: dezelfde knop als bij de partituren (static/js/inzet.js) ---- */
+
+  var inzetVak = document.querySelector("#oefenspeler [data-inzet]");
+
+  function stopInzet() {
+    if (window.__bibliotheekInzet && window.__bibliotheekInzet.stop) window.__bibliotheekInzet.stop();
+  }
+
+  /* De eerste noot van elke stem die je hoort; je eigen stem altijd, ook als
+     'mijzelf' uit staat: die noot moet je zingen. */
+  function beginnoten() {
+    var noten = [];
+    stemmen.forEach(function (i) {
+      if (i !== gekozen && stemmenUit[i]) return;
+      var maten = stuk.partijen[i].maten;
+      for (var m = 0; m < maten.length; m++) {
+        var n = maten[m].noten.filter(function (x) { return !x.rust && !x.akkoord; })[0];
+        if (!n) continue;
+        noten.push({
+          stem: stemSleutel(i).charAt(0) || "S", step: n.step, alter: n.alter, octave: n.octave,
+          midi: 12 * (n.octave + 1) + { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[n.step] + n.alter,
+        });
+        return;
+      }
+    });
+    return noten;
+  }
+
+  function inzetGegevens() {
+    var eerste = stuk.partijen[gekozen].maten[0];
+    var kruizen = eerste && eerste.toonsoort !== null ? eerste.toonsoort : null;
+    return {
+      noten: beginnoten(),
+      dootje: kruizen === null ? null : window.__inzetKern.doUitKruizen("<fifths>" + kruizen + "</fifths>"),
+      mode: "majeur",
+    };
+  }
+
+  function toonInzet() {
+    if (!inzetVak) return;
+    var kan = !!(window.__bibliotheekInzet && window.__bibliotheekInzet.ververs);
+    inzetVak.hidden = !kan;
+    if (!kan) return;
+    var cat = zoekDelen.get("cat");
+    inzetVak.setAttribute("data-inzet-id", cat ? "catalogus/" + cat : "oefenspeler/" + (stuk.titel || ""));
+    if (stemmen.length > 1) inzetVak.setAttribute("data-inzet-meerstemmig", "");
+    else inzetVak.removeAttribute("data-inzet-meerstemmig");
+    inzetVak.inzetGegevens = inzetGegevens;
+    inzetVak.inzetVerschuiving = function () { return instel.transpose; };
+    stopInzet();
+    window.__bibliotheekInzet.ververs();
   }
 
   function wisselDemp() {
@@ -818,8 +924,17 @@
   opKlik("naar-merk", function () { if (merk !== null) spring(merk); });
   opKlik("wis-merk", wisMerk);
   opKlik("demp-anderen", function () {
-    anderenGedempt = !anderenGedempt;
+    var andere = andereStemmen();
+    var alles = andere.every(function (i) { return stemmenUit[i]; });
+    stemmenUit = {};
+    if (!alles) andere.forEach(function (i) { stemmenUit[i] = true; });
     toonDempAnderen();
+  });
+  /* Inzet tijdens het afspelen: eerst stoppen, anders hoor je de tonen niet. */
+  if (inzetVak) inzetVak.querySelector("[data-inzet-speel]").addEventListener("click", function () {
+    if ($("start").getAttribute("aria-pressed") !== "true") return;
+    stopSpelen();
+    teken();
   });
 
   /* ---- de drie menu's ---- */
@@ -852,6 +967,7 @@
     pos = t;
     instel = standaard();
     toonInstel();
+    toonInzet();
     meng();
     if (door) start();
   });
