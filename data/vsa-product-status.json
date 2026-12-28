@@ -25,6 +25,12 @@
       "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\communievers\\onthoofding-johannes-de-doper\\hemelum\\communievers-onthoofding-johannes-de-doper-hemelum.vsa",
       "issues": []
     },
+    "catalogus/derde-antifoon/geboorte-des-heren/liturgikon": {
+      "vsa": "catalogus/derde-antifoon/geboorte-des-heren/liturgikon/derde-antifoon-geboorte-des-heren-liturgikon.vsa",
+      "ok": true,
+      "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\derde-antifoon\\geboorte-des-heren\\liturgikon\\derde-antifoon-geboorte-des-heren-liturgikon.vsa",
+      "issues": []
+    },
     "catalogus/derde-antifoon/geboorte-moeder-gods/liturgikon": {
       "vsa": "catalogus/derde-antifoon/geboorte-moeder-gods/liturgikon/derde-antifoon-geboorte-moeder-gods-liturgikon.vsa",
       "ok": true,
@@ -401,6 +407,12 @@
       "vsa": "catalogus/prokimen/9a-zaterdag/groningen/prokimen-9a-zaterdag-groningen.vsa",
       "ok": true,
       "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\prokimen\\9a-zaterdag\\groningen\\prokimen-9a-zaterdag-groningen.vsa",
+      "issues": []
+    },
+    "catalogus/prokimen/geboorte-des-heren-toon-8/liturgikon": {
+      "vsa": "catalogus/prokimen/geboorte-des-heren-toon-8/liturgikon/prokimen-geboorte-des-heren-toon-8-liturgikon.vsa",
+      "ok": true,
+      "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\prokimen\\geboorte-des-heren-toon-8\\liturgikon\\prokimen-geboorte-des-heren-toon-8-liturgikon.vsa",
       "issues": []
     },
     "catalogus/prokimen/transfiguratie-toon-4/hemelum": {
