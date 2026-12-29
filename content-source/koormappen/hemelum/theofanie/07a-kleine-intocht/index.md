@@ -7,7 +7,8 @@ automatische_inhoud: false
 
 {{< kop >}}{{< param title >}}{{< /kop >}}
   
-<!-- {{< bieb id="kleine-intocht/theofanie/hemelum" />}} -->
+bieb id="kleine-intocht/theofanie/hemelum"
+
 Liturgikon, pagina 255:  
 
 **KLEINE INTOCHT** Gezegend Hij die komt in de Naam des Heren, wij zegenen U vanuit het Huis

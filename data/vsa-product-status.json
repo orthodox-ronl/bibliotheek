@@ -13,6 +13,12 @@
       "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\communievers\\moeder-gods\\liturgikon\\communievers-moeder-gods-liturgikon.vsa",
       "issues": []
     },
+    "catalogus/communievers/theofanie/hemelum": {
+      "vsa": "catalogus/communievers/theofanie/hemelum/communievers-theofanie-hemelum.vsa",
+      "ok": true,
+      "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\communievers\\theofanie\\hemelum\\communievers-theofanie-hemelum.vsa",
+      "issues": []
+    },
     "catalogus/derde-antifoon/geboorte-des-heren/liturgikon": {
       "vsa": "catalogus/derde-antifoon/geboorte-des-heren/liturgikon/derde-antifoon-geboorte-des-heren-liturgikon.vsa",
       "ok": true,
