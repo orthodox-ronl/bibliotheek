@@ -14,6 +14,7 @@ from pathlib import Path
 
 from index_md_pdf import (
     ROOT,
+    OntbrekendeBronFout,
     PaginaPdfJob,
     iter_bladermap_index_md,
     pagina_pdf_job,
@@ -26,7 +27,7 @@ FIX_PAGE = "/handleiding/scripts/pdf/"
 
 @dataclass
 class Issue:
-    kind: str  # missing_pdf | stale_pdf | parse_error
+    kind: str  # missing_pdf | stale_pdf | parse_error | bron_ontbreekt
     file: str
     detail: str
 
@@ -131,12 +132,26 @@ def check_parse_error(md: Path, detail: str) -> FolderStatus:
     )
 
 
+def check_ontbrekende_bron(md: Path, detail: str) -> FolderStatus:
+    """Geen ``fix_cmd``: dit moet de beheerder zelf in ``index.md`` herstellen."""
+    return FolderStatus(
+        dir=_bladermap_key(md),
+        source=_rel(md),
+        ok=False,
+        issues=[Issue("bron_ontbreekt", _rel(md), detail)],
+        fix_cmd="",
+    )
+
+
 def collect_statuses() -> list[FolderStatus]:
     statuses: list[FolderStatus] = []
     for md in iter_bladermap_index_md():
         text = md.read_text(encoding="utf-8")
         try:
             job = pagina_pdf_job(md)
+        except OntbrekendeBronFout as exc:
+            statuses.append(check_ontbrekende_bron(md, str(exc)))
+            continue
         except ValueError as exc:
             from index_md_pdf import _markdown_has_pagina_music
 

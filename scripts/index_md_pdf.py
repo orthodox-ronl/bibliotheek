@@ -1024,13 +1024,25 @@ class PaginaPdfJob:
     variants: tuple[Path, ...] = ()  # andere standen van hetzelfde blad
 
 
-def pagina_pdf_job(md_path: Path) -> PaginaPdfJob | None:
-    """Zelfde selectie als ``build_one`` / batch-OVERGESLAGEN, zonder schrijven.
+class OntbrekendeBronFout(ValueError):
+    """Een blad noemt een ``bieb``-id waarvan de catalogusmap niet bestaat."""
 
-    ``None`` = geen pagina-PDF verwacht (geen ``bieb``/``muziek``, lege flow,
-    of notatiebron ontbreekt zoals bij SKIP in de batch).
-    ``ValueError`` = kapotte shortcodes (zelfde als ``parse_page_flows``).
-    """
+
+_BIEB_ID_REGEL = re.compile(r"""\{\{<\s*(?:bieb|muziek)\s[^>}]*?id=["']([^"']+)["']""")
+
+
+def ontbrekende_bieb_ids(text: str) -> list[tuple[int, str]]:
+    """``(regelnummer, id)`` voor elke verwijzing naar een map die er niet is."""
+    uit: list[tuple[int, str]] = []
+    for nummer, regel in enumerate(text.splitlines(), 1):
+        for m in _BIEB_ID_REGEL.finditer(regel):
+            basis = m.group(1).split("@")[0].strip("/")
+            if not CATALOGUS.joinpath(*basis.split("/")).is_dir():
+                uit.append((nummer, m.group(1)))
+    return uit
+
+
+def _pagina_pdf_job(md_path: Path) -> PaginaPdfJob | None:
     md_path = md_path.resolve()
     out = _pagina_pdf_out_path(md_path)
     text = md_path.read_text(encoding="utf-8")
@@ -1062,6 +1074,29 @@ def pagina_pdf_job(md_path: Path) -> PaginaPdfJob | None:
         deps += pdf_eigen.renderer_bestanden()
     variants = tuple(dest for dest, _blad, _stand in varianten if dest != out)
     return PaginaPdfJob(md_path, out, tuple(deps), variants)
+
+
+def pagina_pdf_job(md_path: Path) -> PaginaPdfJob | None:
+    """Zelfde selectie als ``build_one`` / batch-OVERGESLAGEN, zonder schrijven.
+
+    ``None`` = geen pagina-PDF verwacht (geen ``bieb``/``muziek``, lege flow,
+    of notatiebron ontbreekt zoals bij SKIP in de batch).
+    ``ValueError`` = kapotte shortcodes (zelfde als ``parse_page_flows``);
+    ``OntbrekendeBronFout`` = een ``bieb``-id zonder catalogusmap.
+    """
+    try:
+        return _pagina_pdf_job(md_path)
+    except FileNotFoundError:
+        ontbreekt = ontbrekende_bieb_ids(md_path.read_text(encoding="utf-8"))
+        if not ontbreekt:
+            raise
+        raise OntbrekendeBronFout(
+            "; ".join(
+                f'index.md regel {nummer}: bieb id="{uv_id}" wijst naar een map '
+                "die niet bestaat in content-source/catalogus"
+                for nummer, uv_id in ontbreekt
+            )
+        ) from None
 
 
 def iter_bladermap_index_md() -> list[Path]:
