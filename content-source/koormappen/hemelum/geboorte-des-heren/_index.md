@@ -6,7 +6,7 @@ weight: 50
 automatische_inhoud: false
 ---
 
-Deze map bevat de gezangen die specifiek zijn voor de vieren van de Geboorte des Heren (Kerst)
+Deze map bevat de gezangen die specifiek zijn voor de liturgie van de Geboorte des Heren (Kerst)
 
 {{< table-plain >}}
 

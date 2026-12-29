@@ -1,5 +1,5 @@
 ---
-title: "(25) Communievers"
+title: "(25) Communievers (Geboorte des Heren)"
 weight: 250
 publicatiestatus: reviewable
 automatische_inhoud: false
