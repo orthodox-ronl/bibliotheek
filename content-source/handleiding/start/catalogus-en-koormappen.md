@@ -164,7 +164,7 @@ Dan:
 - de bibliotheek-index van het zangstuk (`tropaar/`, `kondak/`, …) noemt
   **beide** varianten; achter de alias-naam staat dat het een alias is.
 
-Shortcode `bieb` krijgt een uitvoeringsvorm-id (drie lagen). Wie de
+[Shortcode `bieb`](../shortcodes/#bieb) krijgt een uitvoeringsvorm-id (drie lagen). Wie de
 alias-variant in dat id zet, bijvoorbeeld
 `tropaar/heilige-engelen-toon-4/hemelum`, wordt herschreven naar de canonieke
 uitvoeringsvorm. Product-tools (`products --kinds vsa`, basispartituur-producten) slaan
@@ -407,7 +407,7 @@ uitvoeringsvorm-map. Detail:
 ### Koormap: alleen `bieb`
 
 Koormap-slots bevatten **geen** kopie van de partituur. Ze verwijzen
-met shortcode `bieb` naar het catalogus-id, inclusief het taalsuffix
+met [shortcode `bieb`](../shortcodes/#bieb) naar het catalogus-id, inclusief het taalsuffix
 wanneer dat in de leaf-naam zit:
 
 ```markdown

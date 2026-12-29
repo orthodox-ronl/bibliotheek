@@ -32,7 +32,8 @@ Heb je je pc al eens klaargezet? Dan volstaat vaak alleen de
 4. [Werkbank](werkbank/) — pre-productie: input, `_werk`, opkuisen, overgang
 5. [Catalogus](catalogus/) — canonieke bron, products, check
 6. [Catalogus en koormappen](catalogus-en-koormappen/) — catalogus vs view; secties en compositiebladen
-7. [Koormap-blad](koormap-blad/) — spiekbriefje: `bieb`, `kop`, `pdf-…`
+7. [Koormap-blad](koormap-blad/) — spiekbriefje: `bieb`, `kop`, `pdf-…`;
+   alle opties in de [naslag van de shortcodes](shortcodes/)
 8. [Zangstuk-soorten](zangstuk-soorten/) — genre-emmer, liturgische familie, enkelvoudig werk
 9. [Stichieren](stichieren/) — coupletten als uitvoeringsvormen; koormap met meerdere `bieb`
 10. [Uitgave-bronnen](uitgave-bronnen/) — wat “Liturgikon”, “Meneon I”, “Koormap Groningen” betekenen
