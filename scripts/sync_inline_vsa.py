@@ -9,7 +9,8 @@ De plaatjes staan niet in git: ``serve``, ``build``, ``check`` en CI maken ze
 vlak voor Hugo opnieuw. Een fout in een blok stopt de bouw.
 
 Met ``--oefenen`` (serve, build, CI) komen er per blok in ``koormappen`` en
-``catalogus`` ook ``<sleutel>.musicxml`` en ``<sleutel>.mp3`` bij, om te oefenen.
+``catalogus`` ook ``<sleutel>.musicxml`` en ``<sleutel>.mp3`` bij, om te oefenen, en
+``<sleutel>.inzet.json`` (beginnoot voor de knop Inzet).
 Lukt dat niet, dan volgt een waarschuwing en heeft dat blok geen knoppen.
 """
 
@@ -25,6 +26,7 @@ import tempfile
 from pathlib import Path
 
 import oefenspeler
+from build_inzet_melodie import beginnoot
 from index_md_pdf import _INLINE_VSA_FENCE, blok_als_vsa, export_inline_vsa_svg
 from sync_audio_products import KLANKEN_DIR
 from sync_vsa_products import playback_vsa_for_export
@@ -106,6 +108,12 @@ def export_oefenbestanden(key: str, body: str) -> None:
                 gemaakt.append(doel)
             for doel in gemaakt:
                 shutil.copyfile(doel, OUT / doel.name)
+            # Beginnoot voor de knop Inzet (eenstemmig).
+            noot = beginnoot(bron)
+            if noot:
+                (OUT / f"{key}.inzet.json").write_text(
+                    json.dumps(noot), encoding="utf-8", newline="\n"
+                )
             # Streepjes voor de oefenspeler (geen ramp als dat niet lukt).
             gegevens = oefenspeler.vsa_gegevens_uit_tekst(blok_als_vsa(body), key)
             if gegevens:

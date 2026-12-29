@@ -1336,10 +1336,6 @@ svg:not(.site-jump-icon),
 .score-uitlijning-midden .vsa-container { text-align: center; }
 .score-uitlijning-rechts .vsa-container { text-align: right; }
 
-/* Oefenknoppen onder een ::: vsa-blok. */
-.vsa-oefenen { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: -0.5rem 0 1.5rem; }
-@media print { .vsa-oefenen { display: none; } }
-
 .oefenhoek-page .vsa-container {
   overflow-x: hidden;
 }
@@ -4013,11 +4009,3 @@ body[data-sectie="handleiding"] .table-scroll thead th {
   }
 }
 
-/* Knop zonder inhoud (bv. ::: vsa-blok zonder geluid): grijs en doorgestreept. */
-.btn.btn-nvt {
-  color: #96a1ac;
-  background: #fff;
-  border: 1px dashed #b3bcc6;
-  text-decoration: line-through;
-  cursor: help;
-}

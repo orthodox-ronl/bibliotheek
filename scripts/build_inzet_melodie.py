@@ -1,7 +1,7 @@
-"""Gegevens voor de knop Inzet bij stukken zonder ``.from-ir.musicxml``.
+"""Gegevens voor de knop Inzet bij stukken met alleen een ``.vsa``.
 
-Stukken met een ``.from-ir.musicxml`` hebben dit script niet nodig. Alleen een
-``.vsa``: het schrijft de eerste noot van de melodie; de toonhoogte komt uit
+Stukken met een meerstemmige ``.from-ir.musicxml`` hebben dit script niet nodig.
+Bij alleen een ``.vsa`` schrijft het de eerste noot van de melodie; de toonhoogte komt uit
 VSA-tooling. Hier staat geen eigen VSA-logica. Alles komt in
 ``data/inzet-melodie.json``: een bouwresultaat voor Hugo (niet in git; geen
 product voor check/fix).
@@ -30,8 +30,16 @@ STATIC = REPO_ROOT / "static"
 
 
 def melodie_bron(map_: Path) -> Path | None:
-    """De ``.vsa`` als de map geen andere notatiebron en geen from-ir heeft."""
-    if any(map_.glob("*.from-ir.musicxml")):
+    """De ``.vsa`` als de map geen andere notatiebron heeft.
+
+    De partituurversie van de ``.vsa`` zelf (``.vsa.from-ir.musicxml``) is
+    eenstemmig en telt niet: Hugo geeft daar geen vier beginnoten uit.
+    """
+    if any(
+        not p.name.lower().endswith(".vsa.from-ir.musicxml")
+        or p.name.lower().endswith(".mvsa.from-ir.musicxml")
+        for p in map_.glob("*.from-ir.musicxml")
+    ):
         return None
     bronnen = [
         p
