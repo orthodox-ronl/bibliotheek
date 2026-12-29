@@ -1,4 +1,6 @@
 ---
+title: "Eerste antifoon weekdagen (Hemelum)"
+linkTitle: "Hemelum"
 publicatiestatus: reviewable
 automatische_inhoud: false
 ---

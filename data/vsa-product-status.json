@@ -13,6 +13,12 @@
       "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\communievers\\moeder-gods\\liturgikon\\communievers-moeder-gods-liturgikon.vsa",
       "issues": []
     },
+    "catalogus/communievers/theofanie/hemelum": {
+      "vsa": "catalogus/communievers/theofanie/hemelum/communievers-theofanie-hemelum.vsa",
+      "ok": true,
+      "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\communievers\\theofanie\\hemelum\\communievers-theofanie-hemelum.vsa",
+      "issues": []
+    },
     "catalogus/derde-antifoon/geboorte-des-heren/liturgikon": {
       "vsa": "catalogus/derde-antifoon/geboorte-des-heren/liturgikon/derde-antifoon-geboorte-des-heren-liturgikon.vsa",
       "ok": true,
@@ -41,6 +47,12 @@
       "vsa": "catalogus/derde-antifoon/ontslapen-moeder-gods/liturgikon/derde-antifoon-ontslapen-moeder-gods-liturgikon.vsa",
       "ok": true,
       "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\derde-antifoon\\ontslapen-moeder-gods\\liturgikon\\derde-antifoon-ontslapen-moeder-gods-liturgikon.vsa",
+      "issues": []
+    },
+    "catalogus/derde-antifoon/theofanie/liturgikon": {
+      "vsa": "catalogus/derde-antifoon/theofanie/liturgikon/derde-antifoon-theofanie-liturgikon.vsa",
+      "ok": true,
+      "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\derde-antifoon\\theofanie\\liturgikon\\derde-antifoon-theofanie-liturgikon.vsa",
       "issues": []
     },
     "catalogus/derde-antifoon/transfiguratie/liturgikon": {
@@ -91,6 +103,12 @@
       "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\eerste-antifoon\\kruisverheffing\\liturgikon\\eerste-antifoon-kruisverheffing-liturgikon.vsa",
       "issues": []
     },
+    "catalogus/eerste-antifoon/theofanie/liturgikon": {
+      "vsa": "catalogus/eerste-antifoon/theofanie/liturgikon/eerste-antifoon-theofanie-liturgikon.vsa",
+      "ok": true,
+      "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\eerste-antifoon\\theofanie\\liturgikon\\eerste-antifoon-theofanie-liturgikon.vsa",
+      "issues": []
+    },
     "catalogus/eerste-antifoon/transfiguratie/liturgikon": {
       "vsa": "catalogus/eerste-antifoon/transfiguratie/liturgikon/eerste-antifoon-transfiguratie-liturgikon.vsa",
       "ok": true,
@@ -98,9 +116,9 @@
       "issues": []
     },
     "catalogus/eerste-antifoon/weekdagen/hemelum": {
-      "vsa": "catalogus/eerste-antifoon/weekdagen/hemelum/eerste-antifoon-weekdagen.vsa",
+      "vsa": "catalogus/eerste-antifoon/weekdagen/hemelum/eerste-antifoon-weekdagen-hemelum.vsa",
       "ok": true,
-      "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\eerste-antifoon\\weekdagen\\hemelum\\eerste-antifoon-weekdagen.vsa",
+      "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\eerste-antifoon\\weekdagen\\hemelum\\eerste-antifoon-weekdagen-hemelum.vsa",
       "issues": []
     },
     "catalogus/eerste-antifoon/weekdagen/liturgikon": {
@@ -241,6 +259,12 @@
       "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\kondak\\tempelgang-moeder-gods-toon-4\\hemelum\\kondak-tempelgang-moeder-gods-toon-4-hemelum.vsa",
       "issues": []
     },
+    "catalogus/kondak/theofanie-toon-4/hemelum": {
+      "vsa": "catalogus/kondak/theofanie-toon-4/hemelum/kondak-theofanie-toon-4-hemelum.vsa",
+      "ok": true,
+      "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\kondak\\theofanie-toon-4\\hemelum\\kondak-theofanie-toon-4-hemelum.vsa",
+      "issues": []
+    },
     "catalogus/kondak/transfiguratie-toon-7/liturgikon": {
       "vsa": "catalogus/kondak/transfiguratie-toon-7/liturgikon/kondak-transfiguratie-toon-7-liturgikon.vsa",
       "ok": true,
@@ -317,6 +341,12 @@
       "vsa": "catalogus/moeder-godslied/geboorte-des-heren/liturgikon/moeder-godslied-geboorte-des-heren-liturgikon.vsa",
       "ok": true,
       "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\moeder-godslied\\geboorte-des-heren\\liturgikon\\moeder-godslied-geboorte-des-heren-liturgikon.vsa",
+      "issues": []
+    },
+    "catalogus/moeder-godslied/theofanie/liturgikon": {
+      "vsa": "catalogus/moeder-godslied/theofanie/liturgikon/moeder-godslied-theofanie-liturgikon.vsa",
+      "ok": true,
+      "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\moeder-godslied\\theofanie\\liturgikon\\moeder-godslied-theofanie-liturgikon.vsa",
       "issues": []
     },
     "catalogus/moeder-godslied/transfiguratie/liturgikon": {
@@ -407,6 +437,12 @@
       "vsa": "catalogus/prokimen/geboorte-des-heren-toon-8/liturgikon/prokimen-geboorte-des-heren-toon-8-liturgikon.vsa",
       "ok": true,
       "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\prokimen\\geboorte-des-heren-toon-8\\liturgikon\\prokimen-geboorte-des-heren-toon-8-liturgikon.vsa",
+      "issues": []
+    },
+    "catalogus/prokimen/theofanie-toon-4/liturgikon": {
+      "vsa": "catalogus/prokimen/theofanie-toon-4/liturgikon/prokimen-theofanie-toon-4-liturgikon.vsa",
+      "ok": true,
+      "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\prokimen\\theofanie-toon-4\\liturgikon\\prokimen-theofanie-toon-4-liturgikon.vsa",
       "issues": []
     },
     "catalogus/prokimen/transfiguratie-toon-4/hemelum": {
@@ -625,6 +661,12 @@
       "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\tropaar\\tempelgang-moeder-gods-toon-4\\hemelum\\tropaar-tempelgang-moeder-gods-toon-4-hemelum.vsa",
       "issues": []
     },
+    "catalogus/tropaar/theofanie-toon-1/liturgikon": {
+      "vsa": "catalogus/tropaar/theofanie-toon-1/liturgikon/tropaar-theofanie-toon-1-liturgikon.vsa",
+      "ok": true,
+      "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\tropaar\\theofanie-toon-1\\liturgikon\\tropaar-theofanie-toon-1-liturgikon.vsa",
+      "issues": []
+    },
     "catalogus/tropaar/transfiguratie-toon-7/hemelum": {
       "vsa": "catalogus/tropaar/transfiguratie-toon-7/hemelum/tropaar-transfiguratie-toon-7-hemelum.vsa",
       "ok": true,
@@ -707,6 +749,12 @@
       "vsa": "catalogus/tweede-antifoon/kruisverheffing/liturgikon/tweede-antifoon-kruisverheffing-liturgikon.vsa",
       "ok": true,
       "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\tweede-antifoon\\kruisverheffing\\liturgikon\\tweede-antifoon-kruisverheffing-liturgikon.vsa",
+      "issues": []
+    },
+    "catalogus/tweede-antifoon/theofanie/liturgikon": {
+      "vsa": "catalogus/tweede-antifoon/theofanie/liturgikon/tweede-antifoon-theofanie-liturgikon.vsa",
+      "ok": true,
+      "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\tweede-antifoon\\theofanie\\liturgikon\\tweede-antifoon-theofanie-liturgikon.vsa",
       "issues": []
     },
     "catalogus/tweede-antifoon/transfiguratie/liturgikon": {

@@ -1,5 +1,5 @@
 ---
-title: "(9b) Prokimen (Geboorte des Heren)"
+title: "(9a) Prokimen (Geboorte des Heren)"
 weight: 92
 publicatiestatus: reviewable
 automatische_inhoud: false

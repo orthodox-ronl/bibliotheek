@@ -1,5 +1,5 @@
 ---
-title: "(20) Moeder Godslied"
+title: "(20) Moeder Godslied (Geboorte des Heren)"
 weight: 200
 publicatiestatus: reviewable
 automatische_inhoud: false
