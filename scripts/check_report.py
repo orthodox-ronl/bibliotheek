@@ -109,6 +109,12 @@ KIND_UITLEG: dict[str, tuple[str, str]] = {
         "De bron noemt een formule-template die niet bestaat of niet geldig is.",
         "Corrigeer of verwijder de regel `template:` in de bron (zie `vsa validate`).",
     ),
+    "bron_ontbreekt": (
+        "Een blad verwijst naar een stuk dat niet in de catalogus staat. "
+        "Zonder dat stuk kan de pdf van het blad niet gemaakt worden.",
+        "Verbeter het id in de genoemde regel van index.md (of voeg het stuk toe) "
+        "en draai check opnieuw.",
+    ),
     "parse_error": (
         "Het bronbestand is niet te lezen door het programma.",
         "Open het bestand, herstel de fout (zie `vsa validate`) en draai check opnieuw.",
@@ -116,7 +122,10 @@ KIND_UITLEG: dict[str, tuple[str, str]] = {
 }
 
 # Soorten die eerder “echt fout” zijn dan “afwerken met products/pdf”
-_HARD_KINDS = frozenset({"parse_error", "parse"})
+_HARD_KINDS = frozenset({"parse_error", "parse", "bron_ontbreekt"})
+
+# Soorten waarbij de details ook zonder --verbose nodig zijn (welke regel, welk id).
+_ALTIJD_DETAIL = frozenset({"bron_ontbreekt"})
 
 
 def short_kind(kind: str) -> str:
@@ -289,6 +298,9 @@ def print_check_findings(
         shown = items[:max_dirs]
         for status in shown:
             print(f"  {status_dir_label(status)}", flush=True)
+            if not show and kind in _ALTIJD_DETAIL:
+                for issue in getattr(status, "issues", None) or []:
+                    print(f"    {getattr(issue, 'detail', '')}", flush=True)
             if show:
                 for issue in getattr(status, "issues", None) or []:
                     kind_i = getattr(issue, "kind", "") or ""
