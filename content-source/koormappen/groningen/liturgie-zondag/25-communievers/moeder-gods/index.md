@@ -7,4 +7,4 @@ automatische_inhoud: false
 
 {{< kop >}}{{< param title >}}{{< /kop >}}
 
-{{< bieb id="communievers/moeder-gods/hemelum" />}}
+{{< bieb id="communievers/moeder-gods/groningen" />}}

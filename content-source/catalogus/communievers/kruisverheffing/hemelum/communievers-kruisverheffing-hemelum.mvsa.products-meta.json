@@ -1,0 +1,30 @@
+{
+  "schema": 3,
+  "bron": "communievers-kruisverheffing-hemelum.mvsa",
+  "bron_sha256": "be79272a2ece39ab9467e1d71cc190b1510e563595677f517525735c58042464",
+  "invoer": {
+    "bron": "be79272a2ece39ab9467e1d71cc190b1510e563595677f517525735c58042464",
+    "woorden": "61ae1d43460038566ef75cbd7d908ba77039e3d86091f03f3e6c7d4505ee89d5",
+    "template": "",
+    "recept": 1,
+    "sha256": "aa23e2ac03aa9613ee1ddc5b88d7e9d95c4bc4e4534097482bfdf4afaeac4ea6"
+  },
+  "generated_at": "2026-12-29T10:45:33+00:00",
+  "products": {
+    "from-ir": {
+      "file": "communievers-kruisverheffing-hemelum.mvsa.from-ir.musicxml",
+      "sha256": "a7c11285324ae5407ae252ee37fff1a0a73ecf93123559057e785bcaae225a35",
+      "generated_at": "2026-12-29T10:45:24+00:00"
+    },
+    "lyrics": {
+      "file": "communievers-kruisverheffing-hemelum.mvsa.lyrics.txt",
+      "sha256": "4be0674373f7d2e8cc7c2363d46dc653371acf96f4ce0c902818cb0b77829f1c",
+      "generated_at": "2026-12-29T10:45:33+00:00"
+    },
+    "mp3": {
+      "file": "communievers-kruisverheffing-hemelum.mvsa.mp3",
+      "sha256": "c5444f9571723a4bf9cae91bce54c9fc15c5fd752b36a7df012c5e19e1b51680",
+      "generated_at": "2026-12-29T10:45:27+00:00"
+    }
+  }
+}

@@ -7,4 +7,4 @@ automatische_inhoud: false
 
 {{< kop >}}{{< param title >}}{{< /kop >}}
 
-{{< bieb id="communievers/kruisverheffing/hemelum" />}}
+{{< bieb id="communievers/kruisverheffing/groningen" />}}

@@ -7,4 +7,4 @@ automatische_inhoud: false
 
 {{< kop >}}{{< param title >}}{{< /kop >}}
 
-{{< bieb id="communievers/onthoofding-johannes-de-doper/hemelum" />}}
+{{< bieb id="communievers/onthoofding-johannes-de-doper/groningen" />}}

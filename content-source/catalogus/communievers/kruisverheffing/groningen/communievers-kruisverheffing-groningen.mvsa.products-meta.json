@@ -1,0 +1,30 @@
+{
+  "schema": 3,
+  "bron": "communievers-kruisverheffing-groningen.mvsa",
+  "bron_sha256": "a6c83a34326a077b81242797b0a444a9901aa605365337230c8a342e2a9e7fb7",
+  "invoer": {
+    "bron": "a6c83a34326a077b81242797b0a444a9901aa605365337230c8a342e2a9e7fb7",
+    "woorden": "61ae1d43460038566ef75cbd7d908ba77039e3d86091f03f3e6c7d4505ee89d5",
+    "template": "",
+    "recept": 1,
+    "sha256": "66d036ca812113592737c6f593494a643e557661fbaced9e560e8993fc55e7f2"
+  },
+  "generated_at": "2026-12-29T10:45:32+00:00",
+  "products": {
+    "from-ir": {
+      "file": "communievers-kruisverheffing-groningen.mvsa.from-ir.musicxml",
+      "sha256": "f4fb64ecc7112419674bfe8e63c78457750cbed13dafc16e71f71fe2b1682ad2",
+      "generated_at": "2026-12-29T10:45:23+00:00"
+    },
+    "lyrics": {
+      "file": "communievers-kruisverheffing-groningen.mvsa.lyrics.txt",
+      "sha256": "696754d59e0383cce3a53312b4e3f7f132c2fc795cc61bb0f54216fd66ffcedf",
+      "generated_at": "2026-12-29T10:45:32+00:00"
+    },
+    "mp3": {
+      "file": "communievers-kruisverheffing-groningen.mvsa.mp3",
+      "sha256": "896ae4054745218a3261eac8da47e8e3e88e7e7049eed698efba16ebecfd4739",
+      "generated_at": "2026-12-29T10:45:26+00:00"
+    }
+  }
+}
