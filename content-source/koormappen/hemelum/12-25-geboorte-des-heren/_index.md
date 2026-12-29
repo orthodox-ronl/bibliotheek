@@ -1,6 +1,6 @@
 ---
-title: "Kerstmap Hemelum"
-linkTitle: "Geboorte des Heren"
+title: "Kerst (Geboorte des Heren)"
+linkTitle: "12-25: Geboorte des Heren (Kerst)"
 nav_sort: weight
 weight: 50
 automatische_inhoud: false
