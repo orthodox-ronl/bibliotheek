@@ -21,7 +21,7 @@ def test_beide_bestanden_via_vsa_met_klanken(tmp_path, monkeypatch):
 
     assert [a[0] for a in aanroepen] == [["vsa", "score-ir"], ["vsa", "mp3"]]
     assert aanroepen[0][1] == str(m.KLANKEN_DIR)
-    assert sorted(p.name for p in tmp_path.iterdir()) == ["abc.mp3", "abc.musicxml"]
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["abc.inzet.json", "abc.mp3", "abc.musicxml"]
 
 
 def test_mislukte_mp3_laat_niets_half_achter(tmp_path, monkeypatch):
