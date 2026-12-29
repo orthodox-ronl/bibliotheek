@@ -1,0 +1,40 @@
+{
+  "schema": 3,
+  "bron": "moeder-godslied-ontmoeting-liturgikon.vsa",
+  "bron_sha256": "1690cea7046951cdfb0a856a0db37ab902c4d0b7bd1ece5e96b103eaefe12a16",
+  "invoer": {
+    "bron": "1690cea7046951cdfb0a856a0db37ab902c4d0b7bd1ece5e96b103eaefe12a16",
+    "woorden": "b1cb8447c7e7ee3c8129a0a53e0c540f34aeeaea17edce82796358eb8d1801bb",
+    "template": "onbekend",
+    "recept": 2,
+    "sha256": "9b875cc2ed7c43043836fb3ee01d03397e702923a28213440bfa63869466af9f"
+  },
+  "generated_at": "2026-12-29T19:58:35+00:00",
+  "products": {
+    "from-ir": {
+      "file": "moeder-godslied-ontmoeting-liturgikon.vsa.from-ir.musicxml",
+      "sha256": "8ba73e0ccfc808ca0e5c0b59b58dd7f3034afa4ffebd752696cbcac5add40914",
+      "generated_at": "2026-12-29T19:58:13+00:00"
+    },
+    "lyrics": {
+      "file": "moeder-godslied-ontmoeting-liturgikon.vsa.lyrics.txt",
+      "sha256": "db5c014c57e2c3a1b00edcd1e9e7c43ed6b879ff93c8616dd34c32dbfaf29bed",
+      "generated_at": "2026-12-29T19:58:35+00:00"
+    },
+    "mp3": {
+      "file": "moeder-godslied-ontmoeting-liturgikon.vsa.mp3",
+      "sha256": "9a821f7b7e2218b5292afb49781c269d0e41aa43012e722c92daf02ffa382083",
+      "generated_at": "2026-12-29T19:58:30+00:00"
+    },
+    "svg": {
+      "file": "moeder-godslied-ontmoeting-liturgikon.vsa.svg",
+      "sha256": "ab6b5654b38a442d81910144227d06c5963d3a6880840be05db5b3dd5f22f60b",
+      "generated_at": "2026-12-29T19:58:13+00:00"
+    },
+    "svg-translit-cyrl": {
+      "file": "moeder-godslied-ontmoeting-liturgikon.vsa.translit-cyrl.svg",
+      "sha256": "652a13251383e63c597f0308a4c4dd2617153124e9a08ceb3b740cdad83947ab",
+      "generated_at": "2026-12-29T19:58:13+00:00"
+    }
+  }
+}

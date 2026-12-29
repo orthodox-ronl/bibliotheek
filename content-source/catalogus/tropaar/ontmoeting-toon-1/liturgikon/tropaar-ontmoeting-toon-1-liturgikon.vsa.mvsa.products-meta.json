@@ -1,0 +1,30 @@
+{
+  "schema": 3,
+  "bron": "tropaar-ontmoeting-toon-1-liturgikon.vsa.mvsa",
+  "bron_sha256": "ad34bc7d9c64da2d7388fe2cd95dbad94f7401493336c5dae8d42f39299e3980",
+  "invoer": {
+    "bron": "ad34bc7d9c64da2d7388fe2cd95dbad94f7401493336c5dae8d42f39299e3980",
+    "woorden": "19e2b24d3ca1d8374f05b03d5463ff94ad681dc7b738a9974a75a024bd1e37ea",
+    "template": "",
+    "recept": 1,
+    "sha256": "632414684b0239152eb43d6195f836fe256bca760ee853eb4c1ea8efc489f23a"
+  },
+  "generated_at": "2026-12-29T19:58:21+00:00",
+  "products": {
+    "from-ir": {
+      "file": "tropaar-ontmoeting-toon-1-liturgikon.vsa.mvsa.from-ir.musicxml",
+      "sha256": "318ad5172defb634a9f7ba99f01daf7465dc94e48010ff5ce4ddf86469664a83",
+      "generated_at": "2026-12-29T19:58:18+00:00"
+    },
+    "lyrics": {
+      "file": "tropaar-ontmoeting-toon-1-liturgikon.vsa.mvsa.lyrics.txt",
+      "sha256": "65d50c1cdec389f2e6293a98948ce3451bb983de9a380ca94e0bd59ecec2734c",
+      "generated_at": "2026-12-29T19:58:18+00:00"
+    },
+    "mp3": {
+      "file": "tropaar-ontmoeting-toon-1-liturgikon.vsa.mvsa.mp3",
+      "sha256": "61e5597a845feec2c70eaf17ca7d4c7e3676e65a3fc4b13d71ef41e3ad21bd90",
+      "generated_at": "2026-12-29T19:58:21+00:00"
+    }
+  }
+}
