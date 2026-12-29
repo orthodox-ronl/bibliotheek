@@ -14,8 +14,9 @@ from paginas import BASIS, KENMERKEN, alle_paginas, paginas_met
 
 HIER = Path(__file__).parent
 
+# Uitgeschakelde vinkjes (takenlijst `- [ ]` in Markdown) zijn alleen opmaak.
 INTERACTIEF = (
-    "button, summary, input:not([type=hidden]), select, textarea, "
+    "button, summary, input:not([type=hidden]):not([type=checkbox][disabled]), select, textarea, "
     "[role=button], [role=tab], [role=menuitem], a.btn, a[download]"
 )
 
