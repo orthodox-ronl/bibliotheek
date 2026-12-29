@@ -19,6 +19,8 @@ Deze map bevat de gezangen die specifiek zijn voor de vieren van de Geboorte des
 |  --  | [Troparen en Kondaken](07b-troparen-en-kondaken/) |
 |   8  | [Gij Allen (Trisagion)](08-gij-allen-trisagion/) |
 |   9  | [Prokimen](09a-prokimen/) |
+|  20  | [Moeder Godslied](20-moeder-godslied/) |
+|  25  | [Communievers](25-communievers/) |
 
 {{< /table-plain >}}
 
