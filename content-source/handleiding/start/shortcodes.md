@@ -173,4 +173,4 @@ deze opties, achter `::: vsa`:
 | `uitlijning` | `links`, `midden`, `rechts` | `links` |
 | `regelbreedte` | getal van 200 tot en met 4000 | `800` |
 
-Meer uitleg: [`::: vsa`-blok](../koormap-blad/#vsa-blok-uitlijning-en-regelbreedte).
+Meer uitleg: [`::: vsa`-blok](../koormap-blad/#-vsa-blok-uitlijning-en-regelbreedte).
