@@ -142,7 +142,8 @@ een ruwe dump “ernaast”).&lt;/li&gt;
 &lt;li&gt;Producten: &lt;code&gt;scripts\products.cmd --kinds all&lt;/code&gt; met pad naar die map (of
 &lt;code&gt;scripts\products.cmd --kinds …&lt;/code&gt;).&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;scripts\check.cmd --strict&lt;/code&gt; groen vóór commit/push.&lt;/li&gt;
-&lt;li&gt;Optioneel: koormap-slot met shortcode &lt;code&gt;bieb&lt;/code&gt; naar hetzelfde id.&lt;/li&gt;
+&lt;li&gt;Optioneel: koormap-slot met &lt;a href="../shortcodes/#bieb"&gt;shortcode &lt;code&gt;bieb&lt;/code&gt;&lt;/a&gt;
+ naar hetzelfde id.&lt;/li&gt;
 &lt;/ol&gt;
 
  &lt;/div&gt;
@@ -316,11 +317,133 @@ met &lt;code&gt;pdf-…&lt;/code&gt;. Titels op het blad zet je met &lt;code&gt;
 &lt;p&gt;Lees eerst het model catalogus versus koormap in
 &lt;a href="../catalogus-en-koormappen/"&gt;Catalogus en koormappen&lt;/a&gt;
 . Normatieve details:
-&lt;code&gt;docs\specs\koormap-paginataal.md&lt;/code&gt; in de repository (shortcodes en
+&lt;code&gt;docs\specs\koormap-paginataal.md&lt;/code&gt; in de repository (&lt;a href="../shortcodes/"&gt;shortcodes&lt;/a&gt;
+ en
 paginacontract). Hoe de &lt;strong&gt;partituur op het scherm&lt;/strong&gt; eruit moet zien
 (muziekrenderer, SVG, titels): &lt;code&gt;docs\specs\schermpartituur.md&lt;/code&gt;. Pagina-PDF bouwen:
 &lt;a href="../../scripts/pdf/"&gt;pdf&lt;/a&gt;
-.&lt;/p&gt;</description></item><item><title>Zangstuk-soorten</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/start/zangstuk-soorten/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/start/zangstuk-soorten/</guid><description>&lt;h1 id="zangstuk-soorten"&gt;Zangstuk-soorten&lt;/h1&gt;
+.&lt;/p&gt;</description></item><item><title>Shortcodes: naslag</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/start/shortcodes/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/start/shortcodes/</guid><description>&lt;h1 id="shortcodes-naslag"&gt;Shortcodes: naslag&lt;/h1&gt;
+&lt;p&gt;Alle shortcodes die je in een &lt;strong&gt;koormap-blad&lt;/strong&gt; kunt gebruiken, met alle
+opties. Een shortcode is een opdracht tussen &lt;code&gt;{{&amp;lt;&lt;/code&gt; en &lt;code&gt;&amp;gt;}}&lt;/code&gt; in een
+&lt;code&gt;index.md&lt;/code&gt;. Wil je stap voor stap een blad maken, begin dan bij
+&lt;a href="../koormap-blad/"&gt;Koormap-blad schrijven&lt;/a&gt;
+.&lt;/p&gt;
+&lt;h2 id="overzicht"&gt;Overzicht&lt;/h2&gt;
+&lt;table&gt;
+ &lt;thead&gt;
+ &lt;tr&gt;
+ &lt;th&gt;Shortcode&lt;/th&gt;
+ &lt;th&gt;Waarvoor&lt;/th&gt;
+ &lt;th&gt;Opties&lt;/th&gt;
+ &lt;/tr&gt;
+ &lt;/thead&gt;
+ &lt;tbody&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;a href="#bieb"&gt;&lt;code&gt;bieb&lt;/code&gt;&lt;/a&gt;
+&lt;/td&gt;
+ &lt;td&gt;Muziek of gegevens uit de catalogus&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;id&lt;/code&gt;, &lt;code&gt;weergave&lt;/code&gt;, &lt;code&gt;schrift&lt;/code&gt;, &lt;code&gt;uitlijning&lt;/code&gt;, &lt;code&gt;regelbreedte&lt;/code&gt;, &lt;code&gt;systemen&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;a href="#onderdelen"&gt;&lt;code&gt;muziek&lt;/code&gt;&lt;/a&gt;
+&lt;/td&gt;
+ &lt;td&gt;De muziek van het stuk (binnen een &lt;code&gt;bieb&lt;/code&gt;-blok)&lt;/td&gt;
+ &lt;td&gt;dezelfde als &lt;code&gt;bieb&lt;/code&gt;, zonder &lt;code&gt;id&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;a href="#onderdelen"&gt;&lt;code&gt;titel&lt;/code&gt;, &lt;code&gt;bron&lt;/code&gt;, &lt;code&gt;copyright&lt;/code&gt;, &lt;code&gt;colofon&lt;/code&gt;&lt;/a&gt;
+&lt;/td&gt;
+ &lt;td&gt;Gegevens van het stuk (binnen een &lt;code&gt;bieb&lt;/code&gt;-blok)&lt;/td&gt;
+ &lt;td&gt;geen&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;a href="#veld"&gt;&lt;code&gt;veld&lt;/code&gt;&lt;/a&gt;
+&lt;/td&gt;
+ &lt;td&gt;Een veld uit de gegevens van het stuk&lt;/td&gt;
+ &lt;td&gt;de naam van het veld&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;a href="#kop"&gt;&lt;code&gt;kop&lt;/code&gt;&lt;/a&gt;
+&lt;/td&gt;
+ &lt;td&gt;Bladtitel of rubriek&lt;/td&gt;
+ &lt;td&gt;uitlijning, grootte&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;a href="#tussenregel"&gt;&lt;code&gt;tussenregel&lt;/code&gt;&lt;/a&gt;
+&lt;/td&gt;
+ &lt;td&gt;Korte opvallende regel&lt;/td&gt;
+ &lt;td&gt;geen&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;a href="#witruimte"&gt;&lt;code&gt;witruimte&lt;/code&gt;&lt;/a&gt;
+&lt;/td&gt;
+ &lt;td&gt;Ruimte tussen onderdelen&lt;/td&gt;
+ &lt;td&gt;grootte&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;a href="#pdf-pagina"&gt;&lt;code&gt;pdf-pagina&lt;/code&gt;&lt;/a&gt;
+&lt;/td&gt;
+ &lt;td&gt;Nieuw A4-blad in de download&lt;/td&gt;
+ &lt;td&gt;geen&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;a href="#pdf-bijelkaar"&gt;&lt;code&gt;pdf-bijelkaar&lt;/code&gt;&lt;/a&gt;
+&lt;/td&gt;
+ &lt;td&gt;Blok zo mogelijk op een A4 in de download&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;tussenruimte&lt;/code&gt;, &lt;code&gt;size&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;a href="#param"&gt;&lt;code&gt;param&lt;/code&gt;&lt;/a&gt;
+&lt;/td&gt;
+ &lt;td&gt;Een veld van de pagina zelf&lt;/td&gt;
+ &lt;td&gt;de naam van het veld&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;a href="#table-plain"&gt;&lt;code&gt;table-plain&lt;/code&gt;&lt;/a&gt;
+&lt;/td&gt;
+ &lt;td&gt;Tabel zonder schuifbalk&lt;/td&gt;
+ &lt;td&gt;geen&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;a href="#e-mail"&gt;&lt;code&gt;e-mail&lt;/code&gt;&lt;/a&gt;
+&lt;/td&gt;
+ &lt;td&gt;Het woord &amp;ldquo;e-mail&amp;rdquo; als mailkoppeling&lt;/td&gt;
+ &lt;td&gt;geen&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="zo-schrijf-je-een-shortcode"&gt;Zo schrijf je een shortcode&lt;/h2&gt;
+&lt;table&gt;
+ &lt;thead&gt;
+ &lt;tr&gt;
+ &lt;th&gt;Vorm&lt;/th&gt;
+ &lt;th&gt;Voorbeeld&lt;/th&gt;
+ &lt;/tr&gt;
+ &lt;/thead&gt;
+ &lt;tbody&gt;
+ &lt;tr&gt;
+ &lt;td&gt;Los (zonder inhoud)&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;{{&amp;lt; pdf-pagina &amp;gt;}}&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;Los, voor &lt;code&gt;bieb&lt;/code&gt; (altijd met &lt;code&gt;/&lt;/code&gt;)&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;{{&amp;lt; bieb id=&amp;quot;ektinia/vrede/hemelum&amp;quot; /&amp;gt;}}&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;Blok (openen en sluiten)&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;{{&amp;lt; kop &amp;gt;}}Toon 1{{&amp;lt; /kop &amp;gt;}}&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;ul&gt;
+&lt;li&gt;Een optie met een naam schrijf je als &lt;code&gt;naam=&amp;quot;waarde&amp;quot;&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Woorden zonder naam (bij &lt;code&gt;kop&lt;/code&gt; en &lt;code&gt;witruimte&lt;/code&gt;) zet je los, met spaties
+ertussen.&lt;/li&gt;
+&lt;li&gt;Een onbekende waarde geeft een foutmelding met het regelnummer.&lt;/li&gt;
+&lt;li&gt;Wat tussen &lt;code&gt;&amp;lt;!--&lt;/code&gt; en &lt;code&gt;--&amp;gt;&lt;/code&gt; staat, komt niet in de download.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="bieb"&gt;bieb&lt;/h2&gt;
+&lt;p&gt;&lt;code&gt;{{&amp;lt; bieb &amp;gt;}}&lt;/code&gt; haalt een stuk uit de catalogus. Er zijn twee vormen:&lt;/p&gt;</description></item><item><title>Zangstuk-soorten</title><link>https://orthodox-ronl.github.io/bibliotheek/handleiding/start/zangstuk-soorten/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://orthodox-ronl.github.io/bibliotheek/handleiding/start/zangstuk-soorten/</guid><description>&lt;h1 id="zangstuk-soorten"&gt;Zangstuk-soorten&lt;/h1&gt;
 &lt;p&gt;De bibliotheek gebruikt overal dezelfde drie lagen:
 &lt;code&gt;zangstuk&lt;/code&gt; → &lt;code&gt;variant&lt;/code&gt; → &lt;code&gt;uitvoeringsvorm&lt;/code&gt;. Niet elk zangstuk betekent
 hetzelfde. Dit blad legt drie soorten uit, zodat ids, titels en later

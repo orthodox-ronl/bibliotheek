@@ -1,40 +1,40 @@
 {
   "schema": 3,
   "bron": "communievers-moeder-gods-liturgikon.vsa",
-  "bron_sha256": "93b2e85709635e8505fa09dcd7afa7f2381e471ad84bf387408ce29572545587",
+  "bron_sha256": "814ebd056b34366afdc0a47ae89cbccc224d0e7868336e44e920a6d760a2e548",
   "invoer": {
-    "bron": "93b2e85709635e8505fa09dcd7afa7f2381e471ad84bf387408ce29572545587",
+    "bron": "814ebd056b34366afdc0a47ae89cbccc224d0e7868336e44e920a6d760a2e548",
     "woorden": "bdbe5486c93e46580ac3be46754de6efc529675cbf9203ed049eeae895f454fc",
     "template": "onbekend",
     "recept": 2,
-    "sha256": "ae26cf964deda96fb80c2ec0ecb08722a1d130a80a335e2c3a46b2e9492a7ed7"
+    "sha256": "5c3c39b751822b06ee7670cd88099b3636a3dd8e3dfc883ece19a3c9960bc371"
   },
-  "generated_at": "2026-12-12T15:38:03+00:00",
+  "generated_at": "2026-12-29T12:33:21+00:00",
   "products": {
+    "from-ir": {
+      "file": "communievers-moeder-gods-liturgikon.vsa.from-ir.musicxml",
+      "sha256": "cf29080dcad8f1a0e3a0fb82f80b64c206daa7bf5632b277dac080e4bb9ff904",
+      "generated_at": "2026-12-29T12:33:20+00:00"
+    },
     "lyrics": {
       "file": "communievers-moeder-gods-liturgikon.vsa.lyrics.txt",
-      "sha256": "8d3862ebb15ad17ad552137c0cd83b81a3db008715328f7be95a605fd571a38e",
-      "generated_at": "2026-11-27T15:18:57+00:00"
+      "sha256": "41b5a474f5d330fa650bb81d1d4ebae1da5e2e969371ae4b4fc83cfd6caabfde",
+      "generated_at": "2026-12-29T12:33:20+00:00"
     },
     "mp3": {
       "file": "communievers-moeder-gods-liturgikon.vsa.mp3",
-      "sha256": "429b4ce9072249a309576c2c51cedb7dc43a4ad4e8cd3b8e0b839d2792df6976",
-      "generated_at": "2026-12-12T15:38:03+00:00"
-    },
-    "mxl": {
-      "file": "communievers-moeder-gods-liturgikon.vsa.mxl",
-      "sha256": "1a6c151318c6aa89761ea1f056a0c96a87f800acbe47cc57bfe122dda8fd2bde",
-      "generated_at": "2026-12-07T08:54:13+00:00"
+      "sha256": "725ba5752af8adc31162028b765ca1fffd986b56fd1bf03eceece6af358398f4",
+      "generated_at": "2026-12-29T12:33:20+00:00"
     },
     "svg": {
       "file": "communievers-moeder-gods-liturgikon.vsa.svg",
-      "sha256": "32b77fcc6946ceafb28695d8f53166e7eea0ada0dbe8f25393145e12d6d16a44",
-      "generated_at": "2026-12-03T21:43:36+00:00"
+      "sha256": "863ce68c105a6ed319f28321b37b50846f283af3a99998324469a5eb053875ac",
+      "generated_at": "2026-12-29T12:33:21+00:00"
     },
     "svg-translit-cyrl": {
       "file": "communievers-moeder-gods-liturgikon.vsa.translit-cyrl.svg",
-      "sha256": "e0e6d707490e1337c76fa4796cee47bf84bcedefb2097dcc4cadd68b8b4a3030",
-      "generated_at": "2026-12-03T21:43:36+00:00"
+      "sha256": "d222f8738bcdd404ce2ea91782b1dfa55ecee6d012bf0003c878c9682b11ec96",
+      "generated_at": "2026-12-29T12:33:21+00:00"
     }
   }
 }

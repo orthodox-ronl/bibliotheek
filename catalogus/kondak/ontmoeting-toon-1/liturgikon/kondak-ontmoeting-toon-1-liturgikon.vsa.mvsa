@@ -1,0 +1,94 @@
+---
+titel: Ontmoeting (Toon 1)
+taal: nl
+soort: kondak
+toon: 1
+template: kondak-toon-1-groningen
+partituur:
+  arranger: Hemelum
+bron:
+  uitgangspunt: Liturgikon, p.259
+  bewerking: hemelum
+gelegenheid:
+- naam: Ontmoeting
+  datum: 2 feb
+- naam: Opdracht in de tempel
+  datum: 2 feb
+zoektekst: |-
+  Door Uw geboorte hebt Gij de maagdelijke schoot geheiligd,
+  en de armen van de gerechte Simeon gezegend.
+  Gij zijt gekomen, Christus God,
+  om ons heden te redden.
+  Schenk vrede aan Uw stad,
+  en versterk hen, die Gij bemint, o enig Menslievende.
+---
+
+# === oorspronkelijke VSA (commentaar) ===
+# <!-- Kondak Ontmoeting, Toon 1 (Liturgikon, p.259) -->
+# [:] Door Uw ge{/boor_}{/te_} {\\hebt} Gij de maag-de-lij-ke {/schoot} {/ge}{/hei_}{ligd_}, *
+#   {\en} de ar-men van de ge-rech-te Si-me-on ge{\ze_}{\gend_}. *
+#   Gij zijt ge{/ko_}{/men_}, {\\&/Chris}{/tus} {/God_}, *
+#   {\om} ons he-den te {\red_}{\den_}. *
+#   Schenk {/vre_}{/de_} {\\&/aan} {/Uw} {/stad_}, **
+#   {\en} ver-sterk hen, die Gij be-mint, o e-nig Mens{/lie_}{ven_}{\de_}. [//:]
+
+# === afgeleide mvsa (VSA + template) ===
+# bron: C:/Git/orthodox-ronl/bibliotheek/content-source/catalogus/kondak/ontmoeting-toon-1/liturgikon/kondak-ontmoeting-toon-1-liturgikon.vsa
+# template: kondak-toon-1-groningen/template.yaml (kondak-toon-1-groningen)
+# Notatie: ag-vsa; recite = template-kwart óf same-pitch-kwart-run.
+#  ##########################################################################  #
+#  #                                                                        #  #
+#  #   WAARSCHUWING:                                                        #  #
+#  #                                                                        #  #
+#  #   DIT BESTAND IS AFGELEID UIT VSA + TEMPLATE EN IS EEN SCHETS.         #  #
+#  #   CONTROLEER VÓÓR OPNAME IN DE CATALOGUS TEN MINSTE:                   #  #
+#  #   - duren (halve noten ``_`` blijven eigen L-posities; recite = kwart) #  #
+#  #   - melisma-slots (``_&_`` / ``~&~`` voor stem-sync; later samentrekken)#  #
+#  #   - recite-haakjes, woordstreepjes, A/T/B t.o.v. S                     #  #
+#  #   - eventuele regels hieronder met ``# WAARSCHUWING:``                 #  #
+#  #                                                                        #  #
+#  ##########################################################################  #
+@title "Ontmoeting (Toon 1)"
+@do F4
+@mode major
+@tempo 180
+@oct S=0 A=0 T=-1 B=-1
+
+@sectie cyclus-1
+L: (Door Uw ge)-boor_-te_ (hebt Gij de maag-de-lij-ke) schoot ge-hei_-ligd_, |
+S: f            /     /   \2                           /      /  /    -      |Bb
+A: c-           /2    /   \3                           -      /3 -    -      |f
+T: a            /2    -   \2                           /      /  /    -      |d
+B: f            \3    /3  -                            -      -  \4   -      |Bb-
+
+L: (en de ar-men van de ge-rech-te Si-me-on ge)-ze_-gend_\. |
+S: a                                            \   \       |f
+A: f                                            \   \2      |c-
+T: c                                            \   \       |a
+B: f                                            \3  /3      |f
+
+@sectie herhaling
+L: (Gij zijt ge)-ko_-men_, (Chris)-tus~&~  God_, |
+S: f             /   /     \2      /2  &\  /2    |Bb
+A: c-            /2  /     \3      /3  &\3 /3    |f
+T: a             /2  -     \2      /2  &\  /2    |d
+B: f             \3  /3    -       -   &-  \4    |Bb-
+
+L: (om ons he-den te) red_-den_\. |
+S: a                  \    \      |f
+A: f                  \    \2     |c-
+T: c                  \    \      |a
+B: f                  \3   /3     |f
+
+L: Schenk vre_-de_ (aan) Uw~&~  stad_, |
+S: f      /    /   \2    /2 &\  /2     |Bb
+A: c-     /2   /   \3    /3 &\3 /3     |f
+T: a      /2   -   \2    /2 &\  /2     |d
+B: f      \3   /3  -     -  &-  \4     |Bb-
+
+@sectie laatste
+L: (en ver-sterk hen, die Gij be-mint, o e-nig Mens)-lie_-ven_-de_\. |
+S: a                                                 /    -    \     |a
+A: f                                                 \    -    /     |f
+T: c                                                 -    -    -     |c
+B: f                                                 \3   -    /3    |f

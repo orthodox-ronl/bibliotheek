@@ -1,0 +1,30 @@
+{
+  "schema": 3,
+  "bron": "ektinia-dringend-groningen.mvsa",
+  "bron_sha256": "3c95ec8433e4dce90049ecbeb0e67e3b070f906b00732ca22150269dff66b9b7",
+  "invoer": {
+    "bron": "3c95ec8433e4dce90049ecbeb0e67e3b070f906b00732ca22150269dff66b9b7",
+    "woorden": "f7dcef1c315deb91b34d72c54703af21da84b9663398c49d9b7c7ee416e9cde5",
+    "template": "",
+    "recept": 1,
+    "sha256": "b8383b6003bf96fc2993af1d9bae7bf0036c0436ba683a69643db1cee546725f"
+  },
+  "generated_at": "2026-12-19T23:18:04+00:00",
+  "products": {
+    "from-ir": {
+      "file": "ektinia-dringend-groningen.mvsa.from-ir.musicxml",
+      "sha256": "10ef90304b0114ac68046acbd315983b39158eeda19c5f5bb05553c9d08a3e1e",
+      "generated_at": "2026-12-19T23:17:45+00:00"
+    },
+    "lyrics": {
+      "file": "ektinia-dringend-groningen.mvsa.lyrics.txt",
+      "sha256": "fce14beae8a1d3b0ff188535dd45556a0a90141dd380ccc7372bf5690f7ca632",
+      "generated_at": "2026-12-19T23:18:04+00:00"
+    },
+    "mp3": {
+      "file": "ektinia-dringend-groningen.mvsa.mp3",
+      "sha256": "f8f24fa5aa79721c15f9c1c251859fe63b733c892553b2989ecc58dbee7661ca",
+      "generated_at": "2026-12-19T23:17:57+00:00"
+    }
+  }
+}

@@ -5,6 +5,9 @@
 <work><work-title>Alleluja (25bis)</work-title></work>
 <identification>
 <source>koormap Groningen</source>
+<miscellaneous>
+<miscellaneous-field name="vsa-stemmen">P1:1=S,2=A;P2:1=T,2=B,3=B2</miscellaneous-field>
+</miscellaneous>
 </identification>
 <part-list>
 <part-group type="start" number="1"><group-symbol>bracket</group-symbol></part-group>
@@ -33,7 +36,7 @@
 <voice>1</voice>
 <type>half</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>begin</syllabic><text>Al</text></lyric>
+<lyric number="1"><syllabic>begin</syllabic><text>Al</text></lyric><lyric number="2"><syllabic>begin</syllabic><text>Ал</text></lyric>
 </note>
 <note>
 <pitch><step>A</step><octave>4</octave></pitch>
@@ -41,7 +44,7 @@
 <voice>1</voice>
 <type>half</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>middle</syllabic><text>le</text></lyric>
+<lyric number="1"><syllabic>middle</syllabic><text>le</text></lyric><lyric number="2"><syllabic>middle</syllabic><text>ле</text></lyric>
 </note>
 <note>
 <pitch><step>A</step><octave>4</octave></pitch>
@@ -49,7 +52,7 @@
 <voice>1</voice>
 <type>half</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>middle</syllabic><text>lu</text></lyric>
+<lyric number="1"><syllabic>middle</syllabic><text>lu</text></lyric><lyric number="2"><syllabic>middle</syllabic><text>лу</text></lyric>
 </note>
 <note>
 <pitch><step>B</step><alter>-1</alter><octave>4</octave></pitch>
@@ -57,7 +60,7 @@
 <voice>1</voice>
 <type>half</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>end</syllabic><text>ja,</text></lyric>
+<lyric number="1"><syllabic>end</syllabic><text>ja,</text></lyric><lyric number="2"><syllabic>end</syllabic><text>йа,</text></lyric>
 </note>
 <backup><duration>32</duration></backup>
 <note>
@@ -97,7 +100,7 @@
 <voice>1</voice>
 <type>half</type><dot/>
 <stem>up</stem>
-<lyric number="1"><syllabic>begin</syllabic><text>al</text><extend/></lyric>
+<lyric number="1"><syllabic>begin</syllabic><text>al</text><extend/></lyric><lyric number="2"><syllabic>begin</syllabic><text>ал</text></lyric>
 <notations>
 <slur type="start" number="1" placement="above"/>
 </notations>
@@ -125,7 +128,7 @@
 <voice>1</voice>
 <type>quarter</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>middle</syllabic><text>le</text></lyric>
+<lyric number="1"><syllabic>middle</syllabic><text>le</text></lyric><lyric number="2"><syllabic>middle</syllabic><text>ле</text></lyric>
 </note>
 <note>
 <pitch><step>A</step><octave>4</octave></pitch>
@@ -133,7 +136,7 @@
 <voice>1</voice>
 <type>quarter</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>middle</syllabic><text>lu</text></lyric>
+<lyric number="1"><syllabic>middle</syllabic><text>lu</text></lyric><lyric number="2"><syllabic>middle</syllabic><text>лу</text></lyric>
 </note>
 <note>
 <pitch><step>A</step><octave>4</octave></pitch>
@@ -141,7 +144,7 @@
 <voice>1</voice>
 <type>quarter</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>end</syllabic><text>ja,</text></lyric>
+<lyric number="1"><syllabic>end</syllabic><text>ja,</text></lyric><lyric number="2"><syllabic>end</syllabic><text>йа,</text></lyric>
 </note>
 <backup><duration>32</duration></backup>
 <note>
@@ -201,7 +204,7 @@
 <voice>1</voice>
 <type>half</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>begin</syllabic><text>al</text><extend/></lyric>
+<lyric number="1"><syllabic>begin</syllabic><text>al</text><extend/></lyric><lyric number="2"><syllabic>begin</syllabic><text>ал</text></lyric>
 <notations>
 <slur type="start" number="1" placement="above"/>
 </notations>
@@ -222,7 +225,7 @@
 <voice>1</voice>
 <type>quarter</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>middle</syllabic><text>le</text></lyric>
+<lyric number="1"><syllabic>middle</syllabic><text>le</text></lyric><lyric number="2"><syllabic>middle</syllabic><text>ле</text></lyric>
 </note>
 <note>
 <pitch><step>G</step><octave>4</octave></pitch>
@@ -230,7 +233,7 @@
 <voice>1</voice>
 <type>whole</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>middle</syllabic><text>lu</text></lyric>
+<lyric number="1"><syllabic>middle</syllabic><text>lu</text></lyric><lyric number="2"><syllabic>middle</syllabic><text>лу</text></lyric>
 </note>
 <note>
 <pitch><step>A</step><octave>4</octave></pitch>
@@ -238,7 +241,7 @@
 <voice>1</voice>
 <type>whole</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>end</syllabic><text>ja,</text></lyric>
+<lyric number="1"><syllabic>end</syllabic><text>ja,</text></lyric><lyric number="2"><syllabic>end</syllabic><text>йа,</text></lyric>
 </note>
 <backup><duration>48</duration></backup>
 <note>
@@ -291,7 +294,7 @@
 <voice>1</voice>
 <type>half</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>begin</syllabic><text>Al</text></lyric>
+<lyric number="1"><syllabic>begin</syllabic><text>Al</text></lyric><lyric number="2"><syllabic>begin</syllabic><text>Ал</text></lyric>
 </note>
 <note>
 <pitch><step>G</step><octave>4</octave></pitch>
@@ -299,7 +302,7 @@
 <voice>1</voice>
 <type>half</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>middle</syllabic><text>le</text></lyric>
+<lyric number="1"><syllabic>middle</syllabic><text>le</text></lyric><lyric number="2"><syllabic>middle</syllabic><text>ле</text></lyric>
 </note>
 <note>
 <pitch><step>G</step><octave>4</octave></pitch>
@@ -307,7 +310,7 @@
 <voice>1</voice>
 <type>half</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>middle</syllabic><text>lu</text></lyric>
+<lyric number="1"><syllabic>middle</syllabic><text>lu</text></lyric><lyric number="2"><syllabic>middle</syllabic><text>лу</text></lyric>
 </note>
 <note>
 <pitch><step>A</step><octave>4</octave></pitch>
@@ -315,7 +318,7 @@
 <voice>1</voice>
 <type>half</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>end</syllabic><text>ja,</text></lyric>
+<lyric number="1"><syllabic>end</syllabic><text>ja,</text></lyric><lyric number="2"><syllabic>end</syllabic><text>йа,</text></lyric>
 </note>
 <backup><duration>32</duration></backup>
 <note>
@@ -356,7 +359,7 @@
 <voice>1</voice>
 <type>whole</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>begin</syllabic><text>al</text><extend/></lyric>
+<lyric number="1"><syllabic>begin</syllabic><text>al</text><extend/></lyric><lyric number="2"><syllabic>begin</syllabic><text>ал</text></lyric>
 <notations>
 <tied type="start"/>
 </notations>
@@ -378,7 +381,7 @@
 <voice>1</voice>
 <type>quarter</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>middle</syllabic><text>le</text></lyric>
+<lyric number="1"><syllabic>middle</syllabic><text>le</text></lyric><lyric number="2"><syllabic>middle</syllabic><text>ле</text></lyric>
 </note>
 <note>
 <pitch><step>G</step><octave>4</octave></pitch>
@@ -386,7 +389,7 @@
 <voice>1</voice>
 <type>quarter</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>middle</syllabic><text>lu</text></lyric>
+<lyric number="1"><syllabic>middle</syllabic><text>lu</text></lyric><lyric number="2"><syllabic>middle</syllabic><text>лу</text></lyric>
 </note>
 <note>
 <pitch><step>G</step><octave>4</octave></pitch>
@@ -394,7 +397,7 @@
 <voice>1</voice>
 <type>quarter</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>end</syllabic><text>ja,</text></lyric>
+<lyric number="1"><syllabic>end</syllabic><text>ja,</text></lyric><lyric number="2"><syllabic>end</syllabic><text>йа,</text></lyric>
 </note>
 <backup><duration>32</duration></backup>
 <note>
@@ -454,7 +457,7 @@
 <voice>1</voice>
 <type>half</type><dot/>
 <stem>up</stem>
-<lyric number="1"><syllabic>begin</syllabic><text>al</text></lyric>
+<lyric number="1"><syllabic>begin</syllabic><text>al</text></lyric><lyric number="2"><syllabic>begin</syllabic><text>ал</text></lyric>
 </note>
 <note>
 <pitch><step>G</step><octave>4</octave></pitch>
@@ -462,7 +465,7 @@
 <voice>1</voice>
 <type>quarter</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>middle</syllabic><text>le</text></lyric>
+<lyric number="1"><syllabic>middle</syllabic><text>le</text></lyric><lyric number="2"><syllabic>middle</syllabic><text>ле</text></lyric>
 </note>
 <note>
 <pitch><step>G</step><octave>4</octave></pitch>
@@ -470,7 +473,7 @@
 <voice>1</voice>
 <type>whole</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>middle</syllabic><text>lu</text></lyric>
+<lyric number="1"><syllabic>middle</syllabic><text>lu</text></lyric><lyric number="2"><syllabic>middle</syllabic><text>лу</text></lyric>
 </note>
 <note>
 <pitch><step>G</step><octave>4</octave></pitch>
@@ -478,7 +481,7 @@
 <voice>1</voice>
 <type>whole</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>end</syllabic><text>ja,</text></lyric>
+<lyric number="1"><syllabic>end</syllabic><text>ja,</text></lyric><lyric number="2"><syllabic>end</syllabic><text>йа,</text></lyric>
 </note>
 <backup><duration>48</duration></backup>
 <note>
@@ -518,7 +521,7 @@
 <voice>1</voice>
 <type>half</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>begin</syllabic><text>al</text><extend/></lyric>
+<lyric number="1"><syllabic>begin</syllabic><text>al</text><extend/></lyric><lyric number="2"><syllabic>begin</syllabic><text>ал</text></lyric>
 <notations>
 <slur type="start" number="1" placement="above"/>
 </notations>
@@ -546,7 +549,7 @@
 <voice>1</voice>
 <type>quarter</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>middle</syllabic><text>le</text></lyric>
+<lyric number="1"><syllabic>middle</syllabic><text>le</text></lyric><lyric number="2"><syllabic>middle</syllabic><text>ле</text></lyric>
 </note>
 <note>
 <pitch><step>G</step><octave>4</octave></pitch>
@@ -554,7 +557,7 @@
 <voice>1</voice>
 <type>whole</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>middle</syllabic><text>lu</text></lyric>
+<lyric number="1"><syllabic>middle</syllabic><text>lu</text></lyric><lyric number="2"><syllabic>middle</syllabic><text>лу</text></lyric>
 </note>
 <note>
 <pitch><step>A</step><octave>4</octave></pitch>
@@ -562,7 +565,7 @@
 <voice>1</voice>
 <type>whole</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>end</syllabic><text>ja,</text></lyric>
+<lyric number="1"><syllabic>end</syllabic><text>ja,</text></lyric><lyric number="2"><syllabic>end</syllabic><text>йа,</text></lyric>
 </note>
 <backup><duration>56</duration></backup>
 <note>
@@ -622,7 +625,7 @@
 <voice>1</voice>
 <type>half</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>begin</syllabic><text>al</text></lyric>
+<lyric number="1"><syllabic>begin</syllabic><text>al</text></lyric><lyric number="2"><syllabic>begin</syllabic><text>ал</text></lyric>
 </note>
 <note>
 <pitch><step>A</step><octave>4</octave></pitch>
@@ -630,7 +633,7 @@
 <voice>1</voice>
 <type>half</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>middle</syllabic><text>le</text></lyric>
+<lyric number="1"><syllabic>middle</syllabic><text>le</text></lyric><lyric number="2"><syllabic>middle</syllabic><text>ле</text></lyric>
 </note>
 <note>
 <pitch><step>A</step><octave>4</octave></pitch>
@@ -638,7 +641,7 @@
 <voice>1</voice>
 <type>quarter</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>middle</syllabic><text>lu</text></lyric>
+<lyric number="1"><syllabic>middle</syllabic><text>lu</text></lyric><lyric number="2"><syllabic>middle</syllabic><text>лу</text></lyric>
 </note>
 <note>
 <pitch><step>A</step><octave>4</octave></pitch>
@@ -646,7 +649,7 @@
 <voice>1</voice>
 <type>quarter</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>end</syllabic><text>ja,</text></lyric>
+<lyric number="1"><syllabic>end</syllabic><text>ja,</text></lyric><lyric number="2"><syllabic>end</syllabic><text>йа,</text></lyric>
 </note>
 <note>
 <pitch><step>G</step><octave>4</octave></pitch>
@@ -654,7 +657,7 @@
 <voice>1</voice>
 <type>quarter</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>begin</syllabic><text>al</text><extend/></lyric>
+<lyric number="1"><syllabic>begin</syllabic><text>al</text><extend/></lyric><lyric number="2"><syllabic>begin</syllabic><text>ал</text></lyric>
 <notations>
 <slur type="start" number="1" placement="above"/>
 </notations>
@@ -675,7 +678,7 @@
 <voice>1</voice>
 <type>half</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>middle</syllabic><text>le</text></lyric>
+<lyric number="1"><syllabic>middle</syllabic><text>le</text></lyric><lyric number="2"><syllabic>middle</syllabic><text>ле</text></lyric>
 </note>
 <note>
 <pitch><step>B</step><alter>-1</alter><octave>4</octave></pitch>
@@ -683,7 +686,7 @@
 <voice>1</voice>
 <type>quarter</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>middle</syllabic><text>lu</text></lyric>
+<lyric number="1"><syllabic>middle</syllabic><text>lu</text></lyric><lyric number="2"><syllabic>middle</syllabic><text>лу</text></lyric>
 </note>
 <note>
 <pitch><step>B</step><alter>-1</alter><octave>4</octave></pitch>
@@ -691,7 +694,7 @@
 <voice>1</voice>
 <type>quarter</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>end</syllabic><text>ja,</text></lyric>
+<lyric number="1"><syllabic>end</syllabic><text>ja,</text></lyric><lyric number="2"><syllabic>end</syllabic><text>йа,</text></lyric>
 </note>
 <backup><duration>48</duration></backup>
 <note>
@@ -772,7 +775,7 @@
 <voice>1</voice>
 <type>quarter</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>begin</syllabic><text>al</text></lyric>
+<lyric number="1"><syllabic>begin</syllabic><text>al</text></lyric><lyric number="2"><syllabic>begin</syllabic><text>ал</text></lyric>
 </note>
 <note>
 <pitch><step>A</step><octave>4</octave></pitch>
@@ -780,7 +783,7 @@
 <voice>1</voice>
 <type>quarter</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>middle</syllabic><text>le</text></lyric>
+<lyric number="1"><syllabic>middle</syllabic><text>le</text></lyric><lyric number="2"><syllabic>middle</syllabic><text>ле</text></lyric>
 </note>
 <note>
 <pitch><step>B</step><alter>-1</alter><octave>4</octave></pitch>
@@ -788,7 +791,7 @@
 <voice>1</voice>
 <type>quarter</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>middle</syllabic><text>lu</text></lyric>
+<lyric number="1"><syllabic>middle</syllabic><text>lu</text></lyric><lyric number="2"><syllabic>middle</syllabic><text>лу</text></lyric>
 </note>
 <note>
 <pitch><step>B</step><alter>-1</alter><octave>4</octave></pitch>
@@ -796,7 +799,7 @@
 <voice>1</voice>
 <type>quarter</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>end</syllabic><text>ja,</text></lyric>
+<lyric number="1"><syllabic>end</syllabic><text>ja,</text></lyric><lyric number="2"><syllabic>end</syllabic><text>йа,</text></lyric>
 </note>
 <note>
 <pitch><step>A</step><octave>4</octave></pitch>
@@ -804,7 +807,7 @@
 <voice>1</voice>
 <type>quarter</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>begin</syllabic><text>al</text></lyric>
+<lyric number="1"><syllabic>begin</syllabic><text>al</text></lyric><lyric number="2"><syllabic>begin</syllabic><text>ал</text></lyric>
 </note>
 <note>
 <pitch><step>A</step><octave>4</octave></pitch>
@@ -812,7 +815,7 @@
 <voice>1</voice>
 <type>quarter</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>middle</syllabic><text>le</text></lyric>
+<lyric number="1"><syllabic>middle</syllabic><text>le</text></lyric><lyric number="2"><syllabic>middle</syllabic><text>ле</text></lyric>
 </note>
 <note>
 <pitch><step>G</step><octave>4</octave></pitch>
@@ -820,7 +823,7 @@
 <voice>1</voice>
 <type>whole</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>middle</syllabic><text>lu</text></lyric>
+<lyric number="1"><syllabic>middle</syllabic><text>lu</text></lyric><lyric number="2"><syllabic>middle</syllabic><text>лу</text></lyric>
 </note>
 <note>
 <pitch><step>A</step><octave>4</octave></pitch>
@@ -828,7 +831,7 @@
 <voice>1</voice>
 <type>whole</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>end</syllabic><text>ja</text></lyric>
+<lyric number="1"><syllabic>end</syllabic><text>ja</text></lyric><lyric number="2"><syllabic>end</syllabic><text>йа</text></lyric>
 </note>
 <backup><duration>56</duration></backup>
 <note>
@@ -955,6 +958,35 @@
 <type>half</type>
 <stem>down</stem>
 </note>
+<backup><duration>32</duration></backup>
+<note>
+<pitch><step>F</step><octave>3</octave></pitch>
+<duration>8</duration>
+<voice>3</voice>
+<type>half</type>
+<stem>down</stem>
+</note>
+<note>
+<pitch><step>F</step><octave>3</octave></pitch>
+<duration>8</duration>
+<voice>3</voice>
+<type>half</type>
+<stem>down</stem>
+</note>
+<note>
+<pitch><step>F</step><octave>3</octave></pitch>
+<duration>8</duration>
+<voice>3</voice>
+<type>half</type>
+<stem>down</stem>
+</note>
+<note>
+<pitch><step>B</step><alter>-1</alter><octave>2</octave></pitch>
+<duration>8</duration>
+<voice>3</voice>
+<type>half</type>
+<stem>down</stem>
+</note>
 <barline location="right"><bar-style>regular</bar-style></barline>
 </measure>
 <measure number="2">
@@ -1055,6 +1087,55 @@
 <type>quarter</type>
 <stem>down</stem>
 </note>
+<backup><duration>32</duration></backup>
+<note>
+<pitch><step>F</step><octave>3</octave></pitch>
+<duration>12</duration>
+<voice>3</voice>
+<type>half</type><dot/>
+<stem>down</stem>
+<notations>
+<slur type="start" number="3" placement="below"/>
+</notations>
+</note>
+<note>
+<pitch><step>C</step><octave>3</octave></pitch>
+<duration>4</duration>
+<voice>3</voice>
+<type>quarter</type>
+<stem>down</stem>
+</note>
+<note>
+<pitch><step>D</step><octave>3</octave></pitch>
+<duration>4</duration>
+<voice>3</voice>
+<type>quarter</type>
+<stem>down</stem>
+<notations>
+<slur type="stop" number="3"/>
+</notations>
+</note>
+<note>
+<pitch><step>C</step><octave>3</octave></pitch>
+<duration>4</duration>
+<voice>3</voice>
+<type>quarter</type>
+<stem>down</stem>
+</note>
+<note>
+<pitch><step>F</step><octave>3</octave></pitch>
+<duration>4</duration>
+<voice>3</voice>
+<type>quarter</type>
+<stem>down</stem>
+</note>
+<note>
+<pitch><step>F</step><octave>3</octave></pitch>
+<duration>4</duration>
+<voice>3</voice>
+<type>quarter</type>
+<stem>down</stem>
+</note>
 <barline location="right"><bar-style>regular</bar-style></barline>
 </measure>
 <measure number="3">
@@ -1128,6 +1209,48 @@
 <type>whole</type>
 <stem>down</stem>
 </note>
+<backup><duration>48</duration></backup>
+<note>
+<pitch><step>E</step><octave>3</octave></pitch>
+<duration>8</duration>
+<voice>3</voice>
+<type>half</type>
+<stem>down</stem>
+<notations>
+<slur type="start" number="3" placement="below"/>
+</notations>
+</note>
+<note>
+<pitch><step>F</step><octave>3</octave></pitch>
+<duration>4</duration>
+<voice>3</voice>
+<type>quarter</type>
+<stem>down</stem>
+<notations>
+<slur type="stop" number="3"/>
+</notations>
+</note>
+<note>
+<pitch><step>F</step><octave>3</octave></pitch>
+<duration>4</duration>
+<voice>3</voice>
+<type>quarter</type>
+<stem>down</stem>
+</note>
+<note>
+<pitch><step>C</step><octave>3</octave></pitch>
+<duration>16</duration>
+<voice>3</voice>
+<type>whole</type>
+<stem>down</stem>
+</note>
+<note>
+<pitch><step>F</step><octave>3</octave></pitch>
+<duration>16</duration>
+<voice>3</voice>
+<type>whole</type>
+<stem>down</stem>
+</note>
 <barline location="right"><bar-style>regular</bar-style></barline>
 </measure>
 <measure number="4">
@@ -1185,6 +1308,35 @@
 <pitch><step>F</step><octave>3</octave></pitch>
 <duration>8</duration>
 <voice>2</voice>
+<type>half</type>
+<stem>down</stem>
+</note>
+<backup><duration>32</duration></backup>
+<note>
+<pitch><step>C</step><octave>3</octave></pitch>
+<duration>8</duration>
+<voice>3</voice>
+<type>half</type>
+<stem>down</stem>
+</note>
+<note>
+<pitch><step>C</step><octave>3</octave></pitch>
+<duration>8</duration>
+<voice>3</voice>
+<type>half</type>
+<stem>down</stem>
+</note>
+<note>
+<pitch><step>C</step><octave>3</octave></pitch>
+<duration>8</duration>
+<voice>3</voice>
+<type>half</type>
+<stem>down</stem>
+</note>
+<note>
+<pitch><step>F</step><octave>3</octave></pitch>
+<duration>8</duration>
+<voice>3</voice>
 <type>half</type>
 <stem>down</stem>
 </note>
@@ -1288,6 +1440,55 @@
 <type>quarter</type>
 <stem>down</stem>
 </note>
+<backup><duration>32</duration></backup>
+<note>
+<pitch><step>E</step><octave>3</octave></pitch>
+<duration>12</duration>
+<voice>3</voice>
+<type>half</type><dot/>
+<stem>down</stem>
+<notations>
+<slur type="start" number="3" placement="below"/>
+</notations>
+</note>
+<note>
+<pitch><step>D</step><octave>3</octave></pitch>
+<duration>4</duration>
+<voice>3</voice>
+<type>quarter</type>
+<stem>down</stem>
+</note>
+<note>
+<pitch><step>C</step><octave>3</octave></pitch>
+<duration>4</duration>
+<voice>3</voice>
+<type>quarter</type>
+<stem>down</stem>
+<notations>
+<slur type="stop" number="3"/>
+</notations>
+</note>
+<note>
+<pitch><step>D</step><octave>3</octave></pitch>
+<duration>4</duration>
+<voice>3</voice>
+<type>quarter</type>
+<stem>down</stem>
+</note>
+<note>
+<pitch><step>E</step><octave>3</octave></pitch>
+<duration>4</duration>
+<voice>3</voice>
+<type>quarter</type>
+<stem>down</stem>
+</note>
+<note>
+<pitch><step>C</step><octave>3</octave></pitch>
+<duration>4</duration>
+<voice>3</voice>
+<type>quarter</type>
+<stem>down</stem>
+</note>
 <barline location="right"><bar-style>regular</bar-style></barline>
 </measure>
 <measure number="6">
@@ -1371,6 +1572,48 @@
 <pitch><step>C</step><octave>3</octave></pitch>
 <duration>16</duration>
 <voice>2</voice>
+<type>whole</type>
+<stem>down</stem>
+</note>
+<backup><duration>48</duration></backup>
+<note>
+<pitch><step>D</step><octave>3</octave></pitch>
+<duration>8</duration>
+<voice>3</voice>
+<type>half</type>
+<stem>down</stem>
+<notations>
+<slur type="start" number="3" placement="below"/>
+</notations>
+</note>
+<note>
+<pitch><step>C</step><octave>3</octave></pitch>
+<duration>4</duration>
+<voice>3</voice>
+<type>quarter</type>
+<stem>down</stem>
+<notations>
+<slur type="stop" number="3"/>
+</notations>
+</note>
+<note>
+<pitch><step>E</step><octave>3</octave></pitch>
+<duration>4</duration>
+<voice>3</voice>
+<type>quarter</type>
+<stem>down</stem>
+</note>
+<note>
+<pitch><step>G</step><octave>3</octave></pitch>
+<duration>16</duration>
+<voice>3</voice>
+<type>whole</type>
+<stem>down</stem>
+</note>
+<note>
+<pitch><step>C</step><octave>3</octave></pitch>
+<duration>16</duration>
+<voice>3</voice>
 <type>whole</type>
 <stem>down</stem>
 </note>
@@ -1466,6 +1709,55 @@
 <pitch><step>F</step><octave>3</octave></pitch>
 <duration>16</duration>
 <voice>2</voice>
+<type>whole</type>
+<stem>down</stem>
+</note>
+<backup><duration>56</duration></backup>
+<note>
+<pitch><step>F</step><octave>2</octave></pitch>
+<duration>8</duration>
+<voice>3</voice>
+<type>half</type>
+<stem>down</stem>
+<notations>
+<slur type="start" number="3" placement="below"/>
+</notations>
+</note>
+<note>
+<pitch><step>E</step><octave>2</octave></pitch>
+<duration>8</duration>
+<voice>3</voice>
+<type>half</type>
+<stem>down</stem>
+</note>
+<note>
+<pitch><step>F</step><octave>2</octave></pitch>
+<duration>4</duration>
+<voice>3</voice>
+<type>quarter</type>
+<stem>down</stem>
+<notations>
+<slur type="stop" number="3"/>
+</notations>
+</note>
+<note>
+<pitch><step>A</step><octave>2</octave></pitch>
+<duration>4</duration>
+<voice>3</voice>
+<type>quarter</type>
+<stem>down</stem>
+</note>
+<note>
+<pitch><step>C</step><octave>3</octave></pitch>
+<duration>16</duration>
+<voice>3</voice>
+<type>whole</type>
+<stem>down</stem>
+</note>
+<note>
+<pitch><step>F</step><octave>3</octave></pitch>
+<duration>16</duration>
+<voice>3</voice>
 <type>whole</type>
 <stem>down</stem>
 </note>
@@ -1611,6 +1903,76 @@
 <type>quarter</type>
 <stem>down</stem>
 </note>
+<backup><duration>48</duration></backup>
+<note>
+<pitch><step>D</step><octave>3</octave></pitch>
+<duration>8</duration>
+<voice>3</voice>
+<type>half</type>
+<stem>down</stem>
+</note>
+<note>
+<pitch><step>D</step><octave>3</octave></pitch>
+<duration>8</duration>
+<voice>3</voice>
+<type>half</type>
+<stem>down</stem>
+</note>
+<note>
+<pitch><step>D</step><octave>3</octave></pitch>
+<duration>4</duration>
+<voice>3</voice>
+<type>quarter</type>
+<stem>down</stem>
+</note>
+<note>
+<pitch><step>D</step><octave>3</octave></pitch>
+<duration>4</duration>
+<voice>3</voice>
+<type>quarter</type>
+<stem>down</stem>
+</note>
+<note>
+<pitch><step>G</step><octave>3</octave></pitch>
+<duration>4</duration>
+<voice>3</voice>
+<type>quarter</type>
+<stem>down</stem>
+<notations>
+<slur type="start" number="3" placement="below"/>
+</notations>
+</note>
+<note>
+<pitch><step>F</step><octave>3</octave></pitch>
+<duration>4</duration>
+<voice>3</voice>
+<type>quarter</type>
+<stem>down</stem>
+<notations>
+<slur type="stop" number="3"/>
+</notations>
+</note>
+<note>
+<pitch><step>B</step><alter>-1</alter><octave>2</octave></pitch>
+<duration>8</duration>
+<voice>3</voice>
+<type>half</type>
+<stem>down</stem>
+</note>
+<note>
+<pitch><step>B</step><alter>-1</alter><octave>2</octave></pitch>
+<duration>4</duration>
+<voice>3</voice>
+<type>quarter</type>
+<stem>down</stem>
+</note>
+<note>
+<pitch><step>D</step><octave>3</octave></pitch>
+<duration>4</duration>
+<voice>3</voice>
+<type>quarter</type>
+<stem>down</stem>
+</note>
 <barline location="right"><bar-style>regular</bar-style></barline>
 </measure>
 <measure number="9">
@@ -1724,6 +2086,63 @@
 <pitch><step>F</step><octave>3</octave></pitch>
 <duration>16</duration>
 <voice>2</voice>
+<type>whole</type>
+<stem>down</stem>
+</note>
+<backup><duration>56</duration></backup>
+<note>
+<pitch><step>F</step><octave>3</octave></pitch>
+<duration>4</duration>
+<voice>3</voice>
+<type>quarter</type>
+<stem>down</stem>
+</note>
+<note>
+<pitch><step>F</step><octave>3</octave></pitch>
+<duration>4</duration>
+<voice>3</voice>
+<type>quarter</type>
+<stem>down</stem>
+</note>
+<note>
+<pitch><step>G</step><octave>3</octave></pitch>
+<duration>4</duration>
+<voice>3</voice>
+<type>quarter</type>
+<stem>down</stem>
+</note>
+<note>
+<pitch><step>G</step><octave>3</octave></pitch>
+<duration>4</duration>
+<voice>3</voice>
+<type>quarter</type>
+<stem>down</stem>
+</note>
+<note>
+<pitch><step>F</step><octave>3</octave></pitch>
+<duration>4</duration>
+<voice>3</voice>
+<type>quarter</type>
+<stem>down</stem>
+</note>
+<note>
+<pitch><step>F</step><octave>3</octave></pitch>
+<duration>4</duration>
+<voice>3</voice>
+<type>quarter</type>
+<stem>down</stem>
+</note>
+<note>
+<pitch><step>C</step><octave>3</octave></pitch>
+<duration>16</duration>
+<voice>3</voice>
+<type>whole</type>
+<stem>down</stem>
+</note>
+<note>
+<pitch><step>F</step><octave>2</octave></pitch>
+<duration>16</duration>
+<voice>3</voice>
 <type>whole</type>
 <stem>down</stem>
 </note>

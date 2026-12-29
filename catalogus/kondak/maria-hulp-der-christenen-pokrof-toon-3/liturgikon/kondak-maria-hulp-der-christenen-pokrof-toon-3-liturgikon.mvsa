@@ -1,0 +1,80 @@
+---
+titel: Maria hulp der christenen pokrof (Toon 3)
+taal: nl
+soort: kondak
+toon: 3
+template: tropaar-toon-3-groningen
+bron:
+  uitgangspunt: Liturgikon, p 279
+  bewerking: liturgikon
+gelegenheid:
+- naam: Maria, Hulp der Christenen (Pokrof)
+  datum: 1 okt
+zoektekst: |-
+  Heden staat de Maagd voor het altaar,
+  om onzichtbaar met alle Heiligen voor ons te bidden tot God.
+  De Engelen buigen tezamen met de Hogepriesters
+  en de Apostelen luisteren met de Profeten.
+  Want zij, uit wie God geboren is,
+  smeekt tot God Die is voor alle eeuwen.
+---
+
+# === oorspronkelijke VSA (commentaar) ===
+# <!-- Kondak Maria, Hulp der Christenen (Pokrof), Toon 3, Liturgikon p.279 -->
+# [\\:] He{/den} {/staat} de Maagd {\voor} {/het} {/&/al}{taar_}, *
+# om on-zicht-baar met al-le Hei-li-gen voor ons te {\bid_}{\den} {\tot} {\God_}. *
+# {/De} {/En}ge-len bui-gen te-za-men met de {\Ho}{/ge}{/&/pries}{ters_} *
+# en de A-pos-te-len luis-te-ren met de Pro{/fe__}{\ten_}. *
+# Want zij, uit {\wie} {/God} {/ge}{/bo_.}{\ren_} {\is_}, **
+# smeekt tot God Die is voor {\al}{\le} {/&/&/&\&\&\&/eeu-&-&-&-&-&-&_}{\wen_}. [:]
+
+@title "Maria hulp der christenen pokrof (Toon 3)"
+@do F4
+@mode major
+@tempo 180
+@oct S=0 A=0 T=-1 B=-2
+
+# @speelplan t1, t3, t1, t2, t3, t1, t2a, t4
+
+# t1
+L: (He)-den (staat de Maagd) voor het al~&~ -taar_, |
+S:  d-  /   /                \    /    / &/  -      |a
+A:  d-  -   -                #\   /    / &/  -      |f
+T:  f   /   /                -    -    /2&-  -      |c
+B:  d   -   -                \3   /3   \ &/3 -      |f+
+
+# t3
+L: (om on-zicht-baar met al-le Hei-li-gen voor ons te) bid_-den tot God_\. |
+S: a                                                   \    \   \   \      |d-
+A: f                                                   \    \   #\  /      |d-
+T: c                                                   -    \2  \   \      |f
+B: f+                                                  \3   /   \3  /3     |d
+
+# t1
+L: De (En-ge-len bui-gen te-za-men met de) Ho-ge-pries~&~ -ters_ |
+S: /  /                                    \  /     /  &/   -    |a
+A: -  -                                    #\ /     /  &/   -    |f
+T: /  /                                    -  -     /2 &-   -    |c
+B: -  -                                    \3 /3    \  &/3  -    |f+
+
+# t2
+L: (en de A-pos-te-len luis-te-ren met de Pro)-fe__-ten_\. |
+S: a                                           /    \      |a
+A: f                                           -    -      |f
+T: c                                           /    \      |c
+B: f+                                          \4   /4     |f+
+
+# t2a
+L: (Want zij, uit) wie God ge-bo_.-ren_ is_, |
+S: a               \   /   /  /     \    \   |a
+A: f               -   -   -  -     -    -   |f
+T: c               \   /   /  b/    \    \   |c
+B: f+              -   -   \4 \     /    /4  |f+
+
+# t4
+# smeekt tot God Die is voor {\al}{\le} {/&/&/&\&\&\&/eeu-&-&-&-&-&-&_}{\wen_}. [:]
+L: (smeekt tot God Die is voor) al-le eeu~&~ &~&~&~ &~ &_ -wen_\. ||
+S: a                            \  \   /  &/ &/&\&\ &\ &/  \      ||f
+A: f                            \  \   -  &- &-&-&- &- &/  \2     ||c-
+T: c                            -  \2  /  &/ &/&\&\ &\ &/  \      ||a
+B: f+                           \3 /   \4 &- &-&-&- &/4&\  /3     ||f+
