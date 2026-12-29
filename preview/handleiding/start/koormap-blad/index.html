@@ -32,10 +32,13 @@ volgorde, de titels en de uitleg. Muziek haal je uit de catalogus met
 met <code>pdf-…</code>. Titels op het blad zet je met <code>kop</code> — geen HTML.</p><p>Lees eerst het model catalogus versus koormap in
 <a href=../catalogus-en-koormappen/>Catalogus en koormappen</a>
 . Normatieve details:
-<code>docs\specs\koormap-paginataal.md</code> in de repository (shortcodes en
+<code>docs\specs\koormap-paginataal.md</code> in de repository (<a href=../shortcodes/>shortcodes</a>
+en
 paginacontract). Hoe de <strong>partituur op het scherm</strong> eruit moet zien
 (muziekrenderer, SVG, titels): <code>docs\specs\schermpartituur.md</code>. Pagina-PDF bouwen:
 <a href=../../scripts/pdf/>pdf</a>
+.</p><p>Alle shortcodes met al hun opties staan bij elkaar in de
+<a href=../shortcodes/>naslag van de shortcodes</a>
 .</p><h2 id=spiekbriefje>Spiekbriefje</h2><h3 id=de-middelen>De middelen</h3><div class=table-scroll><table><thead><tr><th>Middel</th><th>Waarvoor</th></tr></thead><tbody><tr><td><code>bieb</code></td><td>Muziek (en desgewenst titel of bron) uit de catalogus; met opties voor <strong>weergave</strong>, <strong>schrift</strong>, <strong>uitlijning</strong> en een <strong>deel</strong> van het stuk (<a href=#opties-op-een-muziekstuk>Opties op een muziekstuk</a>
 )</td></tr><tr><td><code>kop</code></td><td>Bladtitel of rubriek (standaard: midden, groot)</td></tr><tr><td><code>witruimte</code></td><td>Extra ruimte tussen onderdelen (standaard: middel; ook <code>klein</code> / <code>groot</code>)</td></tr><tr><td><code>pdf-bijelkaar</code></td><td>In de download: dit blok bij voorkeur op <strong>één</strong> A4; met <code>tussenruimte</code> kun je de lege ruimte tussen stichen inkorten (<a href=#minder-witruimte-tussen-stichen>zie hieronder</a>
 )</td></tr><tr><td><code>pdf-pagina</code></td><td>In de download: hier begint een <strong>nieuw</strong> A4-blad</td></tr></tbody></table></div><p>Op het web zie je geen bladscheiding door <code>pdf-pagina</code>; alles staat onder
@@ -50,7 +53,8 @@ sluiten met <code>/bieb</code>; de korte vorm hierboven eindigt met <code>/></co
 </span></span></code></pre></div><p>Het id is altijd <code>zangstuk/variant/uitvoeringsvorm</code> (drie lagen, met
 schuine strepen). Zonder onderdeelnaam betekent de korte <code>bieb</code> hetzelfde
 als muziek. Binnen een <code>bieb</code>-blok mag je <code>muziek</code> en <code>titel</code> zonder
-telkens het id te herhalen.</p><h3 id=opties-op-een-muziekstuk>Opties op een muziekstuk</h3><p>Op <code>bieb</code> (korte vorm met <code>id</code>, of een openend <code>bieb</code>-blok) kun je opties
+telkens het id te herhalen.</p><h3 id=opties-op-een-muziekstuk>Opties op een muziekstuk</h3><p>(Volledige lijst: <a href=../shortcodes/#bieb><code>bieb</code> in de naslag</a>
+.)</p><p>Op <code>bieb</code> (korte vorm met <code>id</code>, of een openend <code>bieb</code>-blok) kun je opties
 zetten die alleen voor <strong>deze pagina</strong> gelden. De catalogus verandert niet.
 Bij een openend blok gelden ze voor alle <code>muziek</code> erin, tenzij die <code>muziek</code>
 zelf een eigen waarde heeft.</p><div class=table-scroll><table><thead><tr><th>Optie</th><th>Waarden</th><th>Wat het doet</th><th>Standaard</th></tr></thead><tbody><tr><td><code>weergave</code></td><td><code>vsa</code>, <code>partituur</code>, <code>noten-vsa</code>, <code>musescore</code></td><td>Waarmee het stuk opent</td><td>Wat in de <code>index.md</code> van het muziekstuk staat; anders VSA bij een <code>.vsa</code> en de noten bij een <code>.mvsa</code></td></tr><tr><td><code>schrift</code></td><td><code>latn</code>, <code>cyrl</code></td><td>Zet de tekst van een <code>.vsa</code> of <code>.mvsa</code> vast in Latijns of Cyrillisch schrift (<a href=#vsa-of-ander-schrift-proberen>welke bron kan</a>
@@ -135,7 +139,8 @@ weten, want je kunt het niet voor de zanger vastzetten (behalve <code>weergave</
 richtingen. Een stuk waarop jij <code>schrift="latn"</code> of <code>"cyrl"</code> hebt gezet,
 doet daar niet aan mee. De bestandsnamen en de PDF per stand staan in
 <a href=../catalogus-en-koormappen/>Catalogus en koormappen</a>
-.</p><h3 id=kopjes-op-het-blad>Kopjes op het blad</h3><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-markdown data-lang=markdown><span style=display:flex><span>{{&lt; kop &gt;}}(1a) Vredeslitanie{{&lt; /kop &gt;}}
+.</p><h3 id=kopjes-op-het-blad>Kopjes op het blad</h3><p>(Alle keuzes: <a href=../shortcodes/#kop><code>kop</code> in de naslag</a>
+.)</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-markdown data-lang=markdown><span style=display:flex><span>{{&lt; kop &gt;}}(1a) Vredeslitanie{{&lt; /kop &gt;}}
 </span></span><span style=display:flex><span>
 </span></span><span style=display:flex><span>{{&lt; kop links middel &gt;}}Toon 1{{&lt; /kop &gt;}}
 </span></span></code></pre></div><p>Optioneel bijsturen — alleen deze woorden, hoogstens één uitlijning en één
@@ -170,7 +175,10 @@ extra tussenkoppen «Nederlands» / «Kerkslavisch». Voorbeeld:</p><div class=h
 </span></span></code></pre></div><p>Korte <code>bieb</code> met <code>/></code> volstaat als je geen titel/bron uit de catalogus
 op de pagina hoeft te trekken. Bij <strong>grote</strong> stukken (bijv. cherubijnenhymne)
 begint elke taal op een <strong>nieuw</strong> blad: <code>{{&lt; pdf-pagina >}}</code> ertussen,
-geen <code>pdf-bijelkaar</code>.</p><h3 id=bladindeling-in-de-download>Bladindeling in de download</h3><p>Nederlands en Kerkslavisch op <strong>één</strong> blad:</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-markdown data-lang=markdown><span style=display:flex><span>{{&lt; pdf-bijelkaar &gt;}}
+geen <code>pdf-bijelkaar</code>.</p><h3 id=bladindeling-in-de-download>Bladindeling in de download</h3><p>(Alle keuzes: <a href=../shortcodes/#pdf-bijelkaar><code>pdf-bijelkaar</code></a>
+en
+<a href=../shortcodes/#pdf-pagina><code>pdf-pagina</code></a>
+in de naslag.)</p><p>Nederlands en Kerkslavisch op <strong>één</strong> blad:</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-markdown data-lang=markdown><span style=display:flex><span>{{&lt; pdf-bijelkaar &gt;}}
 </span></span><span style=display:flex><span>{{&lt; kop &gt;}}(1a) Vredeslitanie{{&lt; /kop &gt;}}
 </span></span><span style=display:flex><span>{{&lt; bieb id=&#34;ektinia/vrede/hemelum&#34; /&gt;}}
 </span></span><span style=display:flex><span>{{&lt; bieb id=&#34;ektinia/vrede/hemelum-ksl&#34; /&gt;}}
@@ -230,7 +238,7 @@ natuurlijke breedte, zonder eigen scrollbalk.</p><div class=highlight><pre tabin
 <button type=button class="score-audio-bar-btn score-audio-bar-skip" data-skip=10 aria-label="10 seconden vooruit">+10</button>
 <label class=score-audio-bar-rate><span class=score-audio-bar-rate-text>Snelheid</span>
 <select class=score-audio-bar-rate-select aria-label=Afspeelsnelheid><option value=0.75>0,75×</option><option value=1 selected>1×</option><option value=1.25>1,25×</option><option value=1.5>1,5×</option><option value=2>2×</option></select>
-</label><button type=button class="score-audio-bar-btn score-audio-bar-close" aria-label="Stoppen en sluiten">×</button></div></div><audio id=score-audio-bar-element class=score-audio-bar-element preload=metadata></audio></div><footer class=site-footer><div class=site-footer-row><div class=site-meta><p class=page-git-date>Bijgewerkt: 2026-12-13</p></div><nav class=site-jumps aria-label="Gerelateerde sites"><a class=site-jump href=https://github.com/orthodox-ronl/bibliotheek title="bibliotheek - broncode op GitHub"><svg class="site-jump-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2C6.477 2 2 6.484 2 12.021c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483.0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951.0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65.0.0.84-.27 2.75 1.026A9.564 9.564.0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688.0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855.0 1.338-.012 2.419-.012 2.747.0.268.18.58.688.482A10.019 10.019.0 0022 12.021C22 6.484 17.522 2 12 2z"/></svg>
+</label><button type=button class="score-audio-bar-btn score-audio-bar-close" aria-label="Stoppen en sluiten">×</button></div></div><audio id=score-audio-bar-element class=score-audio-bar-element preload=metadata></audio></div><footer class=site-footer><div class=site-footer-row><div class=site-meta><p class=page-git-date>Bijgewerkt: 2026-12-29</p></div><nav class=site-jumps aria-label="Gerelateerde sites"><a class=site-jump href=https://github.com/orthodox-ronl/bibliotheek title="bibliotheek - broncode op GitHub"><svg class="site-jump-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2C6.477 2 2 6.484 2 12.021c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483.0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951.0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65.0.0.84-.27 2.75 1.026A9.564 9.564.0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688.0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855.0 1.338-.012 2.419-.012 2.747.0.268.18.58.688.482A10.019 10.019.0 0022 12.021C22 6.484 17.522 2 12 2z"/></svg>
 <span class=site-jump-label>GitHub</span>
 </a><a class=site-jump href=https://orthodox-ronl.github.io/VSA-tooling/ title="VSA-tooling - documentatie"><svg class="site-jump-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8.5 3 7 8.5 1.5 10 7 11.5 8.5 17 10 11.5 15.5 10 10 8.5 8.5 3zm7 4L14 10.5 9.5 12 14 13.5 15.5 19 17 13.5 22.5 12 17 10.5 15.5 7z"/></svg>
 <span class=site-jump-label>VSA-tooling</span></a></nav></div></footer></body></html>
