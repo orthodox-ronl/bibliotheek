@@ -1,12 +1,12 @@
 ---
-title: "Theofanie / Doop des Heren"
-linkTitle: "Theofanie"
+title: "Kerstmap Hemelum"
+linkTitle: "Geboorte des Heren"
 nav_sort: weight
 weight: 50
 automatische_inhoud: false
 ---
 
-Deze map bevat de gezangen die specifiek zijn voor de liturgie van de Theofanie (Doop des Heren)
+Deze map bevat de gezangen die specifiek zijn voor de liturgie van de Geboorte des Heren (Kerst) op 25 december.
 
 {{< table-plain >}}
 
