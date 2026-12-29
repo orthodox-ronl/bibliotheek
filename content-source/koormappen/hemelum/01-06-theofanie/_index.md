@@ -1,6 +1,6 @@
 ---
 title: "Theofanie / Doop des Heren"
-linkTitle: "Theofanie"
+linkTitle: "01-06: Doop des Heren (Theofanie)"
 nav_sort: weight
 weight: 50
 automatische_inhoud: false

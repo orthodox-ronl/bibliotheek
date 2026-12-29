@@ -1,6 +1,6 @@
 ---
 title: "Ontmoeting / Opdracht in de tempel"
-linkTitle: "Ontmoeting"
+linkTitle: "02-02: Opdracht in de tempel (Ontmoeting)"
 nav_sort: weight
 weight: 50
 automatische_inhoud: false
