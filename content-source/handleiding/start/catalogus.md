@@ -19,7 +19,7 @@ de bestaande productscripts en publicatiecontrole. Overzicht:
 2. Producten: `scripts\products.cmd --kinds all` met pad naar die map (of
    `scripts\products.cmd --kinds …`).
 3. `scripts\check.cmd --strict` groen vóór commit/push.
-4. Optioneel: koormap-slot met shortcode `bieb` naar hetzelfde id.
+4. Optioneel: koormap-slot met [shortcode `bieb`](../shortcodes/#bieb) naar hetzelfde id.
 {{< /cue >}}
 
 ## Waar bestanden liggen
