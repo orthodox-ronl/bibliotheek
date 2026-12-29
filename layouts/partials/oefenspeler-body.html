@@ -16,6 +16,7 @@
       <button type="button" class="os-knop" id="m-stem" data-menu="p-stem" data-uitleg="mijnstem" aria-expanded="false">Oefenpartij</button>
       <button type="button" class="os-knop" id="m-muziek" data-menu="p-muziek" data-uitleg="muziek" aria-expanded="false">Weergave</button>
       <button type="button" class="os-knop" id="m-opties" data-menu="p-opties" data-uitleg="opties" aria-expanded="false">Afspelen</button>
+      <div class="score-inzet os-inzet" data-inzet data-inzet-id="oefenspeler" hidden><button type="button" class="score-inzet-speel" data-inzet-speel data-uitleg="inzet" aria-pressed="false">Inzet</button><button type="button" class="score-inzet-kies" data-inzet-kies data-uitleg="inzetkies" aria-expanded="false" aria-label="Inzet instellen">±</button></div>
       <button type="button" class="os-knop os-vraag" id="uitlegknop" data-uitleg="uitlegknop" aria-pressed="false" aria-label="Uitleg bij de knoppen">?</button>
 
       <div class="os-paneel" id="p-stem" role="dialog" aria-label="Oefenpartij" hidden>
@@ -126,6 +127,13 @@
       <h3 id="uitleg-opties">De knop 'Afspelen'</h3>
       <p>Hier kies je hoe snel, hoe hoog, hoe hard en met welk instrument het klinkt.</p>
       <p>Wat je kiest, blijft op dit apparaat bewaard.</p>
+      <p>Klinkt het hoger of lager dan genoteerd, dan staat op de knop hoeveel hele tonen: +1 is een toon hoger, −2 twee tonen lager.</p>
+      <h3 id="uitleg-inzet">Inzet</h3>
+      <p>Laat de beginnoten van de stemmen na elkaar horen.</p>
+      <p>Van een andere stem die je met 'Mute' hebt uitgezet, hoor je geen beginnoot. Je eigen beginnoot hoor je altijd. De hoogte is die van 'Afspelen'.</p>
+      <h3 id="uitleg-inzetkies">± naast Inzet</h3>
+      <p>Kies octaaf, volume, toonlengte en klank van de inzet.</p>
+      <p>Het is dezelfde keuze als bij de knop Inzet boven de partituren.</p>
       <h3 id="uitleg-tempo">Tempo</h3>
       <p>Sneller of langzamer. Bij 100% klinkt het stuk zoals bedoeld.</p>
       <h3 id="uitleg-toonhoogte">Toonhoogte</h3>
@@ -169,6 +177,9 @@
       <h3 id="uitleg-demp">Mute: mijzelf</h3>
       <p>Zet jouw stem uit, om te horen of je het al zelf kunt.</p>
       <p>Houd de knop daarna even ingedrukt om kort mee te luisteren. Op een computer: toets s.</p>
+      <h3 id="uitleg-dempstem">Mute: een andere stem</h3>
+      <p>Zet alleen die stem uit (nog eens tikken zet hem weer aan).</p>
+      <p>Zo oefen je bijvoorbeeld sopraan en alt samen: zet T en B uit.</p>
       <h3 id="uitleg-dempanderen">Mute: anderen</h3>
       <p>Zet de andere stemmen uit, zodat je alleen jouw stem hoort.</p>
       <p>Deze knoppen staan zowel boven als onder de noten; ze doen precies hetzelfde.</p>

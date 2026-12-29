@@ -24,7 +24,8 @@ KENMERKEN: dict[str, re.Pattern[str]] = {
     # Elk blad waarop de eigen muziekrenderer een Noten-paneel heeft (ook koormappen).
     "schermpaneel": re.compile(r"data-scherm=[\"']?noten"),
     "schermstand-svg-knop": re.compile(r"data-schermstand-switch"),
-    "inzet": re.compile(r"score-inzet-speel"),
+    # de oefenspeler heeft een eigen, verborgen Inzet-knop: die test test_oefenspeler.py
+    "inzet": re.compile(r"data-inzet-(?:src|midi)="),
     "inzetregel": re.compile(r"data-inzetregel-keuze"),
     "audio": re.compile(r"score-audio-play"),
     "oefenspeler-link": re.compile(r"oefenspeler-play"),

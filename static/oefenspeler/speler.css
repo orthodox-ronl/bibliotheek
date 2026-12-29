@@ -120,6 +120,19 @@
 .os-knop .i-stop { display: none; }
 .os-knop[aria-pressed="true"] .i-play { display: none; }
 .os-knop[aria-pressed="true"] .i-stop { display: inline-block; }
+#oefenspeler .os-inzet { position: relative; top: auto; left: auto; height: auto; align-self: stretch; flex: 0 0 auto; }
+#oefenspeler .os-inzet > button { font: inherit; padding: 0 12px; cursor: pointer; }
+#oefenspeler .os-inzet > .score-inzet-speel { border-radius: 999px 0 0 999px; font-weight: 600; }
+#oefenspeler .os-inzet > .score-inzet-kies { border-radius: 0 999px 999px 0; border-left: 1px solid var(--inzet-kleur); }
+#oefenspeler .os-inzet > button[aria-pressed="true"] { background: var(--inzet-kleur); color: #fff; }
+.os-stemknop { min-width: 2.2em; }
+#oefenspeler .inzet-paneel { z-index: 500; }
+@media (max-width: 599px) {
+  /* het paneel onder de hele menubalk, anders valt het rechts buiten beeld */
+  #oefenspeler .os-inzet, #oefenspeler .os-inzet:has(> .inzet-paneel) { position: static; }
+  /* met een knop per stem past "Mute:" niet meer op de regel van Start */
+  #oefenspeler .os-knoppen { flex-wrap: wrap; }
+}
 .os-mute { display: inline-flex; align-items: center; gap: 4px; margin-left: 4px; }
 .os-label { color: #444; }
 @media (max-width: 479px) {
