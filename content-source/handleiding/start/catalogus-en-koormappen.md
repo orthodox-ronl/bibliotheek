@@ -91,11 +91,12 @@ zien, gaat naar Catalogus > Speciaal > [Oefenspeler](/overzichten/speciaal/oefen
 bovenaan een eigen bestand kiezen, daaronder zoeken zoals in het uitgebreide
 zoekvenster (alleen oefenbare stukken). **Terug** in de speler gaat naar de vorige
 pagina van de site, of naar die keuzepagina als je de speler direct opende.
-**Oefenen (Coria)** opent Coria
-met de gewone of de translit-MusicXML, automatisch volgens de
-translit-knoppen (geen keuze «gewoon / translit» in het ♪-menu).
+De knop **Oefenspeler** in het ♪-menu opent de speler met de gewone of de
+translit-MusicXML, automatisch volgens de translit-knoppen (geen keuze
+«gewoon / translit» in het ♪-menu).
 Boven de muziek, naast **♪**, staat de knop **Inzet**: de eerste noot van sopraan, alt,
-tenor en bas klinkt na elkaar. Dit werkt bij VSA-notatie en bij
+tenor en bas klinkt na elkaar (bij een gesplitste stem, zoals twee basstemmen, alle
+beginnoten). Dit werkt bij VSA-notatie en bij
 partituren. Bij een stuk met alleen een `.vsa` heet de knop
 **Inzet 1 stem** en klinkt alleen de beginnoot van de melodie.
 
@@ -163,7 +164,7 @@ Dan:
 - de bibliotheek-index van het zangstuk (`tropaar/`, `kondak/`, …) noemt
   **beide** varianten; achter de alias-naam staat dat het een alias is.
 
-Shortcode `bieb` krijgt een uitvoeringsvorm-id (drie lagen). Wie de
+[Shortcode `bieb`](../shortcodes/#bieb) krijgt een uitvoeringsvorm-id (drie lagen). Wie de
 alias-variant in dat id zet, bijvoorbeeld
 `tropaar/heilige-engelen-toon-4/hemelum`, wordt herschreven naar de canonieke
 uitvoeringsvorm. Product-tools (`products --kinds vsa`, basispartituur-producten) slaan
@@ -406,7 +407,7 @@ uitvoeringsvorm-map. Detail:
 ### Koormap: alleen `bieb`
 
 Koormap-slots bevatten **geen** kopie van de partituur. Ze verwijzen
-met shortcode `bieb` naar het catalogus-id, inclusief het taalsuffix
+met [shortcode `bieb`](../shortcodes/#bieb) naar het catalogus-id, inclusief het taalsuffix
 wanneer dat in de leaf-naam zit:
 
 ```markdown

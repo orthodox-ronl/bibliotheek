@@ -155,6 +155,8 @@
 
   /* {noten, dootje, mode} van een stuk, zoals genoteerd. */
   function gegevens(vak) {
+    /* De oefenspeler levert de beginnoten zelf (van de stemmen die je hoort). */
+    if (vak.inzetGegevens) return Promise.resolve(vak.inzetGegevens());
     var url = vak.getAttribute("data-inzet-src");
     if (!url) {
       var noot = toon(vak.getAttribute("data-inzet-noot")) || {};
@@ -185,7 +187,11 @@
   }
 
   function keuzeVan(vak) {
-    return Kern.geldend(stand, vak.getAttribute("data-inzet-id"));
+    var keuze = Kern.geldend(stand, vak.getAttribute("data-inzet-id"));
+    /* In de oefenspeler volgt de hoogte de instelling bij 'Afspelen'. */
+    if (vak.inzetVerschuiving)
+      keuze = Object.assign({}, keuze, { verschuiving: vak.inzetVerschuiving() });
+    return keuze;
   }
 
   function klinkend(uit, keuze) {
@@ -321,6 +327,13 @@
   }
 
   window.__bibliotheekInzet = {
+    stop: function () {
+      beurt++;
+      stop();
+    },
+    ververs: function () {
+      ververs();
+    },
     verschovenRegels: verschovenRegels,
     werkRegelsBij: werkRegelsBij,
   };
@@ -330,7 +343,7 @@
     document.querySelectorAll("[data-inzet]").forEach(function (vak) {
       var id = vak.getAttribute("data-inzet-id");
       var eigen = Kern.heeftEigen(stand, id);
-      var n = keuzeVan(vak).verschuiving;
+      var n = vak.inzetVerschuiving ? 0 : keuzeVan(vak).verschuiving;
       var kies = vak.querySelector("[data-inzet-kies]");
       vak.classList.toggle("score-inzet--eigen", eigen);
       kies.textContent = eigen ? "eigen " + Kern.kortTeken(n) : n ? Kern.kortTeken(n) : "\u00b1";
@@ -411,9 +424,10 @@
     var vak = paneel.parentNode;
     var id = vak.getAttribute("data-inzet-id");
     var eigen = Kern.heeftEigen(stand, id);
-    var keuze = Kern.geldend(stand, id);
+    var keuze = keuzeVan(vak);
     var n = keuze.verschuiving;
-    var vierstemmig = !!vak.getAttribute("data-inzet-src");
+    var vierstemmig =
+      !!vak.getAttribute("data-inzet-src") || vak.hasAttribute("data-inzet-meerstemmig");
     var focus = paneel.contains(document.activeElement)
       ? document.activeElement.getAttribute("data-inzet-actie")
       : null;
@@ -462,17 +476,23 @@
       paneel.appendChild(octaaf);
     }
 
-    paneel.appendChild(
-      stapper(
-        "Toonhoogte",
-        "verschuiving",
-        Kern.verschuivingTekst(n),
-        n <= -Kern.MAX_HALVE_TONEN,
-        n >= Kern.MAX_HALVE_TONEN,
-        "Halve toon lager",
-        "Halve toon hoger"
-      )
-    );
+    if (vak.inzetVerschuiving) {
+      paneel.appendChild(
+        element("p", "inzet-uitleg", "Toonhoogte: zoals gekozen bij 'Afspelen'.")
+      );
+    } else {
+      paneel.appendChild(
+        stapper(
+          "Toonhoogte",
+          "verschuiving",
+          Kern.verschuivingTekst(n),
+          n <= -Kern.MAX_HALVE_TONEN,
+          n >= Kern.MAX_HALVE_TONEN,
+          "Halve toon lager",
+          "Halve toon hoger"
+        )
+      );
+    }
     paneel.appendChild(
       stapper(
         "Volume",

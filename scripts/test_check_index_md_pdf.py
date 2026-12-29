@@ -133,3 +133,24 @@ def test_check_job_missing_and_stale(tmp_path: Path, monkeypatch) -> None:
     os.utime(pdf, (newer, newer))
     ok = cp.check_job(job)
     assert ok.ok
+
+
+def test_ontbrekende_catalogusmap_noemt_regel_en_id(
+    tmp_path: Path, monkeypatch
+) -> None:
+    cat = tmp_path / "catalogus"
+    cat.mkdir()
+    monkeypatch.setattr(pp, "CATALOGUS", cat)
+    monkeypatch.setattr(pp, "CONTENT", tmp_path)
+    md = tmp_path / "koormappen" / "slot" / "index.md"
+    md.parent.mkdir(parents=True)
+    md.write_text(
+        '---\ntitle: Slot\n---\n{{< bieb id="a/b/bestaat-niet" />}}\n',
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(cp, "iter_bladermap_index_md", lambda: [md])
+    [status] = cp.collect_statuses()
+    assert not status.ok
+    assert status.fix_cmd == ""
+    assert status.issues[0].kind == "bron_ontbreekt"
+    assert 'regel 4: bieb id="a/b/bestaat-niet"' in status.issues[0].detail

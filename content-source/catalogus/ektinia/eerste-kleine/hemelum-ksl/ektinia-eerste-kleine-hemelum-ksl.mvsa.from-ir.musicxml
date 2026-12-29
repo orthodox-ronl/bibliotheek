@@ -4,6 +4,7 @@
 <score-partwise version="3.1">
 <work><work-title>Малая ектения</work-title></work>
 <identification>
+<rights>Bibliotheek-id: content-source/catalogus/ektinia</rights>
 <source>koormap Hemelum</source>
 </identification>
 <part-list>
@@ -39,7 +40,7 @@
 <voice>1</voice>
 <type>quarter</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>begin</syllabic><text>Гос</text></lyric>
+<lyric number="1"><syllabic>begin</syllabic><text>Гос</text></lyric><lyric number="2"><syllabic>begin</syllabic><text>Gos</text></lyric>
 </note>
 <note>
 <pitch><step>A</step><octave>4</octave></pitch>
@@ -47,7 +48,7 @@
 <voice>1</voice>
 <type>quarter</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>middle</syllabic><text>по</text></lyric>
+<lyric number="1"><syllabic>middle</syllabic><text>по</text></lyric><lyric number="2"><syllabic>middle</syllabic><text>po</text></lyric>
 </note>
 <note>
 <pitch><step>A</step><octave>4</octave></pitch>
@@ -55,7 +56,7 @@
 <voice>1</voice>
 <type>quarter</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>end</syllabic><text>ди</text></lyric>
+<lyric number="1"><syllabic>end</syllabic><text>ди</text></lyric><lyric number="2"><syllabic>end</syllabic><text>di</text></lyric>
 </note>
 <note>
 <pitch><step>A</step><octave>4</octave></pitch>
@@ -63,7 +64,7 @@
 <voice>1</voice>
 <type>quarter</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>begin</syllabic><text>по</text></lyric>
+<lyric number="1"><syllabic>begin</syllabic><text>по</text></lyric><lyric number="2"><syllabic>begin</syllabic><text>po</text></lyric>
 </note>
 <note>
 <pitch><step>A</step><octave>4</octave></pitch>
@@ -71,7 +72,7 @@
 <voice>1</voice>
 <type>half</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>middle</syllabic><text>ми</text></lyric>
+<lyric number="1"><syllabic>middle</syllabic><text>ми</text></lyric><lyric number="2"><syllabic>middle</syllabic><text>mi</text></lyric>
 </note>
 <note>
 <pitch><step>A</step><octave>4</octave></pitch>
@@ -79,7 +80,7 @@
 <voice>1</voice>
 <type>half</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>end</syllabic><text>луй</text></lyric>
+<lyric number="1"><syllabic>end</syllabic><text>луй</text></lyric><lyric number="2"><syllabic>end</syllabic><text>loej</text></lyric>
 </note>
 <backup><duration>32</duration></backup>
 <note>
@@ -133,7 +134,7 @@
 <voice>1</voice>
 <type>quarter</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>begin</syllabic><text>Гос</text></lyric>
+<lyric number="1"><syllabic>begin</syllabic><text>Гос</text></lyric><lyric number="2"><syllabic>begin</syllabic><text>Gos</text></lyric>
 </note>
 <note>
 <pitch><step>A</step><octave>4</octave></pitch>
@@ -141,7 +142,7 @@
 <voice>1</voice>
 <type>quarter</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>middle</syllabic><text>по</text></lyric>
+<lyric number="1"><syllabic>middle</syllabic><text>по</text></lyric><lyric number="2"><syllabic>middle</syllabic><text>po</text></lyric>
 </note>
 <note>
 <pitch><step>A</step><octave>4</octave></pitch>
@@ -149,7 +150,7 @@
 <voice>1</voice>
 <type>quarter</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>end</syllabic><text>ди</text></lyric>
+<lyric number="1"><syllabic>end</syllabic><text>ди</text></lyric><lyric number="2"><syllabic>end</syllabic><text>di</text></lyric>
 </note>
 <note>
 <pitch><step>A</step><octave>4</octave></pitch>
@@ -157,7 +158,7 @@
 <voice>1</voice>
 <type>quarter</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>begin</syllabic><text>по</text></lyric>
+<lyric number="1"><syllabic>begin</syllabic><text>по</text></lyric><lyric number="2"><syllabic>begin</syllabic><text>po</text></lyric>
 </note>
 <note>
 <pitch><step>G</step><octave>4</octave></pitch>
@@ -165,7 +166,7 @@
 <voice>1</voice>
 <type>half</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>middle</syllabic><text>ми</text></lyric>
+<lyric number="1"><syllabic>middle</syllabic><text>ми</text></lyric><lyric number="2"><syllabic>middle</syllabic><text>mi</text></lyric>
 </note>
 <note>
 <pitch><step>A</step><octave>4</octave></pitch>
@@ -173,7 +174,7 @@
 <voice>1</voice>
 <type>half</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>end</syllabic><text>луй</text></lyric>
+<lyric number="1"><syllabic>end</syllabic><text>луй</text></lyric><lyric number="2"><syllabic>end</syllabic><text>loej</text></lyric>
 </note>
 <backup><duration>32</duration></backup>
 <note>
@@ -218,6 +219,7 @@
 <type>half</type>
 <stem>down</stem>
 </note>
+<direction><direction-type><other-direction>pauze</other-direction></direction-type></direction>
 <barline location="right"><bar-style>regular</bar-style></barline>
 </measure>
 <measure number="3" width="193">
@@ -233,7 +235,7 @@
 <voice>1</voice>
 <type>quarter</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>begin</syllabic><text>Те</text></lyric>
+<lyric number="1"><syllabic>begin</syllabic><text>Те</text></lyric><lyric number="2"><syllabic>begin</syllabic><text>Te</text></lyric>
 </note>
 <note>
 <pitch><step>A</step><octave>4</octave></pitch>
@@ -241,7 +243,7 @@
 <voice>1</voice>
 <type>half</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>end</syllabic><text>бе,</text></lyric>
+<lyric number="1"><syllabic>end</syllabic><text>бе,</text></lyric><lyric number="2"><syllabic>end</syllabic><text>be,</text></lyric>
 </note>
 <note>
 <pitch><step>B</step><alter>-1</alter><octave>4</octave></pitch>
@@ -249,7 +251,7 @@
 <voice>1</voice>
 <type>half</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>begin</syllabic><text>Гос</text></lyric>
+<lyric number="1"><syllabic>begin</syllabic><text>Гос</text></lyric><lyric number="2"><syllabic>begin</syllabic><text>Gos</text></lyric>
 </note>
 <note>
 <pitch><step>B</step><alter>-1</alter><octave>4</octave></pitch>
@@ -257,7 +259,7 @@
 <voice>1</voice>
 <type>half</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>middle</syllabic><text>по</text></lyric>
+<lyric number="1"><syllabic>middle</syllabic><text>по</text></lyric><lyric number="2"><syllabic>middle</syllabic><text>po</text></lyric>
 </note>
 <note>
 <pitch><step>A</step><octave>4</octave></pitch>
@@ -265,7 +267,7 @@
 <voice>1</voice>
 <type>whole</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>end</syllabic><text>ди</text></lyric>
+<lyric number="1"><syllabic>end</syllabic><text>ди</text></lyric><lyric number="2"><syllabic>end</syllabic><text>di</text></lyric>
 </note>
 <backup><duration>44</duration></backup>
 <note>
@@ -303,6 +305,7 @@
 <type>whole</type>
 <stem>down</stem>
 </note>
+<direction><direction-type><other-direction>pauze</other-direction></direction-type></direction>
 <barline location="right"><bar-style>regular</bar-style></barline>
 </measure>
 <measure number="4" width="166">
@@ -318,7 +321,7 @@
 <voice>1</voice>
 <type>whole</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>begin</syllabic><text>А</text></lyric>
+<lyric number="1"><syllabic>begin</syllabic><text>А</text></lyric><lyric number="2"><syllabic>begin</syllabic><text>A</text></lyric>
 </note>
 <note>
 <pitch><step>A</step><octave>4</octave></pitch>
@@ -326,7 +329,7 @@
 <voice>1</voice>
 <type>whole</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>end</syllabic><text>минь</text></lyric>
+<lyric number="1"><syllabic>end</syllabic><text>минь</text></lyric><lyric number="2"><syllabic>end</syllabic><text>min'</text></lyric>
 </note>
 <backup><duration>32</duration></backup>
 <note>

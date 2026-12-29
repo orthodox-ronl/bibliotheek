@@ -37,7 +37,7 @@ from product_meta import (
     stamp_sha_from_dict,
     utc_now_iso,
 )
-from coria_mxl import require_no_spaces
+from score_filenames import require_no_spaces
 from product_regen import RegenPolicy, list_source_paths
 from score_filenames import is_derived_mscz, is_print_mscz
 from sync_vsa_products import folder_is_handmatig

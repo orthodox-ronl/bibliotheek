@@ -48,7 +48,7 @@ ernaast in dezelfde map — zie [Publicatiecontrole](../publicatiecontrole/).
 regel de formulefrase *laatste* is — dezelfde conventie als bij troparen
 (`mapping-vsa`: `//` = scheiding vóór laatste).
 
-Op elke leaf: `index.md` met shortcode `bieb` naar dat id.
+Op elke leaf: `index.md` met [shortcode `bieb`](../shortcodes/#bieb) naar dat id.
 
 Producten (lokaal, niet in CI): zelfde straat als andere catalogus-`.vsa`:
 
@@ -97,7 +97,7 @@ tonen als je de rest ook wilt laten zien.
 Eén leaf `groningen` met **één** groot `.mvsa` (of `.vsa`) en
 `@sectie couplet-1`, `@sectie couplet-2`, … zou de catalogus dunner maken.
 Dan kan de koormap vandaag **niet** “alleen couplet 1 en 2” plukken zonder
-nieuwe shortcode-opties (sectiefilter op `bieb`). Dat is een mogelijke
+nieuwe [shortcode-opties](../shortcodes/#bieb) (sectiefilter op `bieb`). Dat is een mogelijke
 verbetering; tot die tijd blijven aparte uitvoeringsvormen per couplet de
 vaste aanpak.
 

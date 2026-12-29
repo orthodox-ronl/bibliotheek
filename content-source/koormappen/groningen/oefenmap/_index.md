@@ -1,7 +1,7 @@
 ---
-title: "Oefenmap Groningen"
-linkTitle: "Oefenmap"
-weight: 10
+title: "Experimenten van Jacobus"
+linkTitle: "Experimenten"
+weight: 90
 hide_page_list: true
 hide_section_list: true
 publicatiestatus: reviewable

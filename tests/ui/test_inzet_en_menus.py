@@ -132,22 +132,22 @@ def test_inzetregel_blijft_werken_bij_elke_transliteratiestand(bezoeker, adres):
 # ----------------------------------------------------------------------- Oefenen (♪)
 
 
-@pytest.mark.parametrize("adres", params("coria", 3))
+@pytest.mark.parametrize("adres", params("oefenspeler-link", 3))
 def test_oefenen_menu_opent_en_wijst_naar_een_bestaand_bestand(bezoeker, adres):
     pg = bezoeker
     pg.gaan(adres)
     open_menu(pg, "summary.score-oefen-tip-trigger")
-    links = pg.page.locator(".score-oefen-tip-panel a.coria-play")
+    links = pg.page.locator(".score-oefen-tip-panel a.oefenspeler-play")
     assert links.count() >= 1
     for i in range(links.count()):
         href = links.nth(i).get_attribute("href")
-        assert href.startswith("https://coria.nl/"), href
+        assert "oefenspeler/?" in href, href
         doel = parse_qs(urlparse(href).query).get("url", [""])[0]
-        assert doel.startswith("https://"), f"Coria-link zonder bestandsadres: {href}"
-        # Coria haalt het bestand zelf op; hier moet het bestand in de gebouwde site bestaan.
+        assert doel, f"oefenspeler-link zonder bestandsadres: {href}"
+        # De speler haalt het bestand zelf op; het moet in de gebouwde site bestaan.
         m = re.search(r"/(?:preview/)?(mxl/.+)$", unquote(doel))
         assert m, f"onverwacht bestandsadres: {doel}"
-        assert (SITE_DIR / m.group(1)).is_file(), f"Coria zou {doel} niet vinden: {m.group(1)} ontbreekt"
+        assert (SITE_DIR / m.group(1)).is_file(), f"de speler zou {doel} niet vinden: {m.group(1)} ontbreekt"
     # Klik ernaast: menu sluit.
     pg.page.mouse.click(5, 5)
     assert not pg.page.locator("details.score-oefen-tip").first.evaluate("e => e.open")

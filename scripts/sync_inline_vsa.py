@@ -9,7 +9,8 @@ De plaatjes staan niet in git: ``serve``, ``build``, ``check`` en CI maken ze
 vlak voor Hugo opnieuw. Een fout in een blok stopt de bouw.
 
 Met ``--oefenen`` (serve, build, CI) komen er per blok in ``koormappen`` en
-``catalogus`` ook ``<sleutel>.mxl`` en ``<sleutel>.mp3`` bij, om te oefenen.
+``catalogus`` ook ``<sleutel>.musicxml`` en ``<sleutel>.mp3`` bij, om te oefenen, en
+``<sleutel>.inzet.json`` (beginnoot voor de knop Inzet).
 Lukt dat niet, dan volgt een waarschuwing en heeft dat blok geen knoppen.
 """
 
@@ -25,6 +26,7 @@ import tempfile
 from pathlib import Path
 
 import oefenspeler
+from build_inzet_melodie import beginnoot
 from index_md_pdf import _INLINE_VSA_FENCE, blok_als_vsa, export_inline_vsa_svg
 from sync_audio_products import KLANKEN_DIR
 from sync_vsa_products import playback_vsa_for_export
@@ -69,7 +71,7 @@ def collect_blocks(content: Path) -> dict[str, tuple[Path, str, float | None]]:
 
 
 def export_oefenbestanden(key: str, body: str) -> None:
-    """``<sleutel>.mxl`` en ``<sleutel>.mp3`` naast het plaatje zetten."""
+    """``<sleutel>.musicxml`` en ``<sleutel>.mp3`` naast het plaatje zetten."""
     env = dict(os.environ)
     env["VSA_KLANKEN_DIR"] = str(KLANKEN_DIR)
     with tempfile.TemporaryDirectory() as tmp:
@@ -78,10 +80,24 @@ def export_oefenbestanden(key: str, body: str) -> None:
         playback = playback_vsa_for_export(bron)
         try:
             gemaakt = []
-            for soort in ("mxl", "mp3"):
+            for soort in ("musicxml", "mp3"):
                 doel = Path(tmp) / f"{key}.{soort}"
+                # Partituurversie: dezelfde route als bij stukken uit de catalogus.
+                opdracht = (
+                    [
+                        "vsa",
+                        "score-ir",
+                        str(bron),
+                        "-o",
+                        str(Path(tmp) / "tussen.score-ir.json"),
+                        "--musicxml",
+                        str(doel),
+                    ]
+                    if soort == "musicxml"
+                    else ["vsa", soort, str(playback.path), "-o", str(doel)]
+                )
                 subprocess.run(
-                    ["vsa", soort, str(playback.path), "-o", str(doel)],
+                    opdracht,
                     check=True,
                     capture_output=True,
                     text=True,
@@ -92,6 +108,12 @@ def export_oefenbestanden(key: str, body: str) -> None:
                 gemaakt.append(doel)
             for doel in gemaakt:
                 shutil.copyfile(doel, OUT / doel.name)
+            # Beginnoot voor de knop Inzet (eenstemmig).
+            noot = beginnoot(bron)
+            if noot:
+                (OUT / f"{key}.inzet.json").write_text(
+                    json.dumps(noot), encoding="utf-8", newline="\n"
+                )
             # Streepjes voor de oefenspeler (geen ramp als dat niet lukt).
             gegevens = oefenspeler.vsa_gegevens_uit_tekst(blok_als_vsa(body), key)
             if gegevens:
@@ -109,7 +131,7 @@ def _reden(exc: Exception) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Plaatjes (en oefenbestanden) voor ::: vsa-blokken.")
-    ap.add_argument("--oefenen", action="store_true", help="Maak ook .mxl en .mp3 per blok.")
+    ap.add_argument("--oefenen", action="store_true", help="Maak ook .musicxml en .mp3 per blok.")
     args = ap.parse_args(argv)
     blocks = collect_blocks(CONTENT)
     shutil.rmtree(OUT, ignore_errors=True)

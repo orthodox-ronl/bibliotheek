@@ -1,5 +1,5 @@
 ---
-title: "Ektinia Dringend (Bulgaarse-Melodie-Dinev)"
+title: "Dringende Ektinia (Dinev - NL, KSL, GR, RO, GE)"
 linkTitle: "Bulgaarse-Melodie-Dinev"
 publicatiestatus: reviewable
 automatische_inhoud: false

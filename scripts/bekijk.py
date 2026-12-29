@@ -40,7 +40,7 @@ from catalogus_sectie import (
 )
 from cli_help import make_parser
 from cli_style import atomic_write_json, configure_stdio, error, info, note, ok, work
-import fingerprint_coria_mxl
+import fingerprint_musicxml
 from input_paths import InputPathError, rel_for_log, resolve_user_path
 from product_kind import REPO_ROOT
 from product_meta import GENERATOR_MVSA, SOURCE_KIND_MVSA, stamp_svg, utc_now_iso
@@ -241,14 +241,14 @@ class Proef:
         return gemaakt
 
     def coria_sleutels(self, files: list[tuple[str, Path]]) -> None:
-        fingerprint_coria_mxl.add_missing(
-            [(fingerprint_coria_mxl.content_key(rel), pad) for rel, pad in files],
-            data_file=self.repo / "data" / "coria-fp.json",
+        fingerprint_musicxml.add_missing(
+            [(fingerprint_musicxml.content_key(rel), pad) for rel, pad in files],
+            data_file=self.repo / "data" / "musicxml-fp.json",
             dest_root=self.repo / "static" / "mxl" / "c",
         )
 
     def herstel_coria_sleutels(self) -> None:
-        """``serve`` schrijft ``coria-fp.json`` opnieuw; vul daarna weer aan."""
+        """``serve`` schrijft ``musicxml-fp.json`` opnieuw; vul daarna weer aan."""
         self.coria_sleutels(
             [
                 (bestand, self.doel / bestand)

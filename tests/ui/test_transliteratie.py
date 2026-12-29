@@ -120,21 +120,6 @@ def test_klik_op_download_levert_een_pdf(bezoeker, adres, stand):
     assert open(pad, "rb").read(4) == b"%PDF", "gedownload bestand is geen PDF"
 
 
-@pytest.mark.parametrize("adres", params("coria", 3, en=("translit",)))
-def test_oefenen_link_volgt_de_transliteratie(bezoeker, adres):
-    pg = bezoeker
-    pg.gaan(adres)
-    links = pg.page.locator("[data-coria-uit]")
-    if links.count() == 0:
-        pytest.skip("geen Oefenen-link met translit-variant op deze pagina")
-    uit = links.first.get_attribute("data-coria-uit")
-    translit = links.first.get_attribute("data-coria-translit")
-    for stand in STANDEN:
-        kies_translit(pg, stand)
-        verwacht = uit if stand == "uit" else (translit or uit)
-        assert links.first.get_attribute("href") == verwacht, f"Oefenen-link verkeerd bij stand {stand}"
-
-
 # Doorgekruiste knoppen (schermpartituur §2.2, *Richting niet beschikbaar*).
 NVT = [("translit-zonder-latn", "latn", "cyrl"), ("translit-zonder-cyrl", "cyrl", "latn")]
 

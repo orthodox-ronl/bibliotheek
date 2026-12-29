@@ -13,8 +13,8 @@ KIND_LABELS: dict[str, str] = {
     "meta_missing": "meta-missing",
     "stale_pdf": "stale-pdf",
     "missing_pdf": "missing-pdf",
-    "stale_mxl": "stale-mxl",
-    "missing_mxl": "missing-mxl",
+    "stale_from_ir": "stale-from-ir",
+    "missing_from_ir": "missing-from-ir",
     "stale_svg": "stale-svg",
     "missing_svg": "missing-svg",
     "stale_mp3": "stale-mp3",
@@ -49,14 +49,6 @@ KIND_UITLEG: dict[str, tuple[str, str]] = {
         "De pdf ontbreekt.",
         "Maak de pdf: voer het fix-commando hieronder uit.",
     ),
-    "stale_mxl": (
-        "Het MusicXML-bestand (.mxl) is ouder dan zijn bron.",
-        "Maak het opnieuw: voer het fix-commando hieronder uit.",
-    ),
-    "missing_mxl": (
-        "Het MusicXML-bestand (.mxl) ontbreekt.",
-        "Maak het: voer het fix-commando hieronder uit.",
-    ),
     "stale_svg": (
         "Het notenplaatje (svg) is ouder dan zijn bron.",
         "Maak het opnieuw: voer het fix-commando hieronder uit, of wacht op de CI.",
@@ -81,22 +73,6 @@ KIND_UITLEG: dict[str, tuple[str, str]] = {
         "Het tekstbestand (lyrics) ontbreekt.",
         "Maak het: voer het fix-commando hieronder uit.",
     ),
-    "invalid_mxl": (
-        "Het MusicXML-bestand (.mxl) voldoet niet aan het contract voor Coria.",
-        "Maak het opnieuw uit zijn bron: voer het fix-commando hieronder uit.",
-    ),
-    "coria_source_encoding": (
-        "Het MusicXML-bestand heeft zowel <source> als <encoding>; Coria kan het dan niet laden.",
-        "Maak het opnieuw uit zijn bron: voer het fix-commando hieronder uit.",
-    ),
-    "coria_notehead": (
-        "Het MusicXML-bestand bevat <notehead>; Coria kan het dan niet laden.",
-        "Maak het opnieuw uit zijn bron: voer het fix-commando hieronder uit.",
-    ),
-    "mxl_cli_missing": (
-        "Het hulpprogramma `mxl validate` is niet beschikbaar.",
-        "Werk de tooling bij: voer scripts\\_ensure.cmd uit en draai check opnieuw.",
-    ),
     "orphan_mp3": (
         "Deze mp3 heeft geen bron meer.",
         "Verwijder de mp3 als hij niet meer nodig is, of herstel de bron.",
@@ -105,8 +81,8 @@ KIND_UITLEG: dict[str, tuple[str, str]] = {
         "Het product is gemaakt uit een ander soort bron dan nu naast hem staat.",
         "Maak het opnieuw uit de huidige bron: voer het fix-commando hieronder uit.",
     ),
-    "wrong_kind_mxl": (
-        "Het oefenbestand (Coria) is gemaakt uit een ander soort bron dan nu naast hem staat.",
+    "wrong_kind_from_ir": (
+        "De partituurversie is gemaakt uit een ander soort bron dan nu naast hem staat.",
         "Maak het opnieuw uit de huidige bron: voer het fix-commando hieronder uit.",
     ),
     "wrong_kind_svg": (
@@ -133,6 +109,12 @@ KIND_UITLEG: dict[str, tuple[str, str]] = {
         "De bron noemt een formule-template die niet bestaat of niet geldig is.",
         "Corrigeer of verwijder de regel `template:` in de bron (zie `vsa validate`).",
     ),
+    "bron_ontbreekt": (
+        "Een blad verwijst naar een stuk dat niet in de catalogus staat. "
+        "Zonder dat stuk kan de pdf van het blad niet gemaakt worden.",
+        "Verbeter het id in de genoemde regel van index.md (of voeg het stuk toe) "
+        "en draai check opnieuw.",
+    ),
     "parse_error": (
         "Het bronbestand is niet te lezen door het programma.",
         "Open het bestand, herstel de fout (zie `vsa validate`) en draai check opnieuw.",
@@ -140,7 +122,10 @@ KIND_UITLEG: dict[str, tuple[str, str]] = {
 }
 
 # Soorten die eerder “echt fout” zijn dan “afwerken met products/pdf”
-_HARD_KINDS = frozenset({"parse_error", "parse"})
+_HARD_KINDS = frozenset({"parse_error", "parse", "bron_ontbreekt"})
+
+# Soorten waarbij de details ook zonder --verbose nodig zijn (welke regel, welk id).
+_ALTIJD_DETAIL = frozenset({"bron_ontbreekt"})
 
 
 def short_kind(kind: str) -> str:
@@ -241,7 +226,6 @@ def _is_hard_kind(kind: str) -> bool:
 
 _OBJECT_NAAM = {
     "from_ir": "Het schermpartituur-bestand (from-ir MusicXML)",
-    "mxl": "Het MusicXML-bestand (.mxl)",
     "svg": "Het notenplaatje (svg)",
     "mp3": "De mp3",
     "lyrics": "Het tekstbestand (lyrics)",
@@ -314,6 +298,9 @@ def print_check_findings(
         shown = items[:max_dirs]
         for status in shown:
             print(f"  {status_dir_label(status)}", flush=True)
+            if not show and kind in _ALTIJD_DETAIL:
+                for issue in getattr(status, "issues", None) or []:
+                    print(f"    {getattr(issue, 'detail', '')}", flush=True)
             if show:
                 for issue in getattr(status, "issues", None) or []:
                     kind_i = getattr(issue, "kind", "") or ""

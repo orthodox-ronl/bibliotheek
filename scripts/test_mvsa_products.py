@@ -25,7 +25,6 @@ class CollectTests(unittest.TestCase):
 
     def test_product_names(self) -> None:
         mvsa = Path("a/b/lied.mvsa")
-        self.assertEqual(sync.product_mxl_for_mvsa(mvsa).name, "lied.mvsa.mxl")
         self.assertEqual(sync.product_pdf_for_mvsa(mvsa).name, "lied.mvsa.pdf")
         self.assertEqual(
             sync.product_from_ir_musicxml_for_mvsa(mvsa).name,
@@ -34,18 +33,13 @@ class CollectTests(unittest.TestCase):
 
 
 class SyncCallsToolingProductsTests(unittest.TestCase):
-    def test_sync_one_mxl_en_from_ir(self) -> None:
+    def test_sync_one_from_ir(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             mvsa = root / "lied.mvsa"
             mvsa.write_text("L: a\nS: a\nA: a\nT: a\nB: a\n", encoding="utf-8")
-            mxl = sync.product_mxl_for_mvsa(mvsa)
             from_ir = sync.product_from_ir_musicxml_for_mvsa(mvsa)
             calls: list[str] = []
-
-            def fake_mxl(path: Path) -> None:
-                calls.append("mxl")
-                mxl.write_bytes(b"PK\x03\x04fake")
 
             def fake_ir(path: Path) -> None:
                 calls.append("ir")
@@ -56,27 +50,22 @@ class SyncCallsToolingProductsTests(unittest.TestCase):
 
             with (
                 mock.patch.object(sync, "REPO_ROOT", root),
-                mock.patch.object(sync, "_run_mvsa_mxl", side_effect=fake_mxl),
                 mock.patch.object(sync, "_run_mvsa_from_ir", side_effect=fake_ir),
                 mock.patch.object(sync, "write_products_meta") as write_meta,
-                mock.patch.object(sync, "sync_translit_mxl") as sync_translit_mxl,
             ):
                 sync.sync_one(
                     mvsa,
-                    need_mxl=True,
                     need_pdf=False,
                     need_from_ir=True,
                     dry_run=False,
                 )
 
-            self.assertEqual(calls, ["mxl", "ir"])
+            self.assertEqual(calls, ["ir"])
             write_meta.assert_called_once_with(
                 mvsa,
-                {"mxl": mxl, "from-ir": from_ir},
+                {"from-ir": from_ir},
                 merge=True,
             )
-            sync_translit_mxl.assert_called_once_with(mvsa, dry_run=False, force=True)
-
 
 
 class StampOkTests(unittest.TestCase):
@@ -84,20 +73,15 @@ class StampOkTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             mvsa = Path(tmp) / "x.mvsa"
             mvsa.write_text("L: a\n", encoding="utf-8")
-            need_mxl, need_from = sync.is_stale(mvsa)
-            self.assertTrue(need_mxl)
-            self.assertTrue(need_from)
+            self.assertTrue(sync.is_stale(mvsa))
 
     def test_ok_with_stamps(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             mvsa = Path(tmp) / "x.mvsa"
             mvsa.write_text("L: a\n", encoding="utf-8")
             digest = pm.source_sha256(mvsa)
-            with mock.patch.object(sync, "_stamp_ok_mxl", return_value=True), mock.patch.object(
-                sync, "_stamp_ok_from_ir", return_value=True
-            ):
-                need_mxl, need_from = sync.is_stale(mvsa)
-            self.assertFalse(need_mxl)
+            with mock.patch.object(sync, "_stamp_ok_from_ir", return_value=True):
+                need_from = sync.is_stale(mvsa)
             self.assertFalse(need_from)
             self.assertTrue(digest)
 

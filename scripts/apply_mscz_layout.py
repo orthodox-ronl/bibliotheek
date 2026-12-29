@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 
 from batch_guard import add_yes_argument, confirm_batch, run_timed_batch
-from coria_mxl import require_no_spaces
+from score_filenames import require_no_spaces
 from input_paths import (
     InputPathError,
     collect_cli_sources,

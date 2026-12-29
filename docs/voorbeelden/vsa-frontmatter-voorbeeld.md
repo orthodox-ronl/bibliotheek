@@ -51,7 +51,7 @@ automatische_inhoud: false
 ---
 ```
 
-Id zit in het pad, bijv. `tropaar/geboorte-mg-toon-4/meneon-i-den-haag`.
+Id zit in het pad, bijv. `tropaar/geboorte-moeder-gods-toon-4/meneon-i-den-haag`.
 
 ---
 
@@ -63,7 +63,7 @@ title: "Tropaar Geboorte MG (t.4)"
 linkTitle: "Geboorte MG"
 ---
 
-{{< bieb id="tropaar/geboorte-mg-toon-4/meneon-i-den-haag" />}}
+{{< bieb id="tropaar/geboorte-moeder-gods-toon-4/meneon-i-den-haag" />}}
 ```
 
 ---

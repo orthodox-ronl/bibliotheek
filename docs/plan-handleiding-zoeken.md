@@ -1,6 +1,7 @@
 # Plan: zoeken in de handleiding
 
-Status: voorstel (nog niet gebouwd). Aanleiding: `@tekst` en `{{< bieb` worden niet goed gevonden.
+Status: gebouwd en in `development` (PR #211, #212, #215, #234; december 2026). Hieronder staat het
+oorspronkelijke voorstel. Aanleiding: `@tekst` en `{{< bieb` worden niet goed gevonden.
 
 ## 1. Wat er nu misgaat (gemeten op de gebouwde site)
 

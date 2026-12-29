@@ -466,12 +466,12 @@ def test_fix_volgorde_pdf_na_producten() -> None:
     def mk(c):
         return FixItem(id=f"{c}:x", checker=c, summary="s", fix_cmd="c")
 
-    items = [mk("pdf"), mk("audio"), mk("mvsa"), mk("vsa"), mk("mxl-contract")]
+    items = [mk("pdf"), mk("audio"), mk("mvsa"), mk("vsa"), mk("lyrics")]
     assert [i.checker for i in sorted(items, key=fix_sort_key)] == [
         "vsa",
         "mvsa",
         "audio",
-        "mxl-contract",
+        "lyrics",
         "pdf",
     ]
 
@@ -495,13 +495,10 @@ def test_products_post_zet_gebreken_stempels(monkeypatch) -> None:
     )
     zoek = types.ModuleType("build_zoek_index")
     zoek.main = lambda _argv=None: 0
-    fp = types.ModuleType("fingerprint_coria_mxl")
+    fp = types.ModuleType("fingerprint_musicxml")
     fp.main = lambda: 0
-    probe = types.ModuleType("probe_coria_fetch")
-    probe.apply_probe = lambda warn_only=True: 0
     monkeypatch.setitem(sys.modules, "build_zoek_index", zoek)
-    monkeypatch.setitem(sys.modules, "fingerprint_coria_mxl", fp)
-    monkeypatch.setitem(sys.modules, "probe_coria_fetch", probe)
+    monkeypatch.setitem(sys.modules, "fingerprint_musicxml", fp)
 
     assert fix_mod._run_products_post(verbose=True) == 0
     assert calls == [gebreken.CATALOGUS_ROOT]

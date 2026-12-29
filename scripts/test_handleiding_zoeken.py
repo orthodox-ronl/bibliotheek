@@ -75,7 +75,7 @@ console.log(JSON.stringify(out));
         "pull request",
         "speelplan",
         "pdf",
-        "coria failed to retrieve file from the url",
+        "translation failed",
     ]
     res = subprocess.run(
         ["node", str(script), *vragen], capture_output=True, text=True, check=True
@@ -96,7 +96,7 @@ console.log(JSON.stringify(out));
     assert uit["shortcode:pdf"]
     assert any(
         "als-het-misgaat" in u
-        for u in uit["coria failed to retrieve file from the url"]
+        for u in uit["translation failed"]
     )
     assert uit["cats:@tekst"][0] == "Directive"
 

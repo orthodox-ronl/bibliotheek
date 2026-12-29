@@ -66,11 +66,9 @@ tonen paden onder `content-source` zonder die prefix. Zie
 | `r2-pdf-promote` | Noodmiddel: `development/` → `production/`, legen + leeg manifest. | [r2-pdf-promote](r2-pdf-promote/) |
 | `r2-pdf-opschonen` | Optioneel: wis lokale blad-PDF’s die gelijk zijn aan `production/` (`--apply`). | [r2-pdf-opschonen](r2-pdf-opschonen/) |
 
-Intern (geen apart gebruikerscommando): `python scripts\fingerprint_coria_mxl.py`
-maakt `/mxl/c/<hash>.musicxml` en `data/coria-fp.json` voor **Oefenen** (♪).
-Daarna `python scripts\probe_coria_fetch.py`: steekproef mscz/mvsa/vsa bij
-Coria via **github.io** (geen raw); schrijft `base` in
-`data/coria-public-base.json`. Legacy bladermap-SVG:
+Intern (geen apart gebruikerscommando): `python scripts\fingerprint_musicxml.py`
+maakt `/mxl/c/<hash>.musicxml` en `data/musicxml-fp.json` voor **Oefenen** (♪).
+Legacy bladermap-SVG:
 `python scripts\sync_oefenhoek_index.py --svg`. Dit alles wordt al door
 `check` / `build` / `serve` aangeroepen.
 `check_koormap_slot_links.py` controleert relatieve links in koormappen

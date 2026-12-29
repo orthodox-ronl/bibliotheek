@@ -1,0 +1,30 @@
+{
+  "schema": 3,
+  "bron": "cherubijnenhymne-15c-kastorski-groningen-ksl.mvsa",
+  "bron_sha256": "527236616855f3f4aee40b91d5405e971a8bf3d3dec466a25f89f171add5dbea",
+  "invoer": {
+    "bron": "527236616855f3f4aee40b91d5405e971a8bf3d3dec466a25f89f171add5dbea",
+    "woorden": "9984adf5e18fbdab497eae642bd20e183d3ce1cb91970dee611864bae0820faf",
+    "template": "",
+    "recept": 1,
+    "sha256": "0600db56acdea7a6ec853f84027bd2322764d542a62ba59c3d0b27ac725cda6e"
+  },
+  "generated_at": "2026-12-20T22:57:00+00:00",
+  "products": {
+    "from-ir": {
+      "file": "cherubijnenhymne-15c-kastorski-groningen-ksl.mvsa.from-ir.musicxml",
+      "sha256": "6b57943167c795a5c13ad00cd07d6205e6d420ff5de1c8fec0d60d589807c75e",
+      "generated_at": "2026-12-20T22:56:36+00:00"
+    },
+    "lyrics": {
+      "file": "cherubijnenhymne-15c-kastorski-groningen-ksl.mvsa.lyrics.txt",
+      "sha256": "442ceffecb068b0c04a871d902db5fa8ab552c4f0755940ee453340649427937",
+      "generated_at": "2026-12-20T22:57:00+00:00"
+    },
+    "mp3": {
+      "file": "cherubijnenhymne-15c-kastorski-groningen-ksl.mvsa.mp3",
+      "sha256": "611ec08640de375fba3b9ab1a0b5329b410069a3d931c7965f8daf265ff0ae85",
+      "generated_at": "2026-12-20T22:56:47+00:00"
+    }
+  }
+}

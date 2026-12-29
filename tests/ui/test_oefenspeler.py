@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import json
+from urllib.parse import quote
+
 import pytest
 from conftest import BASIS, SITE_DIR
 from paginas import params
@@ -75,13 +78,63 @@ def test_partituur_met_bogen_in_de_speler(bezoeker):
 
     lijst = json.loads((SITE_DIR / "oefenspeler" / "lijst.json").read_text(encoding="utf-8"))
     stuk = next(x for x in lijst if x["map"] == "alleluia/toon-3-znameni/vokn")
-    assert stuk.get("partituur"), "lijst.json verwijst naar de partituurgetrouwe versie"
     pg = bezoeker
-    pg.page.goto(
-        BASIS + "/oefenspeler/?url=/" + stuk["url"].removeprefix("../") + "&partituur=/" + stuk["partituur"].removeprefix("../")
-    )
+    pg.page.goto(BASIS + "/oefenspeler/?url=/" + stuk["url"].removeprefix("../"))
     _speler_klaar(pg)
     pg.page.wait_for_function("() => document.querySelectorAll(\"#speler svg path.ob-open[d*=' Q']\").length > 0")
+
+
+def _stuk_met_plaatje(map_rel):
+    import json
+
+    lijst = json.loads((SITE_DIR / "oefenspeler" / "lijst.json").read_text(encoding="utf-8"))
+    return next(x for x in lijst if x["map"] == map_rel)
+
+
+def _open_met_plaatje(pg, stuk):
+    q = "url=/" + stuk["url"].removeprefix("../") + "&svg=/" + stuk["svg"].removeprefix("../")
+    if stuk.get("oefen"):
+        q += "&oefen=1"
+    pg.page.goto(BASIS + "/oefenspeler/?" + q)
+    _speler_klaar(pg)
+    pg.page.wait_for_selector("#balk svg.obs", timeout=15000)
+
+
+def test_weergave_is_die_van_de_site_met_recite_per_lettergreep(bezoeker):
+    """Alleluia toon 2 (recite): zelfde plaatje als de site, maar zonder samengevouwen recite."""
+    stuk = _stuk_met_plaatje("alleluia/toon-2-kiev/groningen")
+    assert stuk.get("svg") and stuk.get("oefen"), "lijst.json wijst naar de site-plaatjes"
+    pg = bezoeker
+    _open_met_plaatje(pg, stuk)
+    assert pg.page.locator("#balk g.note[data-kind='breve'], #balk g.note[data-kind='spacer']").count() == 0
+    assert pg.page.locator("#balk g.note").count() > 0
+    assert pg.page.locator("#balk text.lyric").count() > 0
+    assert pg.page.locator("#balk g.note.ob-mijn").count() > 0, "de eigen stem is gekleurd"
+    pg.page.locator("#start").first.click()
+    pg.page.wait_for_function("() => document.querySelectorAll('#balk g.note.ob-nu').length > 0")
+    pg.page.locator("#start").first.click()
+
+
+def test_weergave_zonder_recite_is_het_plaatje_van_de_site(bezoeker):
+    """Een stuk zonder recite gebruikt het gewone plaatje (geen .oefen.svg)."""
+    import json
+
+    lijst = json.loads((SITE_DIR / "oefenspeler" / "lijst.json").read_text(encoding="utf-8"))
+    stuk = next(x for x in lijst if x.get("svg") and not x.get("oefen"))
+    pg = bezoeker
+    _open_met_plaatje(pg, stuk)
+    assert pg.page.locator("#balk g.note").count() > 0
+
+
+def test_ontbrekend_plaatje_valt_terug_op_de_eigen_balk(bezoeker):
+    stuk = _stuk_met_plaatje("alleluia/toon-3-znameni/vokn")
+    pg = bezoeker
+    pg.page.goto(BASIS + "/oefenspeler/?url=/" + stuk["url"].removeprefix("../") + "&svg=/scherm/bestaat-niet.eigen-")
+    _speler_klaar(pg)
+    pg.page.wait_for_function("() => document.querySelectorAll('#balk svg.ob').length > 0")
+    assert pg.page.locator("#balk svg.obs").count() == 0
+    # Het ontbrekende plaatje is hier de bedoeling: die 404 is geen fout.
+    pg.problemen[:] = [x for x in pg.problemen if "bestaat-niet" not in x]
 
 
 @pytest.mark.parametrize("adres", params("oefenmenu", 2))
@@ -105,7 +158,8 @@ def _meerstemmig_adres() -> str:
     lijst = json.loads((SITE_DIR / "oefenspeler" / "lijst.json").read_text(encoding="utf-8"))
     def stemmen(x):
         xml = (SITE_DIR / x["url"].removeprefix("../")).read_text(encoding="utf-8", errors="replace")
-        return xml.count("<score-part ")
+        # Alleen partijen met noten tellen: stille partijen laat de speler weg.
+        return sum("<pitch>" in deel for deel in xml.split("<part id=")[1:])
 
     meer = [x for x in lijst if stemmen(x) >= 2]
     stuk = next((x for x in meer if x.get("vsa")), meer[0])
@@ -159,16 +213,19 @@ def test_menus_en_knoppen_van_de_speler(bezoeker):
     p.click("#uitlegknop")
     # Afspelen, vooruit, markeren, dempen.
     p.click("#start")
-    p.wait_for_function("() => document.getElementById('start').textContent === 'Stop'")
+    p.wait_for_function("() => document.getElementById('start').getAttribute('aria-label') === 'Stop'")
     p.click("#start")
-    p.wait_for_function("() => document.getElementById('start').textContent === 'Start'")
+    p.wait_for_function("() => document.getElementById('start').getAttribute('aria-label') === 'Start'")
     p.click("#volgende")
     p.click("#vorige")
     p.eval_on_selector("#plek", "e => { e.value = 0.4; e.dispatchEvent(new Event('input', {bubbles: true})); }")
+    assert p.is_disabled("#wis-merk")
     p.click("#merk")
     assert p.is_enabled("#naar-merk")
     p.click("#naar-merk")
     p.click("#wis-merk")
+    assert p.is_disabled("#wis-merk")
+    assert p.is_disabled("#naar-merk")
     p.click("#begin")
     p.click("#demp")
     assert p.get_attribute("#demp", "aria-pressed") == "true"
@@ -183,3 +240,35 @@ def test_eigen_bestand_openen(bezoeker):
     bestand = next((SITE_DIR / "mxl" / "c").glob("*.musicxml"))
     pg.page.set_input_files("#bestand", str(bestand))
     _speler_klaar(pg)
+
+
+def test_inzet_mute_per_stem_en_hoogte_op_de_knop(bezoeker):
+    pg = bezoeker
+    lijst = json.loads((SITE_DIR / "oefenspeler" / "lijst.json").read_text(encoding="utf-8"))
+    stuk = next(s for s in lijst if s["map"] == "communievers/looft-de-heer-in-de-hemelen/hemelum")
+    pg.page.goto(BASIS + "/oefenspeler/?url=" + quote(stuk["url"], safe=""))
+    _speler_klaar(pg)
+    afspelen = pg.page.locator("#m-opties")
+    assert afspelen.inner_text().strip() == "Afspelen"
+    afspelen.click()
+    hoger = pg.page.locator("#p-opties [data-stap=transpose] [data-plus]")
+    hoger.click()
+    hoger.click()
+    assert afspelen.inner_text().strip() == "Afspelen +1"
+    afspelen.click()
+
+    onder = pg.page.locator(".os-onder")
+    alle = pg.page.locator("#demp-anderen")
+    onder.locator("[data-stem-uit]", has_text="T").click()
+    assert alle.get_attribute("aria-pressed") == "false"
+    alle.click()
+    assert onder.locator("[data-stem-uit][aria-pressed=true]").count() == onder.locator("[data-stem-uit]").count()
+    pg.page.locator("[data-inzet-kies]").click()
+    paneel = pg.page.locator(".inzet-paneel")
+    assert "bij \'Afspelen\'" in paneel.inner_text()
+    # alleen de eigen stem: een beginnoot
+    pg.page.wait_for_function(
+        "() => !document.querySelector('.inzet-tonen').textContent.includes(',')"
+    )
+    alle.click()
+    assert onder.locator("[data-stem-uit][aria-pressed=true]").count() == 0

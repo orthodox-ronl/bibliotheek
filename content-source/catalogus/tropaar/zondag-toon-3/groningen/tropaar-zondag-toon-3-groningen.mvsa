@@ -1,0 +1,83 @@
+---
+titel: Tropaar van de zondag, toon 3
+taal: nl
+soort: tropaar
+toon: 3
+template: tropaar-toon-3-groningen
+partituur:
+  title: Tropaar van de zondag, toon 3
+  composer: Traditioneel
+  arranger: Groningen
+bron:
+  uitgangspunt: Koormap Groningen
+  bewerking: groningen
+gelegenheid:
+- naam: Zondag
+  type: zondag
+zoektekst: |-
+  Dat hemelse en aardse wezens
+  jubelen en zich verblijden,
+  want de Heer heeft de kracht van Zijn arm geopenbaard.
+  Uit de doden was Hij de eerstgeborene,
+  uit de schoot van de hades heeft Hij ons verlost
+  en aan de wereld grote genade geschonken.
+---
+
+# === oorspronkelijke VSA (commentaar) ===
+# [\\:] Dat {//he}mel-se en {\aard}{/se} {/&/we}{zens_} *
+# ju-be-len en zich ver{\&\&\blij_&~&~}{\den_}, *
+# want {/de} {/Heer} heeft de kracht van Zijn {\arm} {/ge}{/&/o}pen{baard_}. *
+# Uit de do-den was Hij de eerst-ge{/bo_}re{\ne_}, *
+# uit de schoot van de {-&\ha}{/des} {/heeft} {/Hij_} {\ons} ver{\lost_} * //
+# en aan de we-reld gro-te ge{na_}{\de} {\ge}{/&/&/&\&\&\&/schon.&.&.&.&.&.&~}{\ken__}. [:]
+# <!-- Bron: koormap Groningen -->
+
+@title "Tropaar van de zondag, toon 3"
+@do F4
+@mode major
+@tempo 180
+@oct S=0 A=0 T=-1 B=-2
+
+# @speelplan t1, t3, t1, t2, t3, t1, t2a, t4
+
+@sectie s1-t1
+L: Dat (he-mel-se en) aard-se we~&~ -zens_ |
+S: d-  /2             \    /  /  &/   -    |a
+A: d-  -              #\   /  /  &/   -    |f
+T: f   /2             -    -  /2 &-   -    |c
+B: d   -              \3   /3 \  &/3  -    |f+
+
+@sectie s2-t3
+L: (ju-be-len en zich ver)-blij_&~&~ -den_, |
+S: a                       \  &\ &\  \      |d-
+A: f                       \  &\ &#\ /      |d-
+T: c                       -  &\2&\  \      |f
+B: f+                      \3 &/ &\3 /3     |d
+
+@sectie s3-t1
+L: want de (Heer heeft de kracht van Zijn) arm ge-o~&~-pen-baard_\. |
+S: d-   /  /                               \   /  / &/  -  -        |a
+A: d-   -  -                               #\  /  / &/  -  -        |f
+T: f    /  /                               -   -  /2&-  -  -        |c
+B: d    -  -                               \3  /3 \ &/3 -  -        |f+
+
+@sectie s4-t2
+L: (Uit de do-den was Hij de eerst-ge)-bo_-re-ne_, |
+S: a                                   /  -  \    |a
+A: f                                   -  -  -    |f
+T: c                                   /  -  \    |c
+B: f+                                  \4 -  /4   |f+
+
+@sectie s5-t2a
+L: (uit de schoot van de) ha~&~-des heeft Hij_ ons ver-lost_ |
+S: a                        -&\  /   /    /     \  -    \    |a
+A: f                        -&-  -   -    -     -  -    -    |f
+T: c                        -&\  /   /    b/    \  -    \    |c
+B: f+                       -&-  -   \4   \     /  -    /4   |f+
+
+@sectie s6-t4
+L: (en aan de we-reld gro-te ge)-na_-de ge-schon. &.&.&.&.&. &~  -ken__\. ||
+S: a                             -   \  \      /  &/&/&\&\&\ &/   \       ||f
+A: f                             -   \  \      -  &-&-&-&-&- &/   \2      ||c-
+T: c                             -   -  \2     /  &/&/&\&\&\ &/   \       ||a
+B: f+                            -   \3 /      \4 &-&-&-&-&/4&\   /3      ||f+

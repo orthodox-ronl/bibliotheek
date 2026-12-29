@@ -1,12 +1,12 @@
 ---
-title: "H. Profeet Sophoni(os) of Zefanja"
+title: "20261216 - H. Profeet Sophoni(os) of Zefanja"
 weight: 20261216
 publicatiestatus: reviewable
 automatische_inhoud: false
 ---
 
 {{< pdf-bijelkaar >}}
-{{< kop >}}{{< param weight >}} - {{< param title >}}{{< /kop >}}
+{{< kop >}}{{< param title >}}{{< /kop >}}
 ## Tropaar v.d. woensdag (t.1) (Nls en Ksl)
 {{< bieb id="tropaar/heer-red-uw-volk/hemelum" />}}
 ## Tropaar H. Nicolaas van Myra (T.4) (Nls en Ksl)
@@ -18,7 +18,7 @@ automatische_inhoud: false
 [//:] Ver-licht door de {Hei_}{/li}ge {\Geest_} *
   {/hebt} gij Gods The-o-fa-nie ver{kon_}{\digd_}, *
   hei-li-ge pro-feet Ze{-&/fan_&_}{\ja_}, *
-  {/want} gij hebt ge{roe_}{\pen}:*
+  {/want} gij hebt ge{roe_}{\pen_}:*
   Ver-heug u Je-ru-za-lem, doch-ter {-&/Si_&_}{\on_}, *
   {/zie} uw Ko-ning zal {ko_.}{\men_} **
   om u te ver{-&\los_&_}{/sen_}. [//:] 

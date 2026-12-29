@@ -54,7 +54,7 @@ Na de kopie kun je in de doelmap opnieuw `serve`, `build`, `products` en
 
 Met `--configure` of andere identiteitsflags herschrijft het script in de
 **doelmap** `hugo.toml`, `.github/workflows/pages.yml` en
-`scripts/fingerprint_coria_mxl.py` (Pages-root). Handleidingsteksten met het
+`scripts/fingerprint_musicxml.py` (Pages-root). Handleidingsteksten met het
 woord «bibliotheek» blijven ongemoeid.
 
 # EXAMPLES

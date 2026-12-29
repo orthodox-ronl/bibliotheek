@@ -35,7 +35,7 @@ commit:
   uitleg: "Je wijzigingen vastleggen in git, met een korte beschrijving. Pas na een commit en push kan de CI ze oppikken."
 coria:
   term: "Coria"
-  uitleg: "De speler op de site waarmee zangers online oefenen en beluisteren (via het icoon ♪). Hij speelt een MusicXML-bestand af."
+  uitleg: "Een externe website waarmee zangers eerder online oefenden. Die rol heeft nu de eigen oefenspeler van de site (via het icoon ♪), die een MusicXML-bestand afspeelt. Coria zelf wordt uitgefaseerd."
 doel-id:
   term: "doel-id"
   uitleg: "De catalogus-id waar een binnengehaald bestand naartoe moet. Je vult hem in `werkvoorraad.md` in; niet raden, vraag het als je het niet weet."
@@ -112,7 +112,7 @@ speelblok:
   meer: /handleiding/mvsa/naslag/#speelplan
 speelplan:
   term: "speelplan"
-  uitleg: "De volgorde waarin speelblokken klinken, bijvoorbeeld `@speelplan 1, 2, 1, 2, 1, 3`. Het blad blijft compact (herhalingstekens of D.S.), terwijl Coria en het afspelen de hele volgorde uitspelen."
+  uitleg: "De volgorde waarin speelblokken klinken, bijvoorbeeld `@speelplan 1, 2, 1, 2, 1, 3`. Het blad blijft compact (herhalingstekens of D.S.), terwijl het afspelen de hele volgorde uitspeelt."
   meer: /handleiding/mvsa/naslag/#speelplan
 systeem:
   term: "systeem"
@@ -156,5 +156,5 @@ regelidentifier:
   meer: /handleiding/mvsa/naslag/#regels
 coria-pauze:
   term: "dubbele maatstreep"
-  uitleg: "`||` aan het eind van een maat. Voor Coria betekent het een pauze tussen beurten; op het blad is het een dubbele maatstreep."
+  uitleg: "`||` aan het eind van een maat. Bij het afspelen betekent het een pauze tussen beurten; op het blad is het een dubbele maatstreep."
   meer: /handleiding/mvsa/naslag/#maatstrepen-en-tekens

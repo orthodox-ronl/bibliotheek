@@ -32,7 +32,7 @@ zodat verwijzingen naar al verwijderde branches ook verdwijnen.
 
 ## Wat nooit wordt verwijderd
 
-- `main` en `development`;
+- `main`, `development`, `gh-pages` en `werkplaats` (de vaste branches);
 - de branch waar je nu op staat;
 - branches zonder eigen commits (net aangemaakt, nog geen werk);
 - branches met commits die **nergens** in `main` of `development` zitten. Die

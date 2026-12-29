@@ -35,8 +35,7 @@ KIND_FLAGS = ("vsa", "mvsa", "mscz", "md", "tekstblad")
 _DATA_PRODUCT_JSON = frozenset(
     {
         "check-fixlist.json",
-        "coria-fp.json",
-        "coria-public-base.json",
+        "musicxml-fp.json",
     }
 )
 _STATUS_JSON = re.compile(r"(?i)-status\.json$")

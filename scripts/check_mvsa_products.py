@@ -22,7 +22,6 @@ from product_meta import (
     FIELD_SOURCE_SHA,
     SOURCE_KIND_MVSA,
     read_from_ir_musicxml_stamp,
-    read_mxl_stamp,
     source_sha256,
 )
 from street_meta import issues_from_meta_or
@@ -33,7 +32,6 @@ from sync_mvsa_products import (
     _MVSA_META_KEYS,
     collect_mvsa,
     product_from_ir_musicxml_for_mvsa,
-    product_mxl_for_mvsa,
 )
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -116,17 +114,6 @@ def _check_stamped_product(
 
 def _stamp_issues(mvsa: Path, digest: str) -> list[Issue]:
     issues: list[Issue] = []
-    _check_stamped_product(
-        issues,
-        path=product_mxl_for_mvsa(mvsa),
-        digest=digest,
-        missing_kind="missing_mxl",
-        missing_detail="Coria-.mvsa.mxl ontbreekt naast de .mvsa",
-        unstamped_kind="unstamped_mxl",
-        stale_kind="stale_mxl",
-        label="MXL",
-        read_stamp=read_mxl_stamp,
-    )
     from_ir = product_from_ir_musicxml_for_mvsa(mvsa)
     _check_stamped_product(
         issues,
@@ -203,7 +190,7 @@ def check_one(
     refs = sectie_refs if sectie_refs is not None else {}
 
     # Sectie-SVG/from-ir staan niet in products-meta-keys; altijd apart
-    # controleren — ook als meta voor mxl/from-ir «ok» is.
+    # controleren — ook als meta voor from-ir «ok» is.
     issues = issues_from_meta_or(
         mvsa,
         required_keys=set(_MVSA_META_KEYS),
@@ -281,7 +268,7 @@ def main() -> int:
             f"MVSA-producten: {len(statuses) - len(bad)} ok, {len(bad)} probleem "
             f"({_rel(STATUS_PATH)})"
         ),
-        what="Controle: of .mvsa-afgeleiden (mxl/from-ir) bij de bron passen",
+        what="Controle: of .mvsa-afgeleiden (from-ir) bij de bron passen",
         bad=bad,
         fix_page=FIX_PAGE,
     )

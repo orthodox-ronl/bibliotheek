@@ -37,7 +37,7 @@ een telefoonscherm.
 | Pagina als PDF downloaden | catalogus en koormappen | Welke PDF bij welke transliteratiestand en weergave; echte klik levert een .pdf-bestand op (elke stand). | `test_schermstand_weergave.py`, `test_transliteratie.py` |
 | Inzetregel (vinkje) | catalogus en koormappen met een inzet | Standaard uit; aan/uit, blijft na herladen, samen met elke transliteratiestand. | `test_inzet_en_menus.py` |
 | Inzet (beginnoten laten horen) en ± instellingen | stukken met VSA | Speelt en stopt; paneel opent/sluit (knop, Escape, klik ernaast); elke knop in het paneel; wijziging blijft na herladen. | `test_inzet_en_menus.py` |
-| ♪ Oefenen en beluisteren (Coria) | catalogus | Menu opent; Coria-link wijst naar een MusicXML-bestand dat echt in de site staat; link volgt de transliteratiestand. | `test_inzet_en_menus.py`, `test_transliteratie.py` |
+| ♪ Oefenen en beluisteren | catalogus | Menu opent; oefenspeler-link wijst naar een MusicXML-bestand dat echt in de site staat. | `test_inzet_en_menus.py` |
 | {} Bronnen en scherm | catalogus | Brontekst tonen en terug naar de partituur. | `test_inzet_en_menus.py` |
 | VSA / Noten / Noten + VSA (menu {}) | catalogus en koormappen (de keuze geldt voor de hele pagina) | Elke stand: juiste blad zichtbaar, plaatjes geladen, menu sluit, niet onthouden na herladen; samen met elke transliteratiestand; de PDF-download volgt de stand. | `test_schermstand_weergave.py` |
 | Kopieerknoppen (id, bieb, pad) | catalogus | De juiste tekst staat op het klembord en de melding 'Gekopieerd' verschijnt. | `test_inzet_en_menus.py` |

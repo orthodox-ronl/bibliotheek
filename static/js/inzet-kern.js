@@ -93,11 +93,37 @@
     return null;
   }
 
-  /** [{stem, midi, step, alter, octave}] voor S, A, T, B; null bij andere opbouw. */
+  /* [[deel, voice, stem]] bij gesplitste stemmen (veld vsa-stemmen), op de
+     volgorde S, A, T, B met B2 direct na B; anders null. */
+  function gesplitsteStemmen(xml, parts) {
+    var m = String(xml || "").match(/<miscellaneous-field name="vsa-stemmen">([^<]*)</);
+    if (!m) return null;
+    var ids = parts.map(function (part) {
+      var id = part.match(/^<part\s+id=["']([^"']*)/);
+      return id && id[1];
+    });
+    var uit = [];
+    m[1].trim().split(";").forEach(function (deel) {
+      var d = deel.split(":");
+      var nr = ids.indexOf(d[0]);
+      if (nr < 0 || !d[1]) return;
+      d[1].split(",").forEach(function (paar) {
+        var p = paar.split("=");
+        uit.push([nr, p[0], p[1]]);
+      });
+    });
+    return uit.sort(function (a, b) {
+      return STEMMEN.indexOf(a[2].charAt(0)) - STEMMEN.indexOf(b[2].charAt(0));
+    });
+  }
+
+  /** [{stem, midi, step, alter, octave}] voor S, A, T, B (en bv. B2); null bij andere opbouw. */
   function beginnoten(xml) {
     var parts = String(xml || "").match(/<part\s+id=[\s\S]*?<\/part>/g) || [];
-    var plek;
-    if (parts.length === 2) plek = [[0, "1"], [0, "2"], [1, "1"], [1, "2"]];
+    var plek = gesplitsteStemmen(xml, parts);
+    if (plek) {
+      /* de namen komen uit het bestand */
+    } else if (parts.length === 2) plek = [[0, "1"], [0, "2"], [1, "1"], [1, "2"]];
     else if (parts.length === 4) plek = [[0, "1"], [1, "1"], [2, "1"], [3, "1"]];
     else return null;
     var noten = plek.map(function (p) {
@@ -105,7 +131,7 @@
     });
     if (noten.indexOf(null) >= 0) return null;
     return noten.map(function (noot, i) {
-      noot.stem = STEMMEN[i];
+      noot.stem = plek[i][2] || STEMMEN[i];
       return noot;
     });
   }
@@ -262,6 +288,7 @@
   /** Moet deze stem (S, A, T of B) een octaaf hoger klinken? */
   function octaafHoger(keuze, stem) {
     var modus = octaafModus(keuze);
+    stem = String(stem).charAt(0); /* B2 is ook een bas */
     return (modus === "tb" && (stem === "T" || stem === "B")) || (modus === "b" && stem === "B");
   }
 

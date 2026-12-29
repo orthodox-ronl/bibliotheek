@@ -3,6 +3,9 @@
   "http://www.musicxml.org/dtds/partwise.dtd">
 <score-partwise version="3.1">
 <work><work-title>Heer ik roep - Toon 1 (couplet 1)</work-title></work>
+<identification>
+<rights>Bibliotheek-id: content-source/catalogus/stichier</rights>
+</identification>
 <part-list>
 <part-group type="start" number="1"><group-symbol>bracket</group-symbol></part-group>
 <score-part id="P1">
@@ -30,7 +33,7 @@
 <voice>1</voice>
 <type>quarter</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>single</syllabic><text>Heer</text></lyric>
+<lyric number="1"><syllabic>single</syllabic><text>Heer</text></lyric><lyric number="2"><syllabic>single</syllabic><text>Хиир</text></lyric>
 </note>
 <note>
 <pitch><step>B</step><alter>-1</alter><octave>4</octave></pitch>
@@ -39,7 +42,7 @@
 <type>quarter</type>
 <stem>none</stem>
 <notehead>breve</notehead>
-<lyric number="1"><syllabic>single</syllabic><text>ik</text></lyric>
+<lyric number="1"><syllabic>single</syllabic><text>ik</text></lyric><lyric number="2"><syllabic>single</syllabic><text>ик</text></lyric>
 </note>
 <note>
 <pitch><step>B</step><alter>-1</alter><octave>4</octave></pitch>
@@ -48,7 +51,7 @@
 <type>quarter</type>
 <stem>none</stem>
 <notehead>none</notehead>
-<lyric number="1"><syllabic>single</syllabic><text>roep</text></lyric>
+<lyric number="1"><syllabic>single</syllabic><text>roep</text></lyric><lyric number="2"><syllabic>single</syllabic><text>руп</text></lyric>
 </note>
 <note>
 <pitch><step>B</step><alter>-1</alter><octave>4</octave></pitch>
@@ -57,7 +60,7 @@
 <type>quarter</type>
 <stem>none</stem>
 <notehead>none</notehead>
-<lyric number="1"><syllabic>single</syllabic><text>tot</text></lyric>
+<lyric number="1"><syllabic>single</syllabic><text>tot</text></lyric><lyric number="2"><syllabic>single</syllabic><text>тот</text></lyric>
 </note>
 <note>
 <pitch><step>B</step><alter>-1</alter><octave>4</octave></pitch>
@@ -66,7 +69,7 @@
 <type>quarter</type>
 <stem>none</stem>
 <notehead>none</notehead>
-<lyric number="1"><syllabic>single</syllabic><text>U</text></lyric>
+<lyric number="1"><syllabic>single</syllabic><text>U</text></lyric><lyric number="2"><syllabic>single</syllabic><text>У</text></lyric>
 </note>
 <note>
 <pitch><step>B</step><alter>-1</alter><octave>4</octave></pitch>
@@ -75,7 +78,7 @@
 <type>quarter</type>
 <stem>none</stem>
 <notehead>none</notehead>
-<lyric number="1"><syllabic>begin</syllabic><text>ver</text></lyric>
+<lyric number="1"><syllabic>begin</syllabic><text>ver</text></lyric><lyric number="2"><syllabic>begin</syllabic><text>вер</text></lyric>
 </note>
 <note>
 <pitch><step>B</step><alter>-1</alter><octave>4</octave></pitch>
@@ -83,7 +86,7 @@
 <voice>1</voice>
 <type>quarter</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>end</syllabic><text>hoor</text></lyric>
+<lyric number="1"><syllabic>end</syllabic><text>hoor</text></lyric><lyric number="2"><syllabic>end</syllabic><text>хор</text></lyric>
 </note>
 <note>
 <pitch><step>F</step><octave>4</octave></pitch>
@@ -91,7 +94,7 @@
 <voice>1</voice>
 <type>half</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>single</syllabic><text>mij,</text></lyric>
+<lyric number="1"><syllabic>single</syllabic><text>mij,</text></lyric><lyric number="2"><syllabic>single</syllabic><text>мей,</text></lyric>
 </note>
 <backup><duration>36</duration></backup>
 <note>
@@ -164,7 +167,7 @@
 <voice>1</voice>
 <type>quarter</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>begin</syllabic><text>ver</text></lyric>
+<lyric number="1"><syllabic>begin</syllabic><text>ver</text></lyric><lyric number="2"><syllabic>begin</syllabic><text>вер</text></lyric>
 </note>
 <note>
 <pitch><step>A</step><octave>4</octave></pitch>
@@ -172,7 +175,7 @@
 <voice>1</voice>
 <type>quarter</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>end</syllabic><text>hoor</text></lyric>
+<lyric number="1"><syllabic>end</syllabic><text>hoor</text></lyric><lyric number="2"><syllabic>end</syllabic><text>хор</text></lyric>
 </note>
 <note>
 <pitch><step>A</step><octave>4</octave></pitch>
@@ -180,7 +183,7 @@
 <voice>1</voice>
 <type>quarter</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>single</syllabic><text>mij</text></lyric>
+<lyric number="1"><syllabic>single</syllabic><text>mij</text></lyric><lyric number="2"><syllabic>single</syllabic><text>мей</text></lyric>
 </note>
 <note>
 <pitch><step>A</step><octave>4</octave></pitch>
@@ -188,7 +191,7 @@
 <voice>1</voice>
 <type>quarter</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>single</syllabic><text>o</text></lyric>
+<lyric number="1"><syllabic>single</syllabic><text>o</text></lyric><lyric number="2"><syllabic>single</syllabic><text>о</text></lyric>
 </note>
 <note>
 <pitch><step>G</step><octave>4</octave></pitch>
@@ -196,7 +199,7 @@
 <voice>1</voice>
 <type>half</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>single</syllabic><text>Heer,</text></lyric>
+<lyric number="1"><syllabic>single</syllabic><text>Heer,</text></lyric><lyric number="2"><syllabic>single</syllabic><text>Хейр,</text></lyric>
 </note>
 <backup><duration>24</duration></backup>
 <note>
@@ -243,7 +246,7 @@
 <voice>1</voice>
 <type>quarter</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>single</syllabic><text>Heer</text></lyric>
+<lyric number="1"><syllabic>single</syllabic><text>Heer</text></lyric><lyric number="2"><syllabic>single</syllabic><text>Хиир</text></lyric>
 </note>
 <note>
 <pitch><step>B</step><alter>-1</alter><octave>4</octave></pitch>
@@ -252,7 +255,7 @@
 <type>quarter</type>
 <stem>none</stem>
 <notehead>breve</notehead>
-<lyric number="1"><syllabic>single</syllabic><text>ik</text></lyric>
+<lyric number="1"><syllabic>single</syllabic><text>ik</text></lyric><lyric number="2"><syllabic>single</syllabic><text>ик</text></lyric>
 </note>
 <note>
 <pitch><step>B</step><alter>-1</alter><octave>4</octave></pitch>
@@ -261,7 +264,7 @@
 <type>quarter</type>
 <stem>none</stem>
 <notehead>none</notehead>
-<lyric number="1"><syllabic>single</syllabic><text>roep</text></lyric>
+<lyric number="1"><syllabic>single</syllabic><text>roep</text></lyric><lyric number="2"><syllabic>single</syllabic><text>руп</text></lyric>
 </note>
 <note>
 <pitch><step>B</step><alter>-1</alter><octave>4</octave></pitch>
@@ -270,7 +273,7 @@
 <type>quarter</type>
 <stem>none</stem>
 <notehead>none</notehead>
-<lyric number="1"><syllabic>single</syllabic><text>tot</text></lyric>
+<lyric number="1"><syllabic>single</syllabic><text>tot</text></lyric><lyric number="2"><syllabic>single</syllabic><text>тот</text></lyric>
 </note>
 <note>
 <pitch><step>B</step><alter>-1</alter><octave>4</octave></pitch>
@@ -279,7 +282,7 @@
 <type>quarter</type>
 <stem>none</stem>
 <notehead>none</notehead>
-<lyric number="1"><syllabic>single</syllabic><text>U</text></lyric>
+<lyric number="1"><syllabic>single</syllabic><text>U</text></lyric><lyric number="2"><syllabic>single</syllabic><text>У</text></lyric>
 </note>
 <note>
 <pitch><step>B</step><alter>-1</alter><octave>4</octave></pitch>
@@ -288,7 +291,7 @@
 <type>quarter</type>
 <stem>none</stem>
 <notehead>none</notehead>
-<lyric number="1"><syllabic>begin</syllabic><text>ver</text></lyric>
+<lyric number="1"><syllabic>begin</syllabic><text>ver</text></lyric><lyric number="2"><syllabic>begin</syllabic><text>вер</text></lyric>
 </note>
 <note>
 <pitch><step>B</step><alter>-1</alter><octave>4</octave></pitch>
@@ -296,7 +299,7 @@
 <voice>1</voice>
 <type>quarter</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>end</syllabic><text>hoor</text></lyric>
+<lyric number="1"><syllabic>end</syllabic><text>hoor</text></lyric><lyric number="2"><syllabic>end</syllabic><text>хор</text></lyric>
 </note>
 <note>
 <pitch><step>G</step><octave>4</octave></pitch>
@@ -304,7 +307,7 @@
 <voice>1</voice>
 <type>half</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>single</syllabic><text>mij,</text></lyric>
+<lyric number="1"><syllabic>single</syllabic><text>mij,</text></lyric><lyric number="2"><syllabic>single</syllabic><text>мей,</text></lyric>
 </note>
 <backup><duration>36</duration></backup>
 <note>
@@ -377,7 +380,7 @@
 <voice>1</voice>
 <type>quarter</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>single</syllabic><text>sla</text></lyric>
+<lyric number="1"><syllabic>single</syllabic><text>sla</text></lyric><lyric number="2"><syllabic>single</syllabic><text>сла</text></lyric>
 </note>
 <note>
 <pitch><step>A</step><octave>4</octave></pitch>
@@ -386,7 +389,7 @@
 <type>quarter</type>
 <stem>none</stem>
 <notehead>breve</notehead>
-<lyric number="1"><syllabic>single</syllabic><text>acht</text></lyric>
+<lyric number="1"><syllabic>single</syllabic><text>acht</text></lyric><lyric number="2"><syllabic>single</syllabic><text>ахт</text></lyric>
 </note>
 <note>
 <pitch><step>A</step><octave>4</octave></pitch>
@@ -395,7 +398,7 @@
 <type>quarter</type>
 <stem>none</stem>
 <notehead>none</notehead>
-<lyric number="1"><syllabic>single</syllabic><text>op</text></lyric>
+<lyric number="1"><syllabic>single</syllabic><text>op</text></lyric><lyric number="2"><syllabic>single</syllabic><text>оп</text></lyric>
 </note>
 <note>
 <pitch><step>A</step><octave>4</octave></pitch>
@@ -404,7 +407,7 @@
 <type>quarter</type>
 <stem>none</stem>
 <notehead>none</notehead>
-<lyric number="1"><syllabic>single</syllabic><text>de</text></lyric>
+<lyric number="1"><syllabic>single</syllabic><text>de</text></lyric><lyric number="2"><syllabic>single</syllabic><text>де</text></lyric>
 </note>
 <note>
 <pitch><step>A</step><octave>4</octave></pitch>
@@ -413,7 +416,7 @@
 <type>quarter</type>
 <stem>none</stem>
 <notehead>none</notehead>
-<lyric number="1"><syllabic>single</syllabic><text>stem</text></lyric>
+<lyric number="1"><syllabic>single</syllabic><text>stem</text></lyric><lyric number="2"><syllabic>single</syllabic><text>стем</text></lyric>
 </note>
 <note>
 <pitch><step>A</step><octave>4</octave></pitch>
@@ -422,7 +425,7 @@
 <type>quarter</type>
 <stem>none</stem>
 <notehead>none</notehead>
-<lyric number="1"><syllabic>single</syllabic><text>van</text></lyric>
+<lyric number="1"><syllabic>single</syllabic><text>van</text></lyric><lyric number="2"><syllabic>single</syllabic><text>ван</text></lyric>
 </note>
 <note>
 <pitch><step>A</step><octave>4</octave></pitch>
@@ -431,7 +434,7 @@
 <type>quarter</type>
 <stem>none</stem>
 <notehead>none</notehead>
-<lyric number="1"><syllabic>single</syllabic><text>mijn</text></lyric>
+<lyric number="1"><syllabic>single</syllabic><text>mijn</text></lyric><lyric number="2"><syllabic>single</syllabic><text>мейн</text></lyric>
 </note>
 <note>
 <pitch><step>A</step><octave>4</octave></pitch>
@@ -439,7 +442,7 @@
 <voice>1</voice>
 <type>quarter</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>begin</syllabic><text>sme</text></lyric>
+<lyric number="1"><syllabic>begin</syllabic><text>sme</text></lyric><lyric number="2"><syllabic>begin</syllabic><text>сме</text></lyric>
 </note>
 <note>
 <pitch><step>G</step><octave>4</octave></pitch>
@@ -447,7 +450,7 @@
 <voice>1</voice>
 <type>half</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>end</syllabic><text>king,</text></lyric>
+<lyric number="1"><syllabic>end</syllabic><text>king,</text></lyric><lyric number="2"><syllabic>end</syllabic><text>кинг,</text></lyric>
 </note>
 <backup><duration>40</duration></backup>
 <note>
@@ -528,7 +531,7 @@
 <voice>1</voice>
 <type>quarter</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>begin</syllabic><text>wan</text></lyric>
+<lyric number="1"><syllabic>begin</syllabic><text>wan</text></lyric><lyric number="2"><syllabic>begin</syllabic><text>ван</text></lyric>
 </note>
 <note>
 <pitch><step>B</step><alter>-1</alter><octave>4</octave></pitch>
@@ -536,7 +539,7 @@
 <voice>1</voice>
 <type>quarter</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>end</syllabic><text>neer</text></lyric>
+<lyric number="1"><syllabic>end</syllabic><text>neer</text></lyric><lyric number="2"><syllabic>end</syllabic><text>нейр</text></lyric>
 </note>
 <note>
 <pitch><step>B</step><alter>-1</alter><octave>4</octave></pitch>
@@ -544,7 +547,7 @@
 <voice>1</voice>
 <type>quarter</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>single</syllabic><text>ik</text></lyric>
+<lyric number="1"><syllabic>single</syllabic><text>ik</text></lyric><lyric number="2"><syllabic>single</syllabic><text>ик</text></lyric>
 </note>
 <note>
 <pitch><step>B</step><alter>-1</alter><octave>4</octave></pitch>
@@ -552,7 +555,7 @@
 <voice>1</voice>
 <type>quarter</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>single</syllabic><text>tot</text></lyric>
+<lyric number="1"><syllabic>single</syllabic><text>tot</text></lyric><lyric number="2"><syllabic>single</syllabic><text>тот</text></lyric>
 </note>
 <note>
 <pitch><step>B</step><alter>-1</alter><octave>4</octave></pitch>
@@ -560,7 +563,7 @@
 <voice>1</voice>
 <type>quarter</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>single</syllabic><text>U</text></lyric>
+<lyric number="1"><syllabic>single</syllabic><text>U</text></lyric><lyric number="2"><syllabic>single</syllabic><text>У</text></lyric>
 </note>
 <note>
 <pitch><step>F</step><octave>4</octave></pitch>
@@ -568,7 +571,7 @@
 <voice>1</voice>
 <type>half</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>single</syllabic><text>roep,</text></lyric>
+<lyric number="1"><syllabic>single</syllabic><text>roep,</text></lyric><lyric number="2"><syllabic>single</syllabic><text>руп,</text></lyric>
 </note>
 <backup><duration>28</duration></backup>
 <note>
@@ -622,7 +625,7 @@
 <voice>1</voice>
 <type>quarter</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>begin</syllabic><text>ver</text></lyric>
+<lyric number="1"><syllabic>begin</syllabic><text>ver</text></lyric><lyric number="2"><syllabic>begin</syllabic><text>вер</text></lyric>
 </note>
 <note>
 <pitch><step>D</step><octave>5</octave></pitch>
@@ -630,7 +633,7 @@
 <voice>1</voice>
 <type>half</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>end</syllabic><text>hoor</text></lyric>
+<lyric number="1"><syllabic>end</syllabic><text>hoor</text></lyric><lyric number="2"><syllabic>end</syllabic><text>хор</text></lyric>
 </note>
 <note>
 <pitch><step>C</step><octave>5</octave></pitch>
@@ -638,7 +641,7 @@
 <voice>1</voice>
 <type>half</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>single</syllabic><text>mij</text></lyric>
+<lyric number="1"><syllabic>single</syllabic><text>mij</text></lyric><lyric number="2"><syllabic>single</syllabic><text>мей</text></lyric>
 </note>
 <note>
 <pitch><step>B</step><alter>-1</alter><octave>4</octave></pitch>
@@ -646,7 +649,7 @@
 <voice>1</voice>
 <type>half</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>single</syllabic><text>o</text></lyric>
+<lyric number="1"><syllabic>single</syllabic><text>o</text></lyric><lyric number="2"><syllabic>single</syllabic><text>о</text></lyric>
 </note>
 <note>
 <pitch><step>A</step><octave>4</octave></pitch>
@@ -654,7 +657,7 @@
 <voice>1</voice>
 <type>whole</type>
 <stem>up</stem>
-<lyric number="1"><syllabic>begin</syllabic><text>Heer.</text><extend/></lyric>
+<lyric number="1"><syllabic>single</syllabic><text>Heer.</text><extend/></lyric><lyric number="2"><syllabic>single</syllabic><text>Хейр.</text></lyric>
 <notations>
 <slur type="start" number="1" placement="above"/>
 </notations>

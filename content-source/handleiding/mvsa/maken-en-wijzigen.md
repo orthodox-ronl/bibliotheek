@@ -59,6 +59,32 @@ maatstrepen staan als tabellen in de [Naslag](../naslag/). Voor de hoogte- en le
 [notatie als bij VSA](../../vsa/naslag/#notatie).
 {{< /niveau >}}
 
+## Een stem splitsen (bijvoorbeeld twee basstemmen) {#stem-splitsen}
+
+Zingt een stem in twee partijen, dan zet je onder de regel `B:` een tweede regel `B2:` (voor de sopraan `S2:`, voor de
+alt `A2:`, voor de tenor `T2:`):
+
+```text
+L:  Heer_ ont-ferm_ U__ ||
+S:  mi    mi  mi    mi  ||
+A:  do    do  do    do  ||
+T:  so    so  so    so  ||
+B:  do    do  so-   do  ||
+B2: do    do  so-   do- ||
+```
+
+- `B2` zingt dezelfde tekst in hetzelfde ritme als `B`. Houdt `B2` binnen een melisma een toon langer aan, schrijf dan
+  `-` (zelfde toon).
+- Schrijf `B2:` alleen in de systemen waar de tweede bas iets anders zingt. **Waar de regel ontbreekt, zingt `B2` mee
+  met `B`**, ook in de oefenspeler. Staat de regel er wel, vul dan alle maten van dat systeem.
+- Begint `B2:` na zo'n stuk met `-`, dan is dat de toon die de tweede bas het laatst met `B` meezong.
+- De volgorde van de regels in een systeem kies je zelf. Zet er geen lege regel tussen.
+- `B` zelf mag nooit ontbreken. Moet een stem echt zwijgen, schrijf dan `r` (rust): weglaten is niet zwijgen.
+- Alles met dezelfde eerste letter komt op dezelfde notenbalk. Daarom moet de naam met `S`, `A`, `T` of `B` beginnen.
+  Op een balk passen hoogstens vier stemmen.
+- In de partituur zie je één noot waar beide gelijk zingen, en twee noten waar ze verschillen.
+- In de oefenspeler kies je **B1** (Bas 1) of **B2** (Bas 2). De inzet laat beide beginnoten horen.
+
 **Klaar als:** `mvsa validate` geen errors meldt.
 
 {{< navbuttons "mvsa|/handleiding/mvsa/" "Binnenhalen|/handleiding/mvsa/binnenhalen/" >}}

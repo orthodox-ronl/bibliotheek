@@ -91,15 +91,16 @@ uitleg.
 - **Beluisteren** speelt een voorbeeld af. Onder in het scherm verschijnt een
   balk: afspelen en pauzeren, 10 seconden terug of vooruit, snelheid en
   sluiten (**×**).
-- **Oefenen** opent de website [coria.nl](https://coria.nl), waar je je eigen
-  stem kunt meezingen. Staat een transliteratieknop aan, dan opent Coria de
-  versie met die meeleestekst.
+- **Oefenspeler** opent de speler van deze site, waar je je eigen stem kunt
+  meezingen. Staat een transliteratieknop aan, dan toont de speler ook de
+  meeleestekst.
 
 ### Als iets niet werkt {#zangers-hulp}
 
 - **Je hoort niets:** zet het geluid van je telefoon of computer harder.
-- **Oefenen lukt niet:** Coria geeft soms problemen. Staat er een link
-  *Werkt Oefenen niet? Andere bron*, probeer die dan.
+- **De oefenspeler opent niet of zegt dat het bestand niet gevonden is:** laad
+  de pagina waarvandaan je kwam opnieuw. Na een nieuwe versie van de site
+  veranderen de bestandsnamen, en een oude link werkt dan niet meer.
 - **Een knop ontbreekt:** dan is dat onderdeel er voor dit stuk (nog) niet.
 - **Rode waarschuwing "Gebreken":** je mag met het blad oefenen, maar er
   zitten ernstige fouten in.

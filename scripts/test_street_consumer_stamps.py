@@ -79,27 +79,21 @@ class MvsaSyncRestampsTests(unittest.TestCase):
             lyrics = Path(str(mvsa) + ".lyrics.txt")
             mp3 = Path(str(mvsa) + ".mp3")
 
-            def fake_mxl(path: Path) -> None:
-                mvsa_sync.product_mxl_for_mvsa(path).write_bytes(b"PK")
-                lyrics.write_text("kaal amen\n", encoding="utf-8")
-                mp3.write_bytes(b"\xff\xfb\x90\x00" + b"\x00" * 32)
-
             def fake_ir(path: Path) -> None:
                 mvsa_sync.product_from_ir_musicxml_for_mvsa(path).write_text(
                     "<score/>\n", encoding="utf-8"
                 )
+                lyrics.write_text("kaal amen\n", encoding="utf-8")
+                mp3.write_bytes(b"\xff\xfb\x90\x00" + b"\x00" * 32)
 
             with (
                 mock.patch.object(mvsa_sync, "REPO_ROOT", root),
-                mock.patch.object(mvsa_sync, "_run_mvsa_mxl", side_effect=fake_mxl),
                 mock.patch.object(
                     mvsa_sync, "_run_mvsa_from_ir", side_effect=fake_ir
                 ),
-                mock.patch.object(mvsa_sync, "sync_translit_mxl"),
             ):
                 mvsa_sync.sync_one(
                     mvsa,
-                    need_mxl=True,
                     need_pdf=False,
                     need_from_ir=True,
                     dry_run=False,

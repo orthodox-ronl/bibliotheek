@@ -1,12 +1,12 @@
 ---
-title: "H. Eerstgeroepene Apostel Andreas"
+title: "20261213 - H. Eerstgeroepene Apostel Andreas"
 weight: 20261213
 publicatiestatus: reviewable
 automatische_inhoud: false
 ---
 
 {{< pdf-bijelkaar >}}
-{{< kop >}}{{< param weight >}} - {{< param title >}}{{< /kop >}}
+{{< kop >}}{{< param title >}}{{< /kop >}}
 ## Tropaar van de Zondag (T.3)
 {{< bieb id="tropaar/zondag-toon-3/groningen" />}}
 ## Tropaar H. Nicolaas van Myra (T.4)  ***Nls en Ksl***

@@ -4,7 +4,7 @@ Condities (default: alle drie):
 
 - ``missing`` — productbestand ontbreekt
 - ``stale`` — bestand bestaat, maar herkomststempel past niet bij de bron
-- ``invalid`` — bestand bestaat, maar faalt een contractcheck (nu: ``mxl validate``)
+- ``invalid`` — bestand bestaat, maar faalt een contractcheck (nu: geen contractcheck meer)
 
 ``--force`` negeert condities en regenereert altijd.
 ``--force-musescore`` doet dat alleen voor producten die MuseScore nodig hebben
@@ -14,8 +14,6 @@ Condities (default: alle drie):
 from __future__ import annotations
 
 import argparse
-import subprocess
-import sys
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -169,50 +167,6 @@ def need_regen(
     return False
 
 
-def mxl_contract_ok(path: Path, *, profile: str) -> bool | None:
-    """``True``/``False`` na ``mxl validate``; ``None`` als CLI ontbreekt."""
-    if not path.is_file():
-        return None
-    try:
-        proc = subprocess.run(
-            [
-                "mxl",
-                "validate",
-                str(path),
-                "--profile",
-                profile,
-            ],
-            capture_output=True,
-            text=True,
-            check=False,
-        )
-    except FileNotFoundError:
-        # Probeer python -m
-        try:
-            proc = subprocess.run(
-                [
-                    sys.executable,
-                    "-m",
-                    "vsa.cli_mxl",
-                    "validate",
-                    str(path),
-                    "--profile",
-                    profile,
-                ],
-                capture_output=True,
-                text=True,
-                check=False,
-            )
-        except OSError:
-            print(
-                f"  WAARSCHUWING: mxl validate niet beschikbaar; "
-                f"sla contract over voor {path.name}",
-                flush=True,
-            )
-            return None
-    return proc.returncode == 0
-
-
 def list_source_paths(root: Path, *, pattern: str = "*") -> list[Path]:
     """Bestanden onder ``root``, of ``[root]`` als ``root`` zelf een bestand is.
 
@@ -236,9 +190,9 @@ KIND_ORDER = (
 )
 
 KIND_HELP = {
-    "vsa": ".vsa.svg + .vsa.mvsa (+ cascade mvsa)",
+    "vsa": ".vsa.from-ir.musicxml + .vsa.svg + .vsa.mvsa (+ cascade mvsa)",
     "tekstblad": ".tekstblad.scherm.html + block-SVG’s bij ::: vsa-notatie",
-    "mvsa": ".mvsa.mxl + .mvsa.svg + from-ir",
+    "mvsa": ".mvsa.from-ir.musicxml (partituurversie, met transliteratie)",
     "import": "bestaande .mscz.mvsa-siblings",
     "audio": "preview-.mp3",
     "lyrics": ".lyrics.txt zoektekst",

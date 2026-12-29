@@ -5,7 +5,7 @@ Straat-puur: ``mvsa mp3`` / ``vsa mp3`` (eigen audio-generator van
 VSA-tooling; MuseScore is niet nodig). De piano
 komt uit de samples in ``static/inzet-klanken`` (zelfde klanken als de inzet
 in de browser). Bij ``.vsa`` eerst tijdelijk syllabifyen (zelfde als
-``products --kinds vsa`` / Coria-``.vsa.mxl``), zodat preview-audio dezelfde
+``products --kinds vsa`` / ``.vsa.from-ir.musicxml``), zodat preview-audio dezelfde
 lettergreep-notatie krijgt. Zet herkomststempel in ID3
 (``vsa-source-sha256`` of ``vsa-partituur-sha256``).
 
@@ -22,7 +22,7 @@ from pathlib import Path
 from typing import Sequence
 
 from cli_style import check_call, detail
-from coria_mxl import require_no_spaces
+from score_filenames import require_no_spaces
 from product_kind import (
     DEFAULT_ROOT,
     REPO_ROOT,

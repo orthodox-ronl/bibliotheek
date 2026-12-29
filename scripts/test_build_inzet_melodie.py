@@ -32,3 +32,13 @@ def test_geen_melodie_bij_vier_stemmen_of_andere_bron(tmp_path: Path) -> None:
     ir.unlink()
     (tmp_path / "stuk.mscz").write_bytes(b"")
     assert melodie_bron(tmp_path) is None
+
+
+def test_eenstemmige_vsa_partituurversie_telt_niet(tmp_path: Path) -> None:
+    """Een ``.vsa`` met eigen from-ir houdt de knop Inzet (eenstemmig)."""
+    bron = tmp_path / "lied.vsa"
+    bron.write_text("[//:] a [//:]\n", encoding="utf-8")
+    (tmp_path / "lied.vsa.from-ir.musicxml").write_text("<x/>", encoding="utf-8")
+    assert melodie_bron(tmp_path) == bron
+    (tmp_path / "lied.mvsa.from-ir.musicxml").write_text("<x/>", encoding="utf-8")
+    assert melodie_bron(tmp_path) is None

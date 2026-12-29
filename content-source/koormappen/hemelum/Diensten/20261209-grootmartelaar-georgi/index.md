@@ -1,12 +1,12 @@
 ---
-title: "H. Grootmartelaar Georgi"
+title: "20261209 - H. Grootmartelaar Georgi"
 weight: 20261209
 publicatiestatus: reviewable
 automatische_inhoud: false
 ---
 
 {{< pdf-bijelkaar >}}
-{{< kop >}}{{< param weight >}} - {{< param title >}}{{< /kop >}}
+{{< kop >}}{{< param title >}}{{< /kop >}}
 ## Tropaar Heer red Uw volk
 {{< bieb id="tropaar/heer-red-uw-volk/hemelum" />}}
 ## Eer aan de Vader ...
@@ -17,8 +17,8 @@ automatische_inhoud: false
 ## Tropaar H. Georgi (T.4)  ***Nls en Ksl***
 ::: vsa
 <!-- Tropaar Grootmartelaar Georgi, Toon 4 (Heiligenjaar, 23 april) -->
-[//:] Als Be-vrij-der van ge{van_}{/ge_}{\nen},
-  {/en} Be-scher-mer van {ar_}{\men},
+[//:] Als Be-vrij-der van ge{van_}{/ge_}{\nen_},
+  {/en} Be-scher-mer van {ar_}{\men_},
   Ge-nees-heer van de {-&/zie_&_}{\ken_},
   {/Voor}vech-ter van de Or-tho{dox_}{\en_},
   O-ver-win-ning dra-gen-de groot-mar-te-laar {-Ge_}{/or_}{\gi_},

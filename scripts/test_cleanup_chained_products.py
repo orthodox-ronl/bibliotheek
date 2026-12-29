@@ -35,7 +35,7 @@ def test_is_chained_detects_product_of_product() -> None:
     assert ccp.is_chained_product_name("lied.mscz.score-ir.json")
     assert ccp.is_chained_product_name("lied.mscz.from-ir.musicxml")
     assert ccp.is_chained_product_name("lied.vsa.score-ir.json")
-    assert ccp.is_chained_product_name("lied.vsa.from-ir.musicxml")
+    assert not ccp.is_chained_product_name("lied.vsa.from-ir.musicxml")
 
 
 def test_find_and_apply(tmp_path: Path) -> None:

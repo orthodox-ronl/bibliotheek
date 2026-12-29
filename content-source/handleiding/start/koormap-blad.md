@@ -13,10 +13,13 @@ met `pdf-…`. Titels op het blad zet je met `kop` — geen HTML.
 
 Lees eerst het model catalogus versus koormap in
 [Catalogus en koormappen](../catalogus-en-koormappen/). Normatieve details:
-`docs\specs\koormap-paginataal.md` in de repository (shortcodes en
+`docs\specs\koormap-paginataal.md` in de repository ([shortcodes](../shortcodes/) en
 paginacontract). Hoe de **partituur op het scherm** eruit moet zien
 (muziekrenderer, SVG, titels): `docs\specs\schermpartituur.md`. Pagina-PDF bouwen:
 [pdf](../../scripts/pdf/).
+
+Alle shortcodes met al hun opties staan bij elkaar in de
+[naslag van de shortcodes](../shortcodes/).
 
 ## Spiekbriefje
 
@@ -59,6 +62,8 @@ als muziek. Binnen een `bieb`-blok mag je `muziek` en `titel` zonder
 telkens het id te herhalen.
 
 ### Opties op een muziekstuk
+
+(Volledige lijst: [`bieb` in de naslag](../shortcodes/#bieb).)
 
 Op `bieb` (korte vorm met `id`, of een openend `bieb`-blok) kun je opties
 zetten die alleen voor **deze pagina** gelden. De catalogus verandert niet.
@@ -281,6 +286,8 @@ doet daar niet aan mee. De bestandsnamen en de PDF per stand staan in
 
 ### Kopjes op het blad
 
+(Alle keuzes: [`kop` in de naslag](../shortcodes/#kop).)
+
 ```markdown
 {{</* kop */>}}(1a) Vredeslitanie{{</* /kop */>}}
 
@@ -361,6 +368,9 @@ begint elke taal op een **nieuw** blad: `{{</* pdf-pagina */>}}` ertussen,
 geen `pdf-bijelkaar`.
 
 ### Bladindeling in de download
+
+(Alle keuzes: [`pdf-bijelkaar`](../shortcodes/#pdf-bijelkaar) en
+[`pdf-pagina`](../shortcodes/#pdf-pagina) in de naslag.)
 
 Nederlands en Kerkslavisch op **één** blad:
 

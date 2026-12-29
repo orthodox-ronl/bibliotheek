@@ -150,7 +150,7 @@ def maak(mvsa: Path, *, dry_run: bool = False) -> Path:
             "Oplossing: controleer de versie van VSA-tooling."
         )
     vsa.write_text(nieuw, encoding="utf-8", newline="\n")
-    sync_one(vsa, dry_run=False, do_mxl=False, do_svg=True)
+    sync_one(vsa, dry_run=False, do_from_ir=False, do_svg=True)
     return vsa
 
 

@@ -1,0 +1,83 @@
+---
+titel: Kondak van de zondag, toon 3
+taal: nl
+soort: kondak
+toon: 3
+partituur:
+  title: Kondak van de zondag, toon 3
+  composer: Traditioneel
+  arranger: Groningen
+bron:
+  uitgangspunt: liturgikon
+  bewerking: zetting/praktijk Groningen
+gelegenheid:
+- naam: Zondag
+  type: zondag
+zoektekst: |-
+  Uit het graf zijt Gij thans opgestaan,
+  o Barmhartige Heer,
+  Gij hebt ons geleid uit de poorten des doods.
+  Heden jubelen Adam en Eva vol vreugde,
+  de profeten en patriarchen
+  bezingen U zonder einde.
+  De goddelijke macht van Uw Heerschappij
+  zij geloofd, o Heer.
+---
+
+@title "Kondak van de zondag, toon 3"
+@do F4
+@mode major
+@tempo 180
+@oct S=0 A=0 T=-1 B=-2
+
+# @speelplan t1, t3, t1, t2, t3, t1, t2a, t4
+
+@sectie s1-t1
+L: Uit het (graf zijt) Gij thans op~&~ -ge-staan_, |
+S: d-  /   /           \   /     /  &/   -  -      |a
+A: d-  -   -           #\  /     /  &/   -  -      |f
+T: f   /   /           -   -     /2 &-   -  -      |c
+B: d   -   -           \3  /3    \  &/3  -  -      |f+
+
+@sectie s2-t3
+L: (o Barm)-har_-ti-ge Heer_, |
+S: a        \    \  \   \     |d-
+A: f        \    \  #\  /     |d-
+T: c        -    \2 \   \     |f
+B: f+       \3   /  \3  /3    |d
+
+@sectie s3-t1
+L: Gij hebt (ons ge-leid) uit de poor~&~ -ten des doods_\. |
+S: d-  /    /             \   /     / &/  -   -   -        |a
+A: d-  -    -             #\  /     / &/  -   -   -        |f
+T: f   /    /             -   -     /2&-  -   -   -        |c
+B: d   -    -             \3  /3    \ &/3 -   -   -        |f+
+
+# onderstaande sectie had eigenlijk s4-t2 moeten zijn volgens het template speelplan
+@sectie s4-t3
+L: (He-den ju-be-len A-dam en E-va vol) vreug_&~ &~ -de_, |
+S: a                                       \  &\ &\   \   |d-
+A: f                                       \  &\ &#\  /   |d-
+T: c                                       -  &\2&\   \   |f
+B: f+                                      \3 &/ &\3  /3  |d
+
+@sectie s5-t1
+L: de pro-(fe-ten en) pa-tri-ar~&~ -chen_ |
+S: d- /   /           \   /   / &/  -     |a
+A: d- -   -           #\  /   / &/  -     |f
+T: f  /   /           -   -   /2&-  -     |c
+B: d  -   -           \3  /3  \ &/3 -     |f+
+
+@sectie s6-t2a
+L: (be-zin-gen) U  zon-der ein_&_-de_\. |
+S: a            \  /   /   /   &\ \     |a
+A: f            -  -   -   -   &- -     |f
+T: c            \  /   /   b/  &\ \     |c
+B: f+           -  -   \4  \   &/ /4    |f+
+
+@sectie s7-t4
+L: (De god-de-lij-ke macht van Uw Heer-schap)-pij_ zij ge-loofd~&~ &~&~&~ &~, o_ Heer__\. ||
+S: a                                          -    \   \     /  &/ &/&\&\ &\   /   \      ||f
+A: f                                          -    \   \     -  &- &-&-&- &-   /   \2     ||c-
+T: c                                          -    -   \2    /  &/ &/&\&\ &\   /   \      ||a
+B: f+                                         -    \3  /     \4 &- &-&-&- &/4  \   /3     ||f+
