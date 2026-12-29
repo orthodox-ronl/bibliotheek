@@ -1,6 +1,12 @@
 {
   "fix_page": "/handleiding/vsa/maken-en-wijzigen/",
   "folders": {
+    "catalogus/communievers/geboorte-des-heren/hemelum": {
+      "vsa": "catalogus/communievers/geboorte-des-heren/hemelum/communievers-geboorte-des-heren-hemelum.vsa",
+      "ok": true,
+      "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\communievers\\geboorte-des-heren\\hemelum\\communievers-geboorte-des-heren-hemelum.vsa",
+      "issues": []
+    },
     "catalogus/communievers/kruisverheffing/hemelum": {
       "vsa": "catalogus/communievers/kruisverheffing/hemelum/communievers-kruisverheffing-hemelum.vsa",
       "ok": true,
@@ -323,6 +329,12 @@
       "vsa": "catalogus/kondak/zondag-toon-8/groningen/kondak-zondag-toon-8-groningen.vsa",
       "ok": true,
       "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\kondak\\zondag-toon-8\\groningen\\kondak-zondag-toon-8-groningen.vsa",
+      "issues": []
+    },
+    "catalogus/moeder-godslied/geboorte-des-heren/liturgikon": {
+      "vsa": "catalogus/moeder-godslied/geboorte-des-heren/liturgikon/moeder-godslied-geboorte-des-heren-liturgikon.vsa",
+      "ok": true,
+      "fix_cmd": "scripts\\products.cmd --kinds vsa --reasons missing,stale --skip-post catalogus\\moeder-godslied\\geboorte-des-heren\\liturgikon\\moeder-godslied-geboorte-des-heren-liturgikon.vsa",
       "issues": []
     },
     "catalogus/moeder-godslied/transfiguratie/liturgikon": {
