@@ -7,4 +7,4 @@ automatische_inhoud: false
 
 {{< kop >}}{{< param title >}}{{< /kop >}}
 {{< witruimte groot >}}
-{{< bieb id="prokimen/geboorte-des-heren-toon-8/liturgikon" />}}
+{{< bieb id="prokimen/geboorte-des-heren-toon-8/groningen" />}}
