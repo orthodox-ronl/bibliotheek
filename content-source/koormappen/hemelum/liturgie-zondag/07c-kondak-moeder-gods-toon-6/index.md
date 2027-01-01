@@ -10,8 +10,8 @@ weergave: noten-vsa
 
 {{< witruimte >}}
 
-{{< bieb id="kondak/moeder-gods-toon-6/hemelum" weergave="vsa" />}}
+{{< bieb id="kondak/moeder-gods-toon-6/groningen" weergave="vsa" />}}
 
 {{< witruimte >}}
 
-{{< bieb id="kondak/moeder-gods-toon-6/hemelum" weergave="vsa" schrift="cyrl" />}}
+{{< bieb id="kondak/moeder-gods-toon-6/groningen" weergave="vsa" schrift="cyrl" />}}
