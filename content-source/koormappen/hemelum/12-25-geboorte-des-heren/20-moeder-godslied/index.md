@@ -7,4 +7,4 @@ automatische_inhoud: false
 
 {{< kop >}}{{< param title >}}{{< /kop >}}
 {{< witruimte groot >}}
-{{< bieb id="moeder-godslied/geboorte-des-heren/liturgikon" />}}
+{{< bieb id="sadostoinik/geboorte-des-heren/groningen" />}}
