@@ -7,5 +7,4 @@ automatische_inhoud: false
 
 {{< kop >}}{{< param title >}}{{< /kop >}}
 {{< witruimte groot >}}
-{{< bieb id="canon/geboorte-des-heren/pancakescrawlspace@megalinarion-1" />}}
-{{< bieb id="canon/geboorte-des-heren/pancakescrawlspace@katavasia-9" />}}
+{{< bieb id="sadostoinik/geboorte-des-heren/groningen" />}}
