@@ -7,4 +7,11 @@ weergave: noten-vsa
 ---
 
 {{< kop >}}{{< param title >}}{{< /kop >}}
-{{< bieb id="kondak/moeder-gods-toon-6/hemelum" weergave="vsa" />}}
+{{< bieb id="kondak/moeder-gods-toon-6/groningen" weergave="vsa" />}}
+
+{{< pdf-pagina>}}
+
+{{< pdf-bijelkaar >}}
+{{< kop >}}{{< param title >}}{{< /kop >}}
+{{< bieb id="kondak/moeder-gods-toon-6/groningen" weergave="partituur" />}}
+{{< /pdf-bijelkaar >}}
