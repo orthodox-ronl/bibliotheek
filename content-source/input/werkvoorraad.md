@@ -46,50 +46,16 @@ voor wie converteert.
 
 | Input | Doel-id | Koormap | Doelvorm | Stap | Volgende | Notitie |
 | --- | --- | --- | --- | --- | --- | --- |
-| `capella/15c - cherubijnenhymne - kastorski - ksl.mxl` |  |  | `.mscz` | ontvangen | doel-id |  |
-| `capella/15c - cherubijnenhymne - kastorski.mxl` | `cherubijnenhymne/15c-kastorski/hemelum` | `cherubijnenhymne/15c-kastorski` | `.mscz` | ontvangen | opkuisen | gepubliceerd |
-| `capella/15e Cherubijnenhymne Bortnjanski no.5.mxl` | `cherubijnenhymne/15e-bortnjanski/hemelum` | `cherubijnenhymne/15e-bortnjanski` | `.mscz` | ontvangen | opkuisen | Capella 15e |
-| `capella/19a - eucharistische kanon - feofan.mxl` | `eucharistische-canon/19a-feofan/hemelum` | `19a-eucharistische-kanon` | `.mscz` | ontvangen | opkuisen | gepubliceerd |
-| `capella/2 - 1e antifoon.mxl` | `eerste-antifoon/zondag/hemelum` | `eerste-antifoon` | `.mscz` | ontvangen | opkuisen |  |
-| `capella/20d - in waarheid - moeder godslied.mxl` | `moeder-godslied/20d-in-waarheid/hemelum` | `20d-in-waarheid-moeder-godslied` | `.mscz` | ontvangen | opkuisen | gepubliceerd |
-| `capella/28a - wij hebben het ware licht aanschouwd.mxl` | `wij-hebben-het-ware-licht/default/hemelum` | `wij-hebben-het-ware-licht` | `.mscz` | ontvangen | opkuisen |  |
-| `capella/29 - de naam des heren zij gezegend.mxl` | `de-naam-des-heren-zij-gezegend/default/groningen` | `de-naam-des-heren-zij-gezegend` | `.mscz` | ontvangen | opkuisen |  |
-| `capella/4 - 2e antifoon.mxl` | `tweede-antifoon/zondag/hemelum` | `tweede-antifoon` | `.mscz` | ontvangen | opkuisen |  |
-| `capella/5a Eniggeboren Zoon.mxl` | `eniggeboren-zoon/default/hemelum` | `eniggeboren-zoon` | `.mscz` | ontvangen | opkuisen |  |
-| `capella/6b - zaligsprekingen.mxl` | `derde-antifoon/zondag/hemelum` | `derde-antifoon` | `.mscz` | ontvangen | opkuisen |  |
-| `capella/7 - kleine intocht - zondag.mxl` | `kleine-intocht/zondag/hemelum` | `kleine-intocht` | `.mscz` | ontvangen | opkuisen | zelfde koormap-sectie als 7b |
-| `capella/7b - kleine intocht - weekdagen.mxl` | `kleine-intocht/weekdagen/hemelum` | `kleine-intocht` | `.mscz` | ontvangen | opkuisen | zelfde koormap-sectie als 7 |
-| `capella/8a - trisagion (+slav).mxl` | `trisagion/8a-slav/hemelum` |  | `.mscz` | gepubliceerd | — |  |
-| `capella/8a - trisagion.mxl` | `trisagion/8a-nederlands/hemelum` |  | `.mscz` | gepubliceerd | — |  |
 | `musescore/15b CherubijneCherubijnenhymne Fatejev.musicxml` |  |  | `.mscz` | ontvangen | doel-id |  |
 | `musescore/alleluja-toon-1.mscz` |  |  | `.mscz` | ontvangen | doel-id |  |
 | `musescore/allelujas 1-8 - ruw.mscz` |  |  | `.mscz` | ontvangen | doel-id |  |
 | `musescore/cherubijnenhymne-kastorski-15d-pancakescrawlspace.mscz` |  |  | `.mscz` | ontvangen | doel-id |  |
 | `musescore/eis_polla_eti_koor-pancakescrawlspace.mscz` |  |  | `.mscz` | ontvangen | doel-id |  |
 | `musescore/eis_polla_eti_trio-pancakescrawlspace.mscz` |  |  | `.mscz` | ontvangen | doel-id |  |
-| `musescore/gij-allen-pancakescrawlspace.mscz` |  |  | `.mscz` | ontvangen | doel-id |  |
 | `musescore/groot_prokimen_pinksteren-pancakescrawlspace.mscz` |  |  | `.mscz` | ontvangen | doel-id |  |
 | `musescore/megalinarion_geboorte-verheft-mijn-ziel-pancakescrawlspace.mscz` |  |  | `.mscz` | ontvangen | doel-id |  |
 | `musescore/uw_heilig_kruis-pancakescrawlspace.mscz` |  |  | `.mscz` | ontvangen | doel-id |  |
 | `musescore/verheug_u_maagd-pancakescrawlspace.mscz` |  |  | `.mscz` | ontvangen | doel-id |  |
-| `musicxml/021-prokimen-alleluja-toon-1.mscz` |  |  | `.mscz` | ontvangen | doel-id |  |
-| `musicxml/021-prokimen-alleluja-toon-1.musicxml` |  |  | `.mscz` | ontvangen | doel-id |  |
-| `musicxml/022-prokimen-alleluja-toon-2.mscz` |  |  | `.mscz` | ontvangen | doel-id |  |
-| `musicxml/022-prokimen-alleluja-toon-2.musicxml` |  |  | `.mscz` | ontvangen | doel-id |  |
-| `musicxml/023-prokimen-alleluja-toon-3.mscz` |  |  | `.mscz` | ontvangen | doel-id |  |
-| `musicxml/023-prokimen-alleluja-toon-3.musicxml` |  |  | `.mscz` | ontvangen | doel-id |  |
-| `musicxml/024-prokimen-alleluja-toon-4.mscz` |  |  | `.mscz` | ontvangen | doel-id |  |
-| `musicxml/024-prokimen-alleluja-toon-4.musicxml` |  |  | `.mscz` | ontvangen | doel-id |  |
-| `musicxml/025-prokimen-alleluja-toon-5.mscz` |  |  | `.mscz` | ontvangen | doel-id |  |
-| `musicxml/025-prokimen-alleluja-toon-5.musicxml` |  |  | `.mscz` | ontvangen | doel-id |  |
-| `musicxml/026-prokimen-alleluja-toon-6.mscz` |  |  | `.mscz` | ontvangen | doel-id |  |
-| `musicxml/026-prokimen-alleluja-toon-6.musicxml` |  |  | `.mscz` | ontvangen | doel-id |  |
-| `musicxml/027-prokimen-alleluja-toon-7.mscz` |  |  | `.mscz` | ontvangen | doel-id |  |
-| `musicxml/027-prokimen-alleluja-toon-7.musicxml` |  |  | `.mscz` | ontvangen | doel-id |  |
-| `musicxml/028-prokimen-alleluja-toon-8.mscz` |  |  | `.mscz` | ontvangen | doel-id |  |
-| `musicxml/028-prokimen-alleluja-toon-8.musicxml` |  |  | `.mscz` | ontvangen | doel-id |  |
-| `musicxml/tonen (vers, stichier, tropaar).musicxml` |  |  | `.mscz` | ontvangen | doel-id |  |
-| `musicxml/tonen-vers-stichier-tropaar.mscz` |  |  | `.mscz` | ontvangen | doel-id |  |
 | `pdf/CH-Fatejev.pdf` |  |  | `.mscz` | ontvangen | doel-id |  |
 | `pdf/Cherubijnenlied-Fatejev-vrouwen.pdf` |  |  | `.mscz` | ontvangen | doel-id |  |
 | `pdf/Cherubijnenlied-Fatejev.pdf` |  |  | `.mscz` | ontvangen | doel-id |  |
@@ -101,6 +67,7 @@ voor wie converteert.
 | `vow/Kleine_intocht-weekdagen.mscz` | `kleine-intocht/weekdagen/hemelum` | `kleine-intocht` | `.mscz` | ontvangen | layout | tweede bron (VOW) |
 | `vow/Kleine_intocht-zondag.mscz` | `kleine-intocht/zondag/hemelum` | `kleine-intocht` | `.mscz` | ontvangen | layout | tweede bron (VOW) |
 | `vow/Tropaar-opstanding-toon1.mscz` |  |  | `.mscz` | ontvangen | doel-id | voorlopig laten zitten |
+| `vow/Tropaar-opstanding-toon1.mscz.mvsa.mscz` |  |  | `.mscz` | ontvangen | doel-id |  |
 | `vow/Tropaar-opstanding-toon2.mscz` |  |  | `.mscz` | ontvangen | doel-id | voorlopig laten zitten |
 | `vow/Tropaar-opstanding-toon3.mscz` |  |  | `.mscz` | ontvangen | doel-id | voorlopig laten zitten |
 | `vow/Tropaar-opstanding-toon4.mscz` |  |  | `.mscz` | ontvangen | doel-id | voorlopig laten zitten |
