@@ -7,4 +7,5 @@ automatische_inhoud: false
 
 {{< kop >}}{{< param title >}}{{< /kop >}}
 {{< witruimte groot >}}
-{{< bieb id="moeder-godslied/geboorte-des-heren/liturgikon" />}}
+{{< bieb id="canon/geboorte-des-heren/pancakescrawlspace@megalinarion-1" />}}
+{{< bieb id="canon/geboorte-des-heren/pancakescrawlspace@katavasia-9" />}}
