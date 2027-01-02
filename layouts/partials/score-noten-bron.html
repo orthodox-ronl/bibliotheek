@@ -24,7 +24,7 @@
       {{- $s := lower $stam -}}
       {{- $rang := 9 -}}
       {{- if $sectie -}}
-        {{- if strings.HasSuffix $s (printf ".mvsa@%s" $sectie) -}}{{- $rang = 0 -}}{{- end -}}
+        {{- if strings.HasSuffix $s (printf ".mvsa@%s" (lower $sectie)) -}}{{- $rang = 0 -}}{{- end -}}
       {{- else if strings.Contains $s "@" -}}
       {{- else if strings.HasSuffix $s ".vsa.mvsa" -}}{{- $rang = 1 -}}
       {{- else if strings.HasSuffix $s ".mvsa" -}}{{- $rang = 0 -}}

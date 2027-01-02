@@ -41,6 +41,12 @@
         {{- $out = strings.TrimSuffix "'" $out -}}
       {{- end -}}
     {{- end -}}
+    {{- if not $out -}}
+      {{- $reAt3 := printf `(?m)^@%s[ \t]+[^"'\s][^\r\n]*` $atName -}}
+      {{- with findRE $reAt3 $raw 1 -}}
+        {{- $out = strings.TrimSpace (replaceRE (printf `^@%s[ \t]+` $atName) "" (index . 0)) -}}
+      {{- end -}}
+    {{- end -}}
   {{- end -}}
 {{- end -}}
 {{- return $out -}}

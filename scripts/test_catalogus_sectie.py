@@ -26,9 +26,15 @@ class SplitCatalogusRefTests(unittest.TestCase):
             ("ektinia/vrede/hemelum", "openingsfrase"),
         )
 
-    def test_rejects_blok_style_digit(self) -> None:
+    def test_sectie_with_spaces(self) -> None:
+        self.assertEqual(
+            split_catalogus_ref("a/b/c@1e Megalinarion"),
+            ("a/b/c", "1e Megalinarion"),
+        )
+
+    def test_rejects_unsafe_sectie(self) -> None:
         with self.assertRaises(ValueError):
-            split_catalogus_ref("ektinia/vrede/hemelum@1")
+            split_catalogus_ref("ektinia/vrede/hemelum@a:b")
 
     def test_rejects_double_at(self) -> None:
         with self.assertRaises(ValueError):
@@ -42,6 +48,14 @@ class ProductNamesTests(unittest.TestCase):
             product_svg_for_sectie(mvsa, "vrede").name,
             "lied.mvsa@vrede.svg",
         )
+
+
+class IdPatternTests(unittest.TestCase):
+    def test_finds_id_with_spaces(self) -> None:
+        from catalogus_sectie import _ID_AT_SECTIE_RE
+
+        found = _ID_AT_SECTIE_RE.search('{{< bieb id="a/b/c@1e Megalinarion" />}}')
+        self.assertEqual(found.group("ref"), "a/b/c@1e Megalinarion")
 
 
 class CollectRefsTests(unittest.TestCase):

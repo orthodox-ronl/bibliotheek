@@ -9,7 +9,7 @@ import re
 from pathlib import Path
 
 _AT_FIELD = re.compile(
-    r'(?m)^@(?P<name>[A-Za-z0-9_-]+)\s+(?:"([^"]*)"|\'([^\']*)\')'
+    r'(?m)^@(?P<name>[A-Za-z0-9_-]+)[ \t]+(?:"([^"]*)"|\'([^\']*)\'|([^"\'\s][^\r\n]*))'
 )
 
 _YAML_FIELD = re.compile(
@@ -70,7 +70,7 @@ def _field_from_source_text(text: str, pad: str) -> str:
         at_name = "title"
     for m in _AT_FIELD.finditer(text):
         if m.group("name").lower() == at_name.lower():
-            return (m.group(2) or m.group(3) or "").strip()
+            return (m.group(2) or m.group(3) or m.group(4) or "").strip()
     return ""
 
 
