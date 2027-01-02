@@ -7,6 +7,7 @@ weergave: noten-vsa
 ---
 
 {{< kop >}}{{< param title >}}{{< /kop >}}
+{{< witruimte groot>}}
 {{< bieb id="kondak/moeder-gods-toon-6/groningen" weergave="vsa" />}}
 
 {{< pdf-pagina>}}
