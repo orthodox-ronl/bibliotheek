@@ -84,8 +84,8 @@
 {{- $sectieSvgSuffix := "" -}}
 {{- $sectieFromIrSuffix := "" -}}
 {{- if $sectie -}}
-  {{- $sectieSvgSuffix = printf ".mvsa@%s.svg" $sectie -}}
-  {{- $sectieFromIrSuffix = printf ".mvsa@%s.from-ir.musicxml" $sectie -}}
+  {{- $sectieSvgSuffix = printf ".mvsa@%s.svg" (lower $sectie) -}}
+  {{- $sectieFromIrSuffix = printf ".mvsa@%s.from-ir.musicxml" (lower $sectie) -}}
 {{- end -}}
 {{- range $p.Resources -}}
   {{- $n := lower .Name -}}
@@ -95,11 +95,11 @@
       {{- $fromIrPlain = $fromIrPlain | append .RelPermalink -}}
     {{- else if and (not $kettingSvg) (strings.HasSuffix $n $sectieSvgSuffix) -}}
       {{- $musicSvgs = $musicSvgs | append .RelPermalink -}}
-    {{- else if strings.HasSuffix $n (printf ".mvsa@%s.translit-cyrl.svg" $sectie) -}}
+    {{- else if strings.HasSuffix $n (printf ".mvsa@%s.translit-cyrl.svg" (lower $sectie)) -}}
       {{- $musicSvgsTranslitCyrl = $musicSvgsTranslitCyrl | append .RelPermalink -}}
-    {{- else if strings.HasSuffix $n (printf ".mvsa@%s.translit-latn.svg" $sectie) -}}
+    {{- else if strings.HasSuffix $n (printf ".mvsa@%s.translit-latn.svg" (lower $sectie)) -}}
       {{- $musicSvgsTranslitLatn = $musicSvgsTranslitLatn | append .RelPermalink -}}
-    {{- else if strings.HasSuffix $n (printf ".mvsa@%s.translit.svg" $sectie) -}}
+    {{- else if strings.HasSuffix $n (printf ".mvsa@%s.translit.svg" (lower $sectie)) -}}
       {{- $musicSvgsTranslitBeide = $musicSvgsTranslitBeide | append .RelPermalink -}}
     {{- end -}}
   {{- else if and (strings.HasSuffix $n ".from-ir.musicxml") (not (strings.Contains $n ".translit")) (not (strings.Contains $n ".mvsa@")) -}}
@@ -146,15 +146,15 @@
             {{- if not (in $musicSvgs $url) -}}
               {{- $musicSvgs = $musicSvgs | append $url -}}
             {{- end -}}
-          {{- else if strings.HasSuffix $nameLower (printf ".mvsa@%s.translit-cyrl.svg" $sectie) -}}
+          {{- else if strings.HasSuffix $nameLower (printf ".mvsa@%s.translit-cyrl.svg" (lower $sectie)) -}}
             {{- if not (in $musicSvgsTranslitCyrl $url) -}}
               {{- $musicSvgsTranslitCyrl = $musicSvgsTranslitCyrl | append $url -}}
             {{- end -}}
-          {{- else if strings.HasSuffix $nameLower (printf ".mvsa@%s.translit-latn.svg" $sectie) -}}
+          {{- else if strings.HasSuffix $nameLower (printf ".mvsa@%s.translit-latn.svg" (lower $sectie)) -}}
             {{- if not (in $musicSvgsTranslitLatn $url) -}}
               {{- $musicSvgsTranslitLatn = $musicSvgsTranslitLatn | append $url -}}
             {{- end -}}
-          {{- else if strings.HasSuffix $nameLower (printf ".mvsa@%s.translit.svg" $sectie) -}}
+          {{- else if strings.HasSuffix $nameLower (printf ".mvsa@%s.translit.svg" (lower $sectie)) -}}
             {{- if not (in $musicSvgsTranslitBeide $url) -}}
               {{- $musicSvgsTranslitBeide = $musicSvgsTranslitBeide | append $url -}}
             {{- end -}}

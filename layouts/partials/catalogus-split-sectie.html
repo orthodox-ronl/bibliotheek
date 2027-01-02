@@ -4,7 +4,7 @@
   In:  string  zangstuk/variant/uitvoeringsvorm[@sectie]
   Uit: dict    "id" (z/v/u)  "sectie" (string of leeg)
 
-  Alleen @sectie-ids ([a-z][a-z0-9_-]*). Geen @blok.
+  Alleen @sectie-ids (vrije tekst, ook met spaties). Geen @blok.
 */ -}}
 {{- $raw := strings.TrimSpace (printf "%s" .) -}}
 {{- $id := $raw -}}
@@ -19,8 +19,8 @@
   {{- if or (not $id) (not $sectie) -}}
     {{- errorf "catalogus-id %q: leeg deel vóór of na @." $raw -}}
   {{- end -}}
-  {{- if not (findRE "^[a-z][a-z0-9_-]*$" $sectie) -}}
-    {{- errorf "catalogus-id %q: ongeldige @sectie-id %q (verwacht [a-z][a-z0-9_-]*; geen @blok)." $raw $sectie -}}
+  {{- if not (findRE `^[^@/\\:*?"<>|#.][^@/\\:*?"<>|#]*$` $sectie) -}}
+    {{- errorf "catalogus-id %q: ongeldige @sectie-id %q (zonder @ / : * ? < > | #; geen @blok)." $raw $sectie -}}
   {{- end -}}
   {{- $segs := split $id "/" -}}
   {{- if ne (len $segs) 3 -}}

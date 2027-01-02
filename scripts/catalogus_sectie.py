@@ -10,10 +10,13 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-SECTIE_ID_RE = re.compile(r"^[a-z][a-z0-9_-]*$")
+# Zelfde vorm als in VSA-tooling: vrije tekst, ook met spaties.
+SECTIE_ID_RE = re.compile(
+    r"""^(?![.\s])[^@/\\:*?"<>|#]*[^@/\\:*?"<>|#\s.]$"""
+)
 # Hugo shortcode: id="z/v/u@sectie" of id='…'
 _ID_AT_SECTIE_RE = re.compile(
-    r"""id\s*=\s*(?P<q>["'])(?P<ref>[^"'=]+@[a-z][a-z0-9_-]*)(?P=q)""",
+    r"""id\s*=\s*(?P<q>["'])(?P<ref>(?:(?!(?P=q))[^=@])+@(?:(?!(?P=q))[^@])+)(?P=q)""",
     re.IGNORECASE,
 )
 
@@ -36,7 +39,7 @@ def split_catalogus_ref(ref: str) -> tuple[str, str | None]:
     if not SECTIE_ID_RE.match(right):
         raise ValueError(
             f"ongeldige @sectie-id {right!r} in {ref!r} "
-            "(verwacht [a-z][a-z0-9_-]*, geen @blok)"
+            "(niet leeg; zonder @ / \\ : * ? \" < > | #; geen @blok)"
         )
     parts = left.split("/")
     if len(parts) != 3 or not all(parts):
